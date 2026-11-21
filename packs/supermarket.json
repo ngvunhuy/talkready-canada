@@ -183,7 +183,8 @@
     "speaker": "you",
     "phrase": "s8"
    }
-  ]
+  ],
+  "character": "priya"
  },
  "chunks": [
   "s1",
@@ -214,7 +215,8 @@
      ],
      "hint": {
       "vi": "Nói có, cảm ơn"
-     }
+     },
+     "mood": "greeting"
     },
     {
      "other": {
@@ -264,7 +266,9 @@
       "vi": "Cảm ơn và chào tạm biệt"
      }
     }
-   ]
+   ],
+   "character": "priya",
+   "mood": "listening"
   }
  ],
  "sos": {

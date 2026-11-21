@@ -184,3 +184,18 @@ body.in-lesson .view { padding-top: 0; }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 @media (min-width: 700px) { body { font-size: 20px; } }
+
+/* Characters */
+.char { display: flex; align-items: center; gap: 12px; margin: 8px 0; }
+.char-art { flex: none; width: 112px; height: 112px; border-radius: 50%; background: radial-gradient(circle at 50% 40%, #fff 0, #e9edf5 70%); overflow: hidden; box-shadow: var(--shadow); }
+.char-art svg { width: 100%; height: 100%; display: block; }
+.char.lg .char-art { width: 168px; height: 168px; }
+.char.sm .char-art { width: 64px; height: 64px; }
+.char.center { flex-direction: column; text-align: center; }
+.char-name { font-weight: 700; } .char-name .vi { font-weight: 500; }
+.char-say { position: relative; background: var(--surface); border-radius: 18px; padding: 12px 14px; box-shadow: var(--shadow); font-weight: 600; flex: 1; }
+.char-say::before { content: ""; position: absolute; left: -8px; top: 50%; margin-top: -8px; border: 8px solid transparent; border-left: 0; border-right-color: var(--surface); }
+.char.center .char-say::before { left: 50%; top: -8px; margin: 0 0 0 -8px; border: 8px solid transparent; border-top: 0; border-bottom-color: var(--surface); }
+.char.bump .char-art { animation: bump .35s ease; }
+@keyframes bump { 40% { transform: scale(1.06) rotate(-2deg); } }
+.scene { display: flex; justify-content: center; margin: 4px 0 0; }

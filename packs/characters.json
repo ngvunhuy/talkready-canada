@@ -1,0 +1,17 @@
+{
+ "schemaVersion": 1,
+ "guide": "mai",
+ "characters": {
+  "mai":   { "name": "Mai",   "role": { "en": "Your guide", "vi": "Hướng dẫn viên" }, "skin": "#f6d7c3", "hair": "#2b2233", "hairStyle": "ponytail", "eyes": "#5a3d2b", "outfit": "#14213d", "accessory": "apron" },
+  "ben":   { "name": "Ben",   "role": { "en": "Regular customer", "vi": "Khách quen" }, "skin": "#f1c9a5", "hair": "#9a9a9a", "hairStyle": "short", "eyes": "#3b5a7a", "outfit": "#3f7d58", "accessory": "glasses", "beard": true },
+  "chloe": { "name": "Chloé", "role": { "en": "Customizer", "vi": "Khách nhiều yêu cầu" }, "skin": "#fbe1d0", "hair": "#c9824a", "hairStyle": "long", "eyes": "#3e7a5e", "outfit": "#8a4fa3", "accessory": "earrings" },
+  "raj":   { "name": "Raj",   "role": { "en": "In a hurry", "vi": "Khách vội" }, "skin": "#c68e64", "hair": "#1d1a1a", "hairStyle": "short", "eyes": "#3a2618", "outfit": "#2f3e5c", "accessory": "tie" },
+  "dana":  { "name": "Dana",  "role": { "en": "Unhappy customer", "vi": "Khách phàn nàn" }, "skin": "#f3d2bd", "hair": "#4a2f25", "hairStyle": "bob", "eyes": "#5b4636", "outfit": "#b5523b", "accessory": "none" },
+  "gord":  { "name": "Gord",  "role": { "en": "Chatty regular", "vi": "Khách hay trò chuyện" }, "skin": "#efc7a6", "hair": "#a5552d", "hairStyle": "short", "eyes": "#4a6b8a", "outfit": "#c0392b", "accessory": "beanie" },
+  "priya": { "name": "Priya", "role": { "en": "Cashier", "vi": "Thu ngân" }, "skin": "#b77b55", "hair": "#18110f", "hairStyle": "bun", "eyes": "#3a2618", "outfit": "#2a7a8c", "accessory": "none" },
+  "leo":   { "name": "Leo",   "role": { "en": "Counter staff", "vi": "Nhân viên quầy" }, "skin": "#e9b98f", "hair": "#3b2a1e", "hairStyle": "short", "eyes": "#4b3322", "outfit": "#d35400", "accessory": "cap" },
+  "marc":  { "name": "Marc",  "role": { "en": "Bus driver", "vi": "Tài xế xe buýt" }, "skin": "#8d5a3b", "hair": "#141010", "hairStyle": "short", "eyes": "#2c1c12", "outfit": "#1f4e8c", "accessory": "cap", "beard": true },
+  "drwong":{ "name": "Dr. Wong", "role": { "en": "Doctor", "vi": "Bác sĩ" }, "skin": "#f5d6b8", "hair": "#222", "hairStyle": "bob", "eyes": "#3a2618", "outfit": "#f4f6f8", "accessory": "stethoscope" },
+  "tremblay": { "name": "Mr. Tremblay", "role": { "en": "Landlord", "vi": "Chủ nhà" }, "skin": "#f0c8a8", "hair": "#6b6b6b", "hairStyle": "short", "eyes": "#4d6a52", "outfit": "#6d4c41", "accessory": "scarf", "beard": true }
+ }
+}

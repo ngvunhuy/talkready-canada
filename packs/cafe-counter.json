@@ -483,7 +483,8 @@
     "speaker": "you",
     "phrase": "33"
    }
-  ]
+  ],
+  "character": "ben"
  },
  "chunks": [
   "2",
@@ -515,7 +516,8 @@
      ],
      "hint": {
       "vi": "Chào khách, hỏi họ muốn gọi gì"
-     }
+     },
+     "mood": "greeting"
     },
     {
      "other": {
@@ -589,9 +591,12 @@
      ],
      "hint": {
       "vi": "Gọi tên khách, nhắc nóng, chào tạm biệt"
-     }
+     },
+     "mood": "happy"
     }
-   ]
+   ],
+   "character": "ben",
+   "mood": "greeting"
   },
   {
    "id": "customizer",
@@ -675,9 +680,12 @@
      ],
      "hint": {
       "vi": "Nói giá tiền: $6.25"
-     }
+     },
+     "mood": "happy"
     }
-   ]
+   ],
+   "character": "chloe",
+   "mood": "listening"
   },
   {
    "id": "rush",
@@ -761,9 +769,12 @@
      ],
      "hint": {
       "vi": "Xin lỗi vì để chờ"
-     }
+     },
+     "mood": "happy"
     }
-   ]
+   ],
+   "character": "raj",
+   "mood": "rush"
   },
   {
    "id": "complaint",
@@ -823,7 +834,8 @@
      ],
      "hint": {
       "vi": "Nói chỉ một chút thôi"
-     }
+     },
+     "mood": "rush"
     },
     {
      "other": {
@@ -836,9 +848,12 @@
      ],
      "hint": {
       "vi": "Xin lỗi vì để chờ, chào tạm biệt"
-     }
+     },
+     "mood": "happy"
     }
-   ]
+   ],
+   "character": "dana",
+   "mood": "sorry"
   },
   {
    "id": "smalltalk",
@@ -862,7 +877,8 @@
      ],
      "hint": {
       "vi": "Nói hôm nay đông khách"
-     }
+     },
+     "mood": "greeting"
     },
     {
      "other": {
@@ -922,9 +938,12 @@
      ],
      "hint": {
       "vi": "Hẹn gặp lại ngày mai"
-     }
+     },
+     "mood": "happy"
     }
-   ]
+   ],
+   "character": "gord",
+   "mood": "happy"
   }
  ],
  "sos": {

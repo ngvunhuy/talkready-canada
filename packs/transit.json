@@ -179,7 +179,8 @@
     "speaker": "you",
     "phrase": "t5"
    }
-  ]
+  ],
+  "character": "marc"
  },
  "chunks": [
   "t1",
@@ -210,7 +211,8 @@
      ],
      "hint": {
       "vi": "Hỏi xe có vào trung tâm không"
-     }
+     },
+     "mood": "greeting"
     },
     {
      "other": {
@@ -260,7 +262,9 @@
       "vi": "Cảm ơn"
      }
     }
-   ]
+   ],
+   "character": "marc",
+   "mood": "listening"
   }
  ],
  "sos": {

@@ -222,7 +222,8 @@
     "speaker": "you",
     "phrase": "d8"
    }
-  ]
+  ],
+  "character": "drwong"
  },
  "chunks": [
   "d2",
@@ -253,7 +254,8 @@
      ],
      "hint": {
       "vi": "Hỏi gặp bác sĩ hôm nay"
-     }
+     },
+     "mood": "greeting"
     },
     {
      "other": {
@@ -304,7 +306,9 @@
       "vi": "Cảm ơn bác sĩ"
      }
     }
-   ]
+   ],
+   "character": "drwong",
+   "mood": "listening"
   }
  ],
  "sos": {

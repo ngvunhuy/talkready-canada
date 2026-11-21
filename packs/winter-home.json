@@ -204,7 +204,8 @@
     "speaker": "you",
     "phrase": "w7"
    }
-  ]
+  ],
+  "character": "tremblay"
  },
  "chunks": [
   "w1",
@@ -235,7 +236,8 @@
      ],
      "hint": {
       "vi": "Nói bạn ở căn hộ 4B"
-     }
+     },
+     "mood": "greeting"
     },
     {
      "other": {
@@ -285,7 +287,9 @@
       "vi": "Cảm ơn"
      }
     }
-   ]
+   ],
+   "character": "tremblay",
+   "mood": "listening"
   }
  ],
  "sos": {

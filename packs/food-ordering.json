@@ -197,7 +197,8 @@
     "speaker": "you",
     "phrase": "f6"
    }
-  ]
+  ],
+  "character": "leo"
  },
  "chunks": [
   "f1",
@@ -228,7 +229,8 @@
      ],
      "hint": {
       "vi": "Gọi phần số ba"
-     }
+     },
+     "mood": "greeting"
     },
     {
      "other": {
@@ -278,7 +280,9 @@
       "vi": "Cảm ơn"
      }
     }
-   ]
+   ],
+   "character": "leo",
+   "mood": "listening"
   }
  ],
  "sos": {
