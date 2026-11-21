@@ -1,0 +1,403 @@
+{
+ "schemaVersion": 1,
+ "id": "cafe-09-cash",
+ "version": 1,
+ "status": "complete",
+ "icon": "💵",
+ "title": {
+  "en": "Café 9 · Paying by cash",
+  "vi": "Cà phê 9 · Trả bằng tiền mặt"
+ },
+ "canDo": {
+  "en": "I can take cash, name Canadian coins and bills, and give change.",
+  "vi": "Tôi có thể nhận tiền mặt, gọi tên tiền xu và tiền giấy Canada, và thối tiền."
+ },
+ "roles": {
+  "you": {
+   "en": "Barista",
+   "vi": "Nhân viên pha chế"
+  },
+  "other": {
+   "en": "Customer",
+   "vi": "Khách"
+  }
+ },
+ "phrases": [
+  {
+   "id": "1",
+   "n": 1,
+   "en": "That's five dollars, please.",
+   "vi": "Của bạn hết 5 đô ạ.",
+   "keywords": [
+    [
+     "five",
+     "5"
+    ],
+    "dollars"
+   ]
+  },
+  {
+   "id": "2",
+   "n": 2,
+   "en": "Out of ten?",
+   "vi": "Bạn đưa 10 đô phải không ạ?",
+   "keywords": [
+    "out",
+    [
+     "ten",
+     "10"
+    ]
+   ]
+  },
+  {
+   "id": "3",
+   "n": 3,
+   "en": "Here is your change.",
+   "vi": "Tiền thối lại của bạn đây ạ.",
+   "keywords": [
+    "here",
+    "change"
+   ]
+  },
+  {
+   "id": "4",
+   "n": 4,
+   "en": "Five dollars back.",
+   "vi": "Thối lại 5 đô ạ.",
+   "keywords": [
+    [
+     "five",
+     "5"
+    ],
+    "back"
+   ]
+  },
+  {
+   "id": "5",
+   "n": 5,
+   "en": "A loonie is one dollar.",
+   "vi": "Đồng “loonie” là 1 đô.",
+   "keywords": [
+    "loonie",
+    [
+     "one",
+     "1"
+    ],
+    "dollar"
+   ]
+  },
+  {
+   "id": "6",
+   "n": 6,
+   "en": "A toonie is two dollars.",
+   "vi": "Đồng “toonie” là 2 đô.",
+   "keywords": [
+    "toonie",
+    [
+     "two",
+     "2"
+    ],
+    "dollars"
+   ]
+  },
+  {
+   "id": "7",
+   "n": 7,
+   "en": "Do you have a quarter?",
+   "vi": "Bạn có đồng 25 xu không ạ?",
+   "keywords": [
+    "have",
+    "quarter"
+   ]
+  },
+  {
+   "id": "8",
+   "n": 8,
+   "en": "Here is a five-dollar bill.",
+   "vi": "Đây là tờ 5 đô.",
+   "keywords": [
+    [
+     "five",
+     "5"
+    ],
+    "bill"
+   ]
+  },
+  {
+   "id": "9",
+   "n": 9,
+   "en": "Sorry, I don't have change for a hundred.",
+   "vi": "Xin lỗi, tôi không có tiền lẻ để thối tờ 100 đô.",
+   "keywords": [
+    "change",
+    [
+     "hundred",
+     "100"
+    ]
+   ]
+  },
+  {
+   "id": "10",
+   "n": 10,
+   "en": "Here is your receipt.",
+   "vi": "Hóa đơn của bạn đây ạ.",
+   "keywords": [
+    "receipt"
+   ]
+  },
+  {
+   "id": "11",
+   "n": 11,
+   "en": "That's four seventy-five.",
+   "vi": "Của bạn hết 4 đô 75 ạ.",
+   "keywords": [
+    [
+     "four",
+     "4"
+    ],
+    [
+     "seventy-five",
+     "seventy",
+     "75",
+     "4.75"
+    ]
+   ]
+  },
+  {
+   "id": "12",
+   "n": 12,
+   "en": "Have a nice day!",
+   "vi": "Chúc bạn một ngày tốt lành!",
+   "keywords": [
+    "nice",
+    "day"
+   ]
+  },
+  {
+   "id": "13",
+   "n": 13,
+   "en": "Sorry, how much did you give me?",
+   "vi": "Xin lỗi, bạn đưa tôi bao nhiêu ạ?",
+   "keywords": [
+    "much",
+    "give"
+   ]
+  },
+  {
+   "id": "14",
+   "n": 14,
+   "en": "Let me count it again.",
+   "vi": "Để tôi đếm lại.",
+   "keywords": [
+    "count",
+    "again"
+   ]
+  },
+  {
+   "id": "15",
+   "n": 15,
+   "en": "One moment, I will call my manager.",
+   "vi": "Chờ một chút, tôi gọi quản lý.",
+   "keywords": [
+    "moment",
+    "manager"
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "en": "Coins: nickel 5¢, dime 10¢, quarter 25¢, loonie $1, toonie $2. Canada has no pennies.",
+   "vi": "Tiền xu: nickel 5 xu, dime 10 xu, quarter 25 xu, loonie 1 đô, toonie 2 đô. Canada không còn đồng 1 xu."
+  },
+  {
+   "en": "Cash totals are rounded to 5 cents: $4.97 becomes $4.95.",
+   "vi": "Trả tiền mặt thì tổng tiền được làm tròn đến 5 xu: $4.97 thành $4.95."
+  }
+ ],
+ "dialogue": {
+  "title": {
+   "en": "Cash at the counter",
+   "vi": "Trả tiền mặt ở quầy"
+  },
+  "lines": [
+   {
+    "speaker": "other",
+    "en": "A small coffee and a muffin, please.",
+    "vi": "Cho tôi một ly cà phê nhỏ và một bánh muffin."
+   },
+   {
+    "speaker": "you",
+    "phrase": "1"
+   },
+   {
+    "speaker": "other",
+    "en": "Cash. Here you go.",
+    "vi": "Tiền mặt. Đây ạ."
+   },
+   {
+    "speaker": "you",
+    "phrase": "2"
+   },
+   {
+    "speaker": "other",
+    "en": "Yes.",
+    "vi": "Đúng."
+   },
+   {
+    "speaker": "you",
+    "phrase": "3"
+   },
+   {
+    "speaker": "other",
+    "en": "Thanks!",
+    "vi": "Cảm ơn!"
+   },
+   {
+    "speaker": "you",
+    "phrase": "4"
+   },
+   {
+    "speaker": "other",
+    "en": "Oh, what is a toonie?",
+    "vi": "À, “toonie” là gì vậy?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "6"
+   },
+   {
+    "speaker": "other",
+    "en": "Cool!",
+    "vi": "Hay quá!"
+   },
+   {
+    "speaker": "you",
+    "phrase": "12"
+   }
+  ],
+  "character": "omar"
+ },
+ "chunks": [
+  "1",
+  "2",
+  "3",
+  "5",
+  "6"
+ ],
+ "roleplays": [
+  {
+   "id": "cash",
+   "icon": "💵",
+   "title": {
+    "en": "Cash customer",
+    "vi": "Khách trả tiền mặt"
+   },
+   "goal": {
+    "en": "Take cash, give the right change and explain Canadian coins.",
+    "vi": "Nhận tiền mặt, thối đúng tiền và giải thích tiền xu Canada."
+   },
+   "turns": [
+    {
+     "other": {
+      "en": "Hi! One hot chocolate, please. How much?",
+      "vi": "Chào! Cho tôi một ly sô-cô-la nóng. Bao nhiêu tiền?"
+     },
+     "you": [
+      "1"
+     ],
+     "hint": {
+      "vi": "Nói giá: 5 đô"
+     },
+     "mood": "greeting"
+    },
+    {
+     "other": {
+      "en": "I'll pay cash. Here is a ten.",
+      "vi": "Tôi trả tiền mặt. Đây là tờ 10 đô."
+     },
+     "you": [
+      "2"
+     ],
+     "hint": {
+      "vi": "Hỏi lại: đưa 10 đô phải không"
+     }
+    },
+    {
+     "other": {
+      "en": "Yes, ten.",
+      "vi": "Đúng, 10 đô."
+     },
+     "you": [
+      "3",
+      "4"
+     ],
+     "hint": {
+      "vi": "Đưa tiền thối: 5 đô"
+     }
+    },
+    {
+     "other": {
+      "en": "Thanks! Oh, what is this big coin?",
+      "vi": "Cảm ơn! Ồ, đồng xu to này là gì vậy?"
+     },
+     "you": [
+      "6"
+     ],
+     "hint": {
+      "vi": "Đồng toonie là 2 đô"
+     }
+    },
+    {
+     "other": {
+      "en": "And this one with a bird?",
+      "vi": "Còn đồng có hình con chim này?"
+     },
+     "you": [
+      "5"
+     ],
+     "hint": {
+      "vi": "Đồng loonie là 1 đô"
+     }
+    },
+    {
+     "other": {
+      "en": "Cool! Can I have my receipt?",
+      "vi": "Hay quá! Cho tôi xin hóa đơn được không?"
+     },
+     "you": [
+      "10"
+     ],
+     "hint": {
+      "vi": "Đưa hóa đơn"
+     }
+    },
+    {
+     "other": {
+      "en": "Thanks. Bye!",
+      "vi": "Cảm ơn. Tạm biệt!"
+     },
+     "you": [
+      "12"
+     ],
+     "hint": {
+      "vi": "Chúc một ngày tốt lành"
+     },
+     "mood": "happy"
+    }
+   ],
+   "character": "omar",
+   "mood": "listening"
+  }
+ ],
+ "sos": {
+  "title": {
+   "en": "When the money is confusing",
+   "vi": "Khi bạn bị rối về tiền"
+  },
+  "phrases": [
+   "13",
+   "14",
+   "15"
+  ]
+ }
+}
