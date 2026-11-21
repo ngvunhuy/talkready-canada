@@ -1,6 +1,6 @@
 import { state } from "../storage.js";
 import * as srs from "../srs.js";
-import { todayRecord, goalProgress, dayStatus } from "../retention.js";
+import { todayRecord, goalProgress, dayStatus, toMinutes } from "../retention.js";
 import { loadAllPacks } from "../content-loader.js";
 import { packProgress } from "../engine/lesson-engine.js";
 import { today, addDays, parseKey } from "../date.js";
@@ -42,7 +42,7 @@ export function packPercent(p) {
 export async function renderHome(root, go) {
   const packs = await loadAllPacks();
   const rec = todayRecord();
-  const mins = Math.floor(rec.sec / 60);
+  const mins = toMinutes(rec.sec);
   const goal = state.settings.goalMin;
   const due = srs.dueCount();
   const next = nextPack(packs);
