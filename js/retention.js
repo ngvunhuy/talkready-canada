@@ -20,6 +20,7 @@ export function goalProgress() {
 
 // Called on app start: spend freezes on missed days, or reset the streak.
 export function reconcileStreak() {
+  if (repairStreak()) save();
   const s = state.streak;
   if (!s.last) return;
   const missed = daysBetween(s.last, today()) - 1;
@@ -36,16 +37,33 @@ export function reconcileStreak() {
   save();
 }
 
-// Marks today as an active streak day. Any finished lesson or review counts, as does meeting the goal.
-function completeDay() {
+const isActiveDay = r => !!r && (r.goalMet || r.active || r.lessons > 0 || r.reviews > 0);
+
+// Brings the streak up to date with the saved day records. Also repairs progress saved
+// by older builds, where a finished lesson or review did not count as an active day.
+export function repairStreak() {
   const s = state.streak;
   const t = today();
-  todayRecord().active = true;
-  if (s.last === t) return;
-  s.count = s.last === addDays(t, -1) ? s.count + 1 : 1;
-  s.last = t;
+  const end = [t, addDays(t, -1)].find(k => isActiveDay(state.days[k]));
+  if (!end || (s.last && s.last >= end)) return false;
+  let add = 0, joined = false, k = end;
+  for (let i = 0; i < 1000; i++, k = addDays(k, -1)) {
+    if (k === s.last) { joined = true; break; }
+    if (isActiveDay(state.days[k])) { state.days[k].active = true; add++; }
+    else if (!s.frozen.includes(k)) break;
+  }
+  const base = joined ? s.count : 0;
+  for (let c = base + 1; c <= base + add; c++) if (c % FREEZE_EVERY === 0 && s.freezes < MAX_FREEZES) s.freezes++;
+  s.count = base + add;
+  s.last = end;
   s.best = Math.max(s.best, s.count);
-  if (s.count % FREEZE_EVERY === 0 && s.freezes < MAX_FREEZES) s.freezes++;
+  return true;
+}
+
+// Marks today as an active streak day. Any finished lesson or review counts, as does meeting the goal.
+function completeDay() {
+  todayRecord().active = true;
+  repairStreak();
 }
 
 export function addPracticeSeconds(n) {
@@ -79,7 +97,7 @@ export function totalPracticeSeconds() {
 
 export function dayStatus(key) {
   const r = state.days[key];
-  if (r && (r.goalMet || r.active)) return "done";
+  if (isActiveDay(r)) return "done";
   if (state.streak.frozen.includes(key)) return "frozen";
   if (r && r.sec > 0) return "partial";
   return "none";
