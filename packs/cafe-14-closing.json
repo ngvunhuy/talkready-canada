@@ -1,0 +1,383 @@
+{
+ "schemaVersion": 1,
+ "id": "cafe-14-closing",
+ "version": 1,
+ "status": "complete",
+ "icon": "🌙",
+ "title": {
+  "en": "Café 14 · Opening and closing",
+  "vi": "Cà phê 14 · Mở cửa và đóng cửa"
+ },
+ "canDo": {
+  "en": "I can tell customers when we open and close, give last call, and say “Have a good night!”",
+  "vi": "Tôi có thể nói cho khách biết giờ mở và đóng cửa, báo gọi món lần cuối và nói “Chúc buổi tối vui vẻ!”"
+ },
+ "roles": {
+  "you": {
+   "en": "Barista",
+   "vi": "Nhân viên pha chế"
+  },
+  "other": {
+   "en": "Customer",
+   "vi": "Khách"
+  }
+ },
+ "phrases": [
+  {
+   "id": "1",
+   "n": 1,
+   "en": "Good morning! We're open.",
+   "vi": "Chào buổi sáng! Quán mở cửa rồi ạ.",
+   "keywords": [
+    "morning",
+    "open"
+   ]
+  },
+  {
+   "id": "2",
+   "n": 2,
+   "en": "We open at seven.",
+   "vi": "Chúng tôi mở cửa lúc 7 giờ.",
+   "keywords": [
+    "open",
+    [
+     "seven",
+     "7"
+    ]
+   ]
+  },
+  {
+   "id": "3",
+   "n": 3,
+   "en": "We are about to close.",
+   "vi": "Chúng tôi sắp đóng cửa rồi ạ.",
+   "keywords": [
+    "about",
+    "close"
+   ]
+  },
+  {
+   "id": "4",
+   "n": 4,
+   "en": "Last call! Anything else?",
+   "vi": "Gọi món lần cuối! Còn gì nữa không ạ?",
+   "keywords": [
+    "last",
+    "call"
+   ]
+  },
+  {
+   "id": "5",
+   "n": 5,
+   "en": "We close in ten minutes.",
+   "vi": "Mười phút nữa chúng tôi đóng cửa.",
+   "keywords": [
+    "close",
+    [
+     "ten",
+     "10"
+    ],
+    "minutes"
+   ]
+  },
+  {
+   "id": "6",
+   "n": 6,
+   "en": "Sorry, the coffee machine is off.",
+   "vi": "Xin lỗi, máy pha cà phê đã tắt rồi.",
+   "keywords": [
+    "machine",
+    "off"
+   ]
+  },
+  {
+   "id": "7",
+   "n": 7,
+   "en": "We can make tea or a cold drink.",
+   "vi": "Chúng tôi có thể làm trà hoặc đồ uống lạnh.",
+   "keywords": [
+    "tea",
+    "cold",
+    "drink"
+   ]
+  },
+  {
+   "id": "8",
+   "n": 8,
+   "en": "Sorry, we are closed now.",
+   "vi": "Xin lỗi, giờ chúng tôi đóng cửa rồi.",
+   "keywords": [
+    "closed",
+    "now"
+   ]
+  },
+  {
+   "id": "9",
+   "n": 9,
+   "en": "Let me unlock the door for you.",
+   "vi": "Để tôi mở khóa cửa cho bạn.",
+   "keywords": [
+    "unlock",
+    "door"
+   ]
+  },
+  {
+   "id": "10",
+   "n": 10,
+   "en": "We open again at seven tomorrow.",
+   "vi": "Ngày mai 7 giờ chúng tôi mở cửa lại.",
+   "keywords": [
+    "open",
+    "tomorrow"
+   ]
+  },
+  {
+   "id": "11",
+   "n": 11,
+   "en": "Have a good night!",
+   "vi": "Chúc bạn buổi tối vui vẻ!",
+   "keywords": [
+    "good",
+    "night"
+   ]
+  },
+  {
+   "id": "12",
+   "n": 12,
+   "en": "Thanks for coming!",
+   "vi": "Cảm ơn bạn đã ghé!",
+   "keywords": [
+    "thanks",
+    "coming"
+   ]
+  },
+  {
+   "id": "13",
+   "n": 13,
+   "en": "Let me ask my manager.",
+   "vi": "Để tôi hỏi quản lý.",
+   "keywords": [
+    "ask",
+    "manager"
+   ]
+  },
+  {
+   "id": "14",
+   "n": 14,
+   "en": "Can you wait one moment, please?",
+   "vi": "Bạn chờ một chút được không ạ?",
+   "keywords": [
+    "wait",
+    "moment"
+   ]
+  },
+  {
+   "id": "15",
+   "n": 15,
+   "en": "Sorry, I can only make tea now.",
+   "vi": "Xin lỗi, giờ tôi chỉ pha được trà thôi.",
+   "keywords": [
+    "only",
+    "tea"
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "en": "“Last call” means this is the last chance to order today.",
+   "vi": "“Last call” nghĩa là cơ hội cuối cùng để gọi món hôm nay."
+  },
+  {
+   "en": "Be friendly but clear at closing time. “Have a good night!” ends on a warm note.",
+   "vi": "Lúc đóng cửa hãy thân thiện nhưng rõ ràng. Câu “Have a good night!” kết thúc thật ấm áp."
+  }
+ ],
+ "dialogue": {
+  "title": {
+   "en": "Just before closing",
+   "vi": "Ngay trước giờ đóng cửa"
+  },
+  "lines": [
+   {
+    "speaker": "other",
+    "en": "Hi! Are you still open?",
+    "vi": "Chào! Quán còn mở không?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "3"
+   },
+   {
+    "speaker": "other",
+    "en": "Oh! How long?",
+    "vi": "Ồ! Còn bao lâu?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "5"
+   },
+   {
+    "speaker": "other",
+    "en": "Can I get a small coffee?",
+    "vi": "Cho tôi một ly cà phê nhỏ được không?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "6"
+   },
+   {
+    "speaker": "other",
+    "en": "Oh. Tea is okay, then.",
+    "vi": "Ồ. Vậy trà cũng được."
+   },
+   {
+    "speaker": "you",
+    "phrase": "4"
+   },
+   {
+    "speaker": "other",
+    "en": "No, that's all. When do you open tomorrow?",
+    "vi": "Không, vậy thôi. Mai mấy giờ quán mở?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "10"
+   },
+   {
+    "speaker": "other",
+    "en": "Great. Thanks!",
+    "vi": "Tuyệt. Cảm ơn!"
+   },
+   {
+    "speaker": "you",
+    "phrase": "11"
+   }
+  ],
+  "character": "nora"
+ },
+ "chunks": [
+  "3",
+  "4",
+  "5",
+  "10",
+  "11"
+ ],
+ "roleplays": [
+  {
+   "id": "closing",
+   "icon": "🌙",
+   "title": {
+    "en": "Closing time",
+    "vi": "Giờ đóng cửa"
+   },
+   "goal": {
+    "en": "Serve a late customer politely, give last call and close for the night.",
+    "vi": "Phục vụ khách đến muộn một cách lịch sự, báo gọi món lần cuối và đóng cửa."
+   },
+   "turns": [
+    {
+     "other": {
+      "en": "Hi! Sorry, are you still open?",
+      "vi": "Chào! Xin lỗi, quán còn mở không?"
+     },
+     "you": [
+      "3",
+      "5"
+     ],
+     "hint": {
+      "vi": "Sắp đóng cửa, còn 10 phút nữa"
+     },
+     "mood": "rush"
+    },
+    {
+     "other": {
+      "en": "Phew! A large latte, please.",
+      "vi": "Phù! Cho tôi một ly latte lớn."
+     },
+     "you": [
+      "6"
+     ],
+     "hint": {
+      "vi": "Xin lỗi, máy pha cà phê đã tắt"
+     }
+    },
+    {
+     "other": {
+      "en": "Oh no. What can I get?",
+      "vi": "Ôi không. Vậy tôi gọi được gì?"
+     },
+     "you": [
+      "7"
+     ],
+     "hint": {
+      "vi": "Mời trà hoặc đồ uống lạnh"
+     },
+     "mood": "sorry"
+    },
+    {
+     "other": {
+      "en": "A mint tea, then.",
+      "vi": "Vậy cho tôi trà bạc hà."
+     },
+     "you": [
+      "4"
+     ],
+     "hint": {
+      "vi": "Gọi món lần cuối, hỏi còn gì nữa không"
+     }
+    },
+    {
+     "other": {
+      "en": "No, that's all. Can I stay and drink it here?",
+      "vi": "Không, vậy thôi. Tôi ngồi đây uống được không?"
+     },
+     "you": [
+      "8"
+     ],
+     "hint": {
+      "vi": "Xin lỗi, giờ đã đóng cửa rồi"
+     }
+    },
+    {
+     "other": {
+      "en": "Okay, no problem. Do you open early tomorrow?",
+      "vi": "Được, không sao. Mai quán có mở sớm không?"
+     },
+     "you": [
+      "10"
+     ],
+     "hint": {
+      "vi": "Mở lại lúc 7 giờ sáng mai"
+     }
+    },
+    {
+     "other": {
+      "en": "Great! Thanks, bye!",
+      "vi": "Tuyệt! Cảm ơn, tạm biệt!"
+     },
+     "you": [
+      "9",
+      "11"
+     ],
+     "hint": {
+      "vi": "Mở khóa cửa, chúc buổi tối vui vẻ"
+     },
+     "mood": "happy"
+    }
+   ],
+   "character": "nora",
+   "mood": "listening"
+  }
+ ],
+ "sos": {
+  "title": {
+   "en": "When it's closing time",
+   "vi": "Khi đến giờ đóng cửa"
+  },
+  "phrases": [
+   "13",
+   "14",
+   "15"
+  ]
+ }
+}
