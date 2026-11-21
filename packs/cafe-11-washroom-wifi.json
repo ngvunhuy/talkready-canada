@@ -1,0 +1,362 @@
+{
+ "schemaVersion": 1,
+ "id": "cafe-11-washroom-wifi",
+ "version": 1,
+ "status": "complete",
+ "icon": "📶",
+ "title": {
+  "en": "Café 11 · Washroom and Wi-Fi",
+  "vi": "Cà phê 11 · Nhà vệ sinh và Wi-Fi"
+ },
+ "canDo": {
+  "en": "I can answer questions about the washroom, the Wi-Fi password and the door code.",
+  "vi": "Tôi có thể trả lời câu hỏi về nhà vệ sinh, mật khẩu Wi-Fi và mã cửa."
+ },
+ "roles": {
+  "you": {
+   "en": "Barista",
+   "vi": "Nhân viên pha chế"
+  },
+  "other": {
+   "en": "Customer",
+   "vi": "Khách"
+  }
+ },
+ "phrases": [
+  {
+   "id": "1",
+   "n": 1,
+   "en": "The washroom is at the back, on the left.",
+   "vi": "Nhà vệ sinh ở phía sau, bên trái.",
+   "keywords": [
+    "washroom",
+    "back",
+    "left"
+   ]
+  },
+  {
+   "id": "2",
+   "n": 2,
+   "en": "The Wi-Fi password is on the receipt.",
+   "vi": "Mật khẩu Wi-Fi có trên hóa đơn.",
+   "keywords": [
+    "password",
+    "receipt"
+   ]
+  },
+  {
+   "id": "3",
+   "n": 3,
+   "en": "The door code is four, two, one, seven.",
+   "vi": "Mã cửa là 4, 2, 1, 7.",
+   "keywords": [
+    "door",
+    "code"
+   ]
+  },
+  {
+   "id": "4",
+   "n": 4,
+   "en": "The password is on the sign.",
+   "vi": "Mật khẩu có trên tấm biển.",
+   "keywords": [
+    "password",
+    "sign"
+   ]
+  },
+  {
+   "id": "5",
+   "n": 5,
+   "en": "It is for customers only.",
+   "vi": "Chỉ dành cho khách hàng thôi ạ.",
+   "keywords": [
+    "customers",
+    "only"
+   ]
+  },
+  {
+   "id": "6",
+   "n": 6,
+   "en": "Sorry, the washroom is out of order.",
+   "vi": "Xin lỗi, nhà vệ sinh đang bị hỏng.",
+   "keywords": [
+    "washroom",
+    "out",
+    "order"
+   ]
+  },
+  {
+   "id": "7",
+   "n": 7,
+   "en": "Here is the key.",
+   "vi": "Chìa khóa đây ạ.",
+   "keywords": [
+    "key"
+   ]
+  },
+  {
+   "id": "8",
+   "n": 8,
+   "en": "The network name is Maple Café.",
+   "vi": "Tên mạng là Maple Café.",
+   "keywords": [
+    "network",
+    "maple"
+   ]
+  },
+  {
+   "id": "9",
+   "n": 9,
+   "en": "Someone is in there. Please wait a minute.",
+   "vi": "Có người ở trong. Bạn chờ một chút nhé.",
+   "keywords": [
+    "someone",
+    "wait"
+   ]
+  },
+  {
+   "id": "10",
+   "n": 10,
+   "en": "Yes, of course.",
+   "vi": "Vâng, tất nhiên rồi.",
+   "keywords": [
+    "course"
+   ]
+  },
+  {
+   "id": "11",
+   "n": 11,
+   "en": "You're welcome!",
+   "vi": "Không có chi ạ!",
+   "keywords": [
+    "welcome"
+   ]
+  },
+  {
+   "id": "12",
+   "n": 12,
+   "en": "Sorry, the washroom?",
+   "vi": "Xin lỗi, nhà vệ sinh phải không ạ?",
+   "keywords": [
+    "washroom"
+   ]
+  },
+  {
+   "id": "13",
+   "n": 13,
+   "en": "I will write it down for you.",
+   "vi": "Tôi sẽ viết ra cho bạn.",
+   "keywords": [
+    "write",
+    "down"
+   ]
+  },
+  {
+   "id": "14",
+   "n": 14,
+   "en": "It's over there.",
+   "vi": "Ở đằng kia ạ.",
+   "keywords": [
+    "over",
+    "there"
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "en": "In Canada say “washroom”. “Toilet” sounds too direct.",
+   "vi": "Ở Canada nói “washroom” (nhà vệ sinh). Nói “toilet” nghe hơi thô."
+  },
+  {
+   "en": "“Out of order” means broken, not working.",
+   "vi": "“Out of order” nghĩa là bị hỏng, không dùng được."
+  }
+ ],
+ "dialogue": {
+  "title": {
+   "en": "Where is the washroom?",
+   "vi": "Nhà vệ sinh ở đâu?"
+  },
+  "lines": [
+   {
+    "speaker": "other",
+    "en": "Excuse me, where is the washroom?",
+    "vi": "Xin lỗi, nhà vệ sinh ở đâu?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "1"
+   },
+   {
+    "speaker": "other",
+    "en": "Is it locked?",
+    "vi": "Có khóa không?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "3"
+   },
+   {
+    "speaker": "other",
+    "en": "Thanks! And do you have Wi-Fi?",
+    "vi": "Cảm ơn! Ở đây có Wi-Fi không?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "10"
+   },
+   {
+    "speaker": "other",
+    "en": "What's the network?",
+    "vi": "Tên mạng là gì?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "8"
+   },
+   {
+    "speaker": "other",
+    "en": "And the password?",
+    "vi": "Còn mật khẩu?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "2"
+   },
+   {
+    "speaker": "other",
+    "en": "Great, thank you.",
+    "vi": "Tuyệt, cảm ơn."
+   },
+   {
+    "speaker": "you",
+    "phrase": "11"
+   }
+  ],
+  "character": "raj"
+ },
+ "chunks": [
+  "1",
+  "2",
+  "3",
+  "5",
+  "7"
+ ],
+ "roleplays": [
+  {
+   "id": "wifi",
+   "icon": "📶",
+   "title": {
+    "en": "Laptop customer",
+    "vi": "Khách mang laptop"
+   },
+   "goal": {
+    "en": "Answer washroom and Wi-Fi questions clearly.",
+    "vi": "Trả lời rõ ràng câu hỏi về nhà vệ sinh và Wi-Fi."
+   },
+   "turns": [
+    {
+     "other": {
+      "en": "Hi! Quick question. Where is the washroom?",
+      "vi": "Chào! Hỏi nhanh. Nhà vệ sinh ở đâu?"
+     },
+     "you": [
+      "1"
+     ],
+     "hint": {
+      "vi": "Ở phía sau, bên trái"
+     },
+     "mood": "rush"
+    },
+    {
+     "other": {
+      "en": "Is there a code?",
+      "vi": "Có mã không?"
+     },
+     "you": [
+      "3"
+     ],
+     "hint": {
+      "vi": "Nói mã cửa: 4-2-1-7"
+     },
+     "mood": "rush"
+    },
+    {
+     "other": {
+      "en": "Thanks! Do you have Wi-Fi here?",
+      "vi": "Cảm ơn! Ở đây có Wi-Fi không?"
+     },
+     "you": [
+      "10"
+     ],
+     "hint": {
+      "vi": "Vâng, tất nhiên"
+     }
+    },
+    {
+     "other": {
+      "en": "What's the network?",
+      "vi": "Tên mạng là gì?"
+     },
+     "you": [
+      "8"
+     ],
+     "hint": {
+      "vi": "Tên mạng: Maple Café"
+     }
+    },
+    {
+     "other": {
+      "en": "And the password?",
+      "vi": "Còn mật khẩu?"
+     },
+     "you": [
+      "2"
+     ],
+     "hint": {
+      "vi": "Mật khẩu có trên hóa đơn"
+     }
+    },
+    {
+     "other": {
+      "en": "Oh no, I lost my receipt…",
+      "vi": "Ôi, tôi làm mất hóa đơn rồi…"
+     },
+     "you": [
+      "4"
+     ],
+     "hint": {
+      "vi": "Mật khẩu có trên tấm biển"
+     },
+     "mood": "sorry"
+    },
+    {
+     "other": {
+      "en": "Oh, I see it. Thanks a lot!",
+      "vi": "À, tôi thấy rồi. Cảm ơn nhiều!"
+     },
+     "you": [
+      "11"
+     ],
+     "hint": {
+      "vi": "Không có chi"
+     },
+     "mood": "happy"
+    }
+   ],
+   "character": "raj",
+   "mood": "listening"
+  }
+ ],
+ "sos": {
+  "title": {
+   "en": "When you can't explain the way",
+   "vi": "Khi bạn không giải thích được đường đi"
+  },
+  "phrases": [
+   "12",
+   "13",
+   "14"
+  ]
+ }
+}

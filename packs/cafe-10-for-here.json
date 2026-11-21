@@ -1,0 +1,365 @@
+{
+ "schemaVersion": 1,
+ "id": "cafe-10-for-here",
+ "version": 1,
+ "status": "complete",
+ "icon": "🍽️",
+ "title": {
+  "en": "Café 10 · For here",
+  "vi": "Cà phê 10 · Dùng tại quán"
+ },
+ "canDo": {
+  "en": "I can serve a customer who stays: give a tray and a table number, and bring the order.",
+  "vi": "Tôi có thể phục vụ khách ngồi lại: đưa khay, số bàn và mang đồ ra bàn."
+ },
+ "roles": {
+  "you": {
+   "en": "Barista",
+   "vi": "Nhân viên pha chế"
+  },
+  "other": {
+   "en": "Customer",
+   "vi": "Khách"
+  }
+ },
+ "phrases": [
+  {
+   "id": "1",
+   "n": 1,
+   "en": "For here or to go?",
+   "vi": "Dùng tại đây hay mang đi ạ?",
+   "keywords": [
+    "here",
+    "go"
+   ]
+  },
+  {
+   "id": "2",
+   "n": 2,
+   "en": "Here is your table number.",
+   "vi": "Số bàn của bạn đây ạ.",
+   "keywords": [
+    "table",
+    "number"
+   ]
+  },
+  {
+   "id": "3",
+   "n": 3,
+   "en": "Please put it on your table.",
+   "vi": "Bạn đặt nó lên bàn nhé.",
+   "keywords": [
+    "put",
+    "table"
+   ]
+  },
+  {
+   "id": "4",
+   "n": 4,
+   "en": "I will bring it to your table.",
+   "vi": "Tôi sẽ mang ra bàn cho bạn.",
+   "keywords": [
+    "bring",
+    "table"
+   ]
+  },
+  {
+   "id": "5",
+   "n": 5,
+   "en": "Here is a tray.",
+   "vi": "Khay của bạn đây ạ.",
+   "keywords": [
+    "tray"
+   ]
+  },
+  {
+   "id": "6",
+   "n": 6,
+   "en": "Table number seven?",
+   "vi": "Bàn số 7 phải không ạ?",
+   "keywords": [
+    "table",
+    [
+     "seven",
+     "7"
+    ]
+   ]
+  },
+  {
+   "id": "7",
+   "n": 7,
+   "en": "Here you go. Enjoy!",
+   "vi": "Của bạn đây. Chúc ngon miệng!",
+   "keywords": [
+    "enjoy"
+   ]
+  },
+  {
+   "id": "8",
+   "n": 8,
+   "en": "Would you like a mug or a paper cup?",
+   "vi": "Bạn muốn cốc sứ hay cốc giấy ạ?",
+   "keywords": [
+    "mug",
+    "paper",
+    "cup"
+   ]
+  },
+  {
+   "id": "9",
+   "n": 9,
+   "en": "Please leave the tray here.",
+   "vi": "Bạn để khay ở đây nhé.",
+   "keywords": [
+    "leave",
+    "tray"
+   ]
+  },
+  {
+   "id": "10",
+   "n": 10,
+   "en": "Can I take your plate?",
+   "vi": "Tôi dọn đĩa của bạn được không ạ?",
+   "keywords": [
+    "take",
+    "plate"
+   ]
+  },
+  {
+   "id": "11",
+   "n": 11,
+   "en": "Sorry, which table?",
+   "vi": "Xin lỗi, bàn nào ạ?",
+   "keywords": [
+    "which",
+    "table"
+   ]
+  },
+  {
+   "id": "12",
+   "n": 12,
+   "en": "Can you hold up your number, please?",
+   "vi": "Bạn giơ số bàn lên giúp tôi được không?",
+   "keywords": [
+    "hold",
+    "number"
+   ]
+  },
+  {
+   "id": "13",
+   "n": 13,
+   "en": "Sorry, one more minute.",
+   "vi": "Xin lỗi, thêm một phút nữa ạ.",
+   "keywords": [
+    "more",
+    "minute"
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "en": "In many Canadian cafés you pay first, then sit down.",
+   "vi": "Ở nhiều quán cà phê Canada, khách trả tiền trước rồi mới ngồi."
+  },
+  {
+   "en": "A “mug” is a ceramic cup for drinks you have in the café.",
+   "vi": "“Mug” là cốc sứ, dùng khi khách uống tại quán."
+  }
+ ],
+ "dialogue": {
+  "title": {
+   "en": "Staying for a coffee",
+   "vi": "Ngồi lại uống cà phê"
+  },
+  "lines": [
+   {
+    "speaker": "other",
+    "en": "A latte and a muffin, please.",
+    "vi": "Cho tôi một ly latte và một bánh muffin."
+   },
+   {
+    "speaker": "you",
+    "phrase": "1"
+   },
+   {
+    "speaker": "other",
+    "en": "For here.",
+    "vi": "Dùng tại đây."
+   },
+   {
+    "speaker": "you",
+    "phrase": "8"
+   },
+   {
+    "speaker": "other",
+    "en": "A mug, please.",
+    "vi": "Cốc sứ nhé."
+   },
+   {
+    "speaker": "you",
+    "phrase": "2"
+   },
+   {
+    "speaker": "other",
+    "en": "Thanks. What do I do with it?",
+    "vi": "Cảm ơn. Tôi làm gì với cái này?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "3"
+   },
+   {
+    "speaker": "other",
+    "en": "Okay!",
+    "vi": "Được!"
+   },
+   {
+    "speaker": "you",
+    "phrase": "4"
+   },
+   {
+    "speaker": "other",
+    "en": "Hi! Over here.",
+    "vi": "Chào! Ở đây này."
+   },
+   {
+    "speaker": "you",
+    "phrase": "6"
+   },
+   {
+    "speaker": "other",
+    "en": "Yes, that's me.",
+    "vi": "Vâng, của tôi."
+   },
+   {
+    "speaker": "you",
+    "phrase": "7"
+   }
+  ],
+  "character": "dana"
+ },
+ "chunks": [
+  "1",
+  "2",
+  "4",
+  "6",
+  "7"
+ ],
+ "roleplays": [
+  {
+   "id": "for-here",
+   "icon": "🍽️",
+   "title": {
+    "en": "Staying for a while",
+    "vi": "Khách ngồi lại"
+   },
+   "goal": {
+    "en": "Serve a “for here” order: tray, table number, then bring it to the table.",
+    "vi": "Phục vụ order “dùng tại đây”: khay, số bàn, rồi mang ra bàn."
+   },
+   "turns": [
+    {
+     "other": {
+      "en": "Hi! A cappuccino and a croissant, please.",
+      "vi": "Chào! Cho tôi một cappuccino và một bánh sừng bò."
+     },
+     "you": [
+      "1"
+     ],
+     "hint": {
+      "vi": "Hỏi dùng tại đây hay mang đi"
+     },
+     "mood": "greeting"
+    },
+    {
+     "other": {
+      "en": "For here. I have a meeting.",
+      "vi": "Dùng tại đây. Tôi có cuộc hẹn."
+     },
+     "you": [
+      "8"
+     ],
+     "hint": {
+      "vi": "Hỏi cốc sứ hay cốc giấy"
+     }
+    },
+    {
+     "other": {
+      "en": "A mug, please.",
+      "vi": "Cốc sứ nhé."
+     },
+     "you": [
+      "5",
+      "2"
+     ],
+     "hint": {
+      "vi": "Đưa khay và số bàn"
+     }
+    },
+    {
+     "other": {
+      "en": "Thanks! Do I wait here?",
+      "vi": "Cảm ơn! Tôi đợi ở đây à?"
+     },
+     "you": [
+      "4"
+     ],
+     "hint": {
+      "vi": "Nói sẽ mang ra bàn"
+     }
+    },
+    {
+     "other": {
+      "en": "Hi! Is that for me?",
+      "vi": "Chào! Cái đó của tôi à?"
+     },
+     "you": [
+      "6"
+     ],
+     "hint": {
+      "vi": "Hỏi lại số bàn: số 7"
+     }
+    },
+    {
+     "other": {
+      "en": "Yes, seven!",
+      "vi": "Đúng, số 7!"
+     },
+     "you": [
+      "7"
+     ],
+     "hint": {
+      "vi": "Đưa đồ và chúc ngon miệng"
+     },
+     "mood": "happy"
+    },
+    {
+     "other": {
+      "en": "That was great. I'm done.",
+      "vi": "Ngon lắm. Tôi xong rồi."
+     },
+     "you": [
+      "10"
+     ],
+     "hint": {
+      "vi": "Hỏi dọn đĩa được không"
+     },
+     "mood": "happy"
+    }
+   ],
+   "character": "dana",
+   "mood": "listening"
+  }
+ ],
+ "sos": {
+  "title": {
+   "en": "When you can't find the table",
+   "vi": "Khi bạn không tìm thấy bàn"
+  },
+  "phrases": [
+   "11",
+   "12",
+   "13"
+  ]
+ }
+}
