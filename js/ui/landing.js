@@ -24,14 +24,14 @@ export async function renderLanding(root, go) {
         "</ul></section>" +
       '<section class="card"><div class="label">' + bi("How a lesson works", "Một bài học gồm gì") + "</div>" +
         '<ol class="steps">' +
-          "<li><b>" + bi("Listen", "Nghe") + "</b> " + bi("to a real dialogue, normal and slow", "đoạn hội thoại thật, tốc độ thường và chậm") + "</li>" +
-          "<li><b>" + bi("Practise", "Luyện") + "</b> " + bi("3–5 key chunks: pick, order, shadow, speak", "3–5 cụm từ chính: chọn, sắp xếp, nói theo, nói") + "</li>" +
-          "<li><b>" + bi("Role-play", "Đóng vai") + "</b> " + bi("with a customer – then get clear feedback", "với khách hàng – rồi nhận nhận xét rõ ràng") + "</li>" +
+          "<li><b>" + bi("Listen", "Nghe") + "</b> " + bi("to a real dialogue, normal and slow", "Nghe đoạn hội thoại thật, tốc độ thường và chậm") + "</li>" +
+          "<li><b>" + bi("Practise", "Luyện") + "</b> " + bi("3–5 key chunks: pick, order, shadow, speak", "Luyện 3–5 cụm từ chính: chọn, sắp xếp, nói theo, nói") + "</li>" +
+          "<li><b>" + bi("Role-play", "Đóng vai") + "</b> " + bi("with a customer – then get clear feedback", "Đóng vai với khách hàng – rồi nhận nhận xét rõ ràng") + "</li>" +
         "</ol></section>" +
       '<section class="card"><div class="label">' + bi("Meet your customers", "Gặp gỡ khách hàng") + "</div>" +
         '<div class="cast">' + cast.map(id => '<div class="cast-face">' + characterSVG(id, "greeting") + "</div>").join("") + "</div></section>" +
       '<section class="card"><div class="label">' + bi("Situations", "Tình huống") + "</div>" +
-        '<div class="sit-grid">' + packs.map(p => '<div class="sit"><span aria-hidden="true">' + esc(p.icon) + "</span>" + bi(p.title) + "</div>").join("") + "</div></section>" +
+        '<div class="sit-grid">' + packs.map(p => '<div class="sit"><span aria-hidden="true">' + esc(p.icon) + "</span><span>" + bi(p.title) + "</span></div>").join("") + "</div></section>" +
       '<section class="card trust"><div class="label">' + bi("Your privacy", "Quyền riêng tư") + "</div>" +
         "<p>" + bi("No account, no ads, no tracking. Your progress and voice stay on this phone.", "Không tài khoản, không quảng cáo, không theo dõi. Tiến độ và giọng nói của bạn chỉ ở trên điện thoại này.") + "</p></section>" +
       (state.onboarded ? button({ en: "Go to my dashboard", vi: "Về trang tiến độ", kind: "secondary", id: "ld-home" }) : "") +
