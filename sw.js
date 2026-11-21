@@ -24,10 +24,24 @@ self.addEventListener("install", event => {
   })());
 });
 
+// Screens where a reload would interrupt the learner mid-exercise.
+const BUSY = /#\/(lesson|roleplay|review|welcome)\b/;
+
 self.addEventListener("activate", event => {
   event.waitUntil((async () => {
-    for (const k of await caches.keys()) if (k !== VERSION) await caches.delete(k);
+    const old = (await caches.keys()).filter(k => k !== VERSION);
+    for (const k of old) await caches.delete(k);
     await self.clients.claim();
+    // On an update, reload open pages still running the previous cached code, except mid-exercise.
+    // The query string forces a full load (same-URL-with-hash navigation would not reload).
+    if (old.length) {
+      for (const c of await self.clients.matchAll({ type: "window" })) {
+        const url = new URL(c.url);
+        if (BUSY.test(url.hash)) continue;
+        url.searchParams.set("v", VERSION);
+        c.navigate(url.href).catch(() => {});
+      }
+    }
   })());
 });
 
