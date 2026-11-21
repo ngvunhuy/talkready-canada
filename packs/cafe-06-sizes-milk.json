@@ -1,0 +1,364 @@
+{
+ "schemaVersion": 1,
+ "id": "cafe-06-sizes-milk",
+ "version": 1,
+ "status": "complete",
+ "icon": "🥛",
+ "title": {
+  "en": "Café 6 · Sizes and milk",
+  "vi": "Cà phê 6 · Cỡ ly và loại sữa"
+ },
+ "canDo": {
+  "en": "I can ask for the size and the milk, and ask “Anything else?”",
+  "vi": "Tôi có thể hỏi cỡ ly, loại sữa và hỏi “Còn gì nữa không?”"
+ },
+ "roles": {
+  "you": {
+   "en": "Barista",
+   "vi": "Nhân viên pha chế"
+  },
+  "other": {
+   "en": "Customer",
+   "vi": "Khách"
+  }
+ },
+ "phrases": [
+  {
+   "id": "1",
+   "n": 1,
+   "en": "What size?",
+   "vi": "Cỡ nào ạ?",
+   "keywords": [
+    "size"
+   ]
+  },
+  {
+   "id": "2",
+   "n": 2,
+   "en": "Small, medium, or large?",
+   "vi": "Nhỏ, vừa hay lớn ạ?",
+   "keywords": [
+    "small",
+    "medium",
+    "large"
+   ]
+  },
+  {
+   "id": "3",
+   "n": 3,
+   "en": "What kind of milk?",
+   "vi": "Loại sữa nào ạ?",
+   "keywords": [
+    "kind",
+    "milk"
+   ]
+  },
+  {
+   "id": "4",
+   "n": 4,
+   "en": "We have skim, 2%, or oat milk.",
+   "vi": "Chúng tôi có sữa tách béo, sữa 2% hoặc sữa yến mạch.",
+   "keywords": [
+    "skim",
+    [
+     "two",
+     "2"
+    ],
+    "oat"
+   ]
+  },
+  {
+   "id": "5",
+   "n": 5,
+   "en": "One medium latte with oat milk?",
+   "vi": "Một ly latte cỡ vừa với sữa yến mạch, phải không ạ?",
+   "keywords": [
+    "medium",
+    "latte",
+    "oat"
+   ]
+  },
+  {
+   "id": "6",
+   "n": 6,
+   "en": "Anything else?",
+   "vi": "Còn gì nữa không ạ?",
+   "keywords": [
+    "anything",
+    "else"
+   ]
+  },
+  {
+   "id": "7",
+   "n": 7,
+   "en": "A small coffee with 2% milk?",
+   "vi": "Một ly cà phê nhỏ với sữa 2%, phải không ạ?",
+   "keywords": [
+    "small",
+    "coffee",
+    [
+     "two",
+     "2"
+    ]
+   ]
+  },
+  {
+   "id": "8",
+   "n": 8,
+   "en": "Great! It will be ready soon.",
+   "vi": "Tuyệt! Sẽ xong ngay ạ.",
+   "keywords": [
+    "ready",
+    "soon"
+   ]
+  },
+  {
+   "id": "9",
+   "n": 9,
+   "en": "Sorry, we are out of almond milk.",
+   "vi": "Xin lỗi, chúng tôi hết sữa hạnh nhân rồi.",
+   "keywords": [
+    "out",
+    "almond"
+   ]
+  },
+  {
+   "id": "10",
+   "n": 10,
+   "en": "Oat milk is fifty cents extra.",
+   "vi": "Sữa yến mạch tính thêm 50 xu.",
+   "keywords": [
+    "oat",
+    [
+     "fifty",
+     "50"
+    ],
+    "extra"
+   ]
+  },
+  {
+   "id": "11",
+   "n": 11,
+   "en": "Sorry, which size?",
+   "vi": "Xin lỗi, cỡ nào ạ?",
+   "keywords": [
+    "which",
+    "size"
+   ]
+  },
+  {
+   "id": "12",
+   "n": 12,
+   "en": "Sorry, which milk?",
+   "vi": "Xin lỗi, sữa loại nào ạ?",
+   "keywords": [
+    "which",
+    "milk"
+   ]
+  },
+  {
+   "id": "13",
+   "n": 13,
+   "en": "Can you point to it, please?",
+   "vi": "Bạn chỉ vào giúp tôi được không?",
+   "keywords": [
+    "point"
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "en": "“2%” is said “two percent”: milk with 2% fat. “Skim” has no fat.",
+   "vi": "“2%” đọc là “two percent”: sữa có 2% chất béo. “Skim” là sữa tách béo (không béo)."
+  },
+  {
+   "en": "Oat and almond milk often cost a little extra.",
+   "vi": "Sữa yến mạch và sữa hạnh nhân thường tính thêm một chút tiền."
+  }
+ ],
+ "dialogue": {
+  "title": {
+   "en": "A latte, the right way",
+   "vi": "Một ly latte đúng ý khách"
+  },
+  "lines": [
+   {
+    "speaker": "other",
+    "en": "Hi! Can I get a latte, please?",
+    "vi": "Chào! Cho tôi một ly latte nhé."
+   },
+   {
+    "speaker": "you",
+    "phrase": "1"
+   },
+   {
+    "speaker": "other",
+    "en": "Medium, please.",
+    "vi": "Cỡ vừa nhé."
+   },
+   {
+    "speaker": "you",
+    "phrase": "3"
+   },
+   {
+    "speaker": "other",
+    "en": "What do you have?",
+    "vi": "Bạn có loại nào?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "4"
+   },
+   {
+    "speaker": "other",
+    "en": "Oat milk, please.",
+    "vi": "Sữa yến mạch nhé."
+   },
+   {
+    "speaker": "you",
+    "phrase": "5"
+   },
+   {
+    "speaker": "other",
+    "en": "Yes!",
+    "vi": "Đúng rồi!"
+   },
+   {
+    "speaker": "you",
+    "phrase": "6"
+   },
+   {
+    "speaker": "other",
+    "en": "No, that's all. Thanks!",
+    "vi": "Không, vậy thôi. Cảm ơn!"
+   },
+   {
+    "speaker": "you",
+    "phrase": "8"
+   }
+  ],
+  "character": "nora"
+ },
+ "chunks": [
+  "1",
+  "2",
+  "3",
+  "5",
+  "6"
+ ],
+ "roleplays": [
+  {
+   "id": "sizes",
+   "icon": "🥛",
+   "title": {
+    "en": "Size and milk",
+    "vi": "Cỡ ly và sữa"
+   },
+   "goal": {
+    "en": "Get the size and the milk right, then ask “Anything else?”",
+    "vi": "Ghi đúng cỡ ly và loại sữa, rồi hỏi “Còn gì nữa không?”"
+   },
+   "turns": [
+    {
+     "other": {
+      "en": "Hi! One coffee, please.",
+      "vi": "Chào! Cho tôi một ly cà phê."
+     },
+     "you": [
+      "1"
+     ],
+     "hint": {
+      "vi": "Hỏi cỡ ly"
+     },
+     "mood": "greeting"
+    },
+    {
+     "other": {
+      "en": "Um… what sizes do you have?",
+      "vi": "Ừm… bạn có những cỡ nào?"
+     },
+     "you": [
+      "2"
+     ],
+     "hint": {
+      "vi": "Nói ba cỡ: nhỏ, vừa, lớn"
+     }
+    },
+    {
+     "other": {
+      "en": "Small, please. With milk.",
+      "vi": "Cỡ nhỏ nhé. Có sữa."
+     },
+     "you": [
+      "3"
+     ],
+     "hint": {
+      "vi": "Hỏi loại sữa"
+     }
+    },
+    {
+     "other": {
+      "en": "What kind do you have?",
+      "vi": "Bạn có loại nào?"
+     },
+     "you": [
+      "4"
+     ],
+     "hint": {
+      "vi": "Nói: sữa tách béo, sữa 2%, sữa yến mạch"
+     }
+    },
+    {
+     "other": {
+      "en": "2%, please.",
+      "vi": "Sữa 2% nhé."
+     },
+     "you": [
+      "7"
+     ],
+     "hint": {
+      "vi": "Xác nhận: cà phê nhỏ với sữa 2%"
+     }
+    },
+    {
+     "other": {
+      "en": "Yes, that's right.",
+      "vi": "Đúng rồi."
+     },
+     "you": [
+      "6"
+     ],
+     "hint": {
+      "vi": "Hỏi còn gì nữa không"
+     }
+    },
+    {
+     "other": {
+      "en": "No, that's all.",
+      "vi": "Không, vậy thôi."
+     },
+     "you": [
+      "8"
+     ],
+     "hint": {
+      "vi": "Nói sẽ xong ngay"
+     },
+     "mood": "happy"
+    }
+   ],
+   "character": "nora",
+   "mood": "listening"
+  }
+ ],
+ "sos": {
+  "title": {
+   "en": "When you miss the size or milk",
+   "vi": "Khi bạn không nghe rõ cỡ ly hoặc loại sữa"
+  },
+  "phrases": [
+   "11",
+   "12",
+   "13"
+  ]
+ }
+}
