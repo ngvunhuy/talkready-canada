@@ -5,6 +5,7 @@ import { loadIndex, loadPack, resolve } from "../content-loader.js";
 import { speak } from "../speech/tts.js";
 import { mountSpeakCheck } from "./speak-check.js";
 import { esc, bi, button, listenRow } from "./dom.js";
+import { avatar, setMood, guideId } from "./characters.js";
 
 export async function renderOnboarding(root, go) {
   const idx = await loadIndex();
@@ -14,10 +15,10 @@ export async function renderOnboarding(root, go) {
 
   root.innerHTML =
     '<div class="screen hook">' +
-      '<p class="eyebrow">' + bi("TalkReady Canada", "Tiếng Anh tình huống ở Canada") + "</p>" +
+      '<p class="eyebrow">' + bi("Lesson 1 · Café counter", "Bài 1 · Quầy cà phê") + "</p>" +
       "<h1>" + bi("Say your first line at work", "Nói câu đầu tiên ở chỗ làm") + "</h1>" +
-      '<p class="muted">' + bi("You work at a café counter. A customer walks in. Listen, then say:",
-        "Bạn làm ở quầy cà phê. Một vị khách bước vào. Nghe rồi nói:") + "</p>" +
+      avatar(guideId(), "listening", { say: bi("A customer walks in. You say hi first!", "Một vị khách bước vào. Bạn chào trước nhé!") }) +
+      '<p class="muted">' + bi("Listen, then say:", "Nghe rồi nói:") + "</p>" +
       '<div class="card phrase hero"><div class="en big-en">' + esc(p.en) + '</div><div class="vi">' + esc(p.vi) + "</div>" +
         listenRow(p.en) + "</div>" +
       '<div id="hook-box"></div>' +
@@ -31,20 +32,11 @@ export async function renderOnboarding(root, go) {
     save();
     root.innerHTML =
       '<div class="screen hook">' +
-        '<div class="big-emoji" aria-hidden="true">🎉</div>' +
-        "<h1>" + bi("You just spoke English for work!", "Bạn vừa nói tiếng Anh cho công việc!") + "</h1>" +
-        '<p class="muted">' + bi("How many minutes a day do you want to practise?", "Mỗi ngày bạn muốn luyện bao nhiêu phút?") + "</p>" +
-        '<div class="goal-pick">' + [5, 10, 15].map(m =>
-          '<button class="goal-opt' + (state.settings.goalMin === m ? " on" : "") + '" data-m="' + m + '"><b>' + m + "</b>" + bi("min", "phút") + "</button>").join("") + "</div>" +
-        button({ en: "Start the café lesson", vi: "Bắt đầu bài quầy cà phê", kind: "primary sticky", id: "hook-go" }) +
-        '<button class="link" id="hook-home">' + bi("Look around first", "Xem qua ứng dụng trước") + "</button>" +
+        avatar(guideId(), "happy", { cls: "lg center", say: bi("You just spoke English for work!", "Bạn vừa nói tiếng Anh cho công việc!") }) +
+        '<p class="muted center">' + bi("Now let's learn the whole café conversation.", "Giờ mình học cả đoạn hội thoại ở quầy cà phê nhé.") + "</p>" +
+        button({ en: "Continue the café lesson", vi: "Tiếp tục bài quầy cà phê", kind: "primary sticky", id: "hook-go" }) +
       "</div>";
-    root.querySelectorAll(".goal-opt").forEach(b => b.onclick = () => {
-      state.settings.goalMin = +b.dataset.m; save();
-      root.querySelectorAll(".goal-opt").forEach(x => x.classList.toggle("on", x === b));
-    });
     root.querySelector("#hook-go").onclick = () => go("#/lesson/" + pack.id);
-    root.querySelector("#hook-home").onclick = () => go("#/home");
     speak("Great job!");
   }
 }

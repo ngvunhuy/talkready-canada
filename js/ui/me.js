@@ -32,6 +32,7 @@ export function renderMe(root, go) {
       ? bi("Your browser sends speech to its own service to turn it into text. Turn off to self-check.", "Trình duyệt gửi giọng nói tới dịch vụ của nó để chuyển thành chữ. Tắt để tự kiểm tra.")
       : bi("Not available in this browser. You will self-check instead.", "Trình duyệt này không hỗ trợ. Bạn sẽ tự kiểm tra.")) + "</p>" +
     (ttsSupported ? "" : '<p class="feedback try">' + bi("This browser cannot speak. Try Chrome or Safari.", "Trình duyệt này không đọc được. Hãy dùng Chrome hoặc Safari.") + "</p>") +
+    button({ en: "About TalkReady Canada", vi: "Giới thiệu ứng dụng", icon: "ℹ️", kind: "secondary", id: "me-about" }) +
     '<h3 class="section-h">' + bi("Privacy", "Quyền riêng tư") + "</h3>" +
     '<p class="muted">' + bi("No account. No tracking. Your progress is saved only on this phone.", "Không cần tài khoản. Không theo dõi. Tiến độ chỉ lưu trên điện thoại này.") + "</p>" +
     button({ en: "Reset all progress", vi: "Xoá toàn bộ tiến độ", kind: "danger", id: "me-reset" }) +
@@ -44,6 +45,7 @@ export function renderMe(root, go) {
   });
   const rec = root.querySelector("#me-rec");
   rec.onchange = () => { state.settings.recognition = rec.checked; save(); };
+  root.querySelector("#me-about").onclick = () => go("#/about");
   root.querySelector("#me-reset").onclick = () => {
     if (confirmBi("Delete all progress on this phone?", "Xoá toàn bộ tiến độ trên điện thoại này?")) { resetAll(); location.hash = "#/"; location.reload(); }
   };
