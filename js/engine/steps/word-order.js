@@ -1,0 +1,63 @@
+import { esc, bi, button, shuffle } from "../../ui/dom.js";
+import { speak } from "../../speech/tts.js";
+
+const words = s => s.split(/\s+/).map(w => w.replace(/^[^\w'$]+|[^\w'$.]+$/g, "").replace(/\.$/, "")).filter(Boolean);
+
+// Build the sentence by tapping words in order.
+export default {
+  title: { en: "Put the words in order", vi: "Sắp xếp từ" },
+  render(body, ctx) {
+    const candidates = ctx.pack.chunkPhrases.filter(p => { const n = words(p.en).length; return n >= 3 && n <= 9; });
+    const items = shuffle(candidates.length ? candidates : ctx.pack.chunkPhrases).slice(0, 3);
+    let i = 0;
+    function show() {
+      ctx.sub(i, items.length);
+      const p = items[i];
+      const correct = words(p.en);
+      let tiles = shuffle(correct.map((w, k) => ({ w, k })));
+      if (tiles.every((t, k) => t.k === k) && tiles.length > 1) tiles.reverse();
+      const answer = [];
+      function render(state) {
+        body.innerHTML =
+          '<p class="counter">' + (i + 1) + " / " + items.length + "</p>" +
+          "<h2>" + bi("Build the sentence", "Ghép thành câu") + "</h2>" +
+          '<div class="card prompt-vi">' + esc(p.vi) + "</div>" +
+          '<div class="answer-line ' + (state || "") + '">' +
+            (answer.length ? answer.map((t, k) => '<button class="tile placed" data-a="' + k + '">' + esc(t.w) + "</button>").join("")
+              : '<span class="placeholder">' + bi("Tap the words below", "Chạm vào các từ bên dưới") + "</span>") + "</div>" +
+          '<div class="tiles">' + tiles.map((t, k) =>
+            '<button class="tile" data-t="' + k + '"' + (answer.includes(t) ? " disabled" : "") + ">" + esc(t.w) + "</button>").join("") + "</div>" +
+          '<div id="wo-after"></div>';
+        body.querySelectorAll("[data-t]").forEach(b => b.onclick = () => {
+          answer.push(tiles[+b.dataset.t]);
+          if (answer.length === tiles.length) checkAnswer(); else render();
+        });
+        body.querySelectorAll("[data-a]").forEach(b => b.onclick = () => {
+          if (state) return;
+          answer.splice(+b.dataset.a, 1); render();
+        });
+      }
+      function checkAnswer() {
+        const ok = answer.map(t => t.w.toLowerCase()).join(" ") === correct.map(w => w.toLowerCase()).join(" ");
+        render(ok ? "right" : "wrong");
+        const after = body.querySelector("#wo-after");
+        if (ok) {
+          after.innerHTML = '<p class="feedback good">' + bi("Perfect!", "Hoàn hảo!") + "</p>" +
+            button({ en: "Next", vi: "Tiếp theo", kind: "primary sticky", id: "wo-next" });
+          body.querySelector("#wo-next").onclick = () => { i++; i < items.length ? show() : ctx.next(); };
+          speak(p.en);
+        } else {
+          after.innerHTML = '<p class="feedback try">' + bi("Not yet. Correct order:", "Chưa đúng. Thứ tự đúng là:") + "</p>" +
+            '<p class="model">' + esc(p.en) + "</p>" +
+            '<div class="row2">' + button({ en: "Try again", vi: "Thử lại", kind: "secondary", id: "wo-retry" }) +
+            button({ en: "Next", vi: "Tiếp theo", kind: "primary", id: "wo-next" }) + "</div>";
+          body.querySelector("#wo-retry").onclick = () => { answer.length = 0; render(); };
+          body.querySelector("#wo-next").onclick = () => { i++; i < items.length ? show() : ctx.next(); };
+          speak(p.en);
+        }
+      }
+      render();
+    }
+    show();
+  },
+};

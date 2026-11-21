@@ -1,0 +1,69 @@
+// Situations list, situation page, phrasebook, SOS card and tips — all rendered from pack data.
+import * as srs from "../srs.js";
+import { loadAllPacks, loadPack } from "../content-loader.js";
+import { packProgress } from "../engine/lesson-engine.js";
+import { esc, bi, button, phraseCard, listenRow } from "./dom.js";
+
+export async function renderPacks(root, go) {
+  const packs = await loadAllPacks();
+  root.innerHTML = '<div class="screen"><h1>' + bi("Situations", "Tình huống") + "</h1>" +
+    '<div class="pack-list">' + packs.map(p => {
+      const pp = packProgress(p.id);
+      return '<button class="pack-item" data-id="' + esc(p.id) + '"><span class="pack-ico" aria-hidden="true">' + esc(p.icon) + "</span>" +
+        '<span class="pack-txt"><b>' + esc(p.title.en) + '</b><span class="vi">' + esc(p.title.vi) + "</span>" +
+        '<span class="tags">' + (p.status === "complete" ? '<span class="tag">' + bi("Full pack", "Đầy đủ") + "</span>" : '<span class="tag soft">' + bi("Starter", "Cơ bản") + "</span>") +
+        (pp.lessons ? '<span class="tag ok">✓ ' + pp.lessons + "×</span>" : "") + "</span></span>" +
+        '<span class="chev" aria-hidden="true">›</span></button>';
+    }).join("") + "</div></div>";
+  root.querySelectorAll(".pack-item").forEach(b => b.onclick = () => go("#/pack/" + b.dataset.id));
+}
+
+export async function renderPack(root, go, id) {
+  const p = await loadPack(id);
+  const pp = packProgress(p.id);
+  root.innerHTML = '<div class="screen">' +
+    '<div class="pack-hero"><span class="pack-ico big" aria-hidden="true">' + esc(p.icon) + "</span><h1>" + bi(p.title) + "</h1></div>" +
+    '<div class="card cando"><div class="label">' + bi("Can-do goal", "Mục tiêu") + "</div>" +
+      '<div class="en">' + esc(p.canDo.en) + '</div><div class="vi">' + esc(p.canDo.vi) + "</div></div>" +
+    button({ en: pp.lessons ? "Start lesson again" : "Start lesson", vi: "Bắt đầu học (≈10 phút)", icon: "▶", kind: "primary", id: "pk-start" }) +
+    '<h3 class="section-h">' + bi("Role-plays", "Đóng vai") + "</h3>" +
+    '<div class="pack-list">' + p.roleplays.map(r =>
+      '<button class="pack-item small" data-rp="' + esc(r.id) + '"><span class="pack-ico" aria-hidden="true">' + esc(r.icon || "🎭") + "</span>" +
+      '<span class="pack-txt"><b>' + esc(r.title.en) + '</b><span class="vi">' + esc(r.title.vi) + "</span></span>" +
+      (pp.roleplays.includes(r.id) ? '<span class="tick">✓</span>' : '<span class="chev">›</span>') + "</button>").join("") + "</div>" +
+    '<h3 class="section-h">' + bi("Tools", "Công cụ") + "</h3>" +
+    '<div class="row2">' +
+      button({ en: "Phrasebook", vi: p.phrases.length + " cụm từ", icon: "📖", kind: "secondary", id: "pk-phrases" }) +
+      button({ en: "SOS card", vi: "Thẻ cứu nguy", icon: "🆘", kind: "secondary", id: "pk-sos" }) + "</div>" +
+    (p.notes.length ? '<h3 class="section-h">🍁 ' + bi("Canada tips", "Lưu ý ở Canada") + "</h3>" +
+      p.notes.map(n => '<div class="card note"><div class="en">' + esc(n.en) + '</div><div class="vi">' + esc(n.vi) + "</div>" + listenRow(n.en, "you", { slow: false }) + "</div>").join("") : "") +
+    "</div>";
+  root.querySelector("#pk-start").onclick = () => go("#/lesson/" + p.id);
+  root.querySelector("#pk-phrases").onclick = () => go("#/phrases/" + p.id);
+  root.querySelector("#pk-sos").onclick = () => go("#/sos/" + p.id);
+  root.querySelectorAll("[data-rp]").forEach(b => b.onclick = () => go("#/roleplay/" + p.id + "/" + b.dataset.rp));
+}
+
+export async function renderPhrasebook(root, go, id) {
+  const p = await loadPack(id);
+  const groups = p.sections.length
+    ? p.sections.map(s => ({ s, items: p.phrases.filter(ph => ph.section === s.id) }))
+    : [{ s: null, items: p.phrases }];
+  root.innerHTML = '<div class="screen"><h1>' + bi(p.title.en + " · Phrasebook", "Sổ cụm từ") + "</h1>" +
+    '<p class="muted">' + bi("Tap + to add a phrase to your review.", "Chạm + để thêm vào phần ôn tập.") + "</p>" +
+    groups.map(g => (g.s ? '<h3 class="section-h">' + bi(g.s) + "</h3>" : "") +
+      g.items.map(ph => '<div class="pb-item">' + phraseCard(ph) +
+        '<button class="add-srs' + (srs.has(p.id, ph.id) ? " on" : "") + '" data-id="' + esc(ph.id) + '" aria-label="Add to review / Thêm vào ôn tập">' +
+        (srs.has(p.id, ph.id) ? "✓" : "+") + "</button></div>").join("")).join("") + "</div>";
+  root.querySelectorAll(".add-srs").forEach(b => b.onclick = () => {
+    if (srs.has(p.id, b.dataset.id)) srs.remove(p.id, b.dataset.id); else srs.add(p.id, b.dataset.id);
+    const on = srs.has(p.id, b.dataset.id);
+    b.classList.toggle("on", on); b.textContent = on ? "✓" : "+";
+  });
+}
+
+export async function renderSos(root, go, id) {
+  const p = await loadPack(id);
+  root.innerHTML = '<div class="screen"><div class="sos-card"><div class="sos-head">🆘 ' + bi(p.sos.title) + "</div>" +
+    p.sosPhrases.map(ph => phraseCard(ph, { num: false })).join("") + "</div></div>";
+}

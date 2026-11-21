@@ -1,0 +1,942 @@
+{
+ "schemaVersion": 1,
+ "id": "cafe-counter",
+ "version": 1,
+ "status": "complete",
+ "icon": "☕",
+ "title": {
+  "en": "Café counter",
+  "vi": "Quầy cà phê"
+ },
+ "canDo": {
+  "en": "I can greet customers, take a coffee order, take payment and hand over the drink.",
+  "vi": "Tôi có thể chào khách, nhận order cà phê, tính tiền và giao đồ uống."
+ },
+ "roles": {
+  "you": {
+   "en": "Barista",
+   "vi": "Nhân viên pha chế"
+  },
+  "other": {
+   "en": "Customer",
+   "vi": "Khách"
+  }
+ },
+ "sections": [
+  {
+   "id": "greeting",
+   "en": "Greeting",
+   "vi": "Chào khách"
+  },
+  {
+   "id": "order",
+   "en": "Taking the order",
+   "vi": "Nhận order"
+  },
+  {
+   "id": "custom",
+   "en": "Sizes & customizations",
+   "vi": "Cỡ ly & tùy chỉnh"
+  },
+  {
+   "id": "confirm",
+   "en": "Confirming / clarifying",
+   "vi": "Xác nhận / hỏi lại"
+  },
+  {
+   "id": "payment",
+   "en": "Payment (Canada)",
+   "vi": "Thanh toán (Canada)"
+  },
+  {
+   "id": "handover",
+   "en": "Handover",
+   "vi": "Giao đồ uống"
+  },
+  {
+   "id": "problems",
+   "en": "Problems",
+   "vi": "Xử lý sự cố"
+  },
+  {
+   "id": "smalltalk",
+   "en": "Small talk",
+   "vi": "Trò chuyện xã giao"
+  }
+ ],
+ "phrases": [
+  {
+   "id": "1",
+   "n": 1,
+   "section": "greeting",
+   "en": "Hi there! Welcome in.",
+   "vi": "Xin chào! Mời bạn vào."
+  },
+  {
+   "id": "2",
+   "n": 2,
+   "section": "greeting",
+   "en": "Hi, what can I get for you today?",
+   "vi": "Chào bạn, hôm nay bạn muốn dùng gì ạ?",
+   "keywords": [
+    "get",
+    "today"
+   ]
+  },
+  {
+   "id": "3",
+   "n": 3,
+   "section": "greeting",
+   "en": "Good morning! What can I get started for you?",
+   "vi": "Chào buổi sáng! Bạn muốn gọi món gì ạ?"
+  },
+  {
+   "id": "4",
+   "n": 4,
+   "section": "order",
+   "en": "What size - small, medium, or large?",
+   "vi": "Cỡ nào ạ – nhỏ, vừa hay lớn?",
+   "keywords": [
+    "size",
+    "small",
+    "medium",
+    "large"
+   ]
+  },
+  {
+   "id": "5",
+   "n": 5,
+   "section": "order",
+   "en": "Hot or iced?",
+   "vi": "Nóng hay đá ạ?"
+  },
+  {
+   "id": "6",
+   "n": 6,
+   "section": "order",
+   "en": "For here or to go?",
+   "vi": "Dùng tại đây hay mang đi ạ?",
+   "keywords": [
+    "here",
+    "go"
+   ]
+  },
+  {
+   "id": "7",
+   "n": 7,
+   "section": "order",
+   "en": "Would you like that hot or cold?",
+   "vi": "Bạn muốn uống nóng hay lạnh ạ?"
+  },
+  {
+   "id": "8",
+   "n": 8,
+   "section": "order",
+   "en": "Anything else with that? / Anything else?",
+   "vi": "Bạn có muốn gọi thêm gì không? / Còn gì nữa không ạ?"
+  },
+  {
+   "id": "9",
+   "n": 9,
+   "section": "order",
+   "en": "Would you like a pastry / muffin with that?",
+   "vi": "Bạn có muốn thêm một cái bánh ngọt / bánh muffin không ạ?"
+  },
+  {
+   "id": "10",
+   "n": 10,
+   "section": "custom",
+   "en": "We have small, medium, and large.",
+   "vi": "Chúng tôi có cỡ nhỏ, vừa và lớn."
+  },
+  {
+   "id": "11",
+   "n": 11,
+   "section": "custom",
+   "en": "Would you like milk or sugar with that?",
+   "vi": "Bạn có muốn thêm sữa hoặc đường không ạ?"
+  },
+  {
+   "id": "12",
+   "n": 12,
+   "section": "custom",
+   "en": "What kind of milk - regular, skim, oat, almond, or soy?",
+   "vi": "Loại sữa nào ạ – sữa thường, sữa tách béo, sữa yến mạch, sữa hạnh nhân hay sữa đậu nành?"
+  },
+  {
+   "id": "13",
+   "n": 13,
+   "section": "custom",
+   "en": "How many sugars?",
+   "vi": "Bạn muốn mấy phần đường ạ?"
+  },
+  {
+   "id": "14",
+   "n": 14,
+   "section": "custom",
+   "en": "Would you like an extra shot of espresso?",
+   "vi": "Bạn có muốn thêm một shot espresso không ạ?"
+  },
+  {
+   "id": "15",
+   "n": 15,
+   "section": "custom",
+   "en": "Decaf or regular?",
+   "vi": "Loại không caffeine (decaf) hay loại thường ạ?"
+  },
+  {
+   "id": "16",
+   "n": 16,
+   "section": "custom",
+   "en": "Whipped cream on top?",
+   "vi": "Có thêm kem tươi (whipped cream) ở trên không ạ?"
+  },
+  {
+   "id": "17",
+   "n": 17,
+   "section": "confirm",
+   "en": "Sorry, could you say that again, please?",
+   "vi": "Xin lỗi, bạn nói lại giúp tôi được không ạ?"
+  },
+  {
+   "id": "18",
+   "n": 18,
+   "section": "confirm",
+   "en": "Sorry, could you speak a little slower, please?",
+   "vi": "Xin lỗi, bạn nói chậm hơn một chút được không ạ?"
+  },
+  {
+   "id": "19",
+   "n": 19,
+   "section": "confirm",
+   "en": "So that's a medium latte with oat milk - is that right?",
+   "vi": "Vậy là một ly latte cỡ vừa với sữa yến mạch – đúng không ạ?"
+  },
+  {
+   "id": "20",
+   "n": 20,
+   "section": "confirm",
+   "en": "Just to confirm: one small black coffee, to go?",
+   "vi": "Xác nhận lại nhé: một ly cà phê đen cỡ nhỏ, mang đi, đúng không ạ?"
+  },
+  {
+   "id": "21",
+   "n": 21,
+   "section": "payment",
+   "en": "That'll be four fifty, please.",
+   "vi": "Của bạn hết 4 đô 50 ạ.",
+   "keywords": [
+    [
+     "four",
+     "4"
+    ],
+    [
+     "fifty",
+     "50",
+     "4.50"
+    ]
+   ]
+  },
+  {
+   "id": "22",
+   "n": 22,
+   "section": "payment",
+   "en": "That comes to six twenty-five.",
+   "vi": "Tổng cộng là 6 đô 25 ạ.",
+   "keywords": [
+    [
+     "six",
+     "6"
+    ],
+    [
+     "twenty-five",
+     "twenty",
+     "25",
+     "6.25"
+    ]
+   ]
+  },
+  {
+   "id": "23",
+   "n": 23,
+   "section": "payment",
+   "en": "Cash or card?",
+   "vi": "Tiền mặt hay thẻ ạ?",
+   "keywords": [
+    "cash",
+    "card"
+   ]
+  },
+  {
+   "id": "24",
+   "n": 24,
+   "section": "payment",
+   "en": "You can tap, insert, or swipe.",
+   "vi": "Bạn có thể chạm thẻ, cắm thẻ hoặc quẹt thẻ."
+  },
+  {
+   "id": "25",
+   "n": 25,
+   "section": "payment",
+   "en": "Just follow the prompts on the screen.",
+   "vi": "Bạn cứ làm theo hướng dẫn trên màn hình nhé."
+  },
+  {
+   "id": "26",
+   "n": 26,
+   "section": "payment",
+   "en": "Would you like a receipt?",
+   "vi": "Bạn có lấy hóa đơn không ạ?"
+  },
+  {
+   "id": "27",
+   "n": 27,
+   "section": "payment",
+   "en": "Here's your change.",
+   "vi": "Tiền thối lại của bạn đây ạ."
+  },
+  {
+   "id": "28",
+   "n": 28,
+   "section": "payment",
+   "en": "Keep the change - oh, thank you!",
+   "vi": "(Khách: “Khỏi thối lại”) – Ồ, cảm ơn bạn nhiều!"
+  },
+  {
+   "id": "29",
+   "n": 29,
+   "section": "handover",
+   "en": "It'll be just a minute.",
+   "vi": "Chờ một chút xíu thôi ạ."
+  },
+  {
+   "id": "30",
+   "n": 30,
+   "section": "handover",
+   "en": "Your drink is almost ready.",
+   "vi": "Đồ uống của bạn sắp xong rồi ạ."
+  },
+  {
+   "id": "31",
+   "n": 31,
+   "section": "handover",
+   "en": "Medium latte for Sarah!",
+   "vi": "Latte cỡ vừa của Sarah đây ạ!"
+  },
+  {
+   "id": "32",
+   "n": 32,
+   "section": "handover",
+   "en": "Careful, it's hot!",
+   "vi": "Cẩn thận, nóng đấy!"
+  },
+  {
+   "id": "33",
+   "n": 33,
+   "section": "handover",
+   "en": "Have a great day!",
+   "vi": "Chúc bạn một ngày tuyệt vời!",
+   "keywords": [
+    "great",
+    "day"
+   ]
+  },
+  {
+   "id": "34",
+   "n": 34,
+   "section": "problems",
+   "en": "One moment, please - let me check.",
+   "vi": "Xin chờ một chút – để tôi kiểm tra."
+  },
+  {
+   "id": "35",
+   "n": 35,
+   "section": "problems",
+   "en": "I'm sorry about that - let me fix it for you.",
+   "vi": "Tôi xin lỗi về chuyện đó – để tôi sửa lại cho bạn."
+  },
+  {
+   "id": "36",
+   "n": 36,
+   "section": "problems",
+   "en": "I'll remake that for you right away.",
+   "vi": "Tôi sẽ làm lại ly đó cho bạn ngay."
+  },
+  {
+   "id": "37",
+   "n": 37,
+   "section": "problems",
+   "en": "Sorry about the wait - thanks for your patience.",
+   "vi": "Xin lỗi đã để bạn chờ – cảm ơn bạn đã kiên nhẫn."
+  },
+  {
+   "id": "38",
+   "n": 38,
+   "section": "smalltalk",
+   "en": "Busy day today, eh?",
+   "vi": "Hôm nay đông khách nhỉ? (“eh” = “nhỉ” kiểu Canada)"
+  },
+  {
+   "id": "39",
+   "n": 39,
+   "section": "smalltalk",
+   "en": "Cold out there today, isn't it?",
+   "vi": "Hôm nay ngoài trời lạnh nhỉ?"
+  },
+  {
+   "id": "40",
+   "n": 40,
+   "section": "smalltalk",
+   "en": "See you tomorrow! / Have a good one!",
+   "vi": "Hẹn gặp lại ngày mai! / Chúc một ngày vui vẻ!"
+  }
+ ],
+ "notes": [
+  {
+   "en": "Say “to go”, not “takeaway”.",
+   "vi": "Ở Canada nói “to go” (mang đi), không nói “takeaway”."
+  },
+  {
+   "en": "“Double-double” = coffee with two creams and two sugars.",
+   "vi": "“Double-double” = cà phê với 2 phần kem và 2 phần đường."
+  },
+  {
+   "en": "Prices: $4.50 is said “four fifty”.",
+   "vi": "Giá tiền: $4.50 đọc là “four fifty”."
+  }
+ ],
+ "dialogue": {
+  "title": {
+   "en": "A morning latte",
+   "vi": "Ly latte buổi sáng"
+  },
+  "lines": [
+   {
+    "speaker": "other",
+    "en": "Hi!",
+    "vi": "Chào!"
+   },
+   {
+    "speaker": "you",
+    "phrase": "2"
+   },
+   {
+    "speaker": "other",
+    "en": "Can I get a latte, please?",
+    "vi": "Cho tôi một ly latte nhé."
+   },
+   {
+    "speaker": "you",
+    "phrase": "4"
+   },
+   {
+    "speaker": "other",
+    "en": "Medium, please.",
+    "vi": "Cỡ vừa nhé."
+   },
+   {
+    "speaker": "you",
+    "phrase": "6"
+   },
+   {
+    "speaker": "other",
+    "en": "To go.",
+    "vi": "Mang đi."
+   },
+   {
+    "speaker": "you",
+    "phrase": "8"
+   },
+   {
+    "speaker": "other",
+    "en": "No, that's all.",
+    "vi": "Không, vậy thôi."
+   },
+   {
+    "speaker": "you",
+    "phrase": "21"
+   },
+   {
+    "speaker": "other",
+    "en": "Okay.",
+    "vi": "Được."
+   },
+   {
+    "speaker": "you",
+    "phrase": "23"
+   },
+   {
+    "speaker": "other",
+    "en": "Card.",
+    "vi": "Thẻ."
+   },
+   {
+    "speaker": "you",
+    "phrase": "24"
+   },
+   {
+    "speaker": "other",
+    "en": "Thanks!",
+    "vi": "Cảm ơn!"
+   },
+   {
+    "speaker": "you",
+    "phrase": "33"
+   }
+  ]
+ },
+ "chunks": [
+  "2",
+  "4",
+  "6",
+  "23",
+  "33"
+ ],
+ "roleplays": [
+  {
+   "id": "regular",
+   "icon": "🙂",
+   "title": {
+    "en": "Regular customer",
+    "vi": "Khách quen"
+   },
+   "goal": {
+    "en": "Take a simple latte order from start to finish.",
+    "vi": "Nhận một order latte đơn giản từ đầu đến cuối."
+   },
+   "turns": [
+    {
+     "other": {
+      "en": "Good morning!",
+      "vi": "Chào buổi sáng!"
+     },
+     "you": [
+      "3"
+     ],
+     "hint": {
+      "vi": "Chào khách, hỏi họ muốn gọi gì"
+     }
+    },
+    {
+     "other": {
+      "en": "Can I get a latte, please?",
+      "vi": "Cho tôi một ly latte nhé."
+     },
+     "you": [
+      "4"
+     ],
+     "hint": {
+      "vi": "Hỏi cỡ ly"
+     }
+    },
+    {
+     "other": {
+      "en": "Medium, please.",
+      "vi": "Cỡ vừa nhé."
+     },
+     "you": [
+      "6"
+     ],
+     "hint": {
+      "vi": "Hỏi dùng tại đây hay mang đi"
+     }
+    },
+    {
+     "other": {
+      "en": "To go.",
+      "vi": "Mang đi."
+     },
+     "you": [
+      "8"
+     ],
+     "hint": {
+      "vi": "Hỏi còn gì nữa không"
+     }
+    },
+    {
+     "other": {
+      "en": "No, that's all.",
+      "vi": "Không, vậy thôi."
+     },
+     "you": [
+      "21"
+     ],
+     "hint": {
+      "vi": "Nói giá tiền: $4.50"
+     }
+    },
+    {
+     "other": {
+      "en": "Can I pay by card?",
+      "vi": "Tôi trả bằng thẻ được không?"
+     },
+     "you": [
+      "24"
+     ],
+     "hint": {
+      "vi": "Chạm, cắm hoặc quẹt thẻ"
+     }
+    },
+    {
+     "other": {
+      "en": "Thanks!",
+      "vi": "Cảm ơn!"
+     },
+     "you": [
+      "31",
+      "32",
+      "33"
+     ],
+     "hint": {
+      "vi": "Gọi tên khách, nhắc nóng, chào tạm biệt"
+     }
+    }
+   ]
+  },
+  {
+   "id": "customizer",
+   "icon": "🧐",
+   "title": {
+    "en": "The customizer",
+    "vi": "Khách nhiều yêu cầu"
+   },
+   "goal": {
+    "en": "Get every detail of a custom drink right, then confirm it.",
+    "vi": "Ghi đúng mọi yêu cầu của khách, rồi xác nhận lại."
+   },
+   "turns": [
+    {
+     "other": {
+      "en": "Hi! I'd like a latte.",
+      "vi": "Chào! Tôi muốn một ly latte."
+     },
+     "you": [
+      "4"
+     ],
+     "hint": {
+      "vi": "Hỏi cỡ ly"
+     }
+    },
+    {
+     "other": {
+      "en": "Medium. Oh, and I like it strong.",
+      "vi": "Cỡ vừa. À, tôi thích uống đậm."
+     },
+     "you": [
+      "14"
+     ],
+     "hint": {
+      "vi": "Mời thêm một shot espresso"
+     }
+    },
+    {
+     "other": {
+      "en": "Yes, please!",
+      "vi": "Có, cảm ơn!"
+     },
+     "you": [
+      "12"
+     ],
+     "hint": {
+      "vi": "Hỏi loại sữa"
+     }
+    },
+    {
+     "other": {
+      "en": "Oat, please.",
+      "vi": "Sữa yến mạch nhé."
+     },
+     "you": [
+      "16"
+     ],
+     "hint": {
+      "vi": "Hỏi có kem tươi ở trên không"
+     }
+    },
+    {
+     "other": {
+      "en": "No, thank you.",
+      "vi": "Không, cảm ơn."
+     },
+     "you": [
+      "19"
+     ],
+     "hint": {
+      "vi": "Xác nhận lại order"
+     }
+    },
+    {
+     "other": {
+      "en": "Yes, perfect.",
+      "vi": "Đúng rồi, hoàn hảo."
+     },
+     "you": [
+      "22"
+     ],
+     "hint": {
+      "vi": "Nói giá tiền: $6.25"
+     }
+    }
+   ]
+  },
+  {
+   "id": "rush",
+   "icon": "⏱️",
+   "title": {
+    "en": "Rush hour",
+    "vi": "Giờ cao điểm"
+   },
+   "goal": {
+    "en": "Stay calm: ask the customer to slow down, confirm, and serve fast.",
+    "vi": "Bình tĩnh: xin khách nói chậm, xác nhận, phục vụ nhanh."
+   },
+   "turns": [
+    {
+     "other": {
+      "en": "Smallblackcoffeetogoplease!",
+      "vi": "(Khách nói rất nhanh)"
+     },
+     "you": [
+      "18"
+     ],
+     "hint": {
+      "vi": "Xin khách nói chậm lại"
+     }
+    },
+    {
+     "other": {
+      "en": "Small… black coffee… to go.",
+      "vi": "Cà phê đen… cỡ nhỏ… mang đi."
+     },
+     "you": [
+      "20"
+     ],
+     "hint": {
+      "vi": "Xác nhận lại order"
+     }
+    },
+    {
+     "other": {
+      "en": "Yes. I'm in a hurry!",
+      "vi": "Đúng. Tôi đang vội!"
+     },
+     "you": [
+      "23"
+     ],
+     "hint": {
+      "vi": "Hỏi tiền mặt hay thẻ"
+     }
+    },
+    {
+     "other": {
+      "en": "Card.",
+      "vi": "Thẻ."
+     },
+     "you": [
+      "25"
+     ],
+     "hint": {
+      "vi": "Hướng dẫn làm theo màn hình"
+     }
+    },
+    {
+     "other": {
+      "en": "Is my coffee ready?",
+      "vi": "Cà phê của tôi xong chưa?"
+     },
+     "you": [
+      "30"
+     ],
+     "hint": {
+      "vi": "Nói sắp xong rồi"
+     }
+    },
+    {
+     "other": {
+      "en": "Finally! Thanks.",
+      "vi": "Cuối cùng cũng xong! Cảm ơn."
+     },
+     "you": [
+      "37"
+     ],
+     "hint": {
+      "vi": "Xin lỗi vì để chờ"
+     }
+    }
+   ]
+  },
+  {
+   "id": "complaint",
+   "icon": "😟",
+   "title": {
+    "en": "Complaint",
+    "vi": "Khách phàn nàn"
+   },
+   "goal": {
+    "en": "Say sorry and fix a wrong drink politely.",
+    "vi": "Xin lỗi và làm lại ly bị sai một cách lịch sự."
+   },
+   "turns": [
+    {
+     "other": {
+      "en": "Excuse me, I asked for oat milk. This tastes like regular milk.",
+      "vi": "Xin lỗi, tôi gọi sữa yến mạch. Ly này có vị sữa thường."
+     },
+     "you": [
+      "34"
+     ],
+     "hint": {
+      "vi": "Xin chờ để kiểm tra"
+     }
+    },
+    {
+     "other": {
+      "en": "So… is it wrong?",
+      "vi": "Vậy… làm sai rồi phải không?"
+     },
+     "you": [
+      "35"
+     ],
+     "hint": {
+      "vi": "Xin lỗi và nói sẽ sửa"
+     }
+    },
+    {
+     "other": {
+      "en": "Can I get a new one?",
+      "vi": "Tôi lấy ly mới được không?"
+     },
+     "you": [
+      "36"
+     ],
+     "hint": {
+      "vi": "Nói sẽ làm lại ngay"
+     }
+    },
+    {
+     "other": {
+      "en": "Will it take long?",
+      "vi": "Có lâu không?"
+     },
+     "you": [
+      "29"
+     ],
+     "hint": {
+      "vi": "Nói chỉ một chút thôi"
+     }
+    },
+    {
+     "other": {
+      "en": "Oh, thank you.",
+      "vi": "Ồ, cảm ơn bạn."
+     },
+     "you": [
+      "37",
+      "33"
+     ],
+     "hint": {
+      "vi": "Xin lỗi vì để chờ, chào tạm biệt"
+     }
+    }
+   ]
+  },
+  {
+   "id": "smalltalk",
+   "icon": "💬",
+   "title": {
+    "en": "Small talk",
+    "vi": "Trò chuyện"
+   },
+   "goal": {
+    "en": "Chat about the day and the weather while you serve.",
+    "vi": "Trò chuyện về hôm nay và thời tiết khi phục vụ."
+   },
+   "turns": [
+    {
+     "other": {
+      "en": "Hi! Wow, long line today.",
+      "vi": "Chào! Chà, hôm nay xếp hàng dài ghê."
+     },
+     "you": [
+      "38"
+     ],
+     "hint": {
+      "vi": "Nói hôm nay đông khách"
+     }
+    },
+    {
+     "other": {
+      "en": "Yeah! And it's freezing outside.",
+      "vi": "Ừ! Mà ngoài trời lạnh cóng."
+     },
+     "you": [
+      "39"
+     ],
+     "hint": {
+      "vi": "Đồng ý: ngoài trời lạnh"
+     }
+    },
+    {
+     "other": {
+      "en": "So cold! Can I get a double-double?",
+      "vi": "Lạnh quá! Cho tôi một ly double-double."
+     },
+     "you": [
+      "4"
+     ],
+     "hint": {
+      "vi": "Hỏi cỡ ly"
+     }
+    },
+    {
+     "other": {
+      "en": "Large, please.",
+      "vi": "Cỡ lớn nhé."
+     },
+     "you": [
+      "6"
+     ],
+     "hint": {
+      "vi": "Hỏi dùng tại đây hay mang đi"
+     }
+    },
+    {
+     "other": {
+      "en": "To go. Here, keep the change!",
+      "vi": "Mang đi. Đây, khỏi thối lại nhé!"
+     },
+     "you": [
+      "28"
+     ],
+     "hint": {
+      "vi": "Cảm ơn khách"
+     }
+    },
+    {
+     "other": {
+      "en": "See you!",
+      "vi": "Gặp lại nhé!"
+     },
+     "you": [
+      "40"
+     ],
+     "hint": {
+      "vi": "Hẹn gặp lại ngày mai"
+     }
+    }
+   ]
+  }
+ ],
+ "sos": {
+  "title": {
+   "en": "When you don't understand",
+   "vi": "Khi bạn không hiểu"
+  },
+  "phrases": [
+   "17",
+   "18",
+   "34",
+   "35"
+  ]
+ }
+}

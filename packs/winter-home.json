@@ -1,0 +1,302 @@
+{
+ "schemaVersion": 1,
+ "id": "winter-home",
+ "version": 1,
+ "status": "starter",
+ "icon": "❄️",
+ "title": {
+  "en": "Winter & home",
+  "vi": "Mùa đông & nhà ở"
+ },
+ "canDo": {
+  "en": "I can tell my landlord about a problem and ask when it will be fixed.",
+  "vi": "Tôi có thể báo chủ nhà về sự cố và hỏi khi nào sửa."
+ },
+ "roles": {
+  "you": {
+   "en": "Tenant",
+   "vi": "Người thuê nhà"
+  },
+  "other": {
+   "en": "Landlord / neighbour",
+   "vi": "Chủ nhà / hàng xóm"
+  }
+ },
+ "phrases": [
+  {
+   "id": "w1",
+   "en": "The heat isn't working.",
+   "vi": "Máy sưởi không hoạt động.",
+   "keywords": [
+    "heat",
+    "working"
+   ]
+  },
+  {
+   "id": "w2",
+   "en": "Can someone fix it, please?",
+   "vi": "Có ai sửa giúp được không?",
+   "keywords": [
+    "fix"
+   ]
+  },
+  {
+   "id": "w3",
+   "en": "When can you come?",
+   "vi": "Khi nào bạn đến được?",
+   "keywords": [
+    "when",
+    "come"
+   ]
+  },
+  {
+   "id": "w4",
+   "en": "There's a leak in the bathroom.",
+   "vi": "Phòng tắm bị rò nước.",
+   "keywords": [
+    "leak",
+    "bathroom"
+   ]
+  },
+  {
+   "id": "w5",
+   "en": "Hi, I live in apartment 4B.",
+   "vi": "Chào, tôi ở căn hộ 4B.",
+   "keywords": [
+    "live",
+    "apartment"
+   ]
+  },
+  {
+   "id": "w6",
+   "en": "Since last night.",
+   "vi": "Từ tối hôm qua.",
+   "keywords": [
+    "since",
+    "night"
+   ]
+  },
+  {
+   "id": "w7",
+   "en": "Thanks, have a good one!",
+   "vi": "Cảm ơn, chúc một ngày vui vẻ!",
+   "keywords": [
+    "thanks",
+    "good"
+   ]
+  },
+  {
+   "id": "w8",
+   "en": "Do I need to shovel the snow?",
+   "vi": "Tôi có phải xúc tuyết không?",
+   "keywords": [
+    "shovel",
+    "snow"
+   ]
+  },
+  {
+   "id": "w9",
+   "en": "Where do I put the garbage and recycling?",
+   "vi": "Rác và đồ tái chế để ở đâu?",
+   "keywords": [
+    "garbage",
+    "recycling"
+   ]
+  },
+  {
+   "id": "w10",
+   "en": "Watch out, it's icy!",
+   "vi": "Cẩn thận, đường trơn đấy!",
+   "keywords": [
+    "icy"
+   ]
+  },
+  {
+   "id": "w11",
+   "en": "This is an emergency. Please come today.",
+   "vi": "Đây là việc khẩn cấp. Làm ơn đến ngay hôm nay.",
+   "keywords": [
+    "emergency",
+    "today"
+   ]
+  },
+  {
+   "id": "w12",
+   "en": "I smell gas.",
+   "vi": "Tôi ngửi thấy mùi gas.",
+   "keywords": [
+    "smell",
+    "gas"
+   ]
+  },
+  {
+   "id": "w13",
+   "en": "Sorry, can you speak slowly?",
+   "vi": "Xin lỗi, bạn nói chậm được không?",
+   "keywords": [
+    "speak",
+    "slowly"
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "en": "In most provinces, landlords must keep the heat on in winter. Tell them fast if it stops.",
+   "vi": "Ở hầu hết các tỉnh, chủ nhà phải giữ máy sưởi chạy vào mùa đông. Báo ngay nếu nó hỏng."
+  },
+  {
+   "en": "If you smell gas, leave the building and call 911.",
+   "vi": "Nếu ngửi thấy mùi gas, hãy ra khỏi nhà và gọi 911."
+  },
+  {
+   "en": "Wear a hat, gloves and boots with good grip.",
+   "vi": "Đội mũ, đeo găng tay và đi giày bốt chống trơn."
+  }
+ ],
+ "dialogue": {
+  "title": {
+   "en": "Calling the landlord",
+   "vi": "Gọi cho chủ nhà"
+  },
+  "lines": [
+   {
+    "speaker": "other",
+    "en": "Hello?",
+    "vi": "Alô?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "w5"
+   },
+   {
+    "speaker": "other",
+    "en": "Hi! What's up?",
+    "vi": "Chào! Có chuyện gì vậy?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "w1"
+   },
+   {
+    "speaker": "other",
+    "en": "Oh no. Since when?",
+    "vi": "Ôi. Từ khi nào?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "w6"
+   },
+   {
+    "speaker": "other",
+    "en": "Okay, I'll send someone.",
+    "vi": "Được, tôi sẽ cho người đến."
+   },
+   {
+    "speaker": "you",
+    "phrase": "w3"
+   },
+   {
+    "speaker": "other",
+    "en": "Tomorrow morning, around nine.",
+    "vi": "Sáng mai, khoảng chín giờ."
+   },
+   {
+    "speaker": "you",
+    "phrase": "w7"
+   }
+  ]
+ },
+ "chunks": [
+  "w1",
+  "w2",
+  "w3",
+  "w4"
+ ],
+ "roleplays": [
+  {
+   "id": "landlord",
+   "icon": "🔧",
+   "title": {
+    "en": "Call your landlord",
+    "vi": "Gọi chủ nhà"
+   },
+   "goal": {
+    "en": "Report that the heat is broken and find out when someone can come.",
+    "vi": "Báo máy sưởi hỏng và hỏi khi nào có người đến."
+   },
+   "turns": [
+    {
+     "other": {
+      "en": "Hello?",
+      "vi": "Alô?"
+     },
+     "you": [
+      "w5"
+     ],
+     "hint": {
+      "vi": "Nói bạn ở căn hộ 4B"
+     }
+    },
+    {
+     "other": {
+      "en": "Hi! What's up?",
+      "vi": "Chào! Có chuyện gì vậy?"
+     },
+     "you": [
+      "w1"
+     ],
+     "hint": {
+      "vi": "Nói máy sưởi không hoạt động"
+     }
+    },
+    {
+     "other": {
+      "en": "Oh no. Since when?",
+      "vi": "Ôi. Từ khi nào?"
+     },
+     "you": [
+      "w6"
+     ],
+     "hint": {
+      "vi": "Từ tối hôm qua"
+     }
+    },
+    {
+     "other": {
+      "en": "Okay, I'll send someone.",
+      "vi": "Được, tôi sẽ cho người đến."
+     },
+     "you": [
+      "w3"
+     ],
+     "hint": {
+      "vi": "Hỏi khi nào đến"
+     }
+    },
+    {
+     "other": {
+      "en": "Tomorrow morning, around nine.",
+      "vi": "Sáng mai, khoảng chín giờ."
+     },
+     "you": [
+      "w7"
+     ],
+     "hint": {
+      "vi": "Cảm ơn"
+     }
+    }
+   ]
+  }
+ ],
+ "sos": {
+  "title": {
+   "en": "Urgent",
+   "vi": "Khẩn cấp"
+  },
+  "phrases": [
+   "w11",
+   "w12",
+   "w13"
+  ]
+ }
+}

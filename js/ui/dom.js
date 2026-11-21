@@ -1,0 +1,50 @@
+// Small DOM helpers shared by all screens.
+export const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c =>
+  ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+// Bilingual label: English first, Vietnamese support text below.
+export function bi(en, vi) {
+  if (en && typeof en === "object") { vi = en.vi; en = en.en; }
+  return esc(en) + (vi ? '<span class="vi">' + esc(vi) + "</span>" : "");
+}
+
+export function html(el, markup) { el.innerHTML = markup; return el; }
+
+export function $(sel, root = document) { return root.querySelector(sel); }
+
+export function on(root, sel, fn) {
+  const el = root.querySelector(sel);
+  if (el) el.addEventListener("click", fn);
+  return el;
+}
+
+export function button({ en, vi, icon = "", kind = "secondary", id = "", attrs = "" }) {
+  return '<button class="btn ' + kind + '"' + (id ? ' id="' + id + '"' : "") + " " + attrs + ">" +
+    (icon ? '<span class="btn-ico" aria-hidden="true">' + icon + "</span>" : "") +
+    '<span class="btn-txt">' + bi(en, vi) + "</span></button>";
+}
+
+// Listen buttons: 1x and 0.75x. Handled by the global [data-say] click handler.
+export function listenRow(text, who = "you", { slow = true } = {}) {
+  const t = esc(text);
+  return '<div class="listen-row">' +
+    '<button class="btn listen" data-say="' + t + '" data-who="' + who + '" data-rate="1" aria-label="Listen / Nghe">🔊 <span>1×</span></button>' +
+    (slow ? '<button class="btn listen" data-say="' + t + '" data-who="' + who + '" data-rate="0.75" aria-label="Listen slowly / Nghe chậm">🐢 <span>0.75×</span></button>' : "") +
+    "</div>";
+}
+
+export function phraseCard(p, { vi = true, num = true, listen = true, cls = "" } = {}) {
+  return '<div class="card phrase ' + cls + '">' +
+    (num && p.n ? '<div class="num">#' + p.n + "</div>" : "") +
+    '<div class="en big-en">' + esc(p.en) + "</div>" +
+    (vi && p.vi ? '<div class="vi">' + esc(p.vi) + "</div>" : "") +
+    (listen ? listenRow(p.en) : "") + "</div>";
+}
+
+export function shuffle(a) {
+  a = a.slice();
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+
+export function confirmBi(en, vi) { return window.confirm(en + "\n" + vi); }
