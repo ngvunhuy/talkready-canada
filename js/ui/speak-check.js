@@ -11,6 +11,7 @@ export function canRecognize() { return rec.supported && state.settings.recognit
 export function mountSpeakCheck(el, opts) {
   const keywords = keywordsFor(opts.phrases);
   const modelText = opts.phrases.map(p => p.en).join(" ");
+  el.dataset.model = modelText;
   let mode = canRecognize() ? "rec" : "self";
   let note = "";
 
