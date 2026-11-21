@@ -1,7 +1,7 @@
 // Progress and settings. All data lives only in this browser.
 import { state, save, resetAll } from "../storage.js";
 import * as srs from "../srs.js";
-import { recheckGoal, todayRecord } from "../retention.js";
+import { recheckGoal, toMinutes, totalPracticeSeconds } from "../retention.js";
 import { supported as recSupported } from "../speech/recognition.js";
 import { supported as ttsSupported } from "../speech/tts.js";
 import { goalRing, weekStrip } from "./home.js";
@@ -10,7 +10,6 @@ import { bi, button, confirmBi } from "./dom.js";
 
 export function renderMe(root, go) {
   const lessons = Object.values(state.packs).reduce((n, p) => n + (p.lessons || 0), 0);
-  const practised = Object.values(state.days).reduce((n, d) => n + d.sec, 0);
   root.innerHTML = '<div class="screen"><h1>' + bi("My progress", "Tiến độ của tôi") + "</h1>" +
     '<div class="stats">' +
       stat("🔥", state.streak.count, "Day streak", "Ngày liên tiếp") +
@@ -18,7 +17,7 @@ export function renderMe(root, go) {
       stat("❄️", state.streak.freezes, "Freeze days", "Ngày được nghỉ") +
       stat("📚", lessons, "Lessons", "Bài học") +
       stat("🔁", srs.totalCount(), "Review cards", "Thẻ ôn tập") +
-      stat("⏱", Math.round(practised / 60), "Minutes", "Phút đã luyện") +
+      stat("⏱", toMinutes(totalPracticeSeconds()), "Total minutes", "Tổng số phút đã luyện") +
     "</div>" + weekStrip() +
     '<p class="tiny muted">' + bi("A freeze day keeps your streak safe if you miss a day. You earn one every 7 days (max 2).",
       "Ngày được nghỉ giữ chuỗi ngày nếu bạn lỡ một ngày. Cứ 7 ngày bạn được thêm một (tối đa 2).") + "</p>" +

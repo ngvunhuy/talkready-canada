@@ -71,6 +71,12 @@ export function recheckGoal() {
 export function countLesson() { todayRecord().lessons++; completeDay(); save(); }
 export function countReview() { todayRecord().reviews++; completeDay(); save(); }
 
+// One rounding rule for every minutes display, so today and all-time totals agree.
+export const toMinutes = sec => Math.floor(sec / 60);
+export function totalPracticeSeconds() {
+  return Object.values(state.days).reduce((n, d) => n + (d.sec || 0), 0);
+}
+
 export function dayStatus(key) {
   const r = state.days[key];
   if (r && (r.goalMet || r.active)) return "done";
