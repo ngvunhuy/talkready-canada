@@ -1,0 +1,357 @@
+{
+ "schemaVersion": 1,
+ "id": "cafe-08-food",
+ "version": 1,
+ "status": "complete",
+ "icon": "🥐",
+ "title": {
+  "en": "Café 8 · Food with that",
+  "vi": "Cà phê 8 · Đồ ăn kèm"
+ },
+ "canDo": {
+  "en": "I can offer food, name muffins, croissants and sandwiches, and warm food up.",
+  "vi": "Tôi có thể mời đồ ăn, gọi tên bánh muffin, bánh sừng bò, bánh mì kẹp và hâm nóng đồ ăn."
+ },
+ "roles": {
+  "you": {
+   "en": "Barista",
+   "vi": "Nhân viên pha chế"
+  },
+  "other": {
+   "en": "Customer",
+   "vi": "Khách"
+  }
+ },
+ "phrases": [
+  {
+   "id": "1",
+   "n": 1,
+   "en": "Would you like anything to eat with that?",
+   "vi": "Bạn có muốn ăn gì kèm không ạ?",
+   "keywords": [
+    "anything",
+    "eat"
+   ]
+  },
+  {
+   "id": "2",
+   "n": 2,
+   "en": "We have muffins, croissants, and sandwiches.",
+   "vi": "Chúng tôi có bánh muffin, bánh sừng bò và bánh mì kẹp.",
+   "keywords": [
+    "muffins",
+    "croissants",
+    "sandwiches"
+   ]
+  },
+  {
+   "id": "3",
+   "n": 3,
+   "en": "Would you like it warmed up?",
+   "vi": "Bạn có muốn hâm nóng không ạ?",
+   "keywords": [
+    "warmed",
+    "up"
+   ]
+  },
+  {
+   "id": "4",
+   "n": 4,
+   "en": "Blueberry or chocolate chip?",
+   "vi": "Vị việt quất hay sô-cô-la chip ạ?",
+   "keywords": [
+    "blueberry",
+    "chocolate"
+   ]
+  },
+  {
+   "id": "5",
+   "n": 5,
+   "en": "One blueberry muffin, warmed up.",
+   "vi": "Một bánh muffin việt quất, hâm nóng.",
+   "keywords": [
+    "blueberry",
+    "muffin",
+    "warmed"
+   ]
+  },
+  {
+   "id": "6",
+   "n": 6,
+   "en": "It will take two minutes.",
+   "vi": "Mất hai phút ạ.",
+   "keywords": [
+    [
+     "two",
+     "2"
+    ],
+    "minutes"
+   ]
+  },
+  {
+   "id": "7",
+   "n": 7,
+   "en": "Here is your croissant.",
+   "vi": "Bánh sừng bò của bạn đây ạ.",
+   "keywords": [
+    "here",
+    "croissant"
+   ]
+  },
+  {
+   "id": "8",
+   "n": 8,
+   "en": "Sorry, we are out of croissants.",
+   "vi": "Xin lỗi, chúng tôi hết bánh sừng bò rồi.",
+   "keywords": [
+    "out",
+    "croissants"
+   ]
+  },
+  {
+   "id": "9",
+   "n": 9,
+   "en": "The sandwich has egg and cheese.",
+   "vi": "Bánh mì kẹp có trứng và phô mai.",
+   "keywords": [
+    "egg",
+    "cheese"
+   ]
+  },
+  {
+   "id": "10",
+   "n": 10,
+   "en": "Do you need a fork or a napkin?",
+   "vi": "Bạn có cần nĩa hoặc khăn giấy không ạ?",
+   "keywords": [
+    "fork",
+    "napkin"
+   ]
+  },
+  {
+   "id": "11",
+   "n": 11,
+   "en": "Sorry, which one?",
+   "vi": "Xin lỗi, cái nào ạ?",
+   "keywords": [
+    "which",
+    "one"
+   ]
+  },
+  {
+   "id": "12",
+   "n": 12,
+   "en": "Can you point to it, please?",
+   "vi": "Bạn chỉ vào nó giúp tôi được không?",
+   "keywords": [
+    "point"
+   ]
+  },
+  {
+   "id": "13",
+   "n": 13,
+   "en": "One moment, let me check.",
+   "vi": "Chờ một chút, để tôi kiểm tra.",
+   "keywords": [
+    "moment",
+    "check"
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "en": "“Warm it up” and “heat it up” mean the same thing.",
+   "vi": "“Warm it up” và “heat it up” có nghĩa giống nhau: hâm nóng."
+  },
+  {
+   "en": "A “breakfast sandwich” usually has egg and cheese.",
+   "vi": "“Breakfast sandwich” (bánh mì kẹp bữa sáng) thường có trứng và phô mai."
+  }
+ ],
+ "dialogue": {
+  "title": {
+   "en": "A muffin with that?",
+   "vi": "Thêm bánh muffin nhé?"
+  },
+  "lines": [
+   {
+    "speaker": "other",
+    "en": "A medium coffee, please.",
+    "vi": "Cho tôi một ly cà phê cỡ vừa."
+   },
+   {
+    "speaker": "you",
+    "phrase": "1"
+   },
+   {
+    "speaker": "other",
+    "en": "What do you have?",
+    "vi": "Bạn có gì?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "2"
+   },
+   {
+    "speaker": "other",
+    "en": "A muffin, please.",
+    "vi": "Cho tôi một bánh muffin."
+   },
+   {
+    "speaker": "you",
+    "phrase": "4"
+   },
+   {
+    "speaker": "other",
+    "en": "Blueberry.",
+    "vi": "Việt quất."
+   },
+   {
+    "speaker": "you",
+    "phrase": "3"
+   },
+   {
+    "speaker": "other",
+    "en": "Yes, please.",
+    "vi": "Có, cảm ơn."
+   },
+   {
+    "speaker": "you",
+    "phrase": "5"
+   },
+   {
+    "speaker": "other",
+    "en": "Great.",
+    "vi": "Tuyệt."
+   },
+   {
+    "speaker": "you",
+    "phrase": "6"
+   }
+  ],
+  "character": "ben"
+ },
+ "chunks": [
+  "1",
+  "2",
+  "3",
+  "4",
+  "6"
+ ],
+ "roleplays": [
+  {
+   "id": "food",
+   "icon": "🥐",
+   "title": {
+    "en": "Hungry morning",
+    "vi": "Buổi sáng đói bụng"
+   },
+   "goal": {
+    "en": "Offer food, handle a sold-out item and warm up a sandwich.",
+    "vi": "Mời đồ ăn, xử lý món đã hết và hâm nóng bánh mì kẹp."
+   },
+   "turns": [
+    {
+     "other": {
+      "en": "Hi! A small tea, please.",
+      "vi": "Chào! Cho tôi một ly trà nhỏ."
+     },
+     "you": [
+      "1"
+     ],
+     "hint": {
+      "vi": "Mời khách ăn kèm"
+     },
+     "mood": "greeting"
+    },
+    {
+     "other": {
+      "en": "Hmm… what do you have?",
+      "vi": "Hừm… có những gì?"
+     },
+     "you": [
+      "2"
+     ],
+     "hint": {
+      "vi": "Kể: muffin, bánh sừng bò, bánh mì kẹp"
+     }
+    },
+    {
+     "other": {
+      "en": "A croissant, please.",
+      "vi": "Cho tôi một bánh sừng bò."
+     },
+     "you": [
+      "8"
+     ],
+     "hint": {
+      "vi": "Xin lỗi, hết bánh sừng bò"
+     }
+    },
+    {
+     "other": {
+      "en": "Oh no! Okay, a sandwich. What's in it?",
+      "vi": "Ôi! Thôi được, bánh mì kẹp. Bên trong có gì?"
+     },
+     "you": [
+      "9"
+     ],
+     "hint": {
+      "vi": "Có trứng và phô mai"
+     },
+     "mood": "sorry"
+    },
+    {
+     "other": {
+      "en": "Sounds good. One, please.",
+      "vi": "Nghe ngon đấy. Cho tôi một cái."
+     },
+     "you": [
+      "3"
+     ],
+     "hint": {
+      "vi": "Hỏi có muốn hâm nóng không"
+     }
+    },
+    {
+     "other": {
+      "en": "Yes, please. Is it fast?",
+      "vi": "Có, cảm ơn. Có nhanh không?"
+     },
+     "you": [
+      "6"
+     ],
+     "hint": {
+      "vi": "Mất hai phút"
+     }
+    },
+    {
+     "other": {
+      "en": "Perfect, thanks!",
+      "vi": "Tuyệt, cảm ơn!"
+     },
+     "you": [
+      "10"
+     ],
+     "hint": {
+      "vi": "Hỏi có cần nĩa hay khăn giấy không"
+     },
+     "mood": "happy"
+    }
+   ],
+   "character": "ben",
+   "mood": "listening"
+  }
+ ],
+ "sos": {
+  "title": {
+   "en": "When you don't know the food",
+   "vi": "Khi bạn không rõ món ăn"
+  },
+  "phrases": [
+   "11",
+   "12",
+   "13"
+  ]
+ }
+}
