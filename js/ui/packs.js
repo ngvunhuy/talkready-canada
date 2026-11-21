@@ -30,7 +30,7 @@ export async function renderPack(root, go, id) {
     '<div class="pack-list">' + p.roleplays.map(r =>
       '<button class="pack-item small" data-rp="' + esc(r.id) + '"><span class="pack-ico" aria-hidden="true">' + esc(r.icon || "🎭") + "</span>" +
       '<span class="pack-txt"><b>' + esc(r.title.en) + '</b><span class="vi">' + esc(r.title.vi) + "</span></span>" +
-      (pp.roleplays.includes(r.id) ? '<span class="tick">✓</span>' : '<span class="chev">›</span>') + "</button>").join("") + "</div>" +
+      (pp.roleplays.includes(r.id) ? '<span class="tick">✓' + (pp.rp && pp.rp[r.id] && pp.rp[r.id].times > 1 ? " ×" + pp.rp[r.id].times : "") + "</span>" : '<span class="chev">›</span>') + "</button>").join("") + "</div>" +
     '<h3 class="section-h">' + bi("Tools", "Công cụ") + "</h3>" +
     '<div class="row2">' +
       button({ en: "Phrasebook", vi: p.phrases.length + " cụm từ", icon: "📖", kind: "secondary", id: "pk-phrases" }) +

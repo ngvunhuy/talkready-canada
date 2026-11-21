@@ -7,6 +7,8 @@ import { countLesson } from "../retention.js";
 import { stop as stopSpeech } from "../speech/tts.js";
 import { abort as stopRec } from "../speech/recognition.js";
 import { esc, bi, button, confirmBi } from "../ui/dom.js";
+import { today } from "../date.js";
+import { avatar, guideId } from "../ui/characters.js";
 
 export const LESSON_LOOP = ["dialogue", "chunks", "listenPick", "wordOrder", "shadow", "speechCheck", "roleplay", "sos"];
 
@@ -56,9 +58,15 @@ export function runLesson(root, pack, opts = {}) {
       const done = packProgress(pack.id).roleplays;
       return pack.roleplays.find(r => !done.includes(r.id)) || pack.roleplays[packProgress(pack.id).lessons % pack.roleplays.length];
     },
-    markRoleplay(id) {
+    isLesson: steps.length > 1,
+    markRoleplay(id, fb) {
       const pp = packProgress(pack.id);
       if (!pp.roleplays.includes(id)) pp.roleplays.push(id);
+      pp.rp = pp.rp || {};
+      const prev = pp.rp[id] || { times: 0 };
+      pp.rp[id] = { times: prev.times + 1, last: today(), firstTry: fb.firstTry, turns: fb.turns, hints: fb.hints,
+        practice: fb.practice.map(p => p.phrase.id).filter(Boolean) };
+      fb.practice.forEach(p => p.phrase.id && srs.add(pack.id, p.phrase.id));
       save();
     },
   };
@@ -75,18 +83,19 @@ export function runLesson(root, pack, opts = {}) {
   function finish() {
     bar.style.width = "100%";
     const isLesson = steps.length > 1;
+    if (!isLesson) { teardown(); opts.onExit && opts.onExit(); return; }
     if (isLesson) {
       const pp = packProgress(pack.id);
       pp.lessons++;
-      pp.last = new Date().toISOString().slice(0, 10);
+      pp.last = today();
       pack.chunkPhrases.concat(pack.sosPhrases).forEach(p => p.id && srs.add(pack.id, p.id));
       countLesson();
       save();
     }
     stepName.innerHTML = bi("Finished", "Hoàn thành");
     body.innerHTML = '<div class="finish">' +
-      '<div class="big-emoji" aria-hidden="true">🎉</div>' +
-      "<h2>" + bi(isLesson ? "Lesson complete!" : "Role-play complete!", isLesson ? "Xong bài học!" : "Xong phần đóng vai!") + "</h2>" +
+      (avatar(guideId(), "happy", { cls: "lg center" }) || '<div class="big-emoji" aria-hidden="true">🎉</div>') +
+      "<h2>" + bi("Lesson complete!", "Xong bài học!") + "</h2>" +
       (isLesson
         ? '<div class="card cando"><div class="label">' + bi("You can now", "Bây giờ bạn có thể") + "</div>" +
             '<div class="en">✓ ' + esc(pack.canDo.en) + '</div><div class="vi">' + esc(pack.canDo.vi) + "</div></div>" +

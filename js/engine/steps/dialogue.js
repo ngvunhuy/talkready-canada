@@ -1,5 +1,6 @@
 import { esc, bi, button } from "../../ui/dom.js";
 import { speak, stop } from "../../speech/tts.js";
+import { avatar, setMood } from "../../ui/characters.js";
 
 export default {
   title: { en: "Hear the conversation", vi: "Nghe hội thoại" },
@@ -8,7 +9,7 @@ export default {
     const lines = pack.dialogue.lines;
     let playing = 0;
     body.innerHTML =
-      "<h2>" + bi(pack.dialogue.title) + "</h2>" +
+      avatar(pack.dialogue.character, "greeting", { say: bi(pack.dialogue.title) }) +
       '<p class="muted">' + bi("Listen to the whole conversation. Tap a line to hear it again.", "Nghe cả đoạn hội thoại. Chạm vào một câu để nghe lại.") + "</p>" +
       '<div class="play-row">' +
         button({ en: "Play 1×", vi: "Phát", icon: "▶", kind: "secondary", id: "dlg-1" }) +
@@ -28,6 +29,7 @@ export default {
       for (let i = 0; i < lines.length; i++) {
         if (token !== playing) return;
         mark(i);
+        setMood(body, lines[i].speaker === "other" ? "greeting" : "listening");
         bubbles[i].scrollIntoView({ block: "nearest", behavior: "smooth" });
         await speak(lines[i].en, { rate, who: lines[i].speaker });
         await new Promise(r => setTimeout(r, 350));

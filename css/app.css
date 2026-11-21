@@ -199,3 +199,6 @@ body.in-lesson .view { padding-top: 0; }
 .char.bump .char-art { animation: bump .35s ease; }
 @keyframes bump { 40% { transform: scale(1.06) rotate(-2deg); } }
 .scene { display: flex; justify-content: center; margin: 4px 0 0; }
+.fb ul { margin: 6px 0 0; padding-left: 20px; } .fb li { margin: 8px 0; }
+.fb li b { display: block; font-size: 1.1rem; } .fb .listen-row { margin-top: 8px; }
+.good-list { border-left: 6px solid var(--good); } .practice-list { border-left: 6px solid #e0a100; }

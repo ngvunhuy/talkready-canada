@@ -11,6 +11,7 @@ import { renderPacks, renderPack, renderPhrasebook, renderSos } from "./ui/packs
 import { renderReview } from "./ui/review.js";
 import { renderMe } from "./ui/me.js";
 import { bi, button } from "./ui/dom.js";
+import { loadCharacters } from "./ui/characters.js";
 
 const view = document.getElementById("view");
 const tabs = document.getElementById("tabs");
@@ -95,7 +96,7 @@ function toast(markup) {
 
 reconcileStreak();
 window.addEventListener("hashchange", route);
-route();
+loadCharacters().finally(route);
 
 if ("serviceWorker" in navigator && location.protocol !== "file:") {
   window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(err => console.warn("SW failed", err)));
