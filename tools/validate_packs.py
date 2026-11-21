@@ -25,7 +25,9 @@ for pid in idx["packs"]:
     pmap = {str(x["id"]): x for x in p.get("phrases", [])}
     need(pmap, pid, "no phrases")
     for x in p.get("phrases", []): need(x.get("en") and x.get("vi"), pid, f"phrase {x.get('id')} needs en + vi")
-    for l in p.get("dialogue", {}).get("lines", []): need(ref_ok(pmap, l), pid, f"bad dialogue line {l}")
+    for l in p.get("dialogue", {}).get("lines", []):
+        need(ref_ok(pmap, l), pid, f"bad dialogue line {l}")
+        if l.get("en"): need(l.get("vi"), pid, f"dialogue line needs vi: {l['en']}")
     need(p.get("dialogue", {}).get("lines"), pid, "dialogue.lines missing")
     need(3 <= len(p.get("chunks", [])) <= 5, pid, "chunks must have 3-5 items")
     for c in p.get("chunks", []): need(ref_ok(pmap, c), pid, f"bad chunk {c}")
@@ -34,6 +36,7 @@ for pid in idx["packs"]:
         need(rp.get("id") and rp.get("goal") and rp.get("turns"), pid, f"roleplay {rp.get('id')} needs id, goal, turns")
         for t in rp.get("turns", []):
             need(t.get("other", {}).get("en"), pid, f"roleplay {rp.get('id')}: turn needs other.en")
+            need(t.get("other", {}).get("vi"), pid, f"roleplay {rp.get('id')}: turn needs other.vi")
             for r in ([t.get("you")] if not isinstance(t.get("you"), list) else t["you"]): need(ref_ok(pmap, r), pid, f"roleplay {rp.get('id')}: bad answer {r}")
     need(p.get("sos", {}).get("phrases"), pid, "sos.phrases missing")
     for r in p.get("sos", {}).get("phrases", []): need(ref_ok(pmap, r), pid, f"bad sos ref {r}")

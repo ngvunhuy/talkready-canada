@@ -12,6 +12,9 @@
   "leo":   { "name": "Leo",   "role": { "en": "Counter staff", "vi": "Nhân viên quầy" }, "skin": "#e9b98f", "hair": "#3b2a1e", "hairStyle": "short", "eyes": "#4b3322", "outfit": "#d35400", "accessory": "cap" },
   "marc":  { "name": "Marc",  "role": { "en": "Bus driver", "vi": "Tài xế xe buýt" }, "skin": "#8d5a3b", "hair": "#141010", "hairStyle": "short", "eyes": "#2c1c12", "outfit": "#1f4e8c", "accessory": "cap", "beard": true },
   "drwong":{ "name": "Dr. Wong", "role": { "en": "Doctor", "vi": "Bác sĩ" }, "skin": "#f5d6b8", "hair": "#222", "hairStyle": "bob", "eyes": "#3a2618", "outfit": "#f4f6f8", "accessory": "stethoscope" },
-  "tremblay": { "name": "Mr. Tremblay", "role": { "en": "Landlord", "vi": "Chủ nhà" }, "skin": "#f0c8a8", "hair": "#6b6b6b", "hairStyle": "short", "eyes": "#4d6a52", "outfit": "#6d4c41", "accessory": "scarf", "beard": true }
+  "tremblay": { "name": "Mr. Tremblay", "role": { "en": "Landlord", "vi": "Chủ nhà" }, "skin": "#f0c8a8", "hair": "#6b6b6b", "hairStyle": "short", "eyes": "#4d6a52", "outfit": "#6d4c41", "accessory": "scarf", "beard": true },
+  "nora":  { "name": "Nora",  "role": { "en": "Student", "vi": "Sinh viên" }, "skin": "#e8b48f", "hair": "#1f1a24", "hairStyle": "long", "eyes": "#3a2618", "outfit": "#e67e22", "accessory": "glasses" },
+  "omar":  { "name": "Omar",  "role": { "en": "Pays with cash", "vi": "Khách trả tiền mặt" }, "skin": "#a86f4c", "hair": "#1a1412", "hairStyle": "short", "eyes": "#2c1c12", "outfit": "#556b2f", "accessory": "scarf", "beard": true },
+  "lucie": { "name": "Lucie", "role": { "en": "Fast talker", "vi": "Khách nói nhanh" }, "skin": "#f7dccb", "hair": "#e2b65a", "hairStyle": "bob", "eyes": "#4a6b8a", "outfit": "#1abc9c", "accessory": "earrings" }
  }
 }
