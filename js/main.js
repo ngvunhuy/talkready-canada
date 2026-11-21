@@ -1,5 +1,5 @@
 // App entry: routing, tab bar, practice timer, global listen buttons, service worker.
-import { state } from "./storage.js";
+import { state, save } from "./storage.js";
 import { reconcileStreak, addPracticeSeconds } from "./retention.js";
 import { loadPack } from "./content-loader.js";
 import { runLesson, LESSON_LOOP } from "./engine/lesson-engine.js";
@@ -40,6 +40,7 @@ async function lesson(id, opts, exitTo = "#/home") {
 }
 
 async function route() {
+  if (appUpdated) { save(); location.reload(); return; }
   if (current) { current.destroy(); current = null; }
   stopSpeech(); stopRec();
   let hash = location.hash || "#/";
@@ -105,6 +106,11 @@ reconcileStreak();
 window.addEventListener("hashchange", route);
 loadCharacters().finally(route);
 
+// When an updated service worker takes over, reload on the next screen change so new code runs
+// before the next lesson (the old page keeps running the cached code until then).
+let appUpdated = false;
 if ("serviceWorker" in navigator && location.protocol !== "file:") {
+  const hadController = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener("controllerchange", () => { if (hadController) appUpdated = true; });
   window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(err => console.warn("SW failed", err)));
 }
