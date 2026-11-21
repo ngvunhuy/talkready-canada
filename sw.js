@@ -1,6 +1,6 @@
 // Offline-first service worker: precaches the app shell and every content pack.
 // Bump VERSION whenever app files or packs change.
-const VERSION = "talkready-v6";
+const VERSION = "talkready-v7";
 const APP = [
   "./", "index.html", "manifest.webmanifest", "css/app.css",
   "css/motion.css", "icons/icon.svg", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png",

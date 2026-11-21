@@ -1,0 +1,345 @@
+{
+ "schemaVersion": 1,
+ "id": "cafe-13-clarify",
+ "version": 1,
+ "status": "complete",
+ "icon": "🔁",
+ "title": {
+  "en": "Café 13 · Clarification toolkit",
+  "vi": "Cà phê 13 · Bộ câu hỏi lại"
+ },
+ "canDo": {
+  "en": "I can ask people to repeat or slow down, check how to spell a name, and use the menu to point.",
+  "vi": "Tôi có thể nhờ khách nói lại hoặc nói chậm, hỏi cách đánh vần tên, và nhờ khách chỉ trên thực đơn."
+ },
+ "roles": {
+  "you": {
+   "en": "Barista",
+   "vi": "Nhân viên pha chế"
+  },
+  "other": {
+   "en": "Customer",
+   "vi": "Khách"
+  }
+ },
+ "phrases": [
+  {
+   "id": "1",
+   "n": 1,
+   "en": "Sorry, could you say that again?",
+   "vi": "Xin lỗi, bạn nói lại được không ạ?",
+   "keywords": [
+    "say",
+    "again"
+   ]
+  },
+  {
+   "id": "2",
+   "n": 2,
+   "en": "Slowly, please.",
+   "vi": "Làm ơn nói chậm thôi ạ.",
+   "keywords": [
+    "slowly"
+   ]
+  },
+  {
+   "id": "3",
+   "n": 3,
+   "en": "Can you point to it on the menu?",
+   "vi": "Bạn chỉ trên thực đơn giúp tôi được không?",
+   "keywords": [
+    "point",
+    "menu"
+   ]
+  },
+  {
+   "id": "4",
+   "n": 4,
+   "en": "How do you spell your name?",
+   "vi": "Tên bạn đánh vần thế nào ạ?",
+   "keywords": [
+    "spell",
+    "name"
+   ]
+  },
+  {
+   "id": "5",
+   "n": 5,
+   "en": "Is that L-U-C-I-E?",
+   "vi": "Có phải L-U-C-I-E không ạ?",
+   "keywords": [
+    [
+     "l u c i e",
+     "lucie",
+     "lucy"
+    ]
+   ]
+  },
+  {
+   "id": "6",
+   "n": 6,
+   "en": "Do you mean this one?",
+   "vi": "Ý bạn là cái này phải không ạ?",
+   "keywords": [
+    "mean",
+    "one"
+   ]
+  },
+  {
+   "id": "7",
+   "n": 7,
+   "en": "One more time, please.",
+   "vi": "Làm ơn nói thêm một lần nữa.",
+   "keywords": [
+    "more",
+    "time"
+   ]
+  },
+  {
+   "id": "8",
+   "n": 8,
+   "en": "So, a large mocha. Is that right?",
+   "vi": "Vậy là một ly mocha lớn. Đúng không ạ?",
+   "keywords": [
+    "large",
+    "mocha",
+    "right"
+   ]
+  },
+  {
+   "id": "9",
+   "n": 9,
+   "en": "Can you write it here, please?",
+   "vi": "Bạn viết ở đây giúp tôi được không?",
+   "keywords": [
+    "write",
+    "here"
+   ]
+  },
+  {
+   "id": "10",
+   "n": 10,
+   "en": "Thank you for your patience.",
+   "vi": "Cảm ơn bạn đã kiên nhẫn.",
+   "keywords": [
+    "thank",
+    "patience"
+   ]
+  },
+  {
+   "id": "11",
+   "n": 11,
+   "en": "Got it!",
+   "vi": "Tôi hiểu rồi!",
+   "keywords": [
+    "got"
+   ]
+  },
+  {
+   "id": "12",
+   "n": 12,
+   "en": "Sorry, I don't understand.",
+   "vi": "Xin lỗi, tôi không hiểu.",
+   "keywords": [
+    "understand"
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "en": "Asking again is normal and polite. Customers prefer it to a wrong drink.",
+   "vi": "Hỏi lại là bình thường và lịch sự. Khách thích vậy hơn là nhận sai đồ uống."
+  },
+  {
+   "en": "Spell names letter by letter: “L as in Lisa”.",
+   "vi": "Đánh vần tên từng chữ một: “L as in Lisa” (L như trong Lisa)."
+  }
+ ],
+ "dialogue": {
+  "title": {
+   "en": "Can you say that again?",
+   "vi": "Bạn nói lại được không?"
+  },
+  "lines": [
+   {
+    "speaker": "other",
+    "en": "Hi! Can I get a large mocha, extra whip?",
+    "vi": "Chào! Cho tôi một ly mocha lớn, thêm nhiều kem tươi nhé?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "1"
+   },
+   {
+    "speaker": "other",
+    "en": "A large mocha, extra whip.",
+    "vi": "Một ly mocha lớn, thêm kem tươi."
+   },
+   {
+    "speaker": "you",
+    "phrase": "2"
+   },
+   {
+    "speaker": "other",
+    "en": "Large… mocha… extra… whipped… cream.",
+    "vi": "Mocha… lớn… thêm… kem… tươi."
+   },
+   {
+    "speaker": "you",
+    "phrase": "8"
+   },
+   {
+    "speaker": "other",
+    "en": "Yes!",
+    "vi": "Đúng rồi!"
+   },
+   {
+    "speaker": "you",
+    "phrase": "4"
+   },
+   {
+    "speaker": "other",
+    "en": "Lucie. L-U-C-I-E.",
+    "vi": "Lucie. L-U-C-I-E."
+   },
+   {
+    "speaker": "you",
+    "phrase": "5"
+   },
+   {
+    "speaker": "other",
+    "en": "Yes, perfect!",
+    "vi": "Đúng, hoàn hảo!"
+   },
+   {
+    "speaker": "you",
+    "phrase": "11"
+   }
+  ],
+  "character": "lucie"
+ },
+ "chunks": [
+  "1",
+  "2",
+  "3",
+  "4",
+  "8"
+ ],
+ "roleplays": [
+  {
+   "id": "clarify",
+   "icon": "🔁",
+   "title": {
+    "en": "Fast talker",
+    "vi": "Khách nói nhanh"
+   },
+   "goal": {
+    "en": "Use clarification phrases to get a fast order and a name right.",
+    "vi": "Dùng câu hỏi lại để ghi đúng order nói nhanh và tên khách."
+   },
+   "turns": [
+    {
+     "other": {
+      "en": "Hicanigetalondonfogwithoatmilkplease?",
+      "vi": "(Khách nói rất nhanh)"
+     },
+     "you": [
+      "1"
+     ],
+     "hint": {
+      "vi": "Xin khách nói lại"
+     },
+     "mood": "rush"
+    },
+    {
+     "other": {
+      "en": "A London Fog with oat milk!",
+      "vi": "Một ly London Fog với sữa yến mạch!"
+     },
+     "you": [
+      "2"
+     ],
+     "hint": {
+      "vi": "Xin khách nói chậm"
+     },
+     "mood": "rush"
+    },
+    {
+     "other": {
+      "en": "A… London… Fog. It's a tea.",
+      "vi": "Một ly… London… Fog. Đó là một loại trà."
+     },
+     "you": [
+      "3"
+     ],
+     "hint": {
+      "vi": "Nhờ khách chỉ trên thực đơn"
+     }
+    },
+    {
+     "other": {
+      "en": "This one, here.",
+      "vi": "Cái này, đây."
+     },
+     "you": [
+      "6"
+     ],
+     "hint": {
+      "vi": "Hỏi lại: ý bạn là cái này?"
+     }
+    },
+    {
+     "other": {
+      "en": "Yes, that one!",
+      "vi": "Đúng, cái đó!"
+     },
+     "you": [
+      "4"
+     ],
+     "hint": {
+      "vi": "Hỏi cách đánh vần tên"
+     }
+    },
+    {
+     "other": {
+      "en": "Lucie. L-U-C-I-E.",
+      "vi": "Lucie. L-U-C-I-E."
+     },
+     "you": [
+      "5"
+     ],
+     "hint": {
+      "vi": "Đánh vần lại tên để xác nhận"
+     }
+    },
+    {
+     "other": {
+      "en": "Yes! Sorry, I talk fast.",
+      "vi": "Đúng! Xin lỗi, tôi nói nhanh quá."
+     },
+     "you": [
+      "10"
+     ],
+     "hint": {
+      "vi": "Cảm ơn khách đã kiên nhẫn"
+     },
+     "mood": "happy"
+    }
+   ],
+   "character": "lucie",
+   "mood": "listening"
+  }
+ ],
+ "sos": {
+  "title": {
+   "en": "Your rescue toolkit",
+   "vi": "Bộ câu cứu nguy của bạn"
+  },
+  "phrases": [
+   "12",
+   "7",
+   "9",
+   "3"
+  ]
+ }
+}

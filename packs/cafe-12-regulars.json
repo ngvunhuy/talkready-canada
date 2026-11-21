@@ -1,0 +1,371 @@
+{
+ "schemaVersion": 1,
+ "id": "cafe-12-regulars",
+ "version": 1,
+ "status": "complete",
+ "icon": "👋",
+ "title": {
+  "en": "Café 12 · Regulars and small talk",
+  "vi": "Cà phê 12 · Khách quen và trò chuyện"
+ },
+ "canDo": {
+  "en": "I can greet regulars by name, chat about the weather and say “See you tomorrow!”",
+  "vi": "Tôi có thể chào khách quen bằng tên, nói chuyện thời tiết và nói “Hẹn gặp lại ngày mai!”"
+ },
+ "roles": {
+  "you": {
+   "en": "Barista",
+   "vi": "Nhân viên pha chế"
+  },
+  "other": {
+   "en": "Customer",
+   "vi": "Khách"
+  }
+ },
+ "phrases": [
+  {
+   "id": "1",
+   "n": 1,
+   "en": "Hi, Gord! Good to see you.",
+   "vi": "Chào Gord! Rất vui được gặp anh.",
+   "keywords": [
+    "good",
+    "see"
+   ]
+  },
+  {
+   "id": "2",
+   "n": 2,
+   "en": "The usual?",
+   "vi": "Như mọi khi ạ?",
+   "keywords": [
+    "usual"
+   ]
+  },
+  {
+   "id": "3",
+   "n": 3,
+   "en": "How are you today?",
+   "vi": "Hôm nay anh khỏe không?",
+   "keywords": [
+    "how",
+    "today"
+   ]
+  },
+  {
+   "id": "4",
+   "n": 4,
+   "en": "It's so cold today!",
+   "vi": "Hôm nay lạnh quá!",
+   "keywords": [
+    "cold",
+    "today"
+   ]
+  },
+  {
+   "id": "5",
+   "n": 5,
+   "en": "It's a nice day today.",
+   "vi": "Hôm nay trời đẹp.",
+   "keywords": [
+    "nice",
+    "day"
+   ]
+  },
+  {
+   "id": "6",
+   "n": 6,
+   "en": "Is it snowing outside?",
+   "vi": "Ngoài trời có tuyết không?",
+   "keywords": [
+    "snowing",
+    "outside"
+   ]
+  },
+  {
+   "id": "7",
+   "n": 7,
+   "en": "What's your name?",
+   "vi": "Bạn tên gì ạ?",
+   "keywords": [
+    "name"
+   ]
+  },
+  {
+   "id": "8",
+   "n": 8,
+   "en": "Nice to meet you. I'm Linh.",
+   "vi": "Rất vui được gặp bạn. Tôi là Linh.",
+   "keywords": [
+    "nice",
+    "meet"
+   ]
+  },
+  {
+   "id": "9",
+   "n": 9,
+   "en": "Have a good day at work!",
+   "vi": "Chúc anh làm việc vui vẻ!",
+   "keywords": [
+    "good",
+    "work"
+   ]
+  },
+  {
+   "id": "10",
+   "n": 10,
+   "en": "See you tomorrow!",
+   "vi": "Hẹn gặp lại ngày mai!",
+   "keywords": [
+    "see",
+    "tomorrow"
+   ]
+  },
+  {
+   "id": "11",
+   "n": 11,
+   "en": "Stay warm out there!",
+   "vi": "Giữ ấm nhé!",
+   "keywords": [
+    "stay",
+    "warm"
+   ]
+  },
+  {
+   "id": "12",
+   "n": 12,
+   "en": "Sure! Coming right up.",
+   "vi": "Dạ! Có ngay ạ.",
+   "keywords": [
+    "coming",
+    "up"
+   ]
+  },
+  {
+   "id": "13",
+   "n": 13,
+   "en": "Sorry, what was your name again?",
+   "vi": "Xin lỗi, bạn tên gì nhỉ?",
+   "keywords": [
+    "name",
+    "again"
+   ]
+  },
+  {
+   "id": "14",
+   "n": 14,
+   "en": "Sorry, I'm still learning English.",
+   "vi": "Xin lỗi, tôi vẫn đang học tiếng Anh.",
+   "keywords": [
+    "learning",
+    "english"
+   ]
+  },
+  {
+   "id": "15",
+   "n": 15,
+   "en": "Yes! Me too.",
+   "vi": "Vâng! Tôi cũng vậy.",
+   "keywords": [
+    "too"
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "en": "Canadians love to talk about the weather. “Minus twenty” = −20 °C.",
+   "vi": "Người Canada rất hay nói chuyện thời tiết. “Minus twenty” = âm 20 độ C."
+  },
+  {
+   "en": "Say your own name in “I'm …”. Using a regular's name makes them feel welcome.",
+   "vi": "Hãy nói tên của bạn sau “I'm …”. Gọi tên khách quen làm họ thấy được chào đón."
+  }
+ ],
+ "dialogue": {
+  "title": {
+   "en": "Good morning, Gord!",
+   "vi": "Chào buổi sáng, Gord!"
+  },
+  "lines": [
+   {
+    "speaker": "other",
+    "en": "Morning!",
+    "vi": "Chào buổi sáng!"
+   },
+   {
+    "speaker": "you",
+    "phrase": "1"
+   },
+   {
+    "speaker": "other",
+    "en": "Good to see you too.",
+    "vi": "Tôi cũng vui được gặp bạn."
+   },
+   {
+    "speaker": "you",
+    "phrase": "3"
+   },
+   {
+    "speaker": "other",
+    "en": "Good, thanks. Brr, it's cold!",
+    "vi": "Khỏe, cảm ơn. Brr, lạnh thật!"
+   },
+   {
+    "speaker": "you",
+    "phrase": "4"
+   },
+   {
+    "speaker": "other",
+    "en": "Minus twenty!",
+    "vi": "Âm hai mươi độ!"
+   },
+   {
+    "speaker": "you",
+    "phrase": "2"
+   },
+   {
+    "speaker": "other",
+    "en": "Yes, the usual. Thanks!",
+    "vi": "Ừ, như mọi khi. Cảm ơn!"
+   },
+   {
+    "speaker": "you",
+    "phrase": "11"
+   },
+   {
+    "speaker": "other",
+    "en": "You too! Bye!",
+    "vi": "Bạn cũng vậy! Tạm biệt!"
+   },
+   {
+    "speaker": "you",
+    "phrase": "10"
+   }
+  ],
+  "character": "gord"
+ },
+ "chunks": [
+  "1",
+  "2",
+  "3",
+  "4",
+  "10"
+ ],
+ "roleplays": [
+  {
+   "id": "regulars",
+   "icon": "👋",
+   "title": {
+    "en": "A new regular",
+    "vi": "Khách quen mới"
+   },
+   "goal": {
+    "en": "Learn a regular's name, chat about the weather, and greet him by name the next day.",
+    "vi": "Biết tên khách quen, nói chuyện thời tiết và chào anh ấy bằng tên vào hôm sau."
+   },
+   "turns": [
+    {
+     "other": {
+      "en": "Good morning! Wow, it's snowing a lot.",
+      "vi": "Chào buổi sáng! Chà, tuyết rơi nhiều quá."
+     },
+     "you": [
+      "4"
+     ],
+     "hint": {
+      "vi": "Đồng ý: hôm nay lạnh quá"
+     },
+     "mood": "greeting"
+    },
+    {
+     "other": {
+      "en": "Yeah! I come here every day. I'm Gord.",
+      "vi": "Ừ! Ngày nào tôi cũng tới đây. Tôi là Gord."
+     },
+     "you": [
+      "8"
+     ],
+     "hint": {
+      "vi": "Rất vui được gặp, nói tên của bạn"
+     }
+    },
+    {
+     "other": {
+      "en": "Nice to meet you too!",
+      "vi": "Tôi cũng rất vui được gặp bạn!"
+     },
+     "you": [
+      "3"
+     ],
+     "hint": {
+      "vi": "Hỏi hôm nay anh ấy khỏe không"
+     }
+    },
+    {
+     "other": {
+      "en": "Good, thanks! A large double-double, please.",
+      "vi": "Khỏe, cảm ơn! Cho tôi một double-double cỡ lớn."
+     },
+     "you": [
+      "12"
+     ],
+     "hint": {
+      "vi": "Nói: có ngay"
+     }
+    },
+    {
+     "other": {
+      "en": "Thanks! Off to work now.",
+      "vi": "Cảm ơn! Giờ tôi đi làm đây."
+     },
+     "you": [
+      "9"
+     ],
+     "hint": {
+      "vi": "Chúc anh ấy làm việc vui vẻ"
+     }
+    },
+    {
+     "other": {
+      "en": "Thanks! See you.",
+      "vi": "Cảm ơn! Gặp lại nhé."
+     },
+     "you": [
+      "10",
+      "11"
+     ],
+     "hint": {
+      "vi": "Hẹn gặp ngày mai, giữ ấm"
+     }
+    },
+    {
+     "other": {
+      "en": "Morning! It's me again. Remember me?",
+      "vi": "Chào buổi sáng! Lại là tôi đây. Còn nhớ tôi không?"
+     },
+     "you": [
+      "1",
+      "2"
+     ],
+     "hint": {
+      "vi": "Chào Gord bằng tên, hỏi “như mọi khi?”"
+     },
+     "mood": "greeting"
+    }
+   ],
+   "character": "gord",
+   "mood": "happy"
+  }
+ ],
+ "sos": {
+  "title": {
+   "en": "When small talk is hard",
+   "vi": "Khi khó trò chuyện"
+  },
+  "phrases": [
+   "13",
+   "14",
+   "15"
+  ]
+ }
+}
