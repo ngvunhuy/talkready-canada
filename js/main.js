@@ -109,6 +109,7 @@ loadCharacters().finally(route);
 // When an updated service worker takes over, reload on the next screen change so new code runs
 // before the next lesson (the old page keeps running the cached code until then).
 let appUpdated = false;
+if (location.search) history.replaceState(null, "", location.pathname + location.hash);
 if ("serviceWorker" in navigator && location.protocol !== "file:") {
   const hadController = !!navigator.serviceWorker.controller;
   navigator.serviceWorker.addEventListener("controllerchange", () => { if (hadController) appUpdated = true; });
