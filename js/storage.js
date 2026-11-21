@@ -6,7 +6,7 @@ function defaults() {
     version: 1,
     onboarded: false,
     settings: { goalMin: 15, slow: false, recognition: true },
-    days: {},        // "YYYY-MM-DD" -> { sec, goalMet, lessons, reviews }
+    days: {},        // "YYYY-MM-DD" -> { sec, goalMet, active, lessons, reviews }
     streak: { count: 0, best: 0, last: null, freezes: 1, frozen: [] },
     srs: {},         // "packId/phraseId" -> { ef, reps, int, due, added }
     packs: {},       // packId -> { lessons, roleplays: [ids], last }

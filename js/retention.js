@@ -36,9 +36,11 @@ export function reconcileStreak() {
   save();
 }
 
+// Marks today as an active streak day. Any finished lesson or review counts, as does meeting the goal.
 function completeDay() {
   const s = state.streak;
   const t = today();
+  todayRecord().active = true;
   if (s.last === t) return;
   s.count = s.last === addDays(t, -1) ? s.count + 1 : 1;
   s.last = t;
@@ -66,12 +68,12 @@ export function recheckGoal() {
   save();
 }
 
-export function countLesson() { todayRecord().lessons++; save(); }
-export function countReview() { todayRecord().reviews++; saveSoon(); }
+export function countLesson() { todayRecord().lessons++; completeDay(); save(); }
+export function countReview() { todayRecord().reviews++; completeDay(); save(); }
 
 export function dayStatus(key) {
   const r = state.days[key];
-  if (r && r.goalMet) return "done";
+  if (r && (r.goalMet || r.active)) return "done";
   if (state.streak.frozen.includes(key)) return "frozen";
   if (r && r.sec > 0) return "partial";
   return "none";
