@@ -121,17 +121,21 @@ export function characterSVG(id, mood = "listening") {
   if (!MOODS.includes(mood)) mood = "listening";
   const skinShade = darken(c.skin, 0.88);
   const blush = mood === "greeting" || mood === "happy" || mood === "sorry";
+  const hairInHead = c.hairStyle === "bun";
+  // Groups (.c-body, .c-head, .c-eyes) are animation hooks for css/motion.css.
   return '<svg class="char-svg" viewBox="0 0 200 200" role="img" aria-label="' + esc(c.name + " – " + mood) + '">' +
-    backHair(c) +
+    '<g class="c-body">' +
+    (hairInHead ? "" : backHair(c)) +
     '<rect x="88" y="128" width="24" height="28" rx="8" fill="' + skinShade + '"/>' +
     outfit(c) +
+    '<g class="c-head">' + (hairInHead ? backHair(c) : "") +
     '<ellipse cx="59" cy="102" rx="6" ry="9" fill="' + c.skin + '"/><ellipse cx="141" cy="102" rx="6" ry="9" fill="' + c.skin + '"/>' +
     '<path d="M60 84 C60 48 140 48 140 84 L138 106 C134 128 117 142 100 144 C83 142 66 128 62 106 Z" fill="' + c.skin + '"/>' +
     (c.beard ? '<path d="M64 112 C70 136 86 148 100 148 C114 148 130 136 136 112 C130 126 118 136 100 136 C82 136 70 126 64 112 Z" fill="' + c.hair + '"/>' : "") +
     (blush ? '<ellipse cx="74" cy="117" rx="7" ry="4" fill="#f28b9b" opacity=".45"/><ellipse cx="126" cy="117" rx="7" ry="4" fill="#f28b9b" opacity=".45"/>' : "") +
-    eyes(c, mood) + brows(c, mood) +
+    '<g class="c-eyes">' + eyes(c, mood) + "</g>" + brows(c, mood) +
     '<path d="M99 110 Q101 113 98 115" stroke="' + skinShade + '" stroke-width="2" fill="none" stroke-linecap="round"/>' +
-    mouth(mood) + frontHair(c) + headwear(c) + extras(mood) +
+    mouth(mood) + frontHair(c) + headwear(c) + "</g></g>" + extras(mood) +
     "</svg>";
 }
 
