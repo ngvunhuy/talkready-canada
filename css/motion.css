@@ -1,0 +1,98 @@
+/* Presentation-only motion: character life, micro-interactions, celebration.
+   Micro-interactions are 150–400ms ease-out and use transform/opacity only.
+   Everything here is switched off under prefers-reduced-motion (see bottom and app.css). */
+:root { --ease-out: cubic-bezier(.22, .9, .36, 1); }
+
+/* ---------- Characters: idle breathing + blink ---------- */
+.char-svg .c-body { transform-origin: 100px 200px; animation: c-breathe 4.2s ease-in-out infinite; }
+.char-svg .c-head { transform-origin: 100px 142px; }
+.char-svg .c-eyes { transform-origin: 100px 101px; animation: c-blink 5.2s linear infinite; }
+.cast-face:nth-child(2) .c-eyes, .cast-face:nth-child(2) .c-body { animation-delay: -1.7s; }
+.cast-face:nth-child(3) .c-eyes, .cast-face:nth-child(3) .c-body { animation-delay: -3.1s; }
+.cast-face:nth-child(4) .c-eyes, .cast-face:nth-child(4) .c-body { animation-delay: -.9s; }
+.cast-face:nth-child(5) .c-eyes, .cast-face:nth-child(5) .c-body { animation-delay: -2.4s; }
+@keyframes c-breathe { 50% { transform: translateY(-1.2px) scale(1.008); } }
+@keyframes c-blink { 0%, 95%, 100% { transform: scaleY(1); } 97% { transform: scaleY(.08); } }
+
+/* Listening: a small, friendly nod every few seconds (the nod itself ≈ 380ms). */
+.char[data-mood="listening"] .c-head { animation: c-nod 3.4s var(--ease-out) infinite; }
+@keyframes c-nod { 0%, 88%, 100% { transform: none; } 93% { transform: translateY(2px) rotate(1.5deg); } }
+
+/* Happy: bounce when a character becomes happy (correct answer, goal reached). */
+.char[data-mood="happy"] .char-art, .char.bump[data-mood="happy"] .char-art { animation: c-happy 400ms var(--ease-out) 2; }
+@keyframes c-happy { 0%, 100% { transform: none; } 45% { transform: translateY(-10px) scale(1.04); } 70% { transform: translateY(0) scale(.98, 1.02); } }
+
+/* Mistake: a soft, encouraging head tilt ("you've got this"), never a shake. */
+.char.encourage .c-head { animation: c-tilt 400ms var(--ease-out) both; }
+.char[data-mood="sorry"] .c-head { animation: c-tilt 400ms var(--ease-out) both; }
+@keyframes c-tilt { 0% { transform: none; } 100% { transform: rotate(-6deg) translateX(-2px); } }
+
+/* Lesson complete: a short celebration hop. */
+.finish .char .char-art { animation: c-celebrate 380ms var(--ease-out) 3; }
+@keyframes c-celebrate { 0%, 100% { transform: none; } 40% { transform: translateY(-14px) rotate(-4deg) scale(1.05); } 75% { transform: translateY(0) rotate(3deg); } }
+
+/* ---------- Micro-interactions ---------- */
+.btn, .option, .tile, .pack-item, .goal-opt, .bubble, .icon-btn, .add-srs, .link, .demo-btn {
+  transition: transform 150ms var(--ease-out), opacity 150ms var(--ease-out), background-color 150ms var(--ease-out), border-color 150ms var(--ease-out);
+}
+.btn:active, .option:active, .tile:active, .pack-item:active, .goal-opt:active, .bubble:active, .add-srs:active, .demo-btn:active { transform: scale(.96); }
+.icon-btn:active { transform: scale(.9); }
+
+/* Step transitions (class toggled by js/ui/motion.js when the step or item changes). */
+.lesson-body.step-in { animation: step-in 300ms var(--ease-out) backwards; }
+@keyframes step-in { from { opacity: 0; transform: translateY(14px); } }
+
+/* Correct-answer acknowledgement. */
+.option.correct, .answer-line.right, .chip.ok { animation: pop 320ms var(--ease-out); }
+.options:has(.wrong) .option.correct { animation: none; }
+.chip.ok:nth-child(2) { animation-delay: 60ms; } .chip.ok:nth-child(3) { animation-delay: 120ms; } .chip.ok:nth-child(4) { animation-delay: 180ms; }
+.feedback.good { animation: pop-in 320ms var(--ease-out) backwards; }
+.feedback.try, .heard, .bubble.you.static, .card.hint { animation: soft-in 300ms var(--ease-out) backwards; }
+.tile.placed:last-child { animation: tile-in 180ms var(--ease-out); }
+@keyframes pop { 0% { transform: scale(1); } 45% { transform: scale(1.04); } 100% { transform: scale(1); } }
+@keyframes pop-in { from { opacity: 0; transform: scale(.92); } }
+@keyframes soft-in { from { opacity: 0; transform: translateY(8px); } }
+@keyframes tile-in { from { opacity: 0; transform: translateY(10px) scale(.9); } }
+
+/* Tiny guide face that reacts inside feedback when no character is on screen. */
+.feedback.has-fb-char { display: flex; align-items: center; gap: 10px; }
+.fb-char { flex: none; width: 44px; height: 44px; border-radius: 50%; overflow: hidden; background: #fff; display: block; }
+.fb-char .char-art { width: 44px; height: 44px; box-shadow: none; background: transparent; }
+.fb-char.char { margin: 0; }
+.feedback.has-fb-char > .fb-text { flex: 1; }
+
+/* End-of-lesson moment. */
+.finish { position: relative; }
+.finish h2 { animation: pop-in 360ms var(--ease-out) 120ms backwards; }
+.finish .cando { animation: soft-in 360ms var(--ease-out) 240ms backwards; }
+.confetti { position: absolute; left: 50%; top: 84px; width: 0; height: 0; pointer-events: none; z-index: 4; }
+.confetti i { position: absolute; left: -4px; top: -6px; width: 8px; height: 12px; border-radius: 2px; background: var(--c); opacity: 0;
+  animation: confetti-burst 400ms var(--ease-out) var(--d) forwards, confetti-fade 300ms ease-out calc(var(--d) + 450ms) forwards; }
+.confetti i:nth-child(3n) { border-radius: 50%; width: 9px; height: 9px; }
+@keyframes confetti-burst { from { opacity: 1; transform: translate(0, 0) rotate(0) scale(.6); } to { opacity: 1; transform: translate(var(--x), var(--y)) rotate(var(--r)) scale(1); } }
+@keyframes confetti-fade { from { opacity: 1; transform: translate(var(--x), var(--y)) rotate(var(--r)); } to { opacity: 0; transform: translate(var(--x), calc(var(--y) + 26px)) rotate(var(--r)); } }
+
+/* Dashboard progress ring (stroke animation triggered by motion.js on mount). */
+.ring-fg.ring-anim { transition: stroke-dashoffset 400ms var(--ease-out); }
+.ring-wrap .ring-label { animation: pop-in 320ms var(--ease-out) 120ms backwards; }
+
+/* Screen entrance for non-lesson views. */
+.view > .screen { animation: soft-in 260ms var(--ease-out) backwards; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .confetti { display: none; }
+}
+
+/* Hero scene: steam rising from the cup, timer for "your turn", soft entrance. */
+.hero-cup .steam path { animation: steam 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center bottom; }
+.hero-cup .steam .s2 { animation-delay: -1.2s; }
+@keyframes steam { 0% { opacity: 0; transform: translateY(4px); } 40% { opacity: .9; } 100% { opacity: 0; transform: translateY(-6px); } }
+.hero-say { animation: pop-in 320ms var(--ease-out) 200ms backwards; transform-origin: center top; }
+.demo-status:not(:empty) { animation: soft-in 260ms var(--ease-out) backwards; }
+.demo-status.done .demo-msg { animation: pop-in 300ms var(--ease-out) backwards; }
+.demo-timer i { animation: timer linear forwards; }
+@keyframes timer { to { transform: scaleX(1); } }
+.demo-status.your-turn .demo-mic { display: inline-block; animation: mic-pulse 900ms ease-in-out infinite; }
+@keyframes mic-pulse { 50% { transform: scale(1.18); } }
+@media (prefers-reduced-motion: reduce) { .demo-timer { display: none; } }
