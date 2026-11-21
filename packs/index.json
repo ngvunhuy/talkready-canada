@@ -2,6 +2,8 @@
  "schemaVersion": 1,
  "packs": [
   "cafe-counter",
+  "cafe-06-sizes-milk",
+  "cafe-07-tea-drinks",
   "supermarket",
   "food-ordering",
   "transit",

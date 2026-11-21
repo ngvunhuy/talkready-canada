@@ -1,0 +1,371 @@
+{
+ "schemaVersion": 1,
+ "id": "cafe-07-tea-drinks",
+ "version": 1,
+ "status": "complete",
+ "icon": "🍵",
+ "title": {
+  "en": "Café 7 · Tea and other drinks",
+  "vi": "Cà phê 7 · Trà và đồ uống khác"
+ },
+ "canDo": {
+  "en": "I can sell tea, hot chocolate and iced drinks, and ask “With honey or sugar?”",
+  "vi": "Tôi có thể bán trà, sô-cô-la nóng và đồ uống đá, và hỏi “Có mật ong hay đường không?”"
+ },
+ "roles": {
+  "you": {
+   "en": "Barista",
+   "vi": "Nhân viên pha chế"
+  },
+  "other": {
+   "en": "Customer",
+   "vi": "Khách"
+  }
+ },
+ "phrases": [
+  {
+   "id": "1",
+   "n": 1,
+   "en": "We have black tea, green tea, and mint tea.",
+   "vi": "Chúng tôi có trà đen, trà xanh và trà bạc hà.",
+   "keywords": [
+    "black",
+    "green",
+    "mint"
+   ]
+  },
+  {
+   "id": "2",
+   "n": 2,
+   "en": "With honey or sugar?",
+   "vi": "Có thêm mật ong hay đường không ạ?",
+   "keywords": [
+    "honey",
+    "sugar"
+   ]
+  },
+  {
+   "id": "3",
+   "n": 3,
+   "en": "Would you like it hot or iced?",
+   "vi": "Bạn muốn uống nóng hay đá ạ?",
+   "keywords": [
+    "hot",
+    "iced"
+   ]
+  },
+  {
+   "id": "4",
+   "n": 4,
+   "en": "Hot chocolate with whipped cream?",
+   "vi": "Sô-cô-la nóng có kem tươi không ạ?",
+   "keywords": [
+    "chocolate",
+    "whipped",
+    "cream"
+   ]
+  },
+  {
+   "id": "5",
+   "n": 5,
+   "en": "One iced tea, coming up.",
+   "vi": "Một ly trà đá, có ngay ạ.",
+   "keywords": [
+    "iced",
+    "tea"
+   ]
+  },
+  {
+   "id": "6",
+   "n": 6,
+   "en": "The tea is very hot. Be careful.",
+   "vi": "Trà rất nóng. Cẩn thận nhé.",
+   "keywords": [
+    "tea",
+    "hot",
+    "careful"
+   ]
+  },
+  {
+   "id": "7",
+   "n": 7,
+   "en": "Do you want milk in your tea?",
+   "vi": "Bạn có muốn cho sữa vào trà không ạ?",
+   "keywords": [
+    "milk",
+    "tea"
+   ]
+  },
+  {
+   "id": "8",
+   "n": 8,
+   "en": "Sorry, we don't have that.",
+   "vi": "Xin lỗi, chúng tôi không có loại đó.",
+   "keywords": [
+    [
+     "don't",
+     "do not"
+    ],
+    "have"
+   ]
+  },
+  {
+   "id": "9",
+   "n": 9,
+   "en": "Here is the menu for cold drinks.",
+   "vi": "Đây là thực đơn đồ uống lạnh.",
+   "keywords": [
+    "menu",
+    "cold",
+    "drinks"
+   ]
+  },
+  {
+   "id": "10",
+   "n": 10,
+   "en": "Honey is on the counter.",
+   "vi": "Mật ong ở trên quầy.",
+   "keywords": [
+    "honey",
+    "counter"
+   ]
+  },
+  {
+   "id": "11",
+   "n": 11,
+   "en": "Great! Your drinks will be ready soon.",
+   "vi": "Tuyệt! Đồ uống của bạn sẽ xong ngay.",
+   "keywords": [
+    "drinks",
+    "ready"
+   ]
+  },
+  {
+   "id": "12",
+   "n": 12,
+   "en": "Sorry, hot or iced?",
+   "vi": "Xin lỗi, nóng hay đá ạ?",
+   "keywords": [
+    "hot",
+    "iced"
+   ]
+  },
+  {
+   "id": "13",
+   "n": 13,
+   "en": "Can you show me on the menu?",
+   "vi": "Bạn chỉ cho tôi trên thực đơn được không?",
+   "keywords": [
+    "show",
+    "menu"
+   ]
+  },
+  {
+   "id": "14",
+   "n": 14,
+   "en": "One moment, I will ask my coworker.",
+   "vi": "Chờ một chút, tôi hỏi đồng nghiệp.",
+   "keywords": [
+    "moment",
+    "ask",
+    "coworker"
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "en": "A “steeped tea” is strong black tea, often with milk and sugar.",
+   "vi": "“Steeped tea” là trà đen đậm, thường có sữa và đường."
+  },
+  {
+   "en": "A “London Fog” is Earl Grey tea with steamed milk and vanilla.",
+   "vi": "“London Fog” là trà Earl Grey với sữa nóng và vani."
+  }
+ ],
+ "dialogue": {
+  "title": {
+   "en": "Tea and hot chocolate",
+   "vi": "Trà và sô-cô-la nóng"
+  },
+  "lines": [
+   {
+    "speaker": "other",
+    "en": "Hi! Do you have tea?",
+    "vi": "Chào! Ở đây có trà không?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "1"
+   },
+   {
+    "speaker": "other",
+    "en": "Green tea, please.",
+    "vi": "Cho tôi trà xanh."
+   },
+   {
+    "speaker": "you",
+    "phrase": "3"
+   },
+   {
+    "speaker": "other",
+    "en": "Hot, please.",
+    "vi": "Nóng nhé."
+   },
+   {
+    "speaker": "you",
+    "phrase": "2"
+   },
+   {
+    "speaker": "other",
+    "en": "Honey, please.",
+    "vi": "Mật ong nhé."
+   },
+   {
+    "speaker": "you",
+    "en": "Okay. Anything else?",
+    "vi": "Dạ. Còn gì nữa không ạ?"
+   },
+   {
+    "speaker": "other",
+    "en": "And a hot chocolate for my son.",
+    "vi": "Và một ly sô-cô-la nóng cho con trai tôi."
+   },
+   {
+    "speaker": "you",
+    "phrase": "4"
+   },
+   {
+    "speaker": "other",
+    "en": "Yes, please!",
+    "vi": "Có, cảm ơn!"
+   },
+   {
+    "speaker": "you",
+    "phrase": "6"
+   }
+  ],
+  "character": "chloe"
+ },
+ "chunks": [
+  "1",
+  "2",
+  "3",
+  "4",
+  "6"
+ ],
+ "roleplays": [
+  {
+   "id": "tea",
+   "icon": "🍵",
+   "title": {
+    "en": "Not a coffee drinker",
+    "vi": "Khách không uống cà phê"
+   },
+   "goal": {
+    "en": "Sell a tea and a hot chocolate, and ask “With honey or sugar?”",
+    "vi": "Bán một ly trà và một ly sô-cô-la nóng, và hỏi “Có mật ong hay đường không?”"
+   },
+   "turns": [
+    {
+     "other": {
+      "en": "Hi! I don't drink coffee. Do you have tea?",
+      "vi": "Chào! Tôi không uống cà phê. Ở đây có trà không?"
+     },
+     "you": [
+      "1"
+     ],
+     "hint": {
+      "vi": "Kể ba loại trà"
+     },
+     "mood": "greeting"
+    },
+    {
+     "other": {
+      "en": "Mint tea, please.",
+      "vi": "Cho tôi trà bạc hà."
+     },
+     "you": [
+      "3"
+     ],
+     "hint": {
+      "vi": "Hỏi nóng hay đá"
+     }
+    },
+    {
+     "other": {
+      "en": "Iced, please. It's warm today.",
+      "vi": "Đá nhé. Hôm nay trời ấm."
+     },
+     "you": [
+      "2"
+     ],
+     "hint": {
+      "vi": "Hỏi mật ong hay đường"
+     }
+    },
+    {
+     "other": {
+      "en": "Sugar, please.",
+      "vi": "Đường nhé."
+     },
+     "you": [
+      "5"
+     ],
+     "hint": {
+      "vi": "Nói: một trà đá, có ngay"
+     }
+    },
+    {
+     "other": {
+      "en": "Oh, and a hot chocolate for my friend.",
+      "vi": "À, thêm một ly sô-cô-la nóng cho bạn tôi."
+     },
+     "you": [
+      "4"
+     ],
+     "hint": {
+      "vi": "Hỏi có kem tươi không"
+     }
+    },
+    {
+     "other": {
+      "en": "No, thanks. Do you have bubble tea?",
+      "vi": "Không, cảm ơn. Ở đây có trà sữa trân châu không?"
+     },
+     "you": [
+      "8"
+     ],
+     "hint": {
+      "vi": "Xin lỗi, không có loại đó"
+     }
+    },
+    {
+     "other": {
+      "en": "Oh, okay. That's all!",
+      "vi": "À, được rồi. Vậy thôi!"
+     },
+     "you": [
+      "11"
+     ],
+     "hint": {
+      "vi": "Nói đồ uống sẽ xong ngay"
+     },
+     "mood": "happy"
+    }
+   ],
+   "character": "chloe",
+   "mood": "listening"
+  }
+ ],
+ "sos": {
+  "title": {
+   "en": "When you don't know the drink",
+   "vi": "Khi bạn không biết đồ uống đó"
+  },
+  "phrases": [
+   "12",
+   "13",
+   "14"
+  ]
+ }
+}
