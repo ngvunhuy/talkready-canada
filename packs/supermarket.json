@@ -1,0 +1,281 @@
+{
+ "schemaVersion": 1,
+ "id": "supermarket",
+ "version": 1,
+ "status": "starter",
+ "icon": "🛒",
+ "title": {
+  "en": "Supermarket",
+  "vi": "Siêu thị"
+ },
+ "canDo": {
+  "en": "I can find food, answer the cashier's questions and pay.",
+  "vi": "Tôi có thể tìm đồ, trả lời câu hỏi của thu ngân và thanh toán."
+ },
+ "roles": {
+  "you": {
+   "en": "Shopper",
+   "vi": "Người mua"
+  },
+  "other": {
+   "en": "Cashier / staff",
+   "vi": "Thu ngân / nhân viên"
+  }
+ },
+ "phrases": [
+  {
+   "id": "s1",
+   "en": "Excuse me, where can I find the milk?",
+   "vi": "Xin lỗi, sữa để ở đâu vậy?",
+   "keywords": [
+    "where",
+    "find",
+    "milk"
+   ]
+  },
+  {
+   "id": "s2",
+   "en": "How much is this?",
+   "vi": "Cái này bao nhiêu tiền?",
+   "keywords": [
+    "how",
+    "much"
+   ]
+  },
+  {
+   "id": "s3",
+   "en": "No bag, thanks.",
+   "vi": "Không cần túi, cảm ơn.",
+   "keywords": [
+    "no",
+    "bag"
+   ]
+  },
+  {
+   "id": "s4",
+   "en": "Can I pay by card?",
+   "vi": "Tôi trả bằng thẻ được không?",
+   "keywords": [
+    "pay",
+    "card"
+   ]
+  },
+  {
+   "id": "s5",
+   "en": "Yes, I have a points card.",
+   "vi": "Có, tôi có thẻ tích điểm.",
+   "keywords": [
+    "points",
+    "card"
+   ]
+  },
+  {
+   "id": "s6",
+   "en": "Yes, I did, thanks.",
+   "vi": "Có, tìm được rồi, cảm ơn.",
+   "keywords": [
+    "yes",
+    "thanks"
+   ]
+  },
+  {
+   "id": "s7",
+   "en": "Is this on sale?",
+   "vi": "Món này có đang giảm giá không?",
+   "keywords": [
+    "sale"
+   ]
+  },
+  {
+   "id": "s8",
+   "en": "Thanks, have a good one!",
+   "vi": "Cảm ơn, chúc một ngày vui vẻ!",
+   "keywords": [
+    "thanks",
+    "good"
+   ]
+  },
+  {
+   "id": "s9",
+   "en": "Sorry, I don't understand.",
+   "vi": "Xin lỗi, tôi không hiểu.",
+   "keywords": [
+    "sorry",
+    "understand"
+   ]
+  },
+  {
+   "id": "s10",
+   "en": "Can you show me, please?",
+   "vi": "Bạn chỉ cho tôi được không?",
+   "keywords": [
+    "show"
+   ]
+  },
+  {
+   "id": "s11",
+   "en": "Can you write it down, please?",
+   "vi": "Bạn viết ra giúp tôi được không?",
+   "keywords": [
+    "write",
+    "down"
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "en": "Bags often cost extra. Bring your own bag.",
+   "vi": "Túi thường phải trả thêm tiền. Hãy mang túi của mình."
+  },
+  {
+   "en": "Some items have tax added at checkout.",
+   "vi": "Một số món sẽ cộng thêm thuế khi tính tiền."
+  }
+ ],
+ "dialogue": {
+  "title": {
+   "en": "At the checkout",
+   "vi": "Ở quầy tính tiền"
+  },
+  "lines": [
+   {
+    "speaker": "other",
+    "en": "Hi! Did you find everything okay?",
+    "vi": "Chào! Bạn tìm được đủ đồ không?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "s6"
+   },
+   {
+    "speaker": "other",
+    "en": "Do you need a bag?",
+    "vi": "Bạn có cần túi không?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "s3"
+   },
+   {
+    "speaker": "other",
+    "en": "Do you have a points card?",
+    "vi": "Bạn có thẻ tích điểm không?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "s5"
+   },
+   {
+    "speaker": "other",
+    "en": "Your total is twenty-three forty.",
+    "vi": "Tổng cộng là 23 đô 40."
+   },
+   {
+    "speaker": "you",
+    "phrase": "s4"
+   },
+   {
+    "speaker": "other",
+    "en": "Sure. Tap when you're ready.",
+    "vi": "Được. Bạn chạm thẻ khi sẵn sàng nhé."
+   },
+   {
+    "speaker": "you",
+    "phrase": "s8"
+   }
+  ]
+ },
+ "chunks": [
+  "s1",
+  "s2",
+  "s3",
+  "s4"
+ ],
+ "roleplays": [
+  {
+   "id": "checkout",
+   "icon": "🧾",
+   "title": {
+    "en": "Checkout",
+    "vi": "Tính tiền"
+   },
+   "goal": {
+    "en": "Pay by card and say no to a bag.",
+    "vi": "Trả bằng thẻ và từ chối lấy túi."
+   },
+   "turns": [
+    {
+     "other": {
+      "en": "Hi! Did you find everything okay?",
+      "vi": "Chào! Bạn tìm được đủ đồ không?"
+     },
+     "you": [
+      "s6"
+     ],
+     "hint": {
+      "vi": "Nói có, cảm ơn"
+     }
+    },
+    {
+     "other": {
+      "en": "Do you need a bag?",
+      "vi": "Bạn có cần túi không?"
+     },
+     "you": [
+      "s3"
+     ],
+     "hint": {
+      "vi": "Từ chối lấy túi"
+     }
+    },
+    {
+     "other": {
+      "en": "Do you have a points card?",
+      "vi": "Bạn có thẻ tích điểm không?"
+     },
+     "you": [
+      "s5"
+     ],
+     "hint": {
+      "vi": "Nói bạn có thẻ tích điểm"
+     }
+    },
+    {
+     "other": {
+      "en": "Your total is twenty-three forty.",
+      "vi": "Tổng cộng là 23 đô 40."
+     },
+     "you": [
+      "s4"
+     ],
+     "hint": {
+      "vi": "Hỏi trả bằng thẻ"
+     }
+    },
+    {
+     "other": {
+      "en": "Sure. Tap when you're ready.",
+      "vi": "Được. Bạn chạm thẻ khi sẵn sàng nhé."
+     },
+     "you": [
+      "s8"
+     ],
+     "hint": {
+      "vi": "Cảm ơn và chào tạm biệt"
+     }
+    }
+   ]
+  }
+ ],
+ "sos": {
+  "title": {
+   "en": "When you're stuck",
+   "vi": "Khi bạn bị bí"
+  },
+  "phrases": [
+   "s9",
+   "s10",
+   "s11"
+  ]
+ }
+}

@@ -1,0 +1,102 @@
+// App entry: routing, tab bar, practice timer, global listen buttons, service worker.
+import { state } from "./storage.js";
+import { reconcileStreak, addPracticeSeconds } from "./retention.js";
+import { loadPack } from "./content-loader.js";
+import { runLesson, LESSON_LOOP } from "./engine/lesson-engine.js";
+import { speak, stop as stopSpeech } from "./speech/tts.js";
+import { abort as stopRec } from "./speech/recognition.js";
+import { renderOnboarding } from "./ui/onboarding.js";
+import { renderHome } from "./ui/home.js";
+import { renderPacks, renderPack, renderPhrasebook, renderSos } from "./ui/packs.js";
+import { renderReview } from "./ui/review.js";
+import { renderMe } from "./ui/me.js";
+import { bi, button } from "./ui/dom.js";
+
+const view = document.getElementById("view");
+const tabs = document.getElementById("tabs");
+const back = document.getElementById("back");
+let current = null;
+
+const go = hash => { if (location.hash === hash) route(); else location.hash = hash; };
+
+const ROUTES = [
+  [/^#\/home$/, () => renderHome(view, go), "home"],
+  [/^#\/packs$/, () => renderPacks(view, go), "packs"],
+  [/^#\/pack\/([\w-]+)$/, id => renderPack(view, go, id), "packs", "#/packs"],
+  [/^#\/phrases\/([\w-]+)$/, id => renderPhrasebook(view, go, id), "packs", id => "#/pack/" + id],
+  [/^#\/sos\/([\w-]+)$/, id => renderSos(view, go, id), "packs", id => "#/pack/" + id],
+  [/^#\/review$/, () => renderReview(view, go), "review"],
+  [/^#\/me$/, () => renderMe(view, go), "me"],
+  [/^#\/lesson\/([\w-]+)$/, async id => lesson(id, {}), null],
+  [/^#\/roleplay\/([\w-]+)\/([\w-]+)$/, async (id, rp) => lesson(id, { steps: ["roleplay"], roleplayId: rp }, "#/pack/" + id), null],
+];
+
+async function lesson(id, opts, exitTo = "#/home") {
+  const pack = await loadPack(id);
+  current = runLesson(view, pack, { steps: LESSON_LOOP, ...opts, onExit: () => go(exitTo) });
+}
+
+async function route() {
+  if (current) { current.destroy(); current = null; }
+  stopSpeech(); stopRec();
+  let hash = location.hash || "#/";
+  if (!state.onboarded && !/^#\/lesson\//.test(hash)) hash = "#/welcome";
+  else if (hash === "#/" || hash === "#/welcome") hash = "#/home";
+
+  document.body.classList.remove("in-lesson", "no-tabs");
+  window.scrollTo(0, 0);
+  try {
+    if (hash === "#/welcome") {
+      document.body.classList.add("no-tabs");
+      back.hidden = true;
+      return await renderOnboarding(view, go);
+    }
+    for (const [re, fn, tab, backTo] of ROUTES) {
+      const m = hash.match(re);
+      if (!m) continue;
+      if (!tab) document.body.classList.add("in-lesson");
+      tabs.querySelectorAll("a").forEach(a => a.classList.toggle("on", a.dataset.tab === tab));
+      back.hidden = !backTo;
+      if (backTo) back.onclick = () => go(typeof backTo === "function" ? backTo(m[1]) : backTo);
+      return await fn(...m.slice(1));
+    }
+    go("#/home");
+  } catch (e) {
+    console.error(e);
+    view.innerHTML = '<div class="screen center-screen"><h2>' + bi("Something went wrong", "Đã có lỗi xảy ra") + "</h2>" +
+      '<p class="muted">' + String(e.message || e) + "</p>" + button({ en: "Home", vi: "Trang chính", kind: "primary", id: "err-home" }) + "</div>";
+    view.querySelector("#err-home").onclick = () => go("#/home");
+  }
+}
+
+// Any element with data-say speaks its text (1x or 0.75x).
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-say]");
+  if (!b) return;
+  speak(b.dataset.say, { rate: +b.dataset.rate || 1, who: b.dataset.who || "you" });
+});
+
+// Practice timer: counts active, visible time with recent interaction (no idle counting).
+let lastActive = Date.now();
+["pointerdown", "keydown", "touchstart"].forEach(ev => document.addEventListener(ev, () => { lastActive = Date.now(); }, { passive: true }));
+setInterval(() => {
+  if (document.visibilityState !== "visible" || !state.onboarded) return;
+  if (Date.now() - lastActive > 90000) return;
+  if (addPracticeSeconds(5)) toast(bi("Daily goal done! 🎉", "Đã xong mục tiêu hôm nay!"));
+}, 5000);
+
+function toast(markup) {
+  const t = document.createElement("div");
+  t.className = "toast";
+  t.innerHTML = markup;
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), 3500);
+}
+
+reconcileStreak();
+window.addEventListener("hashchange", route);
+route();
+
+if ("serviceWorker" in navigator && location.protocol !== "file:") {
+  window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(err => console.warn("SW failed", err)));
+}

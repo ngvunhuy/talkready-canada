@@ -1,0 +1,295 @@
+{
+ "schemaVersion": 1,
+ "id": "food-ordering",
+ "version": 1,
+ "status": "starter",
+ "icon": "🍔",
+ "title": {
+  "en": "Food ordering & delivery",
+  "vi": "Gọi đồ ăn & giao hàng"
+ },
+ "canDo": {
+  "en": "I can order a meal at a counter, change it, and fix a delivery problem.",
+  "vi": "Tôi có thể gọi món ở quầy, đổi yêu cầu và báo lỗi đơn giao hàng."
+ },
+ "roles": {
+  "you": {
+   "en": "Customer",
+   "vi": "Khách"
+  },
+  "other": {
+   "en": "Staff",
+   "vi": "Nhân viên"
+  }
+ },
+ "phrases": [
+  {
+   "id": "f1",
+   "en": "Can I get a number three, please?",
+   "vi": "Cho tôi phần số ba nhé.",
+   "keywords": [
+    [
+     "number",
+     "#"
+    ],
+    [
+     "three",
+     "3"
+    ]
+   ]
+  },
+  {
+   "id": "f2",
+   "en": "A medium Coke, please.",
+   "vi": "Một ly Coca cỡ vừa nhé.",
+   "keywords": [
+    "medium",
+    "coke"
+   ]
+  },
+  {
+   "id": "f3",
+   "en": "No onions, please.",
+   "vi": "Không hành nhé.",
+   "keywords": [
+    "no",
+    "onions"
+   ]
+  },
+  {
+   "id": "f4",
+   "en": "That's all, thanks.",
+   "vi": "Vậy thôi, cảm ơn.",
+   "keywords": [
+    "all",
+    "thanks"
+   ]
+  },
+  {
+   "id": "f5",
+   "en": "To go, please.",
+   "vi": "Mang đi nhé.",
+   "keywords": [
+    "go"
+   ]
+  },
+  {
+   "id": "f6",
+   "en": "Thank you!",
+   "vi": "Cảm ơn!",
+   "keywords": [
+    "thank"
+   ]
+  },
+  {
+   "id": "f7",
+   "en": "What comes with it?",
+   "vi": "Món này kèm theo gì?",
+   "keywords": [
+    "comes",
+    "with"
+   ]
+  },
+  {
+   "id": "f8",
+   "en": "Please leave it at the door.",
+   "vi": "Làm ơn để ở trước cửa.",
+   "keywords": [
+    "leave",
+    "door"
+   ]
+  },
+  {
+   "id": "f9",
+   "en": "Sorry, my order is missing a drink.",
+   "vi": "Xin lỗi, đơn của tôi thiếu một ly nước.",
+   "keywords": [
+    "order",
+    "missing",
+    "drink"
+   ]
+  },
+  {
+   "id": "f10",
+   "en": "Sorry, can you repeat that?",
+   "vi": "Xin lỗi, bạn nhắc lại được không?",
+   "keywords": [
+    "repeat"
+   ]
+  },
+  {
+   "id": "f11",
+   "en": "I'm allergic to peanuts.",
+   "vi": "Tôi bị dị ứng đậu phộng.",
+   "keywords": [
+    "allergic",
+    "peanuts"
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "en": "A “combo” is usually a burger, fries and a drink.",
+   "vi": "“Combo” thường gồm bánh burger, khoai tây chiên và nước."
+  },
+  {
+   "en": "At sit-down restaurants, people usually tip 15–20%.",
+   "vi": "Ở nhà hàng có phục vụ bàn, người ta thường tip 15–20%."
+  }
+ ],
+ "dialogue": {
+  "title": {
+   "en": "At the counter",
+   "vi": "Ở quầy gọi món"
+  },
+  "lines": [
+   {
+    "speaker": "other",
+    "en": "Hi! What can I get for you?",
+    "vi": "Chào! Bạn muốn gọi gì?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "f1"
+   },
+   {
+    "speaker": "other",
+    "en": "What would you like to drink?",
+    "vi": "Bạn muốn uống gì?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "f2"
+   },
+   {
+    "speaker": "other",
+    "en": "Anything else?",
+    "vi": "Còn gì nữa không?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "f3"
+   },
+   {
+    "speaker": "other",
+    "en": "Sure, no onions. Anything else?",
+    "vi": "Được, không hành. Còn gì nữa không?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "f4"
+   },
+   {
+    "speaker": "other",
+    "en": "For here or to go?",
+    "vi": "Ăn tại đây hay mang đi?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "f5"
+   },
+   {
+    "speaker": "other",
+    "en": "That's twelve fifty. Your number is forty-two.",
+    "vi": "Hết 12 đô 50. Số của bạn là 42."
+   },
+   {
+    "speaker": "you",
+    "phrase": "f6"
+   }
+  ]
+ },
+ "chunks": [
+  "f1",
+  "f3",
+  "f4",
+  "f5"
+ ],
+ "roleplays": [
+  {
+   "id": "combo",
+   "icon": "🍟",
+   "title": {
+    "en": "Order a combo",
+    "vi": "Gọi một phần combo"
+   },
+   "goal": {
+    "en": "Order a number three with no onions, to go.",
+    "vi": "Gọi phần số ba, không hành, mang đi."
+   },
+   "turns": [
+    {
+     "other": {
+      "en": "Hi! What can I get for you?",
+      "vi": "Chào! Bạn muốn gọi gì?"
+     },
+     "you": [
+      "f1"
+     ],
+     "hint": {
+      "vi": "Gọi phần số ba"
+     }
+    },
+    {
+     "other": {
+      "en": "What would you like to drink?",
+      "vi": "Bạn muốn uống gì?"
+     },
+     "you": [
+      "f2"
+     ],
+     "hint": {
+      "vi": "Gọi một ly Coca cỡ vừa"
+     }
+    },
+    {
+     "other": {
+      "en": "Anything else?",
+      "vi": "Còn gì nữa không?"
+     },
+     "you": [
+      "f3"
+     ],
+     "hint": {
+      "vi": "Nói không hành"
+     }
+    },
+    {
+     "other": {
+      "en": "Sure. For here or to go?",
+      "vi": "Được. Ăn tại đây hay mang đi?"
+     },
+     "you": [
+      "f5"
+     ],
+     "hint": {
+      "vi": "Nói mang đi"
+     }
+    },
+    {
+     "other": {
+      "en": "That's twelve fifty.",
+      "vi": "Hết 12 đô 50."
+     },
+     "you": [
+      "f6"
+     ],
+     "hint": {
+      "vi": "Cảm ơn"
+     }
+    }
+   ]
+  }
+ ],
+ "sos": {
+  "title": {
+   "en": "Problems & safety",
+   "vi": "Sự cố & an toàn"
+  },
+  "phrases": [
+   "f10",
+   "f11",
+   "f9"
+  ]
+ }
+}

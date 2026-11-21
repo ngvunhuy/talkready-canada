@@ -1,0 +1,277 @@
+{
+ "schemaVersion": 1,
+ "id": "transit",
+ "version": 1,
+ "status": "starter",
+ "icon": "🚌",
+ "title": {
+  "en": "Bus & train",
+  "vi": "Xe buýt & tàu"
+ },
+ "canDo": {
+  "en": "I can ask if a bus goes my way, pay, and ask where to get off.",
+  "vi": "Tôi có thể hỏi xe buýt có đi đúng đường không, trả tiền và hỏi chỗ xuống."
+ },
+ "roles": {
+  "you": {
+   "en": "Rider",
+   "vi": "Hành khách"
+  },
+  "other": {
+   "en": "Driver",
+   "vi": "Tài xế"
+  }
+ },
+ "phrases": [
+  {
+   "id": "t1",
+   "en": "Does this bus go downtown?",
+   "vi": "Xe buýt này có đi vào trung tâm không?",
+   "keywords": [
+    "bus",
+    "downtown"
+   ]
+  },
+  {
+   "id": "t2",
+   "en": "How much is a ticket?",
+   "vi": "Vé bao nhiêu tiền?",
+   "keywords": [
+    "much",
+    "ticket"
+   ]
+  },
+  {
+   "id": "t3",
+   "en": "Where do I get off for the hospital?",
+   "vi": "Tôi xuống ở đâu để đến bệnh viện?",
+   "keywords": [
+    "get",
+    "off",
+    "hospital"
+   ]
+  },
+  {
+   "id": "t4",
+   "en": "Can you tell me when we get there?",
+   "vi": "Khi đến nơi bạn báo tôi được không?",
+   "keywords": [
+    "tell",
+    "there"
+   ]
+  },
+  {
+   "id": "t5",
+   "en": "Thanks!",
+   "vi": "Cảm ơn!",
+   "keywords": [
+    "thanks"
+   ]
+  },
+  {
+   "id": "t6",
+   "en": "Excuse me, this is my stop.",
+   "vi": "Xin lỗi, tôi xuống trạm này.",
+   "keywords": [
+    "my",
+    "stop"
+   ]
+  },
+  {
+   "id": "t7",
+   "en": "Is this seat free?",
+   "vi": "Ghế này có ai ngồi không?",
+   "keywords": [
+    "seat",
+    "free"
+   ]
+  },
+  {
+   "id": "t8",
+   "en": "I need to top up my card.",
+   "vi": "Tôi cần nạp tiền vào thẻ.",
+   "keywords": [
+    "top",
+    "card"
+   ]
+  },
+  {
+   "id": "t9",
+   "en": "I'm lost. Can you help me?",
+   "vi": "Tôi bị lạc. Bạn giúp tôi được không?",
+   "keywords": [
+    "lost",
+    "help"
+   ]
+  },
+  {
+   "id": "t10",
+   "en": "Can you show me on the map?",
+   "vi": "Bạn chỉ trên bản đồ giúp tôi được không?",
+   "keywords": [
+    "show",
+    "map"
+   ]
+  },
+  {
+   "id": "t11",
+   "en": "Sorry, can you speak slowly?",
+   "vi": "Xin lỗi, bạn nói chậm được không?",
+   "keywords": [
+    "speak",
+    "slowly"
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "en": "Pull the cord or press the button before your stop.",
+   "vi": "Kéo dây hoặc bấm nút trước khi đến trạm bạn muốn xuống."
+  },
+  {
+   "en": "Many people say “Thank you!” to the driver when they get off.",
+   "vi": "Nhiều người nói “Thank you!” với tài xế khi xuống xe."
+  }
+ ],
+ "dialogue": {
+  "title": {
+   "en": "Getting on the bus",
+   "vi": "Lên xe buýt"
+  },
+  "lines": [
+   {
+    "speaker": "you",
+    "phrase": "t1"
+   },
+   {
+    "speaker": "other",
+    "en": "Yes, it does.",
+    "vi": "Có."
+   },
+   {
+    "speaker": "you",
+    "phrase": "t2"
+   },
+   {
+    "speaker": "other",
+    "en": "Three thirty-five. Just tap your card here.",
+    "vi": "3 đô 35. Bạn chạm thẻ ở đây."
+   },
+   {
+    "speaker": "you",
+    "phrase": "t3"
+   },
+   {
+    "speaker": "other",
+    "en": "Get off at Main Street. It's about six stops.",
+    "vi": "Xuống ở đường Main. Khoảng sáu trạm."
+   },
+   {
+    "speaker": "you",
+    "phrase": "t4"
+   },
+   {
+    "speaker": "other",
+    "en": "Sure, no problem.",
+    "vi": "Được, không sao."
+   },
+   {
+    "speaker": "you",
+    "phrase": "t5"
+   }
+  ]
+ },
+ "chunks": [
+  "t1",
+  "t3",
+  "t4",
+  "t6"
+ ],
+ "roleplays": [
+  {
+   "id": "driver",
+   "icon": "🚏",
+   "title": {
+    "en": "Ask the driver",
+    "vi": "Hỏi tài xế"
+   },
+   "goal": {
+    "en": "Check the bus goes downtown and find out where to get off.",
+    "vi": "Hỏi xe có vào trung tâm không và biết chỗ xuống."
+   },
+   "turns": [
+    {
+     "other": {
+      "en": "Hi there.",
+      "vi": "Chào bạn."
+     },
+     "you": [
+      "t1"
+     ],
+     "hint": {
+      "vi": "Hỏi xe có vào trung tâm không"
+     }
+    },
+    {
+     "other": {
+      "en": "Yes, it does.",
+      "vi": "Có."
+     },
+     "you": [
+      "t2"
+     ],
+     "hint": {
+      "vi": "Hỏi giá vé"
+     }
+    },
+    {
+     "other": {
+      "en": "Three thirty-five. Tap your card here.",
+      "vi": "3 đô 35. Chạm thẻ ở đây."
+     },
+     "you": [
+      "t3"
+     ],
+     "hint": {
+      "vi": "Hỏi xuống đâu để đến bệnh viện"
+     }
+    },
+    {
+     "other": {
+      "en": "Main Street. About six stops.",
+      "vi": "Đường Main. Khoảng sáu trạm."
+     },
+     "you": [
+      "t4"
+     ],
+     "hint": {
+      "vi": "Nhờ tài xế báo khi đến nơi"
+     }
+    },
+    {
+     "other": {
+      "en": "Sure, no problem.",
+      "vi": "Được, không sao."
+     },
+     "you": [
+      "t5"
+     ],
+     "hint": {
+      "vi": "Cảm ơn"
+     }
+    }
+   ]
+  }
+ ],
+ "sos": {
+  "title": {
+   "en": "If you get lost",
+   "vi": "Nếu bạn bị lạc"
+  },
+  "phrases": [
+   "t9",
+   "t10",
+   "t11"
+  ]
+ }
+}

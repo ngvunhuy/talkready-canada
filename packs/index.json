@@ -1,0 +1,15 @@
+{
+ "schemaVersion": 1,
+ "packs": [
+  "cafe-counter",
+  "supermarket",
+  "food-ordering",
+  "transit",
+  "doctor",
+  "winter-home"
+ ],
+ "hook": {
+  "pack": "cafe-counter",
+  "phrase": "2"
+ }
+}

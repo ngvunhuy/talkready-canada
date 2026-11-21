@@ -1,0 +1,322 @@
+{
+ "schemaVersion": 1,
+ "id": "doctor",
+ "version": 1,
+ "status": "starter",
+ "icon": "🩺",
+ "title": {
+  "en": "Doctor & clinic",
+  "vi": "Bác sĩ & phòng khám"
+ },
+ "canDo": {
+  "en": "I can check in at a clinic and say what is wrong and since when.",
+  "vi": "Tôi có thể đăng ký ở phòng khám và nói mình bị gì, từ khi nào."
+ },
+ "roles": {
+  "you": {
+   "en": "Patient",
+   "vi": "Bệnh nhân"
+  },
+  "other": {
+   "en": "Clinic staff / doctor",
+   "vi": "Nhân viên / bác sĩ"
+  }
+ },
+ "phrases": [
+  {
+   "id": "d1",
+   "en": "Can I see a doctor today?",
+   "vi": "Hôm nay tôi gặp bác sĩ được không?",
+   "keywords": [
+    "see",
+    "doctor",
+    "today"
+   ]
+  },
+  {
+   "id": "d2",
+   "en": "Here is my health card.",
+   "vi": "Đây là thẻ bảo hiểm y tế của tôi.",
+   "keywords": [
+    "health",
+    "card"
+   ]
+  },
+  {
+   "id": "d3",
+   "en": "I have a fever.",
+   "vi": "Tôi bị sốt.",
+   "keywords": [
+    "fever"
+   ]
+  },
+  {
+   "id": "d4",
+   "en": "My throat hurts.",
+   "vi": "Tôi bị đau họng.",
+   "keywords": [
+    "throat",
+    "hurts"
+   ]
+  },
+  {
+   "id": "d5",
+   "en": "It started two days ago.",
+   "vi": "Bắt đầu từ hai ngày trước.",
+   "keywords": [
+    "started",
+    [
+     "two",
+     "2"
+    ],
+    "days"
+   ]
+  },
+  {
+   "id": "d6",
+   "en": "I'm allergic to penicillin.",
+   "vi": "Tôi bị dị ứng penicillin.",
+   "keywords": [
+    "allergic",
+    "penicillin"
+   ]
+  },
+  {
+   "id": "d7",
+   "en": "How often do I take this?",
+   "vi": "Thuốc này uống mấy lần?",
+   "keywords": [
+    "often",
+    "take"
+   ]
+  },
+  {
+   "id": "d8",
+   "en": "Thank you, doctor.",
+   "vi": "Cảm ơn bác sĩ.",
+   "keywords": [
+    "thank",
+    "doctor"
+   ]
+  },
+  {
+   "id": "d9",
+   "en": "I need a Vietnamese interpreter, please.",
+   "vi": "Tôi cần thông dịch viên tiếng Việt.",
+   "keywords": [
+    "vietnamese",
+    "interpreter"
+   ]
+  },
+  {
+   "id": "d10",
+   "en": "Can you write it down, please?",
+   "vi": "Bạn viết ra giúp tôi được không?",
+   "keywords": [
+    "write",
+    "down"
+   ]
+  },
+  {
+   "id": "d11",
+   "en": "It hurts here.",
+   "vi": "Tôi đau ở chỗ này.",
+   "keywords": [
+    "hurts",
+    "here"
+   ]
+  },
+  {
+   "id": "d12",
+   "en": "It's an emergency. Please call 911.",
+   "vi": "Đây là trường hợp khẩn cấp. Làm ơn gọi 911.",
+   "keywords": [
+    "emergency",
+    [
+     "911",
+     "nine"
+    ]
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "en": "In an emergency, call 911.",
+   "vi": "Khi khẩn cấp, gọi 911."
+  },
+  {
+   "en": "Bring your provincial health card to every visit.",
+   "vi": "Mang thẻ bảo hiểm y tế của tỉnh mỗi lần đi khám."
+  },
+  {
+   "en": "Many clinics and hospitals can arrange an interpreter. Ask!",
+   "vi": "Nhiều phòng khám và bệnh viện có thể sắp xếp thông dịch viên. Hãy hỏi!"
+  }
+ ],
+ "dialogue": {
+  "title": {
+   "en": "At a walk-in clinic",
+   "vi": "Ở phòng khám không cần hẹn"
+  },
+  "lines": [
+   {
+    "speaker": "other",
+    "en": "Hi, how can I help you?",
+    "vi": "Chào, tôi giúp gì được cho bạn?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "d1"
+   },
+   {
+    "speaker": "other",
+    "en": "Sure. Can I see your health card?",
+    "vi": "Được. Cho tôi xem thẻ bảo hiểm y tế?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "d2"
+   },
+   {
+    "speaker": "other",
+    "en": "So, what brings you in today?",
+    "vi": "Hôm nay bạn đến khám vì sao?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "d3"
+   },
+   {
+    "speaker": "other",
+    "en": "Okay. Anything else?",
+    "vi": "Được. Còn gì nữa không?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "d4"
+   },
+   {
+    "speaker": "other",
+    "en": "When did it start?",
+    "vi": "Bắt đầu từ khi nào?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "d5"
+   },
+   {
+    "speaker": "other",
+    "en": "Any allergies?",
+    "vi": "Bạn có dị ứng gì không?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "d6"
+   },
+   {
+    "speaker": "other",
+    "en": "Okay. Take this twice a day, with food.",
+    "vi": "Được. Uống thuốc này ngày hai lần, sau khi ăn."
+   },
+   {
+    "speaker": "you",
+    "phrase": "d8"
+   }
+  ]
+ },
+ "chunks": [
+  "d2",
+  "d3",
+  "d4",
+  "d5"
+ ],
+ "roleplays": [
+  {
+   "id": "walkin",
+   "icon": "🏥",
+   "title": {
+    "en": "Walk-in clinic",
+    "vi": "Phòng khám không cần hẹn"
+   },
+   "goal": {
+    "en": "Say you have a fever and a sore throat, and when it started.",
+    "vi": "Nói bạn bị sốt, đau họng và bắt đầu từ khi nào."
+   },
+   "turns": [
+    {
+     "other": {
+      "en": "Hi, how can I help you?",
+      "vi": "Chào, tôi giúp gì được cho bạn?"
+     },
+     "you": [
+      "d1"
+     ],
+     "hint": {
+      "vi": "Hỏi gặp bác sĩ hôm nay"
+     }
+    },
+    {
+     "other": {
+      "en": "Can I see your health card?",
+      "vi": "Cho tôi xem thẻ bảo hiểm y tế?"
+     },
+     "you": [
+      "d2"
+     ],
+     "hint": {
+      "vi": "Đưa thẻ bảo hiểm y tế"
+     }
+    },
+    {
+     "other": {
+      "en": "What brings you in today?",
+      "vi": "Hôm nay bạn đến khám vì sao?"
+     },
+     "you": [
+      "d3",
+      "d4"
+     ],
+     "hint": {
+      "vi": "Nói bị sốt và đau họng"
+     }
+    },
+    {
+     "other": {
+      "en": "When did it start?",
+      "vi": "Bắt đầu từ khi nào?"
+     },
+     "you": [
+      "d5"
+     ],
+     "hint": {
+      "vi": "Hai ngày trước"
+     }
+    },
+    {
+     "other": {
+      "en": "Take this twice a day, with food.",
+      "vi": "Uống ngày hai lần, sau khi ăn."
+     },
+     "you": [
+      "d8"
+     ],
+     "hint": {
+      "vi": "Cảm ơn bác sĩ"
+     }
+    }
+   ]
+  }
+ ],
+ "sos": {
+  "title": {
+   "en": "Get help",
+   "vi": "Nhờ giúp đỡ"
+  },
+  "phrases": [
+   "d9",
+   "d10",
+   "d11",
+   "d12"
+  ]
+ }
+}

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>TalkReady Canada</title>
+  <meta name="description" content="Situational English practice for Vietnamese beginners in Canada. Tiếng Anh tình huống cho người Việt ở Canada.">
+  <meta name="theme-color" content="#14213d">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="TalkReady">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header class="top">
+    <button class="icon-btn" id="back" hidden aria-label="Back / Quay lại">‹</button>
+    <div class="brand"><span class="logo" aria-hidden="true">🍁</span> TalkReady <span class="brand-sub">Canada</span></div>
+  </header>
+  <main id="view" class="view" aria-live="polite">
+    <div class="screen center-screen"><p class="muted">Loading… <span class="vi">Đang tải…</span></p></div>
+  </main>
+  <nav class="tabs" id="tabs" aria-label="Main">
+    <a href="#/home" data-tab="home"><span aria-hidden="true">🏠</span>Today<span class="vi">Hôm nay</span></a>
+    <a href="#/packs" data-tab="packs"><span aria-hidden="true">🗺️</span>Situations<span class="vi">Tình huống</span></a>
+    <a href="#/review" data-tab="review"><span aria-hidden="true">🔁</span>Review<span class="vi">Ôn tập</span></a>
+    <a href="#/me" data-tab="me"><span aria-hidden="true">👤</span>Me<span class="vi">Tôi</span></a>
+  </nav>
+  <noscript>Please turn on JavaScript. / Vui lòng bật JavaScript.</noscript>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
