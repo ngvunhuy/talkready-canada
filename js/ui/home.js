@@ -5,6 +5,7 @@ import { loadAllPacks } from "../content-loader.js";
 import { packProgress } from "../engine/lesson-engine.js";
 import { today, addDays, parseKey } from "../date.js";
 import { esc, bi, button } from "./dom.js";
+import { avatar, guideId } from "./characters.js";
 
 export function goalRing(progress, label) {
   const r = 52, c = 2 * Math.PI * r;
@@ -26,9 +27,16 @@ export function weekStrip() {
   return out + "</div>";
 }
 
+// Continue: the first pack whose role-plays are not all done yet, else the least recently practised.
 export function nextPack(packs) {
-  return packs.find(p => packProgress(p.id).lessons === 0) ||
+  return packs.find(p => packProgress(p.id).roleplays.length < p.roleplays.length) ||
     packs.slice().sort((a, b) => (packProgress(a.id).last || "").localeCompare(packProgress(b.id).last || ""))[0];
+}
+
+export function packPercent(p) {
+  const pp = packProgress(p.id);
+  const rp = Math.min(pp.roleplays.length, p.roleplays.length);
+  return { rp, total: p.roleplays.length, lessons: pp.lessons, frac: rp / p.roleplays.length };
 }
 
 export async function renderHome(root, go) {
@@ -38,32 +46,44 @@ export async function renderHome(root, go) {
   const goal = state.settings.goalMin;
   const due = srs.dueCount();
   const next = nextPack(packs);
-  const pp = packProgress(next.id);
+  const np = packPercent(next);
+  const greet = rec.goalMet
+    ? bi("Goal done today. Great work!", "Hôm nay đã xong mục tiêu. Giỏi lắm!")
+    : rec.sec > 0 ? bi("Welcome back! Let's keep going.", "Chào mừng trở lại! Mình học tiếp nhé.")
+    : bi("Hi! Ready for today's practice?", "Chào bạn! Sẵn sàng luyện tập hôm nay chưa?");
 
   root.innerHTML =
-    '<div class="screen">' +
+    '<div class="screen dash">' +
+      avatar(guideId(), rec.goalMet ? "happy" : "greeting", { cls: "sm", say: greet }) +
       '<section class="today-card">' +
         '<div class="ring-wrap">' + goalRing(goalProgress(), mins + " / " + goal + " min") +
           '<div class="ring-label">' + (rec.goalMet ? "✓" : "<b>" + mins + "</b>/" + goal) + '<span class="vi">' + (rec.goalMet ? "Xong!" : "phút") + "</span></div></div>" +
         '<div class="today-text">' +
-          "<h2>" + (rec.goalMet ? bi("Daily goal done!", "Đã xong mục tiêu hôm nay!") : bi("Today's goal: " + goal + " min", "Mục tiêu hôm nay: " + goal + " phút")) + "</h2>" +
+          "<h2>" + bi("Today's goal", "Mục tiêu hôm nay") + "</h2>" +
           '<div class="streak">🔥 <b>' + state.streak.count + "</b> " + bi("day streak", "ngày liên tiếp") + "</div>" +
           '<div class="freeze">❄️ ' + state.streak.freezes + " " + bi("freeze days", "ngày được nghỉ") + "</div>" +
         "</div>" + weekStrip() +
       "</section>" +
       '<section class="next-card">' +
         '<div class="next-icon" aria-hidden="true">' + esc(next.icon) + "</div>" +
-        '<div class="eyebrow">' + bi(pp.lessons ? "Practise again" : "Next lesson", pp.lessons ? "Luyện lại" : "Bài tiếp theo") + "</div>" +
+        '<div class="eyebrow">' + bi(np.lessons ? "Continue" : "Next lesson", np.lessons ? "Học tiếp" : "Bài tiếp theo") + "</div>" +
         "<h2>" + bi(next.title) + "</h2>" +
         '<p class="muted">' + esc(next.canDo.en) + '<span class="vi">' + esc(next.canDo.vi) + "</span></p>" +
-        button({ en: "Start lesson", vi: "Bắt đầu học", icon: "▶", kind: "primary", id: "home-start" }) +
+        '<div class="pbar"><span style="width:' + Math.round(np.frac * 100) + '%"></span></div>' +
+        '<p class="tiny muted">' + np.rp + "/" + np.total + " " + bi("role-plays done", "phần đóng vai đã xong") + "</p>" +
+        button({ en: "Continue", vi: "Học tiếp – " + next.title.vi, icon: "▶", kind: "primary", id: "home-start" }) +
       "</section>" +
-      '<div class="row2">' +
-        button({ en: "Review" + (due ? " (" + due + ")" : ""), vi: due ? "Ôn tập " + due + " thẻ" : "Ôn tập", icon: "🔁", kind: "secondary", id: "home-review" }) +
-        button({ en: "Situations", vi: "Tình huống", icon: "🗺️", kind: "secondary", id: "home-packs" }) +
-      "</div>" +
+      '<h3 class="section-h">' + bi("Your situations", "Các tình huống của bạn") + "</h3>" +
+      '<div class="pack-list">' + packs.map(p => {
+        const pc = packPercent(p);
+        return '<button class="pack-item small" data-pack="' + esc(p.id) + '"><span class="pack-ico" aria-hidden="true">' + esc(p.icon) + "</span>" +
+          '<span class="pack-txt"><b>' + esc(p.title.en) + '</b><span class="vi">' + pc.rp + "/" + pc.total + " role-plays · " + pc.lessons + " " + (pc.lessons === 1 ? "lesson" : "lessons") + "</span>" +
+          '<span class="pbar thin"><span style="width:' + Math.round(pc.frac * 100) + '%"></span></span></span>' +
+          (pc.frac >= 1 ? '<span class="tick">✓</span>' : '<span class="chev">›</span>') + "</button>";
+      }).join("") + "</div>" +
+      button({ en: "Review" + (due ? " (" + due + ")" : ""), vi: due ? "Ôn tập " + due + " thẻ" : "Ôn tập", icon: "🔁", kind: "secondary", id: "home-review" }) +
     "</div>";
   root.querySelector("#home-start").onclick = () => go("#/lesson/" + next.id);
   root.querySelector("#home-review").onclick = () => go("#/review");
-  root.querySelector("#home-packs").onclick = () => go("#/packs");
+  root.querySelectorAll("[data-pack]").forEach(b => b.onclick = () => go("#/pack/" + b.dataset.pack));
 }

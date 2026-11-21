@@ -7,6 +7,7 @@ import { speak, stop as stopSpeech } from "./speech/tts.js";
 import { abort as stopRec } from "./speech/recognition.js";
 import { renderOnboarding } from "./ui/onboarding.js";
 import { renderHome } from "./ui/home.js";
+import { renderLanding } from "./ui/landing.js";
 import { renderPacks, renderPack, renderPhrasebook, renderSos } from "./ui/packs.js";
 import { renderReview } from "./ui/review.js";
 import { renderMe } from "./ui/me.js";
@@ -22,6 +23,7 @@ const go = hash => { if (location.hash === hash) route(); else location.hash = h
 
 const ROUTES = [
   [/^#\/home$/, () => renderHome(view, go), "home"],
+  [/^#\/about$/, () => renderLanding(view, go), "me", "#/me"],
   [/^#\/packs$/, () => renderPacks(view, go), "packs"],
   [/^#\/pack\/([\w-]+)$/, id => renderPack(view, go, id), "packs", "#/packs"],
   [/^#\/phrases\/([\w-]+)$/, id => renderPhrasebook(view, go, id), "packs", id => "#/pack/" + id],
@@ -41,12 +43,17 @@ async function route() {
   if (current) { current.destroy(); current = null; }
   stopSpeech(); stopRec();
   let hash = location.hash || "#/";
-  if (!state.onboarded && !/^#\/lesson\//.test(hash)) hash = "#/welcome";
-  else if (hash === "#/" || hash === "#/welcome") hash = "#/home";
+  if (!state.onboarded && !/^#\/(lesson\/|welcome$|about$)/.test(hash)) hash = "#/start";
+  else if (state.onboarded && (hash === "#/" || hash === "#/welcome" || hash === "#/start")) hash = "#/home";
 
   document.body.classList.remove("in-lesson", "no-tabs");
   window.scrollTo(0, 0);
   try {
+    if (hash === "#/start") {
+      document.body.classList.add("no-tabs");
+      back.hidden = true;
+      return await renderLanding(view, go);
+    }
     if (hash === "#/welcome") {
       document.body.classList.add("no-tabs");
       back.hidden = true;
