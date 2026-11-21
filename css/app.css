@@ -221,3 +221,31 @@ body.in-lesson .view { padding-top: 0; }
 .pbar > span { display: block; height: 100%; background: var(--good); border-radius: 99px; }
 .pbar.thin { height: 6px; margin: 6px 0 0; }
 .pack-txt { flex: 1; min-width: 0; }
+
+/* Landing hero: café scene + mini-demo */
+.hero-scene { position: relative; height: 210px; margin: 6px 0 0; border-radius: 24px; overflow: hidden;
+  background: linear-gradient(#fbe9d2 0, #f7dcbd 100%); box-shadow: var(--shadow); }
+.hero-scene::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 26px;
+  background: repeating-linear-gradient(90deg, var(--accent) 0 22px, #fff 22px 44px); border-radius: 0 0 12px 12px; }
+.hero-window { position: absolute; left: 18px; top: 48px; width: 86px; height: 92px; border-radius: 12px; border: 5px solid #fff;
+  background: linear-gradient(160deg, #cfe6f7, #eef7ff); display: flex; align-items: flex-end; justify-content: center; padding-bottom: 8px; font-size: 1.4rem; }
+.hero-mai { position: absolute; left: 50%; bottom: 34px; margin: 0 0 0 -80px; }
+.hero-mai .char-art { width: 160px; height: 160px; background: transparent; box-shadow: none; border-radius: 0; overflow: visible; }
+.hero-counter { position: absolute; left: 0; right: 0; bottom: 0; height: 52px; background: linear-gradient(#a0673f, #8a5532); border-top: 6px solid #c48a5c; }
+.hero-cup { position: absolute; right: 30px; bottom: 40px; width: 46px; height: 54px; }
+.hero-say { margin: 16px 0 4px; }
+.hero-say::before { left: 50%; top: -8px; margin: 0 0 0 -8px; border: 8px solid transparent; border-top: 0; border-bottom-color: var(--surface); }
+.demo { border: 2px solid #ead9b8; }
+.demo-sub { margin: 0 0 6px; color: var(--ink-2); font-size: .95rem; } .demo-sub .vi { font-size: .85em; }
+.demo .vi { margin-top: 4px; }
+.demo-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+.demo-actions .btn { margin: 0; padding: 10px 8px; font-size: 1rem; flex-direction: column; gap: 2px; }
+.demo-actions .btn .btn-ico { font-size: 1.4rem; }
+.demo-status { min-height: 0; }
+.demo-status:not(:empty) { margin-top: 12px; padding: 10px 14px; border-radius: 16px; background: #eef1f7; }
+.demo-status.your-turn { background: var(--try-bg); color: var(--try); }
+.demo-status.done { background: var(--good-bg); color: var(--good); }
+.demo-msg { margin: 0; font-weight: 700; } .demo-status .tiny { margin: 6px 0 0; }
+.demo-mic { margin-right: 6px; }
+.demo-timer { height: 6px; margin-top: 10px; border-radius: 99px; background: rgba(154,91,0,.18); overflow: hidden; }
+.demo-timer i { display: block; height: 100%; background: var(--try); border-radius: 99px; transform-origin: left center; transform: scaleX(0); }
