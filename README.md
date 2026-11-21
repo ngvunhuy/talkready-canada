@@ -24,8 +24,12 @@ Service workers need `https://` or `localhost`.
 | Retention | `js/retention.js` | Daily goal (5/10/15 min), streak, freeze days |
 | Storage | `js/storage.js` | One `localStorage` key: `talkready.v1` |
 | Speech adapters | `js/speech/` | TTS, recognition, keyword spotting, recorder |
-| UI | `js/ui/`, `css/app.css` | Screens and shared widgets |
+| Role-play feedback | `js/engine/roleplay-feedback.js` | What went well + at most 3 practice points (no scores) |
+| Characters | `packs/characters.json`, `js/ui/characters.js` | Original inline-SVG anime characters; moods: greeting, listening, happy, sorry, rush |
+| UI | `js/ui/`, `css/app.css` | Landing, dashboard, screens and shared widgets |
 | Offline | `sw.js`, `manifest.webmanifest` | Precaches app + every pack in the index |
+
+Characters: a pack sets `dialogue.character`, and each role-play sets `character`, `mood` and optional per-turn `mood`. To add a persona, add an entry to `packs/characters.json` (colours, hair style, accessory).
 
 Speech rules: recognition only where the browser supports it; keyword spotting; always shows “I heard: …”; never a percentage score; self-check fallback.
 
