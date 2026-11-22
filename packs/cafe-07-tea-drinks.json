@@ -30,8 +30,8 @@
  "hero": {
   "character": "chloe",
   "scene": "cafe",
-  "hookEn": "Chloe doesn't want coffee today. Help her pick a tea.",
-  "hookVi": "Hôm nay Chloe không uống cà phê. Hãy giúp cô ấy chọn trà."
+  "hookEn": "Chloé doesn't want coffee today. Help her pick a tea.",
+  "hookVi": "Hôm nay Chloé không uống cà phê. Hãy giúp cô ấy chọn trà."
  },
  "roles": {
   "you": {
