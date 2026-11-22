@@ -43,9 +43,9 @@ export function phraseCard(p, { vi = true, num = true, listen = true, cls = "" }
     (listen ? listenRow(p.en) : "") + "</div>";
 }
 
-export function shuffle(a) {
+export function shuffle(a, rnd = Math.random) {
   a = a.slice();
-  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
   return a;
 }
 

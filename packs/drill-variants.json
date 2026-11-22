@@ -1,18 +1,18 @@
 {
  "schemaVersion": 1,
- "note": "Swap sets for 'Practise my mistakes'. A failed item is re-asked with one word swapped for another member of the same set, but only when the new word already appears in that pack's own phrases (so the variant stays inside what the pack teaches). Otherwise the item is a shuffled repeat. Role-play items are re-asked by a different customer.",
+ "note": "Swap sets for 'Practise my mistakes'. The answer key is ALWAYS the pack's correct phrase. For a listen-and-pick item, one word of the correct phrase is swapped for another member of the same set (only when the new word already appears in that pack's own phrases) and that swapped line is used as a near-miss DISTRACTOR, never as the answer. Other items are a shuffled repeat. Role-play items are re-asked by a different customer.",
  "sets": [
-  { "id": "size", "label": { "en": "different size", "vi": "cỡ khác" }, "words": [
+  { "id": "size", "label": { "en": "listen for the size", "vi": "nghe kỹ cỡ ly" }, "words": [
    { "en": "small", "vi": "nhỏ" }, { "en": "medium", "vi": "vừa" }, { "en": "large", "vi": "lớn" } ] },
-  { "id": "drink", "label": { "en": "different drink", "vi": "đồ uống khác" }, "words": [
+  { "id": "drink", "label": { "en": "listen for the drink", "vi": "nghe kỹ tên đồ uống" }, "words": [
    { "en": "latte", "vi": "latte" }, { "en": "mocha", "vi": "mocha" }, { "en": "coffee", "vi": "cà phê" }, { "en": "cappuccino", "vi": "cappuccino" } ] },
-  { "id": "tea", "label": { "en": "different drink", "vi": "đồ uống khác" }, "words": [
+  { "id": "tea", "label": { "en": "listen for the tea", "vi": "nghe kỹ loại trà" }, "words": [
    { "en": "black tea", "vi": "trà đen" }, { "en": "green tea", "vi": "trà xanh" }, { "en": "mint tea", "vi": "trà bạc hà" } ] },
-  { "id": "milk", "label": { "en": "different milk", "vi": "loại sữa khác" }, "words": [
+  { "id": "milk", "label": { "en": "listen for the milk", "vi": "nghe kỹ loại sữa" }, "words": [
    { "en": "oat milk", "vi": "sữa yến mạch" }, { "en": "almond milk", "vi": "sữa hạnh nhân" }, { "en": "soy milk", "vi": "sữa đậu nành" } ] },
-  { "id": "temp", "label": { "en": "different drink", "vi": "đồ uống khác" }, "words": [
+  { "id": "temp", "label": { "en": "hot or iced?", "vi": "nóng hay đá?" }, "words": [
    { "en": "hot", "vi": "nóng" }, { "en": "iced", "vi": "đá" } ] },
-  { "id": "food", "label": { "en": "different food", "vi": "món ăn khác" }, "words": [
+  { "id": "food", "label": { "en": "listen for the food", "vi": "nghe kỹ tên món" }, "words": [
    { "en": "muffin", "vi": "bánh muffin" }, { "en": "croissant", "vi": "bánh sừng bò" }, { "en": "sandwich", "vi": "bánh mì kẹp" } ] }
  ],
  "customers": ["ben", "chloe", "raj", "dana", "gord", "nora", "omar", "lucie"],

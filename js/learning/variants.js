@@ -13,6 +13,7 @@ const keepCase = (src, w) => (src[0] === src[0].toUpperCase() ? w[0].toUpperCase
 const packText = pack => pack.phrases.map(p => p.en).join(" \n ").toLowerCase();
 
 // { en, vi, label } with one word swapped, or null when the pack has no other member to swap in.
+// The result is NOT a correct sentence: callers may use it only as a distractor, never as the answer key.
 export function vary(phrase, pack, rnd = Math.random) {
   if (!data) return null;
   const text = packText(pack);

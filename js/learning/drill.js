@@ -15,21 +15,47 @@ import { loadVariants, vary, otherCustomer, sessionSize, sessionMinutes } from "
 
 const words = s => s.split(/\s+/).map(w => w.replace(/^[^\w'$]+|[^\w'$.]+$/g, "").replace(/\.$/, "")).filter(Boolean);
 
-// Turns an open item into a question, or null when its pack/phrase is gone.
-async function question(it) {
-  let pack;
-  try { pack = await loadPack(it.packId); } catch (e) { return null; }
+// The answer key of a question: always the source exercise's correct sentence from the pack.
+export const keyOf = q => (q.kind === "roleplay" ? q.you.map(p => p.en).join(" ") : q.phrase.en);
+
+// Turns an open item into a question, or null when its phrase/turn is gone. The target is ALWAYS the pack's
+// correct phrase; a swapped-word variant (variants.js) is only ever used as a near-miss distractor.
+export function buildQuestion(it, pack, rnd = Math.random) {
   const p = pack.phraseMap[it.phraseId];
   if (!p) return null;
   if (it.kind === "roleplay" && it.meta) {
     const rp = pack.roleplays.find(r => r.id === it.meta.rp);
     const tr = rp && rp.turns[it.meta.turn];
     if (!tr) return null;
-    return { it, pack, kind: "roleplay", other: tr.other, you: tr.youPhrases, hint: tr.hint, customer: otherCustomer(it.meta.character),
+    return { it, pack, kind: "roleplay", other: tr.other, you: tr.youPhrases, hint: tr.hint, customer: otherCustomer(it.meta.character, rnd),
       label: { en: "different customer", vi: "khách khác" } };
   }
-  const v = vary(p, pack);
-  return { it, pack, kind: it.kind, phrase: v ? { id: p.id, en: v.en, vi: v.vi } : p, label: v ? v.label : null };
+  const kind = DRILL_KINDS.includes(it.kind) ? it.kind : "say";
+  const near = kind === "listenPick" ? vary(p, pack, rnd) : null;
+  return { it, pack, kind, phrase: p, near: near && near.en !== p.en ? near : null, label: near ? near.label : null };
+}
+const DRILL_KINDS = ["listenPick", "wordOrder", "say"]; // say-it and shadow mistakes (pronunciation, typed vocabulary) are re-asked as "say"
+
+// Listen-and-pick options: the key, the near-miss (if any), then other pack lines. Never a second copy of the key.
+export function listenOptions(q, rnd = Math.random) {
+  const key = q.phrase.en;
+  const pool = shuffle(q.pack.chunkPhrases.concat(q.pack.phrases).filter(p => p.en !== key), rnd);
+  const distractors = [...new Map((q.near ? [q.near] : []).concat(pool).map(p => [p.en, p])).values()].slice(0, 2);
+  return shuffle([q.phrase, ...distractors], rnd);
+}
+
+// One session: the first open item of every error type (so no type is left out), then the rest by weakness.
+export function pickItems(open, size) {
+  const first = [];
+  const seen = new Set();
+  for (const it of open) if (!seen.has(it.type)) { seen.add(it.type); first.push(it); }
+  return first.concat(open.filter(it => !first.includes(it))).slice(0, Math.max(size, first.length));
+}
+
+async function question(it) {
+  let pack;
+  try { pack = await loadPack(it.packId); } catch (e) { return null; }
+  return buildQuestion(it, pack);
 }
 
 export async function renderDrill(root, go, type = null) {
@@ -38,8 +64,7 @@ export async function renderDrill(root, go, type = null) {
   const open = openItems({ type });
   const sessionId = "d" + Date.now().toString(36);
   const qs = [];
-  for (const it of open) {
-    if (qs.length >= sessionSize()) break;
+  for (const it of pickItems(open, sessionSize())) {
     const q = await question(it);
     if (q) qs.push(q);
   }
@@ -84,7 +109,7 @@ export async function renderDrill(root, go, type = null) {
     const status = noteDrillResult(q.it.key, sessionId, correct);
     outcome.push({ q, status });
     const after = root.querySelector("#dr-after");
-    const expected = q.kind === "roleplay" ? q.you.map(p => p.en).join(" ") : q.phrase.en;
+    const expected = keyOf(q);
     const msg = status === "resolved"
       ? '<p class="feedback good">' + bi("Fixed! Right in two different sessions. It stays in your history.", "Đã sửa xong! Đúng ở hai buổi khác nhau. Câu này vẫn được lưu trong lịch sử.") + "</p>"
       : status === "once"
@@ -102,8 +127,7 @@ export async function renderDrill(root, go, type = null) {
   }
 
   function listenPick(q) {
-    const pool = shuffle(q.pack.chunkPhrases.concat(q.pack.phrases).filter(p => p.en !== q.phrase.en));
-    const options = shuffle([q.phrase, ...[...new Map(pool.map(p => [p.en, p])).values()].slice(0, 2)]);
+    const options = listenOptions(q);
     root.innerHTML = '<div class="screen drill">' + head(q) + "<h2>" + bi("What did you hear?", "Bạn nghe thấy câu nào?") + "</h2>" +
       '<button class="btn secondary play-big" id="dr-play">🔊 <span>' + bi("Play again", "Nghe lại") + "</span></button>" +
       '<div class="options">' + options.map((o, k) => '<button class="option" data-k="' + k + '">' + esc(o.en) + "</button>").join("") + "</div>" +
