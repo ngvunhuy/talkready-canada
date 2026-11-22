@@ -55,7 +55,7 @@ async function route() {
   else if (hasActive() && hash === "#/migrate") hash = "#/home";
   const picking = /^#\/(profiles(\/.*)?|migrate)$/.test(hash);
   if (!picking && hasActive()) {
-    if (!state.onboarded && !/^#\/(lesson\/|welcome$|about$)/.test(hash)) hash = "#/start";
+    if (!state.onboarded && !/^#\/(lesson\/|profile\/|welcome$|about$)/.test(hash)) hash = "#/start";
     else if (state.onboarded && (hash === "#/" || hash === "#/welcome" || hash === "#/start")) hash = "#/home";
   }
   paused = picking;
