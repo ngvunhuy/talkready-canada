@@ -1,0 +1,398 @@
+{
+ "schemaVersion": 1,
+ "id": "cafe-23-wait-time",
+ "version": 1,
+ "status": "complete",
+ "icon": "⏱️",
+ "title": {
+  "en": "Café 23 · Complaints: wait time and the line",
+  "vi": "Cà phê 23 · Phàn nàn: chờ lâu và xếp hàng"
+ },
+ "canDo": {
+  "en": "I can answer “I have been waiting ten minutes”, check the order status and give an honest time.",
+  "vi": "Tôi có thể trả lời khi khách nói “Tôi đã chờ mười phút rồi”, kiểm tra tình trạng đơn và nói thật thời gian chờ."
+ },
+ "roles": {
+  "you": {
+   "en": "Barista",
+   "vi": "Nhân viên pha chế"
+  },
+  "other": {
+   "en": "Customer",
+   "vi": "Khách"
+  }
+ },
+ "phrases": [
+  {
+   "id": "1",
+   "n": 1,
+   "en": "I'm sorry for the wait.",
+   "vi": "Xin lỗi vì để bạn phải chờ.",
+   "keywords": [
+    "sorry",
+    "wait"
+   ]
+  },
+  {
+   "id": "2",
+   "n": 2,
+   "en": "Let me check your order.",
+   "vi": "Để tôi kiểm tra đơn của bạn.",
+   "keywords": [
+    "check",
+    "order"
+   ]
+  },
+  {
+   "id": "3",
+   "n": 3,
+   "en": "What name is the order under?",
+   "vi": "Đơn đó đặt tên gì ạ?",
+   "keywords": [
+    "name",
+    "under"
+   ]
+  },
+  {
+   "id": "4",
+   "n": 4,
+   "en": "Your drink is being made now.",
+   "vi": "Đồ uống của bạn đang được làm.",
+   "keywords": [
+    "drink",
+    "made"
+   ]
+  },
+  {
+   "id": "5",
+   "n": 5,
+   "en": "It will be about five more minutes.",
+   "vi": "Khoảng năm phút nữa sẽ xong.",
+   "keywords": [
+    [
+     "five",
+     "5"
+    ],
+    "minutes"
+   ]
+  },
+  {
+   "id": "6",
+   "n": 6,
+   "en": "We are very busy right now.",
+   "vi": "Bây giờ quán đang rất đông.",
+   "keywords": [
+    "busy"
+   ]
+  },
+  {
+   "id": "7",
+   "n": 7,
+   "en": "Your order is next.",
+   "vi": "Đơn của bạn là đơn tiếp theo.",
+   "keywords": [
+    "order",
+    "next"
+   ]
+  },
+  {
+   "id": "8",
+   "n": 8,
+   "en": "I'm sorry, I can't find your order.",
+   "vi": "Xin lỗi, tôi không tìm thấy đơn của bạn.",
+   "keywords": [
+    "find",
+    "order"
+   ]
+  },
+  {
+   "id": "9",
+   "n": 9,
+   "en": "Can I see your receipt?",
+   "vi": "Cho tôi xem hóa đơn được không?",
+   "keywords": [
+    "receipt"
+   ]
+  },
+  {
+   "id": "10",
+   "n": 10,
+   "en": "I will make it for you now.",
+   "vi": "Tôi sẽ làm cho bạn ngay bây giờ.",
+   "keywords": [
+    "make",
+    "now"
+   ]
+  },
+  {
+   "id": "11",
+   "n": 11,
+   "en": "Thank you for waiting.",
+   "vi": "Cảm ơn bạn đã chờ.",
+   "keywords": [
+    "thank",
+    "waiting"
+   ]
+  },
+  {
+   "id": "12",
+   "n": 12,
+   "en": "The line starts here, please.",
+   "vi": "Hàng chờ bắt đầu ở đây ạ.",
+   "keywords": [
+    "line",
+    "starts"
+   ]
+  },
+  {
+   "id": "13",
+   "n": 13,
+   "en": "Sorry, can you say that again?",
+   "vi": "Xin lỗi, bạn nói lại được không?",
+   "keywords": [
+    "say",
+    "again"
+   ]
+  },
+  {
+   "id": "14",
+   "n": 14,
+   "en": "I don't know yet. Let me ask.",
+   "vi": "Tôi chưa biết. Để tôi hỏi.",
+   "keywords": [
+    "know",
+    "ask"
+   ]
+  },
+  {
+   "id": "15",
+   "n": 15,
+   "en": "One moment, please.",
+   "vi": "Xin chờ một chút.",
+   "keywords": [
+    "moment"
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "en": "Give an honest time. “About five more minutes” is better than “Right now” if it is not true.",
+   "vi": "Hãy nói thật thời gian. “Khoảng năm phút nữa” tốt hơn “Có ngay” nếu điều đó không đúng."
+  },
+  {
+   "en": "Check before you answer: look at the screen or the order tickets, then tell the customer.",
+   "vi": "Kiểm tra trước khi trả lời: xem màn hình hoặc phiếu đơn, rồi báo cho khách."
+  },
+  {
+   "en": "In Canada people wait in a line. Point politely: “The line starts here, please.”",
+   "vi": "Ở Canada mọi người xếp hàng. Hãy chỉ lịch sự: “Hàng chờ bắt đầu ở đây ạ.”"
+  }
+ ],
+ "dialogue": {
+  "title": {
+   "en": "Where is my coffee?",
+   "vi": "Cà phê của tôi đâu?"
+  },
+  "lines": [
+   {
+    "speaker": "other",
+    "en": "Excuse me, is this the line?",
+    "vi": "Xin lỗi, đây là hàng chờ phải không?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "12"
+   },
+   {
+    "speaker": "other",
+    "en": "No, I already ordered. I have been waiting ten minutes.",
+    "vi": "Không, tôi gọi rồi. Tôi đã chờ mười phút rồi."
+   },
+   {
+    "speaker": "you",
+    "phrase": "1"
+   },
+   {
+    "speaker": "other",
+    "en": "Where is my coffee?",
+    "vi": "Cà phê của tôi đâu?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "2"
+   },
+   {
+    "speaker": "other",
+    "en": "Okay.",
+    "vi": "Được."
+   },
+   {
+    "speaker": "you",
+    "phrase": "3"
+   },
+   {
+    "speaker": "other",
+    "en": "Ben. A medium mocha.",
+    "vi": "Ben. Một ly mocha vừa."
+   },
+   {
+    "speaker": "you",
+    "phrase": "4"
+   },
+   {
+    "speaker": "other",
+    "en": "How long will it be?",
+    "vi": "Còn bao lâu nữa?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "6"
+   },
+   {
+    "speaker": "other",
+    "en": "I see. But how long?",
+    "vi": "Tôi hiểu. Nhưng bao lâu nữa?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "5"
+   },
+   {
+    "speaker": "other",
+    "en": "Okay, I'll wait.",
+    "vi": "Được, tôi sẽ chờ."
+   },
+   {
+    "speaker": "you",
+    "phrase": "11"
+   }
+  ],
+  "character": "ben"
+ },
+ "chunks": [
+  "1",
+  "2",
+  "3",
+  "5",
+  "6"
+ ],
+ "roleplays": [
+  {
+   "id": "lost",
+   "icon": "⏱️",
+   "title": {
+    "en": "The missing order",
+    "vi": "Đơn bị thất lạc"
+   },
+   "goal": {
+    "en": "Say sorry for the wait, find the order and give an honest time.",
+    "vi": "Xin lỗi vì để khách chờ, tìm đơn và nói thật thời gian chờ."
+   },
+   "turns": [
+    {
+     "other": {
+      "en": "I have been waiting ten minutes!",
+      "vi": "Tôi đã chờ mười phút rồi!"
+     },
+     "you": [
+      "1",
+      "2"
+     ],
+     "hint": {
+      "vi": "Xin lỗi vì để chờ; kiểm tra đơn"
+     },
+     "mood": "rush"
+    },
+    {
+     "other": {
+      "en": "Fine. Please hurry.",
+      "vi": "Thôi được. Làm ơn nhanh lên."
+     },
+     "you": [
+      "3"
+     ],
+     "hint": {
+      "vi": "Hỏi đơn đặt tên gì"
+     }
+    },
+    {
+     "other": {
+      "en": "Ben. A large tea.",
+      "vi": "Ben. Một ly trà lớn."
+     },
+     "you": [
+      "8",
+      "9"
+     ],
+     "hint": {
+      "vi": "Không tìm thấy đơn; xin xem hóa đơn"
+     }
+    },
+    {
+     "other": {
+      "en": "Here. I paid ten minutes ago.",
+      "vi": "Đây. Tôi trả tiền mười phút trước rồi."
+     },
+     "you": [
+      "10"
+     ],
+     "hint": {
+      "vi": "Sẽ làm ngay bây giờ"
+     },
+     "mood": "rush"
+    },
+    {
+     "other": {
+      "en": "How long will it take?",
+      "vi": "Mất bao lâu?"
+     },
+     "you": [
+      "5"
+     ],
+     "hint": {
+      "vi": "Nói thật: khoảng năm phút nữa"
+     }
+    },
+    {
+     "other": {
+      "en": "Why so slow today?",
+      "vi": "Sao hôm nay chậm thế?"
+     },
+     "you": [
+      "6",
+      "7"
+     ],
+     "hint": {
+      "vi": "Quán đang rất đông; đơn của bạn là tiếp theo"
+     }
+    },
+    {
+     "other": {
+      "en": "Oh, is that my tea?",
+      "vi": "Ồ, đó là trà của tôi phải không?"
+     },
+     "you": [
+      "11"
+     ],
+     "hint": {
+      "vi": "Cảm ơn khách đã chờ"
+     },
+     "mood": "happy"
+    }
+   ],
+   "character": "ben",
+   "mood": "listening"
+  }
+ ],
+ "sos": {
+  "title": {
+   "en": "When you need more time",
+   "vi": "Khi bạn cần thêm thời gian"
+  },
+  "phrases": [
+   "13",
+   "14",
+   "15"
+  ]
+ }
+}
