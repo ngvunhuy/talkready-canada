@@ -9,6 +9,8 @@ import { today, daysBetween } from "../date.js";
 import { packLevel, LEVELS, CAPS } from "../levels.js";
 import { pinPad, profileAvatar } from "./profiles.js";
 import { esc, bi, button } from "./dom.js";
+import { weakestType } from "../learning/weakness.js";
+import { loadExplanations, typeInfo } from "../learning/explanations.js";
 
 const UNLOCK_MS = 10 * 60 * 1000;
 let unlockedUntil = 0; // in memory only: closing the app locks admin mode again
@@ -27,6 +29,7 @@ const LOCK_NOTE = ["The admin PIN is only a convenience lock so learners don't c
   "Mã PIN quản trị chỉ là khoá tiện lợi để người học không vô tình đổi cài đặt. Đây không phải bảo mật: ai có điện thoại này đều có thể xoá dữ liệu ứng dụng."];
 
 export async function renderAdmin(root, go, sub, arg) {
+  await loadExplanations().catch(() => {});
   if (!config.adminPinSet()) return renderSetAdminPin(root, go);
   if (!adminUnlocked()) return renderAdminPin(root, go);
   if (sub === "config") return renderConfig(root, go, arg || null);
@@ -97,11 +100,12 @@ function streakToday(s) {
   return missed > 0 && (st.freezes || 0) < missed ? 0 : st.count;
 }
 
-// Weakest area from the mistake taxonomy counts ({ category: count }), when a build records them.
+// Weakest area: the most frequent error type in this profile's mistake log (js/learning/), with its count.
 function weakestArea(s) {
-  const m = s.mistakes && typeof s.mistakes === "object" ? s.mistakes : null;
-  const top = m && Object.entries(m).filter(([, n]) => typeof n === "number" && n > 0).sort((a, b) => b[1] - a[1])[0];
-  return top ? { en: top[0].replace(/[_-]+/g, " ") + " (" + top[1] + ")", vi: top[0].replace(/[_-]+/g, " ") + " (" + top[1] + ")" } : null;
+  const top = weakestType(s);
+  if (!top) return null;
+  const t = typeInfo(top.type);
+  return { en: t.en + " · " + top.count + (top.count === 1 ? " mistake" : " mistakes"), vi: t.vi + " · " + top.count + " lỗi" };
 }
 
 export function profileStats(id) {
