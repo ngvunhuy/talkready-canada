@@ -47,7 +47,8 @@ export function renderMe(root, go) {
     (ttsSupported ? "" : '<p class="feedback try">' + bi("This browser cannot speak. Try Chrome or Safari.", "Trình duyệt này không đọc được. Hãy dùng Chrome hoặc Safari.") + "</p>") +
     button({ en: "About TalkReady Canada", vi: "Giới thiệu ứng dụng", icon: "ℹ️", kind: "secondary", id: "me-about" }) +
     '<h3 class="section-h">' + bi("Privacy", "Quyền riêng tư") + "</h3>" +
-    '<p class="muted">' + bi("No account. No tracking. Your progress is saved only on this phone.", "Không cần tài khoản. Không theo dõi. Tiến độ chỉ lưu trên điện thoại này.") + "</p>" +
+    '<p class="muted">' + (isGuest() ? bi("No account. No tracking. Guest mode: progress is not saved.", "Không cần tài khoản. Không theo dõi. Chế độ khách: tiến độ không được lưu.")
+      : bi("No account. No tracking. Your progress is saved only on this phone.", "Không cần tài khoản. Không theo dõi. Tiến độ chỉ lưu trên điện thoại này.")) + "</p>" +
     '<h3 class="section-h">' + bi("Backup", "Sao lưu") + "</h3>" +
     '<p class="tiny muted">' + bi("One file with every profile on this phone. Keep it private. Use it to move to a new phone.",
       "Một tệp chứa mọi hồ sơ trên điện thoại này. Hãy giữ kín. Dùng để chuyển sang điện thoại mới.") + "</p>" +

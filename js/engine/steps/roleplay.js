@@ -4,6 +4,7 @@ import { mountSpeakCheck } from "../../ui/speak-check.js";
 import { avatar, setMood, guideId } from "../../ui/characters.js";
 import { buildFeedback } from "../roleplay-feedback.js";
 import { cfg } from "../../admin-config.js";
+import { isGuest } from "../../storage.js";
 import { noteEvent } from "../../learning/mistakes.js";
 import { shortCard } from "../../learning/card.js";
 import { typeInfo } from "../../learning/explanations.js";
@@ -151,7 +152,8 @@ export default {
               '<p class="tiny muted">' + bi("Added to your review.", "Đã thêm vào phần ôn tập.") + "</p>"
             : '<p>' + bi("Nothing to fix this time. Do it again tomorrow to make it stick.", "Lần này không có gì cần sửa. Ngày mai luyện lại để nhớ lâu hơn.") + "</p>") +
         "</div>" + typeLine +
-        (avatar(guideId(), "happy", { cls: "sm", say: bi("Progress saved on this phone.", "Tiến độ đã được lưu trên điện thoại này.") })) +
+        (avatar(guideId(), "happy", { cls: "sm", say: isGuest() ? bi("Guest mode: progress is not saved.", "Chế độ khách: tiến độ không được lưu.")
+          : bi("Progress saved on this phone.", "Tiến độ đã được lưu trên điện thoại này.") })) +
         (standalone ? '<button class="link" id="rp-again">' + bi("Try this role-play again", "Luyện lại phần đóng vai này") + "</button>" : "") +
         button({ en: standalone ? "Done" : "Next", vi: standalone ? "Xong" : "Tiếp theo", kind: "primary sticky", id: "rp-next" }) + "</div>";
       body.querySelector("#rp-next").onclick = () => ctx.next();
