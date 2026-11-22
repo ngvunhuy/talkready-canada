@@ -12,6 +12,14 @@
   "en": "I can offer oat, soy and almond milk, answer “We have a nut allergy” with care, and call the manager instead of guessing.",
   "vi": "Tôi có thể mời sữa yến mạch, đậu nành, hạnh nhân, trả lời cẩn thận khi khách nói “Chúng tôi bị dị ứng hạt”, và gọi quản lý thay vì đoán."
  },
+ "taskOutcome": {
+  "en": "You asked about allergies and got the manager instead of guessing.",
+  "vi": "Bạn đã hỏi về dị ứng và gọi quản lý thay vì đoán.",
+  "can": {
+   "en": "Handle a milk or nut allergy safely",
+   "vi": "Xử lý an toàn khi khách dị ứng sữa hoặc hạt"
+  }
+ },
  "hero": {
   "character": "nora",
   "scene": "cafe",

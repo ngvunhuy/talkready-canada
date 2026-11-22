@@ -12,6 +12,21 @@
   "en": "I can ask people to repeat or slow down, check how to spell a name, and use the menu to point.",
   "vi": "Tôi có thể nhờ khách nói lại hoặc nói chậm, hỏi cách đánh vần tên, và nhờ khách chỉ trên thực đơn."
  },
+ "taskOutcome": {
+  "en": "You asked again and got a fast order and a name right.",
+  "vi": "Bạn đã hỏi lại và ghi đúng một order nói nhanh và tên khách.",
+  "can": {
+   "en": "Ask people to repeat or spell a name",
+   "vi": "Nhờ người khác nói lại hoặc đánh vần tên"
+  }
+ },
+ "missions": [
+  {
+   "id": "repeat",
+   "en": "This week, ask someone in English to repeat or spell something: “Sorry, how do you spell that?” Tap Done when you did it.",
+   "vi": "Tuần này, hãy nhờ ai đó nói lại hoặc đánh vần bằng tiếng Anh: “Sorry, how do you spell that?” Làm xong thì chạm Xong."
+  }
+ ],
  "hero": {
   "character": "lucie",
   "scene": "cafe",

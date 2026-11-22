@@ -62,3 +62,28 @@ Phrase references can be an id string (`"5"`), `{ "phrase": "5" }`, or an inline
 - The turn also passes when the learner says ANY pattern from `packs/repair-card.json` (phrases with `keywords`) plus one `confirm` word.
 - A1+ packs need at least one off-script turn and (café 15–28) a second role-play with a different `character`; extra role-plays open at `#/roleplay/<pack>/<id>`.
 Run `python3 tools/validate_packs.py` after editing.
+
+## `taskOutcome` (optional, P1-04)
+
+The real-world task the learner achieved, shown at the end of a role-play and listed on Me under
+"Things I can do". Put it on the pack, or on a role-play when one pack has several different tasks
+(role-play level wins). Never a score.
+
+```json
+"taskOutcome": {
+  "en": "You took a full latte order and took payment.",
+  "vi": "Bạn đã nhận trọn một order latte và tính tiền.",
+  "can": { "en": "Take a coffee order and take payment", "vi": "Nhận order cà phê và tính tiền" }
+}
+```
+
+## `missions` (optional, D-07)
+
+One small real-world task per scenario, shown on the pack page and on the completion screens only.
+Self-marked Done, stored per profile, never gates anything. `rp` (optional) ties a mission to a role-play.
+
+```json
+"missions": [
+  { "id": "size", "rp": "regular", "en": "This week, … Tap Done when you did it.", "vi": "Tuần này, … Làm xong thì chạm Xong." }
+]
+```

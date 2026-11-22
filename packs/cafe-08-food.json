@@ -12,6 +12,21 @@
   "en": "I can offer food, name muffins, croissants and sandwiches, and warm food up.",
   "vi": "Tôi có thể mời đồ ăn, gọi tên bánh muffin, bánh sừng bò, bánh mì kẹp và hâm nóng đồ ăn."
  },
+ "taskOutcome": {
+  "en": "You offered food, handled a sold-out item and warmed up a sandwich.",
+  "vi": "Bạn đã mời đồ ăn, xử lý món đã hết và hâm nóng bánh mì kẹp.",
+  "can": {
+   "en": "Offer food and warm it up",
+   "vi": "Mời đồ ăn và hâm nóng"
+  }
+ },
+ "missions": [
+  {
+   "id": "food",
+   "en": "This week, ask “Would you like anything to eat with that?” or order a muffin in English. Tap Done when you did it.",
+   "vi": "Tuần này, hãy hỏi “Would you like anything to eat with that?” hoặc gọi một cái muffin bằng tiếng Anh. Làm xong thì chạm Xong."
+  }
+ ],
  "hero": {
   "character": "ben",
   "scene": "cafe",

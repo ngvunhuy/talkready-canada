@@ -12,6 +12,14 @@
   "en": "I can answer the café phone, take a pickup order, repeat it back, and get the name, its spelling and the pickup time.",
   "vi": "Tôi có thể nghe điện thoại của quán, nhận đơn đến lấy, nhắc lại đơn, và hỏi tên, cách đánh vần tên và giờ đến lấy."
  },
+ "taskOutcome": {
+  "en": "You took a phone order with the name and pickup time.",
+  "vi": "Bạn đã nhận order qua điện thoại, có tên và giờ lấy.",
+  "can": {
+   "en": "Take a phone order",
+   "vi": "Nhận order qua điện thoại"
+  }
+ },
  "hero": {
   "character": "raj",
   "scene": "phone",

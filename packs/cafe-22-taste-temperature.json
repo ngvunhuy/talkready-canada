@@ -12,6 +12,14 @@
   "en": "I can handle a polite complaint about a drink that is too sweet, not hot enough or the wrong size, and offer to fix it.",
   "vi": "Tôi có thể xử lý lời phàn nàn lịch sự về đồ uống quá ngọt, chưa đủ nóng hoặc sai cỡ, và đề nghị sửa lại."
  },
+ "taskOutcome": {
+  "en": "You listened to a complaint and made the drink right.",
+  "vi": "Bạn đã lắng nghe lời phàn nàn và làm lại ly cho đúng.",
+  "can": {
+   "en": "Handle a taste or temperature complaint",
+   "vi": "Xử lý phàn nàn về vị hoặc nhiệt độ"
+  }
+ },
  "hero": {
   "character": "dana",
   "scene": "cafe",

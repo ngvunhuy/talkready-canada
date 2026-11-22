@@ -12,6 +12,14 @@
   "en": "I can greet my team, ask “Can you cover the register?” and give a short handover at the end of my shift.",
   "vi": "Tôi có thể chào cả nhóm, hỏi “Bạn trông quầy thu ngân giúp tôi được không?” và bàn giao ngắn gọn khi hết ca."
  },
+ "taskOutcome": {
+  "en": "You got the register covered and gave a handover.",
+  "vi": "Bạn đã nhờ người trông quầy thu ngân và bàn giao ca.",
+  "can": {
+   "en": "Talk with my team during a shift",
+   "vi": "Nói chuyện với đồng nghiệp trong ca"
+  }
+ },
  "hero": {
   "character": "baohoa",
   "scene": "cafe",

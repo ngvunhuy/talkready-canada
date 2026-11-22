@@ -12,6 +12,14 @@
   "en": "I can take custom drink orders: extra shot, half-sweet, less ice, decaf, extra hot, and ask “For here in a mug?”",
   "vi": "Tôi có thể nhận đơn đồ uống theo yêu cầu: thêm shot, ngọt một nửa, ít đá, không caffeine, thật nóng, và hỏi “Uống tại đây bằng cốc sứ phải không ạ?”"
  },
+ "taskOutcome": {
+  "en": "You took a custom drink order and read it back.",
+  "vi": "Bạn đã nhận order đồ uống theo yêu cầu và đọc lại cho khách.",
+  "can": {
+   "en": "Take a custom drink order",
+   "vi": "Nhận order đồ uống theo yêu cầu"
+  }
+ },
  "hero": {
   "character": "chloe",
   "scene": "cafe",

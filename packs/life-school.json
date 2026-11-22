@@ -13,6 +13,14 @@
   "en": "I can register my child at school, tell the school she is absent, and talk to her teacher.",
   "vi": "Tôi có thể đăng ký cho con đi học, báo trường khi con nghỉ học và nói chuyện với giáo viên của con."
  },
+ "taskOutcome": {
+  "en": "You registered your daughter at school and got help with the form.",
+  "vi": "Bạn đã đăng ký cho con gái vào trường và được giúp điền đơn.",
+  "can": {
+   "en": "Register my child at school",
+   "vi": "Đăng ký cho con vào trường"
+  }
+ },
  "hero": {
   "character": "teacher",
   "scene": "school",

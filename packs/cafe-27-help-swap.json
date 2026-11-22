@@ -12,6 +12,14 @@
   "en": "I can ask a coworker for help when it's busy, ask “Can we swap?”, and thank them properly.",
   "vi": "Tôi có thể nhờ đồng nghiệp giúp khi quán đông, hỏi “Chúng ta đổi việc được không?”, và cảm ơn đúng cách."
  },
+ "taskOutcome": {
+  "en": "You asked a coworker for help and thanked them properly.",
+  "vi": "Bạn đã nhờ đồng nghiệp giúp và cảm ơn đàng hoàng.",
+  "can": {
+   "en": "Ask a coworker for help or a swap",
+   "vi": "Nhờ đồng nghiệp giúp hoặc đổi ca"
+  }
+ },
  "hero": {
   "character": "baohoa",
   "scene": "cafe",

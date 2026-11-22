@@ -12,6 +12,21 @@
   "en": "I can ask for the size and the milk, and ask “Anything else?”",
   "vi": "Tôi có thể hỏi cỡ ly, loại sữa và hỏi “Còn gì nữa không?”"
  },
+ "taskOutcome": {
+  "en": "You got the size and the milk right and asked “Anything else?”",
+  "vi": "Bạn đã ghi đúng cỡ ly, loại sữa và hỏi “Còn gì nữa không?”",
+  "can": {
+   "en": "Ask for the size and the milk",
+   "vi": "Hỏi cỡ ly và loại sữa"
+  }
+ },
+ "missions": [
+  {
+   "id": "size",
+   "en": "This week, ask one customer “What size would you like?”, or order a drink and say the size and the milk. Tap Done when you did it.",
+   "vi": "Tuần này, hãy hỏi một khách “What size would you like?”, hoặc tự gọi một ly và nói cỡ ly, loại sữa. Làm xong thì chạm Xong."
+  }
+ ],
  "hero": {
   "character": "nora",
   "scene": "cafe",

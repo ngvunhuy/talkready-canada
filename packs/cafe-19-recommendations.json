@@ -12,6 +12,14 @@
   "en": "I can suggest a drink, describe it as sweet, bitter or creamy, offer one extra item politely, and say “Our most popular is…”",
   "vi": "Tôi có thể gợi ý đồ uống, mô tả vị ngọt, đắng hay béo, lịch sự mời thêm một món, và nói “Món được ưa chuộng nhất của chúng tôi là…”"
  },
+ "taskOutcome": {
+  "en": "You recommended a drink and described how it tastes.",
+  "vi": "Bạn đã gợi ý một món uống và tả vị của nó.",
+  "can": {
+   "en": "Recommend a drink",
+   "vi": "Gợi ý món uống"
+  }
+ },
  "hero": {
   "character": "lucie",
   "scene": "cafe",

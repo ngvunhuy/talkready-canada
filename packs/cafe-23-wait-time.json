@@ -12,6 +12,14 @@
   "en": "I can answer “I have been waiting ten minutes”, check the order status and give an honest time.",
   "vi": "Tôi có thể trả lời khi khách nói “Tôi đã chờ mười phút rồi”, kiểm tra tình trạng đơn và nói thật thời gian chờ."
  },
+ "taskOutcome": {
+  "en": "You said sorry for the wait, found the order and gave an honest time.",
+  "vi": "Bạn đã xin lỗi vì khách phải chờ, tìm ra order và báo thời gian thật.",
+  "can": {
+   "en": "Handle a long wait",
+   "vi": "Xử lý khi khách chờ lâu"
+  }
+ },
  "hero": {
   "character": "ben",
   "scene": "cafe",

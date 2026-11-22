@@ -12,6 +12,14 @@
   "en": "I can hand over a mobile order: check the name and the order code, and say “Your mobile order is ready, Alex.”",
   "vi": "Tôi có thể giao đơn đặt qua ứng dụng: kiểm tra tên và mã đơn, và nói “Đơn đặt qua ứng dụng của bạn xong rồi, Alex.”"
  },
+ "taskOutcome": {
+  "en": "You checked the name and code and handed over a mobile order.",
+  "vi": "Bạn đã kiểm tra tên, mã đơn và giao đơn đặt qua ứng dụng.",
+  "can": {
+   "en": "Hand over a mobile order",
+   "vi": "Giao đơn đặt qua ứng dụng"
+  }
+ },
  "hero": {
   "character": "alex",
   "scene": "cafe",

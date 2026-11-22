@@ -12,6 +12,21 @@
   "en": "I can ask a coworker to show me how, check where things go and what to do next, and ask about clocking in and my break.",
   "vi": "Tôi có thể nhờ đồng nghiệp chỉ cách làm, hỏi đồ để ở đâu và làm gì tiếp theo, và hỏi về chấm công và giờ nghỉ giải lao."
  },
+ "taskOutcome": {
+  "en": "You asked a coworker for help: clocking in, a new task and your break.",
+  "vi": "Bạn đã nhờ đồng nghiệp giúp: chấm công, việc mới và giờ nghỉ.",
+  "can": {
+   "en": "Ask a coworker for help at work",
+   "vi": "Nhờ đồng nghiệp giúp khi đi làm"
+  }
+ },
+ "missions": [
+  {
+   "id": "show-me",
+   "en": "This week, ask a coworker in English: “Can you show me how?” Tap Done when you did it.",
+   "vi": "Tuần này, hãy hỏi một đồng nghiệp bằng tiếng Anh: “Can you show me how?” Làm xong thì chạm Xong."
+  }
+ ],
  "hero": {
   "character": "baohoa",
   "scene": "cafe",

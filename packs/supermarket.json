@@ -12,6 +12,14 @@
   "en": "I can find food, answer the cashier's questions and pay.",
   "vi": "Tôi có thể tìm đồ, trả lời câu hỏi của thu ngân và thanh toán."
  },
+ "taskOutcome": {
+  "en": "You paid by card at the checkout and said no to a bag.",
+  "vi": "Bạn đã trả bằng thẻ ở quầy tính tiền và từ chối lấy túi.",
+  "can": {
+   "en": "Pay at a supermarket checkout",
+   "vi": "Thanh toán ở quầy siêu thị"
+  }
+ },
  "hero": {
   "character": "priya",
   "scene": "store",
