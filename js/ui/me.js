@@ -9,6 +9,7 @@ import { supported as ttsSupported } from "../speech/tts.js";
 import { goalRing, weekStrip } from "./home.js";
 import { goalProgress } from "../retention.js";
 import { esc, bi, biVi, button, confirmBi } from "./dom.js";
+import { canDoList, canDoHTML } from "../learning/real-world.js";
 import { cfg, isSimple } from "../admin-config.js";
 import { placement } from "../learning/placement.js";
 import { getCachedPack, loadAllPacks } from "../content-loader.js";
@@ -27,7 +28,7 @@ export function renderMe(root, go) {
       stat("📚", lessons, "Lessons", "Bài học") +
       stat("🔁", srs.totalCount(), "Review cards", "Thẻ ôn tập") +
       stat("⏱", toMinutes(totalPracticeSeconds()), "Total minutes", "Tổng số phút đã luyện") +
-    "</div>" + weekStrip() +
+    "</div>" + weekStrip() + '<div id="me-cando-slot"></div>' +
     '<p class="tiny muted">' + bi("A freeze day keeps your streak safe if you miss a day. You earn one every 7 days (max 2).",
       "Ngày được nghỉ giữ chuỗi ngày nếu bạn lỡ một ngày. Cứ 7 ngày bạn được thêm một (tối đa 2).") + "</p>" +
     '<h3 class="section-h">' + bi("Daily goal", "Mục tiêu mỗi ngày") + "</h3>" +
@@ -58,6 +59,7 @@ export function renderMe(root, go) {
     button({ en: "Admin mode", vi: "Chế độ quản trị", icon: "🛠️", kind: "secondary", id: "me-admin" }) +
     '<p class="tiny muted center">TalkReady Canada · v2</p></div>';
 
+  loadAllPacks().then(packs => { const slot = root.querySelector("#me-cando-slot"); if (slot) slot.outerHTML = canDoHTML(canDoList(packs)); });
   root.querySelectorAll(".goal-opt").forEach(b => b.onclick = () => {
     state.settings.goalMin = +b.dataset.m;
     recheckGoal();
@@ -94,7 +96,7 @@ async function renderSimpleMe(root, go) {
     '<section class="card s-achieve">' +
       '<p id="me-streak"><span aria-hidden="true">🔥</span> <b>' + n + "</b> " + biVi("day streak", "ngày liên tiếp") + "</p>" +
       '<p id="me-done"><span aria-hidden="true">🏆</span> <b>' + done + "</b> " + biVi(done === 1 ? "situation completed" : "situations completed", "tình huống đã hoàn thành") + "</p>" +
-    "</section>" +
+    "</section>" + canDoHTML(canDoList(packs)) +
     button({ en: "Help", vi: "Trợ giúp", icon: "❓", kind: "secondary", id: "me-help", viFirst: true }) +
     "</div>";
   root.querySelector("#me-switch").onclick = () => go("#/profiles");

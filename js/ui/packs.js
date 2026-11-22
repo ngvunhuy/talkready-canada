@@ -10,6 +10,7 @@ import { cfg, packVisible, isSimple } from "../admin-config.js";
 import { isLocked, packLevel, LEVELS, CAPS } from "../levels.js";
 import { isStartHere, isReviewLater } from "../learning/placement.js";
 import { loadNumbers, withNumbersEntry } from "../learning/numbers-ui.js";
+import { missionCardHTML, wireMissions } from "../learning/real-world.js";
 
 export const lockedForMe = p => isLocked(p, cfg("roleplay_cap"));
 
@@ -65,6 +66,7 @@ export async function renderPack(root, go, id) {
       '<button class="pack-item small' + (lk ? " locked" : "") + '" data-rp="' + esc(r.id) + '"' + (lk ? " disabled" : "") + '><span class="pack-ico" aria-hidden="true">' + esc(r.icon || "🎭") + "</span>" +
       '<span class="pack-txt"><b>' + esc(r.title.en) + '</b><span class="vi">' + esc(r.title.vi) + "</span></span>" +
       (lk ? '<span class="lock-ico" aria-label="Locked / Đã khoá">🔒</span>' : pp.roleplays.includes(r.id) ? '<span class="tick">✓' + (pp.rp && pp.rp[r.id] && pp.rp[r.id].times > 1 ? " ×" + pp.rp[r.id].times : "") + "</span>" : '<span class="chev">›</span>') + "</button>").join("") + "</div>" +
+    ((p.missions || []).length ? '<div class="pack-missions" id="pk-missions">' + p.missions.map(m => missionCardHTML(p, m)).join("") + "</div>" : "") +
     '<h3 class="section-h">' + bi("Tools", "Công cụ") + "</h3>" +
     '<div class="row2">' +
       button({ en: "Phrasebook", vi: p.phrases.length + " cụm từ", icon: "📖", kind: "secondary", id: "pk-phrases" }) +
@@ -79,6 +81,7 @@ export async function renderPack(root, go, id) {
   root.querySelector("#pk-sos").onclick = () => go("#/sos/" + p.id);
   root.querySelector("#pk-repair").onclick = () => go("#/repair/" + p.id);
   root.querySelectorAll("[data-rp]").forEach(b => b.onclick = () => go("#/roleplay/" + p.id + "/" + b.dataset.rp));
+  wireMissions(root, p);
 }
 
 export async function renderPhrasebook(root, go, id) {
