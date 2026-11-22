@@ -1,0 +1,420 @@
+{
+ "schemaVersion": 1,
+ "id": "cafe-21-phone-orders",
+ "version": 1,
+ "status": "complete",
+ "icon": "📞",
+ "title": {
+  "en": "Café 21 · Phone orders",
+  "vi": "Cà phê 21 · Đặt món qua điện thoại"
+ },
+ "canDo": {
+  "en": "I can answer the café phone, take a pickup order, repeat it back, and get the name, its spelling and the pickup time.",
+  "vi": "Tôi có thể nghe điện thoại của quán, nhận đơn đến lấy, nhắc lại đơn, và hỏi tên, cách đánh vần tên và giờ đến lấy."
+ },
+ "roles": {
+  "you": {
+   "en": "Barista",
+   "vi": "Nhân viên pha chế"
+  },
+  "other": {
+   "en": "Customer",
+   "vi": "Khách"
+  }
+ },
+ "phrases": [
+  {
+   "id": "1",
+   "n": 1,
+   "en": "Thanks for calling. How can I help you?",
+   "vi": "Cảm ơn bạn đã gọi. Tôi có thể giúp gì cho bạn?",
+   "keywords": [
+    "calling",
+    "help"
+   ]
+  },
+  {
+   "id": "2",
+   "n": 2,
+   "en": "Is this for pickup?",
+   "vi": "Đơn này để đến lấy phải không ạ?",
+   "keywords": [
+    [
+     "pickup",
+     "pick up"
+    ]
+   ]
+  },
+  {
+   "id": "3",
+   "n": 3,
+   "en": "What can I get for you?",
+   "vi": "Tôi lấy gì cho bạn ạ?",
+   "keywords": [
+    "get"
+   ]
+  },
+  {
+   "id": "4",
+   "n": 4,
+   "en": "Let me repeat your order.",
+   "vi": "Để tôi nhắc lại đơn của bạn.",
+   "keywords": [
+    "repeat",
+    "order"
+   ]
+  },
+  {
+   "id": "5",
+   "n": 5,
+   "en": "Two large lattes and one muffin. Is that right?",
+   "vi": "Hai ly latte lớn và một bánh muffin. Đúng không ạ?",
+   "keywords": [
+    [
+     "two",
+     "2"
+    ],
+    "lattes",
+    "muffin"
+   ]
+  },
+  {
+   "id": "6",
+   "n": 6,
+   "en": "Can I get your name, please?",
+   "vi": "Cho tôi xin tên của bạn được không?",
+   "keywords": [
+    "name"
+   ]
+  },
+  {
+   "id": "7",
+   "n": 7,
+   "en": "How do you spell that?",
+   "vi": "Tên đó đánh vần thế nào ạ?",
+   "keywords": [
+    "spell"
+   ]
+  },
+  {
+   "id": "8",
+   "n": 8,
+   "en": "Raj, R-A-J. Got it.",
+   "vi": "Raj, R-A-J. Tôi ghi lại rồi.",
+   "keywords": [
+    [
+     "raj",
+     "rodge",
+     "raja"
+    ],
+    "got"
+   ]
+  },
+  {
+   "id": "9",
+   "n": 9,
+   "en": "What time will you pick it up?",
+   "vi": "Mấy giờ bạn đến lấy ạ?",
+   "keywords": [
+    "time",
+    "pick"
+   ]
+  },
+  {
+   "id": "10",
+   "n": 10,
+   "en": "It will be ready at eight fifteen.",
+   "vi": "Đơn sẽ xong lúc tám giờ mười lăm.",
+   "keywords": [
+    "ready",
+    [
+     "eight",
+     "8"
+    ],
+    [
+     "fifteen",
+     "15"
+    ]
+   ]
+  },
+  {
+   "id": "11",
+   "n": 11,
+   "en": "See you soon. Bye!",
+   "vi": "Hẹn gặp bạn sớm. Tạm biệt!",
+   "keywords": [
+    "see",
+    "soon"
+   ]
+  },
+  {
+   "id": "12",
+   "n": 12,
+   "en": "Sorry, can you speak more slowly?",
+   "vi": "Xin lỗi, bạn nói chậm hơn được không?",
+   "keywords": [
+    "speak",
+    "slowly"
+   ]
+  },
+  {
+   "id": "13",
+   "n": 13,
+   "en": "Sorry, the line is bad. Can you say that again?",
+   "vi": "Xin lỗi, đường dây không rõ. Bạn nói lại được không?",
+   "keywords": [
+    "line",
+    "again"
+   ]
+  },
+  {
+   "id": "14",
+   "n": 14,
+   "en": "Can I put you on hold for a moment?",
+   "vi": "Tôi để bạn chờ máy một chút được không?",
+   "keywords": [
+    "hold",
+    "moment"
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "en": "On the phone, always repeat the order back. You can't see the customer.",
+   "vi": "Qua điện thoại, luôn nhắc lại đơn. Bạn không nhìn thấy khách."
+  },
+  {
+   "en": "Ask how to spell the name, then say the letters back: R-A-J. Write it on the cup.",
+   "vi": "Hỏi cách đánh vần tên, rồi đọc lại từng chữ cái: R-A-J. Viết tên lên ly."
+  },
+  {
+   "en": "“Pickup” means the customer comes to the café to get the order.",
+   "vi": "“Pickup” nghĩa là khách sẽ đến quán lấy đơn."
+  }
+ ],
+ "dialogue": {
+  "title": {
+   "en": "The café phone rings",
+   "vi": "Điện thoại của quán reo"
+  },
+  "lines": [
+   {
+    "speaker": "other",
+    "en": "Hello? Is this the café?",
+    "vi": "Alô? Có phải quán cà phê không?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "1"
+   },
+   {
+    "speaker": "other",
+    "en": "I want to order some coffee.",
+    "vi": "Tôi muốn đặt cà phê."
+   },
+   {
+    "speaker": "you",
+    "phrase": "2"
+   },
+   {
+    "speaker": "other",
+    "en": "Yes, pickup.",
+    "vi": "Vâng, đến lấy."
+   },
+   {
+    "speaker": "you",
+    "phrase": "3"
+   },
+   {
+    "speaker": "other",
+    "en": "Two large lattes and one blueberry muffin.",
+    "vi": "Hai ly latte lớn và một bánh muffin việt quất."
+   },
+   {
+    "speaker": "you",
+    "phrase": "4"
+   },
+   {
+    "speaker": "other",
+    "en": "Okay.",
+    "vi": "Vâng."
+   },
+   {
+    "speaker": "you",
+    "phrase": "5"
+   },
+   {
+    "speaker": "other",
+    "en": "Yes, that's right.",
+    "vi": "Vâng, đúng rồi."
+   },
+   {
+    "speaker": "you",
+    "phrase": "6"
+   },
+   {
+    "speaker": "other",
+    "en": "Raj.",
+    "vi": "Tôi tên là Raj."
+   },
+   {
+    "speaker": "you",
+    "phrase": "7"
+   },
+   {
+    "speaker": "other",
+    "en": "R-A-J.",
+    "vi": "R-A-J (đánh vần tên)."
+   },
+   {
+    "speaker": "you",
+    "phrase": "9"
+   },
+   {
+    "speaker": "other",
+    "en": "At eight fifteen.",
+    "vi": "Lúc tám giờ mười lăm."
+   },
+   {
+    "speaker": "you",
+    "phrase": "10"
+   },
+   {
+    "speaker": "other",
+    "en": "Thanks!",
+    "vi": "Cảm ơn!"
+   },
+   {
+    "speaker": "you",
+    "phrase": "11"
+   }
+  ],
+  "character": "raj"
+ },
+ "chunks": [
+  "2",
+  "4",
+  "6",
+  "7",
+  "9"
+ ],
+ "roleplays": [
+  {
+   "id": "phone",
+   "icon": "📞",
+   "title": {
+    "en": "A pickup order by phone",
+    "vi": "Đơn đến lấy qua điện thoại"
+   },
+   "goal": {
+    "en": "Take a phone order, repeat it back, and get the name and pickup time.",
+    "vi": "Nhận đơn qua điện thoại, nhắc lại đơn, hỏi tên và giờ đến lấy."
+   },
+   "turns": [
+    {
+     "other": {
+      "en": "Hello! Is this the café?",
+      "vi": "Alô! Có phải quán cà phê không?"
+     },
+     "you": [
+      "1"
+     ],
+     "hint": {
+      "vi": "Cảm ơn đã gọi; hỏi cần giúp gì"
+     },
+     "mood": "rush"
+    },
+    {
+     "other": {
+      "en": "I want to order coffee for pickup.",
+      "vi": "Tôi muốn đặt cà phê để đến lấy."
+     },
+     "you": [
+      "3"
+     ],
+     "hint": {
+      "vi": "Hỏi khách muốn gọi gì"
+     }
+    },
+    {
+     "other": {
+      "en": "Two large lattes and one muffin, please. Quickly!",
+      "vi": "Cho hai ly latte lớn và một bánh muffin. Nhanh nhé!"
+     },
+     "you": [
+      "4",
+      "5"
+     ],
+     "hint": {
+      "vi": "Nhắc lại đơn; hỏi đúng không"
+     },
+     "mood": "rush"
+    },
+    {
+     "other": {
+      "en": "Yes, that's right.",
+      "vi": "Vâng, đúng rồi."
+     },
+     "you": [
+      "6"
+     ],
+     "hint": {
+      "vi": "Xin tên của khách"
+     }
+    },
+    {
+     "other": {
+      "en": "It's Raj.",
+      "vi": "Tôi tên là Raj."
+     },
+     "you": [
+      "7"
+     ],
+     "hint": {
+      "vi": "Hỏi cách đánh vần"
+     }
+    },
+    {
+     "other": {
+      "en": "R-A-J.",
+      "vi": "R-A-J (đánh vần tên)."
+     },
+     "you": [
+      "8",
+      "9"
+     ],
+     "hint": {
+      "vi": "Đọc lại tên; hỏi mấy giờ đến lấy"
+     }
+    },
+    {
+     "other": {
+      "en": "At eight fifteen. Thanks!",
+      "vi": "Lúc tám giờ mười lăm. Cảm ơn!"
+     },
+     "you": [
+      "10",
+      "11"
+     ],
+     "hint": {
+      "vi": "Xong lúc 8:15; hẹn gặp sớm"
+     },
+     "mood": "happy"
+    }
+   ],
+   "character": "raj",
+   "mood": "listening"
+  }
+ ],
+ "sos": {
+  "title": {
+   "en": "When the phone call is hard",
+   "vi": "Khi cuộc gọi khó nghe"
+  },
+  "phrases": [
+   "12",
+   "13",
+   "14"
+  ]
+ }
+}
