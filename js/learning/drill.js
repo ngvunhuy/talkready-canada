@@ -16,6 +16,7 @@ import { loadNumbers, numbersData, generate, NUMBERS_ID } from "./numbers.js";
 import { numberQuestion, sayItLikeThis } from "./numbers-ui.js";
 import { loadRepairCard } from "../ui/repair-card.js";
 import { acceptFor } from "../engine/off-script.js";
+import { cfg } from "../admin-config.js";
 
 const words = s => s.split(/\s+/).map(w => w.replace(/^[^\w'$]+|[^\w'$.]+$/g, "").replace(/\.$/, "")).filter(Boolean);
 
@@ -104,6 +105,10 @@ export async function renderDrill(root, go, type = null) {
   let widget = null;
   const cleanup = () => { if (widget) { widget.destroy(); widget = null; } };
 
+  const audioOnly = cfg("audio_only") === true; // admin-only: no English to read until the learner answers
+  // Audio only: listen-pick and speaking answers are not listed in English before they are asked.
+  const introLine = q => (audioOnly && ["listenPick", "say", "roleplay"].includes(q.kind) ? meaningOf(q) : lineOf(q));
+
   function intro() {
     root.innerHTML = '<div class="screen drill">' +
       '<p class="eyebrow">' + bi("About " + sessionMinutes() + " minutes", "Khoảng " + sessionMinutes() + " phút") + "</p>" +
@@ -111,7 +116,7 @@ export async function renderDrill(root, go, type = null) {
       (t ? '<p class="tag">' + t.icon + " " + bi(t.en, t.vi) + "</p>" : "") +
       '<p class="muted">' + bi("Things you missed before, asked a little differently. Each one is fixed after you get it right in two different sessions.",
         "Những câu bạn từng sai, hỏi lại theo cách hơi khác. Mỗi câu được tính là đã sửa khi bạn làm đúng ở hai buổi luyện khác nhau.") + "</p>" +
-      '<ul class="drill-list">' + qs.map(q => "<li>" + typeInfo(q.it.type).icon + " " + esc(lineOf(q)) + "</li>").join("") + "</ul>" +
+      '<ul class="drill-list">' + qs.map(q => "<li>" + typeInfo(q.it.type).icon + " " + esc(introLine(q)) + "</li>").join("") + "</ul>" +
       button({ en: "Start", vi: "Bắt đầu", kind: "primary sticky", id: "dr-start" }) + "</div>";
     root.querySelector("#dr-start").onclick = show;
   }
@@ -145,15 +150,24 @@ export async function renderDrill(root, go, type = null) {
 
   function listenPick(q) {
     const options = listenOptions(q);
+    const optHTML = o => audioOnly
+      ? '<span class="lp-en" hidden>' + esc(o.en) + '</span><span class="vi lp-vi">' + esc(o.vi) + "</span>"
+      : esc(o.en);
     root.innerHTML = '<div class="screen drill">' + head(q) + "<h2>" + bi("What did you hear?", "Bạn nghe thấy câu nào?") + "</h2>" +
+      (audioOnly ? '<p class="tiny muted center" id="dr-audio-only">' + bi("Listen. The English shows after you answer.", "Hãy nghe. Chữ tiếng Anh hiện ra sau khi bạn trả lời.") + "</p>" : "") +
       '<button class="btn secondary play-big" id="dr-play">🔊 <span>' + bi("Play again", "Nghe lại") + "</span></button>" +
-      '<div class="options">' + options.map((o, k) => '<button class="option" data-k="' + k + '">' + esc(o.en) + "</button>").join("") + "</div>" +
+      '<div class="options">' + options.map((o, k) => '<button class="option" data-k="' + k + '">' + optHTML(o) + "</button>").join("") + "</div>" +
       '<div id="dr-after"></div></div>';
     root.querySelector("#dr-play").onclick = () => speak(q.phrase.en);
     const btns = root.querySelectorAll(".option");
     btns.forEach(b => b.onclick = () => {
       const chosen = options[+b.dataset.k];
-      btns.forEach(x => { x.disabled = true; if (options[+x.dataset.k] === q.phrase) x.classList.add("correct"); });
+      btns.forEach(x => {
+        x.disabled = true;
+        const en = x.querySelector(".lp-en");
+        if (en) en.hidden = false;
+        if (options[+x.dataset.k] === q.phrase) x.classList.add("correct");
+      });
       if (chosen !== q.phrase) b.classList.add("wrong");
       answered(q, chosen === q.phrase, chosen.en);
     });
