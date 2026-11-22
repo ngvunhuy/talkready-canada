@@ -33,7 +33,7 @@ export default {
         if (phase === "fallback") {
           body.innerHTML = '<p class="counter">' + (i + 1) + " / " + items.length + "</p>" +
             phraseCard(p, { listen: false, cls: "hero" }) +
-            '<p class="feedback">' + bi("Listen, then say it with the voice 3 times.", "Nghe rồi nói theo 3 lần.") + "</p>" + '<div id="sh-box"></div>';
+            '<p class="feedback">' + bi("Listen, then say it aloud 3 times.", "Nghe rồi nói to 3 lần.") + "</p>" + '<div id="sh-box"></div>';
           const forced = speechStepsOff();
           mountFallback(body.querySelector("#sh-box"), {
             phrases: [p], code: forced ? null : code, forced,
