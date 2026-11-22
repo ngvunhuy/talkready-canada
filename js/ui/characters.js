@@ -115,6 +115,13 @@ function extras(mood) {
   }
 }
 
+// Raised hand for the greeting wave; rotates about the wrist in css/motion.css.
+function waveHand(c) {
+  return '<g class="c-wave"><path d="M150 186 Q156 170 160 152" stroke="' + c.skin + '" stroke-width="11" stroke-linecap="round" fill="none"/>' +
+    '<ellipse cx="161" cy="146" rx="10" ry="11" fill="' + c.skin + '"/>' +
+    '<path d="M154 138 v-9 M160 136 v-11 M166 137 v-9 M171 142 l5 -4" stroke="' + c.skin + '" stroke-width="5" stroke-linecap="round"/></g>';
+}
+
 export function characterSVG(id, mood = "listening") {
   const c = getCharacter(id);
   if (!c) return "";
@@ -122,7 +129,7 @@ export function characterSVG(id, mood = "listening") {
   const skinShade = darken(c.skin, 0.88);
   const blush = mood === "greeting" || mood === "happy" || mood === "sorry";
   const hairInHead = c.hairStyle === "bun";
-  // Groups (.c-body, .c-head, .c-eyes) are animation hooks for css/motion.css.
+  // Groups (.c-body, .c-head, .c-eyes, .c-wave) are animation hooks for css/motion.css.
   return '<svg class="char-svg" viewBox="0 0 200 200" role="img" aria-label="' + esc(c.name + " – " + mood) + '">' +
     '<g class="c-body">' +
     (hairInHead ? "" : backHair(c)) +
@@ -135,7 +142,7 @@ export function characterSVG(id, mood = "listening") {
     (blush ? '<ellipse cx="74" cy="117" rx="7" ry="4" fill="#f28b9b" opacity=".45"/><ellipse cx="126" cy="117" rx="7" ry="4" fill="#f28b9b" opacity=".45"/>' : "") +
     '<g class="c-eyes">' + eyes(c, mood) + "</g>" + brows(c, mood) +
     '<path d="M99 110 Q101 113 98 115" stroke="' + skinShade + '" stroke-width="2" fill="none" stroke-linecap="round"/>' +
-    mouth(mood) + frontHair(c) + headwear(c) + "</g></g>" + extras(mood) +
+    mouth(mood) + frontHair(c) + headwear(c) + "</g>" + (mood === "greeting" ? waveHand(c) : "") + "</g>" + extras(mood) +
     "</svg>";
 }
 
