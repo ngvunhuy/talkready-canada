@@ -1,0 +1,382 @@
+{
+ "schemaVersion": 1,
+ "id": "cafe-19-recommendations",
+ "version": 1,
+ "status": "complete",
+ "icon": "⭐",
+ "title": {
+  "en": "Café 19 · Recommendations",
+  "vi": "Cà phê 19 · Gợi ý món"
+ },
+ "canDo": {
+  "en": "I can suggest a drink, describe it as sweet, bitter or creamy, offer one extra item politely, and say “Our most popular is…”",
+  "vi": "Tôi có thể gợi ý đồ uống, mô tả vị ngọt, đắng hay béo, lịch sự mời thêm một món, và nói “Món được ưa chuộng nhất của chúng tôi là…”"
+ },
+ "roles": {
+  "you": {
+   "en": "Barista",
+   "vi": "Nhân viên pha chế"
+  },
+  "other": {
+   "en": "Customer",
+   "vi": "Khách"
+  }
+ },
+ "phrases": [
+  {
+   "id": "1",
+   "n": 1,
+   "en": "Our most popular is the caramel latte.",
+   "vi": "Món được ưa chuộng nhất của chúng tôi là latte caramel.",
+   "keywords": [
+    "popular",
+    "caramel"
+   ]
+  },
+  {
+   "id": "2",
+   "n": 2,
+   "en": "Do you like sweet or bitter?",
+   "vi": "Bạn thích ngọt hay đắng?",
+   "keywords": [
+    "sweet",
+    "bitter"
+   ]
+  },
+  {
+   "id": "3",
+   "n": 3,
+   "en": "It's sweet and creamy.",
+   "vi": "Nó ngọt và béo ngậy.",
+   "keywords": [
+    "sweet",
+    "creamy"
+   ]
+  },
+  {
+   "id": "4",
+   "n": 4,
+   "en": "Dark roast is strong and a little bitter.",
+   "vi": "Cà phê rang đậm thì mạnh và hơi đắng.",
+   "keywords": [
+    "dark",
+    "strong",
+    "bitter"
+   ]
+  },
+  {
+   "id": "5",
+   "n": 5,
+   "en": "Do you like hot or cold drinks?",
+   "vi": "Bạn thích đồ uống nóng hay lạnh?",
+   "keywords": [
+    "hot",
+    "cold"
+   ]
+  },
+  {
+   "id": "6",
+   "n": 6,
+   "en": "I recommend the iced vanilla latte.",
+   "vi": "Tôi gợi ý latte vani đá.",
+   "keywords": [
+    "recommend",
+    "vanilla"
+   ]
+  },
+  {
+   "id": "7",
+   "n": 7,
+   "en": "A London Fog is tea with milk and vanilla.",
+   "vi": "London Fog là trà với sữa và vani.",
+   "keywords": [
+    "london",
+    "fog",
+    "tea"
+   ]
+  },
+  {
+   "id": "8",
+   "n": 8,
+   "en": "It's not too sweet.",
+   "vi": "Nó không quá ngọt.",
+   "keywords": [
+    "too",
+    "sweet"
+   ]
+  },
+  {
+   "id": "9",
+   "n": 9,
+   "en": "Would you like a cookie with that?",
+   "vi": "Bạn có muốn thêm một bánh quy không?",
+   "keywords": [
+    "cookie"
+   ]
+  },
+  {
+   "id": "10",
+   "n": 10,
+   "en": "Our muffins are fresh today.",
+   "vi": "Bánh muffin hôm nay mới làm.",
+   "keywords": [
+    "muffins",
+    "fresh"
+   ]
+  },
+  {
+   "id": "11",
+   "n": 11,
+   "en": "Good choice!",
+   "vi": "Lựa chọn hay đấy!",
+   "keywords": [
+    "good",
+    "choice"
+   ]
+  },
+  {
+   "id": "12",
+   "n": 12,
+   "en": "No problem, maybe next time.",
+   "vi": "Không sao, lần sau nhé.",
+   "keywords": [
+    "next",
+    "time"
+   ]
+  },
+  {
+   "id": "13",
+   "n": 13,
+   "en": "Let me show you the menu.",
+   "vi": "Để tôi cho bạn xem thực đơn.",
+   "keywords": [
+    "show",
+    "menu"
+   ]
+  },
+  {
+   "id": "14",
+   "n": 14,
+   "en": "Do you want to try a sample?",
+   "vi": "Bạn có muốn nếm thử một chút không?",
+   "keywords": [
+    "try",
+    "sample"
+   ]
+  },
+  {
+   "id": "15",
+   "n": 15,
+   "en": "My favourite is the mocha.",
+   "vi": "Món tôi thích nhất là mocha.",
+   "keywords": [
+    [
+     "favourite",
+     "favorite"
+    ],
+    "mocha"
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "en": "A London Fog is a Canadian café classic: Earl Grey tea, steamed milk and vanilla.",
+   "vi": "London Fog là món quen thuộc ở quán cà phê Canada: trà Earl Grey, sữa nóng và vani."
+  },
+  {
+   "en": "Suggest one extra item, one time. If the customer says no, smile and move on.",
+   "vi": "Chỉ gợi ý thêm một món, một lần. Nếu khách từ chối, hãy mỉm cười và tiếp tục."
+  },
+  {
+   "en": "Creamy means smooth and rich, like milk or cream.",
+   "vi": "Creamy nghĩa là mịn và béo, như sữa hoặc kem."
+  }
+ ],
+ "dialogue": {
+  "title": {
+   "en": "What's good here?",
+   "vi": "Ở đây có món gì ngon?"
+  },
+  "lines": [
+   {
+    "speaker": "other",
+    "en": "Hi! I don't know what to get.",
+    "vi": "Chào! Tôi không biết nên gọi gì."
+   },
+   {
+    "speaker": "you",
+    "phrase": "1"
+   },
+   {
+    "speaker": "other",
+    "en": "Hmm. Is it sweet?",
+    "vi": "Hừm. Nó có ngọt không?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "3"
+   },
+   {
+    "speaker": "other",
+    "en": "I don't like very sweet drinks.",
+    "vi": "Tôi không thích đồ uống ngọt quá."
+   },
+   {
+    "speaker": "you",
+    "phrase": "2"
+   },
+   {
+    "speaker": "other",
+    "en": "A little bitter is okay.",
+    "vi": "Hơi đắng cũng được."
+   },
+   {
+    "speaker": "you",
+    "phrase": "4"
+   },
+   {
+    "speaker": "other",
+    "en": "Perfect. A medium dark roast, please.",
+    "vi": "Tuyệt. Cho tôi một ly cà phê rang đậm cỡ vừa."
+   },
+   {
+    "speaker": "you",
+    "phrase": "9"
+   },
+   {
+    "speaker": "other",
+    "en": "No, thank you.",
+    "vi": "Không, cảm ơn."
+   },
+   {
+    "speaker": "you",
+    "phrase": "12"
+   }
+  ],
+  "character": "lucie"
+ },
+ "chunks": [
+  "1",
+  "2",
+  "3",
+  "6",
+  "9"
+ ],
+ "roleplays": [
+  {
+   "id": "recommend",
+   "icon": "⭐",
+   "title": {
+    "en": "Help me choose",
+    "vi": "Giúp tôi chọn món"
+   },
+   "goal": {
+    "en": "Recommend a drink, describe the taste and offer one extra item.",
+    "vi": "Gợi ý một đồ uống, mô tả vị và mời thêm một món."
+   },
+   "turns": [
+    {
+     "other": {
+      "en": "Hi! What's good here?",
+      "vi": "Chào! Ở đây có món gì ngon?"
+     },
+     "you": [
+      "1"
+     ],
+     "hint": {
+      "vi": "Món được ưa chuộng nhất là latte caramel"
+     },
+     "mood": "greeting"
+    },
+    {
+     "other": {
+      "en": "Caramel? What is it like?",
+      "vi": "Caramel à? Nó như thế nào?"
+     },
+     "you": [
+      "3"
+     ],
+     "hint": {
+      "vi": "Ngọt và béo ngậy"
+     }
+    },
+    {
+     "other": {
+      "en": "Hmm, I want something not so sweet.",
+      "vi": "Hừm, tôi muốn món không ngọt lắm."
+     },
+     "you": [
+      "5"
+     ],
+     "hint": {
+      "vi": "Hỏi thích đồ uống nóng hay lạnh"
+     }
+    },
+    {
+     "other": {
+      "en": "Hot, please. I like tea.",
+      "vi": "Nóng nhé. Tôi thích trà."
+     },
+     "you": [
+      "7",
+      "8"
+     ],
+     "hint": {
+      "vi": "London Fog là trà với sữa và vani; không quá ngọt"
+     }
+    },
+    {
+     "other": {
+      "en": "That sounds nice! One London Fog, please.",
+      "vi": "Nghe hay đấy! Cho tôi một ly London Fog."
+     },
+     "you": [
+      "11",
+      "9"
+     ],
+     "hint": {
+      "vi": "Lựa chọn hay; mời thêm bánh quy"
+     }
+    },
+    {
+     "other": {
+      "en": "No cookie, thanks. Anything else?",
+      "vi": "Không lấy bánh quy, cảm ơn. Còn gì khác không?"
+     },
+     "you": [
+      "10"
+     ],
+     "hint": {
+      "vi": "Bánh muffin hôm nay mới làm"
+     }
+    },
+    {
+     "other": {
+      "en": "Maybe next time. Just the tea today.",
+      "vi": "Để lần sau nhé. Hôm nay chỉ lấy trà thôi."
+     },
+     "you": [
+      "12"
+     ],
+     "hint": {
+      "vi": "Không sao, lần sau nhé"
+     },
+     "mood": "happy"
+    }
+   ],
+   "character": "lucie",
+   "mood": "listening"
+  }
+ ],
+ "sos": {
+  "title": {
+   "en": "When the customer can't decide",
+   "vi": "Khi khách chưa quyết định được"
+  },
+  "phrases": [
+   "13",
+   "14",
+   "15"
+  ]
+ }
+}

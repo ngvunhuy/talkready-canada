@@ -1,0 +1,374 @@
+{
+ "schemaVersion": 1,
+ "id": "cafe-20-remakes",
+ "version": 1,
+ "status": "complete",
+ "icon": "🔁",
+ "title": {
+  "en": "Café 20 · Mistakes and remakes",
+  "vi": "Cà phê 20 · Nhầm đơn và làm lại"
+ },
+ "canDo": {
+  "en": "I can fix a wrong drink or a missing item, apologize properly and say “I am so sorry about that. Let me remake it right away.”",
+  "vi": "Tôi có thể sửa lỗi khi làm sai đồ uống hoặc thiếu món, xin lỗi đúng cách và nói “Tôi thật sự xin lỗi về việc đó. Để tôi làm lại ngay.”"
+ },
+ "roles": {
+  "you": {
+   "en": "Barista",
+   "vi": "Nhân viên pha chế"
+  },
+  "other": {
+   "en": "Customer",
+   "vi": "Khách"
+  }
+ },
+ "phrases": [
+  {
+   "id": "1",
+   "n": 1,
+   "en": "I am so sorry about that.",
+   "vi": "Tôi thật sự xin lỗi về việc đó.",
+   "keywords": [
+    "sorry",
+    "about"
+   ]
+  },
+  {
+   "id": "2",
+   "n": 2,
+   "en": "Let me remake it right away.",
+   "vi": "Để tôi làm lại ngay.",
+   "keywords": [
+    [
+     "remake",
+     "make"
+    ],
+    "away"
+   ]
+  },
+  {
+   "id": "3",
+   "n": 3,
+   "en": "I am so sorry about that. Let me remake it right away.",
+   "vi": "Tôi thật sự xin lỗi về việc đó. Để tôi làm lại ngay.",
+   "keywords": [
+    "sorry",
+    [
+     "remake",
+     "make"
+    ],
+    "away"
+   ]
+  },
+  {
+   "id": "4",
+   "n": 4,
+   "en": "What did you order?",
+   "vi": "Bạn đã gọi món gì?",
+   "keywords": [
+    "order"
+   ]
+  },
+  {
+   "id": "5",
+   "n": 5,
+   "en": "You're right. That's the wrong drink.",
+   "vi": "Bạn nói đúng. Đó là đồ uống bị làm sai.",
+   "keywords": [
+    "right",
+    "wrong"
+   ]
+  },
+  {
+   "id": "6",
+   "n": 6,
+   "en": "I will get it for you now.",
+   "vi": "Tôi sẽ lấy cho bạn ngay.",
+   "keywords": [
+    "get",
+    "now"
+   ]
+  },
+  {
+   "id": "7",
+   "n": 7,
+   "en": "It will be ready in two minutes.",
+   "vi": "Hai phút nữa sẽ xong.",
+   "keywords": [
+    "ready",
+    [
+     "two",
+     "2"
+    ],
+    "minutes"
+   ]
+  },
+  {
+   "id": "8",
+   "n": 8,
+   "en": "Here is your drink.",
+   "vi": "Đồ uống của bạn đây.",
+   "keywords": [
+    "drink"
+   ]
+  },
+  {
+   "id": "9",
+   "n": 9,
+   "en": "Is this one right for you?",
+   "vi": "Ly này đúng ý bạn chưa?",
+   "keywords": [
+    "right"
+   ]
+  },
+  {
+   "id": "10",
+   "n": 10,
+   "en": "Thank you for your patience.",
+   "vi": "Cảm ơn bạn đã kiên nhẫn.",
+   "keywords": [
+    "patience"
+   ]
+  },
+  {
+   "id": "11",
+   "n": 11,
+   "en": "This one is on us.",
+   "vi": "Ly này quán mời.",
+   "keywords": [
+    "on us"
+   ]
+  },
+  {
+   "id": "12",
+   "n": 12,
+   "en": "Let me get my manager.",
+   "vi": "Để tôi gọi quản lý.",
+   "keywords": [
+    "get",
+    "manager"
+   ]
+  },
+  {
+   "id": "13",
+   "n": 13,
+   "en": "Can you tell me what is wrong?",
+   "vi": "Bạn cho tôi biết có vấn đề gì được không?",
+   "keywords": [
+    "tell",
+    "wrong"
+   ]
+  },
+  {
+   "id": "14",
+   "n": 14,
+   "en": "One moment, please.",
+   "vi": "Xin chờ một chút.",
+   "keywords": [
+    "moment"
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "en": "Apologize first, then fix it. Don't argue about whose mistake it was.",
+   "vi": "Xin lỗi trước, rồi sửa lỗi. Đừng tranh cãi lỗi của ai."
+  },
+  {
+   "en": "“On us” means free: the café pays.",
+   "vi": "“On us” nghĩa là miễn phí: quán trả."
+  },
+  {
+   "en": "Make the remake before new orders. The customer already waited.",
+   "vi": "Hãy làm lại đồ uống trước các đơn mới. Khách đã phải chờ rồi."
+  }
+ ],
+ "dialogue": {
+  "title": {
+   "en": "Not my drink",
+   "vi": "Không phải đồ uống của tôi"
+  },
+  "lines": [
+   {
+    "speaker": "other",
+    "en": "Excuse me. This is not my drink.",
+    "vi": "Xin lỗi. Đây không phải đồ uống của tôi."
+   },
+   {
+    "speaker": "you",
+    "phrase": "4"
+   },
+   {
+    "speaker": "other",
+    "en": "An oat latte. This has cow's milk.",
+    "vi": "Một ly latte sữa yến mạch. Ly này có sữa bò."
+   },
+   {
+    "speaker": "you",
+    "phrase": "5"
+   },
+   {
+    "speaker": "other",
+    "en": "Yes, it is.",
+    "vi": "Đúng vậy."
+   },
+   {
+    "speaker": "you",
+    "phrase": "3"
+   },
+   {
+    "speaker": "other",
+    "en": "Okay. Also, my muffin is missing.",
+    "vi": "Được. Còn nữa, bánh muffin của tôi bị thiếu."
+   },
+   {
+    "speaker": "you",
+    "phrase": "6"
+   },
+   {
+    "speaker": "other",
+    "en": "How long will the latte be?",
+    "vi": "Ly latte mất bao lâu?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "7"
+   },
+   {
+    "speaker": "other",
+    "en": "Okay. Thanks.",
+    "vi": "Được. Cảm ơn."
+   },
+   {
+    "speaker": "you",
+    "phrase": "10"
+   }
+  ],
+  "character": "dana"
+ },
+ "chunks": [
+  "1",
+  "2",
+  "4",
+  "5",
+  "7"
+ ],
+ "roleplays": [
+  {
+   "id": "remake",
+   "icon": "🔁",
+   "title": {
+    "en": "Wrong drink, missing cookie",
+    "vi": "Sai đồ uống, thiếu bánh quy"
+   },
+   "goal": {
+    "en": "Apologize, remake the drink fast and give the missing item.",
+    "vi": "Xin lỗi, làm lại đồ uống thật nhanh và đưa món còn thiếu."
+   },
+   "turns": [
+    {
+     "other": {
+      "en": "Excuse me! This is wrong.",
+      "vi": "Xin lỗi! Cái này sai rồi."
+     },
+     "you": [
+      "4"
+     ],
+     "hint": {
+      "vi": "Hỏi khách đã gọi món gì"
+     }
+    },
+    {
+     "other": {
+      "en": "A mocha. This is a latte!",
+      "vi": "Một ly mocha. Đây là latte!"
+     },
+     "you": [
+      "5"
+     ],
+     "hint": {
+      "vi": "Bạn nói đúng; đồ uống bị làm sai"
+     }
+    },
+    {
+     "other": {
+      "en": "And I'm in a hurry.",
+      "vi": "Mà tôi đang vội."
+     },
+     "you": [
+      "1",
+      "2"
+     ],
+     "hint": {
+      "vi": "Xin lỗi; làm lại ngay"
+     },
+     "mood": "rush"
+    },
+    {
+     "other": {
+      "en": "Also, where is my cookie? I paid for it.",
+      "vi": "Còn nữa, bánh quy của tôi đâu? Tôi trả tiền rồi."
+     },
+     "you": [
+      "6"
+     ],
+     "hint": {
+      "vi": "Sẽ lấy cho bạn ngay"
+     }
+    },
+    {
+     "other": {
+      "en": "How long will the mocha take?",
+      "vi": "Ly mocha mất bao lâu?"
+     },
+     "you": [
+      "7"
+     ],
+     "hint": {
+      "vi": "Hai phút nữa sẽ xong"
+     }
+    },
+    {
+     "other": {
+      "en": "Okay, I'll wait here.",
+      "vi": "Được, tôi chờ ở đây."
+     },
+     "you": [
+      "8",
+      "9"
+     ],
+     "hint": {
+      "vi": "Đưa đồ uống; hỏi đúng ý chưa"
+     }
+    },
+    {
+     "other": {
+      "en": "Yes, this is right. Thank you.",
+      "vi": "Vâng, đúng rồi. Cảm ơn."
+     },
+     "you": [
+      "10",
+      "11"
+     ],
+     "hint": {
+      "vi": "Cảm ơn đã kiên nhẫn; ly này quán mời"
+     },
+     "mood": "happy"
+    }
+   ],
+   "character": "dana",
+   "mood": "listening"
+  }
+ ],
+ "sos": {
+  "title": {
+   "en": "When the customer is upset",
+   "vi": "Khi khách không hài lòng"
+  },
+  "phrases": [
+   "12",
+   "13",
+   "14"
+  ]
+ }
+}
