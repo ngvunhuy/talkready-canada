@@ -26,7 +26,7 @@ export function renderMe(root, go) {
       stat("🏆", state.streak.best, "Best streak", "Kỷ lục") +
       stat("❄️", state.streak.freezes, "Freeze days", "Ngày được nghỉ") +
       stat("📚", lessons, "Lessons", "Bài học") +
-      stat("🔁", srs.totalCount(), "Review cards", "Thẻ ôn tập") +
+      stat("🔁", srs.totalCount(), "Review cards in total", "Tổng số thẻ ôn tập") +
       stat("⏱", toMinutes(totalPracticeSeconds()), "Total minutes", "Tổng số phút đã luyện") +
     "</div>" + weekStrip() + '<div id="me-cando-slot"></div>' +
     '<p class="tiny muted">' + bi("A freeze day keeps your streak safe if you miss a day. You earn one every 7 days (max 2).",

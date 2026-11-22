@@ -81,7 +81,7 @@ export async function renderHome(root, go) {
           (lk ? '<span class="tiny lock-why">🔒 ' + bi(lockReason(p)) + "</span>" : '<span class="pbar thin"><span style="width:' + Math.round(pc.frac * 100) + '%"></span></span>') + "</span>" +
           (lk ? '<span class="lock-ico" aria-label="Locked / Đã khoá">🔒</span>' : pc.frac >= 1 ? '<span class="tick">✓</span>' : '<span class="chev">›</span>') + "</button>";
       })) + "</div>" +
-      button({ en: "Review" + (due ? " (" + due + ")" : ""), vi: due ? "Ôn tập " + due + " thẻ" : "Ôn tập", icon: "🔁", kind: "secondary", id: "home-review" }) +
+      button({ en: "Review" + (due ? " · " + due + " due now" : ""), vi: due ? "Ôn tập · " + due + " thẻ đến hạn" : "Ôn tập", icon: "🔁", kind: "secondary", id: "home-review" }) +
     "</div>";
   if (next) root.querySelector("#home-start").onclick = () => go("#/lesson/" + next.id);
   root.querySelector("#home-review").onclick = () => go("#/review");
