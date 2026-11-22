@@ -131,6 +131,7 @@ export function applyConfig() {
   html.classList.toggle("ui-vi-first", cfg("ui_language") === "vi");
   html.classList.toggle("vi-reduced", vi === "reduced");
   html.classList.toggle("vi-minimal", vi === "minimal");
+  html.classList.toggle("vi-fade", vi !== "full");
   html.lang = cfg("ui_language") === "vi" ? "vi" : "en";
 }
 onConfigChange(applyConfig);

@@ -3,6 +3,7 @@ import { speak } from "../../speech/tts.js";
 import { mountSpeakCheck } from "../../ui/speak-check.js";
 import { avatar, setMood, guideId } from "../../ui/characters.js";
 import { buildFeedback } from "../roleplay-feedback.js";
+import { cfg } from "../../admin-config.js";
 
 // Scripted role-play with a goal. The other person speaks; the learner answers with pack phrases.
 export default {
@@ -36,7 +37,7 @@ export default {
       const mood = tr.mood || baseMood;
       const res = { attempts: 0, firstPass: false, pass: false, self: false, hint: false, missing: [] };
       results[t] = res;
-      const hint = tr.hint && tr.hint.vi;
+      const hint = cfg("hints_enabled") && tr.hint && tr.hint.vi;
       body.innerHTML =
         '<p class="counter">🎯 ' + esc(rp.goal.en) + " · " + (t + 1) + "/" + rp.turns.length + "</p>" +
         '<div class="scene">' + avatar(who, mood, { cls: "center" }) + "</div>" +

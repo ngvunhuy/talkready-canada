@@ -9,8 +9,10 @@ import { supported as ttsSupported } from "../speech/tts.js";
 import { goalRing, weekStrip } from "./home.js";
 import { goalProgress } from "../retention.js";
 import { esc, bi, button, confirmBi } from "./dom.js";
+import { cfg } from "../admin-config.js";
 
 export function renderMe(root, go) {
+  const recOn = recSupported && cfg("speech_recognition_enabled");
   const lessons = Object.values(state.packs).reduce((n, p) => n + (p.lessons || 0), 0);
   const me = activeProfile();
   root.innerHTML = '<div class="screen">' + profileCard(me) + '<h1>' + bi("My progress", "Tiến độ của tôi") + "</h1>" +
@@ -28,10 +30,11 @@ export function renderMe(root, go) {
     '<div class="goal-pick">' + [5, 10, 15].map(m =>
       '<button class="goal-opt' + (state.settings.goalMin === m ? " on" : "") + '" data-m="' + m + '"><b>' + m + "</b>" + bi("min", "phút") + "</button>").join("") + "</div>" +
     '<h3 class="section-h">' + bi("Speaking check", "Kiểm tra nói") + "</h3>" +
-    '<label class="toggle"><input type="checkbox" id="me-rec"' + (state.settings.recognition && recSupported ? " checked" : "") + (recSupported ? "" : " disabled") + ">" +
+    '<label class="toggle"><input type="checkbox" id="me-rec"' + (state.settings.recognition && recOn ? " checked" : "") + (recOn ? "" : " disabled") + ">" +
       "<span>" + bi("Use speech recognition", "Dùng nhận diện giọng nói") + "</span></label>" +
-    '<p class="tiny muted">' + (recSupported
-      ? bi("Your browser sends speech to its own service to turn it into text. Turn off to self-check.", "Trình duyệt gửi giọng nói tới dịch vụ của nó để chuyển thành chữ. Tắt để tự kiểm tra.")
+    '<p class="tiny muted">' + (!cfg("speech_recognition_enabled")
+      ? bi("Turned off in admin mode. You will self-check.", "Đã tắt trong chế độ quản trị. Bạn sẽ tự kiểm tra.")
+      : recSupported ? bi("Your browser sends speech to its own service to turn it into text. Turn off to self-check.", "Trình duyệt gửi giọng nói tới dịch vụ của nó để chuyển thành chữ. Tắt để tự kiểm tra.")
       : bi("Not available in this browser. You will self-check instead.", "Trình duyệt này không hỗ trợ. Bạn sẽ tự kiểm tra.")) + "</p>" +
     (ttsSupported ? "" : '<p class="feedback try">' + bi("This browser cannot speak. Try Chrome or Safari.", "Trình duyệt này không đọc được. Hãy dùng Chrome hoặc Safari.") + "</p>") +
     button({ en: "About TalkReady Canada", vi: "Giới thiệu ứng dụng", icon: "ℹ️", kind: "secondary", id: "me-about" }) +
@@ -42,6 +45,8 @@ export function renderMe(root, go) {
       "Một tệp chứa mọi hồ sơ trên điện thoại này. Hãy giữ kín. Dùng để chuyển sang điện thoại mới.") + "</p>" +
     backupControls() +
     (isGuest() ? "" : button({ en: "Reset this profile's progress", vi: "Xoá tiến độ của hồ sơ này", kind: "danger", id: "me-reset" })) +
+    '<h3 class="section-h">' + bi("Admin mode", "Chế độ quản trị") + "</h3>" +
+    button({ en: "Admin mode", vi: "Chế độ quản trị", icon: "🛠️", kind: "secondary", id: "me-admin" }) +
     '<p class="tiny muted center">TalkReady Canada · v2</p></div>';
 
   root.querySelectorAll(".goal-opt").forEach(b => b.onclick = () => {
@@ -52,6 +57,7 @@ export function renderMe(root, go) {
   const rec = root.querySelector("#me-rec");
   rec.onchange = () => { state.settings.recognition = rec.checked; save(); };
   root.querySelector("#me-about").onclick = () => go("#/about");
+  root.querySelector("#me-admin").onclick = () => go("#/admin");
   root.querySelector("#me-switch").onclick = () => go("#/profiles");
   const edit = root.querySelector("#me-edit");
   if (edit) edit.onclick = () => go("#/profile/edit");

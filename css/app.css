@@ -298,3 +298,26 @@ body.in-lesson .guest-bar { font-size: .8rem; padding: 4px 12px; }
 .me-profile .me-name { font-size: 1.3rem; font-weight: 800; line-height: 1.2; }
 .danger-box { border: 2px solid #e8b4b4; }
 .import-box .feedback { margin: 8px 0; }
+
+/* Admin configuration: app-wide presentation */
+.tab-txt { text-align: center; }
+html.font-large { font-size: 118.75%; }
+html.font-large body { font-size: 22px; }
+.vi.en-sub { font-style: normal; }
+/* Reduced / minimal Vietnamese: translations under English lines start hidden; tap the card to show them. */
+html.vi-fade :is(.phrase, .note):not(.vi-open) > .vi:not(.en-sub),
+html.vi-fade .bubble:not(.vi-open) > .vi:not(.en-sub) { display: none; }
+html.vi-fade :is(.phrase, .note, .bubble):not(.vi-open):has(> .vi:not(.en-sub))::after {
+  content: "VI · Chạm để xem tiếng Việt"; display: block; margin-top: 6px; font-size: .72rem; font-weight: 600; color: var(--muted); }
+/* Minimal: Vietnamese support lines under headings and buttons are hidden too (task prompts and warnings stay). */
+html.vi-minimal #view > :not(.admin) :is(h1, h2, h3, .btn-txt, .eyebrow, .label, .step-name, .section-h) > .vi:not(.en-sub),
+html.vi-minimal .tabs .tab-txt > .vi:not(.en-sub) { display: none; }
+/* SOS card always visible in lessons */
+.sos-btn { font-size: 1.5rem; }
+.sos-panel { position: sticky; top: 64px; z-index: 6; max-height: 60vh; overflow: auto; }
+/* Difficulty lock */
+.pack-item.locked { background: #f1efe9; }
+.pack-item.locked .pack-ico { filter: grayscale(1); opacity: .6; }
+.lock-ico { font-size: 1.3rem; }
+.lock-card { border: 2px dashed #c9c3b5; background: #faf8f3; }
+.lock-card .why { font-weight: 700; }
