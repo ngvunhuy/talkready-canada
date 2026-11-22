@@ -4,6 +4,7 @@ import * as store from "../storage.js";
 import { reconcileStreak, toMinutes } from "../retention.js";
 import { esc, bi, button } from "./dom.js";
 import { characterSVG, getCharacter } from "./characters.js";
+import { backupControls, wireBackup } from "./backup.js";
 
 export const COLORS = ["#d62828", "#1f7a4d", "#2b6cb0", "#8e44ad", "#d97706", "#0f766e"];
 const CHARS = ["mai", "ben", "chloe", "raj", "dana", "priya", "leo", "nora", "omar", "lucie"];
@@ -84,6 +85,7 @@ export function renderPicker(root, go) {
     "</div>" +
     (full ? '<p class="tiny muted">' + bi("This phone has the maximum of 6 profiles.", "Điện thoại này đã có tối đa 6 hồ sơ.") + "</p>" : "") +
     '<p class="tiny muted">' + bi("Profiles are saved only on this phone.", "Hồ sơ chỉ được lưu trên điện thoại này.") + "</p>" +
+    (ps.length ? "" : '<h3 class="section-h">' + bi("New phone?", "Điện thoại mới?") + "</h3>" + backupControls({ exportBtn: false })) +
     "</div>";
   root.querySelectorAll(".pick-tile[data-id]").forEach(b => b.onclick = () => {
     const p = store.getProfile(b.dataset.id);
@@ -91,6 +93,7 @@ export function renderPicker(root, go) {
     if (p.pin) return go("#/profiles/pin/" + p.id);
     enterProfile(p.id, go);
   });
+  if (!ps.length) wireBackup(root, go);
   const add = root.querySelector("#pk-add");
   if (add) add.onclick = () => go("#/profiles/new");
   root.querySelector("#pk-guest").onclick = () => {
