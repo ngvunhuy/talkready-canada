@@ -11,6 +11,7 @@ import { renderLanding } from "./ui/landing.js";
 import { renderPacks, renderPack, renderPhrasebook, renderSos } from "./ui/packs.js";
 import { renderReview } from "./ui/review.js";
 import { renderMe } from "./ui/me.js";
+import { renderAdmin } from "./ui/admin.js";
 import { renderPicker, renderNewProfile, renderPinEntry, renderMigrate, renderEditProfile, renderSetPin, profileAvatar } from "./ui/profiles.js";
 import { bi, button } from "./ui/dom.js";
 import { loadCharacters } from "./ui/characters.js";
@@ -37,6 +38,7 @@ const ROUTES = [
   [/^#\/me$/, () => renderMe(view, go), "me"],
   [/^#\/profile\/edit$/, () => renderEditProfile(view, go), "me", "#/me"],
   [/^#\/profile\/pin$/, () => renderSetPin(view, go), "me", "#/profile/edit"],
+  [/^#\/admin(?:\/(config|danger))?(?:\/([\w-]+))?$/, (sub, arg) => renderAdmin(view, go, sub, arg), "me", "#/me"],
   [/^#\/lesson\/([\w-]+)$/, async id => lesson(id, {}), null],
   [/^#\/roleplay\/([\w-]+)\/([\w-]+)$/, async (id, rp) => lesson(id, { steps: ["roleplay"], roleplayId: rp }, "#/pack/" + id), null],
 ];

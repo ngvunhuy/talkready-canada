@@ -321,3 +321,25 @@ html.vi-minimal .tabs .tab-txt > .vi:not(.en-sub) { display: none; }
 .lock-ico { font-size: 1.3rem; }
 .lock-card { border: 2px dashed #c9c3b5; background: #faf8f3; }
 .lock-card .why { font-weight: 700; }
+
+/* Admin mode */
+.admin-head h1 { margin-bottom: 2px; }
+.seg { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.seg-opt { flex: 1 1 0; min-width: 96px; min-height: var(--tap); padding: 8px 10px; border-radius: 16px; border: 2px solid var(--line); background: var(--surface); font-weight: 700; font-size: .95rem; cursor: pointer; }
+.seg-opt .vi { font-size: .75rem; }
+.seg-opt.on { border-color: var(--ink); background: var(--ink); color: #fff; } .seg-opt.on .vi { color: #c9d1e3; }
+.seg.small .seg-opt { min-width: 0; font-size: .85rem; padding: 6px; }
+.admin-nav .seg-opt { min-width: 0; }
+.scope-pick .seg-opt { flex: 0 1 auto; }
+.pack-toggles .toggle, .admin .toggle { margin: 8px 0; box-shadow: var(--shadow); }
+.toggle span { flex: 1; }
+.toggle .tag { flex: none; }
+.ovr-row { background: var(--surface); border-radius: var(--radius); padding: 12px 14px 4px; margin: 10px 0; box-shadow: var(--shadow); }
+.ovr-name { font-weight: 700; } .ovr-name .tag { margin-left: 6px; }
+.kv-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0; }
+.kv { background: #f6f4ef; border-radius: 14px; padding: 8px 10px; font-size: .85rem; font-weight: 600; }
+.kv b { display: block; font-size: 1.4rem; }
+.weak { margin: 6px 0 4px; } .weak .label { display: block; font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.pin-key.ok { font-size: 1.2rem; background: var(--ink); color: #fff; }
+.danger-row { margin: 6px 0; }
+.admin [hidden] { display: none !important; }
