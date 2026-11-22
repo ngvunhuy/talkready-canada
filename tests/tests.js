@@ -138,6 +138,28 @@ async function main() {
   storage.activate(b); hash = "#/drill"; clock.touch(); run(30, { tap: 5 });
   check("minutes: drill activity counts for the active profile only", secOf(b) === idle.b + 30 && secOf(a) === 0, JSON.stringify({ a: secOf(a), b: secOf(b) }));
 
+  // ---- Simple mode (S-1): a per-profile presentation filter; toggling never changes learning data ----
+  {
+    const config = await import("../js/admin-config.js");
+    const raw = () => JSON.parse(localStorage.getItem("talkready.v2"));
+    storage.activate(a); storage.save();
+    const before = raw(), fontBefore = config.cfg("ui_font_size");
+    config.setProfile(a, "simple_mode", true);
+    const on = { simple: config.isSimple(), other: config.isSimple(b), font: config.cfg("ui_font_size"), fontB: config.cfg("ui_font_size", b),
+      cls: document.documentElement.classList.contains("simple-mode") };
+    config.setProfile(a, "ui_font_size", "standard");
+    const override = config.cfg("ui_font_size");
+    config.setProfile(a, "ui_font_size", undefined);
+    config.setProfile(a, "simple_mode", undefined);
+    const after = raw();
+    check("simple mode: per-profile, Large text by default, explicit text size wins " + JSON.stringify(on),
+      on.simple && !on.other && on.font === "large" && on.fontB === "standard" && on.cls && override === "standard" && fontBefore === "standard" && !config.isSimple());
+    check("simple mode: on then off leaves profiles, learning data and config byte-identical",
+      JSON.stringify(after.data) === JSON.stringify(before.data) && JSON.stringify(after.profiles) === JSON.stringify(before.profiles) &&
+      JSON.stringify(after.admin) === JSON.stringify(before.admin) && !document.documentElement.classList.contains("simple-mode"),
+      "admin before " + JSON.stringify(before.admin) + " after " + JSON.stringify(after.admin));
+  }
+
   const failed = results.filter(r => !r.ok);
   out.innerHTML = results.map(r => '<span class="' + (r.ok ? "pass" : "fail") + '">' + (r.ok ? "PASS " : "FAIL ") + "</span>" + r.name.replace(/</g, "&lt;") + (r.ok ? "" : "\n    " + r.detail.replace(/</g, "&lt;"))).join("\n") +
     "\n\n" + (results.length - failed.length) + "/" + results.length + " passed";
