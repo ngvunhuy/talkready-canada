@@ -45,7 +45,7 @@ const ROUTES = [
   [/^#\/repair(?:\/([\w-]+))?$/, () => renderRepair(view), "packs", id => id ? "#/pack/" + id : "#/packs"],
   [/^#\/review$/, () => renderReview(view, go), "review"],
   [/^#\/me$/, () => renderMe(view, go), "me"],
-  [/^#\/help$/, () => renderHelp(view), "me", "#/me"],
+  [/^#\/(?:help|faq)$/, () => renderHelp(view), "me", "#/me"], // #/faq is an alias of Help
   [/^#\/profile\/edit$/, () => renderEditProfile(view, go), "me", "#/me"],
   [/^#\/profile\/pin$/, () => renderSetPin(view, go), "me", "#/profile/edit"],
   [/^#\/admin(?:\/(config|danger))?(?:\/([\w-]+))?$/, (sub, arg) => renderAdmin(view, go, sub, arg), "me", "#/me"],
