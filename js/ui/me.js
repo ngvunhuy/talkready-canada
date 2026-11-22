@@ -47,6 +47,7 @@ export function renderMe(root, go) {
       : recSupported ? bi("Your browser sends speech to its own service to turn it into text. Turn off to self-check.", "Trình duyệt gửi giọng nói tới dịch vụ của nó để chuyển thành chữ. Tắt để tự kiểm tra.")
       : bi("Not available in this browser. You will self-check instead.", "Trình duyệt này không hỗ trợ. Bạn sẽ tự kiểm tra.")) + "</p>" +
     (ttsSupported ? "" : '<p class="feedback try">' + bi("This browser cannot speak. Try Chrome or Safari.", "Trình duyệt này không đọc được. Hãy dùng Chrome hoặc Safari.") + "</p>") +
+    button({ en: "Help", vi: "Trợ giúp", icon: "❓", kind: "secondary", id: "me-help" }) +
     button({ en: "About TalkReady Canada", vi: "Giới thiệu ứng dụng", icon: "ℹ️", kind: "secondary", id: "me-about" }) +
     '<h3 class="section-h">' + bi("Privacy", "Quyền riêng tư") + "</h3>" +
     '<p class="muted">' + (isGuest() ? bi("No account. No tracking. Guest mode: progress is not saved.", "Không cần tài khoản. Không theo dõi. Chế độ khách: tiến độ không được lưu.")
@@ -78,6 +79,7 @@ export function renderMe(root, go) {
   const rec = root.querySelector("#me-rec");
   rec.onchange = () => { state.settings.recognition = rec.checked; save(); };
   root.querySelector("#me-about").onclick = () => go("#/about");
+  root.querySelector("#me-help").onclick = () => go("#/help");
   root.querySelector("#me-place").onclick = () => go("#/placement");
   const drill = root.querySelector("#me-drill");
   if (drill) drill.onclick = () => go("#/drill");
@@ -111,7 +113,7 @@ async function renderSimpleMe(root, go) {
     "</div>";
   root.querySelector("#me-switch").onclick = () => go("#/profiles");
   root.querySelector("#me-review").onclick = () => go("#/review");
-  root.querySelector("#me-help").onclick = () => go("#/about");
+  root.querySelector("#me-help").onclick = () => go("#/help");
 }
 
 function profileCard(p, { simple = false } = {}) {

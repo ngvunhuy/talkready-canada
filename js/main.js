@@ -12,6 +12,7 @@ import { renderLanding } from "./ui/landing.js";
 import { renderPacks, renderPack, renderPhrasebook, renderSos, renderSosShow } from "./ui/packs.js";
 import { renderReview } from "./ui/review.js";
 import { renderMe } from "./ui/me.js";
+import { renderHelp } from "./ui/help.js";
 import { renderAdmin } from "./ui/admin.js";
 import { renderPicker, renderNewProfile, renderPinEntry, renderMigrate, renderEditProfile, renderSetPin, profileAvatar } from "./ui/profiles.js";
 import { bi, biVi, button } from "./ui/dom.js";
@@ -44,6 +45,7 @@ const ROUTES = [
   [/^#\/repair(?:\/([\w-]+))?$/, () => renderRepair(view), "packs", id => id ? "#/pack/" + id : "#/packs"],
   [/^#\/review$/, () => renderReview(view, go), "review"],
   [/^#\/me$/, () => renderMe(view, go), "me"],
+  [/^#\/help$/, () => renderHelp(view), "me", "#/me"],
   [/^#\/profile\/edit$/, () => renderEditProfile(view, go), "me", "#/me"],
   [/^#\/profile\/pin$/, () => renderSetPin(view, go), "me", "#/profile/edit"],
   [/^#\/admin(?:\/(config|danger))?(?:\/([\w-]+))?$/, (sub, arg) => renderAdmin(view, go, sub, arg), "me", "#/me"],
