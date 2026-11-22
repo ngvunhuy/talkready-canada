@@ -10,6 +10,7 @@ import { packVisible, isSimple } from "../admin-config.js";
 import { lockedForMe, lockReason, emptyNote } from "./packs.js";
 import { startIndex } from "../learning/placement.js";
 import { loadNumbers, withNumbersEntry } from "../learning/numbers-ui.js";
+import { comebackLevel, comebackCard, wireComeback, freshPack, currentRecap, recapCard, wireRecap } from "./home-cards.js";
 
 export function goalRing(progress, label) {
   const r = 52, c = 2 * Math.PI * r;
@@ -51,21 +52,23 @@ export async function renderHome(root, go) {
   const packs = (await loadAllPacks()).filter(p => packVisible(p.id));
   await Promise.all([loadNumbers().catch(e => console.warn(e)), loadGreetings()]);
   const open = packs.filter(p => !lockedForMe(p));
-  if (isSimple()) return renderSimpleHome(root, go, open);
+  if (isSimple()) return renderSimpleHome(root, go, open, packs);
   const rec = todayRecord();
   const mins = toMinutes(rec.sec);
   const goal = state.settings.goalMin;
   const due = srs.dueCount();
   const next = nextPack(open);
+  const cb = comebackLevel(), fresh = freshPack(open, next), letter = currentRecap(packs, next);
   root.innerHTML =
     '<div class="screen dash">' +
       homeHero(next, next ? button({ en: "Continue", vi: "Học tiếp", icon: "▶", kind: "primary", id: "home-start" }) : emptyNote()) +
+      recapCard(letter) + comebackCard(cb, { next, fresh }) +
       '<section class="today-card">' +
         '<div class="ring-wrap">' + goalRing(goalProgress(), mins + " / " + goal + " min") +
           '<div class="ring-label">' + (rec.goalMet ? "✓" : "<b>" + mins + "</b>/" + goal) + '<span class="vi">' + (rec.goalMet ? "Xong!" : "phút") + "</span></div></div>" +
         '<div class="today-text">' +
           "<h2>" + bi("Today's goal", "Mục tiêu hôm nay") + "</h2>" +
-          '<div class="streak' + (state.streak.count ? "" : " cold") + '">' + FLAME + ' <b>' + state.streak.count + "</b> " + bi("day streak", "ngày liên tiếp") + "</div>" +
+          (cb ? "" : '<div class="streak' + (state.streak.count ? "" : " cold") + '">' + FLAME + ' <b>' + state.streak.count + "</b> " + bi("day streak", "ngày liên tiếp") + "</div>") +
           '<div class="freeze">❄️ ' + state.streak.freezes + " " + bi("freeze days", "ngày được nghỉ") + "</div>" +
         "</div>" + weekStrip() +
       "</section>" +
@@ -84,22 +87,28 @@ export async function renderHome(root, go) {
   root.querySelector("#home-review").onclick = () => go("#/review");
   root.querySelectorAll("[data-pack]").forEach(b => b.onclick = () => go("#/pack/" + b.dataset.pack));
   root.querySelectorAll("[data-numbers]").forEach(b => b.onclick = () => go("#/numbers"));
+  wireComeback(root, go, { next, fresh });
+  wireRecap(root, letter, () => renderHome(root, go));
 }
 
 // Simple Home: the same data as the full dashboard, filtered to three big choices (Continue, Review when due, SOS)
 // under the hero (Mai greets by name, names the next step), plus one streak line. Never writes learning data.
-function renderSimpleHome(root, go, open) {
+function renderSimpleHome(root, go, open, packs) {
   const next = nextPack(open);
+  const cb = comebackLevel(), fresh = freshPack(open, next), letter = currentRecap(packs, next);
   const due = srs.dueCount() > 0;
   const n = state.streak.count;
   root.innerHTML =
     '<div class="screen dash simple-home">' +
-      homeHero(next, next ? button({ en: "Continue", vi: "Học tiếp", icon: "▶", kind: "primary big", id: "home-start", viFirst: true }) : emptyNote(), { simple: true }) +
-      '<p class="s-streak' + (n ? "" : " cold") + '"><span aria-hidden="true">🔥</span> <b>' + n + "</b> " + biVi("day streak", "ngày liên tiếp") + "</p>" +
+      homeHero(next, next ? button({ en: "Continue", vi: "Học tiếp", icon: "▶", kind: "primary big", id: "home-start", viFirst: true }) : emptyNote(),
+        { simple: true, extra: recapCard(letter, { simple: true }) + comebackCard(cb, { next, fresh, simple: true }) }) +
+      (cb ? "" : '<p class="s-streak' + (n ? "" : " cold") + '"><span aria-hidden="true">🔥</span> <b>' + n + "</b> " + biVi("day streak", "ngày liên tiếp") + "</p>") +
       (due ? button({ en: "Review", vi: "Ôn tập", icon: "🔁", kind: "secondary big", id: "home-review", viFirst: true }) : "") +
       button({ en: "SOS · show the phone", vi: "Cứu nguy", icon: "🆘", kind: "sos big", id: "home-sos", viFirst: true }) +
     "</div>";
   if (next) root.querySelector("#home-start").onclick = () => go("#/lesson/" + next.id);
   root.querySelector("#home-sos").onclick = () => go("#/sos-show"); // general SOS card, not the lesson's repair phrases
   if (due) root.querySelector("#home-review").onclick = () => go("#/review");
+  wireComeback(root, go, { next, fresh });
+  wireRecap(root, letter, () => renderHome(root, go));
 }

@@ -579,3 +579,12 @@ html.vi-minimal .tabs .tab-txt > .vi:not(.en-sub) { display: none; }
 .card.mission.done { border-left: 6px solid var(--ok, #2e7d32); }
 .card.mission .mission-ok { font-weight: 700; }
 .pack-missions { margin-top: 12px; }
+
+/* M4-R comeback card and weekly letter (inside the greeting block in Simple mode) */
+.card.comeback, .card.recap-letter { margin: 10px 0; text-align: left; }
+.card.comeback .cb-say { font-weight: 700; margin: 0 0 8px; }
+.card.comeback .btn { margin-top: 8px; }
+.card.recap-letter { background: #fff8ee; border-left: 6px solid #e9c46a; }
+.recap-list { list-style: none; padding: 0; margin: 6px 0; }
+.recap-list li { padding: 4px 0; }
+.recap-sign { font-style: italic; }
