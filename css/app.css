@@ -552,4 +552,13 @@ html.vi-minimal .tabs .tab-txt > .vi:not(.en-sub) { display: none; }
 .pack-hero-band h1 { margin: 14px 0 0; }
 .pack-hero-band .hook { font-weight: 600; }
 
+/* Finished situation: a "Served" stamp instead of the chevron. */
+.stamp { flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 64px; padding: 4px 8px; border: 3px solid var(--success); border-radius: 10px; color: var(--success-ink); background: var(--success-soft); font-weight: 800; font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; line-height: 1.1; transform: rotate(-8deg); }
+.stamp .vi { text-transform: none; letter-spacing: 0; font-size: .9em; color: inherit; font-weight: 700; }
+
+/* Finish: phrase of the day, one tap to hear it again. */
+.pod .pod-play { display: flex; align-items: center; gap: 14px; width: 100%; min-height: var(--tap); margin: 8px 0 6px; padding: 14px; border: 2px solid var(--primary-soft); border-radius: var(--r); background: var(--surface); color: var(--ink); text-align: left; cursor: pointer; font: inherit; }
+.pod .pod-ico { flex: none; display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 50%; background: var(--primary); color: #fff; font-size: 1.4rem; }
+.pod .pod-txt { display: flex; flex-direction: column; } .pod .big-en { font-size: 1.3rem; }
+.pod > p { margin: 4px 0 0; text-align: left; }
 .sos-general .section-h { margin-top: 18px; }

@@ -1,9 +1,9 @@
 // Presentation-only motion layer. Watches the rendered DOM and adds animation hooks
 // (step transitions, lesson companion, character reactions, completion moment, progress ring).
 // Reads nothing from storage and changes no app state; ids and data attributes are never touched.
-import { characterSVG, guideId } from "./characters.js";
-import { bi } from "./dom.js";
-import { loadPack } from "../content-loader.js";
+import { characterSVG, guideId, getCharacter } from "./characters.js";
+import { bi, esc } from "./dom.js";
+import { loadPack, resolve } from "../content-loader.js";
 
 const view = document.getElementById("view");
 const root = document.documentElement;
@@ -166,6 +166,7 @@ async function finishMoment(finish) {
   card.innerHTML = '<div class="label">' + bi("What went well", "Điều bạn đã làm tốt") + '</div><ul class="ticks-well">' + said.map(s => "<li>" + s + "</li>").join("") + "</ul>";
   const h = finish.querySelector("h2");
   if (h) h.after(card);
+  if (pack) finishStar(finish, pack);
   if (reduce.matches) return;
   const box = document.createElement("div");
   box.className = "confetti";
@@ -183,6 +184,31 @@ async function finishMoment(finish) {
   }
   finish.prepend(box);
   setTimeout(() => box.remove(), 1200);
+}
+
+// The scenario's own character takes Mai's place and cheers (happy); "her phrase of the day"
+// (pack hero.phrase, else the first key phrase) replays with one tap through the shared [data-say] handler.
+function finishStar(finish, pack) {
+  const who = (pack.hero && pack.hero.character) || (pack.dialogue && pack.dialogue.character);
+  const char = finish.querySelector(":scope > .char");
+  if (char && who && getCharacter(who) && who !== char.dataset.char) {
+    char.dataset.char = who;
+    char.querySelector(".char-art").innerHTML = characterSVG(who, "happy");
+    const name = char.querySelector(".char-name");
+    if (name) name.innerHTML = esc(getCharacter(who).name) + '<span class="vi">' + esc(getCharacter(who).role.vi) + "</span>";
+  }
+  const ph = (pack.hero && pack.hero.phrase && resolve(pack, pack.hero.phrase)) || (pack.chunkPhrases || [])[0];
+  const plain = finish.querySelector(":scope > p.muted.center");
+  if (!ph || !plain) return;
+  const pod = document.createElement("div");
+  pod.className = "card pod";
+  pod.id = "fin-pod";
+  pod.innerHTML = '<div class="label">' + bi("Your phrase of the day", "Câu của bạn hôm nay") + "</div>" +
+    '<button class="pod-play" id="fin-pod-play" data-say="' + esc(ph.en) + '" data-rate="1" aria-label="Listen / Nghe: ' + esc(ph.en) + '">' +
+    '<span class="pod-ico" aria-hidden="true">🔊</span><span class="pod-txt"><span class="en big-en">' + esc(ph.en) + '</span><span class="vi">' + esc(ph.vi || "") + "</span></span></button>";
+  plain.classList.add("tiny");
+  plain.before(pod);
+  pod.append(plain);
 }
 
 function ring(fg) {
