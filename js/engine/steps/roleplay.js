@@ -60,7 +60,7 @@ export default {
         onAttempt: r => {
           res.attempts++;
           if (res.attempts === 1) res.firstPass = !!r.pass && !r.self;
-          res.pass = !!r.pass; res.self = !!r.self; res.missing = r.missing || [];
+          res.pass = !!r.pass; res.self = !!r.self; res.typed = !!r.typed; res.missing = r.missing || [];
           setMood(scene, r.pass || r.partial ? "happy" : "listening");
           showModel();
         },
