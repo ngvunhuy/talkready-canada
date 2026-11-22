@@ -212,6 +212,11 @@ async function renderConfig(root, go, pid) {
         "Chế độ đơn giản / Simple mode</span></label>" +
       note("3 tabs (Review opens from Today), Vietnamese-first tab labels, large text, no welcome page. Only changes what " + prof.name + " sees: lessons, progress and review cards stay exactly the same.",
         "3 thẻ (Ôn tập mở từ Hôm nay), nhãn tiếng Việt trước, chữ lớn, bỏ trang giới thiệu. Chỉ đổi giao diện " + prof.name + " nhìn thấy: bài học, tiến độ và thẻ ôn tập giữ nguyên.") +
+      h("Audio only", "Chỉ nghe") +
+      '<label class="toggle"><input type="checkbox" id="ad-audio-only" data-pflag="audio_only"' + (cfg("audio_only", prof.id) ? " checked" : "") + "><span>" +
+        "Audio only / Chỉ nghe</span></label>" +
+      note("Listening steps hide the written English until " + prof.name + " answers. The Vietnamese line stays. " + prof.name + " never sees this switch.",
+        "Bước nghe ẩn chữ tiếng Anh cho tới khi " + prof.name + " trả lời. Dòng tiếng Việt vẫn hiện. " + prof.name + " không thấy công tắc này.") +
       h("Daily goal", "Mục tiêu mỗi ngày") +
       seg("goal_min", KEYS.goal_min.values.map(m => [m, m + " min", m + " phút"]), cfg("goal_min", prof.id)) +
       h("Role-play level limit", "Giới hạn cấp độ đóng vai") +
