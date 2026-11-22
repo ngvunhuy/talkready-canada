@@ -19,8 +19,11 @@ export const KEYS = {
   sos_always_visible:         { type: "boolean", def: false, scope: "global" },
   speech_recognition_enabled: { type: "boolean", def: true, scope: "global" },
   tts_rate_default:           { type: "number", def: 1, values: [0.75, 1], scope: "global" },
-  ui_font_size:               { type: "string", def: "standard", values: ["standard", "large"], scope: "global" },
+  ui_font_size:               { type: "string", def: "standard", values: ["standard", "large"], scope: "both", simpleDef: "large" },
   ui_language:                { type: "string", def: "en", values: ["en", "vi"], scope: "global" },
+  // Simple mode: a presentation filter (fewer tabs, VI-first tab labels, no landing page, Large text by default).
+  // Never touches learning data; turning it off removes the key, so the config is exactly as before.
+  simple_mode:                { type: "boolean", def: false, scope: "profile" },
 };
 
 function valid(key, v) {
@@ -54,15 +57,19 @@ export function getOverride(profileId, key) {
 }
 
 // The one accessor: effective value for a profile (default: the active one).
+// Keys with simpleDef use it as the profile's default in Simple mode (an explicit per-profile override still wins).
 export function cfg(key, profileId = activeId()) {
   const k = KEYS[key];
   if (!k) throw new Error("Unknown config key " + key);
   if (k.scope !== "global" && profileId) {
     const o = getOverride(profileId, key);
     if (o !== undefined) return o;
+    if (k.simpleDef !== undefined && isSimple(profileId)) return copy(k.simpleDef);
   }
   return k.scope === "profile" ? copy(k.def) : getGlobal(key);
 }
+
+export const isSimple = (profileId = activeId()) => cfg("simple_mode", profileId) === true;
 
 export function setGlobal(key, value) {
   if (!KEYS[key] || KEYS[key].scope === "profile" || !valid(key, value)) throw new Error("Bad config value for " + key);
@@ -79,6 +86,7 @@ export function setProfile(profileId, key, value) {
   const next = copy(data());
   const o = next.profiles[profileId] || (next.profiles[profileId] = {});
   if (value === undefined) delete o[key]; else o[key] = value;
+  if (!Object.keys(o).length) delete next.profiles[profileId]; // removing the last override restores the exact previous config
   commit(next);
 }
 
@@ -128,6 +136,7 @@ export function applyConfig() {
   const html = document.documentElement;
   const vi = cfg("vi_support");
   html.classList.toggle("font-large", cfg("ui_font_size") === "large");
+  html.classList.toggle("simple-mode", isSimple());
   html.classList.toggle("ui-vi-first", cfg("ui_language") === "vi");
   html.classList.toggle("vi-reduced", vi === "reduced");
   html.classList.toggle("vi-minimal", vi === "minimal");
