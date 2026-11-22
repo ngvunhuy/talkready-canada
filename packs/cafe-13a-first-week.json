@@ -1,0 +1,442 @@
+{
+ "schemaVersion": 1,
+ "id": "cafe-13a-first-week",
+ "version": 1,
+ "status": "complete",
+ "icon": "🧑‍🤝‍🧑",
+ "title": {
+  "en": "Café 13a · First week at work",
+  "vi": "Cà phê 13a · Tuần đầu đi làm"
+ },
+ "canDo": {
+  "en": "I can ask a coworker to show me how, check where things go and what to do next, and ask about clocking in and my break.",
+  "vi": "Tôi có thể nhờ đồng nghiệp chỉ cách làm, hỏi đồ để ở đâu và làm gì tiếp theo, và hỏi về chấm công và giờ nghỉ giải lao."
+ },
+ "roles": {
+  "you": {
+   "en": "New barista",
+   "vi": "Nhân viên pha chế mới"
+  },
+  "other": {
+   "en": "Coworker",
+   "vi": "Đồng nghiệp"
+  }
+ },
+ "sections": [
+  {
+   "id": "help",
+   "en": "Asking for help",
+   "vi": "Nhờ giúp đỡ"
+  },
+  {
+   "id": "shift",
+   "en": "Clock-in and breaks",
+   "vi": "Chấm công và giờ nghỉ"
+  }
+ ],
+ "phrases": [
+  {
+   "id": "1",
+   "n": 1,
+   "en": "Hi, I'm new. This is my first week.",
+   "vi": "Chào bạn, tôi là người mới. Đây là tuần đầu tiên của tôi.",
+   "keywords": [
+    "new",
+    "first",
+    "week"
+   ]
+  },
+  {
+   "id": "2",
+   "n": 2,
+   "en": "Can you show me how to do this?",
+   "vi": "Bạn chỉ tôi cách làm cái này được không?",
+   "keywords": [
+    "show",
+    "how"
+   ]
+  },
+  {
+   "id": "3",
+   "n": 3,
+   "en": "Where do I put this?",
+   "vi": "Tôi để cái này ở đâu?",
+   "keywords": [
+    "where",
+    "put"
+   ]
+  },
+  {
+   "id": "4",
+   "n": 4,
+   "en": "Is this right?",
+   "vi": "Như thế này đúng chưa?",
+   "keywords": [
+    "right"
+   ]
+  },
+  {
+   "id": "5",
+   "n": 5,
+   "en": "What do I do next?",
+   "vi": "Tiếp theo tôi làm gì?",
+   "keywords": [
+    "next"
+   ]
+  },
+  {
+   "id": "6",
+   "n": 6,
+   "en": "Can you say that again, please?",
+   "vi": "Bạn nói lại được không?",
+   "keywords": [
+    "say",
+    "again"
+   ]
+  },
+  {
+   "id": "7",
+   "n": 7,
+   "en": "Where do I clock in?",
+   "vi": "Tôi chấm công vào ở đâu?",
+   "keywords": [
+    "clock"
+   ]
+  },
+  {
+   "id": "8",
+   "n": 8,
+   "en": "What time is my break?",
+   "vi": "Mấy giờ tôi được nghỉ giải lao?",
+   "keywords": [
+    "time",
+    "break"
+   ]
+  },
+  {
+   "id": "9",
+   "n": 9,
+   "en": "How long is my break?",
+   "vi": "Giờ nghỉ của tôi dài bao lâu?",
+   "keywords": [
+    "long",
+    "break"
+   ]
+  },
+  {
+   "id": "10",
+   "n": 10,
+   "en": "I'm clocking out for my break.",
+   "vi": "Tôi chấm công ra để đi nghỉ giải lao.",
+   "keywords": [
+    "clock",
+    "break"
+   ]
+  },
+  {
+   "id": "11",
+   "n": 11,
+   "en": "Who do I ask if I have a question?",
+   "vi": "Nếu tôi có câu hỏi thì tôi hỏi ai?",
+   "keywords": [
+    "who",
+    "ask",
+    "question"
+   ]
+  },
+  {
+   "id": "12",
+   "n": 12,
+   "en": "Thanks for your help!",
+   "vi": "Cảm ơn bạn đã giúp!",
+   "keywords": [
+    "thanks",
+    "help"
+   ]
+  },
+  {
+   "id": "13",
+   "n": 13,
+   "en": "Sorry, I forgot. Can you tell me again?",
+   "vi": "Xin lỗi, tôi quên rồi. Bạn nói lại cho tôi được không?",
+   "keywords": [
+    "forgot",
+    "again"
+   ]
+  },
+  {
+   "id": "14",
+   "n": 14,
+   "en": "I forgot to clock in. What do I do?",
+   "vi": "Tôi quên chấm công vào. Tôi phải làm gì?",
+   "keywords": [
+    "forgot",
+    "clock"
+   ]
+  },
+  {
+   "id": "15",
+   "n": 15,
+   "en": "Can you write it down, please?",
+   "vi": "Bạn viết ra giúp tôi được không?",
+   "keywords": [
+    "write",
+    "down"
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "en": "In your first week, asking questions is normal. Coworkers expect it, and it is better than guessing.",
+   "vi": "Trong tuần đầu, đặt câu hỏi là chuyện bình thường. Đồng nghiệp đều mong bạn hỏi, và hỏi thì tốt hơn đoán."
+  },
+  {
+   "en": "Clock in when your shift starts and clock out when it ends. You are paid for the time on the clock, so tell your manager if you forget.",
+   "vi": "Chấm công vào khi bắt đầu ca và chấm công ra khi hết ca. Bạn được trả lương theo giờ đã chấm công, nên nếu quên hãy báo quản lý."
+  },
+  {
+   "en": "Breaks: in many provinces you get a 30-minute meal break after 5 hours of work. Rules depend on your province, so ask your manager.",
+   "vi": "Giờ nghỉ: ở nhiều tỉnh, bạn được nghỉ ăn 30 phút sau 5 tiếng làm việc. Quy định tùy theo tỉnh, nên hãy hỏi quản lý."
+  },
+  {
+   "en": "Who to ask: Mai and Mai Anh are friendly coworkers. Ask them how to do a task. Ask Jake, the manager, about your schedule, pay or a problem.",
+   "vi": "Hỏi ai: Mai và Mai Anh là đồng nghiệp thân thiện. Hãy hỏi họ cách làm việc. Hỏi anh Jake, quản lý, về lịch làm, lương hoặc khi có vấn đề."
+  }
+ ],
+ "dialogue": {
+  "title": {
+   "en": "Your first morning with Mai Anh",
+   "vi": "Buổi sáng đầu tiên với Mai Anh"
+  },
+  "character": "baohoa",
+  "lines": [
+   {
+    "speaker": "other",
+    "en": "Hi! You're new, right? I'm Mai Anh.",
+    "vi": "Chào! Bạn là người mới phải không? Mình là Mai Anh."
+   },
+   {
+    "speaker": "you",
+    "phrase": "1"
+   },
+   {
+    "speaker": "other",
+    "en": "Welcome! First, you need to clock in.",
+    "vi": "Chào mừng bạn! Trước tiên, bạn cần chấm công vào."
+   },
+   {
+    "speaker": "you",
+    "phrase": "7"
+   },
+   {
+    "speaker": "other",
+    "en": "On the tablet by the door. Tap your name, then type your code.",
+    "vi": "Trên máy tính bảng cạnh cửa. Chạm vào tên bạn, rồi nhập mã số."
+   },
+   {
+    "speaker": "you",
+    "phrase": "6"
+   },
+   {
+    "speaker": "other",
+    "en": "Tap your name… then type your code.",
+    "vi": "Chạm vào tên bạn… rồi nhập mã số."
+   },
+   {
+    "speaker": "you",
+    "phrase": "2"
+   },
+   {
+    "speaker": "other",
+    "en": "Sure. Like this. Now, take these clean cups to the back.",
+    "vi": "Được. Như thế này. Giờ bạn mang mấy cái ly sạch này ra phía sau nhé."
+   },
+   {
+    "speaker": "you",
+    "phrase": "3"
+   },
+   {
+    "speaker": "other",
+    "en": "On the top shelf, next to the lids.",
+    "vi": "Trên kệ trên cùng, cạnh mấy cái nắp."
+   },
+   {
+    "speaker": "you",
+    "phrase": "4"
+   },
+   {
+    "speaker": "other",
+    "en": "Perfect!",
+    "vi": "Hoàn hảo!"
+   },
+   {
+    "speaker": "you",
+    "phrase": "5"
+   },
+   {
+    "speaker": "other",
+    "en": "Wipe the tables. Then you can take your break.",
+    "vi": "Lau bàn. Sau đó bạn có thể nghỉ giải lao."
+   },
+   {
+    "speaker": "you",
+    "phrase": "8"
+   },
+   {
+    "speaker": "other",
+    "en": "At eleven. It's thirty minutes.",
+    "vi": "Lúc mười một giờ. Nghỉ ba mươi phút."
+   },
+   {
+    "speaker": "you",
+    "phrase": "11"
+   },
+   {
+    "speaker": "other",
+    "en": "Ask me or Mai. We're happy to help.",
+    "vi": "Hỏi mình hoặc Mai. Tụi mình rất vui được giúp."
+   },
+   {
+    "speaker": "you",
+    "phrase": "12"
+   }
+  ]
+ },
+ "chunks": [
+  "2",
+  "3",
+  "4",
+  "5",
+  "8"
+ ],
+ "roleplays": [
+  {
+   "id": "first-shift",
+   "icon": "🧑‍🍳",
+   "character": "mai",
+   "mood": "listening",
+   "title": {
+    "en": "First shift with Mai",
+    "vi": "Ca đầu tiên với Mai"
+   },
+   "goal": {
+    "en": "Ask Mai for help: clock in, learn a task, check your work and find out about your break.",
+    "vi": "Nhờ Mai giúp: chấm công vào, học một việc, hỏi lại xem làm đúng chưa và hỏi về giờ nghỉ."
+   },
+   "turns": [
+    {
+     "other": {
+      "en": "Hi! I'm Mai. Are you the new barista?",
+      "vi": "Chào! Mình là Mai. Bạn là nhân viên pha chế mới phải không?"
+     },
+     "you": [
+      "1"
+     ],
+     "hint": {
+      "vi": "Nói bạn là người mới, đây là tuần đầu"
+     },
+     "mood": "greeting"
+    },
+    {
+     "other": {
+      "en": "Welcome! Put on your apron and clock in.",
+      "vi": "Chào mừng bạn! Mặc tạp dề vào rồi chấm công nhé."
+     },
+     "you": [
+      "7"
+     ],
+     "hint": {
+      "vi": "Hỏi chấm công vào ở đâu"
+     }
+    },
+    {
+     "other": {
+      "en": "On the tablet. Tap your name, then type your code.",
+      "vi": "Trên máy tính bảng. Chạm vào tên bạn, rồi nhập mã số."
+     },
+     "you": [
+      "2"
+     ],
+     "hint": {
+      "vi": "Nhờ Mai chỉ cách làm"
+     }
+    },
+    {
+     "other": {
+      "en": "Sure, like this. Now, can you put away the milk?",
+      "vi": "Được, như thế này. Giờ bạn cất sữa giúp mình nhé?"
+     },
+     "you": [
+      "3"
+     ],
+     "hint": {
+      "vi": "Hỏi để cái này ở đâu"
+     }
+    },
+    {
+     "other": {
+      "en": "In the big fridge, on the bottom shelf.",
+      "vi": "Trong tủ lạnh lớn, ở kệ dưới cùng."
+     },
+     "you": [
+      "4"
+     ],
+     "hint": {
+      "vi": "Hỏi như vậy đúng chưa"
+     }
+    },
+    {
+     "other": {
+      "en": "Yes, great job! Fill the napkins, then you can take your break.",
+      "vi": "Đúng rồi, giỏi lắm! Bạn châm thêm khăn giấy, rồi có thể nghỉ giải lao."
+     },
+     "you": [
+      "8"
+     ],
+     "hint": {
+      "vi": "Hỏi mấy giờ được nghỉ"
+     },
+     "mood": "happy"
+    },
+    {
+     "other": {
+      "en": "At one o'clock. Clock out when your break starts.",
+      "vi": "Lúc một giờ. Khi bắt đầu nghỉ thì chấm công ra nhé."
+     },
+     "you": [
+      "9"
+     ],
+     "hint": {
+      "vi": "Hỏi nghỉ bao lâu"
+     }
+    },
+    {
+     "other": {
+      "en": "Thirty minutes. Then clock in again.",
+      "vi": "Ba mươi phút. Sau đó chấm công vào lại."
+     },
+     "you": [
+      "12"
+     ],
+     "hint": {
+      "vi": "Cảm ơn Mai đã giúp"
+     },
+     "mood": "happy"
+    }
+   ]
+  }
+ ],
+ "sos": {
+  "title": {
+   "en": "When you're new and stuck",
+   "vi": "Khi bạn mới và bị bí"
+  },
+  "phrases": [
+   "6",
+   "13",
+   "15",
+   "14",
+   "11"
+  ]
+ }
+}
