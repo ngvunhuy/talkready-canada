@@ -40,7 +40,7 @@ const ROUTES = [
   [/^#\/pack\/([\w-]+)$/, id => renderPack(view, go, id), "packs", "#/packs"],
   [/^#\/phrases\/([\w-]+)$/, id => renderPhrasebook(view, go, id), "packs", id => "#/pack/" + id],
   [/^#\/sos\/([\w-]+)$/, id => renderSos(view, go, id), "packs", id => "#/pack/" + id],
-  [/^#\/sos-show\/([\w-]+)$/, id => renderSosShow(view, go, id), "home", "#/home"],
+  [/^#\/sos-show(?:\/([\w-]+))?$/, id => renderSosShow(view, go, id), "home", "#/home"],
   [/^#\/repair(?:\/([\w-]+))?$/, () => renderRepair(view), "packs", id => id ? "#/pack/" + id : "#/packs"],
   [/^#\/review$/, () => renderReview(view, go), "review"],
   [/^#\/me$/, () => renderMe(view, go), "me"],

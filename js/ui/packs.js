@@ -1,9 +1,10 @@
 // Situations list, situation page, phrasebook, SOS card and tips — all rendered from pack data.
 import * as srs from "../srs.js";
-import { loadAllPacks, loadPack } from "../content-loader.js";
+import { loadAllPacks, loadPack, resolve } from "../content-loader.js";
 import { packProgress } from "../engine/lesson-engine.js";
 import { esc, bi, button, phraseCard, listenRow } from "./dom.js";
 import { avatar, guideId } from "./characters.js";
+import { packHero } from "./hero.js";
 import { cfg, packVisible, isSimple } from "../admin-config.js";
 import { isLocked, packLevel, LEVELS, CAPS } from "../levels.js";
 import { isStartHere, isReviewLater } from "../learning/placement.js";
@@ -29,6 +30,7 @@ export async function renderPacks(root, go) {
         '<span class="pack-txt"><b>' + esc(p.title.en) + '</b><span class="vi">' + esc(p.title.vi) + "</span>" +
         (lk ? '<span class="tiny lock-why">🔒 ' + bi(lockReason(p)) + "</span>" : "") +
         '<span class="tags">' + (p.status === "complete" ? '<span class="tag">' + bi("Full pack", "Đầy đủ") + "</span>" : '<span class="tag soft">' + bi("Starter", "Cơ bản") + "</span>") +
+
         (pp.lessons ? '<span class="tag ok">✓ ' + pp.lessons + "×</span>" : "") +
         (isStartHere(p.id) ? '<span class="tag start">🧭 ' + bi("Start here", "Bắt đầu ở đây") + "</span>" : isReviewLater(p.id) ? '<span class="tag soft">🔁 ' + bi("Review later", "Ôn sau") + "</span>" : "") + "</span></span>" +
         (lk ? '<span class="lock-ico" aria-label="Locked / Đã khoá">🔒</span>' : '<span class="chev" aria-hidden="true">›</span>') + "</button>";
@@ -47,7 +49,7 @@ export async function renderPack(root, go, id) {
   const pp = packProgress(p.id);
   const lk = lockedForMe(p);
   root.innerHTML = '<div class="screen">' +
-    '<div class="pack-hero"><span class="pack-ico big" aria-hidden="true">' + esc(p.icon) + "</span><h1>" + bi(p.title) + "</h1></div>" +
+    (packHero(p) || '<div class="pack-hero"><span class="pack-ico big" aria-hidden="true">' + esc(p.icon) + "</span><h1>" + bi(p.title) + "</h1></div>") +
     '<div class="card cando"><div class="label">' + bi("Can-do goal", "Mục tiêu") + "</div>" +
       '<div class="en">' + esc(p.canDo.en) + '</div><div class="vi">' + esc(p.canDo.vi) + "</div></div>" +
     (lk ? '<div class="card lock-card" id="pk-lock"><div class="label">🔒 ' + bi("Locked", "Đã khoá") + '</div><p class="why">' + bi(lockReason(p)) + "</p></div>"
@@ -98,12 +100,32 @@ export async function renderSos(root, go, id) {
     p.sosPhrases.map(ph => phraseCard(ph, { num: false })).join("") + "</div></div>";
 }
 
+let SOS_CARD = null;
+async function loadSosCard() {
+  if (SOS_CARD) return SOS_CARD;
+  const res = await fetch("packs/sos-card.json", { cache: "no-cache" });
+  if (!res.ok) throw new Error("Could not load packs/sos-card.json (" + res.status + ")");
+  const raw = await res.json();
+  for (const s of raw.sections) s.items = await Promise.all(s.phrases.map(async r => (r.pack ? resolve(await loadPack(r.pack), r.phrase) : r)));
+  return (SOS_CARD = raw);
+}
+
+const showCard = ph => '<div class="card show-card"><div class="show-en" lang="en">' + esc(ph.en) + "</div>" +
+  '<div class="vi">' + esc(ph.vi) + "</div>" +
+  '<button class="btn listen" data-say="' + esc(ph.en) + '" data-rate="1" aria-label="Listen / Nghe">🔊</button></div>';
+
 // Show-the-phone SOS: one phrase per card in very large English for the other person to read,
 // Vietnamese underneath for the learner, one listen button to play it aloud.
+// Without a pack id (Home SOS) it shows the general card: emergency + show-the-phone lines.
 export async function renderSosShow(root, go, id) {
+  if (!id) {
+    const c = await loadSosCard();
+    root.innerHTML = '<div class="screen sos-show sos-general"><p class="sos-show-head">🆘 ' + bi(c.title) + "</p>" +
+      c.sections.map(s => '<section class="sos-sec" data-sec="' + esc(s.id) + '"><h3 class="section-h">' + esc(s.icon || "") + " " + bi(s.label) + "</h3>" +
+        s.items.filter(Boolean).map(showCard).join("") + (s.tip ? '<p class="repair-tip">' + bi(s.tip) + "</p>" : "") + "</section>").join("") + "</div>";
+    return;
+  }
   const p = await loadPack(id);
   root.innerHTML = '<div class="screen sos-show"><p class="sos-show-head">🆘 ' + bi("Show this to the person", "Đưa màn hình này cho người kia xem") + "</p>" +
-    p.sosPhrases.map(ph => '<div class="card show-card"><div class="show-en" lang="en">' + esc(ph.en) + "</div>" +
-      '<div class="vi">' + esc(ph.vi) + "</div>" +
-      '<button class="btn listen" data-say="' + esc(ph.en) + '" data-rate="1" aria-label="Listen / Nghe">🔊</button></div>').join("") + "</div>";
+    p.sosPhrases.map(showCard).join("") + "</div>";
 }

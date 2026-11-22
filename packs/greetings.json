@@ -1,0 +1,34 @@
+{
+ "schemaVersion": 1,
+ "note": "Mai's Home greeting. {{learnerName}} becomes the profile name (nameFallback for Guest). Each state has morning (5-11h), day (12-16h) and evening (17-4h) lines; one line is picked per day. Milestones are streak days. Comeback = 2+ missed days: warm, never counts days lost.",
+ "nameFallback": { "en": "friend", "vi": "bạn" },
+ "first": {
+  "morning": [{ "en": "Good morning, {{learnerName}}! I'm Mai. Welcome to our café.", "vi": "Chào buổi sáng, {{learnerName}}! Mình là Mai. Chào mừng bạn đến quán của tụi mình." }],
+  "day": [{ "en": "Hi {{learnerName}}! I'm Mai. Welcome to our café.", "vi": "Chào {{learnerName}}! Mình là Mai. Chào mừng bạn đến quán của tụi mình." }],
+  "evening": [{ "en": "Good evening, {{learnerName}}! I'm Mai. Welcome to our café.", "vi": "Chào buổi tối, {{learnerName}}! Mình là Mai. Chào mừng bạn đến quán của tụi mình." }]
+ },
+ "daily": {
+  "morning": [
+   { "en": "Good morning, {{learnerName}}! The coffee is ready. Let's practise.", "vi": "Chào buổi sáng, {{learnerName}}! Cà phê pha xong rồi. Mình luyện tập nhé." },
+   { "en": "Morning, {{learnerName}}! A fresh day at the café.", "vi": "Chào buổi sáng, {{learnerName}}! Một ngày mới ở quán đây." }
+  ],
+  "day": [
+   { "en": "Hi {{learnerName}}! Nice to see you again.", "vi": "Chào {{learnerName}}! Vui quá, lại gặp bạn rồi." },
+   { "en": "Hi {{learnerName}}! Your customers are waiting.", "vi": "Chào {{learnerName}}! Khách đang chờ bạn đó." }
+  ],
+  "evening": [
+   { "en": "Good evening, {{learnerName}}! A few minutes before you rest?", "vi": "Chào buổi tối, {{learnerName}}! Luyện vài phút trước khi nghỉ nhé?" },
+   { "en": "Good evening, {{learnerName}}! The café is quiet now. Let's practise.", "vi": "Chào buổi tối, {{learnerName}}! Giờ quán vắng rồi. Mình luyện tập nhé." }
+  ]
+ },
+ "comeback": {
+  "morning": [{ "en": "Good morning, {{learnerName}}! I saved your spot. Let's start easy.", "vi": "Chào buổi sáng, {{learnerName}}! Mình vẫn giữ chỗ cho bạn. Mình bắt đầu nhẹ nhàng nhé." }],
+  "day": [{ "en": "Welcome back, {{learnerName}}! I'm so happy to see you.", "vi": "Chào mừng {{learnerName}} quay lại! Gặp lại bạn mình vui lắm." }],
+  "evening": [{ "en": "Good evening, {{learnerName}}! So good to see you. Let's start easy.", "vi": "Chào buổi tối, {{learnerName}}! Gặp lại bạn vui quá. Mình bắt đầu nhẹ nhàng nhé." }]
+ },
+ "milestones": {
+  "7": { "en": "{{learnerName}}, one full week of practice! I'm so proud of you.", "vi": "{{learnerName}} ơi, tròn một tuần luyện tập rồi! Mình rất tự hào về bạn." },
+  "14": { "en": "Two weeks in a row, {{learnerName}}! Your English is growing every day.", "vi": "Hai tuần liên tiếp rồi, {{learnerName}}! Tiếng Anh của bạn tiến bộ từng ngày." },
+  "30": { "en": "{{learnerName}}, a whole month! You are a real café pro now.", "vi": "{{learnerName}} ơi, tròn một tháng rồi! Giờ bạn là dân quán cà phê thật sự rồi." }
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "schemaVersion": 1,
+ "note": "General SOS card opened from the Home SOS button: emergency lines and show-the-phone lines. Phrases reference pack phrases ({pack, phrase}); lesson screens keep their own repair card.",
+ "title": { "en": "Show this to the person", "vi": "Đưa màn hình này cho người kia xem" },
+ "sections": [
+  { "id": "emergency", "icon": "🚑", "label": { "en": "Emergency", "vi": "Khẩn cấp" },
+    "tip": { "en": "In Canada, call 911 for police, fire or an ambulance. The call is free.", "vi": "Ở Canada, gọi 911 khi cần cảnh sát, cứu hỏa hoặc xe cứu thương. Cuộc gọi miễn phí." },
+    "phrases": [{ "pack": "life-emergency-911", "phrase": "e1" }, { "pack": "life-emergency-911", "phrase": "e2" }] },
+  { "id": "show", "icon": "📱", "label": { "en": "Show the phone", "vi": "Đưa điện thoại cho người kia xem" },
+    "phrases": [{ "pack": "life-emergency-911", "phrase": "e8" }, { "pack": "doctor", "phrase": "d9" }, { "pack": "doctor", "phrase": "d10" }] }
+ ]
+}
