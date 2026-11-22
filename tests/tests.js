@@ -160,6 +160,34 @@ async function main() {
       "admin before " + JSON.stringify(before.admin) + " after " + JSON.stringify(after.admin));
   }
 
+  // ---- Simple Home (S-2): three big choices, Review only when due (no count), streak line = real streak; read-only ----
+  {
+    const config = await import("../js/admin-config.js");
+    const srs = await import("../js/srs.js");
+    const { renderHome } = await import("../js/ui/home.js");
+    const raw = () => localStorage.getItem("talkready.v2");
+    storage.activate(a); config.setProfile(a, "simple_mode", true);
+    const el = document.createElement("div"), go = () => {};
+    const ids = () => [...el.querySelectorAll("button")].map(x => x.id).join(",");
+    await renderHome(el, go); // packProgress() adds empty records for loaded packs (as full Home does); snapshot after that
+    storage.save(); const before = raw();
+    await renderHome(el, go);
+    const idle = ids(), hidden = [".today-card", ".ring", ".freeze", ".week", ".pack-list", "[data-numbers]"].filter(q => el.querySelector(q));
+    const line = el.querySelector(".s-streak b").textContent;
+    storage.save(); const untouched = raw() === before;
+    srs.add("cafe-counter", "17"); storage.save();
+    await renderHome(el, go);
+    const dueIds = ids(), reviewTxt = el.querySelector("#home-review").textContent;
+    srs.remove("cafe-counter", "17");
+    config.setProfile(a, "simple_mode", undefined);
+    await renderHome(el, go);
+    const full = !!el.querySelector(".today-card") && !!el.querySelector("#home-review") && !el.querySelector("#home-sos");
+    check("simple home: Continue + SOS only, Review appears when due with no count, full-only parts hidden " + JSON.stringify({ idle, dueIds, reviewTxt, hidden }),
+      idle === "home-start,home-sos" && dueIds === "home-start,home-review,home-sos" && !/\d/.test(reviewTxt) && !hidden.length);
+    check("simple home: streak line shows the real streak, rendering writes no data, full Home back when off",
+      line === String(storage.state.streak.count) && untouched && full, JSON.stringify({ line, streak: storage.state.streak.count, untouched, full }));
+  }
+
   const failed = results.filter(r => !r.ok);
   out.innerHTML = results.map(r => '<span class="' + (r.ok ? "pass" : "fail") + '">' + (r.ok ? "PASS " : "FAIL ") + "</span>" + r.name.replace(/</g, "&lt;") + (r.ok ? "" : "\n    " + r.detail.replace(/</g, "&lt;"))).join("\n") +
     "\n\n" + (results.length - failed.length) + "/" + results.length + " passed";
