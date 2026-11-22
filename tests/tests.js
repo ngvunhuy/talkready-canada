@@ -218,9 +218,9 @@ async function main() {
     config.setGlobal("simple_picker_guest", undefined);
     srs.add("cafe-counter", "17");
     await renderPhrasebook(el, go, "cafe-counter");
-    el.querySelector('.add-srs[data-id="17"]').click();
-    const kept = srs.has("cafe-counter", "17");
+    const kept = srs.has("cafe-counter", "17") && !el.querySelector(".add-srs");
     config.setProfile(a, "simple_mode", undefined);
+    await renderPhrasebook(el, go, "cafe-counter");
     el.querySelector('.add-srs[data-id="17"]').click();
     const removedFull = !srs.has("cafe-counter", "17");
     await renderMe(el, go);
@@ -234,7 +234,7 @@ async function main() {
       lines[0] === String(storage.state.streak.count) && /^\d+$/.test(lines[1]) && meUntouched);
     check("simple picker: avatar + name only, no Add profile, no import, Guest hidden unless admin enables it " + JSON.stringify(pick),
       pick.tiles === 2 && !pick.add && !pick.guest && !pick.sub && !pick.imp && pick.text === "Bao Hoa|QA Test" && guestOn);
-    check("simple phrasebook: tapping ✓ never removes a review card (full mode still can)", kept && removedFull);
+    check("simple phrasebook: no + / ✓ button, review card kept (full mode still adds/removes)", kept && removedFull);
     check("simple me/picker: full Me and picker back when off; config byte-identical to before",
       fullMe && fullPick && raw() === before, JSON.stringify({ fullMe, fullPick }));
   }
@@ -272,6 +272,55 @@ async function main() {
     check("simple review: drill button opens #/drill, Numbers link opens #/numbers, Review phrases starts the SRS cards, rendering writes no data",
       drillTo === "#/drill" && numTo === "#/numbers" && cardFlow && untouched, JSON.stringify({ drillTo, numTo, cardFlow, untouched }));
     check("simple review: full Review unchanged (cards first, Numbers entry panel, no hub)", fullHub);
+  }
+
+  // ---- Simple Situations + pack detail (S-4): compact rows, capped packs hidden, 3 big buttons; reversible ----
+  {
+    const config = await import("../js/admin-config.js");
+    const { renderPacks, renderPack, lockedForMe } = await import("../js/ui/packs.js");
+    const { loadAllPacks } = await import("../js/content-loader.js");
+    const raw = () => localStorage.getItem("talkready.v2");
+    const el = document.createElement("div"); let went = []; const go = h => went.push(h);
+    storage.activate(a); storage.save();
+    const all = await loadAllPacks(), before = raw();
+    const hadPk = storage.state.packs["cafe-counter"], pkCopy = hadPk && JSON.parse(JSON.stringify(hadPk));
+    storage.state.packs["cafe-counter"] = { ...(pkCopy || { roleplays: [], last: null }), lessons: 1 };
+    config.setProfile(a, "simple_mode", true);
+    await renderPacks(el, go);
+    const rows = [...el.querySelectorAll(".pack-item[data-id]")];
+    const counter = rows.find(r => r.dataset.id === "cafe-counter");
+    const compact = rows.every(r => !r.querySelector(".tags, .stamp, .lock-why, .lock-ico, progress, .bar") && r.querySelector("b") && r.querySelector(".vi"));
+    const allShown = rows.length === all.filter(p => config.packVisible(p.id)).length;
+    config.setProfile(a, "roleplay_cap", "a0a1");
+    const capped = all.filter(p => config.packVisible(p.id) && lockedForMe(p)).map(p => p.id);
+    await renderPacks(el, go);
+    const cappedRows = [...el.querySelectorAll(".pack-item[data-id]")].map(r => r.dataset.id);
+    config.setProfile(a, "simple_mode", undefined);
+    await renderPacks(el, go);
+    const fullLocked = capped.every(id => el.querySelector('.pack-item.locked[data-id="' + id + '"] .lock-why'));
+    config.setProfile(a, "roleplay_cap", undefined);
+    config.setProfile(a, "simple_mode", true);
+    config.setProfile(a, "packs_hide", ["doctor"]);
+    await renderPacks(el, go);
+    const hiddenGone = !el.querySelector('[data-id="doctor"]');
+    config.setProfile(a, "packs_hide", undefined);
+    went = [];
+    await renderPack(el, go, "cafe-counter");
+    const bigs = [...el.querySelectorAll(".btn.big")].map(b => b.id).join(",");
+    const closed = [...el.querySelectorAll("details.s-more")].every(d => !d.open) && el.querySelector(".screen").lastElementChild.tagName === "DETAILS";
+    el.querySelector("#pk-start").click(); el.querySelector("#pk-rp").click(); el.querySelector("#pk-sos").click();
+    config.setProfile(a, "simple_mode", undefined);
+    await renderPack(el, go, "cafe-counter");
+    const fullPack = !el.querySelector(".btn.big, details.s-more") && !!el.querySelector("#pk-phrases") && !!el.querySelector("#pk-repair");
+    if (hadPk) storage.state.packs["cafe-counter"] = pkCopy; else delete storage.state.packs["cafe-counter"];
+    storage.save();
+    check("simple situations: compact rows (icon, EN + VI title), ✓ when completed, no counts/bars/tags; all visible packs shown " + JSON.stringify({ rows: rows.length, all: all.length }),
+      compact && allShown && all.length === 32 && !!counter.querySelector(".tick") && rows.filter(r => r.querySelector(".tick")).length >= 1);
+    check("simple situations: packs above the admin cap hidden (full mode keeps them locked with reason); admin-hidden packs hidden " + JSON.stringify(capped),
+      capped.length > 0 && !capped.some(id => cappedRows.includes(id)) && fullLocked && hiddenGone);
+    check("simple pack detail: exactly Start / Role-play / SOS big buttons, tools + tips collapsed at the bottom, Start opens the lesson in 1 tap " + JSON.stringify({ bigs, went }),
+      bigs === "pk-start,pk-rp,pk-sos" && closed && went[0] === "#/lesson/cafe-counter" && /^#\/roleplay\/cafe-counter\/[\w-]+$/.test(went[1]) && went[2] === "#/sos/cafe-counter");
+    check("simple situations/pack: full mode pack page back when off; config byte-identical to before", fullPack && raw() === before);
   }
 
   // ---- Wow heroes (W-A/W-B/W-C): greeting state from saved progress only, name filled, comeback never counts days ----
