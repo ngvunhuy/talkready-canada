@@ -4,7 +4,7 @@ import { loadAllPacks, loadPack } from "../content-loader.js";
 import { packProgress } from "../engine/lesson-engine.js";
 import { esc, bi, button, phraseCard, listenRow } from "./dom.js";
 import { avatar, guideId } from "./characters.js";
-import { cfg, packVisible } from "../admin-config.js";
+import { cfg, packVisible, isSimple } from "../admin-config.js";
 import { isLocked, packLevel, LEVELS, CAPS } from "../levels.js";
 import { isStartHere, isReviewLater } from "../learning/placement.js";
 import { loadNumbers, withNumbersEntry } from "../learning/numbers-ui.js";
@@ -85,7 +85,8 @@ export async function renderPhrasebook(root, go, id) {
         '<button class="add-srs' + (srs.has(p.id, ph.id) ? " on" : "") + '" data-id="' + esc(ph.id) + '" aria-label="Add to review / Thêm vào ôn tập">' +
         (srs.has(p.id, ph.id) ? "✓" : "+") + "</button></div>").join("")).join("") + "</div>";
   root.querySelectorAll(".add-srs").forEach(b => b.onclick = () => {
-    if (srs.has(p.id, b.dataset.id)) srs.remove(p.id, b.dataset.id); else srs.add(p.id, b.dataset.id);
+    if (srs.has(p.id, b.dataset.id)) { if (isSimple()) return; srs.remove(p.id, b.dataset.id); } // Simple mode never removes review cards
+    else srs.add(p.id, b.dataset.id);
     const on = srs.has(p.id, b.dataset.id);
     b.classList.toggle("on", on); b.textContent = on ? "✓" : "+";
   });

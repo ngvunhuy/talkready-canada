@@ -16,7 +16,7 @@ import { renderAdmin } from "./ui/admin.js";
 import { renderPicker, renderNewProfile, renderPinEntry, renderMigrate, renderEditProfile, renderSetPin, profileAvatar } from "./ui/profiles.js";
 import { bi, biVi, button } from "./ui/dom.js";
 import { loadCharacters } from "./ui/characters.js";
-import { applyConfig, cfg, isSimple, onConfigChange } from "./admin-config.js";
+import { applyConfig, cfg, isSimple, simplePicker, onConfigChange } from "./admin-config.js";
 import { isLocked } from "./levels.js";
 import { renderPlacement } from "./learning/placement-ui.js";
 import { renderDrill } from "./learning/drill.js";
@@ -69,6 +69,8 @@ async function route() {
   if (needsMigration()) hash = "#/migrate";
   else if (!hasActive() && !/^#\/(profiles(\/.*)?|about)$/.test(hash)) hash = "#/profiles";
   else if (hasActive() && hash === "#/migrate") hash = "#/home";
+  if (hash === "#/profiles/new" && simplePicker()) hash = "#/profiles"; // Simple picker has no Add profile
+  if (/^#\/profile\//.test(hash) && isSimple()) hash = "#/me"; // Simple Me has no Edit profile (PIN, delete)
   const picking = /^#\/(profiles(\/.*)?|migrate)$/.test(hash);
   const skipLanding = !!activeProfile() && isSimple(); // Simple mode: a saved profile goes straight to Home, never the landing page
   if (!picking && hasActive()) {
