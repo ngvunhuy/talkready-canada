@@ -1,0 +1,356 @@
+{
+ "schemaVersion": 1,
+ "id": "cafe-24-rude-customer",
+ "version": 1,
+ "status": "complete",
+ "icon": "😤",
+ "title": {
+  "en": "Café 24 · Difficult customers: rude or impatient",
+  "vi": "Cà phê 24 · Khách khó: thô lỗ hoặc thiếu kiên nhẫn"
+ },
+ "canDo": {
+  "en": "I can stay calm with a rude or impatient customer, use short safe phrases, and know when to call my manager, Jake.",
+  "vi": "Tôi có thể giữ bình tĩnh với khách thô lỗ hoặc thiếu kiên nhẫn, dùng những câu ngắn an toàn, và biết khi nào cần gọi quản lý, anh Jake."
+ },
+ "roles": {
+  "you": {
+   "en": "Barista",
+   "vi": "Nhân viên pha chế"
+  },
+  "other": {
+   "en": "Customer",
+   "vi": "Khách"
+  }
+ },
+ "phrases": [
+  {
+   "id": "1",
+   "n": 1,
+   "en": "What can I do for you?",
+   "vi": "Tôi có thể làm gì cho bạn?",
+   "keywords": [
+    "do"
+   ]
+  },
+  {
+   "id": "2",
+   "n": 2,
+   "en": "I understand.",
+   "vi": "Tôi hiểu.",
+   "keywords": [
+    "understand"
+   ]
+  },
+  {
+   "id": "3",
+   "n": 3,
+   "en": "Please give me one minute.",
+   "vi": "Xin cho tôi một phút.",
+   "keywords": [
+    [
+     "one",
+     "1"
+    ],
+    "minute"
+   ]
+  },
+  {
+   "id": "4",
+   "n": 4,
+   "en": "I'm doing my best.",
+   "vi": "Tôi đang cố gắng hết sức.",
+   "keywords": [
+    "doing",
+    "best"
+   ]
+  },
+  {
+   "id": "5",
+   "n": 5,
+   "en": "I'm here to help.",
+   "vi": "Tôi ở đây để giúp bạn.",
+   "keywords": [
+    "help"
+   ]
+  },
+  {
+   "id": "6",
+   "n": 6,
+   "en": "I want to help, but please be kind.",
+   "vi": "Tôi muốn giúp, nhưng xin hãy lịch sự.",
+   "keywords": [
+    "help",
+    "kind"
+   ]
+  },
+  {
+   "id": "7",
+   "n": 7,
+   "en": "Let me get my manager, Jake.",
+   "vi": "Để tôi gọi quản lý của tôi, anh Jake.",
+   "keywords": [
+    "manager",
+    [
+     "jake",
+     "jack"
+    ]
+   ]
+  },
+  {
+   "id": "8",
+   "n": 8,
+   "en": "Jake, can you help me, please?",
+   "vi": "Anh Jake, anh giúp tôi được không?",
+   "keywords": [
+    [
+     "jake",
+     "jack"
+    ],
+    "help"
+   ]
+  },
+  {
+   "id": "9",
+   "n": 9,
+   "en": "Jake will help you now.",
+   "vi": "Anh Jake sẽ giúp bạn ngay.",
+   "keywords": [
+    [
+     "jake",
+     "jack"
+    ],
+    "help"
+   ]
+  },
+  {
+   "id": "10",
+   "n": 10,
+   "en": "Thank you for waiting.",
+   "vi": "Cảm ơn bạn đã chờ.",
+   "keywords": [
+    "thank",
+    "waiting"
+   ]
+  },
+  {
+   "id": "11",
+   "n": 11,
+   "en": "One moment, please.",
+   "vi": "Xin chờ một chút.",
+   "keywords": [
+    "moment"
+   ]
+  },
+  {
+   "id": "12",
+   "n": 12,
+   "en": "I need to get my manager.",
+   "vi": "Tôi cần gọi quản lý.",
+   "keywords": [
+    "need",
+    "manager"
+   ]
+  },
+  {
+   "id": "13",
+   "n": 13,
+   "en": "Sorry, I don't understand. Can you say it slowly?",
+   "vi": "Xin lỗi, tôi không hiểu. Bạn nói chậm được không?",
+   "keywords": [
+    "understand",
+    "slowly"
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "en": "Stay calm and keep it short. “I understand.” and “I'm here to help.” are always safe.",
+   "vi": "Giữ bình tĩnh và nói ngắn. “Tôi hiểu.” và “Tôi ở đây để giúp bạn.” luôn an toàn."
+  },
+  {
+   "en": "Get the manager when a customer shouts, insults you, or wants something you can't do. In this café the manager is Jake.",
+   "vi": "Hãy gọi quản lý khi khách la hét, xúc phạm bạn, hoặc muốn điều bạn không được làm. Ở quán này quản lý là anh Jake."
+  },
+  {
+   "en": "You don't have to argue or accept insults. Step back and say “Let me get my manager, Jake.”",
+   "vi": "Bạn không cần tranh cãi hay chịu bị xúc phạm. Lùi lại và nói “Để tôi gọi quản lý của tôi, anh Jake.”"
+  }
+ ],
+ "dialogue": {
+  "title": {
+   "en": "A customer in a hurry",
+   "vi": "Một vị khách đang vội"
+  },
+  "lines": [
+   {
+    "speaker": "other",
+    "en": "Hey! Can somebody help me? I'm in a hurry!",
+    "vi": "Này! Có ai giúp tôi không? Tôi đang vội!"
+   },
+   {
+    "speaker": "you",
+    "phrase": "1"
+   },
+   {
+    "speaker": "other",
+    "en": "My order is wrong and I'm late for work!",
+    "vi": "Đơn của tôi bị sai và tôi trễ giờ làm rồi!"
+   },
+   {
+    "speaker": "you",
+    "phrase": "2"
+   },
+   {
+    "speaker": "other",
+    "en": "Then fix it fast!",
+    "vi": "Vậy thì sửa nhanh lên!"
+   },
+   {
+    "speaker": "you",
+    "phrase": "3"
+   },
+   {
+    "speaker": "other",
+    "en": "One minute? This is terrible service!",
+    "vi": "Một phút à? Phục vụ tệ quá!"
+   },
+   {
+    "speaker": "you",
+    "phrase": "4"
+   },
+   {
+    "speaker": "other",
+    "en": "I don't care. Do it now!",
+    "vi": "Tôi không quan tâm. Làm ngay đi!"
+   },
+   {
+    "speaker": "you",
+    "phrase": "5"
+   },
+   {
+    "speaker": "other",
+    "en": "Okay. Sorry. I'm just stressed.",
+    "vi": "Thôi được. Xin lỗi. Tôi chỉ đang căng thẳng."
+   },
+   {
+    "speaker": "you",
+    "phrase": "2"
+   }
+  ],
+  "character": "raj"
+ },
+ "chunks": [
+  "1",
+  "2",
+  "3",
+  "6",
+  "7"
+ ],
+ "roleplays": [
+  {
+   "id": "manager",
+   "icon": "🧑‍💼",
+   "title": {
+    "en": "When to call Jake",
+    "vi": "Khi nào gọi anh Jake"
+   },
+   "goal": {
+    "en": "Stay calm, set a polite limit and get your manager, Jake.",
+    "vi": "Giữ bình tĩnh, nhắc khách lịch sự và gọi quản lý, anh Jake."
+   },
+   "turns": [
+    {
+     "other": {
+      "en": "Hey! You! I've been standing here forever!",
+      "vi": "Này! Bạn kia! Tôi đứng đây lâu lắm rồi!"
+     },
+     "you": [
+      "1"
+     ],
+     "hint": {
+      "vi": "Bình tĩnh hỏi: tôi có thể làm gì cho bạn"
+     },
+     "mood": "rush"
+    },
+    {
+     "other": {
+      "en": "This drink is cold! This café is terrible!",
+      "vi": "Đồ uống này nguội! Quán này tệ quá!"
+     },
+     "you": [
+      "2",
+      "3"
+     ],
+     "hint": {
+      "vi": "Tôi hiểu; xin cho một phút"
+     },
+     "mood": "rush"
+    },
+    {
+     "other": {
+      "en": "No! I want it now! Are you stupid?",
+      "vi": "Không! Tôi muốn ngay bây giờ! Bạn bị ngốc à?"
+     },
+     "you": [
+      "6"
+     ],
+     "hint": {
+      "vi": "Muốn giúp, nhưng xin khách lịch sự"
+     },
+     "mood": "rush"
+    },
+    {
+     "other": {
+      "en": "I want my money back! Right now!",
+      "vi": "Tôi muốn lấy lại tiền! Ngay bây giờ!"
+     },
+     "you": [
+      "7"
+     ],
+     "hint": {
+      "vi": "Gọi quản lý, anh Jake"
+     },
+     "mood": "rush"
+    },
+    {
+     "other": {
+      "en": "Fine. Go get him.",
+      "vi": "Được thôi. Đi gọi anh ta đi."
+     },
+     "you": [
+      "8"
+     ],
+     "hint": {
+      "vi": "Nhờ anh Jake giúp"
+     }
+    },
+    {
+     "other": {
+      "en": "Okay. Is he coming now?",
+      "vi": "Được. Anh ta đến ngay chứ?"
+     },
+     "you": [
+      "9",
+      "10"
+     ],
+     "hint": {
+      "vi": "Anh Jake sẽ giúp ngay; cảm ơn đã chờ"
+     }
+    }
+   ],
+   "character": "raj",
+   "mood": "listening"
+  }
+ ],
+ "sos": {
+  "title": {
+   "en": "When a customer is rude",
+   "vi": "Khi khách thô lỗ"
+  },
+  "phrases": [
+   "11",
+   "12",
+   "13"
+  ]
+ }
+}
