@@ -1,0 +1,411 @@
+{
+ "schemaVersion": 1,
+ "id": "cafe-17-food-orders",
+ "version": 1,
+ "status": "complete",
+ "icon": "🥪",
+ "title": {
+  "en": "Café 17 · Full food orders",
+  "vi": "Cà phê 17 · Gọi đồ ăn đầy đủ"
+ },
+ "canDo": {
+  "en": "I can take a full food order: breakfast sandwiches, combos and the soup of the day, and answer “I will have the combo, please.”",
+  "vi": "Tôi có thể nhận đơn đồ ăn đầy đủ: bánh mì kẹp bữa sáng, combo và súp trong ngày, và trả lời khi khách nói “Cho tôi lấy combo nhé.”"
+ },
+ "roles": {
+  "you": {
+   "en": "Barista",
+   "vi": "Nhân viên pha chế"
+  },
+  "other": {
+   "en": "Customer",
+   "vi": "Khách"
+  }
+ },
+ "phrases": [
+  {
+   "id": "1",
+   "n": 1,
+   "en": "Would you like a breakfast sandwich?",
+   "vi": "Bạn có muốn một bánh mì kẹp bữa sáng không?",
+   "keywords": [
+    "breakfast",
+    "sandwich"
+   ]
+  },
+  {
+   "id": "2",
+   "n": 2,
+   "en": "We have egg and cheese, or bacon and egg.",
+   "vi": "Chúng tôi có trứng và phô mai, hoặc thịt xông khói và trứng.",
+   "keywords": [
+    "egg",
+    "cheese",
+    "bacon"
+   ]
+  },
+  {
+   "id": "3",
+   "n": 3,
+   "en": "On a bagel or an English muffin?",
+   "vi": "Bạn muốn bánh bagel hay bánh muffin kiểu Anh?",
+   "keywords": [
+    "bagel",
+    "muffin"
+   ]
+  },
+  {
+   "id": "4",
+   "n": 4,
+   "en": "The combo comes with a coffee and a hash brown.",
+   "vi": "Combo gồm một ly cà phê và một bánh khoai tây chiên.",
+   "keywords": [
+    "combo",
+    "coffee",
+    "hash"
+   ]
+  },
+  {
+   "id": "5",
+   "n": 5,
+   "en": "Would you like the combo?",
+   "vi": "Bạn có muốn lấy combo không?",
+   "keywords": [
+    "combo"
+   ]
+  },
+  {
+   "id": "6",
+   "n": 6,
+   "en": "One combo. What size coffee?",
+   "vi": "Một combo. Cà phê cỡ nào ạ?",
+   "keywords": [
+    "combo",
+    "size"
+   ]
+  },
+  {
+   "id": "7",
+   "n": 7,
+   "en": "The soup of the day is tomato.",
+   "vi": "Súp hôm nay là súp cà chua.",
+   "keywords": [
+    "soup",
+    "day",
+    "tomato"
+   ]
+  },
+  {
+   "id": "8",
+   "n": 8,
+   "en": "It comes with bread.",
+   "vi": "Món này kèm bánh mì.",
+   "keywords": [
+    "comes",
+    "bread"
+   ]
+  },
+  {
+   "id": "9",
+   "n": 9,
+   "en": "Would you like that toasted?",
+   "vi": "Bạn có muốn nướng bánh không?",
+   "keywords": [
+    "toasted"
+   ]
+  },
+  {
+   "id": "10",
+   "n": 10,
+   "en": "It will be about five minutes.",
+   "vi": "Sẽ mất khoảng năm phút.",
+   "keywords": [
+    [
+     "five",
+     "5"
+    ],
+    "minutes"
+   ]
+  },
+  {
+   "id": "11",
+   "n": 11,
+   "en": "I'll bring it to your table.",
+   "vi": "Tôi sẽ mang ra bàn cho bạn.",
+   "keywords": [
+    "bring",
+    "table"
+   ]
+  },
+  {
+   "id": "12",
+   "n": 12,
+   "en": "Your total is twelve fifty.",
+   "vi": "Tổng cộng là mười hai đô năm mươi.",
+   "keywords": [
+    "total",
+    [
+     "twelve",
+     "12"
+    ]
+   ]
+  },
+  {
+   "id": "13",
+   "n": 13,
+   "en": "Sorry, we are out of bacon.",
+   "vi": "Xin lỗi, chúng tôi hết thịt xông khói rồi.",
+   "keywords": [
+    "out",
+    "bacon"
+   ]
+  },
+  {
+   "id": "14",
+   "n": 14,
+   "en": "Let me check the menu.",
+   "vi": "Để tôi xem thực đơn.",
+   "keywords": [
+    "check",
+    "menu"
+   ]
+  },
+  {
+   "id": "15",
+   "n": 15,
+   "en": "Can you point to it, please?",
+   "vi": "Bạn chỉ vào món đó được không?",
+   "keywords": [
+    "point"
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "en": "A combo (or “meal”) is a sandwich, a drink and a side for one price.",
+   "vi": "Combo (hoặc “meal”) là bánh mì kẹp, đồ uống và món phụ với một giá."
+  },
+  {
+   "en": "A hash brown is a small fried potato cake.",
+   "vi": "Hash brown là bánh khoai tây chiên nhỏ."
+  },
+  {
+   "en": "The soup of the day changes every day. Check the board each morning.",
+   "vi": "Súp trong ngày thay đổi mỗi ngày. Hãy xem bảng mỗi sáng."
+  }
+ ],
+ "dialogue": {
+  "title": {
+   "en": "A hungry morning",
+   "vi": "Một buổi sáng đói bụng"
+  },
+  "lines": [
+   {
+    "speaker": "other",
+    "en": "Morning! I'm hungry today.",
+    "vi": "Chào buổi sáng! Hôm nay tôi đói quá."
+   },
+   {
+    "speaker": "you",
+    "phrase": "1"
+   },
+   {
+    "speaker": "other",
+    "en": "Yes. What do you have?",
+    "vi": "Có. Quán có loại nào?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "2"
+   },
+   {
+    "speaker": "other",
+    "en": "Bacon and egg, please.",
+    "vi": "Cho tôi thịt xông khói và trứng."
+   },
+   {
+    "speaker": "you",
+    "phrase": "3"
+   },
+   {
+    "speaker": "other",
+    "en": "An English muffin, please.",
+    "vi": "Cho tôi bánh muffin kiểu Anh."
+   },
+   {
+    "speaker": "you",
+    "phrase": "4"
+   },
+   {
+    "speaker": "other",
+    "en": "Nice. I will have the combo, please.",
+    "vi": "Hay đấy. Cho tôi lấy combo nhé."
+   },
+   {
+    "speaker": "you",
+    "phrase": "6"
+   },
+   {
+    "speaker": "other",
+    "en": "Medium, please. And what is the soup today?",
+    "vi": "Cỡ vừa nhé. Hôm nay có súp gì?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "7"
+   },
+   {
+    "speaker": "other",
+    "en": "One soup, too.",
+    "vi": "Thêm một bát súp nữa."
+   },
+   {
+    "speaker": "you",
+    "phrase": "8"
+   },
+   {
+    "speaker": "other",
+    "en": "Perfect. How long?",
+    "vi": "Tuyệt. Bao lâu vậy?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "10"
+   },
+   {
+    "speaker": "other",
+    "en": "Okay, thanks!",
+    "vi": "Được, cảm ơn!"
+   },
+   {
+    "speaker": "you",
+    "phrase": "11"
+   }
+  ],
+  "character": "ben"
+ },
+ "chunks": [
+  "1",
+  "5",
+  "6",
+  "7",
+  "10"
+ ],
+ "roleplays": [
+  {
+   "id": "combo",
+   "icon": "🥪",
+   "title": {
+    "en": "Breakfast combo and soup",
+    "vi": "Combo bữa sáng và súp"
+   },
+   "goal": {
+    "en": "Take a full food order: sandwich, combo and soup.",
+    "vi": "Nhận một đơn đồ ăn đầy đủ: bánh mì kẹp, combo và súp."
+   },
+   "turns": [
+    {
+     "other": {
+      "en": "Hi! Do you have breakfast?",
+      "vi": "Chào! Quán có đồ ăn sáng không?"
+     },
+     "you": [
+      "1"
+     ],
+     "hint": {
+      "vi": "Mời bánh mì kẹp bữa sáng"
+     },
+     "mood": "greeting"
+    },
+    {
+     "other": {
+      "en": "Yes! What kinds?",
+      "vi": "Có! Có những loại nào?"
+     },
+     "you": [
+      "2"
+     ],
+     "hint": {
+      "vi": "Trứng và phô mai, hoặc thịt xông khói và trứng"
+     }
+    },
+    {
+     "other": {
+      "en": "Egg and cheese, please.",
+      "vi": "Cho tôi trứng và phô mai."
+     },
+     "you": [
+      "3"
+     ],
+     "hint": {
+      "vi": "Hỏi bánh bagel hay muffin kiểu Anh"
+     }
+    },
+    {
+     "other": {
+      "en": "A bagel. Is there a deal with coffee?",
+      "vi": "Bánh bagel. Có ưu đãi kèm cà phê không?"
+     },
+     "you": [
+      "4"
+     ],
+     "hint": {
+      "vi": "Combo gồm cà phê và bánh khoai tây chiên"
+     }
+    },
+    {
+     "other": {
+      "en": "Great. I will have the combo, please.",
+      "vi": "Tuyệt. Cho tôi lấy combo nhé."
+     },
+     "you": [
+      "6"
+     ],
+     "hint": {
+      "vi": "Một combo; hỏi cà phê cỡ nào"
+     }
+    },
+    {
+     "other": {
+      "en": "Large. Oh, and do you have soup?",
+      "vi": "Cỡ lớn. À, quán có súp không?"
+     },
+     "you": [
+      "7",
+      "8"
+     ],
+     "hint": {
+      "vi": "Súp hôm nay là cà chua; kèm bánh mì"
+     }
+    },
+    {
+     "other": {
+      "en": "One soup, too. How long will it be?",
+      "vi": "Thêm một bát súp. Mất bao lâu vậy?"
+     },
+     "you": [
+      "10",
+      "11"
+     ],
+     "hint": {
+      "vi": "Khoảng 5 phút; mang ra bàn"
+     },
+     "mood": "happy"
+    }
+   ],
+   "character": "ben",
+   "mood": "listening"
+  }
+ ],
+ "sos": {
+  "title": {
+   "en": "When the food order is hard",
+   "vi": "Khi đơn đồ ăn khó"
+  },
+  "phrases": [
+   "13",
+   "14",
+   "15"
+  ]
+ }
+}
