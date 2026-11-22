@@ -50,13 +50,13 @@ export function greetingLine({ s = state, t = today(), hour = new Date().getHour
 const learnerName = () => { const p = activeProfile(); return p ? { en: p.name, vi: p.name } : null; };
 
 // Home hero: café scene with Mai, her greeting, "Today: <next situation>" and the one Continue button.
-export function homeHero(next, buttonHTML, { simple = false } = {}) {
+export function homeHero(next, buttonHTML, { simple = false, extra = "" } = {}) {
   const g = greetingLine({ name: learnerName() });
   const label = simple ? biVi : bi;
   const say = g ? label(g.en, g.vi) : label("Hi! Ready for today's practice?", "Chào bạn! Sẵn sàng luyện tập hôm nay chưa?");
   return '<section class="hero-band home-hero" id="home-hero"' + (g ? ' data-greet="' + g.state + '"' : "") + ">" +
     sceneHTML("cafe", guideId(), g && g.state === "milestone" ? "happy" : "greeting", { cls: "compact" }) +
-    '<div class="char-say hero-say" id="home-greet">' + say + "</div>" +
+    '<div class="char-say hero-say" id="home-greet">' + say + "</div>" + extra +
     (next ? '<p class="hb-next" id="home-next">' + label("Today: " + next.title.en, "Hôm nay: " + next.title.vi) + "</p>" : "") +
     buttonHTML + "</section>";
 }
