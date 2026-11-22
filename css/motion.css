@@ -107,7 +107,12 @@
 @keyframes skel { 50% { opacity: .45; } }
 
 /* Hero. */
-.hero-say { animation: pop-in 320ms var(--ease-out) 200ms backwards; transform-origin: center top; }
+/* Greeting bubble and situation hooks are readable on first paint: a short transform-only settle, no delay
+   and no fade, so a slow or paused animation never leaves blank space. Screens with a hero band rise in the same way. */
+.hero-say { animation: hero-settle 200ms var(--ease-out); transform-origin: center top; }
+.view > .screen:has(> .hero-band) { animation: hero-rise 200ms var(--ease-out); }
+@keyframes hero-settle { from { transform: scale(.97); } }
+@keyframes hero-rise { from { transform: translateY(6px); } }
 .demo-status:not(:empty) { animation: soft-in 260ms var(--ease-out) backwards; }
 .demo-status.done .demo-msg { animation: pop-in 300ms var(--ease-out) backwards; }
 .demo-timer i { animation: timer linear forwards; }
