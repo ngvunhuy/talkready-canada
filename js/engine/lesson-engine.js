@@ -1,7 +1,7 @@
 // Generic lesson engine: runs the fixed lesson loop for ANY content pack.
 // Contains zero pack-specific code; every step reads only pack data.
 import { STEPS } from "./steps/index.js";
-import { state, save } from "../storage.js";
+import { state, save, isGuest } from "../storage.js";
 import * as srs from "../srs.js";
 import { countLesson } from "../retention.js";
 import { stop as stopSpeech } from "../speech/tts.js";
@@ -123,7 +123,7 @@ export function runLesson(root, pack, opts = {}) {
       (isLesson
         ? '<div class="card cando"><div class="label">' + bi("You can now", "Bây giờ bạn có thể") + "</div>" +
             '<div class="en">✓ ' + esc(pack.canDo.en) + '</div><div class="vi">' + esc(pack.canDo.vi) + "</div></div>" +
-          '<p class="muted center">' + bi("New phrases were added to your review.", "Cụm từ mới đã được thêm vào phần ôn tập.") + "</p>" +
+          (isGuest() ? "" : '<p class="muted center" id="lesson-review-line">' + bi("New phrases were added to your review.", "Cụm từ mới đã được thêm vào phần ôn tập.") + "</p>") +
           missionCardHTML(pack, missionFor(pack, lastRp))
         : "") +
       button({ en: "Done", vi: "Xong", kind: "primary", id: "lesson-done" }) + "</div>";
