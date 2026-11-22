@@ -163,6 +163,42 @@
    "keywords": [
     "moment"
    ]
+  },
+  {
+   "id": "15",
+   "n": 15,
+   "en": "Just to confirm, you would like a new oat milk latte, not too hot?",
+   "vi": "Xác nhận lại nhé, chị muốn thêm một ly latte sữa yến mạch, không quá nóng ạ?",
+   "keywords": [
+    [
+     "confirm",
+     "confirming"
+    ],
+    [
+     "oat"
+    ],
+    [
+     "hot"
+    ]
+   ]
+  },
+  {
+   "id": "16",
+   "n": 16,
+   "en": "Sorry, let me check — do you mean no sugar and extra hot?",
+   "vi": "Xin lỗi, để tôi kiểm tra lại — ý bác là không đường và thật nóng ạ?",
+   "keywords": [
+    [
+     "mean",
+     "check"
+    ],
+    [
+     "sugar"
+    ],
+    [
+     "hot"
+    ]
+   ]
   }
  ],
  "notes": [
@@ -358,10 +394,147 @@
       "vi": "Cảm ơn khách đã cho biết"
      },
      "mood": "happy"
+    },
+    {
+     "other": {
+      "en": "Oh, and can I get an oat milk one for my friend? Not too hot.",
+      "vi": "À, cho bạn tôi một ly sữa yến mạch được không? Đừng nóng quá."
+     },
+     "you": [
+      "15"
+     ],
+     "hint": {
+      "vi": "Yêu cầu mới: xác nhận sữa và nhiệt độ"
+     },
+     "offScript": {
+      "kind": "twoInOne",
+      "confirm": [
+       "oat",
+       "hot",
+       "friend"
+      ]
+     },
+     "reply": {
+      "en": "Yes, for my friend. Thank you!",
+      "vi": "Đúng, cho bạn tôi. Cảm ơn!"
+     }
     }
    ],
    "character": "dana",
    "mood": "listening"
+  },
+  {
+   "id": "too-sweet",
+   "icon": "🍬",
+   "character": "gord",
+   "mood": "listening",
+   "title": {
+    "en": "Too sweet",
+    "vi": "Ngọt quá"
+   },
+   "goal": {
+    "en": "Listen to the complaint, check the change, and make it right.",
+    "vi": "Lắng nghe lời phàn nàn, kiểm tra yêu cầu thay đổi, và làm lại cho đúng."
+   },
+   "turns": [
+    {
+     "other": {
+      "en": "Excuse me. Something is wrong with my coffee.",
+      "vi": "Xin lỗi cô. Cà phê của tôi có vấn đề."
+     },
+     "you": [
+      "1"
+     ],
+     "hint": {
+      "vi": "Xin lỗi và hỏi đồ uống bị sao"
+     },
+     "mood": "greeting"
+    },
+    {
+     "other": {
+      "en": "It is way too sweet.",
+      "vi": "Ngọt quá trời."
+     },
+     "you": [
+      "2",
+      "4"
+     ],
+     "hint": {
+      "vi": "Xin lỗi vì quá ngọt, đề nghị làm ly mới"
+     }
+    },
+    {
+     "other": {
+      "en": "Yes, please.",
+      "vi": "Vâng, làm giúp tôi."
+     },
+     "you": [
+      "5"
+     ],
+     "hint": {
+      "vi": "Hỏi lần này có muốn ít đường không"
+     }
+    },
+    {
+     "other": {
+      "en": "Less sugar… no, no sugar at all. And can it be extra hot this time?",
+      "vi": "Ít đường… à không, không đường luôn. Và lần này làm thật nóng được không?"
+     },
+     "you": [
+      "16"
+     ],
+     "hint": {
+      "vi": "Khách đổi ý và thêm yêu cầu: xác nhận cả hai"
+     },
+     "offScript": {
+      "kind": "changeMind",
+      "confirm": [
+       "sugar",
+       "hot"
+      ]
+     },
+     "reply": {
+      "en": "Yes, no sugar, extra hot.",
+      "vi": "Đúng, không đường, thật nóng."
+     }
+    },
+    {
+     "other": {
+      "en": "How long will it take?",
+      "vi": "Mất bao lâu?"
+     },
+     "you": [
+      "14"
+     ],
+     "hint": {
+      "vi": "Nhờ khách đợi một chút"
+     }
+    },
+    {
+     "other": {
+      "en": "Mm. Okay, let me try.",
+      "vi": "Ừm. Được, để tôi thử."
+     },
+     "you": [
+      "10"
+     ],
+     "hint": {
+      "vi": "Hỏi đã ngon hơn chưa"
+     }
+    },
+    {
+     "other": {
+      "en": "Yes, perfect now.",
+      "vi": "Ừ, giờ thì hoàn hảo."
+     },
+     "you": [
+      "11"
+     ],
+     "hint": {
+      "vi": "Cảm ơn khách đã cho biết"
+     }
+    }
+   ]
   }
  ],
  "sos": {

@@ -174,6 +174,44 @@
     "still",
     "learning"
    ]
+  },
+  {
+   "id": "15",
+   "n": 15,
+   "en": "Sorry, let me check — do you mean the milk first, then the trash?",
+   "vi": "Xin lỗi, để em kiểm tra lại — ý chị là châm sữa trước, rồi đổ rác ạ?",
+   "keywords": [
+    [
+     "mean",
+     "check"
+    ],
+    [
+     "milk"
+    ],
+    [
+     "trash",
+     "garbage"
+    ]
+   ]
+  },
+  {
+   "id": "16",
+   "n": 16,
+   "en": "Just to confirm, you would like the dishes first, then the register?",
+   "vi": "Xác nhận lại nhé, chị muốn em rửa chén trước, rồi đứng quầy thu ngân ạ?",
+   "keywords": [
+    [
+     "confirm",
+     "confirming"
+    ],
+    [
+     "dishes",
+     "dish"
+    ],
+    [
+     "register"
+    ]
+   ]
   }
  ],
  "notes": [
@@ -350,6 +388,30 @@
     },
     {
      "other": {
+      "en": "Okay. Before you go, can you fill the milk and take out the trash?",
+      "vi": "Được. Trước khi đi, em châm sữa và đổ rác giúp chị nhé?"
+     },
+     "you": [
+      "15"
+     ],
+     "hint": {
+      "vi": "Hai việc trong một câu: nói lại thứ tự để kiểm tra"
+     },
+     "offScript": {
+      "kind": "twoInOne",
+      "confirm": [
+       "milk",
+       "trash",
+       "garbage"
+      ]
+     },
+     "reply": {
+      "en": "Yes, milk first, then the trash. Thanks!",
+      "vi": "Đúng, sữa trước, rồi đổ rác. Cảm ơn em!"
+     }
+    },
+    {
+     "other": {
       "en": "Welcome back! Your shift ends soon. Any notes for me?",
       "vi": "Chào mừng quay lại! Sắp hết ca của bạn rồi. Có gì cần bàn giao không?"
      },
@@ -391,6 +453,108 @@
    ],
    "character": "baohoa",
    "mood": "greeting"
+  },
+  {
+   "id": "shift-lead",
+   "icon": "📋",
+   "character": "mai",
+   "mood": "listening",
+   "title": {
+    "en": "A new shift lead",
+    "vi": "Trưởng ca mới"
+   },
+   "goal": {
+    "en": "Greet Mai, check her instructions when they change, and ask for help.",
+    "vi": "Chào Mai, kiểm tra lại hướng dẫn khi chị ấy đổi ý, và nhờ giúp đỡ."
+   },
+   "turns": [
+    {
+     "other": {
+      "en": "Hi! I'm Mai. I'm the shift lead today.",
+      "vi": "Chào! Chị là Mai. Hôm nay chị là trưởng ca."
+     },
+     "you": [
+      "1"
+     ],
+     "hint": {
+      "vi": "Chào buổi sáng"
+     },
+     "mood": "greeting"
+    },
+    {
+     "other": {
+      "en": "We have a big order for an office.",
+      "vi": "Mình có một đơn lớn cho một văn phòng."
+     },
+     "you": [
+      "2",
+      "3"
+     ],
+     "hint": {
+      "vi": "Hỏi hôm nay cần làm gì, bắt đầu từ đâu"
+     }
+    },
+    {
+     "other": {
+      "en": "Start on the register. Oh, no, wait — do the dishes first, then the register.",
+      "vi": "Bắt đầu ở quầy thu ngân nhé. À không, khoan — rửa chén trước, rồi mới ra quầy."
+     },
+     "you": [
+      "16"
+     ],
+     "hint": {
+      "vi": "Chị ấy đổi ý: xác nhận thứ tự công việc"
+     },
+     "offScript": {
+      "kind": "changeMind",
+      "confirm": [
+       "dishes",
+       "dish",
+       "register"
+      ]
+     },
+     "reply": {
+      "en": "Yes. Dishes, then register.",
+      "vi": "Đúng. Rửa chén, rồi ra quầy."
+     }
+    },
+    {
+     "other": {
+      "en": "The dishwasher is ready. Do you know how to use it?",
+      "vi": "Máy rửa chén sẵn sàng rồi. Em biết dùng không?"
+     },
+     "you": [
+      "12"
+     ],
+     "hint": {
+      "vi": "Nhờ chỉ cách làm"
+     }
+    },
+    {
+     "other": {
+      "en": "Sure. First this button, then this one. Okay?",
+      "vi": "Được. Nút này trước, rồi nút này. Hiểu không?"
+     },
+     "you": [
+      "13"
+     ],
+     "hint": {
+      "vi": "Nhờ viết ra giúp"
+     }
+    },
+    {
+     "other": {
+      "en": "Here you go. Have a good shift!",
+      "vi": "Đây em. Chúc ca làm vui vẻ!"
+     },
+     "you": [
+      "11"
+     ],
+     "hint": {
+      "vi": "Cảm ơn và chúc ca làm vui vẻ"
+     }
+    }
+   ]
   }
  ],
  "sos": {

@@ -177,6 +177,42 @@
     "check",
     "back"
    ]
+  },
+  {
+   "id": "15",
+   "n": 15,
+   "en": "Sorry, let me check — do you mean oat milk in the latte and one cookie?",
+   "vi": "Xin lỗi, để tôi kiểm tra lại — ý bạn là latte sữa yến mạch và một bánh quy ạ?",
+   "keywords": [
+    [
+     "mean",
+     "check"
+    ],
+    [
+     "oat"
+    ],
+    [
+     "cookie"
+    ]
+   ]
+  },
+  {
+   "id": "16",
+   "n": 16,
+   "en": "Just to confirm, you would like one muffin and one bag for everything?",
+   "vi": "Xác nhận lại nhé, chị muốn thêm một bánh muffin và cho tất cả vào một túi ạ?",
+   "keywords": [
+    [
+     "confirm",
+     "confirming"
+    ],
+    [
+     "muffin"
+    ],
+    [
+     "bag"
+    ]
+   ]
   }
  ],
  "notes": [
@@ -353,6 +389,29 @@
     },
     {
      "other": {
+      "en": "Hmm, I wanted oat milk. Can I change it? And add a cookie?",
+      "vi": "Ừm, tôi muốn sữa yến mạch. Đổi được không? Và thêm một bánh quy?"
+     },
+     "you": [
+      "15"
+     ],
+     "hint": {
+      "vi": "Hai ý trong một câu: nói lại để kiểm tra"
+     },
+     "offScript": {
+      "kind": "twoInOne",
+      "confirm": [
+       "oat",
+       "cookie"
+      ]
+     },
+     "reply": {
+      "en": "Yes, oat milk and a cookie. Oh, it says oat on the cup! Just the cookie, then.",
+      "vi": "Đúng, sữa yến mạch và bánh quy. Ồ, trên cốc ghi yến mạch rồi! Vậy chỉ thêm bánh quy thôi."
+     }
+    },
+    {
+     "other": {
       "en": "Yes, it's all here. Thanks!",
       "vi": "Vâng, đủ cả rồi. Cảm ơn!"
      },
@@ -367,6 +426,120 @@
    ],
    "character": "alex",
    "mood": "listening"
+  },
+  {
+   "id": "not-ready",
+   "icon": "⌛",
+   "character": "nora",
+   "mood": "listening",
+   "title": {
+    "en": "Not ready yet",
+    "vi": "Chưa xong"
+   },
+   "goal": {
+    "en": "Check the name and code, say honestly it is not ready, and confirm an added item.",
+    "vi": "Kiểm tra tên và mã, nói thật là chưa xong, và xác nhận món thêm."
+   },
+   "turns": [
+    {
+     "other": {
+      "en": "Hi, I have a mobile order.",
+      "vi": "Chào, tôi có đơn đặt trên điện thoại."
+     },
+     "you": [
+      "2"
+     ],
+     "hint": {
+      "vi": "Hỏi tên trên đơn"
+     },
+     "mood": "greeting"
+    },
+    {
+     "other": {
+      "en": "It's Nora.",
+      "vi": "Tên Nora."
+     },
+     "you": [
+      "12"
+     ],
+     "hint": {
+      "vi": "Nhờ đánh vần tên"
+     }
+    },
+    {
+     "other": {
+      "en": "N-O-R-A.",
+      "vi": "N-O-R-A."
+     },
+     "you": [
+      "3"
+     ],
+     "hint": {
+      "vi": "Hỏi mã đơn"
+     }
+    },
+    {
+     "other": {
+      "en": "Here's the app. It says six one nine.",
+      "vi": "Đây là ứng dụng. Ghi sáu một chín."
+     },
+     "you": [
+      "14"
+     ],
+     "hint": {
+      "vi": "Nói để kiểm tra ở phía sau"
+     }
+    },
+    {
+     "other": {
+      "en": "Is it ready?",
+      "vi": "Xong chưa?"
+     },
+     "you": [
+      "7",
+      "8"
+     ],
+     "hint": {
+      "vi": "Nói thật là chưa xong, hai phút nữa"
+     }
+    },
+    {
+     "other": {
+      "en": "Okay. Can I add a muffin, and can you put it all in one bag?",
+      "vi": "Được. Thêm một bánh muffin, và cho tất cả vào một túi được không?"
+     },
+     "you": [
+      "16"
+     ],
+     "hint": {
+      "vi": "Hai ý trong một câu: xác nhận cả hai"
+     },
+     "offScript": {
+      "kind": "twoInOne",
+      "confirm": [
+       "muffin",
+       "bag"
+      ]
+     },
+     "reply": {
+      "en": "Yes, a muffin and one bag. Thanks.",
+      "vi": "Đúng, một muffin và một túi. Cảm ơn."
+     }
+    },
+    {
+     "other": {
+      "en": "Is that my order?",
+      "vi": "Đó là đơn của tôi à?"
+     },
+     "you": [
+      "10",
+      "11"
+     ],
+     "hint": {
+      "vi": "Nhờ kiểm tra đủ món, chúc một ngày tốt lành"
+     }
+    }
+   ]
   }
  ],
  "sos": {

@@ -176,6 +176,42 @@
     ],
     "minutes"
    ]
+  },
+  {
+   "id": "15",
+   "n": 15,
+   "en": "Sorry, let me check — do you mean a new large hot drink?",
+   "vi": "Xin lỗi, để tôi kiểm tra lại — ý anh là một ly mới, cỡ lớn, nóng ạ?",
+   "keywords": [
+    [
+     "mean",
+     "check"
+    ],
+    [
+     "large"
+    ],
+    [
+     "hot"
+    ]
+   ]
+  },
+  {
+   "id": "16",
+   "n": 16,
+   "en": "Just to confirm, you would like a refund, a new drink and my manager?",
+   "vi": "Xác nhận lại nhé, anh muốn hoàn tiền, một ly mới và gặp quản lý của tôi ạ?",
+   "keywords": [
+    [
+     "confirm",
+     "confirming"
+    ],
+    [
+     "refund"
+    ],
+    [
+     "manager"
+    ]
+   ]
   }
  ],
  "notes": [
@@ -321,6 +357,30 @@
     },
     {
      "other": {
+      "en": "Forget it! Give me my money back — no, wait, just make a new one. Large. Hot!",
+      "vi": "Thôi khỏi! Trả tiền lại cho tôi — à không, khoan, làm ly mới đi. Cỡ lớn. Nóng!"
+     },
+     "you": [
+      "15"
+     ],
+     "hint": {
+      "vi": "Khách giận và đổi ý: bình tĩnh, nói lại yêu cầu"
+     },
+     "offScript": {
+      "kind": "changeMind",
+      "confirm": [
+       "large",
+       "hot",
+       "new"
+      ]
+     },
+     "reply": {
+      "en": "Yes. Large and hot.",
+      "vi": "Đúng. Cỡ lớn và nóng."
+     }
+    },
+    {
+     "other": {
       "en": "No! I want it now! Are you stupid?",
       "vi": "Không! Tôi muốn ngay bây giờ! Bạn bị ngốc à?"
      },
@@ -360,6 +420,110 @@
    ],
    "character": "raj",
    "mood": "listening"
+  },
+  {
+   "id": "late",
+   "icon": "⏰",
+   "character": "marc",
+   "mood": "listening",
+   "title": {
+    "en": "Late for work",
+    "vi": "Trễ giờ làm"
+   },
+   "goal": {
+    "en": "Stay calm, check what the angry customer wants, and get Jake early.",
+    "vi": "Giữ bình tĩnh, kiểm tra khách đang giận muốn gì, và gọi Jake sớm."
+   },
+   "turns": [
+    {
+     "other": {
+      "en": "Excuse me! Hello?! Is anyone working here?",
+      "vi": "Này! Alô?! Có ai làm việc ở đây không?"
+     },
+     "you": [
+      "1"
+     ],
+     "hint": {
+      "vi": "Hỏi bình tĩnh: tôi có thể giúp gì"
+     },
+     "mood": "rush"
+    },
+    {
+     "other": {
+      "en": "My order is wrong and I'm late for work!",
+      "vi": "Đơn của tôi sai và tôi trễ giờ làm rồi!"
+     },
+     "you": [
+      "2",
+      "5"
+     ],
+     "hint": {
+      "vi": "Nói bạn hiểu và bạn ở đây để giúp"
+     }
+    },
+    {
+     "other": {
+      "en": "I want a refund AND a new drink, and I want to talk to your boss!",
+      "vi": "Tôi muốn hoàn tiền VÀ một ly mới, và tôi muốn nói chuyện với sếp của bạn!"
+     },
+     "you": [
+      "16"
+     ],
+     "hint": {
+      "vi": "Ba yêu cầu trong một câu: nói lại để xác nhận"
+     },
+     "offScript": {
+      "kind": "twoInOne",
+      "confirm": [
+       "refund",
+       "manager",
+       "boss",
+       "drink"
+      ]
+     },
+     "reply": {
+      "en": "Yes! All of that.",
+      "vi": "Đúng! Tất cả luôn."
+     }
+    },
+    {
+     "other": {
+      "en": "So? Go!",
+      "vi": "Thì sao? Đi đi!"
+     },
+     "you": [
+      "7"
+     ],
+     "hint": {
+      "vi": "Nói sẽ gọi quản lý Jake"
+     }
+    },
+    {
+     "other": {
+      "en": "Fine. Hurry.",
+      "vi": "Được. Nhanh lên."
+     },
+     "you": [
+      "8"
+     ],
+     "hint": {
+      "vi": "Nhờ Jake giúp"
+     }
+    },
+    {
+     "other": {
+      "en": "Okay. Finally.",
+      "vi": "Được. Cuối cùng cũng xong."
+     },
+     "you": [
+      "9",
+      "10"
+     ],
+     "hint": {
+      "vi": "Nói Jake sẽ giúp, cảm ơn khách đã đợi"
+     }
+    }
+   ]
   }
  ],
  "sos": {
