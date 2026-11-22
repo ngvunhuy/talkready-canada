@@ -588,3 +588,5 @@ html.vi-minimal .tabs .tab-txt > .vi:not(.en-sub) { display: none; }
 .recap-list { list-style: none; padding: 0; margin: 6px 0; }
 .recap-list li { padding: 4px 0; }
 .recap-sign { font-style: italic; }
+.help-list { margin: 6px 0 0; padding-left: 20px; } .help-list li { margin: 8px 0; }
+.help .steps li .vi, .help-list li .vi { display: block; }
