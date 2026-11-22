@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>TalkReady Canada</title>
   <meta name="description" content="Situational English practice for Vietnamese beginners in Canada. Tiếng Anh tình huống cho người Việt ở Canada.">
-  <meta name="theme-color" content="#14213d">
+  <meta name="theme-color" content="#fbf5ec" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#17120e" media="(prefers-color-scheme: dark)">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -13,27 +14,30 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="preload" href="fonts/bvp-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/app.css">
   <link rel="stylesheet" href="css/motion.css">
 </head>
 <body>
   <header class="top">
     <button class="icon-btn" id="back" hidden aria-label="Back / Quay lại">‹</button>
-    <div class="brand"><span class="logo" aria-hidden="true">🍁</span> TalkReady <span class="brand-sub">Canada</span></div>
+    <div class="brand"><span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 2l1.6 3.3 2-1-.5 4.1 2.4-1.6.9 1.9 3 .4-1.6 2.3 1.2 1.1-4.6 3.1.6 1.9-4.2-.6V22h-1.6v-4.1l-4.2.6.6-1.9L3 13.5l1.2-1.1L2.6 10l3-.4.9-1.9 2.4 1.6-.5-4.1 2 1z"/></svg></span> TalkReady <span class="brand-sub">Canada</span></div>
+    <span class="net-chip" id="net" role="status" hidden>Offline · all lessons work<span class="vi">Ngoại tuyến · bài học vẫn dùng được</span></span>
     <button class="who-btn" id="who" hidden></button>
   </header>
   <div class="guest-bar" id="guest-bar" hidden>Guest mode: progress is not saved. <span class="vi">Chế độ khách: tiến độ không được lưu.</span></div>
   <main id="view" class="view" aria-live="polite">
-    <div class="screen center-screen"><p class="muted">Loading… <span class="vi">Đang tải…</span></p></div>
+    <div class="screen skel" aria-busy="true"><p class="muted">Loading… <span class="vi">Đang tải…</span></p><div class="pack-list skel-list"><div class="skel-item"><span class="skel-ico"></span><span class="skel-txt"><span class="skel-line" style="width:70%"></span><span class="skel-line" style="width:45%"></span></span></div><div class="skel-item"><span class="skel-ico"></span><span class="skel-txt"><span class="skel-line" style="width:70%"></span><span class="skel-line" style="width:45%"></span></span></div><div class="skel-item"><span class="skel-ico"></span><span class="skel-txt"><span class="skel-line" style="width:70%"></span><span class="skel-line" style="width:45%"></span></span></div></div></div>
   </main>
   <nav class="tabs" id="tabs" aria-label="Main">
-    <a href="#/home" data-tab="home"><span aria-hidden="true">🏠</span><span class="tab-txt">Today<span class="vi">Hôm nay</span></span></a>
-    <a href="#/packs" data-tab="packs"><span aria-hidden="true">🗺️</span><span class="tab-txt">Situations<span class="vi">Tình huống</span></span></a>
-    <a href="#/review" data-tab="review"><span aria-hidden="true">🔁</span><span class="tab-txt">Review<span class="vi">Ôn tập</span></span></a>
-    <a href="#/me" data-tab="me"><span aria-hidden="true">👤</span><span class="tab-txt">Me<span class="vi">Tôi</span></span></a>
+    <a href="#/home" data-tab="home"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span><span class="tab-txt">Today<span class="vi">Hôm nay</span></span></a>
+    <a href="#/packs" data-tab="packs"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg></span><span class="tab-txt">Situations<span class="vi">Tình huống</span></span></a>
+    <a href="#/review" data-tab="review"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M17 2l3 3-3 3M4 11V9a4 4 0 0 1 4-4h12M7 22l-3-3 3-3M20 13v2a4 4 0 0 1-4 4H4"/></svg></span><span class="tab-txt">Review<span class="vi">Ôn tập</span></span></a>
+    <a href="#/me" data-tab="me"><span aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></span><span class="tab-txt">Me<span class="vi">Tôi</span></span></a>
   </nav>
   <noscript>Please turn on JavaScript. / Vui lòng bật JavaScript.</noscript>
   <script type="module" src="js/main.js"></script>
   <script type="module" src="js/ui/motion.js"></script>
+  <script type="module" src="js/ui/net-status.js"></script>
 </body>
 </html>
