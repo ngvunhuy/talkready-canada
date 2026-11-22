@@ -17,6 +17,7 @@ function defaults() {
     streak: { count: 0, best: 0, last: null, freezes: 1, frozen: [] },
     srs: {},         // "packId/phraseId" -> { ef, reps, int, due, added }
     packs: {},       // packId -> { lessons, roleplays: [ids], last }
+    learn: { placement: null, log: [], older: { total: 0, byType: {} }, items: {} }, // js/learning/: starting point, mistake log, drill items
   };
 }
 

@@ -1,5 +1,7 @@
 import { esc, bi, button, shuffle } from "../../ui/dom.js";
 import { speak } from "../../speech/tts.js";
+import { noteEvent } from "../../learning/mistakes.js";
+import { shortCard } from "../../learning/card.js";
 
 // Hear a phrase, pick which one it was. Distractors come from the same pack.
 export default {
@@ -14,6 +16,7 @@ export default {
       const pool = shuffle(pack.chunkPhrases.concat(pack.phrases).filter(p => p.en !== target.en));
       const distractors = [...new Map(pool.map(p => [p.en, p])).values()].slice(0, 2);
       const options = shuffle([target, ...distractors]);
+      let replayed = false;
       body.innerHTML =
         '<p class="counter">' + (i + 1) + " / " + items.length + "</p>" +
         "<h2>" + bi("What did you hear?", "Bạn nghe thấy câu nào?") + "</h2>" +
@@ -21,7 +24,7 @@ export default {
         '<div class="options">' + options.map((o, k) =>
           '<button class="option" data-k="' + k + '">' + esc(o.en) + "</button>").join("") + "</div>" +
         '<div id="lp-after"></div>';
-      body.querySelector("#lp-play").onclick = () => speak(target.en);
+      body.querySelector("#lp-play").onclick = () => { replayed = true; speak(target.en); };
       const btns = body.querySelectorAll(".option");
       btns.forEach(b => b.onclick = () => {
         const chosen = options[+b.dataset.k];
@@ -31,10 +34,11 @@ export default {
           if (options[+x.dataset.k] === target) x.classList.add("correct");
         });
         if (!ok) b.classList.add("wrong");
+        const miss = ok ? null : noteEvent({ kind: "listenPick", packId: ctx.pack.id, phraseId: target.id, expected: target.en, got: chosen.en, meaning: target.vi, replayed });
         body.querySelector("#lp-after").innerHTML =
           '<p class="feedback ' + (ok ? "good" : "try") + '">' +
             (ok ? bi("Correct!", "Đúng rồi!") : bi("Not quite. The answer is in green.", "Chưa đúng. Đáp án là câu màu xanh.")) + "</p>" +
-          '<p class="vi center">' + esc(target.vi) + "</p>" +
+          (miss ? shortCard(miss) : '<p class="vi center">' + esc(target.vi) + "</p>") +
           button({ en: "Next", vi: "Tiếp theo", kind: "primary sticky", id: "lp-next" });
         body.querySelector("#lp-next").onclick = () => { i++; i < items.length ? show() : ctx.next(); };
         if (!ok) speak(target.en);

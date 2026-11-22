@@ -1,6 +1,7 @@
 // SM-2-lite spaced repetition. Items are phrase references "packId/phraseId".
 import { state, save, saveSoon } from "./storage.js";
 import { today, addDays } from "./date.js";
+import { sortDue } from "./learning/weakness.js";
 
 export const GRADES = { again: 1, good: 4, easy: 5 };
 
@@ -9,10 +10,22 @@ export function splitKey(k) { const i = k.indexOf("/"); return [k.slice(0, i), k
 
 export function has(packId, phraseId) { return !!state.srs[key(packId, phraseId)]; }
 
-export function add(packId, phraseId) {
+// opts.due: first due date (default today); opts.later: saved by the starting-point check for later review.
+export function add(packId, phraseId, opts = {}) {
   const k = key(packId, phraseId);
   if (state.srs[k]) return false;
-  state.srs[k] = { ef: 2.5, reps: 0, int: 0, due: today(), added: today() };
+  state.srs[k] = { ef: 2.5, reps: 0, int: 0, due: opts.due || today(), added: today() };
+  if (opts.later) state.srs[k].later = true;
+  saveSoon();
+  return true;
+}
+
+// A mistake on a phrase: make sure it is in review and due today.
+export function lapse(packId, phraseId) {
+  const c = state.srs[key(packId, phraseId)];
+  if (!c) return add(packId, phraseId);
+  delete c.later;
+  if (c.due > today()) c.due = today();
   saveSoon();
   return true;
 }
@@ -21,9 +34,10 @@ export function remove(packId, phraseId) { delete state.srs[key(packId, phraseId
 
 export function dueKeys(limit = 20) {
   const t = today();
-  return Object.entries(state.srs)
+  const due = Object.entries(state.srs)
     .filter(([, c]) => c.due <= t)
-    .sort((a, b) => (a[1].due < b[1].due ? -1 : a[1].due > b[1].due ? 1 : a[1].reps - b[1].reps))
+    .sort((a, b) => (a[1].due < b[1].due ? -1 : a[1].due > b[1].due ? 1 : a[1].reps - b[1].reps));
+  return sortDue(due) // weakness-weighted: most-failed error type first, then the most recent mistake
     .slice(0, limit)
     .map(([k]) => k);
 }
@@ -35,6 +49,7 @@ export function totalCount() { return Object.keys(state.srs).length; }
 export function grade(k, q) {
   const c = state.srs[k];
   if (!c) return false;
+  delete c.later;
   if (q < 3) {
     c.reps = 0;
     c.int = 0;

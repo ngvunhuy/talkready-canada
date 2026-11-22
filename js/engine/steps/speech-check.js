@@ -1,6 +1,8 @@
 import { esc, bi, button, phraseCard } from "../../ui/dom.js";
 import { mountSpeakCheck } from "../../ui/speak-check.js";
 import { cfg } from "../../admin-config.js";
+import { noteEvent } from "../../learning/mistakes.js";
+import { shortCard } from "../../learning/card.js";
 
 // Say the phrase from its Vietnamese meaning; keyword spotting checks it.
 export default {
@@ -18,13 +20,19 @@ export default {
         "<h2>" + bi("Say this in English", "Nói câu này bằng tiếng Anh") + "</h2>" +
         '<div class="card prompt-vi">' + esc(p.vi) + "</div>" +
         '<div id="sc-model">' + (cfg("hints_enabled") ? '<button class="link" id="sc-hint">' + bi("Show the English", "Xem câu tiếng Anh") + "</button>" : "") + "</div>" +
-        '<div id="sc-box"></div>';
+        '<div id="sc-explain"></div><div id="sc-box"></div>';
+      let logged = false;
       const reveal = () => { body.querySelector("#sc-model").innerHTML = phraseCard(p, { vi: false }); };
       const hb = body.querySelector("#sc-hint");
       if (hb) hb.onclick = reveal;
       widget = mountSpeakCheck(body.querySelector("#sc-box"), {
         phrases: [p],
-        onAttempt: reveal,
+        onAttempt: r => {
+          reveal();
+          if (logged || r.self || r.pass) return;
+          const miss = noteEvent({ kind: "speechCheck", packId: ctx.pack.id, phraseId: p.id, expected: p.en, got: r.heard, meaning: p.vi, pass: false, typed: !!r.typed });
+          if (miss) { logged = true; body.querySelector("#sc-explain").innerHTML = shortCard(miss); }
+        },
         onFail: reveal,
         onDone: () => { i++; i < items.length ? show() : ctx.next(); },
       });
