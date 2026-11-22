@@ -12,6 +12,12 @@
   "en": "I can take a full food order: breakfast sandwiches, combos and the soup of the day, and answer “I will have the combo, please.”",
   "vi": "Tôi có thể nhận đơn đồ ăn đầy đủ: bánh mì kẹp bữa sáng, combo và súp trong ngày, và trả lời khi khách nói “Cho tôi lấy combo nhé.”"
  },
+ "hero": {
+  "character": "ben",
+  "scene": "cafe",
+  "hookEn": "Ben is hungry. Breakfast sandwich, combo, or soup?",
+  "hookVi": "Ben đang đói. Bánh mì kẹp sáng, phần combo hay súp?"
+ },
  "roles": {
   "you": {
    "en": "Barista",

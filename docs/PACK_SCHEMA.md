@@ -13,6 +13,7 @@ The lesson engine reads only these fields; it has no pack-specific code.
   "title": { "en": "Supermarket", "vi": "Siêu thị" },
   "canDo": { "en": "I can …", "vi": "Tôi có thể …" },
   "finishWell": { "roleplay": { "en": "…", "vi": "…" } },   // optional; replaces a "What went well" line on the finish screen (keys: roleplay, say, dialogue, shadow, phrases)
+  "hero": { "character": "priya", "scene": "store", "hookEn": "…", "hookVi": "…", "phrase": "s1" },   // optional header on the situation page: a characters.json id, scene (cafe, clinic, phone, school, store, bus, home), one-line story hook (hookVi required). phrase = "phrase of the day" replayed on the finish screen (default: first chunk). No hero = plain header
   "roles": {                           // who the learner is, who they talk to
     "you":   { "en": "Shopper", "vi": "Người mua" },
     "other": { "en": "Cashier", "vi": "Thu ngân" }

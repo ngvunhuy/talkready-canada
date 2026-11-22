@@ -12,6 +12,12 @@
   "en": "I can find food, answer the cashier's questions and pay.",
   "vi": "Tôi có thể tìm đồ, trả lời câu hỏi của thu ngân và thanh toán."
  },
+ "hero": {
+  "character": "priya",
+  "scene": "store",
+  "hookEn": "Where is the milk? Priya at the store can help.",
+  "hookVi": "Sữa ở đâu nhỉ? Priya ở siêu thị sẽ giúp bạn."
+ },
  "roles": {
   "you": {
    "en": "Shopper",

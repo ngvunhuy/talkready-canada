@@ -12,6 +12,12 @@
   "en": "I can ask for the size and the milk, and ask “Anything else?”",
   "vi": "Tôi có thể hỏi cỡ ly, loại sữa và hỏi “Còn gì nữa không?”"
  },
+ "hero": {
+  "character": "nora",
+  "scene": "cafe",
+  "hookEn": "Nora is in a hurry: a medium latte, but which milk?",
+  "hookVi": "Nora đang vội: một ly latte cỡ vừa, nhưng sữa loại nào?"
+ },
  "roles": {
   "you": {
    "en": "Barista",

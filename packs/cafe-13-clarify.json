@@ -12,6 +12,12 @@
   "en": "I can ask people to repeat or slow down, check how to spell a name, and use the menu to point.",
   "vi": "Tôi có thể nhờ khách nói lại hoặc nói chậm, hỏi cách đánh vần tên, và nhờ khách chỉ trên thực đơn."
  },
+ "hero": {
+  "character": "lucie",
+  "scene": "cafe",
+  "hookEn": "Lucie talks fast. It's okay to ask her again.",
+  "hookVi": "Lucie nói nhanh. Hỏi lại cô ấy cũng không sao cả."
+ },
  "roles": {
   "you": {
    "en": "Barista",

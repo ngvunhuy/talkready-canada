@@ -12,6 +12,12 @@
   "en": "I can greet regulars by name, chat about the weather and say “See you tomorrow!”",
   "vi": "Tôi có thể chào khách quen bằng tên, nói chuyện thời tiết và nói “Hẹn gặp lại ngày mai!”"
  },
+ "hero": {
+  "character": "gord",
+  "scene": "cafe",
+  "hookEn": "Gord comes in every morning. Today you greet him by name.",
+  "hookVi": "Sáng nào Gord cũng ghé. Hôm nay bạn chào ông ấy bằng tên."
+ },
  "roles": {
   "you": {
    "en": "Barista",

@@ -12,6 +12,12 @@
   "en": "I can answer “I have been waiting ten minutes”, check the order status and give an honest time.",
   "vi": "Tôi có thể trả lời khi khách nói “Tôi đã chờ mười phút rồi”, kiểm tra tình trạng đơn và nói thật thời gian chờ."
  },
+ "hero": {
+  "character": "ben",
+  "scene": "cafe",
+  "hookEn": "The line is long and Ben is waiting. Check his order.",
+  "hookVi": "Hàng dài và Ben đang chờ. Hãy kiểm tra đơn của anh ấy."
+ },
  "roles": {
   "you": {
    "en": "Barista",

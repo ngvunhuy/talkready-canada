@@ -12,6 +12,12 @@
   "en": "I can offer food, name muffins, croissants and sandwiches, and warm food up.",
   "vi": "Tôi có thể mời đồ ăn, gọi tên bánh muffin, bánh sừng bò, bánh mì kẹp và hâm nóng đồ ăn."
  },
+ "hero": {
+  "character": "ben",
+  "scene": "cafe",
+  "hookEn": "Ben's coffee is ready. Will he want a warm muffin too?",
+  "hookVi": "Cà phê của Ben đã xong. Anh ấy có muốn thêm bánh muffin nóng không?"
+ },
  "roles": {
   "you": {
    "en": "Barista",

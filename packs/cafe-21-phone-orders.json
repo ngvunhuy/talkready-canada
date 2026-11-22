@@ -12,6 +12,12 @@
   "en": "I can answer the café phone, take a pickup order, repeat it back, and get the name, its spelling and the pickup time.",
   "vi": "Tôi có thể nghe điện thoại của quán, nhận đơn đến lấy, nhắc lại đơn, và hỏi tên, cách đánh vần tên và giờ đến lấy."
  },
+ "hero": {
+  "character": "raj",
+  "scene": "phone",
+  "hookEn": "The café phone rings. Raj wants to order for pickup.",
+  "hookVi": "Điện thoại của quán reo. Raj muốn đặt món rồi đến lấy."
+ },
  "roles": {
   "you": {
    "en": "Barista",

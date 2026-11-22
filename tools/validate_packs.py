@@ -146,6 +146,45 @@ for pid in idx["packs"]:
         if pid != "cafe-13a-first-week": need(len(rps) >= 2, pid, "needs a second role-play variant (R-06)")
 print(f"off-script: {os_turns} turns in {os_packs} packs, {variants} role-play variants")
 
+# Hero headers (W-B): optional; when present, a known character + scene and a bilingual hook (hookVi required).
+CAST = set(json.loads((ROOT / "characters.json").read_text())["characters"])
+SCENES = {"cafe", "clinic", "phone", "school", "store", "bus", "home"}
+heroes = 0
+for pid in idx["packs"]:
+    f = ROOT / f"{pid}.json"
+    if not f.exists(): continue
+    p = json.loads(f.read_text()); h = p.get("hero")
+    if h is None: continue
+    heroes += 1
+    need(isinstance(h, dict), pid, "hero must be an object")
+    if not isinstance(h, dict): continue
+    need(h.get("hookVi"), pid, "hero.hookVi is required when hero is present")
+    need(h.get("hookEn"), pid, "hero.hookEn missing")
+    need(h.get("character") in CAST, pid, f"hero.character {h.get('character')!r} is not in characters.json")
+    need(h.get("scene") in SCENES, pid, f"hero.scene must be one of {sorted(SCENES)}")
+    if "phrase" in h: need(str(h["phrase"]) in {str(x["id"]) for x in p["phrases"]}, pid, "hero.phrase must be a phrase id")
+print(f"heroes: {heroes} packs")
+
+# Home greetings (W-A): every state x time slot bilingual; milestones 7/14/30; comeback never counts days.
+gr = json.loads((ROOT / "greetings.json").read_text())
+need(bil(gr.get("nameFallback")), "greetings", "nameFallback needs en + vi")
+for st in ("first", "daily", "comeback"):
+    for slot in ("morning", "day", "evening"):
+        lines = (gr.get(st) or {}).get(slot) or []
+        need(lines and all(bil(x) for x in lines), "greetings", f"{st}.{slot} needs bilingual lines")
+        if st == "comeback": need(not any(re.search(r"\d", x["en"] + x["vi"]) for x in lines), "greetings", f"comeback.{slot}: no numbers")
+for k in ("7", "14", "30"): need(bil((gr.get("milestones") or {}).get(k)), "greetings", f"milestone {k} needs en + vi")
+
+# General SOS card (Home SOS): bilingual sections; references point at real phrases.
+sc = json.loads((ROOT / "sos-card.json").read_text())
+need(bil(sc.get("title")), "sos-card", "title needs en + vi")
+for s in sc.get("sections", []):
+    need(bil(s.get("label")) and s.get("phrases"), "sos-card", f"section {s.get('id')} needs label + phrases")
+    for r in s.get("phrases", []):
+        pf = ROOT / f"{r.get('pack')}.json"
+        need(r.get("pack") in idx["packs"] and pf.exists() and str(r.get("phrase")) in {str(x["id"]) for x in json.loads(pf.read_text())["phrases"]}, "sos-card", f"bad reference {r}")
+print(f"sos-card: {len(sc.get('sections', []))} sections")
+
 hook = idx.get("hook", {})
 need(hook.get("pack") in idx["packs"], "index", "hook.pack must be a listed pack")
 if errors:

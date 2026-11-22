@@ -12,6 +12,12 @@
   "en": "I can serve a customer who stays: give a tray and a table number, and bring the order.",
   "vi": "Tôi có thể phục vụ khách ngồi lại: đưa khay, số bàn và mang đồ ra bàn."
  },
+ "hero": {
+  "character": "dana",
+  "scene": "cafe",
+  "hookEn": "Dana wants to stay and relax. Find her a table.",
+  "hookVi": "Dana muốn ngồi lại thư giãn. Hãy tìm bàn cho cô ấy."
+ },
  "roles": {
   "you": {
    "en": "Barista",

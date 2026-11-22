@@ -12,6 +12,12 @@
   "en": "I can offer oat, soy and almond milk, answer “We have a nut allergy” with care, and call the manager instead of guessing.",
   "vi": "Tôi có thể mời sữa yến mạch, đậu nành, hạnh nhân, trả lời cẩn thận khi khách nói “Chúng tôi bị dị ứng hạt”, và gọi quản lý thay vì đoán."
  },
+ "hero": {
+  "character": "nora",
+  "scene": "cafe",
+  "hookEn": "Nora has a nut allergy. Help her stay safe.",
+  "hookVi": "Nora bị dị ứng hạt. Hãy giúp cô ấy được an toàn."
+ },
  "roles": {
   "you": {
    "en": "Barista",
