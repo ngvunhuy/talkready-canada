@@ -22,6 +22,9 @@ for pid in idx["packs"]:
     need(p.get("id") == pid, pid, "id must match file name")
     for k in ("title", "canDo"):
         need(isinstance(p.get(k), dict) and p[k].get("en") and p[k].get("vi"), pid, f"{k} needs en + vi")
+    for k, w in (p.get("finishWell") or {}).items():
+        need(k in ("roleplay", "say", "dialogue", "shadow", "phrases"), pid, f"finishWell: unknown key {k}")
+        need(isinstance(w, dict) and w.get("en") and w.get("vi"), pid, f"finishWell.{k} needs en + vi")
     pmap = {str(x["id"]): x for x in p.get("phrases", [])}
     need(pmap, pid, "no phrases")
     for x in p.get("phrases", []): need(x.get("en") and x.get("vi"), pid, f"phrase {x.get('id')} needs en + vi")

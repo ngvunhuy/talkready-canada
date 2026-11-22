@@ -12,6 +12,7 @@ The lesson engine reads only these fields; it has no pack-specific code.
   "icon": "🛒",
   "title": { "en": "Supermarket", "vi": "Siêu thị" },
   "canDo": { "en": "I can …", "vi": "Tôi có thể …" },
+  "finishWell": { "roleplay": { "en": "…", "vi": "…" } },   // optional; replaces a "What went well" line on the finish screen (keys: roleplay, say, dialogue, shadow, phrases)
   "roles": {                           // who the learner is, who they talk to
     "you":   { "en": "Shopper", "vi": "Người mua" },
     "other": { "en": "Cashier", "vi": "Thu ngân" }
