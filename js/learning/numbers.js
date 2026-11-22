@@ -47,6 +47,8 @@ export function written(cat, v, d = data) {
     case "qty": return v.n + " " + qtyNoun(v, d).en;
   }
 }
+// The written value as a Vietnamese learner reads it (quantities name the item in Vietnamese; other kinds are digits).
+export const writtenVi = (cat, v, d = data) => (cat === "qty" ? v.n + " " + qtyNoun(v, d).vi : written(cat, v, d));
 function qtyNoun(v, d) {
   const it = d.categories.qty.items[v.item];
   const size = it.sized && v.size != null ? d.categories.qty.sizes[v.size] : null;
