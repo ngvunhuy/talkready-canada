@@ -12,6 +12,12 @@
   "en": "I can tell customers when we open and close, give last call, and say “Have a good night!”",
   "vi": "Tôi có thể nói cho khách biết giờ mở và đóng cửa, báo gọi món lần cuối và nói “Chúc buổi tối vui vẻ!”"
  },
+ "hero": {
+  "character": "nora",
+  "scene": "cafe",
+  "hookEn": "Ten minutes to closing. Nora wants one last coffee.",
+  "hookVi": "Còn mười phút nữa là đóng cửa. Nora muốn một ly cà phê cuối."
+ },
  "roles": {
   "you": {
    "en": "Barista",

@@ -12,6 +12,12 @@
   "en": "I can handle a polite complaint about a drink that is too sweet, not hot enough or the wrong size, and offer to fix it.",
   "vi": "Tôi có thể xử lý lời phàn nàn lịch sự về đồ uống quá ngọt, chưa đủ nóng hoặc sai cỡ, và đề nghị sửa lại."
  },
+ "hero": {
+  "character": "dana",
+  "scene": "cafe",
+  "hookEn": "Dana says her drink is too sweet. Make it right.",
+  "hookVi": "Dana nói đồ uống ngọt quá. Hãy làm lại cho đúng ý."
+ },
  "roles": {
   "you": {
    "en": "Barista",

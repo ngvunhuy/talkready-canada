@@ -12,6 +12,12 @@
   "en": "I can take custom drink orders: extra shot, half-sweet, less ice, decaf, extra hot, and ask “For here in a mug?”",
   "vi": "Tôi có thể nhận đơn đồ uống theo yêu cầu: thêm shot, ngọt một nửa, ít đá, không caffeine, thật nóng, và hỏi “Uống tại đây bằng cốc sứ phải không ạ?”"
  },
+ "hero": {
+  "character": "chloe",
+  "scene": "cafe",
+  "hookEn": "Chloe likes her drink just right: extra shot, less ice.",
+  "hookVi": "Chloe thích đồ uống thật đúng ý: thêm một shot, ít đá."
+ },
  "roles": {
   "you": {
    "en": "Barista",

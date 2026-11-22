@@ -13,6 +13,12 @@
   "en": "I can register my child at school, tell the school she is absent, and talk to her teacher.",
   "vi": "Tôi có thể đăng ký cho con đi học, báo trường khi con nghỉ học và nói chuyện với giáo viên của con."
  },
+ "hero": {
+  "character": "teacher",
+  "scene": "school",
+  "hookEn": "Your child starts school. Meet the teacher, Chloé.",
+  "hookVi": "Con bạn bắt đầu đi học. Hãy gặp cô giáo Chloé."
+ },
  "finishWell": {
   "roleplay": {
    "en": "You registered your child at the school office",

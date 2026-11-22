@@ -12,6 +12,12 @@
   "en": "I can sell tea, hot chocolate and iced drinks, and ask “With honey or sugar?”",
   "vi": "Tôi có thể bán trà, sô-cô-la nóng và đồ uống đá, và hỏi “Có mật ong hay đường không?”"
  },
+ "hero": {
+  "character": "chloe",
+  "scene": "cafe",
+  "hookEn": "Chloe doesn't want coffee today. Help her pick a tea.",
+  "hookVi": "Hôm nay Chloe không uống cà phê. Hãy giúp cô ấy chọn trà."
+ },
  "roles": {
   "you": {
    "en": "Barista",

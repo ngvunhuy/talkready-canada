@@ -12,6 +12,12 @@
   "en": "I can order a meal at a counter, change it, and fix a delivery problem.",
   "vi": "Tôi có thể gọi món ở quầy, đổi yêu cầu và báo lỗi đơn giao hàng."
  },
+ "hero": {
+  "character": "leo",
+  "scene": "store",
+  "hookEn": "Lunch time! Order your meal just the way you like it.",
+  "hookVi": "Đến giờ ăn trưa! Hãy gọi món đúng như bạn thích."
+ },
  "roles": {
   "you": {
    "en": "Customer",

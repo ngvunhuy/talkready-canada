@@ -12,6 +12,12 @@
   "en": "I can greet my team, ask “Can you cover the register?” and give a short handover at the end of my shift.",
   "vi": "Tôi có thể chào cả nhóm, hỏi “Bạn trông quầy thu ngân giúp tôi được không?” và bàn giao ngắn gọn khi hết ca."
  },
+ "hero": {
+  "character": "baohoa",
+  "scene": "cafe",
+  "hookEn": "A new shift starts. Say hi to the team and share the jobs.",
+  "hookVi": "Ca mới bắt đầu. Chào cả nhóm và cùng chia việc."
+ },
  "roles": {
   "you": {
    "en": "Barista",

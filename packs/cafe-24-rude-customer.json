@@ -12,6 +12,12 @@
   "en": "I can stay calm with a rude or impatient customer, say sorry, say what I will do and when, and call my manager, Jake, early.",
   "vi": "Tôi có thể giữ bình tĩnh với khách thô lỗ hoặc thiếu kiên nhẫn, xin lỗi, nói rõ tôi sẽ làm gì và khi nào xong, và gọi quản lý, anh Jake, sớm."
  },
+ "hero": {
+  "character": "raj",
+  "scene": "cafe",
+  "hookEn": "Raj is rushed and grumpy today. Stay calm, you can do this.",
+  "hookVi": "Hôm nay Raj vội và khó chịu. Cứ bình tĩnh, bạn làm được."
+ },
  "roles": {
   "you": {
    "en": "Barista",

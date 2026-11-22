@@ -12,6 +12,12 @@
   "en": "I can ask a coworker to show me how, check where things go and what to do next, and ask about clocking in and my break.",
   "vi": "Tôi có thể nhờ đồng nghiệp chỉ cách làm, hỏi đồ để ở đâu và làm gì tiếp theo, và hỏi về chấm công và giờ nghỉ giải lao."
  },
+ "hero": {
+  "character": "baohoa",
+  "scene": "cafe",
+  "hookEn": "Your first week at work. Mai Anh will show you how.",
+  "hookVi": "Tuần đầu đi làm. Chị Mai Anh sẽ chỉ cho bạn."
+ },
  "finishWell": {
   "roleplay": {
    "en": "You finished a real role-play.",

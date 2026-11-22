@@ -12,6 +12,12 @@
   "en": "I can answer questions about the washroom, the Wi-Fi password and the door code.",
   "vi": "Tôi có thể trả lời câu hỏi về nhà vệ sinh, mật khẩu Wi-Fi và mã cửa."
  },
+ "hero": {
+  "character": "raj",
+  "scene": "cafe",
+  "hookEn": "Raj needs the washroom and the Wi-Fi, fast.",
+  "hookVi": "Raj cần nhà vệ sinh và Wi-Fi, gấp lắm."
+ },
  "roles": {
   "you": {
    "en": "Barista",

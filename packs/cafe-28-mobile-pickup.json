@@ -12,6 +12,12 @@
   "en": "I can hand over a mobile order: check the name and the order code, and say “Your mobile order is ready, Alex.”",
   "vi": "Tôi có thể giao đơn đặt qua ứng dụng: kiểm tra tên và mã đơn, và nói “Đơn đặt qua ứng dụng của bạn xong rồi, Alex.”"
  },
+ "hero": {
+  "character": "alex",
+  "scene": "cafe",
+  "hookEn": "Alex ordered on the app. Find the order on the shelf.",
+  "hookVi": "Alex đặt món qua ứng dụng. Hãy tìm đơn trên kệ."
+ },
  "roles": {
   "you": {
    "en": "Barista",

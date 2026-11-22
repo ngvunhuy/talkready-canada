@@ -12,6 +12,12 @@
   "en": "I can suggest a drink, describe it as sweet, bitter or creamy, offer one extra item politely, and say “Our most popular is…”",
   "vi": "Tôi có thể gợi ý đồ uống, mô tả vị ngọt, đắng hay béo, lịch sự mời thêm một món, và nói “Món được ưa chuộng nhất của chúng tôi là…”"
  },
+ "hero": {
+  "character": "lucie",
+  "scene": "cafe",
+  "hookEn": "Lucie can't decide. What will you recommend?",
+  "hookVi": "Lucie chưa biết chọn gì. Bạn sẽ gợi ý món nào?"
+ },
  "roles": {
   "you": {
    "en": "Barista",

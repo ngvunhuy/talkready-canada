@@ -12,6 +12,12 @@
   "en": "I can greet customers, take a coffee order, take payment and hand over the drink.",
   "vi": "Tôi có thể chào khách, nhận order cà phê, tính tiền và giao đồ uống."
  },
+ "hero": {
+  "character": "ben",
+  "scene": "cafe",
+  "hookEn": "Your first customer walks in. Ben wants a coffee, and you've got this.",
+  "hookVi": "Vị khách đầu tiên bước vào. Ben muốn một ly cà phê, và bạn làm được!"
+ },
  "roles": {
   "you": {
    "en": "Barista",

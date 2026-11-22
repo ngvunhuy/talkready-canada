@@ -12,6 +12,12 @@
   "en": "I can check in at a clinic and say what is wrong and since when.",
   "vi": "Tôi có thể đăng ký ở phòng khám và nói mình bị gì, từ khi nào."
  },
+ "hero": {
+  "character": "drwong",
+  "scene": "clinic",
+  "hookEn": "You don't feel well. Dr. Wong will listen.",
+  "hookVi": "Bạn thấy không khỏe. Bác sĩ Wong sẽ lắng nghe bạn."
+ },
  "roles": {
   "you": {
    "en": "Patient",

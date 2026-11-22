@@ -12,6 +12,12 @@
   "en": "I can ask if a bus goes my way, pay, and ask where to get off.",
   "vi": "Tôi có thể hỏi xe buýt có đi đúng đường không, trả tiền và hỏi chỗ xuống."
  },
+ "hero": {
+  "character": "marc",
+  "scene": "bus",
+  "hookEn": "Your bus is here. Make sure it goes your way.",
+  "hookVi": "Xe buýt đến rồi. Hãy hỏi xem xe có đi đúng đường không."
+ },
  "roles": {
   "you": {
    "en": "Rider",

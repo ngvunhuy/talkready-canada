@@ -12,6 +12,12 @@
   "en": "I can take cash, name Canadian coins and bills, and give change.",
   "vi": "Tôi có thể nhận tiền mặt, gọi tên tiền xu và tiền giấy Canada, và thối tiền."
  },
+ "hero": {
+  "character": "omar",
+  "scene": "cafe",
+  "hookEn": "Omar pays with a ten-dollar bill. Count his change with care.",
+  "hookVi": "Omar trả bằng tờ mười đô. Hãy đếm tiền thối thật cẩn thận."
+ },
  "roles": {
   "you": {
    "en": "Barista",

@@ -12,6 +12,12 @@
   "en": "I can fix a wrong drink or a missing item, apologize properly and say “I am so sorry about that. Let me remake it right away.”",
   "vi": "Tôi có thể sửa lỗi khi làm sai đồ uống hoặc thiếu món, xin lỗi đúng cách và nói “Tôi thật sự xin lỗi về việc đó. Để tôi làm lại ngay.”"
  },
+ "hero": {
+  "character": "dana",
+  "scene": "cafe",
+  "hookEn": "Dana got the wrong drink. You can fix it.",
+  "hookVi": "Dana nhận nhầm đồ uống. Bạn sửa được mà."
+ },
  "roles": {
   "you": {
    "en": "Barista",

@@ -12,6 +12,12 @@
   "en": "I can tell my landlord about a problem and ask when it will be fixed.",
   "vi": "Tôi có thể báo chủ nhà về sự cố và hỏi khi nào sửa."
  },
+ "hero": {
+  "character": "tremblay",
+  "scene": "home",
+  "hookEn": "It's cold and the heat is off. Tell Mr. Tremblay.",
+  "hookVi": "Trời lạnh mà máy sưởi không chạy. Hãy báo cho ông Tremblay."
+ },
  "roles": {
   "you": {
    "en": "Tenant",

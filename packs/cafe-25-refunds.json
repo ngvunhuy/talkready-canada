@@ -12,6 +12,12 @@
   "en": "I can say what I can offer, explain what needs the manager, and say “Let me get my manager for you.”",
   "vi": "Tôi có thể nói điều tôi có thể đề nghị, giải thích việc gì cần quản lý, và nói “Để tôi gọi quản lý giúp bạn.”"
  },
+ "hero": {
+  "character": "dana",
+  "scene": "cafe",
+  "hookEn": "Dana wants her money back. Offer what you can.",
+  "hookVi": "Dana muốn lấy lại tiền. Hãy đề nghị điều bạn có thể làm."
+ },
  "roles": {
   "you": {
    "en": "Barista",
