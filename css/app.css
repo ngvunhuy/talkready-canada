@@ -269,6 +269,10 @@ body.in-lesson .view { padding-top: 0; }
 .simple-review .btn.big { min-height: 88px; font-size: 1.3rem; margin: 14px 0; border-radius: var(--r-lg); }
 .simple-review .btn.big .vi { font-size: .86rem; }
 .simple-review .rv-numbers { margin-top: 18px; font-size: .95rem; }
+.simple-pack .btn.big { min-height: 80px; font-size: 1.25rem; margin: 12px 0; border-radius: var(--r-lg); }
+.simple-pack .btn.big .vi { font-size: .86rem; }
+.s-more { margin-top: 18px; } .s-more > summary { min-height: var(--tap, 56px); display: flex; align-items: center; gap: 6px; font-weight: 700; cursor: pointer; }
+.s-more > .pack-list { margin: 8px 0 12px; }
 .s-achieve p { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 1.05rem; margin: 6px 0; } .s-achieve b { font-size: 1.3rem; } .s-achieve .vi { display: inline; }
 .btn.sos { background: var(--primary-soft); border-color: color-mix(in srgb, var(--primary) 45%, transparent); color: var(--primary); box-shadow: 0 2px 0 color-mix(in srgb, var(--primary) 30%, transparent), var(--sh-1); }
 .btn.sos .vi { color: var(--ink-2); }
