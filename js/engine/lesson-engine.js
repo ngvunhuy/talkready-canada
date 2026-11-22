@@ -126,7 +126,7 @@ export function runLesson(root, pack, opts = {}) {
           (isGuest() ? "" : '<p class="muted center" id="lesson-review-line">' + bi("New phrases were added to your review.", "Cụm từ mới đã được thêm vào phần ôn tập.") + "</p>") +
           missionCardHTML(pack, missionFor(pack, lastRp))
         : "") +
-      button({ en: "Done", vi: "Xong", kind: "primary", id: "lesson-done" }) + "</div>";
+      button({ en: "Back to Home", vi: "Về trang chính", kind: "primary", id: "lesson-done" }) + "</div>";
     wireMissions(body, pack);
     body.querySelector("#lesson-done").onclick = () => { teardown(); opts.onExit && opts.onExit(); };
   }
