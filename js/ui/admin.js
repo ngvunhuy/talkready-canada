@@ -195,7 +195,12 @@ async function renderConfig(root, go, pid) {
       h("Text size", "Cỡ chữ") +
       seg("ui_font_size", FONT_OPTS, config.getGlobal("ui_font_size")) +
       h("App language", "Ngôn ngữ ứng dụng") +
-      seg("ui_language", [["en", "EN first", "Tiếng Anh trước"], ["vi", "VI first", "Tiếng Việt trước"]], cfg("ui_language"));
+      seg("ui_language", [["en", "EN first", "Tiếng Anh trước"], ["vi", "VI first", "Tiếng Việt trước"]], cfg("ui_language")) +
+      h("Simple mode", "Chế độ đơn giản") +
+      '<label class="toggle"><input type="checkbox" id="ad-sguest" data-gflag="simple_picker_guest"' + (cfg("simple_picker_guest") ? " checked" : "") + "><span>" +
+        bi("Show Guest on the Simple profile picker", "Hiện Khách ở màn chọn hồ sơ đơn giản") + "</span></label>" +
+      note("The picker is simple while any profile uses Simple mode. Guest progress is not kept, so Guest is hidden there unless you turn this on.",
+        "Màn chọn hồ sơ ở dạng đơn giản khi có hồ sơ dùng Chế độ đơn giản. Tiến độ của Khách không được giữ, nên Khách bị ẩn ở đó trừ khi bạn bật mục này.");
   } else {
     const ovr = k => config.getOverride(prof.id, k);
     const capDef = optLabel(CAP_OPTS, config.getGlobal("roleplay_cap")), viDef = optLabel(VI_OPTS, config.getGlobal("vi_support"));
@@ -237,6 +242,7 @@ async function renderConfig(root, go, pid) {
     rerender();
   });
   root.querySelectorAll("[data-flag]").forEach(i => i.onchange = () => config.setGlobal(i.dataset.flag, i.checked));
+  root.querySelectorAll("[data-gflag]").forEach(i => i.onchange = () => config.setGlobal(i.dataset.gflag, i.checked || undefined)); // off = key removed
   root.querySelectorAll("[data-pflag]").forEach(i => i.onchange = () => { config.setProfile(prof.id, i.dataset.pflag, i.checked || undefined); rerender(); });
   root.querySelectorAll("input[data-pack]").forEach(i => i.onchange = () => config.setPackHidden(i.dataset.pack, !i.checked));
   root.querySelectorAll("[data-ovr] .seg-opt").forEach(b => b.onclick = () => {

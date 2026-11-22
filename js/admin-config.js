@@ -2,7 +2,7 @@
 // The engine and screens read it only through cfg(); admin controls write it only through setGlobal()/setProfile().
 // Keys are flat snake_case with typed values and defaults in code, so they can map 1:1 onto a server remote-config.
 // Stored inside talkready.v2 (so backups include it); per-profile overrides only where a key allows it.
-import { adminConfigData, writeAdminConfig, activeProfile, profileState, setProfileGoal } from "./storage.js";
+import { adminConfigData, writeAdminConfig, activeProfile, profileState, setProfileGoal, profiles } from "./storage.js";
 
 export const CONFIG_VERSION = 1;
 
@@ -24,6 +24,7 @@ export const KEYS = {
   // Simple mode: a presentation filter (fewer tabs, VI-first tab labels, no landing page, Large text by default).
   // Never touches learning data; turning it off removes the key, so the config is exactly as before.
   simple_mode:                { type: "boolean", def: false, scope: "profile" },
+  simple_picker_guest:        { type: "boolean", def: false, scope: "global" }, // show Guest on the Simple picker
 };
 
 function valid(key, v) {
@@ -70,11 +71,14 @@ export function cfg(key, profileId = activeId()) {
 }
 
 export const isSimple = (profileId = activeId()) => cfg("simple_mode", profileId) === true;
+// The profile picker is device-wide: it is Simple while any saved profile is in Simple mode.
+export const simplePicker = () => profiles().some(p => isSimple(p.id));
 
+// value === undefined removes the device value (back to the code default).
 export function setGlobal(key, value) {
-  if (!KEYS[key] || KEYS[key].scope === "profile" || !valid(key, value)) throw new Error("Bad config value for " + key);
+  if (!KEYS[key] || KEYS[key].scope === "profile" || (value !== undefined && !valid(key, value))) throw new Error("Bad config value for " + key);
   const next = copy(data());
-  next.values[key] = value;
+  if (value === undefined) delete next.values[key]; else next.values[key] = value;
   commit(next);
 }
 
