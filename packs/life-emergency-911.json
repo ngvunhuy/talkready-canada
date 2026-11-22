@@ -1,0 +1,496 @@
+{
+ "schemaVersion": 1,
+ "id": "life-emergency-911",
+ "version": 1,
+ "status": "complete",
+ "level": "a0a1",
+ "icon": "🚑",
+ "title": {
+  "en": "Emergency & 911",
+  "vi": "Khẩn cấp & 911"
+ },
+ "canDo": {
+  "en": "I can call 911, give my address, say what is wrong, and stay calm on the line.",
+  "vi": "Tôi có thể gọi 911, nói địa chỉ, nói chuyện gì xảy ra và bình tĩnh giữ máy."
+ },
+ "finishWell": {
+  "roleplay": {
+   "en": "You practised a calm 911 call",
+   "vi": "Bạn đã luyện một cuộc gọi 911 bình tĩnh"
+  },
+  "dialogue": {
+   "en": "You understood a real clinic front-desk conversation",
+   "vi": "Bạn đã nghe hiểu một đoạn hội thoại thật ở quầy phòng khám"
+  }
+ },
+ "roles": {
+  "you": {
+   "en": "Parent",
+   "vi": "Phụ huynh"
+  },
+  "other": {
+   "en": "911 operator / nurse",
+   "vi": "Tổng đài viên 911 / y tá"
+  }
+ },
+ "sections": [
+  {
+   "id": "call",
+   "en": "Calling 911",
+   "vi": "Gọi 911"
+  },
+  {
+   "id": "home",
+   "en": "At home",
+   "vi": "Ở nhà"
+  },
+  {
+   "id": "clinic",
+   "en": "Clinic & ER front desk",
+   "vi": "Quầy phòng khám & cấp cứu"
+  }
+ ],
+ "phrases": [
+  {
+   "id": "e1",
+   "section": "call",
+   "en": "I need help.",
+   "vi": "Tôi cần giúp đỡ.",
+   "keywords": [
+    "need",
+    "help"
+   ]
+  },
+  {
+   "id": "e2",
+   "section": "call",
+   "en": "I need an ambulance.",
+   "vi": "Tôi cần xe cứu thương.",
+   "keywords": [
+    "ambulance"
+   ]
+  },
+  {
+   "id": "e3",
+   "section": "call",
+   "en": "My address is 45 Elm Street.",
+   "vi": "Địa chỉ của tôi là số 45 đường Elm. (Hãy nói địa chỉ thật của bạn.)",
+   "keywords": [
+    "address"
+   ]
+  },
+  {
+   "id": "e4",
+   "section": "call",
+   "en": "My child is sick.",
+   "vi": "Con tôi bị ốm.",
+   "keywords": [
+    "child",
+    "sick"
+   ]
+  },
+  {
+   "id": "e5",
+   "section": "call",
+   "en": "My child is hurt.",
+   "vi": "Con tôi bị thương.",
+   "keywords": [
+    "child",
+    "hurt"
+   ]
+  },
+  {
+   "id": "e6",
+   "section": "call",
+   "en": "There is a fire.",
+   "vi": "Có cháy.",
+   "keywords": [
+    "fire"
+   ]
+  },
+  {
+   "id": "e7",
+   "section": "call",
+   "en": "Someone is breaking in.",
+   "vi": "Có người đang đột nhập vào nhà.",
+   "keywords": [
+    "someone",
+    "breaking"
+   ]
+  },
+  {
+   "id": "e8",
+   "section": "call",
+   "en": "I don't speak English well. Please speak slowly.",
+   "vi": "Tôi nói tiếng Anh không giỏi. Làm ơn nói chậm.",
+   "keywords": [
+    "english",
+    "slowly"
+   ]
+  },
+  {
+   "id": "e9",
+   "section": "call",
+   "en": "Okay, I will stay on the line.",
+   "vi": "Vâng, tôi sẽ giữ máy.",
+   "keywords": [
+    "stay",
+    "line"
+   ]
+  },
+  {
+   "id": "e10",
+   "section": "call",
+   "en": "She is six years old.",
+   "vi": "Cháu sáu tuổi.",
+   "keywords": [
+    [
+     "six",
+     "6"
+    ],
+    [
+     "years",
+     "year"
+    ]
+   ]
+  },
+  {
+   "id": "e11",
+   "section": "call",
+   "en": "Yes, she is breathing.",
+   "vi": "Có, cháu đang thở.",
+   "keywords": [
+    "breathing"
+   ]
+  },
+  {
+   "id": "e12",
+   "section": "call",
+   "en": "Please repeat that.",
+   "vi": "Làm ơn nhắc lại.",
+   "keywords": [
+    "repeat"
+   ]
+  },
+  {
+   "id": "e13",
+   "section": "home",
+   "en": "The smoke alarm is beeping.",
+   "vi": "Chuông báo khói đang kêu.",
+   "keywords": [
+    "smoke",
+    "alarm"
+   ]
+  },
+  {
+   "id": "e14",
+   "section": "home",
+   "en": "I smell gas.",
+   "vi": "Tôi ngửi thấy mùi gas.",
+   "keywords": [
+    "smell",
+    "gas"
+   ]
+  },
+  {
+   "id": "e15",
+   "section": "home",
+   "en": "We are all outside now.",
+   "vi": "Bây giờ tất cả chúng tôi đã ra ngoài.",
+   "keywords": [
+    "outside"
+   ]
+  },
+  {
+   "id": "e16",
+   "section": "home",
+   "en": "I will call the building manager.",
+   "vi": "Tôi sẽ gọi quản lý tòa nhà.",
+   "keywords": [
+    "building",
+    "manager"
+   ]
+  },
+  {
+   "id": "e17",
+   "section": "clinic",
+   "en": "My daughter has a fever.",
+   "vi": "Con gái tôi bị sốt.",
+   "keywords": [
+    "daughter",
+    "fever"
+   ]
+  },
+  {
+   "id": "e18",
+   "section": "clinic",
+   "en": "She fell and hit her head.",
+   "vi": "Cháu bị ngã và đập đầu.",
+   "keywords": [
+    "fell",
+    "head"
+   ]
+  },
+  {
+   "id": "e19",
+   "section": "clinic",
+   "en": "He is allergic to peanuts.",
+   "vi": "Cậu bé bị dị ứng đậu phộng.",
+   "keywords": [
+    "allergic",
+    "peanuts"
+   ]
+  },
+  {
+   "id": "e20",
+   "section": "clinic",
+   "en": "Here is her health card.",
+   "vi": "Đây là thẻ bảo hiểm y tế của cháu.",
+   "keywords": [
+    "health",
+    "card"
+   ]
+  },
+  {
+   "id": "e21",
+   "section": "clinic",
+   "en": "No, she has no allergies.",
+   "vi": "Không, cháu không bị dị ứng gì.",
+   "keywords": [
+    "allergies"
+   ]
+  },
+  {
+   "id": "e22",
+   "section": "clinic",
+   "en": "Thank you very much.",
+   "vi": "Cảm ơn rất nhiều.",
+   "keywords": [
+    "thank"
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "en": "In Canada, call 911 for police, fire or an ambulance. The call is free.",
+   "vi": "Ở Canada, gọi 911 khi cần cảnh sát, cứu hỏa hoặc xe cứu thương. Cuộc gọi miễn phí."
+  },
+  {
+   "en": "Learn your own address in English by heart. Say it early in the call.",
+   "vi": "Hãy thuộc lòng địa chỉ nhà bằng tiếng Anh. Nói địa chỉ sớm trong cuộc gọi."
+  },
+  {
+   "en": "Stay on the line. Do not hang up until the operator says so.",
+   "vi": "Giữ máy. Đừng cúp máy cho đến khi tổng đài viên bảo."
+  },
+  {
+   "en": "If you smell gas or see fire: get everyone outside first, then call 911.",
+   "vi": "Nếu ngửi thấy mùi gas hoặc thấy cháy: đưa mọi người ra ngoài trước, rồi gọi 911."
+  },
+  {
+   "en": "Smoke alarm chirps but there is no smoke? The battery may be low. Call the building manager.",
+   "vi": "Chuông báo khói kêu tít tít nhưng không có khói? Có thể pin yếu. Hãy gọi quản lý tòa nhà."
+  },
+  {
+   "en": "Bring your child's health card to the clinic or emergency room.",
+   "vi": "Mang thẻ bảo hiểm y tế của con khi đến phòng khám hoặc phòng cấp cứu."
+  }
+ ],
+ "dialogue": {
+  "title": {
+   "en": "At the emergency room front desk",
+   "vi": "Ở quầy tiếp nhận phòng cấp cứu"
+  },
+  "character": "nurse",
+  "lines": [
+   {
+    "speaker": "other",
+    "en": "Hi. How can I help you?",
+    "vi": "Chào anh/chị. Tôi giúp gì được?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "e17"
+   },
+   {
+    "speaker": "other",
+    "en": "I'm sorry. Is there anything else?",
+    "vi": "Tôi rất tiếc. Còn gì nữa không?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "e18"
+   },
+   {
+    "speaker": "other",
+    "en": "Okay. Can I see her health card?",
+    "vi": "Được. Cho tôi xem thẻ bảo hiểm y tế của cháu?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "e20"
+   },
+   {
+    "speaker": "other",
+    "en": "Thank you. Does she have any allergies?",
+    "vi": "Cảm ơn. Cháu có bị dị ứng gì không?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "e21"
+   },
+   {
+    "speaker": "other",
+    "en": "Okay. Please take a seat. The doctor will see her soon.",
+    "vi": "Được. Mời ngồi. Bác sĩ sẽ khám cho cháu sớm."
+   },
+   {
+    "speaker": "you",
+    "phrase": "e8"
+   },
+   {
+    "speaker": "other",
+    "en": "Of course. Please sit here. The doctor will come soon.",
+    "vi": "Tất nhiên. Mời ngồi đây. Bác sĩ sẽ đến sớm."
+   },
+   {
+    "speaker": "you",
+    "phrase": "e22"
+   }
+  ]
+ },
+ "chunks": [
+  "e1",
+  "e3",
+  "e4",
+  "e8",
+  "e2"
+ ],
+ "roleplays": [
+  {
+   "id": "call-911",
+   "icon": "📞",
+   "title": {
+    "en": "A 911 call",
+    "vi": "Cuộc gọi 911"
+   },
+   "goal": {
+    "en": "Ask for an ambulance, give your address, and say your child is hurt.",
+    "vi": "Xin xe cứu thương, nói địa chỉ và nói con bạn bị thương."
+   },
+   "character": "operator",
+   "mood": "listening",
+   "turns": [
+    {
+     "other": {
+      "en": "911. What is your emergency?",
+      "vi": "911. Trường hợp khẩn cấp của bạn là gì?"
+     },
+     "you": [
+      "e1"
+     ],
+     "hint": {
+      "vi": "Nói bạn cần giúp đỡ"
+     }
+    },
+    {
+     "other": {
+      "en": "Okay. I am here to help. Police, fire, or ambulance?",
+      "vi": "Được. Tôi ở đây để giúp. Cảnh sát, cứu hỏa hay xe cứu thương?"
+     },
+     "you": [
+      "e2"
+     ],
+     "hint": {
+      "vi": "Xin xe cứu thương"
+     }
+    },
+    {
+     "other": {
+      "en": "What is your address?",
+      "vi": "Địa chỉ của bạn là gì?"
+     },
+     "you": [
+      "e3"
+     ],
+     "hint": {
+      "vi": "Nói địa chỉ nhà bạn"
+     }
+    },
+    {
+     "other": {
+      "en": "Thank you. Tell me what happened.",
+      "vi": "Cảm ơn. Hãy kể cho tôi chuyện gì đã xảy ra."
+     },
+     "you": [
+      "e8"
+     ],
+     "hint": {
+      "vi": "Nói bạn nói tiếng Anh chưa giỏi, xin nói chậm"
+     }
+    },
+    {
+     "other": {
+      "en": "That's okay. I will speak slowly. Is someone hurt?",
+      "vi": "Không sao. Tôi sẽ nói chậm. Có ai bị thương không?"
+     },
+     "you": [
+      "e5"
+     ],
+     "hint": {
+      "vi": "Nói con bạn bị thương"
+     }
+    },
+    {
+     "other": {
+      "en": "How old is your child?",
+      "vi": "Con bạn bao nhiêu tuổi?"
+     },
+     "you": [
+      "e10"
+     ],
+     "hint": {
+      "vi": "Cháu sáu tuổi"
+     }
+    },
+    {
+     "other": {
+      "en": "Is she breathing?",
+      "vi": "Cháu có đang thở không?"
+     },
+     "you": [
+      "e11"
+     ],
+     "hint": {
+      "vi": "Có, cháu đang thở"
+     }
+    },
+    {
+     "other": {
+      "en": "Good. Help is on the way. Please stay on the line with me.",
+      "vi": "Tốt. Đội cứu hộ đang đến. Hãy giữ máy với tôi."
+     },
+     "you": [
+      "e9"
+     ],
+     "hint": {
+      "vi": "Nói bạn sẽ giữ máy"
+     }
+    }
+   ]
+  }
+ ],
+ "sos": {
+  "title": {
+   "en": "Call 911",
+   "vi": "Gọi 911"
+  },
+  "phrases": [
+   "e1",
+   "e3",
+   "e4",
+   "e8",
+   "e9"
+  ]
+ }
+}
