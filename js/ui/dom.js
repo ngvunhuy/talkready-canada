@@ -6,8 +6,8 @@ export const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c =>
 // Bilingual label: English first with Vietnamese support text below (or the reverse when the UI language is VI-first).
 export function bi(en, vi) {
   if (en && typeof en === "object") { vi = en.vi; en = en.en; }
-  if (vi && cfg("ui_language") === "vi") return esc(vi) + '<span class="vi en-sub" lang="en">' + esc(en) + "</span>";
-  return esc(en) + (vi ? '<span class="vi">' + esc(vi) + "</span>" : "");
+  if (vi && cfg("ui_language") === "vi") return esc(vi) + ' <span class="vi en-sub" lang="en">' + esc(en) + "</span>";
+  return esc(en) + (vi ? ' <span class="vi">' + esc(vi) + "</span>" : ""); // the space keeps EN and VI apart in inline/flex layouts and in copied text
 }
 
 export function html(el, markup) { el.innerHTML = markup; return el; }
