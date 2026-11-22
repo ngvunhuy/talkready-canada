@@ -3,6 +3,7 @@ import * as srs from "../srs.js";
 import { loadAllPacks, loadPack } from "../content-loader.js";
 import { packProgress } from "../engine/lesson-engine.js";
 import { esc, bi, button, phraseCard, listenRow } from "./dom.js";
+import { avatar, guideId } from "./characters.js";
 import { cfg, packVisible } from "../admin-config.js";
 import { isLocked, packLevel, LEVELS, CAPS } from "../levels.js";
 
@@ -32,7 +33,7 @@ export async function renderPacks(root, go) {
 }
 
 export function emptyNote() {
-  return '<div class="card lock-card"><p>' + bi("No situations are switched on for this profile. Ask the person who manages this phone (admin mode).",
+  return '<div class="card lock-card empty-char">' + avatar(guideId(), "sorry", { cls: "sm center" }) + '<p>' + bi("No situations are switched on for this profile. Ask the person who manages this phone (admin mode).",
     "Chưa có tình huống nào được bật cho hồ sơ này. Hãy hỏi người quản lý điện thoại này (chế độ quản trị).") + "</p></div>";
 }
 
