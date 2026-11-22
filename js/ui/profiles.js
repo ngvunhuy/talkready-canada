@@ -152,25 +152,28 @@ export function renderMigrate(root, go) {
 }
 
 // ---- PIN pad ----
-export function pinPad(el, onDone) {
+// Profile PINs are exactly 4 digits; the admin PIN allows 4-6 and is confirmed with OK.
+export function pinPad(el, onDone, { min = 4, max = 4 } = {}) {
   let v = "";
-  const keys = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "", "0", "⌫"];
-  el.innerHTML = '<div class="pin-dots" aria-hidden="true">' + "<i></i>".repeat(4) + "</div>" +
+  const keys = ["1", "2", "3", "4", "5", "6", "7", "8", "9", min < max ? "OK" : "", "0", "⌫"];
+  el.innerHTML = '<div class="pin-dots" aria-hidden="true">' + "<i></i>".repeat(max) + "</div>" +
     '<p class="pin-msg" aria-live="polite"></p>' +
-    '<div class="pin-keys">' + keys.map(k => k ? '<button type="button" class="pin-key" data-k="' + k + '"' +
-      (k === "⌫" ? ' aria-label="Delete / Xoá"' : "") + ">" + k + "</button>" : "<span></span>").join("") + "</div>";
+    '<div class="pin-keys">' + keys.map(k => k ? '<button type="button" class="pin-key' + (k === "OK" ? " ok" : "") + '" data-k="' + k + '"' +
+      (k === "⌫" ? ' aria-label="Delete / Xoá"' : k === "OK" ? ' aria-label="OK / Xong"' : "") + ">" + k + "</button>" : "<span></span>").join("") + "</div>";
   const dots = el.querySelectorAll(".pin-dots i");
   const draw = () => dots.forEach((d, i) => d.classList.toggle("on", i < v.length));
+  const submit = () => { const done = v; setTimeout(() => onDone(done), 120); };
   const press = k => {
     if (k === "⌫") v = v.slice(0, -1);
-    else if (v.length < 4) v += k;
+    else if (k === "OK") { if (v.length >= min) submit(); return; }
+    else if (v.length < max) v += k;
     draw();
-    if (v.length === 4) { const done = v; setTimeout(() => onDone(done), 120); }
+    if (v.length === max && k !== "⌫") submit();
   };
   el.querySelectorAll(".pin-key").forEach(b => b.onclick = () => press(b.dataset.k));
   const onKey = e => {
     if (!el.isConnected) return document.removeEventListener("keydown", onKey);
-    if (/^\d$/.test(e.key)) press(e.key); else if (e.key === "Backspace") press("⌫");
+    if (/^\d$/.test(e.key)) press(e.key); else if (e.key === "Backspace") press("⌫"); else if (e.key === "Enter" && min < max) press("OK");
   };
   document.addEventListener("keydown", onKey);
   return {
