@@ -55,7 +55,7 @@ export default {
       const miss = ev => {
         if (res.miss) return;
         res.miss = noteEvent({ kind: "roleplay", packId: pack.id, scenarioId: rp.id, phraseId: you[0].id, expected: you.map(p => p.en).join(" "),
-          meaning: you.map(p => p.vi).join(" "), got: ev.got || "", hint: ev.hint, sos: ev.sos, pass: ev.pass, self: ev.self,
+          meaning: you.map(p => p.vi).join(" "), got: ev.got || "", typed: ev.typed, hint: ev.hint, sos: ev.sos, pass: ev.pass, self: ev.self,
           meta: { rp: rp.id, turn: t, other: { en: tr.other.en, vi: tr.other.vi || "" }, character: who } });
         if (res.miss) body.querySelector("#rp-explain").innerHTML = shortCard(res.miss);
       };
@@ -81,7 +81,7 @@ export default {
           res.attempts++;
           if (res.attempts === 1) res.firstPass = !!r.pass && !r.self;
           res.pass = !!r.pass; res.self = !!r.self; res.typed = !!r.typed; res.missing = r.missing || [];
-          if (!r.self && !r.pass) miss({ pass: false, got: r.heard });
+          if (!r.self && !r.pass) miss({ pass: false, got: r.heard, typed: !!r.typed });
           setMood(scene, r.pass || r.partial ? "happy" : "listening");
           showModel();
         },

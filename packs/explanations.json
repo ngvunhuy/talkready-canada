@@ -135,8 +135,8 @@
     "en": "This reply needed some help. You can say: “{expected}”."
    },
    "full": {
-    "vi": "Ở lượt này bạn cần gợi ý, thẻ cứu nguy, hoặc chưa nói được ý chính (máy nghe: “{got}”). Câu trả lời tự nhiên: “{expected}” ({meaning}). Không cần hoàn hảo: nói từ khóa trước, rồi thêm “please”.",
-    "en": "This turn needed a hint or SOS, or the main idea was not said yet (heard: “{got}”). A natural reply: “{expected}”."
+    "vi": "Ở lượt này bạn cần gợi ý, thẻ cứu nguy, hoặc chưa nói được ý chính (câu của bạn: “{got}”). Câu trả lời tự nhiên: “{expected}” ({meaning}). Không cần hoàn hảo: nói từ khóa trước, rồi thêm “please”.",
+    "en": "This turn needed a hint or SOS, or the main idea was not said yet (your answer: “{got}”). A natural reply: “{expected}”."
    }
   },
   "communication.default": {
@@ -145,8 +145,8 @@
     "en": "This turn needed help. Say: “{expected}”."
    },
    "full": {
-    "vi": "Bạn cần trợ giúp ở lượt này (máy nghe: “{got}”). Câu tự nhiên: “{expected}” ({meaning}).",
-    "en": "You needed help here (heard: “{got}”). Natural reply: “{expected}”."
+    "vi": "Bạn cần trợ giúp ở lượt này (câu của bạn: “{got}”). Câu tự nhiên: “{expected}” ({meaning}).",
+    "en": "You needed help here (your answer: “{got}”). Natural reply: “{expected}”."
    }
   }
  }
