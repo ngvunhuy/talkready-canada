@@ -277,6 +277,35 @@ async function main() {
       inHero === "home-start" && /I need help\./.test(sosTxt) && /I need an ambulance\./.test(sosTxt) && /Vietnamese interpreter/.test(sosTxt) && !/When you don't understand/.test(sosTxt));
   }
 
+  // ---- M4-R: task outcomes, missions, audio only, comeback, weekly letter (pure functions, no saved data touched) ----
+  {
+    const rw = await import("../js/learning/real-world.js");
+    const hc = await import("../js/ui/home-cards.js");
+    const cfgm = await import("../js/admin-config.js");
+    const { addDays } = await import("../js/date.js");
+    const counter = await loadPack("cafe-counter"), cash = await loadPack("cafe-09-cash");
+    const t = "2026-11-22";
+    const s = { packs: { "cafe-counter": { lessons: 1, roleplays: ["regular"], last: "2026-11-20", rp: { regular: { last: "2026-11-20" } } },
+      "cafe-09-cash": { lessons: 0, roleplays: ["x"], last: "2026-11-01", rp: { x: { last: "2026-11-01" } } } },
+      learn: { items: { a: { type: "grammar", resolved: "2026-11-19" } } }, days: {} };
+    const list = rw.canDoList([counter, cash], s), txt = list.map(l => l.en + l.vi).join(" ");
+    check("P1-04: task line from pack data (role-play level wins); 'Things I can do' one line per task, no numbers " + JSON.stringify(list.map(l => l.en)),
+      rw.taskFor(counter, counter.roleplays.find(r => r.id === "regular")).en === "You took a full latte order and took payment." &&
+      list.length === 2 && list[0].en === "Take a coffee order and take payment" && !/\d|%/.test(txt));
+    const m = rw.missionFor(counter, "rush");
+    check("D-07: every café pack 1-14 has EN+VI missions; completion picks the role-play's mission",
+      m && m.rp === "rush" && (counter.missions || []).length === 5 && (cash.missions || []).length === 1 && cash.missions[0].vi.length > 10);
+    check("audio only: profile-scoped adminConfig key, off by default", cfgm.KEYS.audio_only.scope === "profile" && cfgm.KEYS.audio_only.def === false && cfgm.cfg("audio_only") === false);
+    const lv = n => hc.comebackLevel({ days: { [addDays(t, -(n + 1))]: { lessons: 1 } } }, t);
+    const cards = [1, 2, 3].map(l => hc.comebackCard(l, { next: counter, fresh: counter })).join(" ").replace(/3-minute|3 phút/g, "");
+    check("D-06: level by gap (0/1/2-3/4+ missed) and comeback copy never shows numbers or guilt",
+      [0, 1, 2, 3, 4, 8].map(lv).join("") === "012233" && hc.comebackLevel({ days: { [t]: { lessons: 1 } } }, t) === 0 && !/\d|miss|lost|streak/i.test(Object.assign(document.createElement("div"), { innerHTML: cards }).textContent));
+    const r = hc.buildRecap([counter, cash], s, t);
+    check("D-08: weekly letter from this profile's last 7 days; improvement is qualitative; week starts Sunday " + JSON.stringify(r && r.practised),
+      hc.weekKey("2026-11-22") === "2026-11-22" && hc.weekKey("2026-11-25") === "2026-11-22" && r.scenarios === 1 && r.practised[0].en === "Take a coffee order and take payment" &&
+      r.improved.type === "grammar" && !/\d/.test(r.improved.en) && hc.buildRecap([counter], { packs: {}, learn: { items: {} } }, t) === null);
+  }
+
   const failed = results.filter(r => !r.ok);
   out.innerHTML = results.map(r => '<span class="' + (r.ok ? "pass" : "fail") + '">' + (r.ok ? "PASS " : "FAIL ") + "</span>" + r.name.replace(/</g, "&lt;") + (r.ok ? "" : "\n    " + r.detail.replace(/</g, "&lt;"))).join("\n") +
     "\n\n" + (results.length - failed.length) + "/" + results.length + " passed";
