@@ -1,0 +1,373 @@
+{
+ "schemaVersion": 1,
+ "id": "cafe-27-help-swap",
+ "version": 1,
+ "status": "complete",
+ "icon": "🤝",
+ "title": {
+  "en": "Café 27 · Coworkers: asking for help and swapping",
+  "vi": "Cà phê 27 · Đồng nghiệp: nhờ giúp và đổi việc"
+ },
+ "canDo": {
+  "en": "I can ask a coworker for help when it's busy, ask “Can we swap?”, and thank them properly.",
+  "vi": "Tôi có thể nhờ đồng nghiệp giúp khi quán đông, hỏi “Chúng ta đổi việc được không?”, và cảm ơn đúng cách."
+ },
+ "roles": {
+  "you": {
+   "en": "Barista",
+   "vi": "Nhân viên pha chế"
+  },
+  "other": {
+   "en": "Coworker",
+   "vi": "Đồng nghiệp"
+  }
+ },
+ "phrases": [
+  {
+   "id": "1",
+   "n": 1,
+   "en": "Can you help me for a minute?",
+   "vi": "Bạn giúp tôi một phút được không?",
+   "keywords": [
+    "help",
+    "minute"
+   ]
+  },
+  {
+   "id": "2",
+   "n": 2,
+   "en": "The line is really long.",
+   "vi": "Hàng chờ dài quá.",
+   "keywords": [
+    "line",
+    "long"
+   ]
+  },
+  {
+   "id": "3",
+   "n": 3,
+   "en": "Can you make the drinks? I'll take orders.",
+   "vi": "Bạn pha đồ uống được không? Tôi sẽ nhận đơn.",
+   "keywords": [
+    "drinks",
+    "orders"
+   ]
+  },
+  {
+   "id": "4",
+   "n": 4,
+   "en": "Can we swap?",
+   "vi": "Chúng ta đổi việc được không?",
+   "keywords": [
+    "swap"
+   ]
+  },
+  {
+   "id": "5",
+   "n": 5,
+   "en": "I'll clean the tables, and you do the dishes.",
+   "vi": "Tôi lau bàn, còn bạn rửa chén.",
+   "keywords": [
+    "tables",
+    "dishes"
+   ]
+  },
+  {
+   "id": "6",
+   "n": 6,
+   "en": "Can we swap shifts on Friday?",
+   "vi": "Chúng ta đổi ca vào thứ Sáu được không?",
+   "keywords": [
+    "swap",
+    [
+     "shifts",
+     "shift"
+    ],
+    "friday"
+   ]
+  },
+  {
+   "id": "7",
+   "n": 7,
+   "en": "I have a doctor's appointment.",
+   "vi": "Tôi có lịch hẹn bác sĩ.",
+   "keywords": [
+    [
+     "doctor's",
+     "doctor",
+     "doctors"
+    ],
+    "appointment"
+   ]
+  },
+  {
+   "id": "8",
+   "n": 8,
+   "en": "I can work your Sunday shift.",
+   "vi": "Tôi có thể làm ca Chủ nhật của bạn.",
+   "keywords": [
+    "sunday",
+    "shift"
+   ]
+  },
+  {
+   "id": "9",
+   "n": 9,
+   "en": "Thank you so much. You saved me!",
+   "vi": "Cảm ơn bạn rất nhiều. Bạn cứu tôi rồi!",
+   "keywords": [
+    "thank",
+    "saved"
+   ]
+  },
+  {
+   "id": "10",
+   "n": 10,
+   "en": "I really appreciate it.",
+   "vi": "Tôi thật sự cảm kích.",
+   "keywords": [
+    "appreciate"
+   ]
+  },
+  {
+   "id": "11",
+   "n": 11,
+   "en": "Let me know if you need help too.",
+   "vi": "Nếu bạn cũng cần giúp thì cứ nói với tôi nhé.",
+   "keywords": [
+    "know",
+    "help"
+   ]
+  },
+  {
+   "id": "12",
+   "n": 12,
+   "en": "Sorry, I'm not sure how to do this.",
+   "vi": "Xin lỗi, tôi không chắc phải làm việc này thế nào.",
+   "keywords": [
+    "sure",
+    "how"
+   ]
+  },
+  {
+   "id": "13",
+   "n": 13,
+   "en": "Can you show me one time?",
+   "vi": "Bạn chỉ tôi một lần được không?",
+   "keywords": [
+    "show"
+   ]
+  },
+  {
+   "id": "14",
+   "n": 14,
+   "en": "Is it okay if I ask Jake?",
+   "vi": "Tôi hỏi anh Jake có được không?",
+   "keywords": [
+    "ask",
+    [
+     "jake",
+     "jack"
+    ]
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "en": "When it's busy, ask early. “Can you help me for a minute?” is normal in Canada.",
+   "vi": "Khi quán đông, hãy nhờ sớm. “Bạn giúp tôi một phút được không?” là chuyện bình thường ở Canada."
+  },
+  {
+   "en": "A shift swap usually needs the manager's okay. Tell Jake after you agree.",
+   "vi": "Đổi ca thường cần quản lý đồng ý. Hãy báo anh Jake sau khi hai bạn thống nhất."
+  },
+  {
+   "en": "Thank people properly: “Thank you so much. I really appreciate it.” Then offer help back.",
+   "vi": "Cảm ơn đúng cách: “Cảm ơn bạn rất nhiều. Tôi thật sự cảm kích.” Rồi đề nghị giúp lại."
+  }
+ ],
+ "dialogue": {
+  "title": {
+   "en": "A busy morning with Mai Anh",
+   "vi": "Một buổi sáng đông khách với Mai Anh"
+  },
+  "lines": [
+   {
+    "speaker": "other",
+    "en": "Wow, it's busy today!",
+    "vi": "Chà, hôm nay đông quá!"
+   },
+   {
+    "speaker": "you",
+    "phrase": "2"
+   },
+   {
+    "speaker": "other",
+    "en": "I know. Are you okay?",
+    "vi": "Tôi biết. Bạn ổn không?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "1"
+   },
+   {
+    "speaker": "other",
+    "en": "Sure. What do you need?",
+    "vi": "Được chứ. Bạn cần gì?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "3"
+   },
+   {
+    "speaker": "other",
+    "en": "Good idea. Let's go!",
+    "vi": "Ý hay đấy. Làm thôi!"
+   },
+   {
+    "speaker": "other",
+    "en": "The rush is over. Good job!",
+    "vi": "Hết lúc đông khách rồi. Làm tốt lắm!"
+   },
+   {
+    "speaker": "you",
+    "phrase": "9"
+   },
+   {
+    "speaker": "other",
+    "en": "No problem!",
+    "vi": "Không có gì!"
+   },
+   {
+    "speaker": "you",
+    "phrase": "11"
+   }
+  ],
+  "character": "baohoa"
+ },
+ "chunks": [
+  "1",
+  "3",
+  "4",
+  "6",
+  "9"
+ ],
+ "roleplays": [
+  {
+   "id": "swap",
+   "icon": "🔄",
+   "title": {
+    "en": "Swap a task and a shift",
+    "vi": "Đổi việc và đổi ca"
+   },
+   "goal": {
+    "en": "Ask Mai Anh for help, swap a task and a shift, and thank them properly.",
+    "vi": "Nhờ Mai Anh giúp, đổi việc và đổi ca, rồi cảm ơn đúng cách."
+   },
+   "turns": [
+    {
+     "other": {
+      "en": "Hey, how is it going?",
+      "vi": "Này, mọi việc thế nào?"
+     },
+     "you": [
+      "1"
+     ],
+     "hint": {
+      "vi": "Nhờ giúp một phút"
+     },
+     "mood": "greeting"
+    },
+    {
+     "other": {
+      "en": "Sure. What's up?",
+      "vi": "Được chứ. Có chuyện gì vậy?"
+     },
+     "you": [
+      "4",
+      "5"
+     ],
+     "hint": {
+      "vi": "Hỏi đổi việc; bạn lau bàn, đồng nghiệp rửa chén"
+     }
+    },
+    {
+     "other": {
+      "en": "Okay, no problem. Anything else?",
+      "vi": "Được, không sao. Còn gì nữa không?"
+     },
+     "you": [
+      "6"
+     ],
+     "hint": {
+      "vi": "Hỏi đổi ca vào thứ Sáu"
+     }
+    },
+    {
+     "other": {
+      "en": "This Friday? Why?",
+      "vi": "Thứ Sáu này à? Sao vậy?"
+     },
+     "you": [
+      "7"
+     ],
+     "hint": {
+      "vi": "Có lịch hẹn bác sĩ"
+     }
+    },
+    {
+     "other": {
+      "en": "Hmm. I'm free on Friday. Can you take my Sunday shift?",
+      "vi": "Hừm. Thứ Sáu tôi rảnh. Bạn làm ca Chủ nhật của tôi được không?"
+     },
+     "you": [
+      "8"
+     ],
+     "hint": {
+      "vi": "Bạn có thể làm ca Chủ nhật"
+     }
+    },
+    {
+     "other": {
+      "en": "Great, it's a deal. Tell Jake, okay?",
+      "vi": "Tuyệt, vậy chốt nhé. Nhớ báo anh Jake nhé?"
+     },
+     "you": [
+      "9",
+      "10"
+     ],
+     "hint": {
+      "vi": "Cảm ơn rất nhiều; thật sự cảm kích"
+     },
+     "mood": "happy"
+    },
+    {
+     "other": {
+      "en": "You're welcome!",
+      "vi": "Không có gì!"
+     },
+     "you": [
+      "11"
+     ],
+     "hint": {
+      "vi": "Nếu bạn cũng cần giúp thì cứ nói"
+     },
+     "mood": "happy"
+    }
+   ],
+   "character": "baohoa",
+   "mood": "listening"
+  }
+ ],
+ "sos": {
+  "title": {
+   "en": "When you need help with a task",
+   "vi": "Khi bạn cần giúp một việc"
+  },
+  "phrases": [
+   "12",
+   "13",
+   "14"
+  ]
+ }
+}
