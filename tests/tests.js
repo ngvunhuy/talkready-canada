@@ -239,6 +239,41 @@ async function main() {
       fullMe && fullPick && raw() === before, JSON.stringify({ fullMe, fullPick }));
   }
 
+  // ---- Simple Review (S-5): two big choices, mistake log collapsed (same cards as full), Numbers link at the bottom ----
+  {
+    const config = await import("../js/admin-config.js");
+    const srs = await import("../js/srs.js");
+    const { renderReview } = await import("../js/ui/review.js");
+    const raw = () => localStorage.getItem("talkready.v2");
+    storage.activate(a);
+    if (!mistakes.learn().log.length) mistakes.noteEvent({ kind: "speechCheck", packId: "cafe-counter", phraseId: "17", expected: "x", got: "y", meaning: "z", pass: false });
+    srs.add("cafe-counter", "17"); storage.save();
+    const el = document.createElement("div");
+    let to = ""; const go = h => { to = h; };
+    await renderReview(el, go);
+    const fullLog = el.querySelector(".mistake-book").outerHTML, fullHub = !el.querySelector("#rv-phrases") && !!el.querySelector("#rv-show") && !!el.querySelector(".numbers-panel [data-numbers]");
+    config.setProfile(a, "simple_mode", true); storage.save();
+    const before = raw();
+    await renderReview(el, go);
+    const btns = [...el.querySelectorAll("button")];
+    const top = btns.slice(0, 2).map(b => b.id).join(","), last = btns[btns.length - 1];
+    const book = el.querySelector(".mistake-book");
+    const s5 = { top, closed: book && !book.open, same: book && book.outerHTML === fullLog, link: last.matches(".link[data-numbers]"),
+      txt: [...el.querySelectorAll(".btn.big")].map(b => b.textContent).join("|"), noCard: !el.querySelector("#rv-show") };
+    el.querySelector("#rv-drill").click(); const drillTo = to;
+    last.click(); const numTo = to;
+    el.querySelector("#rv-phrases").click();
+    const cardFlow = !!el.querySelector("#rv-show") && !el.querySelector(".mistakes-panel");
+    storage.save(); const untouched = raw() === before;
+    config.setProfile(a, "simple_mode", undefined);
+    srs.remove("cafe-counter", "17"); storage.save();
+    check("simple review: Review phrases + Practise my mistakes on top, log collapsed and identical to full, Numbers link last " + JSON.stringify(s5),
+      s5.top === "rv-phrases,rv-drill" && s5.closed && s5.same && s5.link && /Review phrases.*Ôn câu đã học.*\|.*Practise my mistakes.*Luyện lỗi của tôi/.test(s5.txt) && s5.noCard);
+    check("simple review: drill button opens #/drill, Numbers link opens #/numbers, Review phrases starts the SRS cards, rendering writes no data",
+      drillTo === "#/drill" && numTo === "#/numbers" && cardFlow && untouched, JSON.stringify({ drillTo, numTo, cardFlow, untouched }));
+    check("simple review: full Review unchanged (cards first, Numbers entry panel, no hub)", fullHub);
+  }
+
   // ---- Wow heroes (W-A/W-B/W-C): greeting state from saved progress only, name filled, comeback never counts days ----
   {
     const hero = await import("../js/ui/hero.js");
