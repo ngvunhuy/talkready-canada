@@ -53,6 +53,17 @@ const heardBox = (r, typed) => '<div class="heard"><div class="heard-label">' +
 // and by any speaking step (e.g. Shadow) whose microphone path failed.
 // opts: { phrases, who, code?, heard?: result, retry?: fn, forced?: bool, onStart, onAttempt, onDone, onFail }
 // onStart runs when a new attempt begins (speaking or typing), so callers can clear the previous attempt's feedback.
+// opts.accept: extra keyword sets that also count as a pass (e.g. repair + confirm on off-script turns).
+export function judge(keywords, transcripts, accept) {
+  const r = check(keywords, transcripts);
+  if (r.pass || !accept) return r;
+  for (const ks of accept) {
+    const a = check(ks, transcripts);
+    if (a.pass) return Object.assign(r, { pass: true, partial: false, repair: true, matched: a.matched, missing: [] });
+  }
+  return r;
+}
+
 export function mountFallback(el, opts) {
   const keywords = keywordsFor(opts.phrases);
   const modelText = opts.phrases.map(p => p.en).join(" ");
@@ -94,7 +105,7 @@ export function mountFallback(el, opts) {
     const submit = () => {
       const text = input.value.trim();
       if (!text) { el.querySelector("#sc-type-msg").innerHTML = bi("Type a few words first.", "Hãy gõ vài từ trước."); return; }
-      renderTyped(check(keywords, [text]));
+      renderTyped(judge(keywords, [text], opts.accept));
     };
     el.querySelector("#sc-check").onclick = submit;
     input.onkeydown = e => { if (e.key === "Enter") submit(); };
@@ -132,7 +143,7 @@ export function mountSpeakCheck(el, opts) {
   let alive = true;
 
   function finish(result) { rec.abort(); opts.onDone && opts.onDone(result); }
-  const fallback = extra => mountFallback(el, Object.assign({ phrases: opts.phrases, who: opts.who, onStart: opts.onStart, onAttempt: opts.onAttempt, onDone: finish, onFail: opts.onFail }, extra));
+  const fallback = extra => mountFallback(el, Object.assign({ phrases: opts.phrases, accept: opts.accept, who: opts.who, onStart: opts.onStart, onAttempt: opts.onAttempt, onDone: finish, onFail: opts.onFail }, extra));
 
   function renderIdle() {
     el.innerHTML = '<div class="speak" data-state="idle">' +
@@ -152,7 +163,7 @@ export function mountSpeakCheck(el, opts) {
     rec.listen({ lang: "en-CA", onInterim: t => { const l = el.querySelector("#sc-live"); if (l) l.textContent = "“" + t + "”"; } })
       .then(({ transcripts }) => {
         if (!alive) return;
-        const r = check(keywords, transcripts);
+        const r = judge(keywords, transcripts, opts.accept);
         r.partial = !r.pass && r.matched.length > 0;
         if (!r.pass && !r.partial) { opts.onAttempt && opts.onAttempt(r); return fallback({ code: "nomatch", heard: r, retry: startListening }); }
         opts.onAttempt && opts.onAttempt(r);

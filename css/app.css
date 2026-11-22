@@ -510,3 +510,5 @@ html.vi-minimal .tabs .tab-txt > .vi:not(.en-sub) { display: none; }
 .repair-card .card { margin: 6px 0; }
 .repair-tip { margin: 2px 6px 0; font-size: var(--t-sm); color: var(--muted); }
 .repair-panel .btn { margin-top: 0; }
+.card.off-script { border-left: 6px solid var(--warn, #c98a1b); margin: 8px 0; }
+.card.off-script p { margin: 4px 0 0; }

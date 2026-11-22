@@ -19,6 +19,22 @@
     "tip": { "en": "Point at the thing while you ask.", "vi": "Vừa hỏi vừa chỉ vào món đồ." } },
   { "id": "show", "icon": "🤲", "label": { "en": "Show it instead", "vi": "Chỉ cho người kia xem" },
     "phrases": [{ "en": "Let me show you.", "vi": "Để tôi chỉ cho bạn xem." }],
-    "tip": { "en": "Use your hands, the menu, or the item itself.", "vi": "Dùng tay, thực đơn, hoặc chính món đồ đó." } }
- ]
+    "tip": { "en": "Use your hands, the menu, or the item itself.", "vi": "Dùng tay, thực đơn, hoặc chính món đồ đó." } },
+  { "id": "confirm", "icon": "✅", "label": { "en": "Check and confirm", "vi": "Kiểm tra và xác nhận lại" },
+    "phrases": [
+      { "en": "Sorry, let me check — do you mean …?", "vi": "Xin lỗi, để tôi kiểm tra lại — ý bạn là …?", "keywords": [["mean", "check"]] },
+      { "en": "Just to confirm, you would like …?", "vi": "Xác nhận lại nhé, bạn muốn …?", "keywords": [["confirm", "confirming"]] },
+      { "en": "So, … Is that right?", "vi": "Vậy là … Đúng không ạ?", "keywords": [["is that right", "that right", "is that correct"]] }],
+    "tip": { "en": "When someone changes their mind or asks two things at once, say back what you heard.", "vi": "Khi người kia đổi ý hoặc hỏi hai việc cùng lúc, hãy nói lại điều bạn nghe được." } }
+ ],
+ "offScript": {
+  "note": "R-06: copy for off-script role-play turns (A1+). Phrases above with keywords are the accepted repair + confirm patterns.",
+  "label": { "en": "Off-script", "vi": "Ngoài kịch bản" },
+  "kinds": {
+   "changeMind": { "en": "They changed their mind.", "vi": "Người kia đổi ý." },
+   "twoInOne": { "en": "Two things in one sentence.", "vi": "Hai ý trong một câu." },
+   "offMenu": { "en": "They asked for something not on the menu.", "vi": "Người kia hỏi món không có trong thực đơn." }
+  },
+  "tip": { "en": "Check and confirm: “Sorry, let me check — do you mean…?” or “Just to confirm, you would like…?”", "vi": "Kiểm tra và xác nhận: “Sorry, let me check — do you mean…?” hoặc “Just to confirm, you would like…?”" }
+ }
 }
