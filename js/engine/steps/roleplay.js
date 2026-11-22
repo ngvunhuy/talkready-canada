@@ -10,6 +10,7 @@ import { shortCard } from "../../learning/card.js";
 import { typeInfo } from "../../learning/explanations.js";
 import { getRepairCard, repairCardHTML } from "../../ui/repair-card.js";
 import { acceptFor, offScriptTag } from "../off-script.js";
+import { taskFor, taskLineHTML, missionFor, missionCardHTML, wireMissions } from "../../learning/real-world.js";
 
 function offTag(tr) {
   const o = offScriptTag(tr);
@@ -144,6 +145,7 @@ export default {
       body.innerHTML = '<div class="rp-intro">' +
         avatar(who, "happy", { cls: "lg center", say: bi("Goal reached!", "Đạt mục tiêu!") }) +
         '<div class="card goal done"><div class="en">✓ ' + esc(rp.goal.en) + '</div><div class="vi">' + esc(rp.goal.vi) + "</div></div>" +
+        taskLineHTML(taskFor(pack, rp)) +
         '<div class="card fb good-list"><div class="label">👍 ' + bi("What went well", "Bạn đã làm tốt") + "</div><ul>" +
           fb.well.map(w => "<li>" + bi(w) + "</li>").join("") + "</ul></div>" +
         '<div class="card fb practice-list"><div class="label">🎯 ' + bi("Practise next", "Cần luyện thêm") + "</div>" +
@@ -154,9 +156,11 @@ export default {
         "</div>" + typeLine +
         (avatar(guideId(), "happy", { cls: "sm", say: isGuest() ? bi("Guest mode: progress is not saved.", "Chế độ khách: tiến độ không được lưu.")
           : bi("Progress saved on this phone.", "Tiến độ đã được lưu trên điện thoại này.") })) +
+        (standalone ? missionCardHTML(pack, missionFor(pack, rp.id)) : "") +
         (standalone ? '<button class="link" id="rp-again">' + bi("Try this role-play again", "Luyện lại phần đóng vai này") + "</button>" : "") +
         button({ en: standalone ? "Done" : "Next", vi: standalone ? "Xong" : "Tiếp theo", kind: "primary sticky", id: "rp-next" }) + "</div>";
       body.querySelector("#rp-next").onclick = () => ctx.next();
+      wireMissions(body, pack);
       const again = body.querySelector("#rp-again");
       if (again) again.onclick = intro;
     }

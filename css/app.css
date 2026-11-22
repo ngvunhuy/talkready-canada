@@ -568,3 +568,14 @@ html.vi-minimal .tabs .tab-txt > .vi:not(.en-sub) { display: none; }
 .bubble .hidden-en { color: var(--muted, #667); letter-spacing: .2em; }
 .option .lp-en { display: block; }
 .option .lp-vi { display: block; font-weight: 500; }
+
+/* M4-R task outcome, Things I can do, real-world missions */
+.card.task-done { border-left: 6px solid var(--ok, #2e7d32); }
+.card.task-done .en { font-weight: 700; font-size: 1.08rem; }
+.can-do-list ul { list-style: none; padding: 0; margin: 6px 0 0; }
+.can-do-list li { padding: 8px 0; border-top: 1px solid var(--line); }
+.can-do-list li:first-child { border-top: 0; }
+.card.mission .mission-text { margin: 6px 0 10px; }
+.card.mission.done { border-left: 6px solid var(--ok, #2e7d32); }
+.card.mission .mission-ok { font-weight: 700; }
+.pack-missions { margin-top: 12px; }

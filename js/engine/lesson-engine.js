@@ -11,6 +11,7 @@ import { cfg } from "../admin-config.js";
 import { today } from "../date.js";
 import { avatar, guideId } from "../ui/characters.js";
 import { getRepairCard, repairCardHTML } from "../ui/repair-card.js";
+import { missionFor, missionCardHTML, wireMissions } from "../learning/real-world.js";
 
 export const LESSON_LOOP = ["dialogue", "chunks", "listenPick", "wordOrder", "shadow", "speechCheck", "roleplay", "sos"];
 
@@ -24,6 +25,7 @@ export function runLesson(root, pack, opts = {}) {
   const steps = opts.steps || LESSON_LOOP;
   const repair = getRepairCard();
   let index = 0;
+  let lastRp = null;
   let cleanup = null;
 
   root.innerHTML =
@@ -81,6 +83,7 @@ export function runLesson(root, pack, opts = {}) {
     },
     isLesson: steps.length > 1,
     markRoleplay(id, fb) {
+      lastRp = id;
       const pp = packProgress(pack.id);
       if (!pp.roleplays.includes(id)) pp.roleplays.push(id);
       pp.rp = pp.rp || {};
@@ -120,9 +123,11 @@ export function runLesson(root, pack, opts = {}) {
       (isLesson
         ? '<div class="card cando"><div class="label">' + bi("You can now", "Bây giờ bạn có thể") + "</div>" +
             '<div class="en">✓ ' + esc(pack.canDo.en) + '</div><div class="vi">' + esc(pack.canDo.vi) + "</div></div>" +
-          '<p class="muted center">' + bi("New phrases were added to your review.", "Cụm từ mới đã được thêm vào phần ôn tập.") + "</p>"
+          '<p class="muted center">' + bi("New phrases were added to your review.", "Cụm từ mới đã được thêm vào phần ôn tập.") + "</p>" +
+          missionCardHTML(pack, missionFor(pack, lastRp))
         : "") +
       button({ en: "Done", vi: "Xong", kind: "primary", id: "lesson-done" }) + "</div>";
+    wireMissions(body, pack);
     body.querySelector("#lesson-done").onclick = () => { teardown(); opts.onExit && opts.onExit(); };
   }
 

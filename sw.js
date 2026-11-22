@@ -1,6 +1,6 @@
 // Offline-first service worker: precaches the app shell and every content pack.
 // Bump VERSION whenever app files or packs change.
-const VERSION = "talkready-v29";
+const VERSION = "talkready-v30";
 const APP = [
   "./", "index.html", "manifest.webmanifest", "css/app.css",
   "css/motion.css", "css/learning.css", "fonts/bvp-Regular.woff2", "fonts/bvp-SemiBold.woff2", "fonts/bvp-ExtraBold.woff2", "icons/icon.svg", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png",
@@ -10,7 +10,7 @@ const APP = [
   "js/engine/lesson-engine.js", "js/engine/steps/index.js", "js/engine/steps/dialogue.js", "js/engine/steps/chunks.js",
   "js/engine/steps/listen-pick.js", "js/engine/steps/word-order.js", "js/engine/steps/shadow.js",
   "js/engine/steps/speech-check.js", "js/engine/steps/roleplay.js", "js/engine/off-script.js", "js/engine/steps/sos.js",
-  "js/learning/explanations.js", "js/learning/mistakes.js", "js/learning/weakness.js", "js/learning/card.js",
+  "js/learning/explanations.js", "js/learning/mistakes.js", "js/learning/real-world.js", "js/learning/weakness.js", "js/learning/card.js",
   "js/learning/placement.js", "js/learning/placement-ui.js", "js/learning/variants.js", "js/learning/drill.js", "js/learning/numbers.js", "js/learning/numbers-ui.js",
   "packs/index.json", "packs/characters.json", "packs/explanations.json", "packs/placement.json", "packs/drill-variants.json", "packs/repair-card.json", "packs/numbers-drill.json", "packs/greetings.json", "packs/sos-card.json",
 ];
