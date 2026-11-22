@@ -3,6 +3,7 @@
 // Reads nothing from storage and changes no app state; ids and data attributes are never touched.
 import { characterSVG, guideId } from "./characters.js";
 import { bi } from "./dom.js";
+import { loadPack } from "../content-loader.js";
 
 const view = document.getElementById("view");
 const root = document.documentElement;
@@ -138,19 +139,27 @@ function litKeywords(scope) {
 }
 
 // ---------- Completion moment ----------
+// A pack may replace any line with "finishWell": { "<key>": { "en", "vi" } }.
 const WELL = [
-  [/role|đóng vai/i, "You handled a real customer in role-play", "Bạn đã tiếp một vị khách trong phần đóng vai"],
-  [/say it|speak|nói câu/i, "You spoke English on your own", "Bạn đã tự nói tiếng Anh"],
-  [/conversation|dialogue|hội thoại/i, "You understood a real café conversation", "Bạn đã nghe hiểu một đoạn hội thoại thật ở quán"],
-  [/shadow|nói theo/i, "You said the lines out loud", "Bạn đã nói to các câu"],
-  [/phrase|cụm/i, "You learned the key phrases", "Bạn đã học các cụm từ chính"],
+  ["roleplay", /role|đóng vai/i, "You handled a real customer in role-play", "Bạn đã tiếp một vị khách trong phần đóng vai"],
+  ["say", /say it|speak|nói câu/i, "You spoke English on your own", "Bạn đã tự nói tiếng Anh"],
+  ["dialogue", /conversation|dialogue|hội thoại/i, "You understood a real café conversation", "Bạn đã nghe hiểu một đoạn hội thoại thật ở quán"],
+  ["shadow", /shadow|nói theo/i, "You said the lines out loud", "Bạn đã nói to các câu"],
+  ["phrases", /phrase|cụm/i, "You learned the key phrases", "Bạn đã học các cụm từ chính"],
 ];
 const COLORS = ["#c8302a", "#f2b84b", "#2f6b4f", "#3a6ea5", "#f08aa0", "#e8562a"];
-function finishMoment(finish) {
+async function finishMoment(finish) {
   window.scrollTo(0, 0);
   const said = [];
   const names = Array.from(stepsSeen).join(" ");
-  WELL.forEach(([re, en, vi]) => { if (re.test(names) && said.length < 3) said.push(bi(en, vi)); });
+  const m = location.hash.match(/^#\/lesson\/([\w-]+)$/);
+  const pack = m ? await loadPack(m[1]).catch(() => null) : null;
+  const over = (pack && pack.finishWell) || {};
+  WELL.forEach(([key, re, en, vi]) => {
+    if (!re.test(names) || said.length >= 3) return;
+    const o = over[key];
+    said.push(o ? bi(o.en, o.vi) : bi(en, vi));
+  });
   if (!said.length) said.push(bi("You finished every step", "Bạn đã hoàn thành mọi bước"));
   const card = document.createElement("div");
   card.className = "card well-card";
