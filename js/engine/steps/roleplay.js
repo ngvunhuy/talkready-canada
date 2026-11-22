@@ -158,7 +158,7 @@ export default {
           : bi("Progress saved on this phone.", "Tiến độ đã được lưu trên điện thoại này.") })) +
         (standalone ? missionCardHTML(pack, missionFor(pack, rp.id)) : "") +
         (standalone ? '<button class="link" id="rp-again">' + bi("Try this role-play again", "Luyện lại phần đóng vai này") + "</button>" : "") +
-        button({ en: standalone ? "Done" : "Next", vi: standalone ? "Xong" : "Tiếp theo", kind: "primary sticky", id: "rp-next" }) + "</div>";
+        button({ en: standalone ? "Back to the situation" : "Next", vi: standalone ? "Về tình huống" : "Tiếp theo", kind: "primary sticky", id: "rp-next" }) + "</div>";
       body.querySelector("#rp-next").onclick = () => ctx.next();
       wireMissions(body, pack);
       const again = body.querySelector("#rp-again");
