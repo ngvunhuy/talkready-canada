@@ -1,5 +1,6 @@
 // App entry: routing, tab bar, practice timer, global listen buttons, service worker.
-import { state, save, autoStart, needsMigration, hasActive, activeProfile, isGuest } from "./storage.js";
+import { state, save, autoStart, needsMigration, hasActive, activeProfile, isGuest, activeId } from "./storage.js";
+import { practiceClock } from "./practice-clock.js";
 import { reconcileStreak, addPracticeSeconds } from "./retention.js";
 import { loadPack } from "./content-loader.js";
 import { runLesson, LESSON_LOOP } from "./engine/lesson-engine.js";
@@ -144,13 +145,12 @@ document.addEventListener("click", e => {
 });
 
 // Practice timer: counts active, visible time with recent interaction (no idle counting).
-let lastActive = Date.now();
 let paused = false;
-["pointerdown", "keydown", "touchstart"].forEach(ev => document.addEventListener(ev, () => { lastActive = Date.now(); }, { passive: true }));
+const clock = practiceClock({ who: activeId, where: () => location.hash, visible: () => document.visibilityState === "visible", add: addPracticeSeconds });
+["pointerdown", "keydown", "touchstart"].forEach(ev => document.addEventListener(ev, clock.touch, { passive: true }));
 setInterval(() => {
   if (document.visibilityState !== "visible" || !state.onboarded || paused) return;
-  if (Date.now() - lastActive > 90000) return;
-  if (addPracticeSeconds(5)) toast(bi("Daily goal done! 🎉", "Đã xong mục tiêu hôm nay!"));
+  if (clock.tick(5)) toast(bi("Daily goal done! 🎉", "Đã xong mục tiêu hôm nay!"));
 }, 5000);
 
 function toast(markup) {
