@@ -1,0 +1,153 @@
+{
+ "schemaVersion": 1,
+ "note": "Explanation cards for the on-device error taxonomy. One template per error type per exercise kind, plus a default per type. Slots: {got} = the learner's answer, {expected} = the correct natural English, {meaning} = its Vietnamese meaning.",
+ "types": {
+  "pronunciation": {
+   "icon": "🗣️",
+   "en": "Pronunciation",
+   "vi": "Phát âm"
+  },
+  "grammar": {
+   "icon": "🧩",
+   "en": "Grammar (word order)",
+   "vi": "Ngữ pháp (thứ tự từ)"
+  },
+  "vocabulary": {
+   "icon": "📘",
+   "en": "Vocabulary",
+   "vi": "Từ vựng"
+  },
+  "listening": {
+   "icon": "👂",
+   "en": "Listening",
+   "vi": "Nghe"
+  },
+  "communication": {
+   "icon": "💬",
+   "en": "Communication",
+   "vi": "Giao tiếp"
+  }
+ },
+ "templates": {
+  "pronunciation.speechCheck": {
+   "short": {
+    "vi": "Mình chưa nghe rõ các từ khóa. Nói chậm, rõ từng từ: “{expected}”.",
+    "en": "The key words were not heard yet. Say it slowly and clearly."
+   },
+   "full": {
+    "vi": "Máy nghe được: “{got}”. Câu cần nói là “{expected}” ({meaning}). Hãy nghe tốc độ chậm 0.75×, rồi nói to từng từ khóa. Nhấn mạnh từ chính, đừng nuốt âm cuối.",
+    "en": "I heard “{got}”. The line is “{expected}”. Listen at 0.75×, then say each key word clearly."
+   }
+  },
+  "pronunciation.shadow": {
+   "short": {
+    "vi": "Một vài từ khóa chưa rõ. Nghe rồi nói theo: “{expected}”.",
+    "en": "Some key words were not clear. Listen and copy: “{expected}”."
+   },
+   "full": {
+    "vi": "Khi nói theo, máy nghe được: “{got}”. Câu mẫu là “{expected}” ({meaning}). Nghe một câu, dừng lại, nói ngay theo cùng nhịp với giọng mẫu.",
+    "en": "While shadowing I heard “{got}”. The model is “{expected}”. Copy the rhythm right after the voice."
+   }
+  },
+  "pronunciation.default": {
+   "short": {
+    "vi": "Từ khóa chưa nghe rõ. Câu đúng: “{expected}”.",
+    "en": "Key words not heard. Correct line: “{expected}”."
+   },
+   "full": {
+    "vi": "Máy nghe được: “{got}”. Câu đúng là “{expected}” ({meaning}). Nghe chậm rồi nói rõ từng từ khóa.",
+    "en": "I heard “{got}”. The line is “{expected}”."
+   }
+  },
+  "grammar.wordOrder": {
+   "short": {
+    "vi": "Thứ tự từ chưa đúng. Câu tự nhiên là: “{expected}”.",
+    "en": "The word order is not right yet. Natural English: “{expected}”."
+   },
+   "full": {
+    "vi": "Bạn đã xếp: “{got}”. Tiếng Anh thường theo thứ tự: ai/cái gì – làm gì – chi tiết. Câu tự nhiên: “{expected}” ({meaning}). Đọc to cả câu 2 lần để nhớ nhịp.",
+    "en": "You built “{got}”. English usually goes who/what – action – details: “{expected}”."
+   }
+  },
+  "grammar.default": {
+   "short": {
+    "vi": "Thứ tự từ chưa đúng. Câu đúng: “{expected}”.",
+    "en": "Word order not right yet: “{expected}”."
+   },
+   "full": {
+    "vi": "Bạn đã nói/xếp: “{got}”. Câu đúng là “{expected}” ({meaning}).",
+    "en": "You had “{got}”. The natural line is “{expected}”."
+   }
+  },
+  "vocabulary.listenPick": {
+   "short": {
+    "vi": "Bạn chọn câu có nghĩa khác. Câu đúng: “{expected}” – {meaning}.",
+    "en": "That line means something different. Correct: “{expected}”."
+   },
+   "full": {
+    "vi": "Bạn đã chọn: “{got}”. Câu bạn nghe là “{expected}”, nghĩa là: {meaning}. Hai câu có vài từ giống nhau nhưng nghĩa khác. Hãy nhớ từ khóa của câu đúng.",
+    "en": "You picked “{got}”. You heard “{expected}”. They share some words but mean different things."
+   }
+  },
+  "vocabulary.speechCheck": {
+   "short": {
+    "vi": "Từ bạn gõ chưa đúng từ khóa. Câu tự nhiên: “{expected}”.",
+    "en": "The typed words miss the key words. Natural English: “{expected}”."
+   },
+   "full": {
+    "vi": "Bạn đã gõ: “{got}”. Câu cần nói là “{expected}” ({meaning}). Hãy nhớ các từ khóa của câu này, rồi thử nói to.",
+    "en": "You typed “{got}”. The line is “{expected}”. Learn its key words, then say it aloud."
+   }
+  },
+  "vocabulary.default": {
+   "short": {
+    "vi": "Chọn chưa đúng từ. Câu đúng: “{expected}” – {meaning}.",
+    "en": "Wrong word choice. Correct: “{expected}”."
+   },
+   "full": {
+    "vi": "Bạn đã chọn: “{got}”. Câu đúng là “{expected}” – {meaning}.",
+    "en": "You chose “{got}”. The right line is “{expected}”."
+   }
+  },
+  "listening.listenPick": {
+   "short": {
+    "vi": "Nghe lại rồi mà vẫn chưa nhận ra câu. Câu bạn nghe: “{expected}”.",
+    "en": "Even after a replay, the line was hard to catch. It was “{expected}”."
+   },
+   "full": {
+    "vi": "Bạn đã nghe lại nhưng chọn: “{got}”. Câu thật là “{expected}” ({meaning}). Người Canada nói nhanh và nối âm. Hãy nghe bản 0.75× và chú ý từ đầu tiên và từ cuối cùng.",
+    "en": "After a replay you picked “{got}”. It was “{expected}”. Listen at 0.75× and catch the first and last words."
+   }
+  },
+  "listening.default": {
+   "short": {
+    "vi": "Câu này khó nghe. Câu thật là: “{expected}”.",
+    "en": "Hard to catch. It was “{expected}”."
+   },
+   "full": {
+    "vi": "Bạn nghe thành: “{got}”. Câu thật là “{expected}” ({meaning}). Nghe chậm nhiều lần.",
+    "en": "You heard “{got}”. It was “{expected}”."
+   }
+  },
+  "communication.roleplay": {
+   "short": {
+    "vi": "Câu trả lời này cần thêm trợ giúp. Bạn có thể nói: “{expected}”.",
+    "en": "This reply needed some help. You can say: “{expected}”."
+   },
+   "full": {
+    "vi": "Ở lượt này bạn cần gợi ý, thẻ cứu nguy, hoặc chưa nói được ý chính (máy nghe: “{got}”). Câu trả lời tự nhiên: “{expected}” ({meaning}). Không cần hoàn hảo: nói từ khóa trước, rồi thêm “please”.",
+    "en": "This turn needed a hint or SOS, or the main idea was not said yet (heard: “{got}”). A natural reply: “{expected}”."
+   }
+  },
+  "communication.default": {
+   "short": {
+    "vi": "Lượt này cần trợ giúp. Bạn có thể nói: “{expected}”.",
+    "en": "This turn needed help. Say: “{expected}”."
+   },
+   "full": {
+    "vi": "Bạn cần trợ giúp ở lượt này (máy nghe: “{got}”). Câu tự nhiên: “{expected}” ({meaning}).",
+    "en": "You needed help here (heard: “{got}”). Natural reply: “{expected}”."
+   }
+  }
+ }
+}
