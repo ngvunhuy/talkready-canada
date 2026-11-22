@@ -36,7 +36,17 @@ function merge(base, saved) {
 
 const clone = o => JSON.parse(JSON.stringify(o));
 const parse = s => { try { return JSON.parse(s); } catch (e) { return null; } };
-const emptyDb = () => ({ schema: SCHEMA, migrated: true, lastId: null, profiles: [], data: {} });
+// Admin configuration (per device). Only js/admin-config.js reads or writes its contents.
+export const emptyAdmin = () => ({ version: 1, values: {}, profiles: {}, lock: { pin: null } });
+const emptyDb = () => ({ schema: SCHEMA, migrated: true, lastId: null, profiles: [], data: {}, admin: emptyAdmin() });
+const isObj = o => !!o && typeof o === "object" && !Array.isArray(o);
+function cleanAdmin(a) {
+  if (!isObj(a)) return emptyAdmin();
+  const profiles = {};
+  if (isObj(a.profiles)) for (const id of Object.keys(a.profiles)) if (isObj(a.profiles[id])) profiles[id] = a.profiles[id];
+  const pin = isObj(a.lock) && /^\d{4,6}$/.test(a.lock.pin || "") ? a.lock.pin : null;
+  return { version: typeof a.version === "number" ? a.version : 1, values: isObj(a.values) ? a.values : {}, profiles, lock: { pin } };
+}
 const now = () => new Date().toISOString();
 
 function uuid() {
@@ -49,7 +59,9 @@ function uuid() {
 
 function readDb() {
   const d = parse(localStorage.getItem(KEY));
-  return d && d.schema === SCHEMA && Array.isArray(d.profiles) && d.data && typeof d.data === "object" ? d : null;
+  if (!(d && d.schema === SCHEMA && Array.isArray(d.profiles) && d.data && typeof d.data === "object")) return null;
+  d.admin = cleanAdmin(d.admin); // stores written before admin mode have no config yet
+  return d;
 }
 
 function writeDb(d) { localStorage.setItem(KEY, JSON.stringify(d)); } // throws if storage is full
@@ -140,9 +152,10 @@ export function activate(id) {
   return true;
 }
 
-export function startGuest() {
+export function startGuest({ goalMin } = {}) {
   leave();
   active = { id: "guest", guest: true };
+  if (goalMin) state.settings.goalMin = goalMin;
 }
 
 export function signOut() { leave(); }
@@ -159,7 +172,7 @@ export function autoStart() {
 // ---- profile management ----
 const cleanName = n => String(n || "").trim().slice(0, 24);
 
-export function createProfile({ name, avatar }) {
+export function createProfile({ name, avatar, goalMin }) {
   if (db.profiles.length >= MAX_PROFILES) throw new Error("max profiles");
   const n = cleanName(name);
   if (!n) throw new Error("name required");
@@ -167,6 +180,7 @@ export function createProfile({ name, avatar }) {
   const t = now();
   db.profiles.push({ id, name: n, avatar, pin: null, created: t, lastUsed: t });
   db.data[id] = defaults();
+  if (goalMin) db.data[id].settings.goalMin = goalMin;
   writeDb(db);
   return id;
 }
@@ -187,9 +201,51 @@ export function deleteProfile(id) {
   if (active && active.id === id) { clearTimeout(timer); timer = null; active = null; replaceState(defaults()); try { sessionStorage.removeItem(SESSION); } catch (e) { /* ignore */ } }
   db.profiles = db.profiles.filter(p => p.id !== id);
   delete db.data[id];
+  delete db.admin.profiles[id];
   if (db.lastId === id) db.lastId = null;
   save();
   writeDb(db);
+}
+
+// ---- admin mode ----
+function persist() {
+  if (active && !active.guest) db.data[active.id] = state;
+  try { writeDb(db); } catch (e) { /* storage full or private mode */ }
+}
+
+export const adminConfigData = () => db.admin;
+export function writeAdminConfig(next) { db.admin = cleanAdmin(next); persist(); }
+
+// Sets a saved profile's daily goal (the same value the learner picks on the Me page).
+export function setProfileGoal(id, min) {
+  const s = profileState(id);
+  if (!s || !getProfile(id)) return;
+  s.settings = s.settings || {};
+  s.settings.goalMin = min;
+  persist();
+}
+
+// Clears one profile's progress; keeps its name, avatar, PIN and settings.
+export function resetProfileProgress(id) {
+  if (!getProfile(id)) return;
+  if (active && active.id === id) return resetAll();
+  const fresh = defaults();
+  fresh.onboarded = true;
+  fresh.settings = merge(defaults().settings, (db.data[id] || {}).settings);
+  db.data[id] = fresh;
+  persist();
+}
+
+// Deletes every profile, all progress and the admin configuration on this device.
+export function wipeAllData() {
+  clearTimeout(timer); timer = null;
+  active = null;
+  pendingV1 = null;
+  replaceState(defaults());
+  db = emptyDb();
+  try { sessionStorage.removeItem(SESSION); } catch (e) { /* ignore */ }
+  localStorage.removeItem(V1);
+  localStorage.removeItem(KEY);
 }
 
 // ---- migration v1 -> v2 (runs once; the completion flag and the data are written together) ----
@@ -200,7 +256,7 @@ export function completeMigration({ name, avatar }) {
   const id = uuid();
   const t = now();
   const next = { schema: SCHEMA, migrated: true, migratedAt: t, lastId: id,
-    profiles: [{ id, name: n, avatar, pin: null, created: t, lastUsed: t }], data: { [id]: pendingV1 } };
+    profiles: [{ id, name: n, avatar, pin: null, created: t, lastUsed: t }], data: { [id]: pendingV1 }, admin: cleanAdmin(db.admin) };
   writeDb(next); // if this throws, v1 is untouched and the prompt shows again
   db = next;
   pendingV1 = null;
@@ -215,6 +271,7 @@ export function exportBackup() {
   return {
     app: BACKUP_APP, schemaVersion: SCHEMA, exportedAt: now(),
     profiles: db.profiles.map(p => ({ ...p, state: profileState(p.id) || defaults() })),
+    adminConfig: clone(db.admin),
   };
 }
 
@@ -231,6 +288,7 @@ export function parseBackup(text) {
     !ids.has(p.id) && ids.add(p.id) && cleanName(p.name) && p.state && typeof p.state === "object")) {
     return bad("This backup file is damaged.", "Tệp sao lưu bị hỏng.");
   }
+  if (b.adminConfig !== undefined && !isObj(b.adminConfig)) return bad("This backup file is damaged.", "Tệp sao lưu bị hỏng.");
   return { ok: true, backup: b };
 }
 
@@ -242,6 +300,9 @@ export function importBackup(b) {
       created: p.created || now(), lastUsed: p.lastUsed || p.created || now() });
     next.data[p.id] = merge(defaults(), clone(p.state));
   }
+  // Older backups have no admin config: keep this device's one.
+  next.admin = cleanAdmin(clone(b.adminConfig || db.admin));
+  for (const id of Object.keys(next.admin.profiles)) if (!next.data[id]) delete next.admin.profiles[id];
   clearTimeout(timer); timer = null;
   writeDb(next); // throws on failure, before anything in memory changes
   db = next;
