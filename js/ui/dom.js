@@ -1,10 +1,12 @@
 // Small DOM helpers shared by all screens.
+import { cfg } from "../admin-config.js";
 export const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c =>
   ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-// Bilingual label: English first, Vietnamese support text below.
+// Bilingual label: English first with Vietnamese support text below (or the reverse when the UI language is VI-first).
 export function bi(en, vi) {
   if (en && typeof en === "object") { vi = en.vi; en = en.en; }
+  if (vi && cfg("ui_language") === "vi") return esc(vi) + '<span class="vi en-sub" lang="en">' + esc(en) + "</span>";
   return esc(en) + (vi ? '<span class="vi">' + esc(vi) + "</span>" : "");
 }
 
@@ -47,4 +49,4 @@ export function shuffle(a) {
   return a;
 }
 
-export function confirmBi(en, vi) { return window.confirm(en + "\n" + vi); }
+export function confirmBi(en, vi) { return window.confirm(cfg("ui_language") === "vi" ? vi + "\n" + en : en + "\n" + vi); }

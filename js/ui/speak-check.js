@@ -1,11 +1,12 @@
 // "Say it" widget: keyword-spotting speech check with an honest "I heard: ..." readout.
 // Never shows a percentage or pronunciation score. Falls back to self-check.
 import { state } from "../storage.js";
+import { cfg } from "../admin-config.js";
 import * as rec from "../speech/recognition.js";
 import { keywordsFor, check } from "../speech/keywords.js";
 import { esc, bi, button, listenRow } from "./dom.js";
 
-export function canRecognize() { return rec.supported && state.settings.recognition; }
+export function canRecognize() { return rec.supported && state.settings.recognition && cfg("speech_recognition_enabled"); }
 
 // opts: { phrases: [phrase], onAttempt(result), onDone(result), who }
 export function mountSpeakCheck(el, opts) {

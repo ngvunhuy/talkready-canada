@@ -6,7 +6,8 @@ import * as srs from "../srs.js";
 import { countLesson } from "../retention.js";
 import { stop as stopSpeech } from "../speech/tts.js";
 import { abort as stopRec } from "../speech/recognition.js";
-import { esc, bi, button, confirmBi } from "../ui/dom.js";
+import { esc, bi, button, confirmBi, phraseCard } from "../ui/dom.js";
+import { cfg } from "../admin-config.js";
 import { today } from "../date.js";
 import { avatar, guideId } from "../ui/characters.js";
 
@@ -29,12 +30,22 @@ export function runLesson(root, pack, opts = {}) {
         '<button class="icon-btn" id="lesson-close" aria-label="Close / Đóng">✕</button>' +
         '<div class="lesson-meta"><div class="bar"><i id="lesson-bar"></i></div>' +
         '<div class="step-name" id="lesson-step"></div></div>' +
+        (cfg("sos_always_visible") ? '<button class="icon-btn sos-btn" id="lesson-sos" aria-label="SOS card / Thẻ cứu nguy" aria-expanded="false">🆘</button>' : "") +
       "</header>" +
+      (cfg("sos_always_visible") ? '<div class="sos-panel" id="lesson-sos-panel" hidden><div class="sos-card"><div class="sos-head">🆘 ' + bi(pack.sos.title) + "</div>" +
+        pack.sosPhrases.map(p => phraseCard(p, { num: false })).join("") + "</div></div>" : "") +
       '<div class="lesson-body" id="lesson-body"></div>' +
     "</div>";
   const body = root.querySelector("#lesson-body");
   const bar = root.querySelector("#lesson-bar");
   const stepName = root.querySelector("#lesson-step");
+
+  const sosBtn = root.querySelector("#lesson-sos");
+  if (sosBtn) sosBtn.onclick = () => {
+    const panel = root.querySelector("#lesson-sos-panel");
+    panel.hidden = !panel.hidden;
+    sosBtn.setAttribute("aria-expanded", String(!panel.hidden));
+  };
 
   root.querySelector("#lesson-close").onclick = () => {
     if (index === 0 || confirmBi("Leave this lesson?", "Rời bài học này?")) { teardown(); opts.onExit && opts.onExit(); }

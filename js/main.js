@@ -14,6 +14,8 @@ import { renderMe } from "./ui/me.js";
 import { renderPicker, renderNewProfile, renderPinEntry, renderMigrate, renderEditProfile, renderSetPin, profileAvatar } from "./ui/profiles.js";
 import { bi, button } from "./ui/dom.js";
 import { loadCharacters } from "./ui/characters.js";
+import { applyConfig, cfg } from "./admin-config.js";
+import { isLocked } from "./levels.js";
 
 const view = document.getElementById("view");
 const tabs = document.getElementById("tabs");
@@ -41,6 +43,7 @@ const ROUTES = [
 
 async function lesson(id, opts, exitTo = "#/home") {
   const pack = await loadPack(id);
+  if (isLocked(pack, cfg("roleplay_cap"))) return go("#/pack/" + id); // the pack page shows why it is locked
   current = runLesson(view, pack, { steps: LESSON_LOOP, ...opts, onExit: () => go(exitTo) });
 }
 
@@ -59,6 +62,7 @@ async function route() {
     else if (state.onboarded && (hash === "#/" || hash === "#/welcome" || hash === "#/start")) hash = "#/home";
   }
   paused = picking;
+  applyConfig(); // the active profile may have changed
   updateHeader(picking);
 
   document.body.classList.remove("in-lesson", "no-tabs");
@@ -110,14 +114,25 @@ function updateHeader(picking) {
     '<span class="who-txt">' + bi("Switch", "Đổi") + "</span>";
   who.setAttribute("aria-label", "Switch user / Đổi người dùng" + (p ? " (" + p.name + ")" : ""));
   guestBar.hidden = !isGuest();
+  guestBar.innerHTML = bi("Guest mode: progress is not saved.", "Chế độ khách: tiến độ không được lưu.");
+  tabs.querySelectorAll("a").forEach(a => { a.querySelector(".tab-txt").innerHTML = bi(TAB_LABELS[a.dataset.tab]); });
 }
+const TAB_LABELS = { home: { en: "Today", vi: "Hôm nay" }, packs: { en: "Situations", vi: "Tình huống" },
+  review: { en: "Review", vi: "Ôn tập" }, me: { en: "Me", vi: "Tôi" } };
 who.onclick = () => go("#/profiles");
 
 // Any element with data-say speaks its text (1x or 0.75x).
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-say]");
   if (!b) return;
-  speak(b.dataset.say, { rate: +b.dataset.rate || 1, who: b.dataset.who || "you" });
+  speak(b.dataset.say, { rate: +b.dataset.rate || cfg("tts_rate_default"), who: b.dataset.who || "you" });
+});
+
+// Reduced / minimal Vietnamese support: translations start hidden; tap the card to show them.
+document.addEventListener("click", e => {
+  if (!document.documentElement.classList.contains("vi-fade")) return;
+  const c = e.target.closest(".phrase, .bubble, .note");
+  if (c && !e.target.closest(".listen-row")) c.classList.toggle("vi-open");
 });
 
 // Practice timer: counts active, visible time with recent interaction (no idle counting).

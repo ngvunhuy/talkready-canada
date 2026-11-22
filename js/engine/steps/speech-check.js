@@ -1,5 +1,6 @@
 import { esc, bi, button, phraseCard } from "../../ui/dom.js";
 import { mountSpeakCheck } from "../../ui/speak-check.js";
+import { cfg } from "../../admin-config.js";
 
 // Say the phrase from its Vietnamese meaning; keyword spotting checks it.
 export default {
@@ -16,10 +17,11 @@ export default {
         '<p class="counter">' + (i + 1) + " / " + items.length + "</p>" +
         "<h2>" + bi("Say this in English", "Nói câu này bằng tiếng Anh") + "</h2>" +
         '<div class="card prompt-vi">' + esc(p.vi) + "</div>" +
-        '<div id="sc-model"><button class="link" id="sc-hint">' + bi("Show the English", "Xem câu tiếng Anh") + "</button></div>" +
+        '<div id="sc-model">' + (cfg("hints_enabled") ? '<button class="link" id="sc-hint">' + bi("Show the English", "Xem câu tiếng Anh") + "</button>" : "") + "</div>" +
         '<div id="sc-box"></div>';
       const reveal = () => { body.querySelector("#sc-model").innerHTML = phraseCard(p, { vi: false }); };
-      body.querySelector("#sc-hint").onclick = reveal;
+      const hb = body.querySelector("#sc-hint");
+      if (hb) hb.onclick = reveal;
       widget = mountSpeakCheck(body.querySelector("#sc-box"), {
         phrases: [p],
         onAttempt: reveal,

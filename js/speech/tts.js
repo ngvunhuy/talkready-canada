@@ -1,4 +1,5 @@
 // Text-to-speech adapter (Web Speech API speechSynthesis). No network, no keys.
+import { cfg } from "../admin-config.js";
 const synth = typeof window !== "undefined" ? window.speechSynthesis : null;
 let voices = { you: null, other: null };
 let listeners = new Set();
@@ -31,7 +32,7 @@ export function cleanForSpeech(text) {
 export function onSpeak(fn) { listeners.add(fn); }
 
 // Returns a promise that resolves when speech ends (or fails).
-export function speak(text, { rate = 1, who = "you" } = {}) {
+export function speak(text, { rate = cfg("tts_rate_default"), who = "you" } = {}) {
   listeners.forEach(fn => fn());
   if (!supported) return Promise.resolve(false);
   synth.cancel();
