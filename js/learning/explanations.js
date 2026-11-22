@@ -21,5 +21,6 @@ export function template(id) { return (data && data.templates[id]) || null; }
 
 // Fills {got}, {expected} and {meaning} in one template text.
 export function fill(text, slots) {
-  return String(text || "").replace(/\{(got|expected|meaning)\}/g, (m, k) => (slots[k] ? String(slots[k]) : "…"));
+  return String(text || "").replace(/\{(got|expected|meaning)\}/g, (m, k) => (slots[k] ? String(slots[k]) : "…"))
+    .replace(/([?!.])([”"]?)\./g, "$1$2");
 }
