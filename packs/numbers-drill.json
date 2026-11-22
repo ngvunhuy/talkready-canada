@@ -1,0 +1,401 @@
+{
+ "schemaVersion": 1,
+ "id": "numbers",
+ "note": "Generative numbers drill (R-02). All copy and number phrase data live here; js/learning/numbers.js only generates values from these rules. Values are random every run. Distractors differ from the answer by one digit (quantities: a nearby number of the same item). {spoken} = the spoken form, {written} = the written form.",
+ "band": "a0a1",
+ "placeAfter": "cafe-counter",
+ "unlockAfter": "cafe-counter",
+ "roundItems": 5,
+ "roundPlan": [
+  "money",
+  "time",
+  "phone",
+  "qty",
+  "money"
+ ],
+ "avoid": [
+  "$4.50",
+  "$6.25",
+  "$23.40"
+ ],
+ "icon": "🔢",
+ "title": {
+  "en": "Numbers drill",
+  "vi": "Luyện số"
+ },
+ "canDo": {
+  "en": "I can hear and say a new price, time, phone number or quantity.",
+  "vi": "Tôi có thể nghe và nói một giá tiền, giờ, số điện thoại hoặc số lượng mới."
+ },
+ "intro": {
+  "en": "New numbers every time: prices, times, phone numbers and how many. Short rounds, no score.",
+  "vi": "Mỗi lần là số mới: giá tiền, giờ, số điện thoại và số lượng. Vòng ngắn, không chấm điểm."
+ },
+ "rulesTitle": {
+  "en": "How people say numbers",
+  "vi": "Người ta nói số thế nào"
+ },
+ "rules": [
+  {
+   "id": "money",
+   "icon": "💵",
+   "written": "$7.35",
+   "say": "seven thirty-five",
+   "en": "Prices: say the dollars, then the cents. You can leave out “dollars” and “cents”.",
+   "vi": "Giá tiền: nói số đô trước, rồi số xu. Có thể bỏ chữ “dollars” và “cents”."
+  },
+  {
+   "id": "cents",
+   "icon": "🪙",
+   "written": "$4.05",
+   "say": "four oh five",
+   "en": "Cents under 10: say “oh” first.",
+   "vi": "Xu nhỏ hơn 10: nói “oh” (số 0) trước."
+  },
+  {
+   "id": "time",
+   "icon": "🕑",
+   "written": "2:45 · 3:00",
+   "say": "two forty-five · three o'clock",
+   "en": "Times: hour, then minutes. On the hour, say “o'clock”.",
+   "vi": "Giờ: nói giờ, rồi phút. Giờ chẵn thì nói “o'clock”."
+  },
+  {
+   "id": "phone",
+   "icon": "📞",
+   "written": "604-555-0137",
+   "say": "six oh four, five five five, oh one three seven",
+   "en": "Phone numbers: one digit at a time, with a short pause between groups. 0 is “oh”.",
+   "vi": "Số điện thoại: đọc từng chữ số, nghỉ ngắn giữa các nhóm. Số 0 đọc là “oh”."
+  },
+  {
+   "id": "teens",
+   "icon": "👂",
+   "written": "13 · 30",
+   "say": "thir-TEEN · THIR-ty",
+   "en": "13–19 have the stress at the end; 30, 40, 50… at the start.",
+   "vi": "13–19 nhấn ở cuối; 30, 40, 50… nhấn ở đầu."
+  }
+ ],
+ "modes": {
+  "listen": {
+   "icon": "👂",
+   "en": "Listen",
+   "vi": "Nghe",
+   "about": {
+    "en": "Hear a number, pick what you heard.",
+    "vi": "Nghe một số, chọn số bạn nghe được."
+   },
+   "prompt": {
+    "en": "What number did you hear?",
+    "vi": "Bạn nghe thấy số nào?"
+   }
+  },
+  "say": {
+   "icon": "🗣️",
+   "en": "Say",
+   "vi": "Nói",
+   "about": {
+    "en": "See a number, say it out loud.",
+    "vi": "Nhìn một số, nói to số đó."
+   },
+   "prompt": {
+    "en": "Say this number out loud",
+    "vi": "Hãy nói to số này"
+   }
+  }
+ },
+ "copy": {
+  "rounds": {
+   "en": "Rounds completed",
+   "vi": "Số vòng đã xong"
+  },
+  "noRounds": {
+   "en": "No rounds yet. Start with Listen.",
+   "vi": "Chưa có vòng nào. Hãy bắt đầu với phần Nghe."
+  },
+  "start": {
+   "en": "Start",
+   "vi": "Bắt đầu"
+  },
+  "play": {
+   "en": "Play again",
+   "vi": "Nghe lại"
+  },
+  "right": {
+   "en": "Yes! That's it.",
+   "vi": "Đúng rồi!"
+  },
+  "wrong": {
+   "en": "Not quite. The answer is in green.",
+   "vi": "Chưa đúng. Đáp án là ô màu xanh."
+  },
+  "sayIt": {
+   "en": "Say it like this",
+   "vi": "Nói như thế này"
+  },
+  "next": {
+   "en": "Next",
+   "vi": "Tiếp theo"
+  },
+  "roundDone": {
+   "en": "Round done",
+   "vi": "Xong một vòng"
+  },
+  "roundNote": {
+   "en": "Every round has new numbers. Come back any time.",
+   "vi": "Mỗi vòng đều có số mới. Quay lại bất cứ lúc nào."
+  },
+  "again": {
+   "en": "Another round",
+   "vi": "Thêm một vòng"
+  },
+  "otherMode": {
+   "en": "Try the other mode",
+   "vi": "Thử phần còn lại"
+  },
+  "back": {
+   "en": "Back",
+   "vi": "Quay lại"
+  },
+  "locked": {
+   "en": "Opens after Lesson 1 (Café counter).",
+   "vi": "Mở sau Bài 1 (Quầy cà phê)."
+  },
+  "entry": {
+   "en": "New prices, times and phone numbers every time",
+   "vi": "Giá tiền, giờ và số điện thoại mới mỗi lần"
+  }
+ },
+ "words": {
+  "ones": [
+   "zero",
+   "one",
+   "two",
+   "three",
+   "four",
+   "five",
+   "six",
+   "seven",
+   "eight",
+   "nine",
+   "ten",
+   "eleven",
+   "twelve",
+   "thirteen",
+   "fourteen",
+   "fifteen",
+   "sixteen",
+   "seventeen",
+   "eighteen",
+   "nineteen"
+  ],
+  "tens": [
+   "",
+   "",
+   "twenty",
+   "thirty",
+   "forty",
+   "fifty",
+   "sixty",
+   "seventy",
+   "eighty",
+   "ninety"
+  ],
+  "zero": "oh",
+  "zeroAlts": [
+   "oh",
+   "o",
+   "zero"
+  ],
+  "oclock": "o'clock",
+  "oclockAlts": [
+   "o'clock",
+   "o clock",
+   "oclock",
+   "00"
+  ]
+ },
+ "categories": {
+  "money": {
+   "label": {
+    "en": "Price",
+    "vi": "Giá tiền"
+   },
+   "icon": "💵",
+   "dollars": [
+    1,
+    29
+   ],
+   "cents": [
+    1,
+    99
+   ],
+   "frames": [
+    {
+     "en": "That's {spoken}, please.",
+     "vi": "Của bạn là {written} ạ."
+    },
+    {
+     "en": "Your total is {spoken}.",
+     "vi": "Tổng cộng là {written}."
+    },
+    {
+     "en": "It comes to {spoken}.",
+     "vi": "Hết {written}."
+    }
+   ]
+  },
+  "time": {
+   "label": {
+    "en": "Time",
+    "vi": "Giờ"
+   },
+   "icon": "🕑",
+   "kinds": [
+    {
+     "id": "clock",
+     "hours": [
+      1,
+      12
+     ],
+     "minuteStep": 1,
+     "frames": [
+      {
+       "en": "It's {spoken} now.",
+       "vi": "Bây giờ là {written}."
+      },
+      {
+       "en": "We close at {spoken}.",
+       "vi": "Quán đóng cửa lúc {written}."
+      }
+     ]
+    },
+    {
+     "id": "shift",
+     "hours": [
+      5,
+      11
+     ],
+     "minuteStep": 15,
+     "frames": [
+      {
+       "en": "Your shift starts at {spoken}.",
+       "vi": "Ca của bạn bắt đầu lúc {written}."
+      },
+      {
+       "en": "Your break is at {spoken}.",
+       "vi": "Giờ nghỉ của bạn là {written}."
+      }
+     ]
+    }
+   ]
+  },
+  "phone": {
+   "label": {
+    "en": "Phone number",
+    "vi": "Số điện thoại"
+   },
+   "icon": "📞",
+   "areaCodes": [
+    "604",
+    "778",
+    "236",
+    "416",
+    "647",
+    "437",
+    "514",
+    "438",
+    "403",
+    "587",
+    "780",
+    "613",
+    "902",
+    "204"
+   ],
+   "frames": [
+    {
+     "en": "My number is {spoken}.",
+     "vi": "Số của tôi là {written}."
+    },
+    {
+     "en": "Call me at {spoken}.",
+     "vi": "Gọi cho tôi theo số {written}."
+    }
+   ]
+  },
+  "qty": {
+   "label": {
+    "en": "How many",
+    "vi": "Số lượng"
+   },
+   "icon": "🧺",
+   "range": [
+    1,
+    12
+   ],
+   "sizes": [
+    {
+     "en": "small",
+     "vi": "nhỏ"
+    },
+    {
+     "en": "medium",
+     "vi": "vừa"
+    },
+    {
+     "en": "large",
+     "vi": "lớn"
+    }
+   ],
+   "items": [
+    {
+     "one": "latte",
+     "many": "lattes",
+     "vi": "ly latte",
+     "sized": true
+    },
+    {
+     "one": "coffee",
+     "many": "coffees",
+     "vi": "ly cà phê",
+     "sized": true
+    },
+    {
+     "one": "tea",
+     "many": "teas",
+     "vi": "ly trà",
+     "sized": true
+    },
+    {
+     "one": "muffin",
+     "many": "muffins",
+     "vi": "bánh muffin",
+     "sized": false
+    },
+    {
+     "one": "cookie",
+     "many": "cookies",
+     "vi": "bánh quy",
+     "sized": false
+    },
+    {
+     "one": "bagel",
+     "many": "bagels",
+     "vi": "bánh bagel",
+     "sized": false
+    }
+   ],
+   "frames": [
+    {
+     "en": "Can I get {spoken}, please?",
+     "vi": "Cho tôi {written} nhé?"
+    },
+    {
+     "en": "{Spoken}, please.",
+     "vi": "Cho tôi {written}."
+    }
+   ]
+  }
+ }
+}
