@@ -188,6 +188,55 @@ async function main() {
       line === String(storage.state.streak.count) && untouched && full, JSON.stringify({ line, streak: storage.state.streak.count, untouched, full }));
   }
 
+  // ---- Simple Me + picker (S-3): read-only, no destructive controls, Guest/Add hidden; all reversible ----
+  {
+    const config = await import("../js/admin-config.js");
+    const srs = await import("../js/srs.js");
+    const { renderMe } = await import("../js/ui/me.js");
+    const { renderPicker } = await import("../js/ui/profiles.js");
+    const { renderPhrasebook } = await import("../js/ui/packs.js");
+    const raw = () => localStorage.getItem("talkready.v2");
+    const el = document.createElement("div"), go = () => {};
+    const ids = () => [...el.querySelectorAll("button, input, a")].map(x => x.id || x.tagName).join(",");
+    const BAD = [".stats", ".goal-opt", "#me-place", "#me-rec", "#me-export", "#me-import", "#me-edit", "#me-admin", "#me-reset", "#me-drill", "#me-about", ".btn.danger", "input[type=file]"];
+    storage.activate(a); storage.save();
+    const before = raw();
+    config.setProfile(a, "simple_mode", true);
+    const cfgOn = raw();
+    await renderMe(el, go);
+    const meIds = ids(), meBad = BAD.filter(q => el.querySelector(q));
+    const lines = [el.querySelector("#me-streak b").textContent, el.querySelector("#me-done b").textContent];
+    const meUntouched = (storage.save(), raw()) === cfgOn;
+    renderPicker(el, go);
+    const pick = { tiles: el.querySelectorAll(".pick-tile[data-id]").length, add: !!el.querySelector("#pk-add"), guest: !!el.querySelector("#pk-guest"),
+      sub: !!el.querySelector(".pick-sub"), imp: !!el.querySelector("#me-import"), text: [...el.querySelectorAll(".pick-tile")].map(t => [...t.children].filter(c => !c.classList.contains("pav")).map(c => c.textContent).join("")).join("|") };
+    config.setGlobal("simple_picker_guest", true);
+    renderPicker(el, go);
+    const guestOn = !!el.querySelector("#pk-guest");
+    config.setGlobal("simple_picker_guest", undefined);
+    srs.add("cafe-counter", "17");
+    await renderPhrasebook(el, go, "cafe-counter");
+    el.querySelector('.add-srs[data-id="17"]').click();
+    const kept = srs.has("cafe-counter", "17");
+    config.setProfile(a, "simple_mode", undefined);
+    el.querySelector('.add-srs[data-id="17"]').click();
+    const removedFull = !srs.has("cafe-counter", "17");
+    await renderMe(el, go);
+    const fullMe = ["#me-edit", "#me-admin", "#me-reset", "#me-export"].every(q => el.querySelector(q));
+    renderPicker(el, go);
+    const fullPick = !!el.querySelector("#pk-add") && !!el.querySelector("#pk-guest");
+    storage.save();
+    check("simple me: only Switch user, Review, Help; no stats/goal/placement/speaking/backup/edit/admin/reset " + JSON.stringify({ meIds, meBad }),
+      meIds === "me-switch,me-review,me-help" && !meBad.length);
+    check("simple me: streak line = real streak, situations completed shown, rendering writes no data " + JSON.stringify(lines),
+      lines[0] === String(storage.state.streak.count) && /^\d+$/.test(lines[1]) && meUntouched);
+    check("simple picker: avatar + name only, no Add profile, no import, Guest hidden unless admin enables it " + JSON.stringify(pick),
+      pick.tiles === 2 && !pick.add && !pick.guest && !pick.sub && !pick.imp && pick.text === "Bao Hoa|QA Test" && guestOn);
+    check("simple phrasebook: tapping ✓ never removes a review card (full mode still can)", kept && removedFull);
+    check("simple me/picker: full Me and picker back when off; config byte-identical to before",
+      fullMe && fullPick && raw() === before, JSON.stringify({ fullMe, fullPick }));
+  }
+
   const failed = results.filter(r => !r.ok);
   out.innerHTML = results.map(r => '<span class="' + (r.ok ? "pass" : "fail") + '">' + (r.ok ? "PASS " : "FAIL ") + "</span>" + r.name.replace(/</g, "&lt;") + (r.ok ? "" : "\n    " + r.detail.replace(/</g, "&lt;"))).join("\n") +
     "\n\n" + (results.length - failed.length) + "/" + results.length + " passed";
