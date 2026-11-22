@@ -4,6 +4,9 @@ import { mountSpeakCheck } from "../../ui/speak-check.js";
 import { avatar, setMood, guideId } from "../../ui/characters.js";
 import { buildFeedback } from "../roleplay-feedback.js";
 import { cfg } from "../../admin-config.js";
+import { noteEvent } from "../../learning/mistakes.js";
+import { shortCard } from "../../learning/card.js";
+import { typeInfo } from "../../learning/explanations.js";
 
 // Scripted role-play with a goal. The other person speaks; the learner answers with pack phrases.
 export default {
@@ -35,7 +38,7 @@ export default {
       ctx.sub(t, rp.turns.length);
       const tr = rp.turns[t];
       const mood = tr.mood || baseMood;
-      const res = { attempts: 0, firstPass: false, pass: false, self: false, hint: false, missing: [] };
+      const res = { attempts: 0, firstPass: false, pass: false, self: false, hint: false, sos: false, missing: [], miss: null };
       results[t] = res;
       const hint = cfg("hints_enabled") && tr.hint && tr.hint.vi;
       body.innerHTML =
@@ -44,11 +47,28 @@ export default {
         '<div class="bubble other static"><span class="who">' + esc(pack.roles.other.en) + " · " + esc(pack.roles.other.vi) + "</span>" +
           '<span class="line">' + esc(tr.other.en) + '</span><span class="vi">' + esc(tr.other.vi || "") + "</span>" +
           listenRow(tr.other.en, "other") + "</div>" +
-        '<div id="rp-hint">' + (hint ? '<button class="link" id="rp-hint-btn">💡 ' + bi("Hint", "Gợi ý") + "</button>" : "") + "</div>" +
-        '<div id="rp-model"></div><div id="rp-box"></div>';
+        '<div id="rp-hint">' + (hint ? '<button class="link" id="rp-hint-btn">💡 ' + bi("Hint", "Gợi ý") + "</button>" : "") +
+          (pack.sosPhrases.length ? '<button class="link" id="rp-sos-btn">🆘 ' + bi("I'm stuck", "Tôi bị bí") + "</button>" : "") + "</div>" +
+        '<div id="rp-sos"></div><div id="rp-explain"></div><div id="rp-model"></div><div id="rp-box"></div>';
+      const you = tr.youPhrases;
+      // Communication mistake: this turn needed a hint or SOS, or the goal line was not said. One per turn.
+      const miss = ev => {
+        if (res.miss) return;
+        res.miss = noteEvent({ kind: "roleplay", packId: pack.id, scenarioId: rp.id, phraseId: you[0].id, expected: you.map(p => p.en).join(" "),
+          meaning: you.map(p => p.vi).join(" "), got: ev.got || "", hint: ev.hint, sos: ev.sos, pass: ev.pass, self: ev.self,
+          meta: { rp: rp.id, turn: t, other: { en: tr.other.en, vi: tr.other.vi || "" }, character: who } });
+        if (res.miss) body.querySelector("#rp-explain").innerHTML = shortCard(res.miss);
+      };
       const scene = body.querySelector(".scene");
       const hb = body.querySelector("#rp-hint-btn");
-      if (hb) hb.onclick = () => { res.hint = true; body.querySelector("#rp-hint").innerHTML = '<div class="card hint">💡 ' + esc(hint) + "</div>"; };
+      if (hb) hb.onclick = () => { res.hint = true; hb.outerHTML = '<div class="card hint">💡 ' + esc(hint) + "</div>"; miss({ hint: true }); };
+      const sb = body.querySelector("#rp-sos-btn");
+      if (sb) sb.onclick = () => {
+        res.sos = true; sb.remove();
+        body.querySelector("#rp-sos").innerHTML = '<div class="sos-card"><div class="sos-head">🆘 ' + bi(pack.sos.title) + "</div>" +
+          pack.sosPhrases.map(p => '<div class="line">' + esc(p.en) + '<span class="vi">' + esc(p.vi) + "</span></div>").join("") + "</div>";
+        miss({ sos: true });
+      };
       const showModel = () => {
         body.querySelector("#rp-model").innerHTML =
           '<div class="bubble you static"><span class="who">' + bi("Model answer", "Câu mẫu") + "</span>" +
@@ -61,6 +81,7 @@ export default {
           res.attempts++;
           if (res.attempts === 1) res.firstPass = !!r.pass && !r.self;
           res.pass = !!r.pass; res.self = !!r.self; res.typed = !!r.typed; res.missing = r.missing || [];
+          if (!r.self && !r.pass) miss({ pass: false, got: r.heard });
           setMood(scene, r.pass || r.partial ? "happy" : "listening");
           showModel();
         },
@@ -75,6 +96,13 @@ export default {
       ctx.markRoleplay(rp.id, fb);
       ctx.sub(1, 1);
       const standalone = !ctx.isLesson;
+      const types = {};
+      results.forEach(r => { if (r && r.miss) types[r.miss.errorType] = (types[r.miss.errorType] || 0) + 1; });
+      const top = Object.entries(types).sort((a, b) => b[1] - a[1])[0];
+      const ti = top && typeInfo(top[0]);
+      const typeLine = '<div class="card fb type-line"><div class="label">🧭 ' + bi("Most common mistake type", "Loại lỗi gặp nhiều nhất") + "</div>" +
+        (ti ? "<p>" + ti.icon + " " + bi(ti.en, ti.vi) + ' · <a href="#/drill/' + top[0] + '" class="link" id="rp-drill">' + bi("Practise my mistakes", "Luyện lại lỗi của tôi") + "</a></p>"
+          : "<p>" + bi("No mistakes noted in this role-play.", "Không ghi nhận lỗi nào trong phần đóng vai này.") + "</p>") + "</div>";
       body.innerHTML = '<div class="rp-intro">' +
         avatar(who, "happy", { cls: "lg center", say: bi("Goal reached!", "Đạt mục tiêu!") }) +
         '<div class="card goal done"><div class="en">✓ ' + esc(rp.goal.en) + '</div><div class="vi">' + esc(rp.goal.vi) + "</div></div>" +
@@ -85,7 +113,7 @@ export default {
             ? "<ul>" + fb.practice.map(p => '<li><b>' + esc(p.phrase.en) + "</b>" + bi(p.reason) + listenRow(p.phrase.en) + "</li>").join("") + "</ul>" +
               '<p class="tiny muted">' + bi("Added to your review.", "Đã thêm vào phần ôn tập.") + "</p>"
             : '<p>' + bi("Nothing to fix this time. Do it again tomorrow to make it stick.", "Lần này không có gì cần sửa. Ngày mai luyện lại để nhớ lâu hơn.") + "</p>") +
-        "</div>" +
+        "</div>" + typeLine +
         (avatar(guideId(), "happy", { cls: "sm", say: bi("Progress saved on this phone.", "Tiến độ đã được lưu trên điện thoại này.") })) +
         (standalone ? '<button class="link" id="rp-again">' + bi("Try this role-play again", "Luyện lại phần đóng vai này") + "</button>" : "") +
         button({ en: standalone ? "Done" : "Next", vi: standalone ? "Xong" : "Tiếp theo", kind: "primary sticky", id: "rp-next" }) + "</div>";

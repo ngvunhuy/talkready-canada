@@ -1,5 +1,7 @@
 import { esc, bi, button, shuffle } from "../../ui/dom.js";
 import { speak } from "../../speech/tts.js";
+import { noteEvent } from "../../learning/mistakes.js";
+import { shortCard } from "../../learning/card.js";
 
 const words = s => s.split(/\s+/).map(w => w.replace(/^[^\w'$]+|[^\w'$.]+$/g, "").replace(/\.$/, "")).filter(Boolean);
 
@@ -17,6 +19,7 @@ export default {
       let tiles = shuffle(correct.map((w, k) => ({ w, k })));
       if (tiles.every((t, k) => t.k === k) && tiles.length > 1) tiles.reverse();
       const answer = [];
+      let logged = false;
       function render(state) {
         body.innerHTML =
           '<p class="counter">' + (i + 1) + " / " + items.length + "</p>" +
@@ -47,8 +50,10 @@ export default {
           body.querySelector("#wo-next").onclick = () => { i++; i < items.length ? show() : ctx.next(); };
           speak(p.en);
         } else {
+          const miss = logged ? null : noteEvent({ kind: "wordOrder", packId: ctx.pack.id, phraseId: p.id, expected: p.en, got: answer.map(t => t.w).join(" "), meaning: p.vi, correct: false });
+          logged = true;
           after.innerHTML = '<p class="feedback try">' + bi("Not yet. Correct order:", "Chưa đúng. Thứ tự đúng là:") + "</p>" +
-            '<p class="model">' + esc(p.en) + "</p>" +
+            (miss ? shortCard(miss) : '<p class="model">' + esc(p.en) + "</p>") +
             '<div class="row2">' + button({ en: "Try again", vi: "Thử lại", kind: "secondary", id: "wo-retry" }) +
             button({ en: "Next", vi: "Tiếp theo", kind: "primary", id: "wo-next" }) + "</div>";
           body.querySelector("#wo-retry").onclick = () => { answer.length = 0; render(); };

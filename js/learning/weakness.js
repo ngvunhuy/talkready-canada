@@ -1,0 +1,85 @@
+// Per-profile weakness stats read from the mistake log: error-type counts, open items, review ordering
+// and the honest "why is this due" line. Read-only; mistakes.js writes the log.
+import { state } from "../storage.js";
+import { typeInfo } from "./explanations.js";
+
+const WEEK_MS = 7 * 86400000;
+
+export const learnOf = (s = state) => (s && s.learn) || { placement: null, log: [], older: { total: 0, byType: {} }, items: {} };
+
+// { errorType: count } across the kept log and the summarised older entries.
+export function typeCounts(s = state) {
+  const l = learnOf(s);
+  const out = {};
+  const older = (l.older && l.older.byType) || {};
+  for (const t of Object.keys(older)) out[t] = (out[t] || 0) + older[t];
+  for (const e of l.log || []) out[e.errorType] = (out[e.errorType] || 0) + 1;
+  return out;
+}
+
+// Error types from most to least frequent.
+export function typeOrder(s = state) {
+  return Object.entries(typeCounts(s)).filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1]).map(([t]) => t);
+}
+
+export function weakestType(s = state) {
+  const c = typeCounts(s);
+  const t = typeOrder(s)[0];
+  return t ? { type: t, count: c[t] } : null;
+}
+
+// Most-failed type first, then the most recent mistake, then the most misses.
+export function itemComparator(s = state) {
+  const order = typeOrder(s);
+  const rank = t => { const i = order.indexOf(t); return i < 0 ? 99 : i; };
+  return (a, b) => rank(a.type) - rank(b.type) || String(b.last).localeCompare(String(a.last)) || b.misses - a.misses;
+}
+
+// Unresolved mistake items, weakest first. opts.type limits to one error type.
+export function openItems({ type = null } = {}, s = state) {
+  const items = learnOf(s).items || {};
+  return Object.entries(items).filter(([, it]) => !it.resolved && (!type || it.type === type))
+    .map(([key, it]) => ({ key, ...it })).sort(itemComparator(s));
+}
+
+// The weakest open item for an SRS card ("packId/phraseId"), or null.
+function cardItem(cardKey, s) {
+  const list = openItems({}, s).filter(it => it.packId + "/" + it.phraseId === cardKey);
+  return list[0] || null;
+}
+
+// Stable re-order of due SRS entries ([key, card]) so weak, recently missed phrases come first.
+export function sortDue(entries, s = state) {
+  const cmp = itemComparator(s);
+  const withItem = entries.map((e, i) => ({ e, i, it: cardItem(e[0], s) }));
+  withItem.sort((a, b) => (a.it && b.it ? cmp(a.it, b.it) || a.i - b.i : a.it ? -1 : b.it ? 1 : a.i - b.i));
+  return withItem.map(x => x.e);
+}
+
+// Mistakes on one phrase within the last 7 days.
+export function weekMisses(cardKey, s = state, now = Date.now()) {
+  return (learnOf(s).log || []).filter(e => e.packId + "/" + e.phraseId === cardKey && now - Date.parse(e.date) < WEEK_MS);
+}
+
+const times = (n, en) => (n === 1 ? "once" : n === 2 ? "twice" : n + " times") + en;
+
+// One honest line (EN + VI) saying why a review card is due today.
+export function whyDue(cardKey, card, s = state) {
+  const week = weekMisses(cardKey, s);
+  const it = cardItem(cardKey, s);
+  if (week.length) {
+    const counts = {};
+    week.forEach(e => { counts[e.errorType] = (counts[e.errorType] || 0) + 1; });
+    const t = typeInfo(Object.entries(counts).sort((a, b) => b[1] - a[1])[0][0]);
+    return { en: "You missed this " + times(week.length, " this week") + " (" + t.en.toLowerCase() + ")",
+      vi: "Tuần này bạn sai câu này " + week.length + " lần (" + t.vi.toLowerCase() + ")" };
+  }
+  if (it) {
+    const t = typeInfo(it.type);
+    return { en: "You missed this " + times(it.misses, "") + " before and haven't fixed it yet (" + t.en.toLowerCase() + ")",
+      vi: "Trước đây bạn sai câu này " + it.misses + " lần, chưa sửa xong (" + t.vi.toLowerCase() + ")" };
+  }
+  if (card && card.later) return { en: "From a situation before your starting point, saved for later", vi: "Từ tình huống trước điểm bắt đầu của bạn, để ôn sau" };
+  if (card && !card.reps) return { en: "New phrase from your practice", vi: "Cụm từ mới từ bài luyện của bạn" };
+  return { en: "Due again " + (card ? card.int : 1) + " day(s) after your last review", vi: "Đến lịch ôn lại sau " + (card ? card.int : 1) + " ngày kể từ lần ôn trước" };
+}
