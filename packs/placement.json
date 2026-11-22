@@ -4,7 +4,7 @@
  "tiers": [
   { "id": "t1", "packs": ["cafe-counter", "cafe-06-sizes-milk", "cafe-07-tea-drinks"] },
   { "id": "t2", "packs": ["cafe-08-food", "cafe-09-cash", "cafe-10-for-here"] },
-  { "id": "t3", "packs": ["cafe-11-washroom-wifi", "cafe-12-regulars", "cafe-13-clarify", "cafe-14-closing"] }
+  { "id": "t3", "packs": ["cafe-11-washroom-wifi", "cafe-12-regulars", "cafe-13-clarify", "cafe-13a-first-week", "cafe-14-closing"] }
  ],
  "items": [
   { "kind": "listenPick", "tier": "t1" },
