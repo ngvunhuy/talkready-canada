@@ -58,6 +58,7 @@ export async function renderPack(root, go, id) {
     '<div class="row2">' +
       button({ en: "Phrasebook", vi: p.phrases.length + " cụm từ", icon: "📖", kind: "secondary", id: "pk-phrases" }) +
       button({ en: "SOS card", vi: "Thẻ cứu nguy", icon: "🆘", kind: "secondary", id: "pk-sos" }) + "</div>" +
+    button({ en: "When you don't understand", vi: "Khi bạn không hiểu", icon: "❓", kind: "secondary", id: "pk-repair" }) +
     (p.notes.length ? '<h3 class="section-h">🍁 ' + bi("Canada tips", "Lưu ý ở Canada") + "</h3>" +
       p.notes.map(n => '<div class="card note"><div class="en">' + esc(n.en) + '</div><div class="vi">' + esc(n.vi) + "</div>" + listenRow(n.en, "you", { slow: false }) + "</div>").join("") : "") +
     "</div>";
@@ -65,6 +66,7 @@ export async function renderPack(root, go, id) {
   if (start) start.onclick = () => go("#/lesson/" + p.id);
   root.querySelector("#pk-phrases").onclick = () => go("#/phrases/" + p.id);
   root.querySelector("#pk-sos").onclick = () => go("#/sos/" + p.id);
+  root.querySelector("#pk-repair").onclick = () => go("#/repair/" + p.id);
   root.querySelectorAll("[data-rp]").forEach(b => b.onclick = () => go("#/roleplay/" + p.id + "/" + b.dataset.rp));
 }
 

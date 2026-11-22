@@ -21,6 +21,7 @@ import { isLocked } from "./levels.js";
 import { renderPlacement } from "./learning/placement-ui.js";
 import { renderDrill } from "./learning/drill.js";
 import { loadExplanations } from "./learning/explanations.js";
+import { loadRepairCard, renderRepair } from "./ui/repair-card.js";
 
 const view = document.getElementById("view");
 const tabs = document.getElementById("tabs");
@@ -38,6 +39,7 @@ const ROUTES = [
   [/^#\/pack\/([\w-]+)$/, id => renderPack(view, go, id), "packs", "#/packs"],
   [/^#\/phrases\/([\w-]+)$/, id => renderPhrasebook(view, go, id), "packs", id => "#/pack/" + id],
   [/^#\/sos\/([\w-]+)$/, id => renderSos(view, go, id), "packs", id => "#/pack/" + id],
+  [/^#\/repair(?:\/([\w-]+))?$/, () => renderRepair(view), "packs", id => id ? "#/pack/" + id : "#/packs"],
   [/^#\/review$/, () => renderReview(view, go), "review"],
   [/^#\/me$/, () => renderMe(view, go), "me"],
   [/^#\/profile\/edit$/, () => renderEditProfile(view, go), "me", "#/me"],
@@ -50,7 +52,7 @@ const ROUTES = [
 ];
 
 async function lesson(id, opts, exitTo = "#/home") {
-  const [pack] = await Promise.all([loadPack(id), loadExplanations()]);
+  const [pack] = await Promise.all([loadPack(id), loadExplanations(), loadRepairCard().catch(e => console.warn(e))]);
   if (isLocked(pack, cfg("roleplay_cap"))) return go("#/pack/" + id); // the pack page shows why it is locked
   current = runLesson(view, pack, { steps: LESSON_LOOP, ...opts, onExit: () => go(exitTo) });
 }

@@ -10,6 +10,7 @@ import { esc, bi, button, confirmBi, phraseCard } from "../ui/dom.js";
 import { cfg } from "../admin-config.js";
 import { today } from "../date.js";
 import { avatar, guideId } from "../ui/characters.js";
+import { getRepairCard, repairCardHTML } from "../ui/repair-card.js";
 
 export const LESSON_LOOP = ["dialogue", "chunks", "listenPick", "wordOrder", "shadow", "speechCheck", "roleplay", "sos"];
 
@@ -21,6 +22,7 @@ export function packProgress(packId) {
 // opts: { steps?: string[], roleplayId?: string, onExit(), mode?: "lesson"|"roleplay" }
 export function runLesson(root, pack, opts = {}) {
   const steps = opts.steps || LESSON_LOOP;
+  const repair = getRepairCard();
   let index = 0;
   let cleanup = null;
 
@@ -31,21 +33,29 @@ export function runLesson(root, pack, opts = {}) {
         '<div class="lesson-meta"><div class="bar"><i id="lesson-bar"></i></div>' +
         '<div class="step-name" id="lesson-step"></div></div>' +
         (cfg("sos_always_visible") ? '<button class="icon-btn sos-btn" id="lesson-sos" aria-label="SOS card / Thẻ cứu nguy" aria-expanded="false">🆘</button>' : "") +
+        (repair ? '<button class="icon-btn repair-btn" id="lesson-repair" aria-label="When you don\'t understand / Khi bạn không hiểu" title="When you don\'t understand / Khi bạn không hiểu" aria-expanded="false">❓</button>' : "") +
       "</header>" +
       (cfg("sos_always_visible") ? '<div class="sos-panel" id="lesson-sos-panel" hidden><div class="sos-card"><div class="sos-head">🆘 ' + bi(pack.sos.title) + "</div>" +
         pack.sosPhrases.map(p => phraseCard(p, { num: false })).join("") + "</div></div>" : "") +
+      (repair ? '<div class="sos-panel repair-panel" id="lesson-repair-panel" hidden>' + repairCardHTML(repair) +
+        '<button class="btn secondary" id="lesson-repair-close"><span class="btn-txt">' + bi("Close", "Đóng") + "</span></button></div>" : "") +
       '<div class="lesson-body" id="lesson-body"></div>' +
     "</div>";
   const body = root.querySelector("#lesson-body");
   const bar = root.querySelector("#lesson-bar");
   const stepName = root.querySelector("#lesson-step");
 
-  const sosBtn = root.querySelector("#lesson-sos");
-  if (sosBtn) sosBtn.onclick = () => {
-    const panel = root.querySelector("#lesson-sos-panel");
-    panel.hidden = !panel.hidden;
-    sosBtn.setAttribute("aria-expanded", String(!panel.hidden));
-  };
+  // Header panels (SOS card, repair card): at most one open at a time.
+  const panels = [["#lesson-sos", "#lesson-sos-panel"], ["#lesson-repair", "#lesson-repair-panel"]]
+    .map(([b, p]) => [root.querySelector(b), root.querySelector(p)]).filter(([b]) => b);
+  const togglePanel = (btn, open) => panels.forEach(([b, p]) => {
+    const on = b === btn && open;
+    p.hidden = !on;
+    b.setAttribute("aria-expanded", String(on));
+  });
+  panels.forEach(([b, p]) => { b.onclick = () => togglePanel(b, p.hidden); });
+  const repairClose = root.querySelector("#lesson-repair-close");
+  if (repairClose) repairClose.onclick = () => togglePanel(null, false);
 
   root.querySelector("#lesson-close").onclick = () => {
     if (index === 0 || confirmBi("Leave this lesson?", "Rời bài học này?")) { teardown(); opts.onExit && opts.onExit(); }

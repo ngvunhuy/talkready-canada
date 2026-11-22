@@ -96,6 +96,14 @@ async function main() {
     .map(s => s.split("|")).filter(([en, vi]) => !txt(bi(en, vi)).includes(en + " " + vi));
   check("bi(): EN and VI separated by a space", !jam.length, JSON.stringify(jam));
 
+  // ---- Repair card: 7 strategies from day 1, every phrase EN + VI, cafe-13 references resolved ----
+  const { loadRepairCard, repairCardHTML } = await import("../js/ui/repair-card.js");
+  const rc = await loadRepairCard();
+  const rcBad = rc.strategies.flatMap(s => s.items.filter(p => !p.en || !p.vi).map(() => s.id));
+  check("repair card: 7 strategies incl. missing-word and show, all EN + VI", rc.strategies.length === 7 && !rcBad.length &&
+    ["repeat", "slow", "point", "write", "spell", "word", "show"].every(id => rc.strategies.some(s => s.id === id)) &&
+    /How do you say this in English\?/.test(repairCardHTML()) && /Let me show you\./.test(repairCardHTML()), JSON.stringify(rcBad));
+
   // ---- Minutes: two profiles, activity on one, idle time on the other ----
   const a = storage.createProfile({ name: "Mai Anh", avatar: null });
   const b = storage.createProfile({ name: "QA Test", avatar: null });
