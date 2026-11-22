@@ -8,13 +8,14 @@ import { supported as recSupported } from "../speech/recognition.js";
 import { supported as ttsSupported } from "../speech/tts.js";
 import { goalRing, weekStrip } from "./home.js";
 import { goalProgress } from "../retention.js";
-import { esc, bi, button, confirmBi } from "./dom.js";
-import { cfg } from "../admin-config.js";
+import { esc, bi, biVi, button, confirmBi } from "./dom.js";
+import { cfg, isSimple } from "../admin-config.js";
 import { placement } from "../learning/placement.js";
-import { getCachedPack } from "../content-loader.js";
+import { getCachedPack, loadAllPacks } from "../content-loader.js";
 import { openItems } from "../learning/weakness.js";
 
 export function renderMe(root, go) {
+  if (isSimple()) return renderSimpleMe(root, go);
   const recOn = recSupported && cfg("speech_recognition_enabled");
   const lessons = Object.values(state.packs).reduce((n, p) => n + (p.lessons || 0), 0);
   const me = activeProfile();
@@ -78,7 +79,29 @@ export function renderMe(root, go) {
   wireBackup(root, go);
 }
 
-function profileCard(p) {
+// Simple Me: who I am, switch user, Review, two achievement lines, Help. Read-only: no settings,
+// no backup, no edit, no admin, no reset; nothing here can change or delete learning data.
+async function renderSimpleMe(root, go) {
+  const packs = await loadAllPacks();
+  const done = packs.filter(p => {
+    const rec = state.packs[p.id];
+    return rec && p.roleplays.length && (rec.roleplays || []).length >= p.roleplays.length; // same rule as the ✓ on Home
+  }).length;
+  const n = state.streak.count;
+  root.innerHTML = '<div class="screen simple-me">' + profileCard(activeProfile(), { simple: true }) +
+    button({ en: "Review", vi: "Ôn tập", icon: "🔁", kind: "secondary big", id: "me-review", viFirst: true }) +
+    '<section class="card s-achieve">' +
+      '<p id="me-streak"><span aria-hidden="true">🔥</span> <b>' + n + "</b> " + biVi("day streak", "ngày liên tiếp") + "</p>" +
+      '<p id="me-done"><span aria-hidden="true">🏆</span> <b>' + done + "</b> " + biVi(done === 1 ? "situation completed" : "situations completed", "tình huống đã hoàn thành") + "</p>" +
+    "</section>" +
+    button({ en: "Help", vi: "Trợ giúp", icon: "❓", kind: "secondary", id: "me-help", viFirst: true }) +
+    "</div>";
+  root.querySelector("#me-switch").onclick = () => go("#/profiles");
+  root.querySelector("#me-review").onclick = () => go("#/review");
+  root.querySelector("#me-help").onclick = () => go("#/about");
+}
+
+function profileCard(p, { simple = false } = {}) {
   if (!p) {
     return '<section class="card me-profile"><span class="pav lg guest-ico" aria-hidden="true">👤</span><div>' +
       '<div class="me-name">' + bi("Guest", "Khách") + "</div>" +
@@ -88,8 +111,9 @@ function profileCard(p) {
   return '<section class="card me-profile">' + profileAvatar(p, "lg") + "<div>" +
     '<div class="me-name">' + esc(p.name) + "</div>" +
     '<div class="tiny muted">' + (p.pin ? "🔒 " + bi("PIN on", "Có mã PIN") : bi("Saved on this phone", "Lưu trên điện thoại này")) + "</div></div></section>" +
+    (simple ? button({ en: "Switch user", vi: "Đổi người dùng", icon: "🔄", kind: "secondary", id: "me-switch", viFirst: true }) :
     '<div class="row2">' + button({ en: "Switch user", vi: "Đổi người dùng", icon: "🔄", kind: "secondary", id: "me-switch" }) +
-    button({ en: "Edit profile", vi: "Sửa hồ sơ", icon: "✏️", kind: "secondary", id: "me-edit" }) + "</div>";
+    button({ en: "Edit profile", vi: "Sửa hồ sơ", icon: "✏️", kind: "secondary", id: "me-edit" }) + "</div>");
 }
 
 function stat(icon, n, en, vi) {
