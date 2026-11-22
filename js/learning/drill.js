@@ -12,7 +12,7 @@ import { openItems } from "./weakness.js";
 import { loadExplanations, typeInfo, templateId } from "./explanations.js";
 import { shortCard } from "./card.js";
 import { loadVariants, vary, otherCustomer, sessionSize, sessionMinutes } from "./variants.js";
-import { loadNumbers, numbersData, generate, NUMBERS_ID } from "./numbers.js";
+import { loadNumbers, numbersData, generate, writtenVi, NUMBERS_ID } from "./numbers.js";
 import { numberQuestion, sayItLikeThis } from "./numbers-ui.js";
 import { loadRepairCard } from "../ui/repair-card.js";
 import { acceptFor } from "../engine/off-script.js";
@@ -106,8 +106,10 @@ export async function renderDrill(root, go, type = null) {
   const cleanup = () => { if (widget) { widget.destroy(); widget = null; } };
 
   const audioOnly = cfg("audio_only") === true; // admin-only: no English to read until the learner answers
-  // Audio only: listen-pick and speaking answers are not listed in English before they are asked.
-  const introLine = q => (audioOnly && ["listenPick", "say", "roleplay"].includes(q.kind) ? meaningOf(q) : lineOf(q));
+  // Audio only: the intro lists every item in Vietnamese, so no English shows before it is asked.
+  const numberLabelVi = q => { const c = numbersData().categories[q.item.cat]; return c.icon + " " + c.label.vi + (q.mode === "listen" ? "" : ": " + writtenVi(q.item.cat, q.item.v)); };
+  const introLine = q => (!audioOnly ? lineOf(q) : q.kind === "numbers" ? numberLabelVi(q) : meaningOf(q));
+  const tagText = l => (audioOnly ? esc(l.vi) : bi(l)); // audio only: item subtitles are Vietnamese only
 
   function intro() {
     root.innerHTML = '<div class="screen drill">' +
@@ -123,7 +125,7 @@ export async function renderDrill(root, go, type = null) {
 
   function head(q) {
     return '<p class="counter">' + (i + 1) + " / " + qs.length + " · " + typeInfo(q.it.type).icon + " " + bi(typeInfo(q.it.type)) + "</p>" +
-      (q.label ? '<p class="tag soft">↻ ' + bi(q.label) + "</p>" : '<p class="tag soft">↻ ' + bi("shuffled repeat", "lặp lại, đảo thứ tự") + "</p>");
+      '<p class="tag soft">↻ ' + tagText(q.label || { en: "shuffled repeat", vi: "lặp lại, đảo thứ tự" }) + "</p>";
   }
 
   function answered(q, correct, got) {
@@ -214,17 +216,22 @@ export async function renderDrill(root, go, type = null) {
     root.innerHTML = '<div class="screen drill">' + head(q) +
       '<div class="scene">' + avatar(q.customer, "listening", { cls: "center" }) + "</div>" +
       '<div class="bubble other static"><span class="who">' + esc(q.pack.roles.other.en) + " · " + esc(q.pack.roles.other.vi) + "</span>" +
-        '<span class="line">' + esc(q.other.en) + '</span><span class="vi">' + esc(q.other.vi || "") + "</span>" + listenRow(q.other.en, "other") + "</div>" +
+        '<span class="line"' + (audioOnly ? " hidden" : "") + ">" + esc(q.other.en) + "</span>" + (audioOnly ? '<span class="line hidden-en" aria-hidden="true">🔊 · · ·</span>' : "") + '<span class="vi">' + esc(q.other.vi || "") + "</span>" + listenRow(q.other.en, "other") + "</div>" +
       (q.hint && q.hint.vi ? '<div id="dr-hint"><button class="link" id="dr-hint-btn">💡 ' + bi("Hint", "Gợi ý") + "</button></div>" : "") +
       '<div id="dr-box"></div><div id="dr-after"></div></div>';
     const hb = root.querySelector("#dr-hint-btn");
     if (hb) hb.onclick = () => { hinted = true; hb.outerHTML = '<div class="card hint">💡 ' + esc(q.hint.vi) + "</div>"; };
+    // Audio only: the customer's English line shows once the learner has attempted a reply.
+    const reveal = () => {
+      root.querySelectorAll(".bubble.other .line[hidden]").forEach(e => { e.hidden = false; });
+      root.querySelectorAll(".bubble.other .hidden-en").forEach(e => e.remove());
+    };
     let last = null;
     widget = mountSpeakCheck(root.querySelector("#dr-box"), {
       phrases: q.you,
       accept: q.accept,
-      onAttempt: r => { last = r; },
-      onDone: r => { const x = r || last || {}; answered(q, !!x.pass && !hinted, x.heard); },
+      onAttempt: r => { last = r; reveal(); },
+      onDone: r => { reveal(); const x = r || last || {}; answered(q, !!x.pass && !hinted, x.heard); },
     });
     speak(q.other.en, { who: "other" });
   }
@@ -232,7 +239,7 @@ export async function renderDrill(root, go, type = null) {
   function numbers(q) {
     root.innerHTML = '<div class="screen drill numbers"><div id="dr-nq"></div></div>';
     const el = root.querySelector("#dr-nq");
-    widget = numberQuestion(el, q.item, q.mode, { head: head(q), onAnswer: a => {
+    widget = numberQuestion(el, q.item, q.mode, { head: head(q), audioOnly, onAnswer: a => {
       el.querySelector("#nq-after").id = "dr-after";
       answered(q, !!a.correct, a.got);
     } });

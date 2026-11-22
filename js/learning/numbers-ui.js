@@ -8,7 +8,7 @@ import { packProgress } from "../engine/lesson-engine.js";
 import { learn, noteEvent, noteDrillResult, itemKey } from "./mistakes.js";
 import { loadExplanations } from "./explanations.js";
 import { shortCard } from "./card.js";
-import { loadNumbers, numbersData, round, distractors, NUMBERS_ID } from "./numbers.js";
+import { loadNumbers, numbersData, round, distractors, writtenVi, NUMBERS_ID } from "./numbers.js";
 export { loadNumbers };
 
 export const MODES = ["listen", "say"];
@@ -48,33 +48,41 @@ function roundsLine(r, d) {
 }
 
 // One question. mode "listen": TTS + 4 written options; "say": written value + the shared speak check.
-// onAnswer({ correct, got, typed, self, replayed }) runs once.
-export function numberQuestion(el, item, mode, { onAnswer, head = "" }) {
+// onAnswer({ correct, got, typed, self, replayed }) runs once. audioOnly: no English before answering
+// (listen options and the say-mode value show Vietnamese, the English is revealed after answering; the category tag is Vietnamese only).
+export function numberQuestion(el, item, mode, { onAnswer, head = "", audioOnly = false }) {
   const d = numbersData();
   const m = d.modes[mode];
   let widget = null;
+  const tag = '<p class="tag soft">' + esc(d.categories[item.cat].icon) + " " + (audioOnly ? esc(d.categories[item.cat].label.vi) : bi(d.categories[item.cat].label)) + "</p>";
   if (mode === "listen") {
     const options = shuffle([item].concat(distractors(item, 3)));
     let replayed = false;
-    el.innerHTML = head + "<h2>" + bi(m.prompt) + "</h2>" +
-      '<p class="tag soft">' + esc(d.categories[item.cat].icon) + " " + bi(d.categories[item.cat].label) + "</p>" +
+    const optHTML = o => audioOnly
+      ? '<span class="lp-en" hidden>' + esc(o.written) + '</span><span class="vi lp-vi">' + esc(writtenVi(o.cat, o.v)) + "</span>"
+      : esc(o.written);
+    el.innerHTML = head + "<h2>" + bi(m.prompt) + "</h2>" + tag +
       '<button class="btn secondary play-big" id="nq-play">🔊 <span>' + bi(d.copy.play) + "</span></button>" +
-      '<div class="options numbers-options">' + options.map((o, k) => '<button class="option" data-k="' + k + '">' + esc(o.written) + "</button>").join("") + "</div>" +
+      '<div class="options numbers-options">' + options.map((o, k) => '<button class="option" data-k="' + k + '">' + optHTML(o) + "</button>").join("") + "</div>" +
       '<div id="nq-after"></div>';
     el.querySelector("#nq-play").onclick = () => { replayed = true; speak(item.say); };
     const btns = el.querySelectorAll(".option");
     btns.forEach(b => b.onclick = () => {
       const chosen = options[+b.dataset.k];
       const correct = chosen === item;
-      btns.forEach(x => { x.disabled = true; if (options[+x.dataset.k] === item) x.classList.add("correct"); });
+      btns.forEach(x => {
+        x.disabled = true;
+        const en = x.querySelector(".lp-en");
+        if (en) en.hidden = false;
+        if (options[+x.dataset.k] === item) x.classList.add("correct");
+      });
       if (!correct) b.classList.add("wrong");
       onAnswer({ correct, got: chosen.written, replayed });
     });
     setTimeout(() => speak(item.say), 250);
   } else {
-    el.innerHTML = head + "<h2>" + bi(m.prompt) + "</h2>" +
-      '<p class="tag soft">' + esc(d.categories[item.cat].icon) + " " + bi(d.categories[item.cat].label) + "</p>" +
-      '<div class="card number-show"><div class="number-big">' + esc(item.written) + '</div><div class="vi">' + esc(item.vi) + "</div></div>" +
+    el.innerHTML = head + "<h2>" + bi(m.prompt) + "</h2>" + tag +
+      '<div class="card number-show"><div class="number-big">' + esc(audioOnly ? writtenVi(item.cat, item.v) : item.written) + '</div><div class="vi">' + esc(item.vi) + "</div></div>" +
       '<div id="nq-box"></div><div id="nq-after"></div>';
     let last = null;
     widget = mountSpeakCheck(el.querySelector("#nq-box"), {
@@ -84,6 +92,7 @@ export function numberQuestion(el, item, mode, { onAnswer, head = "" }) {
         const x = r || last || {};
         if (widget) { widget.destroy(); widget = null; }
         el.querySelector("#nq-box").innerHTML = "";
+        if (audioOnly) el.querySelector(".number-big").textContent = item.written;
         onAnswer({ correct: !!x.pass, got: x.heard || "", typed: !!x.typed, self: !!x.self });
       },
     });
