@@ -15,6 +15,8 @@
   "tremblay": { "name": "Mr. Tremblay", "role": { "en": "Landlord", "vi": "Chủ nhà" }, "skin": "#f0c8a8", "hair": "#6b6b6b", "hairStyle": "short", "eyes": "#4d6a52", "outfit": "#6d4c41", "accessory": "scarf", "beard": true },
   "nora":  { "name": "Nora",  "role": { "en": "Student", "vi": "Sinh viên" }, "skin": "#e8b48f", "hair": "#1f1a24", "hairStyle": "long", "eyes": "#3a2618", "outfit": "#e67e22", "accessory": "glasses" },
   "omar":  { "name": "Omar",  "role": { "en": "Pays with cash", "vi": "Khách trả tiền mặt" }, "skin": "#a86f4c", "hair": "#1a1412", "hairStyle": "short", "eyes": "#2c1c12", "outfit": "#556b2f", "accessory": "scarf", "beard": true },
-  "lucie": { "name": "Lucie", "role": { "en": "Fast talker", "vi": "Khách nói nhanh" }, "skin": "#f7dccb", "hair": "#e2b65a", "hairStyle": "bob", "eyes": "#4a6b8a", "outfit": "#1abc9c", "accessory": "earrings" }
+  "lucie": { "name": "Lucie", "role": { "en": "Fast talker", "vi": "Khách nói nhanh" }, "skin": "#f7dccb", "hair": "#e2b65a", "hairStyle": "bob", "eyes": "#4a6b8a", "outfit": "#1abc9c", "accessory": "earrings" },
+  "baohoa": { "name": "Mai Anh", "role": { "en": "Experienced coworker", "vi": "Đồng nghiệp lâu năm" }, "skin": "#e8c39e", "hair": "#1c1410", "hairStyle": "long", "eyes": "#3a2618", "outfit": "#2e7d5b", "accessory": "apron" },
+  "alex":  { "name": "Alex",  "role": { "en": "Mobile order customer", "vi": "Khách đặt qua ứng dụng" }, "skin": "#d9a47e", "hair": "#6b4a2b", "hairStyle": "short", "eyes": "#4b3322", "outfit": "#5b6ee1", "accessory": "none" }
  }
 }
