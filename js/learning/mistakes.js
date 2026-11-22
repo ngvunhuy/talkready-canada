@@ -27,11 +27,15 @@ export function learn() {
 //  vocabulary:    listen-and-pick wrong without replaying (picked a line with another meaning)
 //  listening:     listen-and-pick wrong after replaying the audio
 //  communication: role-play turn needed a hint or SOS, or its goal line was not said
+//  listening:     numbers drill, picked the wrong written number after hearing it (numbersListen)
+//  pronunciation: numbers drill, the key number words were not said or typed (numbersSay; self-check never is)
 export function classify(ev) {
   switch (ev.kind) {
     case "speechCheck": case "shadow": return ev.self || ev.pass ? null : ev.typed ? "vocabulary" : "pronunciation";
     case "wordOrder": return ev.correct ? null : "grammar";
     case "listenPick": return ev.correct ? null : ev.replayed ? "listening" : "vocabulary";
+    case "numbersListen": return ev.correct ? null : "listening";
+    case "numbersSay": return ev.self || ev.pass ? null : "pronunciation";
     case "roleplay": return ev.hint || ev.sos || (!ev.self && !ev.pass) ? "communication" : null;
     default: return null;
   }
@@ -41,7 +45,7 @@ export const itemKey = (packId, phraseId, type) => packId + "/" + phraseId + "#"
 
 // "heard" only when speech recognition actually returned a transcript.
 export function viaOf(ev) {
-  if (ev.kind === "listenPick" || ev.kind === "wordOrder") return "picked";
+  if (ev.kind === "listenPick" || ev.kind === "wordOrder" || ev.kind === "numbersListen") return "picked";
   if (ev.typed) return "typed";
   return ev.got ? "heard" : null;
 }
@@ -49,7 +53,7 @@ export function viaOf(ev) {
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 
 // Classifies an exercise event and logs it. Returns the log entry (with .meaning for the card) or null.
-// ev: { kind, packId, scenarioId?, phraseId, expected, got, meaning?, src?, meta?, ...rule fields }
+// ev: { kind, packId, scenarioId?, phraseId, expected, got, meaning?, src?, meta?, srs?: false, ...rule fields }
 export function noteEvent(ev) {
   const type = classify(ev);
   if (!type) return null;
@@ -77,7 +81,7 @@ export function noteEvent(ev) {
     if (ev.meta) it.meta = ev.meta;
     it.okSessions = []; // a new miss means it is not fixed yet
     it.resolved = null;
-    srs.lapse(e.packId, e.phraseId);
+    if (ev.srs !== false) srs.lapse(e.packId, e.phraseId); // generated items (numbers drill) have no phrase card
   }
   save();
   return e;
