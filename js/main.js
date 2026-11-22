@@ -1,5 +1,5 @@
 // App entry: routing, tab bar, practice timer, global listen buttons, service worker.
-import { state, save } from "./storage.js";
+import { state, save, autoStart, needsMigration, hasActive, activeProfile, isGuest } from "./storage.js";
 import { reconcileStreak, addPracticeSeconds } from "./retention.js";
 import { loadPack } from "./content-loader.js";
 import { runLesson, LESSON_LOOP } from "./engine/lesson-engine.js";
@@ -11,12 +11,15 @@ import { renderLanding } from "./ui/landing.js";
 import { renderPacks, renderPack, renderPhrasebook, renderSos } from "./ui/packs.js";
 import { renderReview } from "./ui/review.js";
 import { renderMe } from "./ui/me.js";
+import { renderPicker, renderNewProfile, renderPinEntry, renderMigrate, renderEditProfile, renderSetPin, profileAvatar } from "./ui/profiles.js";
 import { bi, button } from "./ui/dom.js";
 import { loadCharacters } from "./ui/characters.js";
 
 const view = document.getElementById("view");
 const tabs = document.getElementById("tabs");
 const back = document.getElementById("back");
+const who = document.getElementById("who");
+const guestBar = document.getElementById("guest-bar");
 let current = null;
 
 const go = hash => { if (location.hash === hash) route(); else location.hash = hash; };
@@ -30,6 +33,8 @@ const ROUTES = [
   [/^#\/sos\/([\w-]+)$/, id => renderSos(view, go, id), "packs", id => "#/pack/" + id],
   [/^#\/review$/, () => renderReview(view, go), "review"],
   [/^#\/me$/, () => renderMe(view, go), "me"],
+  [/^#\/profile\/edit$/, () => renderEditProfile(view, go), "me", "#/me"],
+  [/^#\/profile\/pin$/, () => renderSetPin(view, go), "me", "#/profile/edit"],
   [/^#\/lesson\/([\w-]+)$/, async id => lesson(id, {}), null],
   [/^#\/roleplay\/([\w-]+)\/([\w-]+)$/, async (id, rp) => lesson(id, { steps: ["roleplay"], roleplayId: rp }, "#/pack/" + id), null],
 ];
@@ -43,13 +48,32 @@ async function route() {
   if (appUpdated) { save(); location.reload(); return; }
   if (current) { current.destroy(); current = null; }
   stopSpeech(); stopRec();
+  autoStart();
   let hash = location.hash || "#/";
-  if (!state.onboarded && !/^#\/(lesson\/|welcome$|about$)/.test(hash)) hash = "#/start";
-  else if (state.onboarded && (hash === "#/" || hash === "#/welcome" || hash === "#/start")) hash = "#/home";
+  if (needsMigration()) hash = "#/migrate";
+  else if (!hasActive() && !/^#\/(profiles(\/.*)?|about)$/.test(hash)) hash = "#/profiles";
+  else if (hasActive() && hash === "#/migrate") hash = "#/home";
+  const picking = /^#\/(profiles(\/.*)?|migrate)$/.test(hash);
+  if (!picking && hasActive()) {
+    if (!state.onboarded && !/^#\/(lesson\/|welcome$|about$)/.test(hash)) hash = "#/start";
+    else if (state.onboarded && (hash === "#/" || hash === "#/welcome" || hash === "#/start")) hash = "#/home";
+  }
+  paused = picking;
+  updateHeader(picking);
 
   document.body.classList.remove("in-lesson", "no-tabs");
   window.scrollTo(0, 0);
   try {
+    if (picking) {
+      document.body.classList.add("no-tabs");
+      back.hidden = !hasActive() || hash === "#/migrate";
+      back.onclick = () => go(hash === "#/profiles" ? "#/home" : "#/profiles");
+      const m = hash.match(/^#\/profiles\/pin\/([\w-]+)$/);
+      if (m) return renderPinEntry(view, go, m[1]);
+      if (hash === "#/profiles/new") return renderNewProfile(view, go);
+      if (hash === "#/migrate") return renderMigrate(view, go);
+      return renderPicker(view, go);
+    }
     if (hash === "#/start") {
       document.body.classList.add("no-tabs");
       back.hidden = true;
@@ -78,6 +102,17 @@ async function route() {
   }
 }
 
+// Header: who is learning (tap to switch user) and the guest-mode notice.
+function updateHeader(picking) {
+  const p = activeProfile();
+  who.hidden = picking || !hasActive();
+  who.innerHTML = (p ? profileAvatar(p, "sm") : '<span class="pav sm guest-ico" aria-hidden="true">👤</span>') +
+    '<span class="who-txt">' + bi("Switch", "Đổi") + "</span>";
+  who.setAttribute("aria-label", "Switch user / Đổi người dùng" + (p ? " (" + p.name + ")" : ""));
+  guestBar.hidden = !isGuest();
+}
+who.onclick = () => go("#/profiles");
+
 // Any element with data-say speaks its text (1x or 0.75x).
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-say]");
@@ -87,9 +122,10 @@ document.addEventListener("click", e => {
 
 // Practice timer: counts active, visible time with recent interaction (no idle counting).
 let lastActive = Date.now();
+let paused = false;
 ["pointerdown", "keydown", "touchstart"].forEach(ev => document.addEventListener(ev, () => { lastActive = Date.now(); }, { passive: true }));
 setInterval(() => {
-  if (document.visibilityState !== "visible" || !state.onboarded) return;
+  if (document.visibilityState !== "visible" || !state.onboarded || paused) return;
   if (Date.now() - lastActive > 90000) return;
   if (addPracticeSeconds(5)) toast(bi("Daily goal done! 🎉", "Đã xong mục tiêu hôm nay!"));
 }, 5000);
