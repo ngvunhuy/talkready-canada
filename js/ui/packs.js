@@ -3,34 +3,54 @@ import * as srs from "../srs.js";
 import { loadAllPacks, loadPack } from "../content-loader.js";
 import { packProgress } from "../engine/lesson-engine.js";
 import { esc, bi, button, phraseCard, listenRow } from "./dom.js";
+import { cfg, packVisible } from "../admin-config.js";
+import { isLocked, packLevel, LEVELS, CAPS } from "../levels.js";
+
+export const lockedForMe = p => isLocked(p, cfg("roleplay_cap"));
+
+// Why a scenario is locked for this profile (shown, never hidden silently).
+export function lockReason(p) {
+  const lv = LEVELS[packLevel(p)], cap = CAPS[cfg("roleplay_cap")];
+  return { en: "Locked: this scenario is " + lv.en + ", above this profile's level limit (" + cap.en + ") set in admin mode.",
+    vi: "Đã khoá: tình huống này ở cấp " + lv.vi + ", cao hơn giới hạn của hồ sơ này (" + cap.vi + ") do quản trị đặt." };
+}
 
 export async function renderPacks(root, go) {
-  const packs = await loadAllPacks();
+  const packs = (await loadAllPacks()).filter(p => packVisible(p.id));
   root.innerHTML = '<div class="screen"><h1>' + bi("Situations", "Tình huống") + "</h1>" +
     '<div class="pack-list">' + packs.map(p => {
       const pp = packProgress(p.id);
-      return '<button class="pack-item" data-id="' + esc(p.id) + '"><span class="pack-ico" aria-hidden="true">' + esc(p.icon) + "</span>" +
+      const lk = lockedForMe(p);
+      return '<button class="pack-item' + (lk ? " locked" : "") + '" data-id="' + esc(p.id) + '"><span class="pack-ico" aria-hidden="true">' + esc(p.icon) + "</span>" +
         '<span class="pack-txt"><b>' + esc(p.title.en) + '</b><span class="vi">' + esc(p.title.vi) + "</span>" +
+        (lk ? '<span class="tiny lock-why">🔒 ' + bi(lockReason(p)) + "</span>" : "") +
         '<span class="tags">' + (p.status === "complete" ? '<span class="tag">' + bi("Full pack", "Đầy đủ") + "</span>" : '<span class="tag soft">' + bi("Starter", "Cơ bản") + "</span>") +
         (pp.lessons ? '<span class="tag ok">✓ ' + pp.lessons + "×</span>" : "") + "</span></span>" +
-        '<span class="chev" aria-hidden="true">›</span></button>';
-    }).join("") + "</div></div>";
+        (lk ? '<span class="lock-ico" aria-label="Locked / Đã khoá">🔒</span>' : '<span class="chev" aria-hidden="true">›</span>') + "</button>";
+    }).join("") + "</div>" + (packs.length ? "" : emptyNote()) + "</div>";
   root.querySelectorAll(".pack-item").forEach(b => b.onclick = () => go("#/pack/" + b.dataset.id));
+}
+
+export function emptyNote() {
+  return '<div class="card lock-card"><p>' + bi("No situations are switched on for this profile. Ask the person who manages this phone (admin mode).",
+    "Chưa có tình huống nào được bật cho hồ sơ này. Hãy hỏi người quản lý điện thoại này (chế độ quản trị).") + "</p></div>";
 }
 
 export async function renderPack(root, go, id) {
   const p = await loadPack(id);
   const pp = packProgress(p.id);
+  const lk = lockedForMe(p);
   root.innerHTML = '<div class="screen">' +
     '<div class="pack-hero"><span class="pack-ico big" aria-hidden="true">' + esc(p.icon) + "</span><h1>" + bi(p.title) + "</h1></div>" +
     '<div class="card cando"><div class="label">' + bi("Can-do goal", "Mục tiêu") + "</div>" +
       '<div class="en">' + esc(p.canDo.en) + '</div><div class="vi">' + esc(p.canDo.vi) + "</div></div>" +
-    button({ en: pp.lessons ? "Start lesson again" : "Start lesson", vi: "Bắt đầu học (≈10 phút)", icon: "▶", kind: "primary", id: "pk-start" }) +
+    (lk ? '<div class="card lock-card" id="pk-lock"><div class="label">🔒 ' + bi("Locked", "Đã khoá") + '</div><p class="why">' + bi(lockReason(p)) + "</p></div>"
+      : button({ en: pp.lessons ? "Start lesson again" : "Start lesson", vi: "Bắt đầu học (≈10 phút)", icon: "▶", kind: "primary", id: "pk-start" })) +
     '<h3 class="section-h">' + bi("Role-plays", "Đóng vai") + "</h3>" +
     '<div class="pack-list">' + p.roleplays.map(r =>
-      '<button class="pack-item small" data-rp="' + esc(r.id) + '"><span class="pack-ico" aria-hidden="true">' + esc(r.icon || "🎭") + "</span>" +
+      '<button class="pack-item small' + (lk ? " locked" : "") + '" data-rp="' + esc(r.id) + '"' + (lk ? " disabled" : "") + '><span class="pack-ico" aria-hidden="true">' + esc(r.icon || "🎭") + "</span>" +
       '<span class="pack-txt"><b>' + esc(r.title.en) + '</b><span class="vi">' + esc(r.title.vi) + "</span></span>" +
-      (pp.roleplays.includes(r.id) ? '<span class="tick">✓' + (pp.rp && pp.rp[r.id] && pp.rp[r.id].times > 1 ? " ×" + pp.rp[r.id].times : "") + "</span>" : '<span class="chev">›</span>') + "</button>").join("") + "</div>" +
+      (lk ? '<span class="lock-ico" aria-label="Locked / Đã khoá">🔒</span>' : pp.roleplays.includes(r.id) ? '<span class="tick">✓' + (pp.rp && pp.rp[r.id] && pp.rp[r.id].times > 1 ? " ×" + pp.rp[r.id].times : "") + "</span>" : '<span class="chev">›</span>') + "</button>").join("") + "</div>" +
     '<h3 class="section-h">' + bi("Tools", "Công cụ") + "</h3>" +
     '<div class="row2">' +
       button({ en: "Phrasebook", vi: p.phrases.length + " cụm từ", icon: "📖", kind: "secondary", id: "pk-phrases" }) +
@@ -38,7 +58,8 @@ export async function renderPack(root, go, id) {
     (p.notes.length ? '<h3 class="section-h">🍁 ' + bi("Canada tips", "Lưu ý ở Canada") + "</h3>" +
       p.notes.map(n => '<div class="card note"><div class="en">' + esc(n.en) + '</div><div class="vi">' + esc(n.vi) + "</div>" + listenRow(n.en, "you", { slow: false }) + "</div>").join("") : "") +
     "</div>";
-  root.querySelector("#pk-start").onclick = () => go("#/lesson/" + p.id);
+  const start = root.querySelector("#pk-start");
+  if (start) start.onclick = () => go("#/lesson/" + p.id);
   root.querySelector("#pk-phrases").onclick = () => go("#/phrases/" + p.id);
   root.querySelector("#pk-sos").onclick = () => go("#/sos/" + p.id);
   root.querySelectorAll("[data-rp]").forEach(b => b.onclick = () => go("#/roleplay/" + p.id + "/" + b.dataset.rp));

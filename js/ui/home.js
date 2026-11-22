@@ -6,6 +6,8 @@ import { packProgress } from "../engine/lesson-engine.js";
 import { today, addDays, parseKey } from "../date.js";
 import { esc, bi, button } from "./dom.js";
 import { avatar, guideId } from "./characters.js";
+import { packVisible } from "../admin-config.js";
+import { lockedForMe, lockReason, emptyNote } from "./packs.js";
 
 export function goalRing(progress, label) {
   const r = 52, c = 2 * Math.PI * r;
@@ -40,13 +42,14 @@ export function packPercent(p) {
 }
 
 export async function renderHome(root, go) {
-  const packs = await loadAllPacks();
+  const packs = (await loadAllPacks()).filter(p => packVisible(p.id));
+  const open = packs.filter(p => !lockedForMe(p));
   const rec = todayRecord();
   const mins = toMinutes(rec.sec);
   const goal = state.settings.goalMin;
   const due = srs.dueCount();
-  const next = nextPack(packs);
-  const np = packPercent(next);
+  const next = nextPack(open);
+  const np = next && packPercent(next);
   const greet = rec.goalMet
     ? bi("Goal done today. Great work!", "Hôm nay đã xong mục tiêu. Giỏi lắm!")
     : rec.sec > 0 ? bi("Welcome back! Let's keep going.", "Chào mừng trở lại! Mình học tiếp nhé.")
@@ -64,7 +67,7 @@ export async function renderHome(root, go) {
           '<div class="freeze">❄️ ' + state.streak.freezes + " " + bi("freeze days", "ngày được nghỉ") + "</div>" +
         "</div>" + weekStrip() +
       "</section>" +
-      '<section class="next-card">' +
+      (next ? '<section class="next-card">' +
         '<div class="next-icon" aria-hidden="true">' + esc(next.icon) + "</div>" +
         '<div class="eyebrow">' + bi(np.lessons ? "Continue" : "Next lesson", np.lessons ? "Học tiếp" : "Bài tiếp theo") + "</div>" +
         "<h2>" + bi(next.title) + "</h2>" +
@@ -72,18 +75,19 @@ export async function renderHome(root, go) {
         '<div class="pbar"><span style="width:' + Math.round(np.frac * 100) + '%"></span></div>' +
         '<p class="tiny muted">' + np.rp + "/" + np.total + " " + bi("role-plays done", "phần đóng vai đã xong") + "</p>" +
         button({ en: "Continue", vi: "Học tiếp – " + next.title.vi, icon: "▶", kind: "primary", id: "home-start" }) +
-      "</section>" +
+      "</section>" : emptyNote()) +
       '<h3 class="section-h">' + bi("Your situations", "Các tình huống của bạn") + "</h3>" +
       '<div class="pack-list">' + packs.map(p => {
         const pc = packPercent(p);
-        return '<button class="pack-item small" data-pack="' + esc(p.id) + '"><span class="pack-ico" aria-hidden="true">' + esc(p.icon) + "</span>" +
+        const lk = lockedForMe(p);
+        return '<button class="pack-item small' + (lk ? " locked" : "") + '" data-pack="' + esc(p.id) + '"><span class="pack-ico" aria-hidden="true">' + esc(p.icon) + "</span>" +
           '<span class="pack-txt"><b>' + esc(p.title.en) + '</b><span class="vi">' + pc.rp + "/" + pc.total + " role-plays · " + pc.lessons + " " + (pc.lessons === 1 ? "lesson" : "lessons") + "</span>" +
-          '<span class="pbar thin"><span style="width:' + Math.round(pc.frac * 100) + '%"></span></span></span>' +
-          (pc.frac >= 1 ? '<span class="tick">✓</span>' : '<span class="chev">›</span>') + "</button>";
+          (lk ? '<span class="tiny lock-why">🔒 ' + bi(lockReason(p)) + "</span>" : '<span class="pbar thin"><span style="width:' + Math.round(pc.frac * 100) + '%"></span></span>') + "</span>" +
+          (lk ? '<span class="lock-ico" aria-label="Locked / Đã khoá">🔒</span>' : pc.frac >= 1 ? '<span class="tick">✓</span>' : '<span class="chev">›</span>') + "</button>";
       }).join("") + "</div>" +
       button({ en: "Review" + (due ? " (" + due + ")" : ""), vi: due ? "Ôn tập " + due + " thẻ" : "Ôn tập", icon: "🔁", kind: "secondary", id: "home-review" }) +
     "</div>";
-  root.querySelector("#home-start").onclick = () => go("#/lesson/" + next.id);
+  if (next) root.querySelector("#home-start").onclick = () => go("#/lesson/" + next.id);
   root.querySelector("#home-review").onclick = () => go("#/review");
   root.querySelectorAll("[data-pack]").forEach(b => b.onclick = () => go("#/pack/" + b.dataset.pack));
 }
