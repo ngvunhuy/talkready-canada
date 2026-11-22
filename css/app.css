@@ -80,6 +80,7 @@ button { font: inherit; color: inherit; }
 body.in-lesson .tabs, body.no-tabs .tabs, body.in-lesson .top { display: none; }
 html.simple-mode .tabs { grid-template-columns: repeat(3, 1fr); }
 html.simple-mode .tabs a[data-tab="review"] { display: none; }
+html.simple-mode .top:has(#back:not([hidden])) .brand-sub { display: none; } /* Large text: keep back, brand and Switch on one 390px row */
 body.in-lesson .view { padding-top: 0; }
 
 /* Buttons */
@@ -260,6 +261,17 @@ body.in-lesson .view { padding-top: 0; }
 .dash > .char { margin: 4px 0 14px; }
 .dash > .char .char-art { width: 88px; height: 88px; border: 3px solid var(--surface); box-shadow: var(--sh-2); }
 .dash > .char .char-say { font-size: 1.02rem; }
+.s-streak { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 1.05rem; margin: 0 0 14px; } .s-streak b { font-size: 1.3rem; } .s-streak .vi { display: inline; }
+.s-streak.cold > span[aria-hidden] { filter: grayscale(1); opacity: .45; }
+.simple-home .btn.big { min-height: 88px; font-size: 1.3rem; margin: 14px 0; border-radius: var(--r-lg); }
+.simple-home .btn.big .vi { font-size: .86rem; }
+.btn.sos { background: var(--primary-soft); border-color: color-mix(in srgb, var(--primary) 45%, transparent); color: var(--primary); box-shadow: 0 2px 0 color-mix(in srgb, var(--primary) 30%, transparent), var(--sh-1); }
+.btn.sos .vi { color: var(--ink-2); }
+.btn.sos:active { transform: translateY(2px); box-shadow: none; }
+.sos-show-head { font-size: 1.1rem; font-weight: 800; color: var(--primary); margin: 4px 0 10px; }
+.show-card { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; align-items: center; padding: 18px; margin: 12px 0; }
+.show-card .show-en { grid-column: 1 / -1; font-size: 1.9rem; font-weight: 800; line-height: 1.2; }
+.show-card .btn.listen { flex: none; }
 
 /* Packs (situation list) and the dashboard path */
 .pack-list { display: flex; flex-direction: column; gap: 12px; }
