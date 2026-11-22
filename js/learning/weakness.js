@@ -70,9 +70,11 @@ export function whyDue(cardKey, card, s = state) {
   if (week.length) {
     const counts = {};
     week.forEach(e => { counts[e.errorType] = (counts[e.errorType] || 0) + 1; });
-    const t = typeInfo(Object.entries(counts).sort((a, b) => b[1] - a[1])[0][0]);
-    return { en: "You missed this " + times(week.length, " this week") + " (" + t.en.toLowerCase() + ")",
-      vi: "Tuần này bạn sai câu này " + week.length + " lần (" + t.vi.toLowerCase() + ")" };
+    const order = typeOrder(s);
+    const rank = t => { const i = order.indexOf(t); return i < 0 ? 99 : i; };
+    const ts = Object.keys(counts).sort((a, b) => rank(a) - rank(b)).map(typeInfo);
+    return { en: "You missed this " + times(week.length, " this week") + " (" + ts.map(t => t.en.toLowerCase()).join(", ") + ")",
+      vi: "Tuần này bạn sai câu này " + week.length + " lần (" + ts.map(t => t.vi.toLowerCase()).join(", ") + ")" };
   }
   if (it) {
     const t = typeInfo(it.type);
