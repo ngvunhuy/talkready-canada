@@ -1,0 +1,22 @@
+{
+ "schemaVersion": 1,
+ "note": "Light 'Where should I start?' check. Items are sampled from the café A0–A1 band. A tier is secure when at least secureShare of its items went smoothly; the starting point is the earliest missed scenario in the first tier that is not secure. Nothing is ever locked.",
+ "tiers": [
+  { "id": "t1", "packs": ["cafe-counter", "cafe-06-sizes-milk", "cafe-07-tea-drinks"] },
+  { "id": "t2", "packs": ["cafe-08-food", "cafe-09-cash", "cafe-10-for-here"] },
+  { "id": "t3", "packs": ["cafe-11-washroom-wifi", "cafe-12-regulars", "cafe-13-clarify", "cafe-14-closing"] }
+ ],
+ "items": [
+  { "kind": "listenPick", "tier": "t1" },
+  { "kind": "wordOrder", "tier": "t2" },
+  { "kind": "speechCheck", "tier": "t1" },
+  { "kind": "listenPick", "tier": "t2" },
+  { "kind": "wordOrder", "tier": "t3" },
+  { "kind": "listenPick", "tier": "t3" },
+  { "kind": "speechCheck", "tier": "t3" },
+  { "kind": "roleplay", "tier": "t2", "turns": 3 }
+ ],
+ "secureShare": 0.66,
+ "allClear": "cafe-15-custom-drinks",
+ "reviewLaterFrom": 2
+}
