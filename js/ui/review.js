@@ -4,8 +4,33 @@ import { loadPack } from "../content-loader.js";
 import { countReview } from "../retention.js";
 import { speak } from "../speech/tts.js";
 import { esc, bi, button, phraseCard } from "./dom.js";
+import { state } from "../storage.js";
+import { whyDue, openItems } from "../learning/weakness.js";
+import { learn } from "../learning/mistakes.js";
+import { loadExplanations } from "../learning/explanations.js";
+import { fullCard } from "../learning/card.js";
+
+// "Practise my mistakes" entry + the full explanation cards for recent mistakes (one per item).
+function mistakesPanel() {
+  const l = learn();
+  const open = openItems();
+  const seen = new Set();
+  const recent = l.log.slice().reverse().filter(e => { const k = e.item || e.id; if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 15);
+  if (!recent.length) return "";
+  const status = e => {
+    const it = e.item && l.items[e.item];
+    if (!it) return null;
+    if (it.resolved) return { en: "fixed", vi: "đã sửa" };
+    return it.okSessions.length ? { en: "1 more session", vi: "thêm 1 buổi" } : { en: "to practise", vi: "cần luyện" };
+  };
+  return '<section class="mistakes-panel">' +
+    (open.length ? button({ en: "Practise my mistakes", vi: "Luyện lại lỗi của tôi", icon: "🎯", kind: "secondary", id: "rv-drill" }) : "") +
+    '<details class="mistake-book"><summary>' + bi("My mistakes, explained", "Lỗi của tôi và giải thích") + "</summary>" +
+    recent.map(e => fullCard(e, { status: status(e) })).join("") + "</details></section>";
+}
 
 export async function renderReview(root, go) {
+  await loadExplanations();
   const keys = srs.dueKeys(20);
   const cards = [];
   for (const k of keys) {
@@ -26,8 +51,9 @@ export async function renderReview(root, go) {
       '<p class="muted">' + (total
         ? bi("Cards come back when it's time to practise them again.", "Thẻ sẽ quay lại khi đến lúc ôn lại.")
         : bi("Finish a lesson to add phrases here.", "Hoàn thành một bài học để thêm cụm từ vào đây.")) + "</p>" +
-      button({ en: "Back to home", vi: "Về trang chính", kind: "primary", id: "rv-home" }) + "</div>";
+      button({ en: "Back to home", vi: "Về trang chính", kind: "primary", id: "rv-home" }) + "</div>" + mistakesPanel();
     root.querySelector("#rv-home").onclick = () => go("#/home");
+    wirePanel();
   }
 
   function show() {
@@ -35,10 +61,12 @@ export async function renderReview(root, go) {
     const { k, p, pack } = queue[0];
     root.innerHTML = '<div class="screen">' +
       '<p class="counter">' + bi(queue.length + " left", "còn " + queue.length + " thẻ") + " · " + esc(pack.icon) + " " + esc(pack.title.en) + "</p>" +
+      '<p class="why-due">🕑 ' + bi(whyDue(k, state.srs[k])) + "</p>" +
       "<h2>" + bi("Say it in English", "Nói bằng tiếng Anh") + "</h2>" +
       '<div class="card prompt-vi">' + esc(p.vi) + "</div>" +
       '<div id="rv-ans"></div>' +
-      button({ en: "Show answer", vi: "Xem đáp án", kind: "primary sticky", id: "rv-show" }) + "</div>";
+      button({ en: "Show answer", vi: "Xem đáp án", kind: "primary sticky", id: "rv-show" }) + "</div>" + mistakesPanel();
+    wirePanel();
     root.querySelector("#rv-show").onclick = () => {
       root.querySelector("#rv-show").remove();
       root.querySelector("#rv-ans").innerHTML = phraseCard(p, { vi: false }) +
@@ -59,6 +87,10 @@ export async function renderReview(root, go) {
       root.querySelector("#g-good").onclick = () => g(srs.GRADES.good);
       root.querySelector("#g-easy").onclick = () => g(srs.GRADES.easy);
     };
+  }
+  function wirePanel() {
+    const d = root.querySelector("#rv-drill");
+    if (d) d.onclick = () => go("#/drill");
   }
   show();
 }

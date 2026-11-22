@@ -1,0 +1,193 @@
+// "Practise my mistakes / Luyện lại lỗi của tôi": a ~5-minute drill built from this profile's open mistakes.
+// Items are re-asked in a varied form when the pack allows it (variants.js), otherwise as a shuffled repeat.
+// An item is resolved only after correct answers in two different drill sessions; it stays in history.
+import { state, save } from "../storage.js";
+import { loadPack } from "../content-loader.js";
+import { speak } from "../speech/tts.js";
+import { mountSpeakCheck } from "../ui/speak-check.js";
+import { avatar } from "../ui/characters.js";
+import { esc, bi, button, shuffle, listenRow } from "../ui/dom.js";
+import { learn, noteDrillResult } from "./mistakes.js";
+import { openItems } from "./weakness.js";
+import { loadExplanations, typeInfo, templateId } from "./explanations.js";
+import { shortCard } from "./card.js";
+import { loadVariants, vary, otherCustomer, sessionSize, sessionMinutes } from "./variants.js";
+
+const words = s => s.split(/\s+/).map(w => w.replace(/^[^\w'$]+|[^\w'$.]+$/g, "").replace(/\.$/, "")).filter(Boolean);
+
+// Turns an open item into a question, or null when its pack/phrase is gone.
+async function question(it) {
+  let pack;
+  try { pack = await loadPack(it.packId); } catch (e) { return null; }
+  const p = pack.phraseMap[it.phraseId];
+  if (!p) return null;
+  if (it.kind === "roleplay" && it.meta) {
+    const rp = pack.roleplays.find(r => r.id === it.meta.rp);
+    const tr = rp && rp.turns[it.meta.turn];
+    if (!tr) return null;
+    return { it, pack, kind: "roleplay", other: tr.other, you: tr.youPhrases, hint: tr.hint, customer: otherCustomer(it.meta.character),
+      label: { en: "different customer", vi: "khách khác" } };
+  }
+  const v = vary(p, pack);
+  return { it, pack, kind: it.kind, phrase: v ? { id: p.id, en: v.en, vi: v.vi } : p, label: v ? v.label : null };
+}
+
+export async function renderDrill(root, go, type = null) {
+  await Promise.all([loadExplanations(), loadVariants()]);
+  const l = learn();
+  const open = openItems({ type });
+  const sessionId = "d" + Date.now().toString(36);
+  const qs = [];
+  for (const it of open) {
+    if (qs.length >= sessionSize()) break;
+    const q = await question(it);
+    if (q) qs.push(q);
+  }
+  const t = type && typeInfo(type);
+  const history = Object.values(l.items).filter(x => x.resolved && (!type || x.type === type));
+
+  if (!qs.length) {
+    root.innerHTML = '<div class="screen center-screen"><div class="big-emoji" aria-hidden="true">🧹</div>' +
+      "<h1>" + bi("No mistakes to practise", "Không có lỗi nào cần luyện") + "</h1>" +
+      '<p class="muted">' + (history.length ? bi("Everything you missed is fixed. It stays in your history.", "Mọi lỗi đều đã sửa xong và vẫn được lưu trong lịch sử.")
+        : bi("When you miss something in a lesson, it comes here.", "Khi bạn sai trong bài học, câu đó sẽ xuất hiện ở đây.")) + "</p>" +
+      button({ en: "Back to review", vi: "Về phần ôn tập", kind: "primary", id: "dr-back" }) + "</div>";
+    root.querySelector("#dr-back").onclick = () => go("#/review");
+    return;
+  }
+
+  const started = Date.now();
+  const outcome = [];
+  let i = 0;
+  let widget = null;
+  const cleanup = () => { if (widget) { widget.destroy(); widget = null; } };
+
+  function intro() {
+    root.innerHTML = '<div class="screen drill">' +
+      '<p class="eyebrow">' + bi("About " + sessionMinutes() + " minutes", "Khoảng " + sessionMinutes() + " phút") + "</p>" +
+      "<h1>" + bi("Practise my mistakes", "Luyện lại lỗi của tôi") + "</h1>" +
+      (t ? '<p class="tag">' + t.icon + " " + bi(t.en, t.vi) + "</p>" : "") +
+      '<p class="muted">' + bi("Things you missed before, asked a little differently. Each one is fixed after you get it right in two different sessions.",
+        "Những câu bạn từng sai, hỏi lại theo cách hơi khác. Mỗi câu được tính là đã sửa khi bạn làm đúng ở hai buổi luyện khác nhau.") + "</p>" +
+      '<ul class="drill-list">' + qs.map(q => "<li>" + typeInfo(q.it.type).icon + " " + esc(q.kind === "roleplay" ? q.you[0].en : q.phrase.en) + "</li>").join("") + "</ul>" +
+      button({ en: "Start", vi: "Bắt đầu", kind: "primary sticky", id: "dr-start" }) + "</div>";
+    root.querySelector("#dr-start").onclick = show;
+  }
+
+  function head(q) {
+    return '<p class="counter">' + (i + 1) + " / " + qs.length + " · " + typeInfo(q.it.type).icon + " " + bi(typeInfo(q.it.type)) + "</p>" +
+      (q.label ? '<p class="tag soft">↻ ' + bi(q.label) + "</p>" : '<p class="tag soft">↻ ' + bi("shuffled repeat", "lặp lại, đảo thứ tự") + "</p>");
+  }
+
+  function answered(q, correct, got) {
+    cleanup();
+    const status = noteDrillResult(q.it.key, sessionId, correct);
+    outcome.push({ q, status });
+    const after = root.querySelector("#dr-after");
+    const expected = q.kind === "roleplay" ? q.you.map(p => p.en).join(" ") : q.phrase.en;
+    const msg = status === "resolved"
+      ? '<p class="feedback good">' + bi("Fixed! Right in two different sessions. It stays in your history.", "Đã sửa xong! Đúng ở hai buổi khác nhau. Câu này vẫn được lưu trong lịch sử.") + "</p>"
+      : status === "once"
+        ? '<p class="feedback good">' + bi("Right! Get it right in one more session to fix it.", "Đúng rồi! Làm đúng thêm một buổi nữa là sửa xong.") + "</p>"
+        : '<p class="feedback try">' + bi("Not yet. It stays on your list.", "Chưa đúng. Câu này vẫn ở trong danh sách của bạn.") + "</p>" +
+          shortCard({ errorType: q.it.type, explanationId: templateId(q.it.type, q.it.kind), expected, got: got || "", meaning: q.kind === "roleplay" ? q.you.map(p => p.vi).join(" ") : q.phrase.vi });
+    after.innerHTML = msg + button({ en: "Next", vi: "Tiếp theo", kind: "primary sticky", id: "dr-next" });
+    after.querySelector("#dr-next").onclick = () => { i++; i < qs.length && Date.now() - started < sessionMinutes() * 60000 ? show() : finish(); };
+  }
+
+  function show() {
+    const q = qs[i];
+    const kinds = { listenPick, wordOrder, roleplay };
+    (kinds[q.kind] || say)(q);
+  }
+
+  function listenPick(q) {
+    const pool = shuffle(q.pack.chunkPhrases.concat(q.pack.phrases).filter(p => p.en !== q.phrase.en));
+    const options = shuffle([q.phrase, ...[...new Map(pool.map(p => [p.en, p])).values()].slice(0, 2)]);
+    root.innerHTML = '<div class="screen drill">' + head(q) + "<h2>" + bi("What did you hear?", "Bạn nghe thấy câu nào?") + "</h2>" +
+      '<button class="btn secondary play-big" id="dr-play">🔊 <span>' + bi("Play again", "Nghe lại") + "</span></button>" +
+      '<div class="options">' + options.map((o, k) => '<button class="option" data-k="' + k + '">' + esc(o.en) + "</button>").join("") + "</div>" +
+      '<div id="dr-after"></div></div>';
+    root.querySelector("#dr-play").onclick = () => speak(q.phrase.en);
+    const btns = root.querySelectorAll(".option");
+    btns.forEach(b => b.onclick = () => {
+      const chosen = options[+b.dataset.k];
+      btns.forEach(x => { x.disabled = true; if (options[+x.dataset.k] === q.phrase) x.classList.add("correct"); });
+      if (chosen !== q.phrase) b.classList.add("wrong");
+      answered(q, chosen === q.phrase, chosen.en);
+    });
+    setTimeout(() => speak(q.phrase.en), 250);
+  }
+
+  function wordOrder(q) {
+    const correct = words(q.phrase.en);
+    let tiles = shuffle(correct.map((w, k) => ({ w, k })));
+    if (tiles.every((x, k) => x.k === k) && tiles.length > 1) tiles.reverse();
+    const answer = [];
+    function render(done) {
+      root.innerHTML = '<div class="screen drill">' + head(q) + "<h2>" + bi("Build the sentence", "Ghép thành câu") + "</h2>" +
+        '<div class="card prompt-vi">' + esc(q.phrase.vi) + "</div>" +
+        '<div class="answer-line ' + (done || "") + '">' + (answer.length ? answer.map(x => '<span class="tile placed">' + esc(x.w) + "</span>").join("")
+          : '<span class="placeholder">' + bi("Tap the words below", "Chạm vào các từ bên dưới") + "</span>") + "</div>" +
+        '<div class="tiles">' + tiles.map((x, k) => '<button class="tile" data-t="' + k + '"' + (answer.includes(x) || done ? " disabled" : "") + ">" + esc(x.w) + "</button>").join("") + "</div>" +
+        '<div id="dr-after"></div></div>';
+      root.querySelectorAll("[data-t]").forEach(b => b.onclick = () => {
+        answer.push(tiles[+b.dataset.t]);
+        if (answer.length < tiles.length) return render();
+        const ok = answer.map(x => x.w.toLowerCase()).join(" ") === correct.map(w => w.toLowerCase()).join(" ");
+        render(ok ? "right" : "wrong");
+        answered(q, ok, answer.map(x => x.w).join(" "));
+        speak(q.phrase.en);
+      });
+    }
+    render();
+  }
+
+  function say(q) {
+    root.innerHTML = '<div class="screen drill">' + head(q) + "<h2>" + bi("Say this in English", "Nói câu này bằng tiếng Anh") + "</h2>" +
+      '<div class="card prompt-vi">' + esc(q.phrase.vi) + "</div>" + '<div id="dr-box"></div><div id="dr-after"></div></div>';
+    let last = null;
+    widget = mountSpeakCheck(root.querySelector("#dr-box"), {
+      phrases: [{ en: q.phrase.en, vi: q.phrase.vi }],
+      onAttempt: r => { last = r; },
+      onDone: r => { const x = r || last || {}; root.querySelector("#dr-box").innerHTML = '<p class="model">' + esc(q.phrase.en) + "</p>"; answered(q, !!x.pass, x.heard); },
+    });
+  }
+
+  function roleplay(q) {
+    let hinted = false;
+    root.innerHTML = '<div class="screen drill">' + head(q) +
+      '<div class="scene">' + avatar(q.customer, "listening", { cls: "center" }) + "</div>" +
+      '<div class="bubble other static"><span class="who">' + esc(q.pack.roles.other.en) + " · " + esc(q.pack.roles.other.vi) + "</span>" +
+        '<span class="line">' + esc(q.other.en) + '</span><span class="vi">' + esc(q.other.vi || "") + "</span>" + listenRow(q.other.en, "other") + "</div>" +
+      (q.hint && q.hint.vi ? '<div id="dr-hint"><button class="link" id="dr-hint-btn">💡 ' + bi("Hint", "Gợi ý") + "</button></div>" : "") +
+      '<div id="dr-box"></div><div id="dr-after"></div></div>';
+    const hb = root.querySelector("#dr-hint-btn");
+    if (hb) hb.onclick = () => { hinted = true; hb.outerHTML = '<div class="card hint">💡 ' + esc(q.hint.vi) + "</div>"; };
+    let last = null;
+    widget = mountSpeakCheck(root.querySelector("#dr-box"), {
+      phrases: q.you,
+      onAttempt: r => { last = r; },
+      onDone: r => { const x = r || last || {}; answered(q, !!x.pass && !hinted, x.heard); },
+    });
+    speak(q.other.en, { who: "other" });
+  }
+
+  function finish() {
+    cleanup();
+    l.drills = (l.drills || []).concat([{ id: sessionId, date: new Date().toISOString(), type: type || null,
+      items: outcome.map(o => ({ key: o.q.it.key, status: o.status })) }]).slice(-50);
+    save();
+    const tagOf = s => s === "resolved" ? '<span class="tag ok">' + bi("fixed", "đã sửa") + "</span>"
+      : s === "once" ? '<span class="tag">' + bi("1 more session", "thêm 1 buổi") + "</span>" : '<span class="tag soft">' + bi("keep practising", "luyện tiếp") + "</span>";
+    root.innerHTML = '<div class="screen drill">' +
+      "<h1>" + bi("Drill done", "Xong buổi luyện") + "</h1>" +
+      '<ul class="drill-list">' + outcome.map(o => "<li>" + esc(o.q.kind === "roleplay" ? o.q.you[0].en : o.q.phrase.en) + " " + tagOf(o.status) + "</li>").join("") + "</ul>" +
+      '<p class="muted">' + bi("Come back in another session to fix the rest.", "Quay lại ở buổi khác để sửa nốt nhé.") + "</p>" +
+      button({ en: "Back to review", vi: "Về phần ôn tập", kind: "primary sticky", id: "dr-done" }) + "</div>";
+    root.querySelector("#dr-done").onclick = () => go("#/review");
+  }
+
+  intro();
+  return { destroy: cleanup };
+}
