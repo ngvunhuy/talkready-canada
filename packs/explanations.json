@@ -148,6 +148,26 @@
     "vi": "Bạn cần trợ giúp ở lượt này (câu của bạn: “{got}”). Câu tự nhiên: “{expected}” ({meaning}).",
     "en": "You needed help here (your answer: “{got}”). Natural reply: “{expected}”."
    }
+  },
+  "listening.numbersListen": {
+   "short": {
+    "vi": "Số này dễ nghe nhầm. Số đúng là {meaning}, đọc là “{expected}”.",
+    "en": "Easy to mishear. It was {meaning}, said “{expected}”."
+   },
+   "full": {
+    "vi": "Bạn chọn “{got}”. Số đúng là {meaning}, đọc là “{expected}”. Nghe bản 0.75× và chú ý từng nhóm số: đô rồi xu, giờ rồi phút, số điện thoại đọc từng chữ số.",
+    "en": "You picked “{got}”. It was {meaning}, said “{expected}”. Listen at 0.75× and catch each group: dollars then cents, hour then minutes, phone digits one by one."
+   }
+  },
+  "pronunciation.numbersSay": {
+   "short": {
+    "vi": "Chưa nghe đủ các số. Nói chậm từng nhóm: “{expected}”.",
+    "en": "Not all the numbers were heard yet. Say each group slowly: “{expected}”."
+   },
+   "full": {
+    "vi": "Máy nghe được: “{got}”. {meaning} đọc là “{expected}”. Nói đô rồi xu (hoặc giờ rồi phút), số điện thoại đọc từng chữ số, nghỉ ngắn giữa các nhóm.",
+    "en": "I heard “{got}”. {meaning} is said “{expected}”. Say dollars then cents (or hour then minutes); phone numbers one digit at a time with short pauses."
+   }
   }
  }
 }

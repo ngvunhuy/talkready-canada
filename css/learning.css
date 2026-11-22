@@ -19,3 +19,18 @@
 .card.start-here .vi { display: block; }
 .tag.start { background: #fff1d6; }
 .type-line p { margin: 6px 0 0; }
+
+/* Numbers drill (R-02) */
+.numbers .number-show { text-align: center; padding: 22px 16px; }
+.numbers .number-big { font-size: 2.4rem; font-weight: 800; letter-spacing: .02em; color: var(--ink); }
+.numbers-options .option { text-align: center; font-size: 1.35rem; font-variant-numeric: tabular-nums; }
+.number-rules { display: grid; gap: 8px; margin: 8px 0 12px; }
+.number-rules .rule { padding: 10px 14px; }
+.number-rules .rule-head .say { color: var(--success-ink); font-weight: 700; }
+.numbers .rounds, .numbers-entry .tiny { font-variant-numeric: tabular-nums; }
+.rounds-label { display: block; margin-top: 4px; }
+.rounds-count { display: inline-flex; align-items: baseline; gap: 4px; margin-right: 14px; }
+.rounds-count .vi { display: inline; }
+.numbers .mode-list { display: grid; gap: 10px; margin-top: 12px; }
+.numbers-panel { margin: 12px 0; }
+.rules-box summary { cursor: pointer; font-weight: 700; margin: 8px 0; }
