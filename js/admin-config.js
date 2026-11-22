@@ -24,6 +24,7 @@ export const KEYS = {
   // Simple mode: a presentation filter (fewer tabs, VI-first tab labels, no landing page, Large text by default).
   // Never touches learning data; turning it off removes the key, so the config is exactly as before.
   simple_mode:                { type: "boolean", def: false, scope: "profile" },
+  audio_only:                 { type: "boolean", def: false, scope: "profile" }, // admin-only: hide written English in listening steps until answered
   simple_picker_guest:        { type: "boolean", def: false, scope: "global" }, // show Guest on the Simple picker
 };
 

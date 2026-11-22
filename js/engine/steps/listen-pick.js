@@ -2,6 +2,7 @@ import { esc, bi, button, shuffle } from "../../ui/dom.js";
 import { speak } from "../../speech/tts.js";
 import { noteEvent } from "../../learning/mistakes.js";
 import { shortCard } from "../../learning/card.js";
+import { cfg } from "../../admin-config.js";
 
 // Hear a phrase, pick which one it was. Distractors come from the same pack.
 export default {
@@ -17,12 +18,17 @@ export default {
       const distractors = [...new Map(pool.map(p => [p.en, p])).values()].slice(0, 2);
       const options = shuffle([target, ...distractors]);
       let replayed = false;
+      const audioOnly = cfg("audio_only") === true; // admin-only: no English to read until the learner answers
+      const optHTML = o => audioOnly
+        ? '<span class="lp-en" hidden>' + esc(o.en) + '</span><span class="vi lp-vi">' + esc(o.vi) + "</span>"
+        : esc(o.en);
       body.innerHTML =
         '<p class="counter">' + (i + 1) + " / " + items.length + "</p>" +
         "<h2>" + bi("What did you hear?", "Bạn nghe thấy câu nào?") + "</h2>" +
+        (audioOnly ? '<p class="tiny muted center" id="lp-audio-only">' + bi("Listen. The English shows after you answer.", "Hãy nghe. Chữ tiếng Anh hiện ra sau khi bạn trả lời.") + "</p>" : "") +
         '<button class="btn secondary play-big" id="lp-play" aria-label="Play again / Nghe lại">🔊 <span>' + bi("Play again", "Nghe lại") + "</span></button>" +
         '<div class="options">' + options.map((o, k) =>
-          '<button class="option" data-k="' + k + '">' + esc(o.en) + "</button>").join("") + "</div>" +
+          '<button class="option" data-k="' + k + '">' + optHTML(o) + "</button>").join("") + "</div>" +
         '<div id="lp-after"></div>';
       body.querySelector("#lp-play").onclick = () => { replayed = true; speak(target.en); };
       const btns = body.querySelectorAll(".option");
@@ -31,6 +37,8 @@ export default {
         const ok = chosen === target;
         btns.forEach(x => {
           x.disabled = true;
+          const en = x.querySelector(".lp-en");
+          if (en) en.hidden = false;
           if (options[+x.dataset.k] === target) x.classList.add("correct");
         });
         if (!ok) b.classList.add("wrong");
