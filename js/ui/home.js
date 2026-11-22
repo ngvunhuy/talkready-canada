@@ -1,11 +1,11 @@
-import { state, activeProfile } from "../storage.js";
+import { state } from "../storage.js";
 import * as srs from "../srs.js";
 import { todayRecord, goalProgress, dayStatus, toMinutes } from "../retention.js";
 import { loadAllPacks } from "../content-loader.js";
 import { packProgress } from "../engine/lesson-engine.js";
 import { today, addDays, parseKey } from "../date.js";
 import { esc, bi, biVi, button } from "./dom.js";
-import { avatar, guideId } from "./characters.js";
+import { homeHero, loadGreetings } from "./hero.js";
 import { packVisible, isSimple } from "../admin-config.js";
 import { lockedForMe, lockReason, emptyNote } from "./packs.js";
 import { startIndex } from "../learning/placement.js";
@@ -49,7 +49,7 @@ const FLAME = '<span class="flame" aria-hidden="true"><svg viewBox="0 0 28 32"><
 
 export async function renderHome(root, go) {
   const packs = (await loadAllPacks()).filter(p => packVisible(p.id));
-  await loadNumbers().catch(e => console.warn(e));
+  await Promise.all([loadNumbers().catch(e => console.warn(e)), loadGreetings()]);
   const open = packs.filter(p => !lockedForMe(p));
   if (isSimple()) return renderSimpleHome(root, go, open);
   const rec = todayRecord();
@@ -57,15 +57,9 @@ export async function renderHome(root, go) {
   const goal = state.settings.goalMin;
   const due = srs.dueCount();
   const next = nextPack(open);
-  const np = next && packPercent(next);
-  const greet = rec.goalMet
-    ? bi("Goal done today. Great work!", "Hôm nay đã xong mục tiêu. Giỏi lắm!")
-    : rec.sec > 0 ? bi("Welcome back! Let's keep going.", "Chào mừng trở lại! Mình học tiếp nhé.")
-    : bi("Hi! Ready for today's practice?", "Chào bạn! Sẵn sàng luyện tập hôm nay chưa?");
-
   root.innerHTML =
     '<div class="screen dash">' +
-      avatar(guideId(), rec.goalMet ? "happy" : "greeting", { cls: "sm", say: greet }) +
+      homeHero(next, next ? button({ en: "Continue", vi: "Học tiếp", icon: "▶", kind: "primary", id: "home-start" }) : emptyNote()) +
       '<section class="today-card">' +
         '<div class="ring-wrap">' + goalRing(goalProgress(), mins + " / " + goal + " min") +
           '<div class="ring-label">' + (rec.goalMet ? "✓" : "<b>" + mins + "</b>/" + goal) + '<span class="vi">' + (rec.goalMet ? "Xong!" : "phút") + "</span></div></div>" +
@@ -75,15 +69,6 @@ export async function renderHome(root, go) {
           '<div class="freeze">❄️ ' + state.streak.freezes + " " + bi("freeze days", "ngày được nghỉ") + "</div>" +
         "</div>" + weekStrip() +
       "</section>" +
-      (next ? '<section class="next-card">' +
-        '<div class="next-icon" aria-hidden="true">' + esc(next.icon) + "</div>" +
-        '<div class="eyebrow">' + bi(np.lessons ? "Continue" : "Next lesson", np.lessons ? "Học tiếp" : "Bài tiếp theo") + "</div>" +
-        "<h2>" + bi(next.title) + "</h2>" +
-        '<p class="muted">' + esc(next.canDo.en) + '<span class="vi">' + esc(next.canDo.vi) + "</span></p>" +
-        '<div class="pbar"><span style="width:' + Math.round(np.frac * 100) + '%"></span></div>' +
-        '<p class="tiny muted">' + np.rp + "/" + np.total + " " + bi("role-plays done", "phần đóng vai đã xong") + "</p>" +
-        button({ en: "Continue", vi: "Học tiếp – " + next.title.vi, icon: "▶", kind: "primary", id: "home-start" }) +
-      "</section>" : emptyNote()) +
       '<h3 class="section-h">' + bi("Your situations", "Các tình huống của bạn") + "</h3>" +
       '<div class="pack-list">' + withNumbersEntry(packs, packs.map(p => {
         const pc = packPercent(p);
@@ -102,23 +87,19 @@ export async function renderHome(root, go) {
 }
 
 // Simple Home: the same data as the full dashboard, filtered to three big choices (Continue, Review when due, SOS)
-// plus Mai's greeting and one streak line. Never writes learning data.
+// under the hero (Mai greets by name, names the next step), plus one streak line. Never writes learning data.
 function renderSimpleHome(root, go, open) {
-  const p = activeProfile();
   const next = nextPack(open);
   const due = srs.dueCount() > 0;
   const n = state.streak.count;
   root.innerHTML =
     '<div class="screen dash simple-home">' +
-      avatar(guideId(), "greeting", { cls: "sm", say: p ? biVi("Hi " + p.name + "!", "Chào " + p.name + "!") : biVi("Hi there!", "Chào bạn!") }) +
+      homeHero(next, next ? button({ en: "Continue", vi: "Học tiếp", icon: "▶", kind: "primary big", id: "home-start", viFirst: true }) : emptyNote(), { simple: true }) +
       '<p class="s-streak' + (n ? "" : " cold") + '"><span aria-hidden="true">🔥</span> <b>' + n + "</b> " + biVi("day streak", "ngày liên tiếp") + "</p>" +
-      (next ? button({ en: "Continue", vi: "Học tiếp", icon: "▶", kind: "primary big", id: "home-start", viFirst: true }) : emptyNote()) +
       (due ? button({ en: "Review", vi: "Ôn tập", icon: "🔁", kind: "secondary big", id: "home-review", viFirst: true }) : "") +
-      (next ? button({ en: "SOS · show the phone", vi: "Cứu nguy", icon: "🆘", kind: "sos big", id: "home-sos", viFirst: true }) : "") +
+      button({ en: "SOS · show the phone", vi: "Cứu nguy", icon: "🆘", kind: "sos big", id: "home-sos", viFirst: true }) +
     "</div>";
-  if (next) {
-    root.querySelector("#home-start").onclick = () => go("#/lesson/" + next.id);
-    root.querySelector("#home-sos").onclick = () => go("#/sos-show/" + next.id);
-  }
+  if (next) root.querySelector("#home-start").onclick = () => go("#/lesson/" + next.id);
+  root.querySelector("#home-sos").onclick = () => go("#/sos-show"); // general SOS card, not the lesson's repair phrases
   if (due) root.querySelector("#home-review").onclick = () => go("#/review");
 }

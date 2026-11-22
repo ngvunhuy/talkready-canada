@@ -4,31 +4,7 @@ import { state } from "../storage.js";
 import { esc, bi, button } from "./dom.js";
 import { guideId, characterSVG } from "./characters.js";
 import { mountHeroDemo } from "./hero-demo.js";
-
-// Inline café scene (back wall, menu board, shelf, counter, cup) behind the guide. No image files.
-const WALL = '<svg class="hero-art" viewBox="0 0 400 270" preserveAspectRatio="xMidYMax slice" aria-hidden="true">' +
-  '<rect x="22" y="58" width="104" height="84" rx="10" fill="var(--board)"/><rect x="22" y="58" width="104" height="84" rx="10" fill="none" stroke="#8b532d" stroke-width="5"/>' +
-  '<g fill="#f6efe2" opacity=".85"><rect x="36" y="74" width="46" height="5" rx="2.5"/><rect x="36" y="88" width="62" height="4" rx="2"/><rect x="36" y="100" width="54" height="4" rx="2"/><rect x="36" y="112" width="66" height="4" rx="2"/><rect x="36" y="124" width="40" height="4" rx="2"/></g>' +
-  '<rect x="100" y="70" width="14" height="10" rx="3" fill="#e8562a"/>' +
-  '<g transform="translate(296 52)"><rect width="82" height="82" rx="41" fill="#fff6ea"/><rect x="5" y="5" width="72" height="72" rx="36" fill="#cfe4ef"/>' +
-  '<path d="M41 18 l4 8 5-3 -1 9 6-4 2 4 7 1 -4 5 3 3 -11 7 1 4 -10-1 v9 h-4 v-9 l-10 1 1-4 -11-7 3-3 -4-5 7-1 2-4 6 4 -1-9 5 3z" fill="var(--primary)"/></g>' +
-  '<rect x="270" y="160" width="118" height="7" rx="3" fill="#8b532d"/>' +
-  '<g fill="#fffdf9" stroke="#c9b9a6" stroke-width="2"><rect x="282" y="140" width="18" height="20" rx="4"/><rect x="308" y="136" width="20" height="24" rx="4"/><rect x="336" y="142" width="16" height="18" rx="4"/></g>' +
-  '<rect x="358" y="128" width="20" height="32" rx="6" fill="var(--success)"/>' +
-  '<path d="M200 0 v30" stroke="#6b4a33" stroke-width="2"/><path d="M184 44 q16 -20 32 0 z" fill="#f2b84b"/>' +
-  '<g fill="#a86b3f" opacity=".5"><rect x="40" y="168" width="54" height="7" rx="3"/></g>' +
-  "</svg>";
-const COUNTER = '<svg viewBox="0 0 400 80" preserveAspectRatio="none" aria-hidden="true">' +
-  '<rect x="0" y="0" width="400" height="12" rx="4" fill="var(--wood-top)"/><rect x="0" y="10" width="400" height="70" fill="var(--wood)"/>' +
-  '<g stroke="var(--wood-2)" stroke-width="3" opacity=".55"><path d="M0 34 H400"/><path d="M0 58 H400"/></g>' +
-  '<g fill="var(--wood-2)" opacity=".5"><rect x="70" y="18" width="4" height="62"/><rect x="200" y="18" width="4" height="62"/><rect x="330" y="18" width="4" height="62"/></g>' +
-  "</svg>";
-const CUP = '<svg class="hero-cup" viewBox="0 0 48 56" aria-hidden="true">' +
-  '<g class="steam" fill="none" stroke="#c9bfb2" stroke-width="2.6" stroke-linecap="round">' +
-  '<path class="s1" d="M17 16 q-4 -6 0 -12"/><path class="s2" d="M26 16 q4 -6 0 -12"/></g>' +
-  '<path d="M8 22 H38 L35 50 Q34 54 30 54 H16 Q12 54 11 50 Z" fill="#fff" stroke="#3a2a20" stroke-width="2"/>' +
-  '<path d="M10 32 H36 L35 40 H11 Z" fill="#c8302a"/>' +
-  '<path d="M38 27 q9 0 8 8 q-1 7 -10 7" fill="none" stroke="#3a2a20" stroke-width="2"/></svg>';
+import { CAFE_WALL as WALL, CAFE_COUNTER as COUNTER, CUP } from "./scenes.js";
 
 export async function renderLanding(root, go) {
   const packs = await loadAllPacks();
