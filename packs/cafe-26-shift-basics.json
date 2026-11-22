@@ -1,0 +1,407 @@
+{
+ "schemaVersion": 1,
+ "id": "cafe-26-shift-basics",
+ "version": 1,
+ "status": "complete",
+ "icon": "👋",
+ "title": {
+  "en": "Café 26 · Coworkers: shift basics",
+  "vi": "Cà phê 26 · Đồng nghiệp: những việc trong ca"
+ },
+ "canDo": {
+  "en": "I can greet my team, ask “Can you cover the register?” and give a short handover at the end of my shift.",
+  "vi": "Tôi có thể chào cả nhóm, hỏi “Bạn trông quầy thu ngân giúp tôi được không?” và bàn giao ngắn gọn khi hết ca."
+ },
+ "roles": {
+  "you": {
+   "en": "Barista",
+   "vi": "Nhân viên pha chế"
+  },
+  "other": {
+   "en": "Coworker",
+   "vi": "Đồng nghiệp"
+  }
+ },
+ "phrases": [
+  {
+   "id": "1",
+   "n": 1,
+   "en": "Hi, everyone! Good morning.",
+   "vi": "Chào mọi người! Chào buổi sáng.",
+   "keywords": [
+    "everyone",
+    "morning"
+   ]
+  },
+  {
+   "id": "2",
+   "n": 2,
+   "en": "What do you need me to do today?",
+   "vi": "Hôm nay bạn cần tôi làm gì?",
+   "keywords": [
+    "need",
+    "today"
+   ]
+  },
+  {
+   "id": "3",
+   "n": 3,
+   "en": "Where should I start?",
+   "vi": "Tôi nên bắt đầu từ đâu?",
+   "keywords": [
+    "start"
+   ]
+  },
+  {
+   "id": "4",
+   "n": 4,
+   "en": "Can you cover the register?",
+   "vi": "Bạn trông quầy thu ngân giúp tôi được không?",
+   "keywords": [
+    "cover",
+    "register"
+   ]
+  },
+  {
+   "id": "5",
+   "n": 5,
+   "en": "I need to take my break.",
+   "vi": "Tôi cần đi nghỉ giải lao.",
+   "keywords": [
+    "break"
+   ]
+  },
+  {
+   "id": "6",
+   "n": 6,
+   "en": "I'll be back in ten minutes.",
+   "vi": "Mười phút nữa tôi quay lại.",
+   "keywords": [
+    "back",
+    [
+     "ten",
+     "10"
+    ],
+    "minutes"
+   ]
+  },
+  {
+   "id": "7",
+   "n": 7,
+   "en": "Here is a quick handover.",
+   "vi": "Đây là phần bàn giao nhanh.",
+   "keywords": [
+    [
+     "handover",
+     "hand over"
+    ]
+   ]
+  },
+  {
+   "id": "8",
+   "n": 8,
+   "en": "We are low on oat milk.",
+   "vi": "Quán sắp hết sữa yến mạch.",
+   "keywords": [
+    "low",
+    [
+     "oat",
+     "oats"
+    ],
+    "milk"
+   ]
+  },
+  {
+   "id": "9",
+   "n": 9,
+   "en": "Table four is waiting for a muffin.",
+   "vi": "Bàn số bốn đang chờ bánh muffin.",
+   "keywords": [
+    "table",
+    [
+     "four",
+     "4"
+    ],
+    "muffin"
+   ]
+  },
+  {
+   "id": "10",
+   "n": 10,
+   "en": "The dishwasher is full.",
+   "vi": "Máy rửa chén đầy rồi.",
+   "keywords": [
+    "dishwasher",
+    "full"
+   ]
+  },
+  {
+   "id": "11",
+   "n": 11,
+   "en": "Thanks. Have a good shift!",
+   "vi": "Cảm ơn. Chúc bạn làm ca vui vẻ!",
+   "keywords": [
+    "thanks",
+    "shift"
+   ]
+  },
+  {
+   "id": "12",
+   "n": 12,
+   "en": "Sorry, can you show me how?",
+   "vi": "Xin lỗi, bạn chỉ tôi cách làm được không?",
+   "keywords": [
+    "show",
+    "how"
+   ]
+  },
+  {
+   "id": "13",
+   "n": 13,
+   "en": "Can you write it down for me?",
+   "vi": "Bạn viết ra giúp tôi được không?",
+   "keywords": [
+    "write",
+    "down"
+   ]
+  },
+  {
+   "id": "14",
+   "n": 14,
+   "en": "Sorry, I'm still learning.",
+   "vi": "Xin lỗi, tôi vẫn đang học việc.",
+   "keywords": [
+    "still",
+    "learning"
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "en": "Coworkers in Canadian cafés use first names. Say hi to the team when you arrive.",
+   "vi": "Đồng nghiệp ở quán cà phê Canada gọi nhau bằng tên. Hãy chào cả nhóm khi bạn đến."
+  },
+  {
+   "en": "“Cover” means doing someone's job for a short time: “Can you cover the register?”",
+   "vi": "“Cover” nghĩa là làm thay việc của ai đó trong thời gian ngắn: “Bạn trông quầy thu ngân giúp tôi được không?”"
+  },
+  {
+   "en": "A handover is a short note at the end of your shift: what is low, what is waiting, what is full or broken.",
+   "vi": "Bàn giao là vài câu ngắn khi hết ca: thứ gì sắp hết, ai đang chờ, cái gì đầy hoặc bị hỏng."
+  }
+ ],
+ "dialogue": {
+  "title": {
+   "en": "Start and end of a shift with Bao Hoa",
+   "vi": "Đầu ca và cuối ca với Bao Hoa"
+  },
+  "lines": [
+   {
+    "speaker": "other",
+    "en": "Good morning! Ready for your shift?",
+    "vi": "Chào buổi sáng! Sẵn sàng vào ca chưa?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "1"
+   },
+   {
+    "speaker": "other",
+    "en": "Today you're on the register.",
+    "vi": "Hôm nay bạn đứng quầy thu ngân."
+   },
+   {
+    "speaker": "you",
+    "phrase": "3"
+   },
+   {
+    "speaker": "other",
+    "en": "Count the cash first, then open the register.",
+    "vi": "Đếm tiền trước, rồi mở quầy thu ngân."
+   },
+   {
+    "speaker": "other",
+    "en": "It's ten o'clock. Time for your break.",
+    "vi": "Mười giờ rồi. Đến giờ bạn nghỉ giải lao."
+   },
+   {
+    "speaker": "you",
+    "phrase": "4"
+   },
+   {
+    "speaker": "other",
+    "en": "Sure, no problem.",
+    "vi": "Được, không sao."
+   },
+   {
+    "speaker": "you",
+    "phrase": "6"
+   },
+   {
+    "speaker": "other",
+    "en": "Your shift is over. Anything for me?",
+    "vi": "Hết ca của bạn rồi. Có gì cần bàn giao không?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "7"
+   },
+   {
+    "speaker": "other",
+    "en": "Okay, go ahead.",
+    "vi": "Được, bạn nói đi."
+   },
+   {
+    "speaker": "you",
+    "phrase": "8"
+   },
+   {
+    "speaker": "other",
+    "en": "Okay. Anything else?",
+    "vi": "Được. Còn gì nữa không?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "9"
+   },
+   {
+    "speaker": "other",
+    "en": "Got it. Thanks!",
+    "vi": "Rõ rồi. Cảm ơn!"
+   },
+   {
+    "speaker": "you",
+    "phrase": "11"
+   }
+  ],
+  "character": "baohoa"
+ },
+ "chunks": [
+  "2",
+  "4",
+  "5",
+  "7",
+  "8"
+ ],
+ "roleplays": [
+  {
+   "id": "shift",
+   "icon": "👋",
+   "title": {
+    "en": "A full shift with Bao Hoa",
+    "vi": "Một ca làm việc với Bao Hoa"
+   },
+   "goal": {
+    "en": "Greet the team, get the register covered for your break and give a handover.",
+    "vi": "Chào cả nhóm, nhờ trông quầy thu ngân khi đi nghỉ và bàn giao cuối ca."
+   },
+   "turns": [
+    {
+     "other": {
+      "en": "Good morning! Welcome to the team.",
+      "vi": "Chào buổi sáng! Chào mừng bạn đến với nhóm."
+     },
+     "you": [
+      "1"
+     ],
+     "hint": {
+      "vi": "Chào mọi người buổi sáng"
+     }
+    },
+    {
+     "other": {
+      "en": "We are short one person today.",
+      "vi": "Hôm nay quán thiếu một người."
+     },
+     "you": [
+      "2"
+     ],
+     "hint": {
+      "vi": "Hỏi hôm nay cần bạn làm gì"
+     },
+     "mood": "listening"
+    },
+    {
+     "other": {
+      "en": "It's ten o'clock now.",
+      "vi": "Bây giờ là mười giờ rồi."
+     },
+     "you": [
+      "5",
+      "4"
+     ],
+     "hint": {
+      "vi": "Cần đi nghỉ; nhờ trông quầy thu ngân"
+     },
+     "mood": "listening"
+    },
+    {
+     "other": {
+      "en": "Sure. How long will you be?",
+      "vi": "Được. Bạn đi bao lâu?"
+     },
+     "you": [
+      "6"
+     ],
+     "hint": {
+      "vi": "Mười phút nữa quay lại"
+     },
+     "mood": "listening"
+    },
+    {
+     "other": {
+      "en": "Welcome back! Your shift ends soon. Any notes for me?",
+      "vi": "Chào mừng quay lại! Sắp hết ca của bạn rồi. Có gì cần bàn giao không?"
+     },
+     "you": [
+      "7",
+      "8"
+     ],
+     "hint": {
+      "vi": "Bàn giao nhanh; sắp hết sữa yến mạch"
+     },
+     "mood": "listening"
+    },
+    {
+     "other": {
+      "en": "Okay. Anything else?",
+      "vi": "Được. Còn gì nữa không?"
+     },
+     "you": [
+      "10"
+     ],
+     "hint": {
+      "vi": "Máy rửa chén đầy rồi"
+     },
+     "mood": "listening"
+    },
+    {
+     "other": {
+      "en": "Thanks for the notes. See you tomorrow!",
+      "vi": "Cảm ơn bạn đã bàn giao. Hẹn mai gặp lại!"
+     },
+     "you": [
+      "11"
+     ],
+     "hint": {
+      "vi": "Cảm ơn; chúc làm ca vui vẻ"
+     },
+     "mood": "happy"
+    }
+   ],
+   "character": "baohoa",
+   "mood": "greeting"
+  }
+ ],
+ "sos": {
+  "title": {
+   "en": "When you're new on the team",
+   "vi": "Khi bạn mới vào nhóm"
+  },
+  "phrases": [
+   "12",
+   "13",
+   "14"
+  ]
+ }
+}
