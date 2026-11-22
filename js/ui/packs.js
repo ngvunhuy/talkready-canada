@@ -96,3 +96,13 @@ export async function renderSos(root, go, id) {
   root.innerHTML = '<div class="screen"><div class="sos-card"><div class="sos-head">🆘 ' + bi(p.sos.title) + "</div>" +
     p.sosPhrases.map(ph => phraseCard(ph, { num: false })).join("") + "</div></div>";
 }
+
+// Show-the-phone SOS: one phrase per card in very large English for the other person to read,
+// Vietnamese underneath for the learner, one listen button to play it aloud.
+export async function renderSosShow(root, go, id) {
+  const p = await loadPack(id);
+  root.innerHTML = '<div class="screen sos-show"><p class="sos-show-head">🆘 ' + bi("Show this to the person", "Đưa màn hình này cho người kia xem") + "</p>" +
+    p.sosPhrases.map(ph => '<div class="card show-card"><div class="show-en" lang="en">' + esc(ph.en) + "</div>" +
+      '<div class="vi">' + esc(ph.vi) + "</div>" +
+      '<button class="btn listen" data-say="' + esc(ph.en) + '" data-rate="1" aria-label="Listen / Nghe">🔊</button></div>').join("") + "</div>";
+}

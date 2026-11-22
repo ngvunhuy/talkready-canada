@@ -9,7 +9,7 @@ import { abort as stopRec } from "./speech/recognition.js";
 import { renderOnboarding } from "./ui/onboarding.js";
 import { renderHome } from "./ui/home.js";
 import { renderLanding } from "./ui/landing.js";
-import { renderPacks, renderPack, renderPhrasebook, renderSos } from "./ui/packs.js";
+import { renderPacks, renderPack, renderPhrasebook, renderSos, renderSosShow } from "./ui/packs.js";
 import { renderReview } from "./ui/review.js";
 import { renderMe } from "./ui/me.js";
 import { renderAdmin } from "./ui/admin.js";
@@ -40,6 +40,7 @@ const ROUTES = [
   [/^#\/pack\/([\w-]+)$/, id => renderPack(view, go, id), "packs", "#/packs"],
   [/^#\/phrases\/([\w-]+)$/, id => renderPhrasebook(view, go, id), "packs", id => "#/pack/" + id],
   [/^#\/sos\/([\w-]+)$/, id => renderSos(view, go, id), "packs", id => "#/pack/" + id],
+  [/^#\/sos-show\/([\w-]+)$/, id => renderSosShow(view, go, id), "home", "#/home"],
   [/^#\/repair(?:\/([\w-]+))?$/, () => renderRepair(view), "packs", id => id ? "#/pack/" + id : "#/packs"],
   [/^#\/review$/, () => renderReview(view, go), "review"],
   [/^#\/me$/, () => renderMe(view, go), "me"],
