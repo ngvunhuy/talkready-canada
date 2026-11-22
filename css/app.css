@@ -564,7 +564,7 @@ html.vi-minimal .tabs .tab-txt > .vi:not(.en-sub) { display: none; }
 .sos-general .section-h { margin-top: 18px; }
 
 /* M4-R audio only (admin): written English stays hidden until the learner answers */
-.bubble .line[hidden], .option .lp-en[hidden] { display: none; }
+.bubble .line[hidden], .option .lp-en[hidden], #dlg-next[hidden] { display: none; }
 .bubble .hidden-en { color: var(--muted, #667); letter-spacing: .2em; }
 .option .lp-en { display: block; }
 .option .lp-vi { display: block; font-weight: 500; }

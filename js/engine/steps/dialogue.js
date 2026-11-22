@@ -17,13 +17,13 @@ export default {
         button({ en: "Play 1×", vi: "Phát", icon: "▶", kind: "secondary", id: "dlg-1" }) +
         button({ en: "Play 0.75×", vi: "Phát chậm", icon: "🐢", kind: "secondary", id: "dlg-075" }) +
       "</div>" +
+      (audioOnly ? '<div class="card" id="dlg-check"><p>' + bi("Listen first. Did you catch it?", "Hãy nghe trước. Bạn nghe kịp không?") + "</p>" +
+        '<div class="play-row">' + button({ en: "Yes", vi: "Có", kind: "secondary", id: "dlg-yes" }) + button({ en: "Not yet", vi: "Chưa", kind: "secondary", id: "dlg-notyet" }) + "</div></div>" : "") +
       '<div class="chat">' + lines.map((l, i) =>
         '<button class="bubble ' + l.speaker + '" data-i="' + i + '">' +
           '<span class="who">' + esc(pack.roles[l.speaker].en) + " · " + esc(pack.roles[l.speaker].vi) + "</span>" +
           '<span class="line"' + (audioOnly ? " hidden" : "") + ">" + esc(l.en) + "</span>" + (audioOnly ? '<span class="line hidden-en" aria-hidden="true">🔊 · · ·</span>' : "") + '<span class="vi">' + esc(l.vi) + "</span></button>").join("") + "</div>" +
-      (audioOnly ? '<div class="card" id="dlg-check"><p>' + bi("Did you catch it?", "Bạn nghe kịp không?") + "</p>" +
-        '<div class="play-row">' + button({ en: "Yes", vi: "Có", kind: "secondary", id: "dlg-yes" }) + button({ en: "Not yet", vi: "Chưa", kind: "secondary", id: "dlg-notyet" }) + "</div></div>" : "") +
-      button({ en: "Next", vi: "Tiếp theo", kind: "primary sticky", id: "dlg-next" });
+      button({ en: "Next", vi: "Tiếp theo", kind: "primary sticky", id: "dlg-next", attrs: audioOnly ? "hidden" : "" });
 
     const bubbles = body.querySelectorAll(".bubble");
     const mark = i => bubbles.forEach((b, j) => b.classList.toggle("active", j === i));
@@ -55,6 +55,7 @@ export default {
         body.querySelectorAll(".bubble .hidden-en").forEach(e => e.remove());
         body.querySelector("#dlg-check").innerHTML = "<p>" + (yes ? bi("Great listening! Here is the English.", "Nghe giỏi lắm! Đây là chữ tiếng Anh.")
           : bi("That's fine. Read along and play it again.", "Không sao. Đọc theo và nghe lại nhé.")) + "</p>";
+        body.querySelector("#dlg-next").hidden = false;
       };
       body.querySelector("#dlg-yes").onclick = () => reveal(true);
       body.querySelector("#dlg-notyet").onclick = () => reveal(false);
