@@ -51,7 +51,8 @@ const heardBox = (r, typed) => '<div class="heard"><div class="heard-label">' +
 
 // Fallback panel: three equal paths. Used after a failed attempt, in "speech steps off" mode,
 // and by any speaking step (e.g. Shadow) whose microphone path failed.
-// opts: { phrases, who, code?, heard?: result, retry?: fn, forced?: bool, onAttempt, onDone, onFail }
+// opts: { phrases, who, code?, heard?: result, retry?: fn, forced?: bool, onStart, onAttempt, onDone, onFail }
+// onStart runs when a new attempt begins (speaking or typing), so callers can clear the previous attempt's feedback.
 export function mountFallback(el, opts) {
   const keywords = keywordsFor(opts.phrases);
   const modelText = opts.phrases.map(p => p.en).join(" ");
@@ -81,6 +82,7 @@ export function mountFallback(el, opts) {
   }
 
   function renderType(prev) {
+    opts.onStart && opts.onStart();
     el.innerHTML = '<div class="speak typed" data-state="type">' +
       '<label class="type-label" for="sc-input">' + bi("Type your answer in English", "Gõ câu trả lời bằng tiếng Anh") + "</label>" +
       '<input id="sc-input" class="text-in" type="text" lang="en" autocomplete="off" autocapitalize="sentences" spellcheck="false" enterkeyhint="done">' +
@@ -122,7 +124,7 @@ export function mountFallback(el, opts) {
   renderPanel();
 }
 
-// opts: { phrases: [phrase], onAttempt(result), onDone(result), onFail(code), who }
+// opts: { phrases: [phrase], onStart(), onAttempt(result), onDone(result), onFail(code), who }
 export function mountSpeakCheck(el, opts) {
   const keywords = keywordsFor(opts.phrases);
   const modelText = opts.phrases.map(p => p.en).join(" ");
@@ -130,7 +132,7 @@ export function mountSpeakCheck(el, opts) {
   let alive = true;
 
   function finish(result) { rec.abort(); opts.onDone && opts.onDone(result); }
-  const fallback = extra => mountFallback(el, Object.assign({ phrases: opts.phrases, who: opts.who, onAttempt: opts.onAttempt, onDone: finish, onFail: opts.onFail }, extra));
+  const fallback = extra => mountFallback(el, Object.assign({ phrases: opts.phrases, who: opts.who, onStart: opts.onStart, onAttempt: opts.onAttempt, onDone: finish, onFail: opts.onFail }, extra));
 
   function renderIdle() {
     el.innerHTML = '<div class="speak" data-state="idle">' +
@@ -141,6 +143,7 @@ export function mountSpeakCheck(el, opts) {
   }
 
   function startListening() {
+    opts.onStart && opts.onStart();
     el.innerHTML = '<div class="speak" data-state="listening">' +
       '<button class="btn primary mic listening" id="sc-stop"><span class="btn-ico pulse" aria-hidden="true">🎤</span>' +
       '<span class="btn-txt">' + bi("Listening… speak now", "Đang nghe… hãy nói") + "</span></button>" +

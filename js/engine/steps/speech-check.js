@@ -21,17 +21,21 @@ export default {
         '<div class="card prompt-vi">' + esc(p.vi) + "</div>" +
         '<div id="sc-model">' + (cfg("hints_enabled") ? '<button class="link" id="sc-hint">' + bi("Show the English", "Xem câu tiếng Anh") + "</button>" : "") + "</div>" +
         '<div id="sc-explain"></div><div id="sc-box"></div>';
-      let logged = false;
+      let logged = null;
+      const explain = html => { body.querySelector("#sc-explain").innerHTML = html; };
       const reveal = () => { body.querySelector("#sc-model").innerHTML = phraseCard(p, { vi: false }); };
       const hb = body.querySelector("#sc-hint");
       if (hb) hb.onclick = reveal;
       widget = mountSpeakCheck(body.querySelector("#sc-box"), {
         phrases: [p],
+        onStart: () => explain(""),
         onAttempt: r => {
           reveal();
-          if (logged || r.self || r.pass) return;
-          const miss = noteEvent({ kind: "speechCheck", packId: ctx.pack.id, phraseId: p.id, expected: p.en, got: r.heard, meaning: p.vi, pass: false, typed: !!r.typed });
-          if (miss) { logged = true; body.querySelector("#sc-explain").innerHTML = shortCard(miss); }
+          explain("");
+          if (r.self || r.pass) return;
+          // Log the first miss only; the card always describes the current attempt.
+          if (!logged) logged = noteEvent({ kind: "speechCheck", packId: ctx.pack.id, phraseId: p.id, expected: p.en, got: r.heard, meaning: p.vi, pass: false, typed: !!r.typed });
+          if (logged) explain(shortCard(Object.assign({}, logged, { got: r.heard || "", via: r.typed ? "typed" : r.heard ? "heard" : null })));
         },
         onFail: reveal,
         onDone: () => { i++; i < items.length ? show() : ctx.next(); },
