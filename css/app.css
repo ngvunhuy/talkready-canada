@@ -494,3 +494,9 @@ html.vi-minimal .tabs .tab-txt > .vi:not(.en-sub) { display: none; }
 .pin-key.ok { font-size: 1.2rem; background: var(--ink); color: var(--bg); }
 .danger-row { margin: 6px 0; }
 .admin [hidden] { display: none !important; }
+
+/* Dialogue: bubbles stay readable above the sticky Next – an opaque band hides what scrolls behind it,
+   playback scrolls the active line clear of the bar, and the last bubble ends above the bar. */
+.chat { padding-bottom: 12px; }
+.chat .bubble { scroll-margin-bottom: 120px; }
+.chat + .btn.sticky { box-shadow: var(--sh-primary), 0 14px 0 14px var(--bg), 0 -2px 12px 12px var(--bg); }
