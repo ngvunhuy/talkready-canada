@@ -26,10 +26,10 @@ export function on(root, sel, fn) {
   return el;
 }
 
-export function button({ en, vi, icon = "", kind = "secondary", id = "", attrs = "" }) {
+export function button({ en, vi, icon = "", kind = "secondary", id = "", attrs = "", viFirst = false }) {
   return '<button class="btn ' + kind + '"' + (id ? ' id="' + id + '"' : "") + " " + attrs + ">" +
     (icon ? '<span class="btn-ico" aria-hidden="true">' + icon + "</span>" : "") +
-    '<span class="btn-txt">' + bi(en, vi) + "</span></button>";
+    '<span class="btn-txt">' + (viFirst ? biVi : bi)(en, vi) + "</span></button>";
 }
 
 // Listen buttons: 1x and 0.75x. Handled by the global [data-say] click handler.
