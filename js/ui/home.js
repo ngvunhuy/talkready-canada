@@ -8,6 +8,7 @@ import { esc, bi, button } from "./dom.js";
 import { avatar, guideId } from "./characters.js";
 import { packVisible } from "../admin-config.js";
 import { lockedForMe, lockReason, emptyNote } from "./packs.js";
+import { startIndex } from "../learning/placement.js";
 
 export function goalRing(progress, label) {
   const r = 52, c = 2 * Math.PI * r;
@@ -31,7 +32,8 @@ export function weekStrip() {
 
 // Continue: the first pack whose role-plays are not all done yet, else the least recently practised.
 export function nextPack(packs) {
-  return packs.find(p => packProgress(p.id).roleplays.length < p.roleplays.length) ||
+  const todo = p => packProgress(p.id).roleplays.length < p.roleplays.length;
+  return packs.slice(startIndex(packs)).find(todo) || packs.find(todo) ||
     packs.slice().sort((a, b) => (packProgress(a.id).last || "").localeCompare(packProgress(b.id).last || ""))[0];
 }
 

@@ -10,6 +10,9 @@ import { goalRing, weekStrip } from "./home.js";
 import { goalProgress } from "../retention.js";
 import { esc, bi, button, confirmBi } from "./dom.js";
 import { cfg } from "../admin-config.js";
+import { placement } from "../learning/placement.js";
+import { getCachedPack } from "../content-loader.js";
+import { openItems } from "../learning/weakness.js";
 
 export function renderMe(root, go) {
   const recOn = recSupported && cfg("speech_recognition_enabled");
@@ -29,6 +32,10 @@ export function renderMe(root, go) {
     '<h3 class="section-h">' + bi("Daily goal", "Mục tiêu mỗi ngày") + "</h3>" +
     '<div class="goal-pick">' + [5, 10, 15].map(m =>
       '<button class="goal-opt' + (state.settings.goalMin === m ? " on" : "") + '" data-m="' + m + '"><b>' + m + "</b>" + bi("min", "phút") + "</button>").join("") + "</div>" +
+    '<h3 class="section-h">' + bi("Where should I start?", "Nên bắt đầu từ đâu?") + "</h3>" +
+    (placement() ? '<p class="tiny muted">' + bi("Suggested start: ", "Gợi ý bắt đầu: ") + '<a class="link" href="#/pack/' + esc(placement().recommended) + '">' +  esc(getCachedPack(placement().recommended) ? getCachedPack(placement().recommended).title.en : placement().recommended) + "</a></p>" : "") +
+    button({ en: "Check my level again", vi: "Xem lại nên bắt đầu từ đâu", icon: "🧭", kind: "secondary", id: "me-place" }) +
+    (openItems().length ? button({ en: "Practise my mistakes", vi: "Luyện lại lỗi của tôi", icon: "🎯", kind: "secondary", id: "me-drill" }) : "") +
     '<h3 class="section-h">' + bi("Speaking check", "Kiểm tra nói") + "</h3>" +
     '<label class="toggle"><input type="checkbox" id="me-rec"' + (state.settings.recognition && recOn ? " checked" : "") + (recOn ? "" : " disabled") + ">" +
       "<span>" + bi("Use speech recognition", "Dùng nhận diện giọng nói") + "</span></label>" +
@@ -57,6 +64,9 @@ export function renderMe(root, go) {
   const rec = root.querySelector("#me-rec");
   rec.onchange = () => { state.settings.recognition = rec.checked; save(); };
   root.querySelector("#me-about").onclick = () => go("#/about");
+  root.querySelector("#me-place").onclick = () => go("#/placement");
+  const drill = root.querySelector("#me-drill");
+  if (drill) drill.onclick = () => go("#/drill");
   root.querySelector("#me-admin").onclick = () => go("#/admin");
   root.querySelector("#me-switch").onclick = () => go("#/profiles");
   const edit = root.querySelector("#me-edit");
