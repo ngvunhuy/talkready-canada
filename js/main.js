@@ -14,9 +14,9 @@ import { renderReview } from "./ui/review.js";
 import { renderMe } from "./ui/me.js";
 import { renderAdmin } from "./ui/admin.js";
 import { renderPicker, renderNewProfile, renderPinEntry, renderMigrate, renderEditProfile, renderSetPin, profileAvatar } from "./ui/profiles.js";
-import { bi, button } from "./ui/dom.js";
+import { bi, biVi, button } from "./ui/dom.js";
 import { loadCharacters } from "./ui/characters.js";
-import { applyConfig, cfg } from "./admin-config.js";
+import { applyConfig, cfg, isSimple, onConfigChange } from "./admin-config.js";
 import { isLocked } from "./levels.js";
 import { renderPlacement } from "./learning/placement-ui.js";
 import { renderDrill } from "./learning/drill.js";
@@ -69,10 +69,11 @@ async function route() {
   else if (!hasActive() && !/^#\/(profiles(\/.*)?|about)$/.test(hash)) hash = "#/profiles";
   else if (hasActive() && hash === "#/migrate") hash = "#/home";
   const picking = /^#\/(profiles(\/.*)?|migrate)$/.test(hash);
+  const skipLanding = !!activeProfile() && isSimple(); // Simple mode: a saved profile goes straight to Home, never the landing page
   if (!picking && hasActive()) {
-    if (!state.onboarded && !/^#\/(lesson\/|profile\/|welcome$|about$|placement$)/.test(hash))
+    if (!state.onboarded && !skipLanding && !/^#\/(lesson\/|profile\/|welcome$|about$|placement$)/.test(hash))
       hash = state.learn && state.learn.placementOffered ? "#/start" : "#/placement"; // offer the optional check once
-    else if (state.onboarded && (hash === "#/" || hash === "#/welcome" || hash === "#/start")) hash = "#/home";
+    else if ((state.onboarded || skipLanding) && (hash === "#/" || hash === "#/welcome" || hash === "#/start")) hash = "#/home";
   }
   paused = picking;
   applyConfig(); // the active profile may have changed
@@ -105,7 +106,8 @@ async function route() {
       const m = hash.match(re);
       if (!m) continue;
       if (!tab) document.body.classList.add("in-lesson");
-      tabs.querySelectorAll("a").forEach(a => a.classList.toggle("on", a.dataset.tab === tab));
+      const onTab = tab === "review" && isSimple() ? "home" : tab; // Simple mode hides the Review tab; Review opens from Today
+      tabs.querySelectorAll("a").forEach(a => a.classList.toggle("on", a.dataset.tab === onTab));
       back.hidden = !backTo;
       if (backTo) back.onclick = () => go(typeof backTo === "function" ? backTo(m[1]) : backTo);
       return await fn(...m.slice(1));
@@ -128,8 +130,13 @@ function updateHeader(picking) {
   who.setAttribute("aria-label", "Switch user / Đổi người dùng" + (p ? " (" + p.name + ")" : ""));
   guestBar.hidden = !isGuest();
   guestBar.innerHTML = bi("Guest mode: progress is not saved.", "Chế độ khách: tiến độ không được lưu.");
-  tabs.querySelectorAll("a").forEach(a => { a.querySelector(".tab-txt").innerHTML = bi(TAB_LABELS[a.dataset.tab]); });
+  updateTabs();
 }
+function updateTabs() {
+  const label = isSimple() ? biVi : bi;
+  tabs.querySelectorAll("a").forEach(a => { a.querySelector(".tab-txt").innerHTML = label(TAB_LABELS[a.dataset.tab]); });
+}
+onConfigChange(updateTabs);
 const TAB_LABELS = { home: { en: "Today", vi: "Hôm nay" }, packs: { en: "Situations", vi: "Tình huống" },
   review: { en: "Review", vi: "Ôn tập" }, me: { en: "Me", vi: "Tôi" } };
 who.onclick = () => go("#/profiles");
@@ -153,7 +160,7 @@ let paused = false;
 const clock = practiceClock({ who: activeId, where: () => location.hash, visible: () => document.visibilityState === "visible", add: addPracticeSeconds });
 ["pointerdown", "keydown", "touchstart"].forEach(ev => document.addEventListener(ev, clock.touch, { passive: true }));
 setInterval(() => {
-  if (document.visibilityState !== "visible" || !state.onboarded || paused) return;
+  if (document.visibilityState !== "visible" || !(state.onboarded || (activeProfile() && isSimple())) || paused) return;
   if (clock.tick(5)) toast(bi("Daily goal done! 🎉", "Đã xong mục tiêu hôm nay!"));
 }, 5000);
 

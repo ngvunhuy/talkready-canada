@@ -78,6 +78,8 @@ button { font: inherit; color: inherit; }
 .tabs a.on { color: var(--primary); } .tabs a.on .vi { color: var(--ink-2); }
 .tabs a.on span[aria-hidden] { background: var(--primary-soft); }
 body.in-lesson .tabs, body.no-tabs .tabs, body.in-lesson .top { display: none; }
+html.simple-mode .tabs { grid-template-columns: repeat(3, 1fr); }
+html.simple-mode .tabs a[data-tab="review"] { display: none; }
 body.in-lesson .view { padding-top: 0; }
 
 /* Buttons */
