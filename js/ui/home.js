@@ -1,12 +1,12 @@
-import { state } from "../storage.js";
+import { state, activeProfile } from "../storage.js";
 import * as srs from "../srs.js";
 import { todayRecord, goalProgress, dayStatus, toMinutes } from "../retention.js";
 import { loadAllPacks } from "../content-loader.js";
 import { packProgress } from "../engine/lesson-engine.js";
 import { today, addDays, parseKey } from "../date.js";
-import { esc, bi, button } from "./dom.js";
+import { esc, bi, biVi, button } from "./dom.js";
 import { avatar, guideId } from "./characters.js";
-import { packVisible } from "../admin-config.js";
+import { packVisible, isSimple } from "../admin-config.js";
 import { lockedForMe, lockReason, emptyNote } from "./packs.js";
 import { startIndex } from "../learning/placement.js";
 import { loadNumbers, withNumbersEntry } from "../learning/numbers-ui.js";
@@ -51,6 +51,7 @@ export async function renderHome(root, go) {
   const packs = (await loadAllPacks()).filter(p => packVisible(p.id));
   await loadNumbers().catch(e => console.warn(e));
   const open = packs.filter(p => !lockedForMe(p));
+  if (isSimple()) return renderSimpleHome(root, go, open);
   const rec = todayRecord();
   const mins = toMinutes(rec.sec);
   const goal = state.settings.goalMin;
@@ -98,4 +99,26 @@ export async function renderHome(root, go) {
   root.querySelector("#home-review").onclick = () => go("#/review");
   root.querySelectorAll("[data-pack]").forEach(b => b.onclick = () => go("#/pack/" + b.dataset.pack));
   root.querySelectorAll("[data-numbers]").forEach(b => b.onclick = () => go("#/numbers"));
+}
+
+// Simple Home: the same data as the full dashboard, filtered to three big choices (Continue, Review when due, SOS)
+// plus Mai's greeting and one streak line. Never writes learning data.
+function renderSimpleHome(root, go, open) {
+  const p = activeProfile();
+  const next = nextPack(open);
+  const due = srs.dueCount() > 0;
+  const n = state.streak.count;
+  root.innerHTML =
+    '<div class="screen dash simple-home">' +
+      avatar(guideId(), "greeting", { cls: "sm", say: p ? biVi("Hi " + p.name + "!", "Chào " + p.name + "!") : biVi("Hi there!", "Chào bạn!") }) +
+      '<p class="s-streak' + (n ? "" : " cold") + '"><span aria-hidden="true">🔥</span> <b>' + n + "</b> " + biVi("day streak", "ngày liên tiếp") + "</p>" +
+      (next ? button({ en: "Continue", vi: "Học tiếp", icon: "▶", kind: "primary big", id: "home-start", viFirst: true }) : emptyNote()) +
+      (due ? button({ en: "Review", vi: "Ôn tập", icon: "🔁", kind: "secondary big", id: "home-review", viFirst: true }) : "") +
+      (next ? button({ en: "SOS · show the phone", vi: "Cứu nguy", icon: "🆘", kind: "sos big", id: "home-sos", viFirst: true }) : "") +
+    "</div>";
+  if (next) {
+    root.querySelector("#home-start").onclick = () => go("#/lesson/" + next.id);
+    root.querySelector("#home-sos").onclick = () => go("#/sos-show/" + next.id);
+  }
+  if (due) root.querySelector("#home-review").onclick = () => go("#/review");
 }
