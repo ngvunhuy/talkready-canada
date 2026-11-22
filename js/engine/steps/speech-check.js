@@ -25,6 +25,7 @@ export default {
       widget = mountSpeakCheck(body.querySelector("#sc-box"), {
         phrases: [p],
         onAttempt: reveal,
+        onFail: reveal,
         onDone: () => { i++; i < items.length ? show() : ctx.next(); },
       });
     }
