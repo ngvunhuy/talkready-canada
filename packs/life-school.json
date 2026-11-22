@@ -1,0 +1,532 @@
+{
+ "schemaVersion": 1,
+ "id": "life-school",
+ "version": 1,
+ "status": "complete",
+ "level": "a0a1",
+ "icon": "🏫",
+ "title": {
+  "en": "Children's school",
+  "vi": "Trường học của con"
+ },
+ "canDo": {
+  "en": "I can register my child at school, tell the school she is absent, and talk to her teacher.",
+  "vi": "Tôi có thể đăng ký cho con đi học, báo trường khi con nghỉ học và nói chuyện với giáo viên của con."
+ },
+ "finishWell": {
+  "roleplay": {
+   "en": "You registered your child at the school office",
+   "vi": "Bạn đã đăng ký cho con ở văn phòng trường"
+  },
+  "dialogue": {
+   "en": "You understood a real talk with a teacher",
+   "vi": "Bạn đã nghe hiểu một cuộc trò chuyện thật với giáo viên"
+  }
+ },
+ "roles": {
+  "you": {
+   "en": "Parent",
+   "vi": "Phụ huynh"
+  },
+  "other": {
+   "en": "School staff / teacher",
+   "vi": "Nhân viên trường / giáo viên"
+  }
+ },
+ "sections": [
+  {
+   "id": "register",
+   "en": "Registration",
+   "vi": "Đăng ký nhập học"
+  },
+  {
+   "id": "daily",
+   "en": "Every day",
+   "vi": "Hằng ngày"
+  },
+  {
+   "id": "teacher",
+   "en": "Talking to the teacher",
+   "vi": "Nói chuyện với giáo viên"
+  },
+  {
+   "id": "forms",
+   "en": "Notes & forms",
+   "vi": "Giấy báo & đơn từ"
+  }
+ ],
+ "phrases": [
+  {
+   "id": "s1",
+   "section": "register",
+   "en": "I want to register my daughter for school.",
+   "vi": "Tôi muốn đăng ký đi học cho con gái tôi.",
+   "keywords": [
+    "register",
+    "daughter",
+    "school"
+   ]
+  },
+  {
+   "id": "s2",
+   "section": "register",
+   "en": "We just moved to Regina.",
+   "vi": "Chúng tôi vừa chuyển đến Regina.",
+   "keywords": [
+    "moved",
+    "regina"
+   ]
+  },
+  {
+   "id": "s3",
+   "section": "register",
+   "en": "What documents do you need?",
+   "vi": "Bạn cần những giấy tờ gì?",
+   "keywords": [
+    "documents",
+    "need"
+   ]
+  },
+  {
+   "id": "s4",
+   "section": "register",
+   "en": "Her name is An.",
+   "vi": "Cháu tên là An.",
+   "keywords": [
+    "name"
+   ]
+  },
+  {
+   "id": "s5",
+   "section": "register",
+   "en": "Here is her passport.",
+   "vi": "Đây là hộ chiếu của cháu.",
+   "keywords": [
+    "passport"
+   ]
+  },
+  {
+   "id": "s6",
+   "section": "register",
+   "en": "Do we need to go to the Newcomer Welcome Centre?",
+   "vi": "Chúng tôi có cần đến Trung tâm Chào đón Người mới đến không?",
+   "keywords": [
+    "newcomer",
+    "welcome",
+    [
+     "centre",
+     "center"
+    ]
+   ]
+  },
+  {
+   "id": "s7",
+   "section": "register",
+   "en": "I have two daughters. They are ten and six.",
+   "vi": "Tôi có hai con gái. Các cháu mười tuổi và sáu tuổi.",
+   "keywords": [
+    "daughters",
+    [
+     "ten",
+     "10"
+    ],
+    [
+     "six",
+     "6"
+    ]
+   ]
+  },
+  {
+   "id": "s8",
+   "section": "register",
+   "en": "Which grade will she be in?",
+   "vi": "Cháu sẽ học lớp mấy?",
+   "keywords": [
+    "grade"
+   ]
+  },
+  {
+   "id": "s9",
+   "section": "daily",
+   "en": "She will be absent today. She is sick.",
+   "vi": "Hôm nay cháu nghỉ học. Cháu bị ốm.",
+   "keywords": [
+    "absent",
+    "today",
+    "sick"
+   ]
+  },
+  {
+   "id": "s10",
+   "section": "daily",
+   "en": "Who is her teacher?",
+   "vi": "Cô giáo của cháu là ai?",
+   "keywords": [
+    "who",
+    "teacher"
+   ]
+  },
+  {
+   "id": "s11",
+   "section": "daily",
+   "en": "What time does school start?",
+   "vi": "Mấy giờ trường bắt đầu học?",
+   "keywords": [
+    "time",
+    "start"
+   ]
+  },
+  {
+   "id": "s12",
+   "section": "daily",
+   "en": "What time does school finish?",
+   "vi": "Mấy giờ trường tan học?",
+   "keywords": [
+    "time",
+    "finish"
+   ]
+  },
+  {
+   "id": "s13",
+   "section": "daily",
+   "en": "Which bus does she take?",
+   "vi": "Cháu đi chuyến xe buýt nào?",
+   "keywords": [
+    "which",
+    "bus"
+   ]
+  },
+  {
+   "id": "s14",
+   "section": "teacher",
+   "en": "Nice to meet you.",
+   "vi": "Rất vui được gặp cô.",
+   "keywords": [
+    "nice",
+    "meet"
+   ]
+  },
+  {
+   "id": "s15",
+   "section": "teacher",
+   "en": "How is she doing in class?",
+   "vi": "Cháu học ở lớp thế nào?",
+   "keywords": [
+    "doing",
+    "class"
+   ]
+  },
+  {
+   "id": "s16",
+   "section": "teacher",
+   "en": "She is still learning English.",
+   "vi": "Cháu vẫn đang học tiếng Anh.",
+   "keywords": [
+    "still",
+    "learning",
+    "english"
+   ]
+  },
+  {
+   "id": "s17",
+   "section": "teacher",
+   "en": "Please speak slowly.",
+   "vi": "Làm ơn nói chậm.",
+   "keywords": [
+    "speak",
+    "slowly"
+   ]
+  },
+  {
+   "id": "s18",
+   "section": "teacher",
+   "en": "When is the parent-teacher meeting?",
+   "vi": "Khi nào có buổi họp phụ huynh với giáo viên?",
+   "keywords": [
+    "parent",
+    "teacher",
+    "meeting"
+   ]
+  },
+  {
+   "id": "s19",
+   "section": "teacher",
+   "en": "Can I have a Vietnamese interpreter, please?",
+   "vi": "Tôi có thể có thông dịch viên tiếng Việt không?",
+   "keywords": [
+    "vietnamese",
+    "interpreter"
+   ]
+  },
+  {
+   "id": "s20",
+   "section": "forms",
+   "en": "I don't understand this form. Can you help me?",
+   "vi": "Tôi không hiểu tờ đơn này. Bạn giúp tôi được không?",
+   "keywords": [
+    "understand",
+    "form",
+    "help"
+   ]
+  },
+  {
+   "id": "s21",
+   "section": "forms",
+   "en": "Where do I sign?",
+   "vi": "Tôi ký ở đâu?",
+   "keywords": [
+    "where",
+    "sign"
+   ]
+  },
+  {
+   "id": "s22",
+   "section": "forms",
+   "en": "Can you write it down, please?",
+   "vi": "Bạn viết ra giúp tôi được không?",
+   "keywords": [
+    "write",
+    "down"
+   ]
+  },
+  {
+   "id": "s23",
+   "section": "forms",
+   "en": "Thank you for your help.",
+   "vi": "Cảm ơn bạn đã giúp.",
+   "keywords": [
+    "thank",
+    "help"
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "en": "Ask the school office about the Newcomer Welcome Centre. It helps newcomer children and families start school.",
+   "vi": "Hãy hỏi văn phòng trường về Trung tâm Chào đón Người mới đến. Trung tâm giúp trẻ em và gia đình mới đến bắt đầu đi học."
+  },
+  {
+   "en": "Documents often asked for: passport or birth certificate, immigration papers, proof of address, vaccine records. Ask the school for the exact list.",
+   "vi": "Giấy tờ thường cần: hộ chiếu hoặc giấy khai sinh, giấy tờ nhập cư, giấy tờ chứng minh địa chỉ, sổ tiêm chủng. Hãy hỏi trường danh sách chính xác."
+  },
+  {
+   "en": "If your child is absent, tell the school in the morning: call or send a message.",
+   "vi": "Nếu con nghỉ học, hãy báo trường vào buổi sáng: gọi điện hoặc nhắn tin."
+  },
+  {
+   "en": "A permission slip is a form you sign so your child can go on a class trip.",
+   "vi": "Giấy cho phép (permission slip) là tờ đơn bạn ký để con được đi dã ngoại cùng lớp."
+  },
+  {
+   "en": "You can ask for an interpreter for school meetings.",
+   "vi": "Bạn có thể xin thông dịch viên cho các buổi họp ở trường."
+  }
+ ],
+ "dialogue": {
+  "title": {
+   "en": "Meeting the teacher",
+   "vi": "Gặp cô giáo"
+  },
+  "character": "teacher",
+  "lines": [
+   {
+    "speaker": "other",
+    "en": "Hi! I'm Chloé, An's teacher.",
+    "vi": "Chào anh/chị! Tôi là Chloé, cô giáo của An."
+   },
+   {
+    "speaker": "you",
+    "phrase": "s14"
+   },
+   {
+    "speaker": "other",
+    "en": "An is a great student. She is very kind.",
+    "vi": "An là một học sinh rất giỏi. Cháu rất tốt bụng."
+   },
+   {
+    "speaker": "you",
+    "phrase": "s15"
+   },
+   {
+    "speaker": "other",
+    "en": "She is doing well. She works hard.",
+    "vi": "Cháu học tốt. Cháu rất chăm chỉ."
+   },
+   {
+    "speaker": "you",
+    "phrase": "s16"
+   },
+   {
+    "speaker": "other",
+    "en": "That's okay. She gets English help at school every day.",
+    "vi": "Không sao. Ở trường cháu được giúp học tiếng Anh mỗi ngày."
+   },
+   {
+    "speaker": "you",
+    "phrase": "s17"
+   },
+   {
+    "speaker": "other",
+    "en": "Of course. Here is a form for a class trip.",
+    "vi": "Tất nhiên. Đây là tờ đơn cho chuyến dã ngoại của lớp."
+   },
+   {
+    "speaker": "you",
+    "phrase": "s20"
+   },
+   {
+    "speaker": "other",
+    "en": "Sure. It's a permission slip. Your daughter can go to the museum with the class.",
+    "vi": "Được. Đây là giấy cho phép. Con gái anh/chị có thể đi bảo tàng cùng lớp."
+   },
+   {
+    "speaker": "you",
+    "phrase": "s21"
+   },
+   {
+    "speaker": "other",
+    "en": "Right here, at the bottom. Thank you!",
+    "vi": "Ngay đây, ở cuối trang. Cảm ơn!"
+   },
+   {
+    "speaker": "you",
+    "phrase": "s23"
+   }
+  ]
+ },
+ "chunks": [
+  "s1",
+  "s2",
+  "s3",
+  "s9",
+  "s16"
+ ],
+ "roleplays": [
+  {
+   "id": "register",
+   "icon": "📝",
+   "title": {
+    "en": "At the school office",
+    "vi": "Ở văn phòng trường"
+   },
+   "goal": {
+    "en": "Register your daughter, ask about documents, and get help with the form.",
+    "vi": "Đăng ký cho con gái, hỏi về giấy tờ và nhờ giúp điền đơn."
+   },
+   "character": "secretary",
+   "mood": "listening",
+   "turns": [
+    {
+     "other": {
+      "en": "Good morning! How can I help you?",
+      "vi": "Chào buổi sáng! Tôi giúp gì được?"
+     },
+     "you": [
+      "s1"
+     ],
+     "hint": {
+      "vi": "Nói bạn muốn đăng ký đi học cho con gái"
+     },
+     "mood": "greeting"
+    },
+    {
+     "other": {
+      "en": "Welcome! Are you new to Saskatchewan?",
+      "vi": "Chào mừng! Gia đình mới đến Saskatchewan à?"
+     },
+     "you": [
+      "s2"
+     ],
+     "hint": {
+      "vi": "Nói gia đình vừa chuyển đến Regina"
+     }
+    },
+    {
+     "other": {
+      "en": "Okay. What is your daughter's name?",
+      "vi": "Được. Con gái anh/chị tên là gì?"
+     },
+     "you": [
+      "s4"
+     ],
+     "hint": {
+      "vi": "Cháu tên là An"
+     }
+    },
+    {
+     "other": {
+      "en": "Thank you. We need some documents from you.",
+      "vi": "Cảm ơn. Chúng tôi cần một số giấy tờ."
+     },
+     "you": [
+      "s3"
+     ],
+     "hint": {
+      "vi": "Hỏi cần những giấy tờ gì"
+     }
+    },
+    {
+     "other": {
+      "en": "Her passport, proof of your address, and her vaccine records.",
+      "vi": "Hộ chiếu của cháu, giấy tờ chứng minh địa chỉ và sổ tiêm chủng của cháu."
+     },
+     "you": [
+      "s5"
+     ],
+     "hint": {
+      "vi": "Đưa hộ chiếu của cháu"
+     }
+    },
+    {
+     "other": {
+      "en": "Thank you. Many newcomer families also visit the Newcomer Welcome Centre.",
+      "vi": "Cảm ơn. Nhiều gia đình mới đến cũng ghé Trung tâm Chào đón Người mới đến."
+     },
+     "you": [
+      "s6"
+     ],
+     "hint": {
+      "vi": "Hỏi có cần đến Trung tâm Chào đón Người mới đến không"
+     }
+    },
+    {
+     "other": {
+      "en": "Yes. I will book a visit for you. Please fill out this form, too.",
+      "vi": "Có. Tôi sẽ đặt lịch hẹn cho anh/chị. Anh/chị điền giúp tờ đơn này nữa nhé."
+     },
+     "you": [
+      "s20"
+     ],
+     "hint": {
+      "vi": "Nói bạn không hiểu tờ đơn, nhờ giúp"
+     }
+    },
+    {
+     "other": {
+      "en": "Of course. Let's do it together. Welcome to our school!",
+      "vi": "Tất nhiên. Mình cùng điền nhé. Chào mừng đến trường!"
+     },
+     "you": [
+      "s23"
+     ],
+     "hint": {
+      "vi": "Cảm ơn đã giúp"
+     },
+     "mood": "happy"
+    }
+   ]
+  }
+ ],
+ "sos": {
+  "title": {
+   "en": "When you're stuck",
+   "vi": "Khi bạn bị bí"
+  },
+  "phrases": [
+   "s17",
+   "s20",
+   "s22",
+   "s19"
+  ]
+ }
+}
