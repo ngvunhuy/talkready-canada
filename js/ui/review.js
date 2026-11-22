@@ -10,14 +10,23 @@ import { learn } from "../learning/mistakes.js";
 import { loadExplanations } from "../learning/explanations.js";
 import { fullCard } from "../learning/card.js";
 import { loadNumbers, numbersEntry } from "../learning/numbers-ui.js";
+import { numbersData } from "../learning/numbers.js";
+import { isSimple } from "../admin-config.js";
 
 // "Practise my mistakes" entry + the full explanation cards for recent mistakes (one per item).
 function mistakesPanel() {
   return '<section class="numbers-panel"><div class="pack-list">' + numbersEntry() + "</div></section>" + mistakeBook();
 }
 function mistakeBook() {
+  const log = mistakeLog();
+  if (!log) return "";
+  return '<section class="mistakes-panel">' +
+    (openItems().length ? button({ en: "Practise my mistakes", vi: "Luyện lại lỗi của tôi", icon: "🎯", kind: "secondary", id: "rv-drill" }) : "") +
+    log + "</section>";
+}
+// The collapsed "My mistakes, explained" log: full explanation cards for recent mistakes, the same in both modes.
+function mistakeLog() {
   const l = learn();
-  const open = openItems();
   const seen = new Set();
   const recent = l.log.slice().reverse().filter(e => { const k = e.item || e.id; if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 15);
   if (!recent.length) return "";
@@ -27,10 +36,20 @@ function mistakeBook() {
     if (it.resolved) return { en: "fixed", vi: "đã sửa" };
     return it.okSessions.length ? { en: "1 more session", vi: "thêm 1 buổi" } : { en: "to practise", vi: "cần luyện" };
   };
-  return '<section class="mistakes-panel">' +
-    (open.length ? button({ en: "Practise my mistakes", vi: "Luyện lại lỗi của tôi", icon: "🎯", kind: "secondary", id: "rv-drill" }) : "") +
-    '<details class="mistake-book"><summary>' + bi("My mistakes, explained", "Lỗi của tôi và giải thích") + "</summary>" +
-    recent.map(e => fullCard(e, { status: status(e) })).join("") + "</details></section>";
+  return '<details class="mistake-book"><summary>' + bi("My mistakes, explained", "Lỗi của tôi và giải thích") + "</summary>" +
+    recent.map(e => fullCard(e, { status: status(e) })).join("") + "</details>";
+}
+
+// Simple mode: two big choices on top, the mistake log collapsed below, a small Numbers drill link at the bottom.
+function simpleHub() {
+  const d = numbersData();
+  const log = mistakeLog();
+  return '<div class="screen simple-review"><h1>' + bi("Review", "Ôn tập") + "</h1>" +
+    button({ en: "Review phrases", vi: "Ôn câu đã học", icon: "🔁", kind: "primary big", id: "rv-phrases" }) +
+    button({ en: "Practise my mistakes", vi: "Luyện lỗi của tôi", icon: "🎯", kind: "secondary big", id: "rv-drill" }) +
+    (log ? '<section class="mistakes-panel">' + log + "</section>" : "") +
+    (d ? '<button class="link rv-numbers" data-numbers><span aria-hidden="true">' + esc(d.icon) + "</span> " + bi(d.title) + "</button>" : "") +
+    "</div>";
 }
 
 export async function renderReview(root, go) {
@@ -47,6 +66,14 @@ export async function renderReview(root, go) {
   }
   const queue = cards.slice();
   let done = 0;
+  const simple = isSimple();
+  const panel = () => (simple ? "" : mistakesPanel());
+
+  function hub() {
+    root.innerHTML = simpleHub();
+    root.querySelector("#rv-phrases").onclick = show;
+    wirePanel();
+  }
 
   function empty() {
     const total = srs.totalCount();
@@ -55,8 +82,10 @@ export async function renderReview(root, go) {
       '<p class="muted">' + (total
         ? bi("Cards come back when it's time to practise them again.", "Thẻ sẽ quay lại khi đến lúc ôn lại.")
         : bi("Finish a lesson to add phrases here.", "Hoàn thành một bài học để thêm cụm từ vào đây.")) + "</p>" +
-      button({ en: "Back to home", vi: "Về trang chính", kind: "primary", id: "rv-home" }) + "</div>" + mistakesPanel();
+      button({ en: "Back to home", vi: "Về trang chính", kind: "primary", id: "rv-home" }) +
+      (simple ? button({ en: "Back to review", vi: "Về phần ôn tập", kind: "secondary", id: "rv-back" }) : "") + "</div>" + panel();
     root.querySelector("#rv-home").onclick = () => go("#/home");
+    if (simple) root.querySelector("#rv-back").onclick = hub;
     wirePanel();
   }
 
@@ -69,7 +98,7 @@ export async function renderReview(root, go) {
       "<h2>" + bi("Say it in English", "Nói bằng tiếng Anh") + "</h2>" +
       '<div class="card prompt-vi">' + esc(p.vi) + "</div>" +
       '<div id="rv-ans"></div>' +
-      button({ en: "Show answer", vi: "Xem đáp án", kind: "primary sticky", id: "rv-show" }) + "</div>" + mistakesPanel();
+      button({ en: "Show answer", vi: "Xem đáp án", kind: "primary sticky", id: "rv-show" }) + "</div>" + panel();
     wirePanel();
     root.querySelector("#rv-show").onclick = () => {
       root.querySelector("#rv-show").remove();
@@ -97,5 +126,5 @@ export async function renderReview(root, go) {
     if (d) d.onclick = () => go("#/drill");
     root.querySelectorAll("[data-numbers]").forEach(b => b.onclick = () => go("#/numbers"));
   }
-  show();
+  if (simple) hub(); else show();
 }
