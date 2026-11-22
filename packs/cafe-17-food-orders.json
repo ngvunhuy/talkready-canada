@@ -178,6 +178,36 @@
    "keywords": [
     "point"
    ]
+  },
+  {
+   "id": "16",
+   "n": 16,
+   "en": "Just to confirm, you would like bacon and egg?",
+   "vi": "Xác nhận lại nhé, anh muốn bánh thịt xông khói và trứng ạ?",
+   "keywords": [
+    [
+     "confirm",
+     "confirming"
+    ],
+    [
+     "bacon"
+    ]
+   ]
+  },
+  {
+   "id": "17",
+   "n": 17,
+   "en": "Sorry, let me check — do you mean a vegan sandwich, with no egg?",
+   "vi": "Xin lỗi, để tôi kiểm tra lại — ý anh là bánh mì chay, không có trứng ạ?",
+   "keywords": [
+    [
+     "mean",
+     "check"
+    ],
+    [
+     "vegan"
+    ]
+   ]
   }
  ],
  "notes": [
@@ -343,6 +373,28 @@
     },
     {
      "other": {
+      "en": "Oh, wait — bacon and egg, not egg and cheese. Sorry!",
+      "vi": "À, khoan — thịt xông khói và trứng, không phải trứng và phô mai. Xin lỗi!"
+     },
+     "you": [
+      "16"
+     ],
+     "hint": {
+      "vi": "Khách đổi ý: xác nhận lại món mới"
+     },
+     "offScript": {
+      "kind": "changeMind",
+      "confirm": [
+       "bacon"
+      ]
+     },
+     "reply": {
+      "en": "Yes, bacon and egg, please.",
+      "vi": "Đúng, thịt xông khói và trứng."
+     }
+    },
+    {
+     "other": {
       "en": "A bagel. Is there a deal with coffee?",
       "vi": "Bánh bagel. Có ưu đãi kèm cà phê không?"
      },
@@ -395,6 +447,109 @@
    ],
    "character": "ben",
    "mood": "listening"
+  },
+  {
+   "id": "soup",
+   "icon": "🍲",
+   "character": "marc",
+   "mood": "listening",
+   "title": {
+    "en": "Soup for lunch",
+    "vi": "Súp cho bữa trưa"
+   },
+   "goal": {
+    "en": "Take a lunch order, check an off-menu request, and give the total.",
+    "vi": "Nhận đơn bữa trưa, kiểm tra yêu cầu ngoài thực đơn, và báo tổng tiền."
+   },
+   "turns": [
+    {
+     "other": {
+      "en": "Hi! What's the soup today?",
+      "vi": "Chào! Súp hôm nay là gì?"
+     },
+     "you": [
+      "7",
+      "8"
+     ],
+     "hint": {
+      "vi": "Nói súp cà chua, kèm bánh mì"
+     },
+     "mood": "greeting"
+    },
+    {
+     "other": {
+      "en": "Nice. And what sandwiches do you have?",
+      "vi": "Ngon đấy. Còn bánh sandwich thì có loại nào?"
+     },
+     "you": [
+      "2"
+     ],
+     "hint": {
+      "vi": "Kể hai loại sandwich"
+     }
+    },
+    {
+     "other": {
+      "en": "Hmm. Do you have a vegan one? Like with tofu?",
+      "vi": "Ừm. Có loại chay không? Kiểu có đậu phụ ấy?"
+     },
+     "you": [
+      "17"
+     ],
+     "hint": {
+      "vi": "Món ngoài thực đơn: hỏi lại cho chắc"
+     },
+     "offScript": {
+      "kind": "offMenu",
+      "confirm": [
+       "vegan",
+       "tofu",
+       "egg"
+      ]
+     },
+     "reply": {
+      "en": "Yes, vegan, no egg. Oh, you don't have one? Okay, just the soup.",
+      "vi": "Đúng, chay, không trứng. Ồ, quán không có à? Vậy chỉ lấy súp thôi."
+     }
+    },
+    {
+     "other": {
+      "en": "Can you make the bread warm?",
+      "vi": "Làm nóng bánh mì giúp tôi được không?"
+     },
+     "you": [
+      "9"
+     ],
+     "hint": {
+      "vi": "Hỏi có muốn nướng không"
+     }
+    },
+    {
+     "other": {
+      "en": "Yes, please. How much is it?",
+      "vi": "Vâng. Bao nhiêu tiền?"
+     },
+     "you": [
+      "12"
+     ],
+     "hint": {
+      "vi": "Nói tổng tiền"
+     }
+    },
+    {
+     "other": {
+      "en": "Here you go. I'll sit by the window.",
+      "vi": "Đây. Tôi sẽ ngồi cạnh cửa sổ."
+     },
+     "you": [
+      "10",
+      "11"
+     ],
+     "hint": {
+      "vi": "Nói khoảng 5 phút, sẽ mang ra bàn"
+     }
+    }
+   ]
   }
  ],
  "sos": {

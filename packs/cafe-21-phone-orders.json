@@ -176,6 +176,40 @@
     "hold",
     "moment"
    ]
+  },
+  {
+   "id": "15",
+   "n": 15,
+   "en": "Just to confirm, you would like one latte decaf?",
+   "vi": "Xác nhận lại nhé, anh muốn một ly latte là decaf ạ?",
+   "keywords": [
+    [
+     "confirm",
+     "confirming"
+    ],
+    [
+     "decaf"
+    ]
+   ]
+  },
+  {
+   "id": "16",
+   "n": 16,
+   "en": "Sorry, let me check — do you mean one green tea and two cookies?",
+   "vi": "Xin lỗi, để tôi kiểm tra lại — ý chị là một trà xanh và hai bánh quy ạ?",
+   "keywords": [
+    [
+     "mean",
+     "check"
+    ],
+    [
+     "tea"
+    ],
+    [
+     "cookies",
+     "cookie"
+    ]
+   ]
   }
  ],
  "notes": [
@@ -389,6 +423,28 @@
     },
     {
      "other": {
+      "en": "Hmm, at eight. Oh — and can you make one latte decaf?",
+      "vi": "Ừm, lúc tám giờ. À — làm một ly latte decaf được không?"
+     },
+     "you": [
+      "15"
+     ],
+     "hint": {
+      "vi": "Hai ý trong một câu: xác nhận ly decaf trước"
+     },
+     "offScript": {
+      "kind": "twoInOne",
+      "confirm": [
+       "decaf"
+      ]
+     },
+     "reply": {
+      "en": "Yes, one decaf, please. And the time — wait.",
+      "vi": "Đúng, một ly decaf. Còn giờ thì — khoan đã."
+     }
+    },
+    {
+     "other": {
       "en": "At eight fifteen. Thanks!",
       "vi": "Lúc tám giờ mười lăm. Cảm ơn!"
      },
@@ -404,6 +460,119 @@
    ],
    "character": "raj",
    "mood": "listening"
+  },
+  {
+   "id": "bad-line",
+   "icon": "📶",
+   "character": "lucie",
+   "mood": "listening",
+   "title": {
+    "en": "A bad phone line",
+    "vi": "Đường dây điện thoại kém"
+   },
+   "goal": {
+    "en": "Take a phone order on a bad line: ask again, check the order, get the name and time.",
+    "vi": "Nhận đơn qua điện thoại khi đường dây kém: hỏi lại, kiểm tra đơn, lấy tên và giờ."
+   },
+   "turns": [
+    {
+     "other": {
+      "en": "Hi! Are you open now?",
+      "vi": "Chào! Bây giờ quán có mở cửa không?"
+     },
+     "you": [
+      "1"
+     ],
+     "hint": {
+      "vi": "Chào và hỏi có thể giúp gì"
+     },
+     "mood": "greeting"
+    },
+    {
+     "other": {
+      "en": "I want to order something.",
+      "vi": "Tôi muốn đặt món."
+     },
+     "you": [
+      "2"
+     ],
+     "hint": {
+      "vi": "Hỏi có phải đến lấy không"
+     }
+    },
+    {
+     "other": {
+      "en": "Yes, pickup. Can I get… tea and… cookies…",
+      "vi": "Vâng, đến lấy. Cho tôi… trà và… bánh quy…"
+     },
+     "you": [
+      "13"
+     ],
+     "hint": {
+      "vi": "Đường dây kém: nhờ nói lại"
+     }
+    },
+    {
+     "other": {
+      "en": "Sorry! One green tea and two cookies — and can I pay when I get there?",
+      "vi": "Xin lỗi! Một trà xanh và hai bánh quy — và tôi trả tiền khi đến được không?"
+     },
+     "you": [
+      "16"
+     ],
+     "hint": {
+      "vi": "Hai ý trong một câu: nói lại món để kiểm tra"
+     },
+     "offScript": {
+      "kind": "twoInOne",
+      "confirm": [
+       "tea",
+       "cookies",
+       "cookie"
+      ]
+     },
+     "reply": {
+      "en": "Yes, one green tea, two cookies. I'll pay at the café.",
+      "vi": "Đúng, một trà xanh, hai bánh quy. Tôi sẽ trả ở quán."
+     }
+    },
+    {
+     "other": {
+      "en": "My name is Lucie.",
+      "vi": "Tên tôi là Lucie."
+     },
+     "you": [
+      "7"
+     ],
+     "hint": {
+      "vi": "Hỏi cách đánh vần"
+     }
+    },
+    {
+     "other": {
+      "en": "L-U-C-I-E.",
+      "vi": "L-U-C-I-E."
+     },
+     "you": [
+      "9"
+     ],
+     "hint": {
+      "vi": "Hỏi mấy giờ đến lấy"
+     }
+    },
+    {
+     "other": {
+      "en": "At noon. Bye!",
+      "vi": "Lúc mười hai giờ trưa. Tạm biệt!"
+     },
+     "you": [
+      "11"
+     ],
+     "hint": {
+      "vi": "Chào tạm biệt"
+     }
+    }
+   ]
   }
  ],
  "sos": {

@@ -166,6 +166,43 @@
     "ask",
     "manager"
    ]
+  },
+  {
+   "id": "15",
+   "n": 15,
+   "en": "Just to confirm, you would like to pay with your phone and get a receipt?",
+   "vi": "Xác nhận lại nhé, anh muốn trả bằng điện thoại và lấy hóa đơn ạ?",
+   "keywords": [
+    [
+     "confirm",
+     "confirming"
+    ],
+    [
+     "phone"
+    ],
+    [
+     "receipt"
+    ]
+   ]
+  },
+  {
+   "id": "16",
+   "n": 16,
+   "en": "Sorry, let me check — do you mean half on credit and half on debit?",
+   "vi": "Xin lỗi, để tôi kiểm tra lại — ý bác là trả một nửa bằng thẻ tín dụng, một nửa bằng thẻ ghi nợ ạ?",
+   "keywords": [
+    [
+     "mean",
+     "check"
+    ],
+    [
+     "half"
+    ],
+    [
+     "debit",
+     "credit"
+    ]
+   ]
   }
  ],
  "notes": [
@@ -354,10 +391,148 @@
       "vi": "Phần còn lại 6 đô; cảm ơn đã kiên nhẫn"
      },
      "mood": "happy"
+    },
+    {
+     "other": {
+      "en": "Oh, wait — can I pay the rest with my phone instead? And can I get a receipt?",
+      "vi": "À, khoan — tôi trả phần còn lại bằng điện thoại được không? Và cho tôi xin hóa đơn nhé?"
+     },
+     "you": [
+      "15"
+     ],
+     "hint": {
+      "vi": "Khách đổi ý và hỏi hai việc: xác nhận cả hai"
+     },
+     "offScript": {
+      "kind": "twoInOne",
+      "confirm": [
+       "phone",
+       "receipt"
+      ]
+     },
+     "reply": {
+      "en": "Yes, my phone, and a receipt, please.",
+      "vi": "Đúng, trả bằng điện thoại, và cho tôi hóa đơn."
+     }
     }
    ],
    "character": "omar",
    "mood": "listening"
+  },
+  {
+   "id": "split",
+   "icon": "✂️",
+   "character": "gord",
+   "mood": "listening",
+   "title": {
+    "en": "Split it on two cards",
+    "vi": "Chia tiền ra hai thẻ"
+   },
+   "goal": {
+    "en": "Stay calm when a card is declined, check the split request, and finish the payment.",
+    "vi": "Bình tĩnh khi thẻ bị từ chối, kiểm tra yêu cầu chia tiền, và hoàn tất thanh toán."
+   },
+   "turns": [
+    {
+     "other": {
+      "en": "Hello. Do you take credit cards?",
+      "vi": "Chào cô. Ở đây có nhận thẻ tín dụng không?"
+     },
+     "you": [
+      "13"
+     ],
+     "hint": {
+      "vi": "Nói các cách trả tiền"
+     },
+     "mood": "greeting"
+    },
+    {
+     "other": {
+      "en": "Good. Here is my card.",
+      "vi": "Tốt. Thẻ của tôi đây."
+     },
+     "you": [
+      "1"
+     ],
+     "hint": {
+      "vi": "Mời chạm hoặc cắm thẻ"
+     }
+    },
+    {
+     "other": {
+      "en": "I tapped it. Did it work?",
+      "vi": "Tôi chạm rồi. Được chưa?"
+     },
+     "you": [
+      "2"
+     ],
+     "hint": {
+      "vi": "Nói thẻ bị từ chối"
+     }
+    },
+    {
+     "other": {
+      "en": "Declined? That's strange.",
+      "vi": "Bị từ chối à? Lạ nhỉ."
+     },
+     "you": [
+      "3",
+      "4"
+     ],
+     "hint": {
+      "vi": "Nói không sao, hỏi có muốn thử lại không"
+     }
+    },
+    {
+     "other": {
+      "en": "Yes, try again — and can you split it? Half on this card, half on my debit card.",
+      "vi": "Ừ, thử lại đi — và chia ra được không? Một nửa thẻ này, một nửa thẻ ghi nợ của tôi."
+     },
+     "you": [
+      "16"
+     ],
+     "hint": {
+      "vi": "Hai ý trong một câu: nói lại cách chia tiền"
+     },
+     "offScript": {
+      "kind": "twoInOne",
+      "confirm": [
+       "half",
+       "debit",
+       "credit",
+       "split"
+      ]
+     },
+     "reply": {
+      "en": "Yes, half and half. Let's try.",
+      "vi": "Đúng, mỗi thẻ một nửa. Thử nhé."
+     }
+    },
+    {
+     "other": {
+      "en": "There. It's beeping now.",
+      "vi": "Đó. Giờ nó kêu bíp rồi."
+     },
+     "you": [
+      "10"
+     ],
+     "hint": {
+      "vi": "Nói giao dịch đã thành công"
+     }
+    },
+    {
+     "other": {
+      "en": "Sorry it took so long.",
+      "vi": "Xin lỗi vì lâu quá."
+     },
+     "you": [
+      "11"
+     ],
+     "hint": {
+      "vi": "Cảm ơn khách đã kiên nhẫn"
+     }
+    }
+   ]
   }
  ],
  "sos": {

@@ -183,6 +183,26 @@
     "write",
     "down"
    ]
+  },
+  {
+   "id": "16",
+   "n": 16,
+   "en": "Sorry, let me check — do you mean the tables first, then the napkins?",
+   "vi": "Xin lỗi, để em kiểm tra lại — ý chị là lau bàn trước, rồi mới bỏ khăn giấy ạ?",
+   "keywords": [
+    [
+     "mean",
+     "check"
+    ],
+    [
+     "tables",
+     "table"
+    ],
+    [
+     "napkins",
+     "napkin"
+    ]
+   ]
   }
  ],
  "notes": [
@@ -383,6 +403,32 @@
      ],
      "hint": {
       "vi": "Hỏi như vậy đúng chưa"
+     }
+    },
+    {
+     "other": {
+      "en": "Yes! Oh, wait — first wipe the tables, then fill the napkins.",
+      "vi": "Đúng rồi! À, khoan — lau bàn trước, rồi bỏ thêm khăn giấy nhé."
+     },
+     "you": [
+      "16"
+     ],
+     "hint": {
+      "vi": "Hai việc trong một câu: nói lại thứ tự để kiểm tra"
+     },
+     "offScript": {
+      "kind": "twoInOne",
+      "confirm": [
+       "tables",
+       "table",
+       "napkins",
+       "napkin",
+       "first"
+      ]
+     },
+     "reply": {
+      "en": "Yes, tables first. Then the napkins.",
+      "vi": "Đúng, lau bàn trước. Rồi đến khăn giấy."
      }
     },
     {
