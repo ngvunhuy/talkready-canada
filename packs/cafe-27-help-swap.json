@@ -170,6 +170,43 @@
      "jack"
     ]
    ]
+  },
+  {
+   "id": "15",
+   "n": 15,
+   "en": "Sorry, let me check — do you mean Saturday morning, not Sunday?",
+   "vi": "Xin lỗi, để em kiểm tra lại — ý anh là sáng thứ Bảy, không phải Chủ nhật ạ?",
+   "keywords": [
+    [
+     "mean",
+     "check"
+    ],
+    [
+     "saturday"
+    ],
+    [
+     "morning"
+    ]
+   ]
+  },
+  {
+   "id": "16",
+   "n": 16,
+   "en": "Just to confirm, you would like me to restock the cups and call Jake?",
+   "vi": "Xác nhận lại nhé, chị muốn em bổ sung cốc và gọi Jake ạ?",
+   "keywords": [
+    [
+     "confirm",
+     "confirming"
+    ],
+    [
+     "cups",
+     "cup"
+    ],
+    [
+     "jake"
+    ]
+   ]
   }
  ],
  "notes": [
@@ -329,6 +366,30 @@
     },
     {
      "other": {
+      "en": "Oh, wait — not Sunday. Saturday is better for me. The morning shift.",
+      "vi": "À, khoan — không phải Chủ nhật. Thứ Bảy thì tiện hơn cho anh. Ca sáng."
+     },
+     "you": [
+      "15"
+     ],
+     "hint": {
+      "vi": "Anh ấy đổi ý: xác nhận ngày và ca"
+     },
+     "offScript": {
+      "kind": "changeMind",
+      "confirm": [
+       "saturday",
+       "morning",
+       "sunday"
+      ]
+     },
+     "reply": {
+      "en": "Yes, Saturday morning. Thanks!",
+      "vi": "Đúng, sáng thứ Bảy. Cảm ơn em!"
+     }
+    },
+    {
+     "other": {
       "en": "Great, it's a deal. Tell Jake, okay?",
       "vi": "Tuyệt, vậy chốt nhé. Nhớ báo anh Jake nhé?"
      },
@@ -357,6 +418,96 @@
    ],
    "character": "baohoa",
    "mood": "listening"
+  },
+  {
+   "id": "rush",
+   "icon": "🏃",
+   "character": "mai",
+   "mood": "listening",
+   "title": {
+    "en": "Morning rush",
+    "vi": "Giờ cao điểm buổi sáng"
+   },
+   "goal": {
+    "en": "Ask Mai for help in a rush, check her two requests, and thank her.",
+    "vi": "Nhờ Mai giúp lúc đông khách, kiểm tra hai yêu cầu của chị ấy, và cảm ơn."
+   },
+   "turns": [
+    {
+     "other": {
+      "en": "Hi! Busy morning, huh?",
+      "vi": "Chào! Sáng nay đông nhỉ?"
+     },
+     "you": [
+      "2",
+      "1"
+     ],
+     "hint": {
+      "vi": "Nói hàng rất dài, nhờ giúp một chút"
+     },
+     "mood": "greeting"
+    },
+    {
+     "other": {
+      "en": "Sure. What do you need?",
+      "vi": "Được. Em cần gì?"
+     },
+     "you": [
+      "3"
+     ],
+     "hint": {
+      "vi": "Nhờ pha đồ uống, bạn nhận order"
+     }
+    },
+    {
+     "other": {
+      "en": "Okay, I'll make drinks. Can you also restock the cups and call Jake?",
+      "vi": "Được, chị pha đồ uống. Em bổ sung cốc và gọi Jake luôn nhé?"
+     },
+     "you": [
+      "16"
+     ],
+     "hint": {
+      "vi": "Hai việc trong một câu: nói lại để kiểm tra"
+     },
+     "offScript": {
+      "kind": "twoInOne",
+      "confirm": [
+       "cups",
+       "cup",
+       "jake"
+      ]
+     },
+     "reply": {
+      "en": "Yes, cups and Jake. Thanks!",
+      "vi": "Đúng, cốc và Jake. Cảm ơn em!"
+     }
+    },
+    {
+     "other": {
+      "en": "Done! The line is shorter now.",
+      "vi": "Xong! Giờ hàng ngắn hơn rồi."
+     },
+     "you": [
+      "9"
+     ],
+     "hint": {
+      "vi": "Cảm ơn thật nhiều"
+     }
+    },
+    {
+     "other": {
+      "en": "No problem!",
+      "vi": "Không có gì!"
+     },
+     "you": [
+      "11"
+     ],
+     "hint": {
+      "vi": "Nói nếu cần giúp thì cứ bảo"
+     }
+    }
+   ]
   }
  ],
  "sos": {

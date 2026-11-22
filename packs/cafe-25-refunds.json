@@ -160,6 +160,39 @@
    "keywords": [
     "moment"
    ]
+  },
+  {
+   "id": "14",
+   "n": 14,
+   "en": "Sorry, let me check — do you mean a cookie instead of a refund?",
+   "vi": "Xin lỗi, để tôi kiểm tra lại — ý chị là lấy bánh quy thay cho hoàn tiền ạ?",
+   "keywords": [
+    [
+     "mean",
+     "check"
+    ],
+    [
+     "cookie"
+    ],
+    [
+     "refund"
+    ]
+   ]
+  },
+  {
+   "id": "15",
+   "n": 15,
+   "en": "Just to confirm, you would like a refund, not a hot chocolate?",
+   "vi": "Xác nhận lại nhé, anh muốn hoàn tiền, không lấy sô-cô-la nóng ạ?",
+   "keywords": [
+    [
+     "confirm",
+     "confirming"
+    ],
+    [
+     "refund"
+    ]
+   ]
   }
  ],
  "notes": [
@@ -325,6 +358,29 @@
     },
     {
      "other": {
+      "en": "My receipt? Hmm, I paid by card… Or maybe I just take a cookie instead?",
+      "vi": "Hóa đơn à? Ừm, tôi trả bằng thẻ… Hay là tôi lấy bánh quy thay vậy?"
+     },
+     "you": [
+      "14"
+     ],
+     "hint": {
+      "vi": "Khách đổi ý: kiểm tra lại khách muốn gì"
+     },
+     "offScript": {
+      "kind": "changeMind",
+      "confirm": [
+       "cookie",
+       "refund"
+      ]
+     },
+     "reply": {
+      "en": "No, no. I want the refund. Let me look for the receipt…",
+      "vi": "Không, không. Tôi muốn hoàn tiền. Để tôi tìm hóa đơn…"
+     }
+    },
+    {
+     "other": {
       "en": "Yes, here is my receipt.",
       "vi": "Có, hóa đơn của tôi đây."
      },
@@ -351,6 +407,108 @@
    ],
    "character": "dana",
    "mood": "listening"
+  },
+  {
+   "id": "bitter",
+   "icon": "☕",
+   "character": "omar",
+   "mood": "listening",
+   "title": {
+    "en": "Too bitter",
+    "vi": "Đắng quá"
+   },
+   "goal": {
+    "en": "Offer a new drink, check when the customer changes their mind, and get Jake for the refund.",
+    "vi": "Đề nghị ly mới, kiểm tra khi khách đổi ý, và gọi Jake để hoàn tiền."
+   },
+   "turns": [
+    {
+     "other": {
+      "en": "Hi. My latte is too bitter. I don't like it.",
+      "vi": "Chào. Ly latte của tôi đắng quá. Tôi không thích."
+     },
+     "you": [
+      "1",
+      "2"
+     ],
+     "hint": {
+      "vi": "Xin lỗi, đề nghị làm ly mới"
+     },
+     "mood": "greeting"
+    },
+    {
+     "other": {
+      "en": "Hmm, no more coffee for me.",
+      "vi": "Ừm, tôi không uống cà phê nữa."
+     },
+     "you": [
+      "3"
+     ],
+     "hint": {
+      "vi": "Đề nghị đồ uống khác"
+     }
+    },
+    {
+     "other": {
+      "en": "Okay, a hot chocolate… no, wait. Can I just have my money back?",
+      "vi": "Được, sô-cô-la nóng… à không, khoan. Trả lại tiền cho tôi được không?"
+     },
+     "you": [
+      "15"
+     ],
+     "hint": {
+      "vi": "Khách đổi ý: xác nhận khách muốn hoàn tiền"
+     },
+     "offScript": {
+      "kind": "changeMind",
+      "confirm": [
+       "refund",
+       "money"
+      ]
+     },
+     "reply": {
+      "en": "Yes, a refund, please.",
+      "vi": "Đúng, hoàn tiền giúp tôi."
+     }
+    },
+    {
+     "other": {
+      "en": "Can you do it now?",
+      "vi": "Bạn làm luôn được không?"
+     },
+     "you": [
+      "6",
+      "7"
+     ],
+     "hint": {
+      "vi": "Nói chỉ quản lý mới hoàn tiền, đi gọi quản lý"
+     }
+    },
+    {
+     "other": {
+      "en": "How long?",
+      "vi": "Bao lâu?"
+     },
+     "you": [
+      "9"
+     ],
+     "hint": {
+      "vi": "Nói quản lý sẽ đến trong một phút"
+     }
+    },
+    {
+     "other": {
+      "en": "Okay, I'll wait.",
+      "vi": "Được, tôi đợi."
+     },
+     "you": [
+      "10"
+     ],
+     "hint": {
+      "vi": "Cảm ơn khách đã kiên nhẫn"
+     }
+    }
+   ]
   }
  ],
  "sos": {

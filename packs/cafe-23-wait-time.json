@@ -172,6 +172,40 @@
    "keywords": [
     "moment"
    ]
+  },
+  {
+   "id": "16",
+   "n": 16,
+   "en": "Just to confirm, you would like a medium tea with honey?",
+   "vi": "Xác nhận lại nhé, anh muốn trà cỡ vừa có mật ong ạ?",
+   "keywords": [
+    [
+     "confirm",
+     "confirming"
+    ],
+    [
+     "medium"
+    ],
+    [
+     "honey"
+    ]
+   ]
+  },
+  {
+   "id": "17",
+   "n": 17,
+   "en": "Just to confirm, you would like your mocha in a to-go cup?",
+   "vi": "Xác nhận lại nhé, chị muốn ly mocha cho vào cốc mang đi ạ?",
+   "keywords": [
+    [
+     "confirm",
+     "confirming"
+    ],
+    [
+     "cup",
+     "go"
+    ]
+   ]
   }
  ],
  "notes": [
@@ -368,6 +402,29 @@
     },
     {
      "other": {
+      "en": "Okay. Can you make it a medium, and add some honey?",
+      "vi": "Được. Đổi thành cỡ vừa, và thêm chút mật ong được không?"
+     },
+     "you": [
+      "16"
+     ],
+     "hint": {
+      "vi": "Khách đổi ý và thêm yêu cầu: xác nhận lại"
+     },
+     "offScript": {
+      "kind": "changeMind",
+      "confirm": [
+       "medium",
+       "honey"
+      ]
+     },
+     "reply": {
+      "en": "Yes, a medium, with honey. Thanks.",
+      "vi": "Đúng, cỡ vừa, có mật ong. Cảm ơn."
+     }
+    },
+    {
+     "other": {
       "en": "Oh, is that my tea?",
       "vi": "Ồ, đó là trà của tôi phải không?"
      },
@@ -382,6 +439,120 @@
    ],
    "character": "ben",
    "mood": "listening"
+  },
+  {
+   "id": "busy",
+   "icon": "🚶",
+   "character": "chloe",
+   "mood": "listening",
+   "title": {
+    "en": "A very busy morning",
+    "vi": "Một buổi sáng rất đông"
+   },
+   "goal": {
+    "en": "Show the line, find the order, check a change and give an honest time.",
+    "vi": "Chỉ chỗ xếp hàng, tìm đơn, kiểm tra thay đổi và báo thời gian trung thực."
+   },
+   "turns": [
+    {
+     "other": {
+      "en": "Excuse me, can I order here?",
+      "vi": "Xin lỗi, tôi gọi món ở đây được không?"
+     },
+     "you": [
+      "12"
+     ],
+     "hint": {
+      "vi": "Chỉ chỗ bắt đầu xếp hàng"
+     },
+     "mood": "greeting"
+    },
+    {
+     "other": {
+      "en": "Oh, sorry. Why is it so long today?",
+      "vi": "Ồ, xin lỗi. Sao hôm nay đông thế?"
+     },
+     "you": [
+      "6"
+     ],
+     "hint": {
+      "vi": "Nói quán đang rất đông"
+     }
+    },
+    {
+     "other": {
+      "en": "Okay. I ordered a mocha ten minutes ago.",
+      "vi": "Được. Tôi gọi mocha mười phút trước rồi."
+     },
+     "you": [
+      "3"
+     ],
+     "hint": {
+      "vi": "Hỏi đơn đứng tên ai"
+     }
+    },
+    {
+     "other": {
+      "en": "Chloe.",
+      "vi": "Chloe."
+     },
+     "you": [
+      "2",
+      "4"
+     ],
+     "hint": {
+      "vi": "Kiểm tra đơn, nói đồ uống đang được làm"
+     }
+    },
+    {
+     "other": {
+      "en": "Okay. Can you put it in a to-go cup? I need to leave soon.",
+      "vi": "Được. Cho vào cốc mang đi được không? Tôi sắp phải đi rồi."
+     },
+     "you": [
+      "17"
+     ],
+     "hint": {
+      "vi": "Yêu cầu thay đổi: xác nhận lại"
+     },
+     "offScript": {
+      "kind": "changeMind",
+      "confirm": [
+       "cup",
+       "mocha",
+       "go"
+      ]
+     },
+     "reply": {
+      "en": "Yes, a to-go cup, please.",
+      "vi": "Đúng, cốc mang đi nhé."
+     }
+    },
+    {
+     "other": {
+      "en": "How long will it be?",
+      "vi": "Còn bao lâu nữa?"
+     },
+     "you": [
+      "5"
+     ],
+     "hint": {
+      "vi": "Nói khoảng năm phút nữa"
+     }
+    },
+    {
+     "other": {
+      "en": "Okay, I'll wait over there.",
+      "vi": "Được, tôi sẽ đợi đằng kia."
+     },
+     "you": [
+      "11"
+     ],
+     "hint": {
+      "vi": "Cảm ơn khách đã đợi"
+     }
+    }
+   ]
   }
  ],
  "sos": {
