@@ -1,0 +1,127 @@
+// Browser regression tests (no build step). Open tests/index.html on a local server in a FRESH browser profile,
+// or run `python3 tools/run_tests.py`. Results go to #out and window.__results.
+const out = document.getElementById("out");
+const results = [];
+const check = (name, ok, detail = "") => { results.push({ name, ok: !!ok, detail }); };
+
+// Small seeded RNG so failures are reproducible.
+const seeded = seed => () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296);
+
+async function main() {
+  if (localStorage.getItem("talkready.v2") && !location.search.includes("force")) {
+    out.textContent = "Refusing to run: this origin already has TalkReady data. Use a fresh browser profile (tools/run_tests.py) or add ?force.";
+    window.__results = { error: out.textContent };
+    return;
+  }
+  const storage = await import("../js/storage.js");
+  const { loadIndex, loadPack } = await import("../js/content-loader.js");
+  const { loadExplanations } = await import("../js/learning/explanations.js");
+  const { loadVariants, vary } = await import("../js/learning/variants.js");
+  const { buildQuestion, keyOf, listenOptions, pickItems } = await import("../js/learning/drill.js");
+  const mistakes = await import("../js/learning/mistakes.js");
+  const { openItems } = await import("../js/learning/weakness.js");
+  const { fullCard, shortCard } = await import("../js/learning/card.js");
+  const { practiceClock, IDLE_MS } = await import("../js/practice-clock.js");
+  const { addPracticeSeconds } = await import("../js/retention.js");
+  const { today } = await import("../js/date.js");
+  const { bi } = await import("../js/ui/dom.js");
+  await Promise.all([loadExplanations(), loadVariants()]);
+
+  // ---- Drill: for every generated item, the key equals the source exercise's correct answer ----
+  const idx = await loadIndex();
+  let generated = 0, listenItems = 0, nearMisses = 0, bad = [];
+  for (const id of idx.packs) {
+    const pack = await loadPack(id);
+    const sources = [];
+    for (const p of pack.phrases) for (const kind of ["listenPick", "wordOrder", "speechCheck", "shadow"]) sources.push({ kind, phrase: p, key: p.en });
+    for (const rp of pack.roleplays || []) rp.turns.forEach((tr, turn) => sources.push({ kind: "roleplay", phrase: tr.youPhrases[0], key: tr.youPhrases.map(p => p.en).join(" "), meta: { rp: rp.id, turn, character: rp.character } }));
+    for (const s of sources) {
+      // The logged wrong answer is the swapped "near" line when there is one (the reported bug), else another line.
+      const wrong = (vary(s.phrase, pack, seeded(1)) || {}).en || "something else";
+      const it = { key: id + "/" + s.phrase.id + "#x", packId: id, phraseId: String(s.phrase.id), kind: s.kind, type: "vocabulary", got: wrong, expected: s.key, meta: s.meta };
+      for (let seed = 1; seed <= 6; seed++) {
+        const rnd = seeded(seed);
+        const q = buildQuestion(it, pack, rnd);
+        if (!q) { bad.push(id + " " + s.kind + " " + s.phrase.id + ": no question"); continue; }
+        generated++;
+        if (keyOf(q) !== s.key) bad.push(id + " " + s.kind + " " + s.phrase.id + ": key “" + keyOf(q) + "” ≠ “" + s.key + "”");
+        if (q.kind !== "roleplay" && q.phrase.en !== s.key) bad.push(id + " " + s.kind + ": target phrase is not the source phrase");
+        if (q.near && q.near.en === s.key) bad.push(id + " " + s.kind + ": near-miss equals key");
+        if (q.kind === "listenPick") {
+          listenItems++;
+          if (q.near) nearMisses++;
+          const opts = listenOptions(q, rnd);
+          const keyed = opts.filter(o => o.en === s.key);
+          // The UI marks the option that IS q.phrase as correct; it must be the single option whose text is the key.
+          if (keyed.length !== 1 || keyed[0] !== q.phrase) bad.push(id + " listenPick " + s.phrase.id + ": options " + JSON.stringify(opts.map(o => o.en)));
+        }
+      }
+    }
+  }
+  check("drill: every generated item's key = source correct answer (" + generated + " items, " + listenItems + " listen-pick, " + nearMisses + " with a near-miss distractor)", !bad.length, bad.slice(0, 10).join("\n"));
+
+  // ---- Drill: the reported case, end to end through the mistake log ----
+  storage.startGuest();
+  const tea = await loadPack("cafe-07-tea-drinks");
+  const hot = tea.phraseMap["6"];
+  mistakes.noteEvent({ kind: "listenPick", src: "placement", packId: tea.id, phraseId: hot.id, expected: hot.en, got: "The tea is very iced. Be careful.", meaning: hot.vi, correct: false });
+  const teaItem = openItems().find(x => x.phraseId === "6" && x.packId === tea.id);
+  let teaOk = !!teaItem, teaDetail = "";
+  for (let seed = 1; teaItem && seed <= 30; seed++) {
+    const q = buildQuestion(teaItem, tea, seeded(seed));
+    const opts = listenOptions(q, seeded(seed + 100));
+    const correct = opts.find(o => o === q.phrase);
+    if (keyOf(q) !== hot.en || correct.en !== hot.en || opts.filter(o => o.en === hot.en).length !== 1) { teaOk = false; teaDetail = JSON.stringify({ key: keyOf(q), opts: opts.map(o => o.en) }); }
+  }
+  check("drill: tea mistake → key “The tea is very hot. Be careful.”, iced only as a distractor", teaOk, teaDetail);
+
+  // ---- Drill: every logged error type is included (9 mistakes, pronunciation last) ----
+  const open = ["vocabulary", "vocabulary", "grammar", "grammar", "listening", "listening", "communication", "vocabulary", "pronunciation"].map((type, k) => ({ key: "p/" + k + "#" + type, type }));
+  const picked = pickItems(open, 8);
+  check("drill: session includes every error type incl. pronunciation", ["vocabulary", "grammar", "listening", "communication", "pronunciation"].every(t => picked.some(x => x.type === t)), JSON.stringify(picked.map(x => x.type)));
+  const nine = pickItems(open, open.length);
+  check("drill: session can cover all 9 logged mistakes", nine.length === 9);
+
+  // ---- Mistake log: typed vs heard labels ----
+  const typed = mistakes.noteEvent({ kind: "speechCheck", packId: tea.id, phraseId: "1", expected: "Have a good night!", got: "Good morning", meaning: "x", pass: false, typed: true });
+  const heard = mistakes.noteEvent({ kind: "speechCheck", packId: tea.id, phraseId: "2", expected: "Have a good night!", got: "good morning", meaning: "x", pass: false });
+  const silent = mistakes.noteEvent({ kind: "speechCheck", packId: tea.id, phraseId: "3", expected: "Have a good night!", got: "", meaning: "x", pass: false });
+  const txt = h => { const d = document.createElement("div"); d.innerHTML = h; return d.textContent; };
+  check("log: typed answer → via typed, card says “Bạn đã gõ”, never “nghe được”", typed.via === "typed" && txt(fullCard(typed)).includes("Bạn đã gõ") && !/nghe được|I heard/.test(txt(fullCard(typed))), txt(fullCard(typed)));
+  check("log: recognised answer → via heard, card says heard", heard.via === "heard" && /nghe được/.test(txt(fullCard(heard))), txt(fullCard(heard)));
+  check("log: no transcript → no “heard” claim", silent.via === null && !/“”/.test(txt(fullCard(silent))) && !/nghe được: “/.test(txt(shortCard(silent))), txt(fullCard(silent)));
+
+  // ---- Bilingual labels always have a separator ----
+  const jam = ["shuffled repeat|lặp lại, đảo thứ tự", "different drink|đồ uống khác", "My mistakes, explained|Lỗi của tôi và giải thích", "1 more session|thêm 1 buổi"]
+    .map(s => s.split("|")).filter(([en, vi]) => !txt(bi(en, vi)).includes(en + " " + vi));
+  check("bi(): EN and VI separated by a space", !jam.length, JSON.stringify(jam));
+
+  // ---- Minutes: two profiles, activity on one, idle time on the other ----
+  const a = storage.createProfile({ name: "Mai Anh", avatar: null });
+  const b = storage.createProfile({ name: "QA Test", avatar: null });
+  const secOf = id => ((storage.profileState(id).days || {})[today()] || { sec: 0 }).sec;
+  let t = 0, hash = "#/home";
+  const clock = practiceClock({ who: storage.activeId, where: () => hash, visible: () => true, add: addPracticeSeconds, now: () => t });
+  const run = (sec, { tap = 0 } = {}) => { for (let s = 5; s <= sec; s += 5) { t += 5000; if (tap && s % tap === 0) clock.touch(); clock.tick(5); } };
+  storage.activate(b); hash = "#/lesson/cafe-counter";
+  const before = { a: secOf(a), b: secOf(b) };
+  clock.touch(); run(60, { tap: 10 });                 // QA Test: 60 s of lesson activity
+  const mid = { a: secOf(a), b: secOf(b) };
+  run(240);                                             // QA Test idles 240 s in the lesson (only the 90 s grace after the last tap counts)
+  const idle = { a: secOf(a), b: secOf(b) };
+  hash = "#/profiles"; clock.touch(); storage.activate(a); hash = "#/home"; // switch to Mai Anh via the picker
+  run(120); run(60, { tap: 10 });                       // Mai Anh: page open 120 s, then taps on Today 60 s
+  hash = "#/lesson/cafe-counter"; run(60);              // Mai Anh opens a lesson but never touches it
+  const after = { a: secOf(a), b: secOf(b) };
+  const lines = "before " + JSON.stringify(before) + " · after 60 s QA activity " + JSON.stringify(mid) + " · after 240 s QA idle " + JSON.stringify(idle) + " · after Mai Anh idle/browsing " + JSON.stringify(after);
+  check("minutes: only the active, practising profile accrues (a=Mai Anh, b=QA Test, seconds) " + lines,
+    before.a === 0 && before.b === 0 && mid.b === 60 && mid.a === 0 && idle.b === mid.b + IDLE_MS / 1000 && idle.a === 0 && after.a === 0 && after.b === idle.b, lines);
+  storage.activate(b); hash = "#/drill"; clock.touch(); run(30, { tap: 5 });
+  check("minutes: drill activity counts for the active profile only", secOf(b) === idle.b + 30 && secOf(a) === 0, JSON.stringify({ a: secOf(a), b: secOf(b) }));
+
+  const failed = results.filter(r => !r.ok);
+  out.innerHTML = results.map(r => '<span class="' + (r.ok ? "pass" : "fail") + '">' + (r.ok ? "PASS " : "FAIL ") + "</span>" + r.name.replace(/</g, "&lt;") + (r.ok ? "" : "\n    " + r.detail.replace(/</g, "&lt;"))).join("\n") +
+    "\n\n" + (results.length - failed.length) + "/" + results.length + " passed";
+  window.__results = { results, failed: failed.length };
+}
+main().catch(e => { out.textContent = "ERROR " + e.stack; window.__results = { error: String(e.stack) }; });
