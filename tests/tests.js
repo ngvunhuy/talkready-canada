@@ -178,12 +178,14 @@ async function main() {
     srs.add("cafe-counter", "17"); storage.save();
     await renderHome(el, go);
     const dueIds = ids(), reviewTxt = el.querySelector("#home-review").textContent;
+    let sosTo = ""; const go2 = h => { sosTo = h; }; await renderHome(el, go2); el.querySelector("#home-sos").click();
     srs.remove("cafe-counter", "17");
     config.setProfile(a, "simple_mode", undefined);
     await renderHome(el, go);
     const full = !!el.querySelector(".today-card") && !!el.querySelector("#home-review") && !el.querySelector("#home-sos");
     check("simple home: Continue + SOS only, Review appears when due with no count, full-only parts hidden " + JSON.stringify({ idle, dueIds, reviewTxt, hidden }),
       idle === "home-start,home-sos" && dueIds === "home-start,home-review,home-sos" && !/\d/.test(reviewTxt) && !hidden.length);
+    check("simple home: SOS opens the general SOS card (#/sos-show), not a lesson's phrases", sosTo === "#/sos-show", sosTo);
     check("simple home: streak line shows the real streak, rendering writes no data, full Home back when off",
       line === String(storage.state.streak.count) && untouched && full, JSON.stringify({ line, streak: storage.state.streak.count, untouched, full }));
   }
@@ -235,6 +237,44 @@ async function main() {
     check("simple phrasebook: tapping ✓ never removes a review card (full mode still can)", kept && removedFull);
     check("simple me/picker: full Me and picker back when off; config byte-identical to before",
       fullMe && fullPick && raw() === before, JSON.stringify({ fullMe, fullPick }));
+  }
+
+  // ---- Wow heroes (W-A/W-B/W-C): greeting state from saved progress only, name filled, comeback never counts days ----
+  {
+    const hero = await import("../js/ui/hero.js");
+    const { packHero } = hero;
+    await (await import("../js/ui/characters.js")).loadCharacters();
+    const { renderHome } = await import("../js/ui/home.js");
+    const { renderSosShow } = await import("../js/ui/packs.js");
+    const { addDays } = await import("../js/date.js");
+    const data = await hero.loadGreetings();
+    const t = "2026-11-22", d = n => addDays(t, -n);
+    const st = (days, streak = { count: 0, last: null }, packs = {}) => hero.greetingState({ days, streak, packs }, t);
+    const states = {
+      first: st({ [t]: { sec: 30 } }),
+      daily: st({ [d(1)]: { lessons: 1 } }, { count: 1, last: d(1) }),
+      milestone: st({ [d(1)]: { lessons: 1 }, [t]: { lessons: 1, goalMet: true } }, { count: 7, last: t }),
+      comeback: st({ [d(3)]: { lessons: 1 } }, { count: 0, last: d(3) }),
+      oneMissed: st({ [d(2)]: { lessons: 1 } }, { count: 0, last: d(2) })
+    };
+    check("greeting: first / daily / milestone / comeback (2+ missed days) from saved progress " + JSON.stringify(states),
+      states.first === "first" && states.daily === "daily" && states.milestone === "milestone" && states.comeback === "comeback" && states.oneMissed === "daily");
+    const slots = [7, 13, 21].map(h => hero.timeOfDay(h)).join(",");
+    const g = hero.greetingLine({ s: { days: { [d(4)]: { lessons: 1 } }, streak: { count: 0, last: d(4) }, packs: {} }, t, hour: 9, name: { en: "Mai Anh", vi: "Mai Anh" }, data });
+    const allComeback = Object.values(data.comeback).flat().map(x => x.en + x.vi).join(" ");
+    check("greeting: name filled via {{learnerName}}, morning/day/evening slots, comeback lines have no numbers " + JSON.stringify({ slots, g }),
+      slots === "morning,day,evening" && g.state === "comeback" && g.en.includes("Mai Anh") && !/\{\{/.test(g.en + g.vi) && !/\d/.test(allComeback));
+    const noHook = packHero({ title: { en: "X", vi: "X" }, hero: { character: "mai", scene: "cafe", hookEn: "Hi" } });
+    const doc = await loadPack("doctor"), heroHTML = packHero(doc);
+    check("pack hero: rendered from pack.hero (character + scene + hook), none without hookVi (plain header)",
+      noHook === null && heroHTML.includes('data-char="drwong"') && heroHTML.includes("sc-clinic") && heroHTML.includes(doc.hero.hookVi));
+    const el = document.createElement("div"); let went = "";
+    await renderHome(el, h => { went = h; });
+    const fullHero = el.querySelector("#home-hero"), inHero = [...fullHero.querySelectorAll("button")].map(b => b.id).join(",");
+    const sos = document.createElement("div"); await renderSosShow(sos, () => {});
+    const sosTxt = sos.textContent;
+    check("home hero: holds only Continue; general SOS card has emergency + show-the-phone lines, not the repair card " + JSON.stringify({ inHero }),
+      inHero === "home-start" && /I need help\./.test(sosTxt) && /I need an ambulance\./.test(sosTxt) && /Vietnamese interpreter/.test(sosTxt) && !/When you don't understand/.test(sosTxt));
   }
 
   const failed = results.filter(r => !r.ok);
