@@ -17,6 +17,9 @@ import { bi, button } from "./ui/dom.js";
 import { loadCharacters } from "./ui/characters.js";
 import { applyConfig, cfg } from "./admin-config.js";
 import { isLocked } from "./levels.js";
+import { renderPlacement } from "./learning/placement-ui.js";
+import { renderDrill } from "./learning/drill.js";
+import { loadExplanations } from "./learning/explanations.js";
 
 const view = document.getElementById("view");
 const tabs = document.getElementById("tabs");
@@ -39,12 +42,14 @@ const ROUTES = [
   [/^#\/profile\/edit$/, () => renderEditProfile(view, go), "me", "#/me"],
   [/^#\/profile\/pin$/, () => renderSetPin(view, go), "me", "#/profile/edit"],
   [/^#\/admin(?:\/(config|danger))?(?:\/([\w-]+))?$/, (sub, arg) => renderAdmin(view, go, sub, arg), "me", "#/me"],
+  [/^#\/placement$/, () => renderPlacement(view, go), null],
+  [/^#\/drill(?:\/(\w+))?$/, type => renderDrill(view, go, type || null), "review", "#/review"],
   [/^#\/lesson\/([\w-]+)$/, async id => lesson(id, {}), null],
   [/^#\/roleplay\/([\w-]+)\/([\w-]+)$/, async (id, rp) => lesson(id, { steps: ["roleplay"], roleplayId: rp }, "#/pack/" + id), null],
 ];
 
 async function lesson(id, opts, exitTo = "#/home") {
-  const pack = await loadPack(id);
+  const [pack] = await Promise.all([loadPack(id), loadExplanations()]);
   if (isLocked(pack, cfg("roleplay_cap"))) return go("#/pack/" + id); // the pack page shows why it is locked
   current = runLesson(view, pack, { steps: LESSON_LOOP, ...opts, onExit: () => go(exitTo) });
 }
@@ -60,7 +65,8 @@ async function route() {
   else if (hasActive() && hash === "#/migrate") hash = "#/home";
   const picking = /^#\/(profiles(\/.*)?|migrate)$/.test(hash);
   if (!picking && hasActive()) {
-    if (!state.onboarded && !/^#\/(lesson\/|profile\/|welcome$|about$)/.test(hash)) hash = "#/start";
+    if (!state.onboarded && !/^#\/(lesson\/|profile\/|welcome$|about$|placement$)/.test(hash))
+      hash = state.learn && state.learn.placementOffered ? "#/start" : "#/placement"; // offer the optional check once
     else if (state.onboarded && (hash === "#/" || hash === "#/welcome" || hash === "#/start")) hash = "#/home";
   }
   paused = picking;

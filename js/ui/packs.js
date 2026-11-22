@@ -6,6 +6,7 @@ import { esc, bi, button, phraseCard, listenRow } from "./dom.js";
 import { avatar, guideId } from "./characters.js";
 import { cfg, packVisible } from "../admin-config.js";
 import { isLocked, packLevel, LEVELS, CAPS } from "../levels.js";
+import { isStartHere, isReviewLater } from "../learning/placement.js";
 
 export const lockedForMe = p => isLocked(p, cfg("roleplay_cap"));
 
@@ -26,7 +27,8 @@ export async function renderPacks(root, go) {
         '<span class="pack-txt"><b>' + esc(p.title.en) + '</b><span class="vi">' + esc(p.title.vi) + "</span>" +
         (lk ? '<span class="tiny lock-why">🔒 ' + bi(lockReason(p)) + "</span>" : "") +
         '<span class="tags">' + (p.status === "complete" ? '<span class="tag">' + bi("Full pack", "Đầy đủ") + "</span>" : '<span class="tag soft">' + bi("Starter", "Cơ bản") + "</span>") +
-        (pp.lessons ? '<span class="tag ok">✓ ' + pp.lessons + "×</span>" : "") + "</span></span>" +
+        (pp.lessons ? '<span class="tag ok">✓ ' + pp.lessons + "×</span>" : "") +
+        (isStartHere(p.id) ? '<span class="tag start">🧭 ' + bi("Start here", "Bắt đầu ở đây") + "</span>" : isReviewLater(p.id) ? '<span class="tag soft">🔁 ' + bi("Review later", "Ôn sau") + "</span>" : "") + "</span></span>" +
         (lk ? '<span class="lock-ico" aria-label="Locked / Đã khoá">🔒</span>' : '<span class="chev" aria-hidden="true">›</span>') + "</button>";
     }).join("") + "</div>" + (packs.length ? "" : emptyNote()) + "</div>";
   root.querySelectorAll(".pack-item").forEach(b => b.onclick = () => go("#/pack/" + b.dataset.id));
