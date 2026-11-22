@@ -101,6 +101,7 @@ export const getProfile = id => db.profiles.find(p => p.id === id) || null;
 export const activeProfile = () => (active && !active.guest ? getProfile(active.id) : null);
 export const isGuest = () => !!(active && active.guest);
 export const hasActive = () => !!active;
+export const activeId = () => (active ? active.id : null); // "guest" for the guest session
 export const needsMigration = () => !!pendingV1;
 export const lastUsedId = () => db.lastId;
 export function migrationPreview() { return pendingV1 ? clone(pendingV1) : null; }
