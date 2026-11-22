@@ -57,8 +57,8 @@ export async function renderPlacement(root, go) {
         "<li>🧩 " + bi("Put words in order (2)", "Sắp xếp từ (2)") + "</li>" +
         "<li>🎤 " + bi("Say it (2)", "Nói câu (2)") + "</li>" +
         "<li>🎭 " + bi("A short role-play (3 replies)", "Một đoạn đóng vai ngắn (3 câu)") + "</li></ul>" +
-      '<p class="muted">' + bi("Café English for beginners. At the end you get a suggested first situation. There is no score, and every situation stays open.",
-        "Tiếng Anh quán cà phê cho người mới. Cuối cùng bạn sẽ nhận được gợi ý tình huống nên học trước. Không có điểm, và mọi tình huống vẫn mở.") + "</p>" +
+      '<p class="muted">' + bi("Café English for beginners. At the end you get one suggestion: a situation to start with. Every situation stays open.",
+        "Tiếng Anh quán cà phê cho người mới. Cuối cùng bạn nhận được một gợi ý: tình huống nên học trước. Mọi tình huống vẫn mở.") + "</p>" +
       (prev ? '<p class="tiny muted">' + bi("Doing it again only changes the suggestion. Your progress stays.", "Làm lại chỉ thay đổi gợi ý. Tiến độ của bạn vẫn giữ nguyên.") + "</p>" : "") +
       button({ en: "Start", vi: "Bắt đầu", kind: "primary", id: "pl-start" }) +
       '<button class="link" id="pl-skip">' + (firstTime ? bi("Skip, I'll choose myself", "Bỏ qua, tôi tự chọn") : bi("Not now", "Để sau")) + "</button></div>";
