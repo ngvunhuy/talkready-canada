@@ -1,0 +1,383 @@
+{
+ "schemaVersion": 1,
+ "id": "cafe-28-mobile-pickup",
+ "version": 1,
+ "status": "complete",
+ "icon": "📱",
+ "title": {
+  "en": "Café 28 · Mobile order pickup",
+  "vi": "Cà phê 28 · Giao đơn đặt qua ứng dụng"
+ },
+ "canDo": {
+  "en": "I can hand over a mobile order: check the name and the order code, and say “Your mobile order is ready, Alex.”",
+  "vi": "Tôi có thể giao đơn đặt qua ứng dụng: kiểm tra tên và mã đơn, và nói “Đơn đặt qua ứng dụng của bạn xong rồi, Alex.”"
+ },
+ "roles": {
+  "you": {
+   "en": "Barista",
+   "vi": "Nhân viên pha chế"
+  },
+  "other": {
+   "en": "Customer",
+   "vi": "Khách"
+  }
+ },
+ "phrases": [
+  {
+   "id": "1",
+   "n": 1,
+   "en": "Hi! Are you here for a mobile order?",
+   "vi": "Chào bạn! Bạn đến lấy đơn đặt qua ứng dụng phải không?",
+   "keywords": [
+    "mobile",
+    "order"
+   ]
+  },
+  {
+   "id": "2",
+   "n": 2,
+   "en": "What is the name on the order?",
+   "vi": "Đơn đặt tên gì ạ?",
+   "keywords": [
+    "name",
+    "order"
+   ]
+  },
+  {
+   "id": "3",
+   "n": 3,
+   "en": "Can I see your order code?",
+   "vi": "Cho tôi xem mã đơn được không?",
+   "keywords": [
+    "code"
+   ]
+  },
+  {
+   "id": "4",
+   "n": 4,
+   "en": "Your code is four seven two, right?",
+   "vi": "Mã của bạn là bốn bảy hai, đúng không?",
+   "keywords": [
+    [
+     "four seven two",
+     "472",
+     "4 7 2"
+    ],
+    "right"
+   ]
+  },
+  {
+   "id": "5",
+   "n": 5,
+   "en": "It's on the pickup shelf.",
+   "vi": "Đơn ở trên kệ lấy hàng.",
+   "keywords": [
+    [
+     "pickup",
+     "pick up"
+    ],
+    "shelf"
+   ]
+  },
+  {
+   "id": "6",
+   "n": 6,
+   "en": "Your mobile order is ready, Alex.",
+   "vi": "Đơn đặt qua ứng dụng của bạn xong rồi, Alex.",
+   "keywords": [
+    "mobile",
+    "ready"
+   ]
+  },
+  {
+   "id": "7",
+   "n": 7,
+   "en": "Sorry, it's not ready yet.",
+   "vi": "Xin lỗi, đơn chưa xong.",
+   "keywords": [
+    "ready",
+    "yet"
+   ]
+  },
+  {
+   "id": "8",
+   "n": 8,
+   "en": "It will be ready in two minutes.",
+   "vi": "Hai phút nữa sẽ xong.",
+   "keywords": [
+    "ready",
+    [
+     "two",
+     "2"
+    ],
+    "minutes"
+   ]
+  },
+  {
+   "id": "9",
+   "n": 9,
+   "en": "One iced latte and one croissant.",
+   "vi": "Một ly latte đá và một bánh sừng bò.",
+   "keywords": [
+    "iced",
+    [
+     "latte",
+     "lottie",
+     "lot"
+    ],
+    "croissant"
+   ]
+  },
+  {
+   "id": "10",
+   "n": 10,
+   "en": "Please check that everything is there.",
+   "vi": "Bạn kiểm tra xem đủ món chưa nhé.",
+   "keywords": [
+    "check",
+    "everything"
+   ]
+  },
+  {
+   "id": "11",
+   "n": 11,
+   "en": "Have a great day!",
+   "vi": "Chúc bạn một ngày tốt lành!",
+   "keywords": [
+    "great",
+    "day"
+   ]
+  },
+  {
+   "id": "12",
+   "n": 12,
+   "en": "Can you spell your name, please?",
+   "vi": "Bạn đánh vần tên được không?",
+   "keywords": [
+    "spell",
+    "name"
+   ]
+  },
+  {
+   "id": "13",
+   "n": 13,
+   "en": "Can you show me the app?",
+   "vi": "Bạn cho tôi xem ứng dụng được không?",
+   "keywords": [
+    "show",
+    "app"
+   ]
+  },
+  {
+   "id": "14",
+   "n": 14,
+   "en": "Let me check in the back.",
+   "vi": "Để tôi kiểm tra ở phía sau.",
+   "keywords": [
+    "check",
+    "back"
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "en": "Mobile orders are paid in the app. You only check the name or the order code, then hand it over.",
+   "vi": "Đơn đặt qua ứng dụng đã trả tiền trong ứng dụng. Bạn chỉ cần kiểm tra tên hoặc mã đơn, rồi đưa cho khách."
+  },
+  {
+   "en": "Read a code one number at a time: 4-7-2 is “four seven two”.",
+   "vi": "Đọc mã từng số một: 4-7-2 đọc là “four seven two”."
+  },
+  {
+   "en": "If two orders have the same name, check the code too.",
+   "vi": "Nếu hai đơn cùng tên, hãy kiểm tra cả mã đơn."
+  }
+ ],
+ "dialogue": {
+  "title": {
+   "en": "Alex picks up a mobile order",
+   "vi": "Alex đến lấy đơn đặt qua ứng dụng"
+  },
+  "lines": [
+   {
+    "speaker": "other",
+    "en": "Hi. I ordered on the app.",
+    "vi": "Chào. Tôi đã đặt qua ứng dụng."
+   },
+   {
+    "speaker": "you",
+    "phrase": "2"
+   },
+   {
+    "speaker": "other",
+    "en": "Alex.",
+    "vi": "Tên là Alex."
+   },
+   {
+    "speaker": "you",
+    "phrase": "3"
+   },
+   {
+    "speaker": "other",
+    "en": "Sure. It's four seven two.",
+    "vi": "Được. Mã là bốn bảy hai."
+   },
+   {
+    "speaker": "you",
+    "phrase": "7"
+   },
+   {
+    "speaker": "other",
+    "en": "Okay, no problem.",
+    "vi": "Được, không sao."
+   },
+   {
+    "speaker": "you",
+    "phrase": "8"
+   },
+   {
+    "speaker": "other",
+    "en": "Is that bag mine?",
+    "vi": "Túi đó là của tôi phải không?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "6"
+   },
+   {
+    "speaker": "other",
+    "en": "Thanks!",
+    "vi": "Cảm ơn!"
+   },
+   {
+    "speaker": "you",
+    "phrase": "11"
+   }
+  ],
+  "character": "alex"
+ },
+ "chunks": [
+  "2",
+  "3",
+  "5",
+  "6",
+  "7"
+ ],
+ "roleplays": [
+  {
+   "id": "pickup",
+   "icon": "📱",
+   "title": {
+    "en": "Two orders for Alex",
+    "vi": "Hai đơn cùng tên Alex"
+   },
+   "goal": {
+    "en": "Check the name and the order code, then hand over the right order.",
+    "vi": "Kiểm tra tên và mã đơn, rồi đưa đúng đơn cho khách."
+   },
+   "turns": [
+    {
+     "other": {
+      "en": "Hello! I'm here to pick up.",
+      "vi": "Xin chào! Tôi đến lấy đơn."
+     },
+     "you": [
+      "1"
+     ],
+     "hint": {
+      "vi": "Hỏi khách có phải lấy đơn đặt qua ứng dụng"
+     },
+     "mood": "greeting"
+    },
+    {
+     "other": {
+      "en": "Yes. I ordered on the app.",
+      "vi": "Vâng. Tôi đã đặt qua ứng dụng."
+     },
+     "you": [
+      "2"
+     ],
+     "hint": {
+      "vi": "Hỏi tên trên đơn"
+     }
+    },
+    {
+     "other": {
+      "en": "It's Alex.",
+      "vi": "Tên là Alex."
+     },
+     "you": [
+      "3"
+     ],
+     "hint": {
+      "vi": "Có hai đơn tên Alex: xin xem mã đơn"
+     }
+    },
+    {
+     "other": {
+      "en": "Here. It's four seven two.",
+      "vi": "Đây. Mã là bốn bảy hai."
+     },
+     "you": [
+      "4"
+     ],
+     "hint": {
+      "vi": "Đọc lại mã: bốn bảy hai"
+     }
+    },
+    {
+     "other": {
+      "en": "Yes, that's right.",
+      "vi": "Vâng, đúng rồi."
+     },
+     "you": [
+      "6",
+      "5"
+     ],
+     "hint": {
+      "vi": "Đơn xong rồi; ở trên kệ lấy hàng"
+     }
+    },
+    {
+     "other": {
+      "en": "Oh, I see it. What's in this bag?",
+      "vi": "À, tôi thấy rồi. Trong túi này có gì?"
+     },
+     "you": [
+      "9",
+      "10"
+     ],
+     "hint": {
+      "vi": "Đọc món trong túi; nhờ khách kiểm tra"
+     }
+    },
+    {
+     "other": {
+      "en": "Yes, it's all here. Thanks!",
+      "vi": "Vâng, đủ cả rồi. Cảm ơn!"
+     },
+     "you": [
+      "11"
+     ],
+     "hint": {
+      "vi": "Chúc khách một ngày tốt lành"
+     },
+     "mood": "happy"
+    }
+   ],
+   "character": "alex",
+   "mood": "listening"
+  }
+ ],
+ "sos": {
+  "title": {
+   "en": "When you can't find the order",
+   "vi": "Khi bạn không tìm thấy đơn"
+  },
+  "phrases": [
+   "12",
+   "13",
+   "14"
+  ]
+ }
+}
