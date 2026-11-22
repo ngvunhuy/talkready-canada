@@ -20,6 +20,7 @@ import { applyConfig, cfg } from "./admin-config.js";
 import { isLocked } from "./levels.js";
 import { renderPlacement } from "./learning/placement-ui.js";
 import { renderDrill } from "./learning/drill.js";
+import { renderNumbers } from "./learning/numbers-ui.js";
 import { loadExplanations } from "./learning/explanations.js";
 import { loadRepairCard, renderRepair } from "./ui/repair-card.js";
 
@@ -47,6 +48,7 @@ const ROUTES = [
   [/^#\/admin(?:\/(config|danger))?(?:\/([\w-]+))?$/, (sub, arg) => renderAdmin(view, go, sub, arg), "me", "#/me"],
   [/^#\/placement$/, () => renderPlacement(view, go), null],
   [/^#\/drill(?:\/(\w+))?$/, type => renderDrill(view, go, type || null), "review", "#/review"],
+  [/^#\/numbers(?:\/(listen|say))?$/, mode => renderNumbers(view, go, mode || null), "review", mode => (mode ? "#/numbers" : "#/review")],
   [/^#\/lesson\/([\w-]+)$/, async id => lesson(id, {}), null],
   [/^#\/roleplay\/([\w-]+)\/([\w-]+)$/, async (id, rp) => lesson(id, { steps: ["roleplay"], roleplayId: rp }, "#/pack/" + id), null],
 ];

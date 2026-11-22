@@ -12,11 +12,18 @@ import { openItems } from "./weakness.js";
 import { loadExplanations, typeInfo, templateId } from "./explanations.js";
 import { shortCard } from "./card.js";
 import { loadVariants, vary, otherCustomer, sessionSize, sessionMinutes } from "./variants.js";
+import { loadNumbers, numbersData, generate, NUMBERS_ID } from "./numbers.js";
+import { numberQuestion, sayItLikeThis } from "./numbers-ui.js";
 
 const words = s => s.split(/\s+/).map(w => w.replace(/^[^\w'$]+|[^\w'$.]+$/g, "").replace(/\.$/, "")).filter(Boolean);
 
 // The answer key of a question: always the source exercise's correct sentence from the pack.
-export const keyOf = q => (q.kind === "roleplay" ? q.you.map(p => p.en).join(" ") : q.phrase.en);
+export const keyOf = q => (q.kind === "roleplay" ? q.you.map(p => p.en).join(" ") : q.kind === "numbers" ? q.item.spoken : q.phrase.en);
+const lineOf = q => (q.kind === "roleplay" ? q.you[0].en : q.kind === "numbers" ? numberLabel(q) : q.phrase.en);
+// Listen questions must not show the number before it is heard.
+const numberLabel = q => { const c = numbersData().categories[q.item.cat]; return c.icon + " " + c.label.en + (q.mode === "listen" ? "" : ": " + q.item.written); };
+const doneLine = q => (q.kind === "numbers" ? q.item.written : lineOf(q));
+const meaningOf = q => (q.kind === "roleplay" ? q.you.map(p => p.vi).join(" ") : q.kind === "numbers" ? q.item.written : q.phrase.vi);
 
 // Turns an open item into a question, or null when its phrase/turn is gone. The target is ALWAYS the pack's
 // correct phrase; a swapped-word variant (variants.js) is only ever used as a near-miss distractor.
@@ -52,7 +59,13 @@ export function pickItems(open, size) {
   return first.concat(open.filter(it => !first.includes(it))).slice(0, Math.max(size, first.length));
 }
 
+// Numbers-drill items are re-asked with a NEW random value of the same kind (price, time, phone, quantity).
+export function numbersQuestion(it, rnd = Math.random) {
+  return { it, kind: "numbers", mode: it.type === "listening" ? "listen" : "say", item: generate(it.phraseId, rnd), label: { en: "new number", vi: "số mới" } };
+}
+
 async function question(it) {
+  if (it.packId === NUMBERS_ID) { try { await loadNumbers(); return numbersQuestion(it); } catch (e) { return null; } }
   let pack;
   try { pack = await loadPack(it.packId); } catch (e) { return null; }
   return buildQuestion(it, pack);
@@ -94,7 +107,7 @@ export async function renderDrill(root, go, type = null) {
       (t ? '<p class="tag">' + t.icon + " " + bi(t.en, t.vi) + "</p>" : "") +
       '<p class="muted">' + bi("Things you missed before, asked a little differently. Each one is fixed after you get it right in two different sessions.",
         "Những câu bạn từng sai, hỏi lại theo cách hơi khác. Mỗi câu được tính là đã sửa khi bạn làm đúng ở hai buổi luyện khác nhau.") + "</p>" +
-      '<ul class="drill-list">' + qs.map(q => "<li>" + typeInfo(q.it.type).icon + " " + esc(q.kind === "roleplay" ? q.you[0].en : q.phrase.en) + "</li>").join("") + "</ul>" +
+      '<ul class="drill-list">' + qs.map(q => "<li>" + typeInfo(q.it.type).icon + " " + esc(lineOf(q)) + "</li>").join("") + "</ul>" +
       button({ en: "Start", vi: "Bắt đầu", kind: "primary sticky", id: "dr-start" }) + "</div>";
     root.querySelector("#dr-start").onclick = show;
   }
@@ -115,14 +128,14 @@ export async function renderDrill(root, go, type = null) {
       : status === "once"
         ? '<p class="feedback good">' + bi("Right! Get it right in one more session to fix it.", "Đúng rồi! Làm đúng thêm một buổi nữa là sửa xong.") + "</p>"
         : '<p class="feedback try">' + bi("Not yet. It stays on your list.", "Chưa đúng. Câu này vẫn ở trong danh sách của bạn.") + "</p>" +
-          shortCard({ errorType: q.it.type, explanationId: templateId(q.it.type, q.it.kind), expected, got: got || "", meaning: q.kind === "roleplay" ? q.you.map(p => p.vi).join(" ") : q.phrase.vi });
+          shortCard({ errorType: q.it.type, explanationId: templateId(q.it.type, q.it.kind), expected, got: got || "", meaning: meaningOf(q) }) + (q.kind === "numbers" ? sayItLikeThis(q.item) : "");
     after.innerHTML = msg + button({ en: "Next", vi: "Tiếp theo", kind: "primary sticky", id: "dr-next" });
     after.querySelector("#dr-next").onclick = () => { i++; i < qs.length && Date.now() - started < sessionMinutes() * 60000 ? show() : finish(); };
   }
 
   function show() {
     const q = qs[i];
-    const kinds = { listenPick, wordOrder, roleplay };
+    const kinds = { listenPick, wordOrder, roleplay, numbers };
     (kinds[q.kind] || say)(q);
   }
 
@@ -197,6 +210,15 @@ export async function renderDrill(root, go, type = null) {
     speak(q.other.en, { who: "other" });
   }
 
+  function numbers(q) {
+    root.innerHTML = '<div class="screen drill numbers"><div id="dr-nq"></div></div>';
+    const el = root.querySelector("#dr-nq");
+    widget = numberQuestion(el, q.item, q.mode, { head: head(q), onAnswer: a => {
+      el.querySelector("#nq-after").id = "dr-after";
+      answered(q, !!a.correct, a.got);
+    } });
+  }
+
   function finish() {
     cleanup();
     l.drills = (l.drills || []).concat([{ id: sessionId, date: new Date().toISOString(), type: type || null,
@@ -206,7 +228,7 @@ export async function renderDrill(root, go, type = null) {
       : s === "once" ? '<span class="tag">' + bi("1 more session", "thêm 1 buổi") + "</span>" : '<span class="tag soft">' + bi("keep practising", "luyện tiếp") + "</span>";
     root.innerHTML = '<div class="screen drill">' +
       "<h1>" + bi("Drill done", "Xong buổi luyện") + "</h1>" +
-      '<ul class="drill-list">' + outcome.map(o => "<li>" + esc(o.q.kind === "roleplay" ? o.q.you[0].en : o.q.phrase.en) + " " + tagOf(o.status) + "</li>").join("") + "</ul>" +
+      '<ul class="drill-list">' + outcome.map(o => "<li>" + esc(doneLine(o.q)) + " " + tagOf(o.status) + "</li>").join("") + "</ul>" +
       '<p class="muted">' + bi("Come back in another session to fix the rest.", "Quay lại ở buổi khác để sửa nốt nhé.") + "</p>" +
       button({ en: "Back to review", vi: "Về phần ôn tập", kind: "primary sticky", id: "dr-done" }) + "</div>";
     root.querySelector("#dr-done").onclick = () => go("#/review");
