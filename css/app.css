@@ -249,3 +249,52 @@ body.in-lesson .view { padding-top: 0; }
 .demo-mic { margin-right: 6px; }
 .demo-timer { height: 6px; margin-top: 10px; border-radius: 99px; background: rgba(154,91,0,.18); overflow: hidden; }
 .demo-timer i { display: block; height: 100%; background: var(--try); border-radius: 99px; transform-origin: left center; transform: scaleX(0); }
+
+/* Profiles */
+.who-btn { margin-left: auto; display: flex; align-items: center; gap: 6px; min-height: 48px; padding: 4px 10px 4px 4px; border: 2px solid var(--line); border-radius: 99px; background: var(--surface); cursor: pointer; font-weight: 700; font-size: .85rem; line-height: 1.1; }
+.who-btn .vi { font-size: .7rem; }
+.who-btn[hidden] { display: none; }
+.guest-bar { background: var(--try-bg); color: var(--try); font-weight: 700; font-size: .9rem; text-align: center; padding: 8px 12px; }
+.guest-bar .vi { color: var(--try); display: inline; margin-left: 4px; }
+body.in-lesson .guest-bar { font-size: .8rem; padding: 4px 12px; }
+.pav { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 50%; color: #fff; font-weight: 800; font-size: 1.1rem; overflow: hidden; background: #e9edf5; }
+.pav.char { background: radial-gradient(circle at 50% 40%, #fff 0, #e9edf5 70%); }
+.pav svg { width: 100%; height: 100%; display: block; }
+.pav.sm { width: 38px; height: 38px; font-size: .9rem; }
+.pav.lg { width: 72px; height: 72px; font-size: 1.6rem; }
+.pav.xl { width: 104px; height: 104px; font-size: 2.3rem; margin: 8px auto 0; }
+.pav.add-ico { background: #eef1f7; color: var(--ink); font-size: 2.4rem; font-weight: 400; }
+.pav.guest-ico { background: var(--try-bg); color: var(--try); font-size: 1.8rem; }
+.pick-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0; }
+.pick-tile { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-height: 150px; padding: 14px 8px; border: 2px solid transparent; border-radius: 24px; background: var(--surface); box-shadow: var(--shadow); cursor: pointer; text-align: center; }
+.pick-tile:active { transform: scale(.98); }
+.pick-tile.current { border-color: var(--ink); }
+.pick-tile.add { border: 2px dashed var(--line); box-shadow: none; background: transparent; }
+.pick-tile.guest { background: #fffaf0; }
+.pick-name { font-size: 1.1rem; line-height: 1.2; overflow-wrap: anywhere; } .pick-name .vi { font-size: .8rem; }
+.pick-sub { font-size: .78rem; font-weight: 700; color: var(--muted); } .pick-sub .vi { display: inline; margin-left: 4px; font-size: 1em; }
+.field { display: block; margin: 14px 0; }
+.field-l { display: block; font-weight: 700; margin: 14px 0 6px; } .field .field-l { margin-top: 0; }
+.field input { width: 100%; min-height: var(--tap); padding: 10px 16px; border: 2px solid var(--line); border-radius: 16px; font: inherit; font-size: 1.2rem; background: var(--surface); color: var(--ink); }
+.field input:focus { border-color: var(--focus); outline: none; }
+.av-pick { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.av-opt { display: flex; align-items: center; justify-content: center; min-height: 72px; padding: 6px; border: 3px solid transparent; border-radius: 20px; background: var(--surface); cursor: pointer; }
+.av-opt .pav { width: 56px; height: 56px; }
+.av-opt.on { border-color: var(--ink); }
+.mig-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; text-align: center; font-size: .85rem; font-weight: 600; }
+.mig-grid b { display: block; font-size: 1.6rem; }
+.pin-screen h2 { margin: 8px 0 4px; }
+.pin-dots { display: flex; justify-content: center; gap: 18px; margin: 18px 0 6px; }
+.pin-dots i { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--ink); }
+.pin-dots i.on { background: var(--ink); }
+.pin-msg { min-height: 1.4em; margin: 4px 0; color: var(--accent); font-weight: 700; font-size: .95rem; }
+.pin-keys { display: grid; grid-template-columns: repeat(3, 72px); gap: 14px; justify-content: center; margin: 6px 0 12px; }
+.pin-key { width: 72px; height: 72px; border-radius: 50%; border: 2px solid var(--line); background: var(--surface); font-size: 1.7rem; font-weight: 700; cursor: pointer; }
+.pin-key:active { background: var(--line); }
+.shake { animation: shake .35s; }
+@keyframes shake { 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
+.pin-note { max-width: 320px; margin: 8px auto; }
+.me-profile { display: flex; align-items: center; gap: 14px; }
+.me-profile .me-name { font-size: 1.3rem; font-weight: 800; line-height: 1.2; }
+.danger-box { border: 2px solid #e8b4b4; }
+.import-box .feedback { margin: 8px 0; }
