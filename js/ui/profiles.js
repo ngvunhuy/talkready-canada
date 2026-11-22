@@ -5,6 +5,7 @@ import { reconcileStreak, toMinutes } from "../retention.js";
 import { esc, bi, button } from "./dom.js";
 import { characterSVG, getCharacter } from "./characters.js";
 import { backupControls, wireBackup } from "./backup.js";
+import { cfg } from "../admin-config.js";
 
 export const COLORS = ["#d62828", "#1f7a4d", "#2b6cb0", "#8e44ad", "#d97706", "#0f766e"];
 const CHARS = ["mai", "ben", "chloe", "raj", "dana", "priya", "leo", "nora", "omar", "lucie"];
@@ -97,7 +98,7 @@ export function renderPicker(root, go) {
   const add = root.querySelector("#pk-add");
   if (add) add.onclick = () => go("#/profiles/new");
   root.querySelector("#pk-guest").onclick = () => {
-    if (!store.isGuest()) store.startGuest();
+    if (!store.isGuest()) store.startGuest({ goalMin: cfg("goal_default_min") });
     go("#/home");
   };
 }
@@ -114,7 +115,7 @@ export function renderNewProfile(root, go) {
   root.querySelector("#pf-save").onclick = () => {
     const v = get();
     if (!v.name) { root.querySelector("#pf-err").hidden = false; return; }
-    enterProfile(store.createProfile(v), go);
+    enterProfile(store.createProfile({ ...v, goalMin: cfg("goal_default_min") }), go);
   };
 }
 

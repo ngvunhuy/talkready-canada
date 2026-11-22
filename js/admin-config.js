@@ -1,0 +1,136 @@
+// adminConfig: the single, versioned configuration object for this device, set in admin mode.
+// The engine and screens read it only through cfg(); admin controls write it only through setGlobal()/setProfile().
+// Keys are flat snake_case with typed values and defaults in code, so they can map 1:1 onto a server remote-config.
+// Stored inside talkready.v2 (so backups include it); per-profile overrides only where a key allows it.
+import { adminConfigData, writeAdminConfig, activeProfile, profileState, setProfileGoal } from "./storage.js";
+
+export const CONFIG_VERSION = 1;
+
+// scope: "global" = device-wide; "profile" = per profile only; "both" = device default + optional per-profile override.
+export const KEYS = {
+  packs_hidden:               { type: "string[]", def: [], scope: "global" },
+  packs_show:                 { type: "string[]", def: [], scope: "profile" }, // shown for this profile even if hidden globally
+  packs_hide:                 { type: "string[]", def: [], scope: "profile" }, // hidden for this profile even if shown globally
+  goal_default_min:           { type: "number", def: 15, values: [5, 10, 15], scope: "global" },
+  goal_min:                   { type: "number", def: 15, values: [5, 10, 15], scope: "profile", profileSetting: true },
+  roleplay_cap:               { type: "string", def: "all", values: ["a0a1", "a1plus", "all"], scope: "both" },
+  vi_support:                 { type: "string", def: "full", values: ["full", "reduced", "minimal"], scope: "both" },
+  hints_enabled:              { type: "boolean", def: true, scope: "global" },
+  sos_always_visible:         { type: "boolean", def: false, scope: "global" },
+  speech_recognition_enabled: { type: "boolean", def: true, scope: "global" },
+  tts_rate_default:           { type: "number", def: 1, values: [0.75, 1], scope: "global" },
+  ui_font_size:               { type: "string", def: "standard", values: ["standard", "large"], scope: "global" },
+  ui_language:                { type: "string", def: "en", values: ["en", "vi"], scope: "global" },
+};
+
+function valid(key, v) {
+  const k = KEYS[key];
+  if (!k) return false;
+  if (k.type === "string[]") return Array.isArray(v) && v.every(x => typeof x === "string");
+  if (typeof v !== k.type) return false;
+  return !k.values || k.values.includes(v);
+}
+
+const listeners = new Set();
+export const onConfigChange = fn => listeners.add(fn);
+const data = () => adminConfigData();
+function commit(next) { next.version = CONFIG_VERSION; writeAdminConfig(next); listeners.forEach(fn => fn()); }
+const copy = o => JSON.parse(JSON.stringify(o));
+const activeId = () => { const p = activeProfile(); return p ? p.id : null; };
+
+export function getGlobal(key) {
+  const v = data().values[key];
+  return valid(key, v) ? v : copy(KEYS[key].def);
+}
+
+export function getOverride(profileId, key) {
+  if (KEYS[key].profileSetting) {
+    const s = profileState(profileId);
+    const v = s && s.settings && s.settings.goalMin;
+    return valid(key, v) ? v : undefined;
+  }
+  const o = data().profiles[profileId];
+  return o && valid(key, o[key]) ? o[key] : undefined;
+}
+
+// The one accessor: effective value for a profile (default: the active one).
+export function cfg(key, profileId = activeId()) {
+  const k = KEYS[key];
+  if (!k) throw new Error("Unknown config key " + key);
+  if (k.scope !== "global" && profileId) {
+    const o = getOverride(profileId, key);
+    if (o !== undefined) return o;
+  }
+  return k.scope === "profile" ? copy(k.def) : getGlobal(key);
+}
+
+export function setGlobal(key, value) {
+  if (!KEYS[key] || KEYS[key].scope === "profile" || !valid(key, value)) throw new Error("Bad config value for " + key);
+  const next = copy(data());
+  next.values[key] = value;
+  commit(next);
+}
+
+// value === undefined removes the profile's override.
+export function setProfile(profileId, key, value) {
+  const k = KEYS[key];
+  if (!k || k.scope === "global" || (value !== undefined && !valid(key, value))) throw new Error("Bad config value for " + key);
+  if (k.profileSetting) { setProfileGoal(profileId, value); listeners.forEach(fn => fn()); return; }
+  const next = copy(data());
+  const o = next.profiles[profileId] || (next.profiles[profileId] = {});
+  if (value === undefined) delete o[key]; else o[key] = value;
+  commit(next);
+}
+
+// ---- pack visibility ----
+export function packVisible(packId, profileId = activeId()) {
+  if (profileId) {
+    if (cfg("packs_hide", profileId).includes(packId)) return false;
+    if (cfg("packs_show", profileId).includes(packId)) return true;
+  }
+  return !getGlobal("packs_hidden").includes(packId);
+}
+
+// Per-profile visibility override for one pack: "show" | "hide" | undefined (follow the device setting).
+export function packOverride(profileId, packId) {
+  return cfg("packs_hide", profileId).includes(packId) ? "hide" : cfg("packs_show", profileId).includes(packId) ? "show" : undefined;
+}
+
+export function setPackOverride(profileId, packId, mode) {
+  const show = cfg("packs_show", profileId).filter(id => id !== packId);
+  const hide = cfg("packs_hide", profileId).filter(id => id !== packId);
+  if (mode === "show") show.push(packId);
+  if (mode === "hide") hide.push(packId);
+  const next = copy(data());
+  const o = next.profiles[profileId] || (next.profiles[profileId] = {});
+  o.packs_show = show; o.packs_hide = hide;
+  commit(next);
+}
+
+export function setPackHidden(packId, hidden) {
+  const list = getGlobal("packs_hidden").filter(id => id !== packId);
+  if (hidden) list.push(packId);
+  setGlobal("packs_hidden", list);
+}
+
+// ---- admin lock (a convenience lock, not security) ----
+export const adminPinSet = () => !!data().lock.pin;
+export const checkAdminPin = pin => !!data().lock.pin && data().lock.pin === pin;
+export function setAdminPin(pin) {
+  if (!/^\d{4,6}$/.test(pin)) throw new Error("PIN must be 4-6 digits");
+  const next = copy(data());
+  next.lock = { pin };
+  commit(next);
+}
+
+// ---- app-wide presentation: applied on start and after every change ----
+export function applyConfig() {
+  const html = document.documentElement;
+  const vi = cfg("vi_support");
+  html.classList.toggle("font-large", cfg("ui_font_size") === "large");
+  html.classList.toggle("ui-vi-first", cfg("ui_language") === "vi");
+  html.classList.toggle("vi-reduced", vi === "reduced");
+  html.classList.toggle("vi-minimal", vi === "minimal");
+  html.lang = cfg("ui_language") === "vi" ? "vi" : "en";
+}
+onConfigChange(applyConfig);
