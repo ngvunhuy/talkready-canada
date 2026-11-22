@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
  "id": "cafe-24-rude-customer",
- "version": 1,
+ "version": 2,
  "status": "complete",
  "icon": "😤",
  "title": {
@@ -9,8 +9,8 @@
   "vi": "Cà phê 24 · Khách khó: thô lỗ hoặc thiếu kiên nhẫn"
  },
  "canDo": {
-  "en": "I can stay calm with a rude or impatient customer, use short safe phrases, and know when to call my manager, Jake.",
-  "vi": "Tôi có thể giữ bình tĩnh với khách thô lỗ hoặc thiếu kiên nhẫn, dùng những câu ngắn an toàn, và biết khi nào cần gọi quản lý, anh Jake."
+  "en": "I can stay calm with a rude or impatient customer, say sorry, say what I will do and when, and call my manager, Jake, early.",
+  "vi": "Tôi có thể giữ bình tĩnh với khách thô lỗ hoặc thiếu kiên nhẫn, xin lỗi, nói rõ tôi sẽ làm gì và khi nào xong, và gọi quản lý, anh Jake, sớm."
  },
  "roles": {
   "you": {
@@ -57,11 +57,12 @@
   {
    "id": "4",
    "n": 4,
-   "en": "I'm doing my best.",
-   "vi": "Tôi đang cố gắng hết sức.",
+   "en": "I'm sorry for the wait. Let me check your order right now.",
+   "vi": "Xin lỗi đã để bạn chờ. Để tôi kiểm tra đơn của bạn ngay bây giờ.",
    "keywords": [
-    "doing",
-    "best"
+    "sorry",
+    "check",
+    "order"
    ]
   },
   {
@@ -76,11 +77,11 @@
   {
    "id": "6",
    "n": 6,
-   "en": "I want to help, but please be kind.",
-   "vi": "Tôi muốn giúp, nhưng xin hãy lịch sự.",
+   "en": "I understand. I'll get my manager to help us.",
+   "vi": "Tôi hiểu. Tôi sẽ gọi quản lý đến giúp chúng ta.",
    "keywords": [
-    "help",
-    "kind"
+    "understand",
+    "manager"
    ]
   },
   {
@@ -160,20 +161,39 @@
     "understand",
     "slowly"
    ]
+  },
+  {
+   "id": "14",
+   "n": 14,
+   "en": "Thank you for your patience. Your drink will be ready in two minutes.",
+   "vi": "Cảm ơn bạn đã kiên nhẫn. Đồ uống của bạn sẽ xong trong hai phút.",
+   "keywords": [
+    "patience",
+    "ready",
+    [
+     "two",
+     "2"
+    ],
+    "minutes"
+   ]
   }
  ],
  "notes": [
   {
-   "en": "Stay calm and keep it short. “I understand.” and “I'm here to help.” are always safe.",
-   "vi": "Giữ bình tĩnh và nói ngắn. “Tôi hiểu.” và “Tôi ở đây để giúp bạn.” luôn an toàn."
+   "en": "Stay calm and keep it short. Say sorry, say what you will do, and say when: “I'm sorry for the wait. Let me check your order right now.”",
+   "vi": "Giữ bình tĩnh và nói ngắn. Xin lỗi, nói bạn sẽ làm gì, và nói khi nào xong: “Xin lỗi đã để bạn chờ. Để tôi kiểm tra đơn của bạn ngay bây giờ.”"
   },
   {
-   "en": "Get the manager when a customer shouts, insults you, or wants something you can't do. In this café the manager is Jake.",
-   "vi": "Hãy gọi quản lý khi khách la hét, xúc phạm bạn, hoặc muốn điều bạn không được làm. Ở quán này quản lý là anh Jake."
+   "en": "Don't correct the customer or defend yourself (“Please be kind.”, “I'm doing my best.”). In Canada this can sound rude and make things worse.",
+   "vi": "Đừng nhắc nhở khách hay tự bào chữa (“Xin hãy lịch sự.”, “Tôi đang cố hết sức.”). Ở Canada, những câu này có thể nghe thiếu lịch sự và làm mọi chuyện tệ hơn."
   },
   {
-   "en": "You don't have to argue or accept insults. Step back and say “Let me get my manager, Jake.”",
-   "vi": "Bạn không cần tranh cãi hay chịu bị xúc phạm. Lùi lại và nói “Để tôi gọi quản lý của tôi, anh Jake.”"
+   "en": "Safety rule: if a customer swears at you or you feel unsafe, stop, step back, and get the manager. In this café the manager is Jake.",
+   "vi": "Quy tắc an toàn: nếu khách chửi bạn hoặc bạn thấy không an toàn, hãy dừng lại, lùi lại, và gọi quản lý. Ở quán này quản lý là anh Jake."
+  },
+  {
+   "en": "Calling the manager early is the safe rule, not a failure. You don't have to argue or accept insults.",
+   "vi": "Gọi quản lý sớm là quy tắc an toàn, không phải thất bại. Bạn không cần tranh cãi hay chịu bị xúc phạm."
   }
  ],
  "dialogue": {
@@ -198,7 +218,7 @@
    },
    {
     "speaker": "you",
-    "phrase": "2"
+    "phrase": "4"
    },
    {
     "speaker": "other",
@@ -207,16 +227,16 @@
    },
    {
     "speaker": "you",
-    "phrase": "3"
+    "phrase": "14"
    },
    {
     "speaker": "other",
-    "en": "One minute? This is terrible service!",
-    "vi": "Một phút à? Phục vụ tệ quá!"
+    "en": "Two minutes? This is terrible service!",
+    "vi": "Hai phút à? Phục vụ tệ quá!"
    },
    {
     "speaker": "you",
-    "phrase": "4"
+    "phrase": "5"
    },
    {
     "speaker": "other",
@@ -225,7 +245,7 @@
    },
    {
     "speaker": "you",
-    "phrase": "5"
+    "phrase": "6"
    },
    {
     "speaker": "other",
@@ -240,9 +260,9 @@
   "character": "raj"
  },
  "chunks": [
-  "1",
   "2",
-  "3",
+  "4",
+  "14",
   "6",
   "7"
  ],
@@ -251,12 +271,12 @@
    "id": "manager",
    "icon": "🧑‍💼",
    "title": {
-    "en": "When to call Jake",
-    "vi": "Khi nào gọi anh Jake"
+    "en": "Call Jake early",
+    "vi": "Gọi anh Jake sớm"
    },
    "goal": {
-    "en": "Stay calm, set a polite limit and get your manager, Jake.",
-    "vi": "Giữ bình tĩnh, nhắc khách lịch sự và gọi quản lý, anh Jake."
+    "en": "Stay calm, say sorry, say what you will do and when, and get your manager, Jake, early.",
+    "vi": "Giữ bình tĩnh, xin lỗi, nói bạn sẽ làm gì và khi nào xong, và gọi quản lý, anh Jake, sớm."
    },
    "turns": [
     {
@@ -265,10 +285,10 @@
       "vi": "Này! Bạn kia! Tôi đứng đây lâu lắm rồi!"
      },
      "you": [
-      "1"
+      "4"
      ],
      "hint": {
-      "vi": "Bình tĩnh hỏi: tôi có thể làm gì cho bạn"
+      "vi": "Xin lỗi vì để khách chờ; kiểm tra đơn ngay"
      },
      "mood": "rush"
     },
@@ -288,6 +308,19 @@
     },
     {
      "other": {
+      "en": "One minute? How long is it really?",
+      "vi": "Một phút à? Thật ra là bao lâu?"
+     },
+     "you": [
+      "14"
+     ],
+     "hint": {
+      "vi": "Cảm ơn khách đã kiên nhẫn; nói đồ uống xong trong hai phút"
+     },
+     "mood": "rush"
+    },
+    {
+     "other": {
       "en": "No! I want it now! Are you stupid?",
       "vi": "Không! Tôi muốn ngay bây giờ! Bạn bị ngốc à?"
      },
@@ -295,20 +328,7 @@
       "6"
      ],
      "hint": {
-      "vi": "Muốn giúp, nhưng xin khách lịch sự"
-     },
-     "mood": "rush"
-    },
-    {
-     "other": {
-      "en": "I want my money back! Right now!",
-      "vi": "Tôi muốn lấy lại tiền! Ngay bây giờ!"
-     },
-     "you": [
-      "7"
-     ],
-     "hint": {
-      "vi": "Gọi quản lý, anh Jake"
+      "vi": "Khách xúc phạm bạn: đừng tranh cãi. Nói “tôi hiểu” và gọi quản lý"
      },
      "mood": "rush"
     },
@@ -348,8 +368,17 @@
    "vi": "Khi khách thô lỗ"
   },
   "phrases": [
-   "11",
+   {
+    "en": "Safety rule: if a customer swears at you or you feel unsafe, stop, step back, and get the manager.",
+    "vi": "Quy tắc an toàn: nếu khách chửi bạn hoặc bạn thấy không an toàn, hãy dừng lại, lùi lại, và gọi quản lý."
+   },
+   {
+    "en": "Calling the manager early is the safe rule, not a failure.",
+    "vi": "Gọi quản lý sớm là quy tắc an toàn, không phải thất bại."
+   },
    "12",
+   "4",
+   "14",
    "13"
   ]
  }
