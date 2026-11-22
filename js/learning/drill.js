@@ -14,6 +14,8 @@ import { shortCard } from "./card.js";
 import { loadVariants, vary, otherCustomer, sessionSize, sessionMinutes } from "./variants.js";
 import { loadNumbers, numbersData, generate, NUMBERS_ID } from "./numbers.js";
 import { numberQuestion, sayItLikeThis } from "./numbers-ui.js";
+import { loadRepairCard } from "../ui/repair-card.js";
+import { acceptFor } from "../engine/off-script.js";
 
 const words = s => s.split(/\s+/).map(w => w.replace(/^[^\w'$]+|[^\w'$.]+$/g, "").replace(/\.$/, "")).filter(Boolean);
 
@@ -32,9 +34,11 @@ export function buildQuestion(it, pack, rnd = Math.random) {
   if (!p) return null;
   if (it.kind === "roleplay" && it.meta) {
     const rp = pack.roleplays.find(r => r.id === it.meta.rp);
-    const tr = rp && rp.turns[it.meta.turn];
+    // Turns can be inserted later (R-06), so fall back to the turn that still holds this phrase.
+    const has = t => t && [].concat(t.you).map(String).includes(String(it.phraseId));
+    const tr = rp && (has(rp.turns[it.meta.turn]) ? rp.turns[it.meta.turn] : rp.turns.find(has));
     if (!tr) return null;
-    return { it, pack, kind: "roleplay", other: tr.other, you: tr.youPhrases, hint: tr.hint, customer: otherCustomer(it.meta.character, rnd),
+    return { it, pack, kind: "roleplay", other: tr.other, you: tr.youPhrases, hint: tr.hint, accept: acceptFor(tr), customer: otherCustomer(it.meta.character, rnd),
       label: { en: "different customer", vi: "khách khác" } };
   }
   const kind = DRILL_KINDS.includes(it.kind) ? it.kind : "say";
@@ -72,7 +76,7 @@ async function question(it) {
 }
 
 export async function renderDrill(root, go, type = null) {
-  await Promise.all([loadExplanations(), loadVariants()]);
+  await Promise.all([loadExplanations(), loadVariants(), loadRepairCard().catch(() => null)]);
   const l = learn();
   const open = openItems({ type });
   const sessionId = "d" + Date.now().toString(36);
@@ -204,6 +208,7 @@ export async function renderDrill(root, go, type = null) {
     let last = null;
     widget = mountSpeakCheck(root.querySelector("#dr-box"), {
       phrases: q.you,
+      accept: q.accept,
       onAttempt: r => { last = r; },
       onDone: r => { const x = r || last || {}; answered(q, !!x.pass && !hinted, x.heard); },
     });

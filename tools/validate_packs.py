@@ -81,6 +81,68 @@ need(nd.get("unlockAfter") in idx["packs"] and nd.get("placeAfter") in idx["pack
 need(len(nd.get("words", {}).get("ones", [])) == 20 and len(nd["words"].get("tens", [])) == 10, "numbers", "words.ones needs 0-19, words.tens 10 entries")
 print(f"numbers: {len(cats)} categories, {len(nd.get('rules', []))} rules")
 
+# Off-script role-play turns (R-06): A1+ only (café 15–28 + First week). The model answer must pass the same
+# keyword rule the app uses: one repair + confirm pattern from the repair card plus one of the turn's confirm words.
+import re
+STOP = set(("a an the to of and or in on at for is are am be my your our it this that you me i we can could would "
+  "do does did have has had please just let oh eh isn't it's that's i'm i'll there's don't sorry okay ok yes no").split(" "))
+def norm(t):
+    t = t.lower().replace("’", "'").replace("‘", "'").replace("$", " ")
+    t = re.sub(r"[^a-z0-9'.\s-]", " ", t); t = re.sub(r"(\D)\.|\.(\D|$)", r"\1 \2", t)
+    return re.sub(r"\s+", " ", t.replace("-", " ")).strip()
+stem = lambda w: re.sub(r"(ing|ed|es|s)$", "", w) if len(w) > 4 else w
+def kw_pass(keywords, text):
+    text = norm(text); toks = text.split(" ")
+    def one(alts):
+        for a in (alts if isinstance(alts, list) else [alts]):
+            n = norm(str(a))
+            if n and ((" " + text + " ").find(" " + n + " ") >= 0 if " " in n else any(t == n or stem(t) == stem(n) for t in toks)): return True
+        return False
+    hit = sum(1 for k in keywords if one(k)); n = len(keywords)
+    return hit >= (n if n <= 2 else -(-n * 6 // 10))
+bil2 = lambda o: isinstance(o, dict) and o.get("en") and o.get("vi")
+osc = rc.get("offScript", {})
+need(bil2(osc.get("label")) and bil2(osc.get("tip")), "repair-card", "offScript needs bilingual label + tip")
+KINDS = {k for k, v in osc.get("kinds", {}).items() if bil2(v)}
+need(KINDS >= {"changeMind", "twoInOne", "offMenu"}, "repair-card", "offScript.kinds needs changeMind, twoInOne, offMenu (en + vi)")
+patterns = [x["keywords"] for s in rc.get("strategies", []) for x in s.get("phrases", []) if isinstance(x, dict) and x.get("keywords")]
+need(len(patterns) >= 2, "repair-card", "needs at least two repair + confirm patterns with keywords")
+def a1plus(pid):
+    m = re.match(r"cafe-(\d+)", pid)
+    return pid == "cafe-13a-first-week" or bool(m and 15 <= int(m.group(1)) <= 28 and not pid.startswith("cafe-13a"))
+os_turns = os_packs = variants = 0
+for pid in idx["packs"]:
+    f = ROOT / f"{pid}.json"
+    if not f.exists(): continue
+    p = json.loads(f.read_text()); pmap = {str(x["id"]): x for x in p.get("phrases", [])}
+    rps = p.get("roleplays", []); n_os = 0
+    need(len({r.get("id") for r in rps}) == len(rps), pid, "role-play ids must be unique")
+    for ri, rp in enumerate(rps):
+        if ri:
+            variants += 1
+            need(bil2(rp.get("title")) and bil2(rp.get("goal")), pid, f"variant {rp.get('id')} needs bilingual title + goal")
+            need(rp.get("character") and rp.get("character") != rps[0].get("character"), pid, f"variant {rp.get('id')} needs a different character")
+        for ti, t in enumerate(rp.get("turns", [])):
+            if ri: need(t.get("hint", {}).get("vi"), pid, f"{rp.get('id')} turn {ti + 1}: hint.vi missing")
+            o = t.get("offScript")
+            if not o: continue
+            n_os += 1; where = f"{rp.get('id')} turn {ti + 1}"
+            need(a1plus(pid), pid, f"{where}: off-script turns are A1+ only (café 15–28, First week)")
+            need(o.get("kind") in KINDS, pid, f"{where}: offScript.kind must be one of {sorted(KINDS)}")
+            need(isinstance(o.get("confirm"), list) and o["confirm"], pid, f"{where}: offScript.confirm words missing")
+            need(bil2(t.get("reply")), pid, f"{where}: reply needs en + vi")
+            need(t.get("hint", {}).get("vi"), pid, f"{where}: hint.vi missing")
+            words = [w for c in o.get("confirm", []) for w in (c if isinstance(c, list) else [c])]
+            for r in (t.get("you") if isinstance(t.get("you"), list) else [t.get("you")]):
+                ph = pmap.get(str(r))
+                if not ph: continue
+                need(any(kw_pass(k + [words], ph["en"]) for k in patterns), pid, f"{where}: model answer {r} must use a repair + confirm pattern and a confirm word")
+    if n_os: os_turns += n_os; os_packs += 1
+    if a1plus(pid):
+        need(n_os >= 1, pid, "needs at least one off-script role-play turn (R-06)")
+        if pid != "cafe-13a-first-week": need(len(rps) >= 2, pid, "needs a second role-play variant (R-06)")
+print(f"off-script: {os_turns} turns in {os_packs} packs, {variants} role-play variants")
+
 hook = idx.get("hook", {})
 need(hook.get("pack") in idx["packs"], "index", "hook.pack must be a listed pack")
 if errors:

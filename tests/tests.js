@@ -96,13 +96,24 @@ async function main() {
     .map(s => s.split("|")).filter(([en, vi]) => !txt(bi(en, vi)).includes(en + " " + vi));
   check("bi(): EN and VI separated by a space", !jam.length, JSON.stringify(jam));
 
-  // ---- Repair card: 7 strategies from day 1, every phrase EN + VI, cafe-13 references resolved ----
+  // ---- Repair card: 8 strategies from day 1 (incl. check-and-confirm), every phrase EN + VI, cafe-13 references resolved ----
   const { loadRepairCard, repairCardHTML } = await import("../js/ui/repair-card.js");
   const rc = await loadRepairCard();
   const rcBad = rc.strategies.flatMap(s => s.items.filter(p => !p.en || !p.vi).map(() => s.id));
-  check("repair card: 7 strategies incl. missing-word and show, all EN + VI", rc.strategies.length === 7 && !rcBad.length &&
-    ["repeat", "slow", "point", "write", "spell", "word", "show"].every(id => rc.strategies.some(s => s.id === id)) &&
+  check("repair card: 8 strategies incl. missing-word, show and confirm, all EN + VI", rc.strategies.length === 8 && !rcBad.length &&
+    ["repeat", "slow", "point", "write", "spell", "word", "show", "confirm"].every(id => rc.strategies.some(s => s.id === id)) &&
     /How do you say this in English\?/.test(repairCardHTML()) && /Let me show you\./.test(repairCardHTML()), JSON.stringify(rcBad));
+
+  // ---- Off-script turns (R-06): model phrase, any repair + confirm pattern, or neither ----
+  const { acceptFor } = await import("../js/engine/off-script.js");
+  const { judge } = await import("../js/ui/speak-check.js");
+  const { keywordsFor } = await import("../js/speech/keywords.js");
+  const p18 = await loadPack("cafe-18-payment-problems");
+  const os18 = p18.roleplays.flatMap(r => r.turns).find(t => t.offScript);
+  const kw18 = keywordsFor(os18.youPhrases), acc18 = acceptFor(os18);
+  const osRes = ["Just to confirm, you would like to pay with your phone and get a receipt?", "Sorry, let me check, do you mean your phone?",
+    "So, the receipt. Is that right?", "Your phone, okay.", "Do you mean cash?"].map(s => judge(kw18, [s], acc18).pass);
+  check("off-script: model + repair patterns pass, bare echo or wrong item does not", JSON.stringify(osRes) === "[true,true,true,false,false]", JSON.stringify(osRes));
 
   // ---- Minutes: two profiles, activity on one, idle time on the other ----
   const a = storage.createProfile({ name: "Bao Hoa", avatar: null });

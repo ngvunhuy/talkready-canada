@@ -8,6 +8,14 @@ import { noteEvent } from "../../learning/mistakes.js";
 import { shortCard } from "../../learning/card.js";
 import { typeInfo } from "../../learning/explanations.js";
 import { getRepairCard, repairCardHTML } from "../../ui/repair-card.js";
+import { acceptFor, offScriptTag } from "../off-script.js";
+
+function offTag(tr) {
+  const o = offScriptTag(tr);
+  if (!o) return "";
+  return '<div class="card off-script" data-kind="' + esc(tr.offScript.kind) + '"><div class="label">↪ ' + bi(o.label) + "</div>" +
+    (o.kind ? "<p>" + bi(o.kind) + "</p>" : "") + (o.tip ? '<p class="tiny muted">' + bi(o.tip) + "</p>" : "") + "</div>";
+}
 
 // Scripted role-play with a goal. The other person speaks; the learner answers with pack phrases.
 export default {
@@ -48,6 +56,7 @@ export default {
         '<div class="bubble other static"><span class="who">' + esc(pack.roles.other.en) + " · " + esc(pack.roles.other.vi) + "</span>" +
           '<span class="line">' + esc(tr.other.en) + '</span><span class="vi">' + esc(tr.other.vi || "") + "</span>" +
           listenRow(tr.other.en, "other") + "</div>" +
+        offTag(tr) +
         '<div id="rp-hint">' + (hint ? '<button class="link" id="rp-hint-btn">💡 ' + bi("Hint", "Gợi ý") + "</button>" : "") +
           (pack.sosPhrases.length ? '<button class="link" id="rp-sos-btn">🆘 ' + bi("I'm stuck", "Tôi bị bí") + "</button>" : "") +
           (getRepairCard() ? '<button class="link" id="rp-repair-btn" aria-expanded="false">❓ ' + bi("Don't understand?", "Không hiểu?") + "</button>" : "") + "</div>" +
@@ -87,6 +96,7 @@ export default {
       };
       widget = mountSpeakCheck(body.querySelector("#rp-box"), {
         phrases: tr.youPhrases,
+        accept: acceptFor(tr),
         onStart: () => showMiss(""),
         onAttempt: r => {
           res.attempts++;
@@ -97,9 +107,25 @@ export default {
           showModel();
         },
         onFail: showModel,
-        onDone: () => { t++; t < rp.turns.length ? turn() : done(); },
+        onDone: () => (tr.reply ? reply(tr) : nextTurn()),
       });
       speak(tr.other.en, { who: "other" });
+    }
+
+    function nextTurn() { t++; t < rp.turns.length ? turn() : done(); }
+
+    // The customer answers the learner's check-and-confirm question, then the role-play goes on.
+    function reply(tr) {
+      if (widget) { widget.destroy(); widget = null; }
+      body.innerHTML =
+        '<p class="counter">🎯 ' + esc(rp.goal.en) + " · " + (t + 1) + "/" + rp.turns.length + "</p>" +
+        '<div class="scene">' + avatar(who, "happy", { cls: "center" }) + "</div>" +
+        '<div class="bubble other static"><span class="who">' + esc(pack.roles.other.en) + " · " + esc(pack.roles.other.vi) + "</span>" +
+          '<span class="line">' + esc(tr.reply.en) + '</span><span class="vi">' + esc(tr.reply.vi || "") + "</span>" +
+          listenRow(tr.reply.en, "other") + "</div>" +
+        button({ en: "Next", vi: "Tiếp theo", kind: "primary sticky", id: "rp-cont" });
+      body.querySelector("#rp-cont").onclick = nextTurn;
+      speak(tr.reply.en, { who: "other" });
     }
 
     function done() {
