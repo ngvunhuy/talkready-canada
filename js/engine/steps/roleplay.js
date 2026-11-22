@@ -61,9 +61,10 @@ export default {
           res.attempts++;
           if (res.attempts === 1) res.firstPass = !!r.pass && !r.self;
           res.pass = !!r.pass; res.self = !!r.self; res.missing = r.missing || [];
-          setMood(scene, r.pass ? "happy" : "listening");
+          setMood(scene, r.pass || r.partial ? "happy" : "listening");
           showModel();
         },
+        onFail: showModel,
         onDone: () => { t++; t < rp.turns.length ? turn() : done(); },
       });
       speak(tr.other.en, { who: "other" });
