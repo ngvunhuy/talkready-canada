@@ -12,6 +12,21 @@
   "en": "I can sell tea, hot chocolate and iced drinks, and ask “With honey or sugar?”",
   "vi": "Tôi có thể bán trà, sô-cô-la nóng và đồ uống đá, và hỏi “Có mật ong hay đường không?”"
  },
+ "taskOutcome": {
+  "en": "You sold a tea and a hot chocolate and asked about honey or sugar.",
+  "vi": "Bạn đã bán một ly trà, một ly sô-cô-la nóng và hỏi khách dùng mật ong hay đường.",
+  "can": {
+   "en": "Sell tea and hot chocolate",
+   "vi": "Bán trà và sô-cô-la nóng"
+  }
+ },
+ "missions": [
+  {
+   "id": "tea",
+   "en": "This week, order a tea or a hot chocolate in English, or ask a customer “With honey or sugar?” Tap Done when you did it.",
+   "vi": "Tuần này, hãy gọi một ly trà hoặc sô-cô-la nóng bằng tiếng Anh, hoặc hỏi khách “With honey or sugar?” Làm xong thì chạm Xong."
+  }
+ ],
  "hero": {
   "character": "chloe",
   "scene": "cafe",

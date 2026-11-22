@@ -12,6 +12,14 @@
   "en": "I can tell my landlord about a problem and ask when it will be fixed.",
   "vi": "Tôi có thể báo chủ nhà về sự cố và hỏi khi nào sửa."
  },
+ "taskOutcome": {
+  "en": "You reported a broken heater and found out when it will be fixed.",
+  "vi": "Bạn đã báo lò sưởi bị hỏng và biết khi nào được sửa.",
+  "can": {
+   "en": "Report a problem to my landlord",
+   "vi": "Báo sự cố cho chủ nhà"
+  }
+ },
  "hero": {
   "character": "tremblay",
   "scene": "home",

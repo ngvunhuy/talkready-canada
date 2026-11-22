@@ -12,6 +12,14 @@
   "en": "I can check in at a clinic and say what is wrong and since when.",
   "vi": "Tôi có thể đăng ký ở phòng khám và nói mình bị gì, từ khi nào."
  },
+ "taskOutcome": {
+  "en": "You told the clinic what was wrong and when it started.",
+  "vi": "Bạn đã nói với phòng khám mình bị gì và bắt đầu từ khi nào.",
+  "can": {
+   "en": "Tell a doctor what is wrong",
+   "vi": "Nói với bác sĩ mình bị gì"
+  }
+ },
  "hero": {
   "character": "drwong",
   "scene": "clinic",

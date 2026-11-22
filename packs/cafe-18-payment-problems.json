@@ -12,6 +12,14 @@
   "en": "I can handle a declined card politely, offer another card or a split payment, check a gift card balance, and say “No problem at all.”",
   "vi": "Tôi có thể xử lý lịch sự khi thẻ bị từ chối, mời dùng thẻ khác hoặc chia ra trả, kiểm tra số dư thẻ quà tặng, và nói “Không sao đâu ạ.”"
  },
+ "taskOutcome": {
+  "en": "You stayed polite when a card was declined and finished the payment.",
+  "vi": "Bạn đã giữ lịch sự khi thẻ bị từ chối và hoàn tất thanh toán.",
+  "can": {
+   "en": "Handle a declined card",
+   "vi": "Xử lý khi thẻ bị từ chối"
+  }
+ },
  "hero": {
   "character": "omar",
   "scene": "cafe",

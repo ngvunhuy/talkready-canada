@@ -12,6 +12,14 @@
   "en": "I can order a meal at a counter, change it, and fix a delivery problem.",
   "vi": "Tôi có thể gọi món ở quầy, đổi yêu cầu và báo lỗi đơn giao hàng."
  },
+ "taskOutcome": {
+  "en": "You ordered a meal with a change, to go.",
+  "vi": "Bạn đã gọi một phần ăn có thay đổi, mang đi.",
+  "can": {
+   "en": "Order a meal and change it",
+   "vi": "Gọi món và đổi món"
+  }
+ },
  "hero": {
   "character": "leo",
   "scene": "store",

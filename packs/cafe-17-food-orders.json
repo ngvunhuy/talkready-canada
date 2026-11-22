@@ -12,6 +12,14 @@
   "en": "I can take a full food order: breakfast sandwiches, combos and the soup of the day, and answer “I will have the combo, please.”",
   "vi": "Tôi có thể nhận đơn đồ ăn đầy đủ: bánh mì kẹp bữa sáng, combo và súp trong ngày, và trả lời khi khách nói “Cho tôi lấy combo nhé.”"
  },
+ "taskOutcome": {
+  "en": "You took a full food order and gave the total.",
+  "vi": "Bạn đã nhận một order đồ ăn đầy đủ và báo tổng tiền.",
+  "can": {
+   "en": "Take a full food order",
+   "vi": "Nhận order đồ ăn đầy đủ"
+  }
+ },
  "hero": {
   "character": "ben",
   "scene": "cafe",

@@ -12,6 +12,38 @@
   "en": "I can greet customers, take a coffee order, take payment and hand over the drink.",
   "vi": "Tôi có thể chào khách, nhận order cà phê, tính tiền và giao đồ uống."
  },
+ "missions": [
+  {
+   "id": "greet-order",
+   "en": "At work or at a café this week, say “Hi! What can I get for you?” or order a coffee in English. Tap Done when you did it.",
+   "vi": "Tuần này, ở chỗ làm hoặc ở quán cà phê, hãy nói “Hi! What can I get for you?” hoặc gọi một ly cà phê bằng tiếng Anh. Làm xong thì chạm Xong.",
+   "rp": "regular"
+  },
+  {
+   "id": "confirm",
+   "en": "This week, repeat one order back in English: “So that's a large latte with oat milk?” Tap Done when you did it.",
+   "vi": "Tuần này, hãy đọc lại một order bằng tiếng Anh: “So that's a large latte with oat milk?” Làm xong thì chạm Xong.",
+   "rp": "customizer"
+  },
+  {
+   "id": "slow-down",
+   "en": "This week, if someone talks too fast, say “Sorry, could you say that more slowly?” Tap Done when you did it.",
+   "vi": "Tuần này, nếu ai đó nói quá nhanh, hãy nói “Sorry, could you say that more slowly?” Làm xong thì chạm Xong.",
+   "rp": "rush"
+  },
+  {
+   "id": "sorry",
+   "en": "This week, say “I'm so sorry about that” in English when something goes wrong, at work or anywhere. Tap Done when you did it.",
+   "vi": "Tuần này, khi có gì đó không ổn, hãy nói “I'm so sorry about that” bằng tiếng Anh, ở chỗ làm hay ở đâu cũng được. Làm xong thì chạm Xong.",
+   "rp": "complaint"
+  },
+  {
+   "id": "weather",
+   "en": "This week, say one thing about the weather in English to someone: “It's cold today, eh?” Tap Done when you did it.",
+   "vi": "Tuần này, hãy nói một câu về thời tiết bằng tiếng Anh với ai đó: “It's cold today, eh?” Làm xong thì chạm Xong.",
+   "rp": "smalltalk"
+  }
+ ],
  "hero": {
   "character": "ben",
   "scene": "cafe",
@@ -602,7 +634,15 @@
     }
    ],
    "character": "ben",
-   "mood": "greeting"
+   "mood": "greeting",
+   "taskOutcome": {
+    "en": "You took a full latte order and took payment.",
+    "vi": "Bạn đã nhận trọn một order latte và tính tiền.",
+    "can": {
+     "en": "Take a coffee order and take payment",
+     "vi": "Nhận order cà phê và tính tiền"
+    }
+   }
   },
   {
    "id": "customizer",
@@ -691,7 +731,15 @@
     }
    ],
    "character": "chloe",
-   "mood": "listening"
+   "mood": "listening",
+   "taskOutcome": {
+    "en": "You got every detail of a custom drink right and confirmed it.",
+    "vi": "Bạn đã ghi đúng mọi yêu cầu của ly nước và xác nhận lại.",
+    "can": {
+     "en": "Get a custom drink right",
+     "vi": "Ghi đúng một ly theo yêu cầu"
+    }
+   }
   },
   {
    "id": "rush",
@@ -780,7 +828,15 @@
     }
    ],
    "character": "raj",
-   "mood": "rush"
+   "mood": "rush",
+   "taskOutcome": {
+    "en": "You asked a fast customer to slow down and served them quickly.",
+    "vi": "Bạn đã nhờ khách nói nhanh nói chậm lại và phục vụ nhanh.",
+    "can": {
+     "en": "Stay calm in a rush",
+     "vi": "Bình tĩnh khi đông khách"
+    }
+   }
   },
   {
    "id": "complaint",
@@ -859,7 +915,15 @@
     }
    ],
    "character": "dana",
-   "mood": "sorry"
+   "mood": "sorry",
+   "taskOutcome": {
+    "en": "You said sorry and fixed a wrong drink.",
+    "vi": "Bạn đã xin lỗi và làm lại ly bị sai.",
+    "can": {
+     "en": "Say sorry and fix a wrong drink",
+     "vi": "Xin lỗi và làm lại ly bị sai"
+    }
+   }
   },
   {
    "id": "smalltalk",
@@ -949,7 +1013,15 @@
     }
    ],
    "character": "gord",
-   "mood": "happy"
+   "mood": "happy",
+   "taskOutcome": {
+    "en": "You chatted about the day and the weather while you served.",
+    "vi": "Bạn đã trò chuyện về hôm nay và thời tiết trong lúc phục vụ.",
+    "can": {
+     "en": "Make small talk with a customer",
+     "vi": "Trò chuyện xã giao với khách"
+    }
+   }
   }
  ],
  "sos": {

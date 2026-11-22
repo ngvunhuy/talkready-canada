@@ -12,6 +12,21 @@
   "en": "I can tell customers when we open and close, give last call, and say “Have a good night!”",
   "vi": "Tôi có thể nói cho khách biết giờ mở và đóng cửa, báo gọi món lần cuối và nói “Chúc buổi tối vui vẻ!”"
  },
+ "taskOutcome": {
+  "en": "You served a late customer, gave last call and closed for the night.",
+  "vi": "Bạn đã phục vụ khách đến muộn, báo gọi món lần cuối và đóng cửa.",
+  "can": {
+   "en": "Give last call and close for the night",
+   "vi": "Báo gọi món lần cuối và đóng cửa"
+  }
+ },
+ "missions": [
+  {
+   "id": "good-night",
+   "en": "This week, say “Have a good night!” in English to a customer or a coworker. Tap Done when you did it.",
+   "vi": "Tuần này, hãy nói “Have a good night!” bằng tiếng Anh với một khách hoặc một đồng nghiệp. Làm xong thì chạm Xong."
+  }
+ ],
  "hero": {
   "character": "nora",
   "scene": "cafe",

@@ -12,6 +12,14 @@
   "en": "I can say what I can offer, explain what needs the manager, and say “Let me get my manager for you.”",
   "vi": "Tôi có thể nói điều tôi có thể đề nghị, giải thích việc gì cần quản lý, và nói “Để tôi gọi quản lý giúp bạn.”"
  },
+ "taskOutcome": {
+  "en": "You offered what you could and got the manager for the refund.",
+  "vi": "Bạn đã đưa ra cách mình làm được và gọi quản lý để hoàn tiền.",
+  "can": {
+   "en": "Handle a refund request",
+   "vi": "Xử lý yêu cầu hoàn tiền"
+  }
+ },
  "hero": {
   "character": "dana",
   "scene": "cafe",

@@ -12,6 +12,21 @@
   "en": "I can serve a customer who stays: give a tray and a table number, and bring the order.",
   "vi": "Tôi có thể phục vụ khách ngồi lại: đưa khay, số bàn và mang đồ ra bàn."
  },
+ "taskOutcome": {
+  "en": "You served a “for here” order and brought it to the table.",
+  "vi": "Bạn đã phục vụ đơn dùng tại quán và mang ra tận bàn.",
+  "can": {
+   "en": "Serve a “for here” order",
+   "vi": "Phục vụ đơn dùng tại quán"
+  }
+ },
+ "missions": [
+  {
+   "id": "for-here",
+   "en": "This week, ask “For here or to go?” or answer it in English when you order. Tap Done when you did it.",
+   "vi": "Tuần này, hãy hỏi “For here or to go?” hoặc trả lời câu này bằng tiếng Anh khi bạn gọi món. Làm xong thì chạm Xong."
+  }
+ ],
  "hero": {
   "character": "dana",
   "scene": "cafe",

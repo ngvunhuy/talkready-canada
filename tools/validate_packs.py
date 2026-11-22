@@ -41,6 +41,18 @@ for pid in idx["packs"]:
             need(t.get("other", {}).get("en"), pid, f"roleplay {rp.get('id')}: turn needs other.en")
             need(t.get("other", {}).get("vi"), pid, f"roleplay {rp.get('id')}: turn needs other.vi")
             for r in ([t.get("you")] if not isinstance(t.get("you"), list) else t["you"]): need(ref_ok(pmap, r), pid, f"roleplay {rp.get('id')}: bad answer {r}")
+    # P1-04 task outcome (pack level or per role-play) and D-07 real-world missions: full EN + VI.
+    def task_ok(t): return isinstance(t, dict) and t.get("en") and t.get("vi") and (t.get("can") is None or (t["can"].get("en") and t["can"].get("vi")))
+    if p.get("taskOutcome") is not None: need(task_ok(p["taskOutcome"]), pid, "taskOutcome needs en + vi (and can.en + can.vi)")
+    for rp in p.get("roleplays", []):
+        if rp.get("taskOutcome") is not None: need(task_ok(rp["taskOutcome"]), pid, f"roleplay {rp.get('id')}: taskOutcome needs en + vi")
+    if pid.startswith("cafe-"): need(p.get("taskOutcome") or all(rp.get("taskOutcome") for rp in p.get("roleplays", [])), pid, "café packs need a taskOutcome")
+    mids = [m.get("id") for m in p.get("missions", [])]
+    need(len(set(mids)) == len(mids), pid, "mission ids must be unique")
+    rpids = {rp.get("id") for rp in p.get("roleplays", [])}
+    for m in p.get("missions", []):
+        need(m.get("id") and m.get("en") and m.get("vi"), pid, f"mission {m.get('id')} needs id, en, vi")
+        need(m.get("rp") is None or m["rp"] in rpids, pid, f"mission {m.get('id')}: unknown role-play {m.get('rp')}")
     need(p.get("sos", {}).get("phrases"), pid, "sos.phrases missing")
     for r in p.get("sos", {}).get("phrases", []): need(ref_ok(pmap, r), pid, f"bad sos ref {r}")
     print(f"{pid}: {len(pmap)} phrases, {len(p.get('chunks', []))} chunks, {len(p.get('roleplays', []))} role-plays")

@@ -13,6 +13,14 @@
   "en": "I can call 911, give my address, say what is wrong, and stay calm on the line.",
   "vi": "Tôi có thể gọi 911, nói địa chỉ, nói chuyện gì xảy ra và bình tĩnh giữ máy."
  },
+ "taskOutcome": {
+  "en": "You called 911, gave your address and said what was wrong.",
+  "vi": "Bạn đã gọi 911, nói địa chỉ và nói chuyện gì đang xảy ra.",
+  "can": {
+   "en": "Call 911 and give my address",
+   "vi": "Gọi 911 và nói địa chỉ"
+  }
+ },
  "hero": {
   "character": "nurse",
   "scene": "phone",

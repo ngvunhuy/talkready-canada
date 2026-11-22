@@ -12,6 +12,21 @@
   "en": "I can answer questions about the washroom, the Wi-Fi password and the door code.",
   "vi": "Tôi có thể trả lời câu hỏi về nhà vệ sinh, mật khẩu Wi-Fi và mã cửa."
  },
+ "taskOutcome": {
+  "en": "You answered washroom and Wi-Fi questions clearly.",
+  "vi": "Bạn đã trả lời rõ ràng câu hỏi về nhà vệ sinh và Wi-Fi.",
+  "can": {
+   "en": "Answer washroom and Wi-Fi questions",
+   "vi": "Trả lời câu hỏi về nhà vệ sinh và Wi-Fi"
+  }
+ },
+ "missions": [
+  {
+   "id": "wifi",
+   "en": "This week, ask “Where is the washroom?” or “What's the Wi-Fi password?” in English somewhere. Tap Done when you did it.",
+   "vi": "Tuần này, hãy hỏi “Where is the washroom?” hoặc “What's the Wi-Fi password?” bằng tiếng Anh ở đâu đó. Làm xong thì chạm Xong."
+  }
+ ],
  "hero": {
   "character": "raj",
   "scene": "cafe",

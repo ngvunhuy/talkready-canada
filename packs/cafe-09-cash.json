@@ -12,6 +12,21 @@
   "en": "I can take cash, name Canadian coins and bills, and give change.",
   "vi": "Tôi có thể nhận tiền mặt, gọi tên tiền xu và tiền giấy Canada, và thối tiền."
  },
+ "taskOutcome": {
+  "en": "You took cash and gave the right change.",
+  "vi": "Bạn đã nhận tiền mặt và thối lại đúng tiền.",
+  "can": {
+   "en": "Take cash and give change",
+   "vi": "Nhận tiền mặt và thối tiền"
+  }
+ },
+ "missions": [
+  {
+   "id": "cash",
+   "en": "This week, pay with cash or give change and say the amount out loud in English. Tap Done when you did it.",
+   "vi": "Tuần này, hãy trả bằng tiền mặt hoặc thối tiền và nói số tiền thành tiếng bằng tiếng Anh. Làm xong thì chạm Xong."
+  }
+ ],
  "hero": {
   "character": "omar",
   "scene": "cafe",

@@ -12,6 +12,21 @@
   "en": "I can greet regulars by name, chat about the weather and say “See you tomorrow!”",
   "vi": "Tôi có thể chào khách quen bằng tên, nói chuyện thời tiết và nói “Hẹn gặp lại ngày mai!”"
  },
+ "taskOutcome": {
+  "en": "You learned a regular's name and greeted him by name the next day.",
+  "vi": "Bạn đã nhớ tên một khách quen và chào anh ấy bằng tên vào hôm sau.",
+  "can": {
+   "en": "Greet a regular by name and chat",
+   "vi": "Chào khách quen bằng tên và trò chuyện"
+  }
+ },
+ "missions": [
+  {
+   "id": "name",
+   "en": "This week, ask one regular or a neighbour their name and say “See you tomorrow!” Tap Done when you did it.",
+   "vi": "Tuần này, hãy hỏi tên một khách quen hoặc một người hàng xóm và nói “See you tomorrow!” Làm xong thì chạm Xong."
+  }
+ ],
  "hero": {
   "character": "gord",
   "scene": "cafe",
