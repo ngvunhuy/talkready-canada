@@ -5,6 +5,7 @@ import { packProgress } from "../engine/lesson-engine.js";
 import { esc, bi, button, phraseCard, listenRow } from "./dom.js";
 import { avatar, guideId } from "./characters.js";
 import { packHero } from "./hero.js";
+import { stampFor } from "./scenes.js";
 import { cfg, packVisible, isSimple } from "../admin-config.js";
 import { isLocked, packLevel, LEVELS, CAPS } from "../levels.js";
 import { isStartHere, isReviewLater } from "../learning/placement.js";
@@ -31,12 +32,17 @@ export async function renderPacks(root, go) {
         (lk ? '<span class="tiny lock-why">🔒 ' + bi(lockReason(p)) + "</span>" : "") +
         '<span class="tags">' + (p.status === "complete" ? '<span class="tag">' + bi("Full pack", "Đầy đủ") + "</span>" : '<span class="tag soft">' + bi("Starter", "Cơ bản") + "</span>") +
 
-        (pp.lessons ? '<span class="tag ok">✓ ' + pp.lessons + "×</span>" : "") +
         (isStartHere(p.id) ? '<span class="tag start">🧭 ' + bi("Start here", "Bắt đầu ở đây") + "</span>" : isReviewLater(p.id) ? '<span class="tag soft">🔁 ' + bi("Review later", "Ôn sau") + "</span>" : "") + "</span></span>" +
-        (lk ? '<span class="lock-ico" aria-label="Locked / Đã khoá">🔒</span>' : '<span class="chev" aria-hidden="true">›</span>') + "</button>";
+        (lk ? '<span class="lock-ico" aria-label="Locked / Đã khoá">🔒</span>' : pp.lessons ? stamp(p) : '<span class="chev" aria-hidden="true">›</span>') + "</button>";
     })) + "</div>" + (packs.length ? "" : emptyNote()) + "</div>";
   root.querySelectorAll(".pack-item[data-id]").forEach(b => b.onclick = () => go("#/pack/" + b.dataset.id));
   root.querySelectorAll("[data-numbers]").forEach(b => b.onclick = () => go("#/numbers"));
+}
+
+// Finished at least once: the card gets a "Served" stamp (scene-dependent wording) instead of the chevron.
+function stamp(p) {
+  const t = stampFor(p);
+  return '<span class="stamp" data-stamp="served" aria-label="' + esc(t.en + " / " + t.vi) + '"><span>' + esc(t.en) + '</span><span class="vi">' + esc(t.vi) + "</span></span>";
 }
 
 export function emptyNote() {
