@@ -20,7 +20,7 @@ export default {
       '<div class="chat">' + lines.map((l, i) =>
         '<button class="bubble ' + l.speaker + '" data-i="' + i + '">' +
           '<span class="who">' + esc(pack.roles[l.speaker].en) + " · " + esc(pack.roles[l.speaker].vi) + "</span>" +
-          '<span class="line"' + (audioOnly ? " hidden" : "") + ">" + esc(l.en) + "</span>" + (audioOnly ? '<span class="line hidden-en" aria-hidden="true">🔊 · · ·</span>' : "") + "<span class="vi">' + esc(l.vi) + "</span></button>").join("") + "</div>" +
+          '<span class="line"' + (audioOnly ? " hidden" : "") + ">" + esc(l.en) + "</span>" + (audioOnly ? '<span class="line hidden-en" aria-hidden="true">🔊 · · ·</span>' : "") + '<span class="vi">' + esc(l.vi) + "</span></button>").join("") + "</div>" +
       (audioOnly ? '<div class="card" id="dlg-check"><p>' + bi("Did you catch it?", "Bạn nghe kịp không?") + "</p>" +
         '<div class="play-row">' + button({ en: "Yes", vi: "Có", kind: "secondary", id: "dlg-yes" }) + button({ en: "Not yet", vi: "Chưa", kind: "secondary", id: "dlg-notyet" }) + "</div></div>" : "") +
       button({ en: "Next", vi: "Tiếp theo", kind: "primary sticky", id: "dlg-next" });
