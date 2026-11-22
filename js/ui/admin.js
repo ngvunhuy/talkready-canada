@@ -215,8 +215,10 @@ async function renderConfig(root, go, pid) {
       h("Audio only", "Chỉ nghe") +
       '<label class="toggle"><input type="checkbox" id="ad-audio-only" data-pflag="audio_only"' + (cfg("audio_only", prof.id) ? " checked" : "") + "><span>" +
         "Audio only / Chỉ nghe</span></label>" +
-      note("Listening steps hide the written English until " + prof.name + " answers. The Vietnamese line stays. " + prof.name + " never sees this switch.",
-        "Bước nghe ẩn chữ tiếng Anh cho tới khi " + prof.name + " trả lời. Dòng tiếng Việt vẫn hiện. " + prof.name + " không thấy công tắc này.") +
+      note("The listening steps (the conversation and listen-and-pick) hide the written English until " + prof.name + " answers. The Vietnamese line stays. " +
+        "The Learn key phrases step (listen and repeat) keeps its English on purpose, so " + prof.name + " can read the line to repeat it. " + prof.name + " never sees this switch.",
+        "Các bước nghe hiểu (hội thoại và nghe rồi chọn) ẩn chữ tiếng Anh cho tới khi " + prof.name + " trả lời. Dòng tiếng Việt vẫn hiện. " +
+        "Bước Học cụm từ chính (nghe và nói lại) cố ý giữ chữ tiếng Anh để " + prof.name + " đọc và nói theo. " + prof.name + " không thấy công tắc này.") +
       h("Daily goal", "Mục tiêu mỗi ngày") +
       seg("goal_min", KEYS.goal_min.values.map(m => [m, m + " min", m + " phút"]), cfg("goal_min", prof.id)) +
       h("Role-play level limit", "Giới hạn cấp độ đóng vai") +
