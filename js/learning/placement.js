@@ -39,7 +39,7 @@ export function recommend(c, results, canOpen = () => true) {
 export function applyPlacement(c, packId, packsById) {
   const band = bandPacks(c);
   const idx = band.indexOf(packId);
-  const earlier = idx > 0 ? band.slice(0, idx) : [];
+  const earlier = idx > 0 ? band.slice(0, idx) : idx < 0 && packId === c.allClear ? band.slice() : [];
   earlier.forEach((id, i) => {
     const p = packsById[id];
     if (p) p.chunkPhrases.forEach(ph => ph.id && srs.add(id, ph.id, { later: true, due: addDays(today(), (c.reviewLaterFrom || 2) + i) }));
