@@ -58,3 +58,11 @@ export function startIndex(packs) {
   const i = p ? packs.findIndex(x => x.id === p.recommended) : -1;
   return i < 0 ? 0 : i;
 }
+
+// Me "Suggested start": the first scenario from the saved suggestion onward with no finished lesson yet,
+// so it moves on after each completion. Reads progress only; the saved suggestion never changes.
+export function suggestedStart(packs) {
+  if (!placement()) return null;
+  const todo = p => !((state.packs[p.id] || {}).lessons > 0);
+  return packs.slice(startIndex(packs)).find(todo) || packs.find(todo) || null;
+}
