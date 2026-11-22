@@ -2,7 +2,8 @@
 import * as srs from "../srs.js";
 import { loadAllPacks, loadPack, resolve } from "../content-loader.js";
 import { packProgress } from "../engine/lesson-engine.js";
-import { esc, bi, button, phraseCard, listenRow } from "./dom.js";
+import { esc, bi, biVi, button, phraseCard, listenRow } from "./dom.js";
+import { state } from "../storage.js";
 import { avatar, guideId } from "./characters.js";
 import { packHero } from "./hero.js";
 import { stampFor } from "./scenes.js";
@@ -10,6 +11,7 @@ import { cfg, packVisible, isSimple } from "../admin-config.js";
 import { isLocked, packLevel, LEVELS, CAPS } from "../levels.js";
 import { isStartHere, isReviewLater } from "../learning/placement.js";
 import { loadNumbers, withNumbersEntry } from "../learning/numbers-ui.js";
+import { numbersData } from "../learning/numbers.js";
 import { missionCardHTML, wireMissions } from "../learning/real-world.js";
 
 export const lockedForMe = p => isLocked(p, cfg("roleplay_cap"));
@@ -24,6 +26,7 @@ export function lockReason(p) {
 export async function renderPacks(root, go) {
   const packs = (await loadAllPacks()).filter(p => packVisible(p.id));
   await loadNumbers().catch(e => console.warn(e));
+  if (isSimple()) return renderSimplePacks(root, go, packs);
   root.innerHTML = '<div class="screen"><h1>' + bi("Situations", "Tình huống") + "</h1>" +
     '<div class="pack-list">' + withNumbersEntry(packs, packs.map(p => {
       const pp = packProgress(p.id);
@@ -36,6 +39,24 @@ export async function renderPacks(root, go) {
         (isStartHere(p.id) ? '<span class="tag start">🧭 ' + bi("Start here", "Bắt đầu ở đây") + "</span>" : isReviewLater(p.id) ? '<span class="tag soft">🔁 ' + bi("Review later", "Ôn sau") + "</span>" : "") + "</span></span>" +
         (lk ? '<span class="lock-ico" aria-label="Locked / Đã khoá">🔒</span>' : pp.lessons ? stamp(p) : '<span class="chev" aria-hidden="true">›</span>') + "</button>";
     })) + "</div>" + (packs.length ? "" : emptyNote()) + "</div>";
+  root.querySelectorAll(".pack-item[data-id]").forEach(b => b.onclick = () => go("#/pack/" + b.dataset.id));
+  root.querySelectorAll("[data-numbers]").forEach(b => b.onclick = () => go("#/numbers"));
+}
+
+// Simple mode: compact rows (icon, English + Vietnamese title, ✓ once a lesson is finished), no counts
+// or bars; packs above the profile's level cap are hidden here. Reads progress without writing it.
+const doneOnce = p => !!(state.packs[p.id] && state.packs[p.id].lessons > 0);
+function renderSimplePacks(root, go, all) {
+  const packs = all.filter(p => !lockedForMe(p));
+  const rows = packs.map(p => '<button class="pack-item s-pack" data-id="' + esc(p.id) + '"><span class="pack-ico" aria-hidden="true">' + esc(p.icon) + "</span>" +
+    '<span class="pack-txt"><b>' + esc(p.title.en) + '</b><span class="vi">' + esc(p.title.vi) + "</span></span>" +
+    (doneOnce(p) ? '<span class="tick" aria-label="Done / Đã xong">✓</span>' : '<span class="chev" aria-hidden="true">›</span>') + "</button>");
+  const d = numbersData(), at = d ? packs.findIndex(p => p.id === d.placeAfter) : -1;
+  if (at >= 0 && doneOnce({ id: d.unlockAfter }))
+    rows.splice(at + 1, 0, '<button class="pack-item s-pack numbers-entry" data-numbers><span class="pack-ico" aria-hidden="true">' + esc(d.icon) + "</span>" +
+      '<span class="pack-txt"><b>' + esc(d.title.en) + '</b><span class="vi">' + esc(d.title.vi) + '</span></span><span class="chev" aria-hidden="true">›</span></button>');
+  root.innerHTML = '<div class="screen simple-packs"><h1>' + biVi("Situations", "Tình huống") + "</h1>" +
+    '<div class="pack-list">' + rows.join("") + "</div>" + (packs.length ? "" : emptyNote()) + "</div>";
   root.querySelectorAll(".pack-item[data-id]").forEach(b => b.onclick = () => go("#/pack/" + b.dataset.id));
   root.querySelectorAll("[data-numbers]").forEach(b => b.onclick = () => go("#/numbers"));
 }
@@ -53,30 +74,41 @@ export function emptyNote() {
 
 export async function renderPack(root, go, id) {
   const p = await loadPack(id);
-  const pp = packProgress(p.id);
   const lk = lockedForMe(p);
-  root.innerHTML = '<div class="screen">' +
-    (packHero(p) || '<div class="pack-hero"><span class="pack-ico big" aria-hidden="true">' + esc(p.icon) + "</span><h1>" + bi(p.title) + "</h1></div>") +
-    '<div class="card cando"><div class="label">' + bi("Can-do goal", "Mục tiêu") + "</div>" +
-      '<div class="en">' + esc(p.canDo.en) + '</div><div class="vi">' + esc(p.canDo.vi) + "</div></div>" +
-    (lk ? '<div class="card lock-card" id="pk-lock"><div class="label">🔒 ' + bi("Locked", "Đã khoá") + '</div><p class="why">' + bi(lockReason(p)) + "</p></div>"
+  if (isSimple()) return renderSimplePack(root, go, p, lk);
+  const pp = packProgress(p.id);
+  root.innerHTML = '<div class="screen">' + packTop(p) +
+    (lk ? lockCard(p)
       : button({ en: pp.lessons ? "Start lesson again" : "Start lesson", vi: "Bắt đầu học (≈10 phút)", icon: "▶", kind: "primary", id: "pk-start" })) +
     '<h3 class="section-h">' + bi("Role-plays", "Đóng vai") + "</h3>" +
-    '<div class="pack-list">' + p.roleplays.map(r =>
-      '<button class="pack-item small' + (lk ? " locked" : "") + '" data-rp="' + esc(r.id) + '"' + (lk ? " disabled" : "") + '><span class="pack-ico" aria-hidden="true">' + esc(r.icon || "🎭") + "</span>" +
-      '<span class="pack-txt"><b>' + esc(r.title.en) + '</b><span class="vi">' + esc(r.title.vi) + "</span></span>" +
-      (lk ? '<span class="lock-ico" aria-label="Locked / Đã khoá">🔒</span>' : pp.roleplays.includes(r.id) ? '<span class="tick">✓' + (pp.rp && pp.rp[r.id] && pp.rp[r.id].times > 1 ? " ×" + pp.rp[r.id].times : "") + "</span>" : '<span class="chev">›</span>') + "</button>").join("") + "</div>" +
+    rpList(p, pp, lk) +
     ((p.missions || []).length ? '<div class="pack-missions" id="pk-missions">' + p.missions.map(m => missionCardHTML(p, m)).join("") + "</div>" : "") +
     '<h3 class="section-h">' + bi("Tools", "Công cụ") + "</h3>" +
     '<div class="row2">' +
       button({ en: "Phrasebook", vi: p.phrases.length + " cụm từ", icon: "📖", kind: "secondary", id: "pk-phrases" }) +
       button({ en: "SOS card", vi: "Thẻ cứu nguy", icon: "🆘", kind: "secondary", id: "pk-sos" }) + "</div>" +
     button({ en: "When you don't understand", vi: "Khi bạn không hiểu", icon: "❓", kind: "secondary", id: "pk-repair" }) +
-    (p.notes.length ? '<h3 class="section-h">🍁 ' + bi("Canada tips", "Lưu ý ở Canada") + "</h3>" +
-      p.notes.map(n => '<div class="card note"><div class="en">' + esc(n.en) + '</div><div class="vi">' + esc(n.vi) + "</div>" + listenRow(n.en, "you", { slow: false }) + "</div>").join("") : "") +
+    (p.notes.length ? '<h3 class="section-h">🍁 ' + bi("Canada tips", "Lưu ý ở Canada") + "</h3>" + notesHTML(p) : "") +
     "</div>";
+  wirePack(root, go, p);
+}
+
+const packHeroHTML = p => packHero(p) || '<div class="pack-hero"><span class="pack-ico big" aria-hidden="true">' + esc(p.icon) + "</span><h1>" + bi(p.title) + "</h1></div>";
+const packTop = p => packHeroHTML(p) + canDoCard(p);
+const canDoCard = p => '<div class="card cando"><div class="label">' + bi("Can-do goal", "Mục tiêu") + "</div>" +
+    '<div class="en">' + esc(p.canDo.en) + '</div><div class="vi">' + esc(p.canDo.vi) + "</div></div>";
+const lockCard = p => '<div class="card lock-card" id="pk-lock"><div class="label">🔒 ' + bi("Locked", "Đã khoá") + '</div><p class="why">' + bi(lockReason(p)) + "</p></div>";
+const notesHTML = p => p.notes.map(n => '<div class="card note"><div class="en">' + esc(n.en) + '</div><div class="vi">' + esc(n.vi) + "</div>" + listenRow(n.en, "you", { slow: false }) + "</div>").join("");
+const rpList = (p, pp, lk) => '<div class="pack-list">' + p.roleplays.map(r =>
+      '<button class="pack-item small' + (lk ? " locked" : "") + '" data-rp="' + esc(r.id) + '"' + (lk ? " disabled" : "") + '><span class="pack-ico" aria-hidden="true">' + esc(r.icon || "🎭") + "</span>" +
+      '<span class="pack-txt"><b>' + esc(r.title.en) + '</b><span class="vi">' + esc(r.title.vi) + "</span></span>" +
+      (lk ? '<span class="lock-ico" aria-label="Locked / Đã khoá">🔒</span>' : pp.roleplays.includes(r.id) ? '<span class="tick">✓' + (pp.rp && pp.rp[r.id] && pp.rp[r.id].times > 1 ? " ×" + pp.rp[r.id].times : "") + "</span>" : '<span class="chev">›</span>') + "</button>").join("") + "</div>";
+
+function wirePack(root, go, p) {
   const start = root.querySelector("#pk-start");
   if (start) start.onclick = () => go("#/lesson/" + p.id);
+  const rp = root.querySelector("#pk-rp");
+  if (rp) rp.onclick = () => go("#/roleplay/" + p.id + "/" + rp.dataset.next);
   root.querySelector("#pk-phrases").onclick = () => go("#/phrases/" + p.id);
   root.querySelector("#pk-sos").onclick = () => go("#/sos/" + p.id);
   root.querySelector("#pk-repair").onclick = () => go("#/repair/" + p.id);
@@ -84,17 +116,38 @@ export async function renderPack(root, go, id) {
   wireMissions(root, p);
 }
 
+// Simple mode pack page: three large buttons (Start / Role-play / SOS) right under the hero; the phrasebook,
+// repair card, role-play list, missions and Canada tips sit in collapsed sections at the bottom. Reads progress only.
+function renderSimplePack(root, go, p, lk) {
+  const pp = state.packs[p.id] || { lessons: 0, roleplays: [] };
+  const next = p.roleplays.find(r => !pp.roleplays.includes(r.id)) || p.roleplays[pp.lessons % p.roleplays.length];
+  const big = (en, vi, icon, kind, id, attrs = "") => button({ en, vi, icon, kind: kind + " big", id, attrs, viFirst: true });
+  root.innerHTML = '<div class="screen simple-pack">' + packHeroHTML(p) +
+    (lk ? lockCard(p) : big("Start lesson", "Bắt đầu học", "▶", "primary", "pk-start") +
+      (next ? big("Role-play", "Đóng vai", "🎭", "secondary", "pk-rp", 'data-next="' + esc(next.id) + '"') : "")) +
+    big("SOS card", "Thẻ cứu nguy", "🆘", "sos", "pk-sos") + canDoCard(p) +
+    '<details class="s-more" id="pk-tools"><summary>🧰 ' + biVi("More: role-plays & tools", "Thêm: đóng vai & công cụ") + "</summary>" +
+      button({ en: "Phrasebook", vi: p.phrases.length + " cụm từ", icon: "📖", kind: "secondary", id: "pk-phrases", viFirst: true }) +
+      button({ en: "When you don't understand", vi: "Khi bạn không hiểu", icon: "❓", kind: "secondary", id: "pk-repair", viFirst: true }) +
+      rpList(p, pp, lk) +
+      ((p.missions || []).length ? '<div class="pack-missions" id="pk-missions">' + p.missions.map(m => missionCardHTML(p, m)).join("") + "</div>" : "") + "</details>" +
+    (p.notes.length ? '<details class="s-more" id="pk-tips"><summary>🍁 ' + biVi("Canada tips", "Lưu ý ở Canada") + "</summary>" + notesHTML(p) + "</details>" : "") +
+    "</div>";
+  wirePack(root, go, p);
+}
+
 export async function renderPhrasebook(root, go, id) {
   const p = await loadPack(id);
   const groups = p.sections.length
     ? p.sections.map(s => ({ s, items: p.phrases.filter(ph => ph.section === s.id) }))
     : [{ s: null, items: p.phrases }];
+  const add = !isSimple(); // Simple mode phrasebook is read-and-listen only (no + button)
   root.innerHTML = '<div class="screen"><h1>' + bi(p.title.en + " · Phrasebook", "Sổ cụm từ") + "</h1>" +
-    '<p class="muted">' + bi("Tap + to add a phrase to your review.", "Chạm + để thêm vào phần ôn tập.") + "</p>" +
+    (add ? '<p class="muted">' + bi("Tap + to add a phrase to your review.", "Chạm + để thêm vào phần ôn tập.") + "</p>" : "") +
     groups.map(g => (g.s ? '<h3 class="section-h">' + bi(g.s) + "</h3>" : "") +
-      g.items.map(ph => '<div class="pb-item">' + phraseCard(ph) +
+      g.items.map(ph => '<div class="pb-item">' + phraseCard(ph) + (!add ? "" :
         '<button class="add-srs' + (srs.has(p.id, ph.id) ? " on" : "") + '" data-id="' + esc(ph.id) + '" aria-label="Add to review / Thêm vào ôn tập">' +
-        (srs.has(p.id, ph.id) ? "✓" : "+") + "</button></div>").join("")).join("") + "</div>";
+        (srs.has(p.id, ph.id) ? "✓" : "+") + "</button>") + "</div>").join("")).join("") + "</div>";
   root.querySelectorAll(".add-srs").forEach(b => b.onclick = () => {
     if (srs.has(p.id, b.dataset.id)) { if (isSimple()) return; srs.remove(p.id, b.dataset.id); } // Simple mode never removes review cards
     else srs.add(p.id, b.dataset.id);
