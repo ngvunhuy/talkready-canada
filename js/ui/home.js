@@ -41,6 +41,9 @@ export function packPercent(p) {
   return { rp, total: p.roleplays.length, lessons: pp.lessons, frac: rp / p.roleplays.length };
 }
 
+const FLAME = '<span class="flame" aria-hidden="true"><svg viewBox="0 0 28 32"><path class="fl-o" d="M14 1 C16 8 25 12 25 21 A11 11 0 0 1 3 21 C3 15 7 12 8 7 C10 10 11 12 12 12 C12 8 12 5 14 1 Z" fill="#e8562a"/>' +
+  '<path class="fl-i" d="M14 14 C15 18 20 20 20 24 A6 6 0 0 1 8 24 C8 21 10 20 11 17 C12 19 13 19 13.5 19 C13.5 17 13 16 14 14 Z" fill="#f8c33c"/></svg></span>';
+
 export async function renderHome(root, go) {
   const packs = (await loadAllPacks()).filter(p => packVisible(p.id));
   const open = packs.filter(p => !lockedForMe(p));
@@ -63,7 +66,7 @@ export async function renderHome(root, go) {
           '<div class="ring-label">' + (rec.goalMet ? "✓" : "<b>" + mins + "</b>/" + goal) + '<span class="vi">' + (rec.goalMet ? "Xong!" : "phút") + "</span></div></div>" +
         '<div class="today-text">' +
           "<h2>" + bi("Today's goal", "Mục tiêu hôm nay") + "</h2>" +
-          '<div class="streak">🔥 <b>' + state.streak.count + "</b> " + bi("day streak", "ngày liên tiếp") + "</div>" +
+          '<div class="streak' + (state.streak.count ? "" : " cold") + '">' + FLAME + ' <b>' + state.streak.count + "</b> " + bi("day streak", "ngày liên tiếp") + "</div>" +
           '<div class="freeze">❄️ ' + state.streak.freezes + " " + bi("freeze days", "ngày được nghỉ") + "</div>" +
         "</div>" + weekStrip() +
       "</section>" +
