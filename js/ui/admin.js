@@ -156,6 +156,7 @@ const toggle = (key, on, en, vi) => '<label class="toggle"><input type="checkbox
 const h = (en, vi) => '<h3 class="section-h">' + bi(en, vi) + "</h3>";
 const note = (en, vi) => '<p class="tiny muted">' + bi(en, vi) + "</p>";
 const CAP_OPTS = Object.entries(CAPS).map(([k, c]) => [k, c.en, c.vi]);
+const FONT_OPTS = [["standard", "Standard", "Tiêu chuẩn"], ["large", "Large", "Lớn"]];
 const VI_OPTS = [["full", "Full VI", "Đầy đủ"], ["reduced", "Reduced VI", "Giảm bớt"], ["minimal", "Minimal VI", "Tối thiểu"]];
 const VI_NOTE = ["Full: all Vietnamese shown. Reduced: translations under English lines start hidden (tap a card to show). Minimal: also hides Vietnamese under headings and buttons. Vietnamese prompts and warnings always stay.",
   "Đầy đủ: hiện toàn bộ tiếng Việt. Giảm bớt: bản dịch dưới câu tiếng Anh bị ẩn lúc đầu (chạm thẻ để xem). Tối thiểu: ẩn thêm tiếng Việt dưới tiêu đề và nút. Câu đề bài và cảnh báo tiếng Việt luôn hiện."];
@@ -192,20 +193,29 @@ async function renderConfig(root, go, pid) {
       h("Voice speed (default)", "Tốc độ giọng đọc (mặc định)") +
       seg("tts_rate_default", [[0.75, "0.75× slower", "0.75× chậm hơn"], [1, "1× normal", "1× bình thường"]], cfg("tts_rate_default")) +
       h("Text size", "Cỡ chữ") +
-      seg("ui_font_size", [["standard", "Standard", "Tiêu chuẩn"], ["large", "Large", "Lớn"]], cfg("ui_font_size")) +
+      seg("ui_font_size", FONT_OPTS, config.getGlobal("ui_font_size")) +
       h("App language", "Ngôn ngữ ứng dụng") +
       seg("ui_language", [["en", "EN first", "Tiếng Anh trước"], ["vi", "VI first", "Tiếng Việt trước"]], cfg("ui_language"));
   } else {
     const ovr = k => config.getOverride(prof.id, k);
     const capDef = optLabel(CAP_OPTS, config.getGlobal("roleplay_cap")), viDef = optLabel(VI_OPTS, config.getGlobal("vi_support"));
+    const fontDef = optLabel(FONT_OPTS, config.getGlobal("ui_font_size"));
     body = note("Only for " + prof.name + ". \"Same as phone\" follows the settings for all profiles.",
         "Chỉ cho " + prof.name + ". \"Như cả điện thoại\" theo cài đặt chung.") +
+      h("Simple mode", "Chế độ đơn giản") +
+      '<label class="toggle"><input type="checkbox" id="ad-simple" data-pflag="simple_mode"' + (config.isSimple(prof.id) ? " checked" : "") + "><span>" +
+        "Chế độ đơn giản / Simple mode</span></label>" +
+      note("3 tabs (Review opens from Today), Vietnamese-first tab labels, large text, no welcome page. Only changes what " + prof.name + " sees: lessons, progress and review cards stay exactly the same.",
+        "3 thẻ (Ôn tập mở từ Hôm nay), nhãn tiếng Việt trước, chữ lớn, bỏ trang giới thiệu. Chỉ đổi giao diện " + prof.name + " nhìn thấy: bài học, tiến độ và thẻ ôn tập giữ nguyên.") +
       h("Daily goal", "Mục tiêu mỗi ngày") +
       seg("goal_min", KEYS.goal_min.values.map(m => [m, m + " min", m + " phút"]), cfg("goal_min", prof.id)) +
       h("Role-play level limit", "Giới hạn cấp độ đóng vai") +
       seg("roleplay_cap", [["", "Same as phone (" + capDef.en + ")", "Như cả điện thoại (" + capDef.vi + ")"]].concat(CAP_OPTS), ovr("roleplay_cap") || "") +
       h("Vietnamese support", "Hỗ trợ tiếng Việt") +
       seg("vi_support", [["", "Same as phone (" + viDef.en + ")", "Như cả điện thoại (" + viDef.vi + ")"]].concat(VI_OPTS), ovr("vi_support") || "") + note(...VI_NOTE) +
+      h("Text size", "Cỡ chữ") +
+      seg("ui_font_size", [config.isSimple(prof.id) ? ["", "Simple mode default (Large)", "Mặc định chế độ đơn giản (Lớn)"]
+        : ["", "Same as phone (" + fontDef.en + ")", "Như cả điện thoại (" + fontDef.vi + ")"]].concat(FONT_OPTS), ovr("ui_font_size") || "") +
       h("Situations on Home for " + prof.name, "Tình huống ở Trang chính cho " + prof.name) +
       '<div class="pack-ovr">' + packs.map(p => {
         const dev = config.getGlobal("packs_hidden").includes(p.id) ? ["hidden", "đang ẩn"] : ["shown", "đang hiện"];
@@ -227,6 +237,7 @@ async function renderConfig(root, go, pid) {
     rerender();
   });
   root.querySelectorAll("[data-flag]").forEach(i => i.onchange = () => config.setGlobal(i.dataset.flag, i.checked));
+  root.querySelectorAll("[data-pflag]").forEach(i => i.onchange = () => { config.setProfile(prof.id, i.dataset.pflag, i.checked || undefined); rerender(); });
   root.querySelectorAll("input[data-pack]").forEach(i => i.onchange = () => config.setPackHidden(i.dataset.pack, !i.checked));
   root.querySelectorAll("[data-ovr] .seg-opt").forEach(b => b.onclick = () => {
     config.setPackOverride(prof.id, b.parentElement.dataset.ovr, b.dataset.v || undefined);
