@@ -53,12 +53,13 @@ export default {
       const you = tr.youPhrases;
       // Communication mistake: this turn needed a hint or SOS, or the goal line was not said. One per turn.
       const miss = ev => {
-        if (res.miss) return;
+        if (res.miss) return showMiss(shortCard(Object.assign({}, res.miss, "got" in ev ? { got: ev.got || "", via: ev.typed ? "typed" : ev.got ? "heard" : null } : {})));
         res.miss = noteEvent({ kind: "roleplay", packId: pack.id, scenarioId: rp.id, phraseId: you[0].id, expected: you.map(p => p.en).join(" "),
           meaning: you.map(p => p.vi).join(" "), got: ev.got || "", typed: ev.typed, hint: ev.hint, sos: ev.sos, pass: ev.pass, self: ev.self,
           meta: { rp: rp.id, turn: t, other: { en: tr.other.en, vi: tr.other.vi || "" }, character: who } });
-        if (res.miss) body.querySelector("#rp-explain").innerHTML = shortCard(res.miss);
+        showMiss();
       };
+      const showMiss = (html = res.miss ? shortCard(res.miss) : "") => { body.querySelector("#rp-explain").innerHTML = html; };
       const scene = body.querySelector(".scene");
       const hb = body.querySelector("#rp-hint-btn");
       if (hb) hb.onclick = () => { res.hint = true; hb.outerHTML = '<div class="card hint">💡 ' + esc(hint) + "</div>"; miss({ hint: true }); };
@@ -77,6 +78,7 @@ export default {
       };
       widget = mountSpeakCheck(body.querySelector("#rp-box"), {
         phrases: tr.youPhrases,
+        onStart: () => showMiss(""),
         onAttempt: r => {
           res.attempts++;
           if (res.attempts === 1) res.firstPass = !!r.pass && !r.self;
