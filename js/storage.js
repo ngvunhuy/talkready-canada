@@ -1,5 +1,12 @@
-// All learner data lives in this one localStorage entry. Nothing is ever sent anywhere.
-const KEY = "talkready.v1";
+// Local profiles and their progress. Everything lives in one localStorage entry (talkready.v2),
+// so every write — including a backup import — is a single atomic setItem. Nothing is ever sent anywhere.
+// `state` is always the ACTIVE profile's data; engine modules read and write it as before.
+const V1 = "talkready.v1";
+const KEY = "talkready.v2";
+const SESSION = "talkready.session"; // active profile for this app session (PIN already entered)
+export const SCHEMA = 2;
+export const MAX_PROFILES = 6;
+export const BACKUP_APP = "talkready-canada";
 
 function defaults() {
   return {
@@ -27,18 +34,73 @@ function merge(base, saved) {
   return base;
 }
 
-function load() {
-  try { return merge(defaults(), JSON.parse(localStorage.getItem(KEY))); }
-  catch (e) { return defaults(); }
+const clone = o => JSON.parse(JSON.stringify(o));
+const parse = s => { try { return JSON.parse(s); } catch (e) { return null; } };
+const emptyDb = () => ({ schema: SCHEMA, migrated: true, lastId: null, profiles: [], data: {} });
+const now = () => new Date().toISOString();
+
+function uuid() {
+  if (crypto.randomUUID) return crypto.randomUUID();
+  const b = crypto.getRandomValues(new Uint8Array(16));
+  b[6] = (b[6] & 15) | 64; b[8] = (b[8] & 63) | 128;
+  const h = [...b].map(x => x.toString(16).padStart(2, "0")).join("");
+  return h.slice(0, 8) + "-" + h.slice(8, 12) + "-" + h.slice(12, 16) + "-" + h.slice(16, 20) + "-" + h.slice(20);
 }
 
-export const state = load();
+function readDb() {
+  const d = parse(localStorage.getItem(KEY));
+  return d && d.schema === SCHEMA && Array.isArray(d.profiles) && d.data && typeof d.data === "object" ? d : null;
+}
 
+function writeDb(d) { localStorage.setItem(KEY, JSON.stringify(d)); } // throws if storage is full
+
+const hasProgress = s => !!s && typeof s === "object" &&
+  !!(s.onboarded || Object.keys(s.days || {}).length || Object.keys(s.srs || {}).length || Object.keys(s.packs || {}).length);
+
+// ---- startup: load v2, or hold v1 data until the learner answers the migration prompt ----
+let db = readDb();
+let pendingV1 = null;
+if (db) {
+  if (localStorage.getItem(V1) !== null) localStorage.removeItem(V1); // left over from an interrupted migration
+} else {
+  const v1 = parse(localStorage.getItem(V1));
+  if (hasProgress(v1)) {
+    pendingV1 = merge(defaults(), v1);
+    db = emptyDb();
+    db.migrated = false; // nothing is written until migration completes
+  } else {
+    db = emptyDb();
+    try { writeDb(db); localStorage.removeItem(V1); } catch (e) { /* private mode */ }
+  }
+}
+
+let active = null; // { id, guest }
+export const state = defaults();
+
+function replaceState(next) {
+  for (const k of Object.keys(state)) delete state[k];
+  Object.assign(state, next);
+}
+
+// ---- profile queries ----
+export const profiles = () => db.profiles.slice();
+export const getProfile = id => db.profiles.find(p => p.id === id) || null;
+export const activeProfile = () => (active && !active.guest ? getProfile(active.id) : null);
+export const isGuest = () => !!(active && active.guest);
+export const hasActive = () => !!active;
+export const needsMigration = () => !!pendingV1;
+export const lastUsedId = () => db.lastId;
+export function migrationPreview() { return pendingV1 ? clone(pendingV1) : null; }
+export function profileState(id) { return active && active.id === id ? state : db.data[id] || null; }
+
+// ---- saving ----
 let timer = null;
 export function save() {
   clearTimeout(timer);
   timer = null;
-  try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* storage full or private mode */ }
+  if (!active || active.guest) return; // guest progress is never stored
+  db.data[active.id] = state;
+  try { writeDb(db); } catch (e) { /* storage full or private mode */ }
 }
 
 // Batch frequent writes (e.g. the practice timer).
@@ -46,14 +108,150 @@ export function saveSoon() {
   if (!timer) timer = setTimeout(save, 5000);
 }
 
+// Clears the active profile's progress (keeps its settings).
 export function resetAll() {
   const fresh = defaults();
   fresh.onboarded = true;
   fresh.settings = state.settings;
-  for (const k of Object.keys(state)) delete state[k];
-  Object.assign(state, fresh);
+  replaceState(fresh);
   save();
 }
+
+// ---- switching ----
+function leave() {
+  save();
+  if (active && !active.guest) db.data[active.id] = clone(state);
+  active = null;
+  replaceState(defaults());
+  try { sessionStorage.removeItem(SESSION); } catch (e) { /* ignore */ }
+}
+
+export function activate(id) {
+  const p = getProfile(id);
+  if (!p) return false;
+  if (active && active.id === id) return true;
+  leave();
+  replaceState(merge(defaults(), clone(db.data[id] || {})));
+  active = { id, guest: false };
+  p.lastUsed = now();
+  db.lastId = id;
+  try { sessionStorage.setItem(SESSION, id); } catch (e) { /* ignore */ }
+  save();
+  return true;
+}
+
+export function startGuest() {
+  leave();
+  active = { id: "guest", guest: true };
+}
+
+export function signOut() { leave(); }
+
+// With exactly one profile and no PIN, continue straight into it.
+export function autoStart() {
+  if (active || pendingV1) return;
+  let sid = null;
+  try { sid = sessionStorage.getItem(SESSION); } catch (e) { /* ignore */ }
+  if (sid && getProfile(sid)) { activate(sid); return; }
+  if (db.profiles.length === 1 && !db.profiles[0].pin) activate(db.profiles[0].id);
+}
+
+// ---- profile management ----
+const cleanName = n => String(n || "").trim().slice(0, 24);
+
+export function createProfile({ name, avatar }) {
+  if (db.profiles.length >= MAX_PROFILES) throw new Error("max profiles");
+  const n = cleanName(name);
+  if (!n) throw new Error("name required");
+  const id = uuid();
+  const t = now();
+  db.profiles.push({ id, name: n, avatar, pin: null, created: t, lastUsed: t });
+  db.data[id] = defaults();
+  writeDb(db);
+  return id;
+}
+
+export function updateProfile(id, patch) {
+  const p = getProfile(id);
+  if (!p) return;
+  if ("name" in patch && cleanName(patch.name)) p.name = cleanName(patch.name);
+  if ("avatar" in patch) p.avatar = patch.avatar;
+  if ("pin" in patch) p.pin = /^\d{4}$/.test(patch.pin || "") ? patch.pin : null;
+  save();
+  if (!active || active.guest) writeDb(db);
+}
+
+export const checkPin = (id, pin) => { const p = getProfile(id); return !!p && (!p.pin || p.pin === pin); };
+
+export function deleteProfile(id) {
+  if (active && active.id === id) { clearTimeout(timer); timer = null; active = null; replaceState(defaults()); try { sessionStorage.removeItem(SESSION); } catch (e) { /* ignore */ } }
+  db.profiles = db.profiles.filter(p => p.id !== id);
+  delete db.data[id];
+  if (db.lastId === id) db.lastId = null;
+  save();
+  writeDb(db);
+}
+
+// ---- migration v1 -> v2 (runs once; the completion flag and the data are written together) ----
+export function completeMigration({ name, avatar }) {
+  if (!pendingV1) return null;
+  const n = cleanName(name);
+  if (!n) throw new Error("name required");
+  const id = uuid();
+  const t = now();
+  const next = { schema: SCHEMA, migrated: true, migratedAt: t, lastId: id,
+    profiles: [{ id, name: n, avatar, pin: null, created: t, lastUsed: t }], data: { [id]: pendingV1 } };
+  writeDb(next); // if this throws, v1 is untouched and the prompt shows again
+  db = next;
+  pendingV1 = null;
+  localStorage.removeItem(V1);
+  activate(id);
+  return id;
+}
+
+// ---- backup ----
+export function exportBackup() {
+  save();
+  return {
+    app: BACKUP_APP, schemaVersion: SCHEMA, exportedAt: now(),
+    profiles: db.profiles.map(p => ({ ...p, state: profileState(p.id) || defaults() })),
+  };
+}
+
+// Returns { ok: true, backup } or { ok: false, error: { en, vi } }.
+export function parseBackup(text) {
+  const bad = (en, vi) => ({ ok: false, error: { en, vi } });
+  const b = parse(text);
+  if (!b || typeof b !== "object") return bad("This file is not a TalkReady backup.", "Tệp này không phải bản sao lưu TalkReady.");
+  if (b.app !== BACKUP_APP) return bad("This file is not a TalkReady backup.", "Tệp này không phải bản sao lưu TalkReady.");
+  if (b.schemaVersion !== SCHEMA) return bad("This backup version (" + b.schemaVersion + ") is not supported by this app.", "Phiên bản sao lưu (" + b.schemaVersion + ") không được hỗ trợ.");
+  const ps = b.profiles;
+  const ids = new Set();
+  if (!Array.isArray(ps) || ps.length > MAX_PROFILES || !ps.every(p => p && typeof p.id === "string" && p.id &&
+    !ids.has(p.id) && ids.add(p.id) && cleanName(p.name) && p.state && typeof p.state === "object")) {
+    return bad("This backup file is damaged.", "Tệp sao lưu bị hỏng.");
+  }
+  return { ok: true, backup: b };
+}
+
+// Replaces all profiles atomically. If the write fails, the current data stays untouched.
+export function importBackup(b) {
+  const next = emptyDb();
+  for (const p of b.profiles) {
+    next.profiles.push({ id: p.id, name: cleanName(p.name), avatar: p.avatar || null, pin: /^\d{4}$/.test(p.pin || "") ? p.pin : null,
+      created: p.created || now(), lastUsed: p.lastUsed || p.created || now() });
+    next.data[p.id] = merge(defaults(), clone(p.state));
+  }
+  clearTimeout(timer); timer = null;
+  writeDb(next); // throws on failure, before anything in memory changes
+  db = next;
+  active = null;
+  replaceState(defaults());
+  try { sessionStorage.removeItem(SESSION); } catch (e) { /* ignore */ }
+  localStorage.removeItem(V1);
+}
+
+autoStart();
 
 window.addEventListener("pagehide", save);
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") save(); });
