@@ -64,7 +64,7 @@ export async function renderReview(root, go) {
     if (!queue.length) return empty();
     const { k, p, pack } = queue[0];
     root.innerHTML = '<div class="screen">' +
-      '<p class="counter">' + bi(queue.length + " left", "còn " + queue.length + " thẻ") + " · " + esc(pack.icon) + " " + esc(pack.title.en) + "</p>" +
+      '<p class="counter">' + bi(queue.length + " left in this session", "còn " + queue.length + " thẻ trong lượt này") + " · " + esc(pack.icon) + " " + esc(pack.title.en) + "</p>" +
       '<p class="why-due">🕑 ' + bi(whyDue(k, state.srs[k])) + "</p>" +
       "<h2>" + bi("Say it in English", "Nói bằng tiếng Anh") + "</h2>" +
       '<div class="card prompt-vi">' + esc(p.vi) + "</div>" +
