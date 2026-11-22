@@ -20,7 +20,10 @@ export function templateId(type, kind) {
 export function template(id) { return (data && data.templates[id]) || null; }
 
 // Fills {got}, {expected} and {meaning} in one template text.
+// Without an answer, the sentence or bracket quoting {got} is left out (never "I heard: …" for nothing).
 export function fill(text, slots) {
-  return String(text || "").replace(/\{(got|expected|meaning)\}/g, (m, k) => (slots[k] ? String(slots[k]) : "…"))
+  let t = String(text || "");
+  if (!slots.got) t = t.replace(/\s*\([^()]*\{got\}[^()]*\)/g, "").replace(/[^.!?]*\{got\}[^.!?]*[.!?]\s*/g, "");
+  return t.replace(/\{(got|expected|meaning)\}/g, (m, k) => (slots[k] ? String(slots[k]) : "…"))
     .replace(/([?!.])([”"]?)\./g, "$1$2");
 }

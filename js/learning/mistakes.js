@@ -1,5 +1,6 @@
 // Error taxonomy and the per-profile mistake log. Classification is rule-based and runs only on this device.
-// Log entry: { id, date, packId, scenarioId, exerciseKind, errorType, expected, got, explanationId, phraseId, item, src }.
+// Log entry: { id, date, packId, scenarioId, exerciseKind, errorType, expected, got, via, explanationId, phraseId, item, src }.
+// via: how `got` was given — "heard" (recognition returned a transcript), "typed", or "picked" (tapped option / tiles).
 import { state, save } from "../storage.js";
 import * as srs from "../srs.js";
 import { today } from "../date.js";
@@ -20,7 +21,7 @@ export function learn() {
 }
 
 // The rules. ev.kind is the exercise kind; returns an error type, or null when it is not a mistake.
-//  pronunciation: keyword not heard in say-it / shadow (recognition only; self-check is never a mistake)
+//  pronunciation: keyword not heard in say-it / shadow (recognition transcript only; self-check and typed answers never are)
 //  vocabulary:    say-it answered by typing, with the key words missing (wrong word choice)
 //  grammar:       word-order answer in the wrong order
 //  vocabulary:    listen-and-pick wrong without replaying (picked a line with another meaning)
@@ -38,6 +39,13 @@ export function classify(ev) {
 
 export const itemKey = (packId, phraseId, type) => packId + "/" + phraseId + "#" + type;
 
+// "heard" only when speech recognition actually returned a transcript.
+export function viaOf(ev) {
+  if (ev.kind === "listenPick" || ev.kind === "wordOrder") return "picked";
+  if (ev.typed) return "typed";
+  return ev.got ? "heard" : null;
+}
+
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 
 // Classifies an exercise event and logs it. Returns the log entry (with .meaning for the card) or null.
@@ -49,7 +57,7 @@ export function noteEvent(ev) {
   const e = {
     id: uid(), date: new Date().toISOString(), packId: ev.packId, scenarioId: ev.scenarioId || ev.packId,
     exerciseKind: ev.kind, errorType: type, expected: ev.expected || "", got: ev.got || "",
-    explanationId: templateId(type, ev.kind), phraseId: ev.phraseId != null ? String(ev.phraseId) : null, src: ev.src || "lesson",
+    via: viaOf(ev), explanationId: templateId(type, ev.kind), phraseId: ev.phraseId != null ? String(ev.phraseId) : null, src: ev.src || "lesson",
   };
   if (ev.meaning) e.meaning = ev.meaning;
   e.item = e.phraseId ? itemKey(e.packId, e.phraseId, type) : null;

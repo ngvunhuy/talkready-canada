@@ -147,7 +147,7 @@ export async function renderPlacement(root, go) {
       phrases: [it.phrase],
       onAttempt: r => {
         if (r.self || r.pass || missed) return;
-        missed = noteEvent({ kind: "speechCheck", src: "placement", packId: it.pack.id, phraseId: it.phrase.id, expected: it.phrase.en, got: r.heard, meaning: it.phrase.vi, pass: false });
+        missed = noteEvent({ kind: "speechCheck", src: "placement", packId: it.pack.id, phraseId: it.phrase.id, expected: it.phrase.en, got: r.heard, meaning: it.phrase.vi, pass: false, typed: !!r.typed });
       },
       onDone: async r => {
         root.querySelector("#pl-box").innerHTML = '<p class="model">' + esc(it.phrase.en) + "</p>" + listenRow(it.phrase.en);
@@ -178,7 +178,7 @@ export async function renderPlacement(root, go) {
       if (hb) hb.onclick = () => { hinted = true; hb.outerHTML = '<div class="card hint">💡 ' + esc(tr.hint.vi) + "</div>"; log({ hint: true }); };
       widget = mountSpeakCheck(root.querySelector("#pl-box"), {
         phrases: tr.youPhrases,
-        onAttempt: r => { if (!r.self && !r.pass) log({ pass: false, got: r.heard }); },
+        onAttempt: r => { if (!r.self && !r.pass) log({ pass: false, got: r.heard, typed: !!r.typed }); },
         onDone: async r => {
           cleanup();
           const smooth = r && r.self ? await selfAsk(it) && !hinted : !!(r && r.pass) && !missed;
