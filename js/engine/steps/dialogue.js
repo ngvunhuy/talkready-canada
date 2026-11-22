@@ -11,7 +11,7 @@ export default {
     let playing = 0;
     const audioOnly = cfg("audio_only") === true; // admin-only: English hidden until the learner answers "Did you catch it?"
     body.innerHTML =
-      avatar(pack.dialogue.character, "greeting", { say: bi(pack.dialogue.title) }) +
+      avatar(pack.dialogue.character, "greeting", { say: audioOnly ? "" : bi(pack.dialogue.title) }) + // the title can be a lesson line: audio-only keeps it out of the bubble
       '<p class="muted">' + bi("Listen to the whole conversation. Tap a line to hear it again.", "Nghe cả đoạn hội thoại. Chạm vào một câu để nghe lại.") + "</p>" +
       '<div class="play-row">' +
         button({ en: "Play 1×", vi: "Phát", icon: "▶", kind: "secondary", id: "dlg-1" }) +
