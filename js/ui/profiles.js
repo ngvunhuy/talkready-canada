@@ -2,10 +2,10 @@
 // The PIN is only a convenience lock against accidental taps, never a security feature.
 import * as store from "../storage.js";
 import { reconcileStreak, toMinutes } from "../retention.js";
-import { esc, bi, button } from "./dom.js";
+import { esc, bi, biVi, button } from "./dom.js";
 import { characterSVG, getCharacter } from "./characters.js";
 import { backupControls, wireBackup } from "./backup.js";
-import { cfg } from "../admin-config.js";
+import { cfg, simplePicker } from "../admin-config.js";
 
 export const COLORS = ["#d62828", "#1f7a4d", "#2b6cb0", "#8e44ad", "#d97706", "#0f766e"];
 const CHARS = ["mai", "ben", "chloe", "raj", "dana", "priya", "leo", "nora", "omar", "lucie"];
@@ -66,6 +66,7 @@ export function enterProfile(id, go) {
 
 // ---- picker ----
 export function renderPicker(root, go) {
+  if (simplePicker()) return renderSimplePicker(root, go);
   const ps = store.profiles();
   const cur = store.activeProfile();
   const last = store.lastUsedId();
@@ -98,6 +99,33 @@ export function renderPicker(root, go) {
   const add = root.querySelector("#pk-add");
   if (add) add.onclick = () => go("#/profiles/new");
   root.querySelector("#pk-guest").onclick = () => {
+    if (!store.isGuest()) store.startGuest({ goalMin: cfg("goal_default_min") });
+    go("#/home");
+  };
+}
+
+// Simple picker: avatar + name only. No Add profile, no backup import, Guest only if admin allows it
+// (guest progress is not kept). A profile without a PIN opens straight to Home.
+function renderSimplePicker(root, go) {
+  const ps = store.profiles();
+  const cur = store.activeProfile();
+  const guest = cfg("simple_picker_guest");
+  root.innerHTML = '<div class="screen picker simple-picker">' +
+    "<h1>" + biVi("Who is learning?", "Ai đang học?") + "</h1>" +
+    '<div class="pick-grid">' +
+    ps.map(p => '<button class="pick-tile' + (cur && cur.id === p.id ? " current" : "") + '" data-id="' + esc(p.id) + '">' +
+      profileAvatar(p, "lg") + '<b class="pick-name">' + esc(p.name) + "</b></button>").join("") +
+    (guest ? '<button class="pick-tile guest' + (store.isGuest() ? " current" : "") + '" id="pk-guest"><span class="pav lg guest-ico" aria-hidden="true">👤</span><b class="pick-name">' +
+      biVi("Guest", "Khách") + "</b></button>" : "") +
+    "</div></div>";
+  root.querySelectorAll(".pick-tile[data-id]").forEach(b => b.onclick = () => {
+    const p = store.getProfile(b.dataset.id);
+    if (cur && cur.id === p.id) return go("#/home");
+    if (p.pin) return go("#/profiles/pin/" + p.id);
+    enterProfile(p.id, go);
+  });
+  const g = root.querySelector("#pk-guest");
+  if (g) g.onclick = () => {
     if (!store.isGuest()) store.startGuest({ goalMin: cfg("goal_default_min") });
     go("#/home");
   };
@@ -204,7 +232,8 @@ export function renderPinEntry(root, go, id) {
     if (store.checkPin(id, pin)) enterProfile(id, go);
     else pad.reset("That PIN does not match. Try again.", "Mã PIN không đúng. Hãy thử lại.");
   });
-  root.querySelector("#pin-forgot").onclick = () => { root.querySelector("#pin-forgot-box").hidden = false; };
+  if (simplePicker()) root.querySelector("#pin-forgot").remove(); // Simple: no PIN bypass into another profile
+  else root.querySelector("#pin-forgot").onclick = () => { root.querySelector("#pin-forgot-box").hidden = false; };
   root.querySelector("#pin-remove").onclick = () => { store.updateProfile(id, { pin: null }); enterProfile(id, go); };
   root.querySelector("#pin-back").onclick = () => go("#/profiles");
 }
