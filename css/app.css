@@ -122,6 +122,14 @@ body.in-lesson .view { padding-top: 0; }
 .chip.ok { background: var(--good-bg); color: var(--good); }
 .chip.miss { background: #eceef2; color: var(--muted); text-decoration: line-through; }
 .note-line { color: var(--try); font-weight: 600; }
+.paths { display: grid; gap: 10px; margin-top: 12px; } .paths .btn { margin: 0; }
+.btn.path { background: var(--surface); border-color: var(--ink); color: var(--ink); min-height: 64px; }
+.notice { border-left: 6px solid var(--focus); } .notice p { margin: 4px 0 0; }
+.model-line { border-left: 6px solid var(--good); } .model-line .listen-row { margin-top: 10px; }
+.type-label { display: block; font-weight: 700; margin: 6px 0; }
+.text-in { width: 100%; min-height: var(--tap); padding: 10px 16px; border: 2px solid var(--line); border-radius: 16px; font: inherit; font-size: 1.2rem; background: var(--surface); color: var(--ink); }
+.text-in:focus { border-color: var(--focus); outline: none; }
+.heard.live .heard-text { color: var(--muted); }
 
 /* SOS */
 .sos-card { background: #fff5f5; border: 3px solid var(--accent); border-radius: 24px; padding: 14px; margin: 10px 0; }
