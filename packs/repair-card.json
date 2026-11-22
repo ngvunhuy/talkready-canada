@@ -1,0 +1,24 @@
+{
+ "schemaVersion": 1,
+ "note": "Day-1 repair toolkit: shown from every lesson and role-play. Phrases may reference a pack phrase ({\"pack\", \"phrase\"}) or be inline {en, vi}.",
+ "title": { "en": "When you don't understand", "vi": "Khi bạn không hiểu" },
+ "intro": { "en": "Asking again is normal and polite. Pick one way.", "vi": "Hỏi lại là bình thường và lịch sự. Hãy chọn một cách." },
+ "strategies": [
+  { "id": "repeat", "icon": "🔁", "label": { "en": "Ask them to say it again", "vi": "Nhờ nói lại" },
+    "phrases": [{ "pack": "cafe-13-clarify", "phrase": "1" }] },
+  { "id": "slow", "icon": "🐢", "label": { "en": "Ask them to slow down", "vi": "Nhờ nói chậm" },
+    "phrases": [{ "pack": "cafe-13-clarify", "phrase": "2" }] },
+  { "id": "point", "icon": "👉", "label": { "en": "Ask them to point at the menu", "vi": "Nhờ chỉ trên thực đơn" },
+    "phrases": [{ "pack": "cafe-13-clarify", "phrase": "3" }] },
+  { "id": "write", "icon": "✍️", "label": { "en": "Ask them to write it down", "vi": "Nhờ viết ra" },
+    "phrases": [{ "pack": "cafe-13-clarify", "phrase": "9" }] },
+  { "id": "spell", "icon": "🔤", "label": { "en": "Ask them to spell the name", "vi": "Nhờ đánh vần tên" },
+    "phrases": [{ "pack": "cafe-13-clarify", "phrase": "4" }] },
+  { "id": "word", "icon": "❓", "label": { "en": "You don't know the word", "vi": "Bạn không biết từ đó" },
+    "phrases": [{ "en": "How do you say this in English?", "vi": "Cái này tiếng Anh nói thế nào?" }],
+    "tip": { "en": "Point at the thing while you ask.", "vi": "Vừa hỏi vừa chỉ vào món đồ." } },
+  { "id": "show", "icon": "🤲", "label": { "en": "Show it instead", "vi": "Chỉ cho người kia xem" },
+    "phrases": [{ "en": "Let me show you.", "vi": "Để tôi chỉ cho bạn xem." }],
+    "tip": { "en": "Use your hands, the menu, or the item itself.", "vi": "Dùng tay, thực đơn, hoặc chính món đồ đó." } }
+ ]
+}

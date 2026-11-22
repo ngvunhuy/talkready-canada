@@ -42,6 +42,24 @@ for pid in idx["packs"]:
     for r in p.get("sos", {}).get("phrases", []): need(ref_ok(pmap, r), pid, f"bad sos ref {r}")
     print(f"{pid}: {len(pmap)} phrases, {len(p.get('chunks', []))} chunks, {len(p.get('roleplays', []))} role-plays")
 
+# Repair card (packs/repair-card.json): every strategy needs en + vi; pack references must resolve.
+rc = json.loads((ROOT / "repair-card.json").read_text())
+for k in ("title", "intro"):
+    need(rc.get(k, {}).get("en") and rc[k].get("vi"), "repair-card", f"{k} needs en + vi")
+need(rc.get("strategies"), "repair-card", "no strategies")
+for s in rc.get("strategies", []):
+    sid = s.get("id")
+    need(sid and s.get("label", {}).get("en") and s["label"].get("vi"), "repair-card", f"strategy {sid} needs id + label en/vi")
+    need(s.get("phrases"), "repair-card", f"strategy {sid} has no phrases")
+    if s.get("tip"): need(s["tip"].get("en") and s["tip"].get("vi"), "repair-card", f"strategy {sid} tip needs en + vi")
+    for r in s.get("phrases", []):
+        if r.get("pack"):
+            pf = ROOT / f"{r['pack']}.json"
+            ok = r["pack"] in idx["packs"] and pf.exists() and str(r.get("phrase")) in {str(x["id"]) for x in json.loads(pf.read_text())["phrases"]}
+            need(ok, "repair-card", f"strategy {sid}: bad reference {r}")
+        else: need(r.get("en") and r.get("vi"), "repair-card", f"strategy {sid}: phrase needs en + vi")
+print(f"repair-card: {len(rc.get('strategies', []))} strategies")
+
 hook = idx.get("hook", {})
 need(hook.get("pack") in idx["packs"], "index", "hook.pack must be a listed pack")
 if errors:

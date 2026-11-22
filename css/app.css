@@ -500,3 +500,13 @@ html.vi-minimal .tabs .tab-txt > .vi:not(.en-sub) { display: none; }
 .chat { padding-bottom: 12px; }
 .chat .bubble { scroll-margin-bottom: 120px; }
 .chat + .btn.sticky { box-shadow: var(--sh-primary), 0 14px 0 14px var(--bg), 0 -2px 12px 12px var(--bg); }
+/* Repair card: "When you don't understand" (every lesson and role-play) */
+.repair-btn { font-size: 1.5rem; }
+.repair-card { background: var(--sky-soft); border: 2px solid color-mix(in srgb, var(--sky-ink) 30%, transparent); border-radius: var(--r-lg); padding: 14px; margin: 10px 0; }
+.repair-head { font-size: 1.28rem; font-weight: 800; color: var(--sky-ink); padding: 4px 6px 4px; }
+.repair-intro { margin: 0 6px 6px; font-weight: 600; }
+.repair-strat { margin: 12px 0 0; } .repair-strat > .label { font-weight: 800; padding: 0 6px; }
+.repair-n { display: inline-flex; width: 26px; height: 26px; align-items: center; justify-content: center; border-radius: 50%; background: var(--surface); color: var(--sky-ink); font-size: .9rem; }
+.repair-card .card { margin: 6px 0; }
+.repair-tip { margin: 2px 6px 0; font-size: var(--t-sm); color: var(--muted); }
+.repair-panel .btn { margin-top: 0; }

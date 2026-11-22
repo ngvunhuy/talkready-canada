@@ -7,6 +7,7 @@ import { cfg } from "../../admin-config.js";
 import { noteEvent } from "../../learning/mistakes.js";
 import { shortCard } from "../../learning/card.js";
 import { typeInfo } from "../../learning/explanations.js";
+import { getRepairCard, repairCardHTML } from "../../ui/repair-card.js";
 
 // Scripted role-play with a goal. The other person speaks; the learner answers with pack phrases.
 export default {
@@ -48,8 +49,9 @@ export default {
           '<span class="line">' + esc(tr.other.en) + '</span><span class="vi">' + esc(tr.other.vi || "") + "</span>" +
           listenRow(tr.other.en, "other") + "</div>" +
         '<div id="rp-hint">' + (hint ? '<button class="link" id="rp-hint-btn">💡 ' + bi("Hint", "Gợi ý") + "</button>" : "") +
-          (pack.sosPhrases.length ? '<button class="link" id="rp-sos-btn">🆘 ' + bi("I'm stuck", "Tôi bị bí") + "</button>" : "") + "</div>" +
-        '<div id="rp-sos"></div><div id="rp-explain"></div><div id="rp-model"></div><div id="rp-box"></div>';
+          (pack.sosPhrases.length ? '<button class="link" id="rp-sos-btn">🆘 ' + bi("I'm stuck", "Tôi bị bí") + "</button>" : "") +
+          (getRepairCard() ? '<button class="link" id="rp-repair-btn" aria-expanded="false">❓ ' + bi("Don't understand?", "Không hiểu?") + "</button>" : "") + "</div>" +
+        '<div id="rp-repair"></div><div id="rp-sos"></div><div id="rp-explain"></div><div id="rp-model"></div><div id="rp-box"></div>';
       const you = tr.youPhrases;
       // Communication mistake: this turn needed a hint or SOS, or the goal line was not said. One per turn.
       const miss = ev => {
@@ -69,6 +71,13 @@ export default {
         body.querySelector("#rp-sos").innerHTML = '<div class="sos-card"><div class="sos-head">🆘 ' + bi(pack.sos.title) + "</div>" +
           pack.sosPhrases.map(p => '<div class="line">' + esc(p.en) + '<span class="vi">' + esc(p.vi) + "</span></div>").join("") + "</div>";
         miss({ sos: true });
+      };
+      // Repair strategies are a skill, not a mistake: opening the card is not logged.
+      const rb = body.querySelector("#rp-repair-btn");
+      if (rb) rb.onclick = () => {
+        const box = body.querySelector("#rp-repair"), open = !box.innerHTML;
+        box.innerHTML = open ? repairCardHTML() : "";
+        rb.setAttribute("aria-expanded", String(open));
       };
       const showModel = () => {
         body.querySelector("#rp-model").innerHTML =
