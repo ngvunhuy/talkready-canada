@@ -60,6 +60,27 @@ for s in rc.get("strategies", []):
         else: need(r.get("en") and r.get("vi"), "repair-card", f"strategy {sid}: phrase needs en + vi")
 print(f"repair-card: {len(rc.get('strategies', []))} strategies")
 
+# Numbers drill (packs/numbers-drill.json, R-02): all copy bilingual, data complete; values are generated at run time.
+nd = json.loads((ROOT / "numbers-drill.json").read_text())
+bil = lambda o: isinstance(o, dict) and o.get("en") and o.get("vi")
+for k in ("title", "intro", "rulesTitle", "canDo"): need(bil(nd.get(k)), "numbers", f"{k} needs en + vi")
+for k, c in nd.get("copy", {}).items(): need(bil(c), "numbers", f"copy.{k} needs en + vi")
+need(set(nd.get("modes", {})) == {"listen", "say"}, "numbers", "modes must be listen + say")
+for k, m in nd.get("modes", {}).items():
+    need(bil(m) and bil(m.get("about")) and bil(m.get("prompt")), "numbers", f"mode {k} needs en/vi, about, prompt")
+need(nd.get("rules"), "numbers", "rules missing")
+for r in nd.get("rules", []): need(bil(r) and r.get("written") and r.get("say"), "numbers", f"rule {r.get('id')} needs en/vi + written + say")
+cats = nd.get("categories", {})
+need(set(cats) >= {"money", "time", "phone", "qty"}, "numbers", "needs money, time, phone, qty")
+for k, c in cats.items():
+    need(bil(c.get("label")), "numbers", f"category {k} label needs en + vi")
+    for f in c.get("frames", []) + [f for kd in c.get("kinds", []) for f in kd.get("frames", [])]:
+        need(bil(f) and "{spoken}" in f["en"].lower() and "{written}" in f["vi"], "numbers", f"category {k}: frame needs en {{spoken}} + vi {{written}}")
+need(all(x in nd.get("roundPlan", []) for x in ("money", "time", "phone", "qty")), "numbers", "roundPlan must cover every category")
+need(nd.get("unlockAfter") in idx["packs"] and nd.get("placeAfter") in idx["packs"], "numbers", "unlockAfter/placeAfter must be listed packs")
+need(len(nd.get("words", {}).get("ones", [])) == 20 and len(nd["words"].get("tens", [])) == 10, "numbers", "words.ones needs 0-19, words.tens 10 entries")
+print(f"numbers: {len(cats)} categories, {len(nd.get('rules', []))} rules")
+
 hook = idx.get("hook", {})
 need(hook.get("pack") in idx["packs"], "index", "hook.pack must be a listed pack")
 if errors:
