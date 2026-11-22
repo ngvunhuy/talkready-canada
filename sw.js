@@ -6,7 +6,7 @@ const APP = [
   "css/motion.css", "icons/icon.svg", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png",
   "js/main.js", "js/date.js", "js/storage.js", "js/retention.js", "js/srs.js", "js/content-loader.js",
   "js/speech/tts.js", "js/speech/recognition.js", "js/speech/keywords.js", "js/speech/recorder.js",
-  "js/ui/dom.js", "js/ui/speak-check.js", "js/ui/onboarding.js", "js/ui/home.js", "js/ui/packs.js", "js/ui/review.js", "js/ui/me.js", "js/ui/profiles.js", "js/ui/landing.js", "js/ui/characters.js", "js/ui/motion.js", "js/ui/hero-demo.js", "js/engine/roleplay-feedback.js",
+  "js/ui/dom.js", "js/ui/speak-check.js", "js/ui/onboarding.js", "js/ui/home.js", "js/ui/packs.js", "js/ui/review.js", "js/ui/me.js", "js/ui/profiles.js", "js/ui/backup.js", "js/ui/landing.js", "js/ui/characters.js", "js/ui/motion.js", "js/ui/hero-demo.js", "js/engine/roleplay-feedback.js",
   "js/engine/lesson-engine.js", "js/engine/steps/index.js", "js/engine/steps/dialogue.js", "js/engine/steps/chunks.js",
   "js/engine/steps/listen-pick.js", "js/engine/steps/word-order.js", "js/engine/steps/shadow.js",
   "js/engine/steps/speech-check.js", "js/engine/steps/roleplay.js", "js/engine/steps/sos.js",
