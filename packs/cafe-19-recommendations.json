@@ -176,6 +176,42 @@
     ],
     "mocha"
    ]
+  },
+  {
+   "id": "16",
+   "n": 16,
+   "en": "Sorry, let me check — do you mean a matcha latte or a chai latte?",
+   "vi": "Xin lỗi, để tôi kiểm tra lại — ý bạn là latte trà xanh matcha hay latte chai ạ?",
+   "keywords": [
+    [
+     "mean",
+     "check"
+    ],
+    [
+     "matcha"
+    ],
+    [
+     "chai"
+    ]
+   ]
+  },
+  {
+   "id": "17",
+   "n": 17,
+   "en": "Just to confirm, you would like a hot, strong coffee with no milk?",
+   "vi": "Xác nhận lại nhé, bạn muốn cà phê nóng, đậm, không sữa ạ?",
+   "keywords": [
+    [
+     "confirm",
+     "confirming"
+    ],
+    [
+     "strong"
+    ],
+    [
+     "milk"
+    ]
+   ]
   }
  ],
  "notes": [
@@ -327,6 +363,29 @@
     },
     {
      "other": {
+      "en": "Oh! Do you have matcha? Or chai? I don't see them on the menu.",
+      "vi": "Ồ! Quán có matcha không? Hay chai? Tôi không thấy trên thực đơn."
+     },
+     "you": [
+      "16"
+     ],
+     "hint": {
+      "vi": "Món ngoài thực đơn: hỏi lại cho chắc"
+     },
+     "offScript": {
+      "kind": "offMenu",
+      "confirm": [
+       "matcha",
+       "chai"
+      ]
+     },
+     "reply": {
+      "en": "Yes, one of those. Oh, you don't have them? Okay, no problem.",
+      "vi": "Đúng, một trong hai. Ồ, quán không có à? Được, không sao."
+     }
+    },
+    {
+     "other": {
       "en": "That sounds nice! One London Fog, please.",
       "vi": "Nghe hay đấy! Cho tôi một ly London Fog."
      },
@@ -366,6 +425,108 @@
    ],
    "character": "lucie",
    "mood": "listening"
+  },
+  {
+   "id": "strong",
+   "icon": "🖤",
+   "character": "priya",
+   "mood": "listening",
+   "title": {
+    "en": "Something strong",
+    "vi": "Một ly thật đậm"
+   },
+   "goal": {
+    "en": "Recommend a drink, check when the customer changes their mind, and offer food.",
+    "vi": "Gợi ý đồ uống, kiểm tra khi khách đổi ý, và mời món ăn."
+   },
+   "turns": [
+    {
+     "other": {
+      "en": "Hi! I want a cold drink. What do you recommend?",
+      "vi": "Chào! Tôi muốn đồ uống lạnh. Bạn gợi ý gì?"
+     },
+     "you": [
+      "6"
+     ],
+     "hint": {
+      "vi": "Gợi ý latte vani đá"
+     },
+     "mood": "greeting"
+    },
+    {
+     "other": {
+      "en": "Is it very sweet?",
+      "vi": "Có ngọt lắm không?"
+     },
+     "you": [
+      "8"
+     ],
+     "hint": {
+      "vi": "Nói không quá ngọt"
+     }
+    },
+    {
+     "other": {
+      "en": "Hmm, actually, I want something hot and strong. No milk.",
+      "vi": "Ừm, thật ra tôi muốn cái gì nóng và đậm. Không sữa."
+     },
+     "you": [
+      "17"
+     ],
+     "hint": {
+      "vi": "Khách đổi ý: xác nhận lại nóng, đậm, không sữa"
+     },
+     "offScript": {
+      "kind": "changeMind",
+      "confirm": [
+       "hot",
+       "strong",
+       "milk"
+      ]
+     },
+     "reply": {
+      "en": "Yes, hot and strong, no milk.",
+      "vi": "Đúng, nóng và đậm, không sữa."
+     }
+    },
+    {
+     "other": {
+      "en": "Do you have one like that?",
+      "vi": "Có loại nào như vậy không?"
+     },
+     "you": [
+      "4"
+     ],
+     "hint": {
+      "vi": "Giới thiệu rang đậm"
+     }
+    },
+    {
+     "other": {
+      "en": "Bitter is good. One dark roast, please.",
+      "vi": "Đắng cũng được. Cho một ly rang đậm."
+     },
+     "you": [
+      "11",
+      "9"
+     ],
+     "hint": {
+      "vi": "Khen lựa chọn, mời thêm bánh quy"
+     }
+    },
+    {
+     "other": {
+      "en": "No cookie. What food is good today?",
+      "vi": "Không bánh quy. Hôm nay có món gì ngon?"
+     },
+     "you": [
+      "10"
+     ],
+     "hint": {
+      "vi": "Nói muffin hôm nay mới ra lò"
+     }
+    }
+   ]
   }
  ],
  "sos": {

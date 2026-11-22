@@ -173,6 +173,43 @@
     "check",
     "coworker"
    ]
+  },
+  {
+   "id": "16",
+   "n": 16,
+   "en": "Sorry, let me check — do you mean pumpkin spice syrup in your latte?",
+   "vi": "Xin lỗi, để tôi kiểm tra lại — ý bạn là thêm si-rô bí ngô vào ly latte ạ?",
+   "keywords": [
+    [
+     "mean",
+     "check"
+    ],
+    [
+     "pumpkin"
+    ],
+    [
+     "syrup"
+    ]
+   ]
+  },
+  {
+   "id": "17",
+   "n": 17,
+   "en": "Just to confirm, you would like a large, half-sweet?",
+   "vi": "Xác nhận lại nhé, bạn muốn ly lớn, nửa ngọt ạ?",
+   "keywords": [
+    [
+     "confirm",
+     "confirming"
+    ],
+    [
+     "large"
+    ],
+    [
+     "half sweet",
+     "half"
+    ]
+   ]
   }
  ],
  "notes": [
@@ -316,6 +353,30 @@
     },
     {
      "other": {
+      "en": "Oh, and can I get pumpkin spice syrup? I don't see it on the menu.",
+      "vi": "À, cho tôi thêm si-rô bí ngô được không? Tôi không thấy trên thực đơn."
+     },
+     "you": [
+      "16"
+     ],
+     "hint": {
+      "vi": "Món ngoài thực đơn: hỏi lại để chắc chắn"
+     },
+     "offScript": {
+      "kind": "offMenu",
+      "confirm": [
+       "pumpkin",
+       "syrup",
+       "spice"
+      ]
+     },
+     "reply": {
+      "en": "Yes, in this latte. Oh, you don't have it? No problem, no syrup then.",
+      "vi": "Đúng, cho ly latte này. Ồ, quán không có à? Không sao, vậy không cần si-rô."
+     }
+    },
+    {
+     "other": {
       "en": "Can it be not so sweet?",
       "vi": "Đừng ngọt quá được không?"
      },
@@ -368,6 +429,108 @@
    ],
    "character": "chloe",
    "mood": "listening"
+  },
+  {
+   "id": "custom-decaf",
+   "icon": "☕",
+   "character": "leo",
+   "mood": "listening",
+   "title": {
+    "en": "Late-afternoon decaf",
+    "vi": "Decaf buổi chiều"
+   },
+   "goal": {
+    "en": "Take a hot decaf order, check when the customer changes their mind, then read it back.",
+    "vi": "Nhận ly decaf nóng, kiểm tra lại khi khách đổi ý, rồi đọc lại đơn."
+   },
+   "turns": [
+    {
+     "other": {
+      "en": "Hi! A large latte, please. But I can't have caffeine after lunch.",
+      "vi": "Chào! Cho tôi một ly latte lớn. Nhưng sau bữa trưa tôi không uống được cà phê-in."
+     },
+     "you": [
+      "6"
+     ],
+     "hint": {
+      "vi": "Hỏi có muốn decaf không"
+     },
+     "mood": "greeting"
+    },
+    {
+     "other": {
+      "en": "Yes, decaf, please. Can it be not so sweet?",
+      "vi": "Vâng, decaf. Làm bớt ngọt được không?"
+     },
+     "you": [
+      "3"
+     ],
+     "hint": {
+      "vi": "Hỏi có muốn nửa ngọt không"
+     }
+    },
+    {
+     "other": {
+      "en": "Half-sweet… or no sugar? Hmm, no — half-sweet. And maybe a medium… no, a large!",
+      "vi": "Nửa ngọt… hay không đường? Ừm, thôi — nửa ngọt. Và chắc ly vừa… à không, ly lớn!"
+     },
+     "you": [
+      "17"
+     ],
+     "hint": {
+      "vi": "Khách đổi ý nhiều lần: xác nhận lại cỡ và độ ngọt"
+     },
+     "offScript": {
+      "kind": "changeMind",
+      "confirm": [
+       "large",
+       "half"
+      ]
+     },
+     "reply": {
+      "en": "Yes, a large, half-sweet. Sorry!",
+      "vi": "Đúng rồi, ly lớn, nửa ngọt. Xin lỗi nhé!"
+     }
+    },
+    {
+     "other": {
+      "en": "No problem? Great. And I like it very hot.",
+      "vi": "Được à? Tuyệt. Và tôi thích thật nóng."
+     },
+     "you": [
+      "4",
+      "8"
+     ],
+     "hint": {
+      "vi": "Đồng ý nửa ngọt, rồi nói có thể làm thật nóng"
+     }
+    },
+    {
+     "other": {
+      "en": "Perfect. I'll stay here and read my book.",
+      "vi": "Tuyệt. Tôi sẽ ngồi đây đọc sách."
+     },
+     "you": [
+      "9"
+     ],
+     "hint": {
+      "vi": "Hỏi có muốn dùng cốc sứ tại chỗ không"
+     }
+    },
+    {
+     "other": {
+      "en": "Yes, a mug, please. That's everything.",
+      "vi": "Vâng, cốc sứ. Vậy là đủ rồi."
+     },
+     "you": [
+      "10",
+      "11"
+     ],
+     "hint": {
+      "vi": "Đọc lại toàn bộ đơn"
+     }
+    }
+   ]
   }
  ],
  "sos": {

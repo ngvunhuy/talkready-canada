@@ -173,6 +173,21 @@
     ],
     "again"
    ]
+  },
+  {
+   "id": "15",
+   "n": 15,
+   "en": "Sorry, let me check — do you mean coconut milk instead of oat?",
+   "vi": "Xin lỗi, để tôi kiểm tra lại — ý chị là sữa dừa thay cho sữa yến mạch ạ?",
+   "keywords": [
+    [
+     "mean",
+     "check"
+    ],
+    [
+     "coconut"
+    ]
+   ]
   }
  ],
  "notes": [
@@ -370,10 +385,123 @@
       "vi": "Sẽ dùng ca đánh sữa sạch"
      },
      "mood": "happy"
+    },
+    {
+     "other": {
+      "en": "Thank you! Oh, and can my latte be coconut milk? Do you have that?",
+      "vi": "Cảm ơn! À, ly latte của tôi đổi sang sữa dừa được không? Quán có không?"
+     },
+     "you": [
+      "15"
+     ],
+     "hint": {
+      "vi": "Món ngoài thực đơn: hỏi lại cho chắc"
+     },
+     "offScript": {
+      "kind": "offMenu",
+      "confirm": [
+       "coconut"
+      ]
+     },
+     "reply": {
+      "en": "Yes, coconut. Oh, only oat, soy and almond? Then oat is fine.",
+      "vi": "Đúng, sữa dừa. Ồ, chỉ có yến mạch, đậu nành và hạnh nhân à? Vậy yến mạch cũng được."
+     }
     }
    ],
    "character": "nora",
    "mood": "listening"
+  },
+  {
+   "id": "allergy-muffin",
+   "icon": "🧁",
+   "character": "priya",
+   "mood": "listening",
+   "title": {
+    "en": "A muffin and a nut allergy",
+    "vi": "Bánh muffin và dị ứng hạt"
+   },
+   "goal": {
+    "en": "Offer the milks, ask about allergies for a child's muffin, and do not guess.",
+    "vi": "Giới thiệu các loại sữa, hỏi về dị ứng cho bánh của bé, và không đoán bừa."
+   },
+   "turns": [
+    {
+     "other": {
+      "en": "Hello! What milks do you have?",
+      "vi": "Xin chào! Quán có những loại sữa nào?"
+     },
+     "you": [
+      "1"
+     ],
+     "hint": {
+      "vi": "Kể ba loại sữa"
+     },
+     "mood": "greeting"
+    },
+    {
+     "other": {
+      "en": "Oat, please. Is it more money?",
+      "vi": "Cho sữa yến mạch. Có tính thêm tiền không?"
+     },
+     "you": [
+      "2"
+     ],
+     "hint": {
+      "vi": "Nói sữa yến mạch thêm 50 xu"
+     }
+    },
+    {
+     "other": {
+      "en": "That's fine. And a muffin for my son.",
+      "vi": "Được. Và một cái bánh muffin cho con trai tôi."
+     },
+     "you": [
+      "3"
+     ],
+     "hint": {
+      "vi": "Hỏi có bị dị ứng gì không"
+     }
+    },
+    {
+     "other": {
+      "en": "Yes, he can't have nuts.",
+      "vi": "Có, cháu không ăn được các loại hạt."
+     },
+     "you": [
+      "5",
+      "10"
+     ],
+     "hint": {
+      "vi": "Cảm ơn khách đã báo, rồi đưa danh sách thành phần"
+     }
+    },
+    {
+     "other": {
+      "en": "I don't see nuts here. So it is nut-free?",
+      "vi": "Tôi không thấy hạt ở đây. Vậy là không có hạt đúng không?"
+     },
+     "you": [
+      "7",
+      "9"
+     ],
+     "hint": {
+      "vi": "Không hứa — nói quản lý có thể kiểm tra nhãn"
+     }
+    },
+    {
+     "other": {
+      "en": "Okay, please ask.",
+      "vi": "Được, nhờ bạn hỏi giúp."
+     },
+     "you": [
+      "13"
+     ],
+     "hint": {
+      "vi": "Nhờ khách đợi một chút"
+     }
+    }
+   ]
   }
  ],
  "sos": {

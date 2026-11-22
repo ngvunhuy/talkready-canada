@@ -167,6 +167,39 @@
    "keywords": [
     "moment"
    ]
+  },
+  {
+   "id": "15",
+   "n": 15,
+   "en": "Just to confirm, you would like a large mocha to go?",
+   "vi": "Xác nhận lại nhé, chị muốn một ly mocha lớn mang đi ạ?",
+   "keywords": [
+    [
+     "confirm",
+     "confirming"
+    ],
+    [
+     "large"
+    ],
+    [
+     "mocha"
+    ]
+   ]
+  },
+  {
+   "id": "16",
+   "n": 16,
+   "en": "Sorry, let me check — do you mean lemonade instead of iced tea?",
+   "vi": "Xin lỗi, để tôi kiểm tra lại — ý anh là nước chanh thay cho trà đá ạ?",
+   "keywords": [
+    [
+     "mean",
+     "check"
+    ],
+    [
+     "lemonade"
+    ]
+   ]
   }
  ],
  "notes": [
@@ -330,6 +363,29 @@
     },
     {
      "other": {
+      "en": "Two minutes? Hmm. Can you make it a large, and to go? I'm late.",
+      "vi": "Hai phút à? Ừm. Làm ly lớn, và mang đi được không? Tôi trễ rồi."
+     },
+     "you": [
+      "15"
+     ],
+     "hint": {
+      "vi": "Hai yêu cầu mới: xác nhận cỡ ly và mang đi"
+     },
+     "offScript": {
+      "kind": "twoInOne",
+      "confirm": [
+       "large",
+       "go"
+      ]
+     },
+     "reply": {
+      "en": "Yes, a large mocha, to go.",
+      "vi": "Đúng, một ly mocha lớn, mang đi."
+     }
+    },
+    {
+     "other": {
       "en": "Okay, I'll wait here.",
       "vi": "Được, tôi chờ ở đây."
      },
@@ -358,6 +414,106 @@
    ],
    "character": "dana",
    "mood": "listening"
+  },
+  {
+   "id": "iced-tea",
+   "icon": "🧊",
+   "character": "omar",
+   "mood": "listening",
+   "title": {
+    "en": "Hot instead of iced",
+    "vi": "Nóng thay vì đá"
+   },
+   "goal": {
+    "en": "Apologize for the wrong drink, check the new request, and remake it.",
+    "vi": "Xin lỗi vì làm sai đồ uống, kiểm tra yêu cầu mới, và làm lại."
+   },
+   "turns": [
+    {
+     "other": {
+      "en": "Hi. Sorry, this is not my drink.",
+      "vi": "Chào. Xin lỗi, đây không phải đồ uống của tôi."
+     },
+     "you": [
+      "4"
+     ],
+     "hint": {
+      "vi": "Hỏi khách đã gọi món gì"
+     },
+     "mood": "greeting"
+    },
+    {
+     "other": {
+      "en": "An iced tea. This one is hot.",
+      "vi": "Trà đá. Ly này lại nóng."
+     },
+     "you": [
+      "5"
+     ],
+     "hint": {
+      "vi": "Nói khách đúng, đó là đồ uống sai"
+     }
+    },
+    {
+     "other": {
+      "en": "Actually, you know what? Make it a lemonade instead. Do you have that?",
+      "vi": "Thật ra, thế này nhé? Đổi sang nước chanh đi. Quán có không?"
+     },
+     "you": [
+      "16"
+     ],
+     "hint": {
+      "vi": "Khách đổi ý sang món ngoài thực đơn: hỏi lại"
+     },
+     "offScript": {
+      "kind": "offMenu",
+      "confirm": [
+       "lemonade"
+      ]
+     },
+     "reply": {
+      "en": "Yes, lemonade. Oh, no lemonade? Then iced tea is fine.",
+      "vi": "Đúng, nước chanh. Ồ, không có à? Vậy trà đá cũng được."
+     }
+    },
+    {
+     "other": {
+      "en": "Okay, iced tea. Fast, please.",
+      "vi": "Được, trà đá. Nhanh giúp tôi nhé."
+     },
+     "you": [
+      "3"
+     ],
+     "hint": {
+      "vi": "Xin lỗi và làm lại ngay"
+     }
+    },
+    {
+     "other": {
+      "en": "Thanks.",
+      "vi": "Cảm ơn."
+     },
+     "you": [
+      "8",
+      "9"
+     ],
+     "hint": {
+      "vi": "Đưa đồ uống, hỏi ly này đúng chưa"
+     }
+    },
+    {
+     "other": {
+      "en": "Yes, perfect.",
+      "vi": "Đúng rồi, hoàn hảo."
+     },
+     "you": [
+      "10"
+     ],
+     "hint": {
+      "vi": "Cảm ơn khách đã kiên nhẫn"
+     }
+    }
+   ]
   }
  ],
  "sos": {
