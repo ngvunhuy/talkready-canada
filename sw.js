@@ -1,6 +1,6 @@
 // Offline-first service worker: precaches the app shell and every content pack.
 // Bump VERSION whenever app files or packs change.
-const VERSION = "talkready-v20";
+const VERSION = "talkready-v21";
 const APP = [
   "./", "index.html", "manifest.webmanifest", "css/app.css",
   "css/motion.css", "css/learning.css", "fonts/bvp-Regular.woff2", "fonts/bvp-SemiBold.woff2", "fonts/bvp-ExtraBold.woff2", "icons/icon.svg", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png",
@@ -11,8 +11,8 @@ const APP = [
   "js/engine/steps/listen-pick.js", "js/engine/steps/word-order.js", "js/engine/steps/shadow.js",
   "js/engine/steps/speech-check.js", "js/engine/steps/roleplay.js", "js/engine/steps/sos.js",
   "js/learning/explanations.js", "js/learning/mistakes.js", "js/learning/weakness.js", "js/learning/card.js",
-  "js/learning/placement.js", "js/learning/placement-ui.js", "js/learning/variants.js", "js/learning/drill.js",
-  "packs/index.json", "packs/characters.json", "packs/explanations.json", "packs/placement.json", "packs/drill-variants.json", "packs/repair-card.json",
+  "js/learning/placement.js", "js/learning/placement-ui.js", "js/learning/variants.js", "js/learning/drill.js", "js/learning/numbers.js", "js/learning/numbers-ui.js",
+  "packs/index.json", "packs/characters.json", "packs/explanations.json", "packs/placement.json", "packs/drill-variants.json", "packs/repair-card.json", "packs/numbers-drill.json",
 ];
 
 self.addEventListener("install", event => {
@@ -27,7 +27,7 @@ self.addEventListener("install", event => {
 });
 
 // Screens where a reload would interrupt the learner mid-exercise.
-const BUSY = /#\/(lesson|roleplay|review|welcome|placement|drill)\b/;
+const BUSY = /#\/(lesson|roleplay|review|welcome|placement|drill|numbers)\b/;
 
 self.addEventListener("activate", event => {
   event.waitUntil((async () => {

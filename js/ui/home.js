@@ -9,6 +9,7 @@ import { avatar, guideId } from "./characters.js";
 import { packVisible } from "../admin-config.js";
 import { lockedForMe, lockReason, emptyNote } from "./packs.js";
 import { startIndex } from "../learning/placement.js";
+import { loadNumbers, withNumbersEntry } from "../learning/numbers-ui.js";
 
 export function goalRing(progress, label) {
   const r = 52, c = 2 * Math.PI * r;
@@ -48,6 +49,7 @@ const FLAME = '<span class="flame" aria-hidden="true"><svg viewBox="0 0 28 32"><
 
 export async function renderHome(root, go) {
   const packs = (await loadAllPacks()).filter(p => packVisible(p.id));
+  await loadNumbers().catch(e => console.warn(e));
   const open = packs.filter(p => !lockedForMe(p));
   const rec = todayRecord();
   const mins = toMinutes(rec.sec);
@@ -82,17 +84,18 @@ export async function renderHome(root, go) {
         button({ en: "Continue", vi: "Học tiếp – " + next.title.vi, icon: "▶", kind: "primary", id: "home-start" }) +
       "</section>" : emptyNote()) +
       '<h3 class="section-h">' + bi("Your situations", "Các tình huống của bạn") + "</h3>" +
-      '<div class="pack-list">' + packs.map(p => {
+      '<div class="pack-list">' + withNumbersEntry(packs, packs.map(p => {
         const pc = packPercent(p);
         const lk = lockedForMe(p);
         return '<button class="pack-item small' + (lk ? " locked" : "") + '" data-pack="' + esc(p.id) + '"><span class="pack-ico" aria-hidden="true">' + esc(p.icon) + "</span>" +
           '<span class="pack-txt"><b>' + esc(p.title.en) + '</b><span class="vi">' + pc.rp + "/" + pc.total + " role-plays · " + pc.lessons + " " + (pc.lessons === 1 ? "lesson" : "lessons") + "</span>" +
           (lk ? '<span class="tiny lock-why">🔒 ' + bi(lockReason(p)) + "</span>" : '<span class="pbar thin"><span style="width:' + Math.round(pc.frac * 100) + '%"></span></span>') + "</span>" +
           (lk ? '<span class="lock-ico" aria-label="Locked / Đã khoá">🔒</span>' : pc.frac >= 1 ? '<span class="tick">✓</span>' : '<span class="chev">›</span>') + "</button>";
-      }).join("") + "</div>" +
+      })) + "</div>" +
       button({ en: "Review" + (due ? " (" + due + ")" : ""), vi: due ? "Ôn tập " + due + " thẻ" : "Ôn tập", icon: "🔁", kind: "secondary", id: "home-review" }) +
     "</div>";
   if (next) root.querySelector("#home-start").onclick = () => go("#/lesson/" + next.id);
   root.querySelector("#home-review").onclick = () => go("#/review");
   root.querySelectorAll("[data-pack]").forEach(b => b.onclick = () => go("#/pack/" + b.dataset.pack));
+  root.querySelectorAll("[data-numbers]").forEach(b => b.onclick = () => go("#/numbers"));
 }

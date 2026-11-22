@@ -7,6 +7,7 @@ import { avatar, guideId } from "./characters.js";
 import { cfg, packVisible } from "../admin-config.js";
 import { isLocked, packLevel, LEVELS, CAPS } from "../levels.js";
 import { isStartHere, isReviewLater } from "../learning/placement.js";
+import { loadNumbers, withNumbersEntry } from "../learning/numbers-ui.js";
 
 export const lockedForMe = p => isLocked(p, cfg("roleplay_cap"));
 
@@ -19,8 +20,9 @@ export function lockReason(p) {
 
 export async function renderPacks(root, go) {
   const packs = (await loadAllPacks()).filter(p => packVisible(p.id));
+  await loadNumbers().catch(e => console.warn(e));
   root.innerHTML = '<div class="screen"><h1>' + bi("Situations", "Tình huống") + "</h1>" +
-    '<div class="pack-list">' + packs.map(p => {
+    '<div class="pack-list">' + withNumbersEntry(packs, packs.map(p => {
       const pp = packProgress(p.id);
       const lk = lockedForMe(p);
       return '<button class="pack-item' + (lk ? " locked" : "") + '" data-id="' + esc(p.id) + '"><span class="pack-ico" aria-hidden="true">' + esc(p.icon) + "</span>" +
@@ -30,8 +32,9 @@ export async function renderPacks(root, go) {
         (pp.lessons ? '<span class="tag ok">✓ ' + pp.lessons + "×</span>" : "") +
         (isStartHere(p.id) ? '<span class="tag start">🧭 ' + bi("Start here", "Bắt đầu ở đây") + "</span>" : isReviewLater(p.id) ? '<span class="tag soft">🔁 ' + bi("Review later", "Ôn sau") + "</span>" : "") + "</span></span>" +
         (lk ? '<span class="lock-ico" aria-label="Locked / Đã khoá">🔒</span>' : '<span class="chev" aria-hidden="true">›</span>') + "</button>";
-    }).join("") + "</div>" + (packs.length ? "" : emptyNote()) + "</div>";
-  root.querySelectorAll(".pack-item").forEach(b => b.onclick = () => go("#/pack/" + b.dataset.id));
+    })) + "</div>" + (packs.length ? "" : emptyNote()) + "</div>";
+  root.querySelectorAll(".pack-item[data-id]").forEach(b => b.onclick = () => go("#/pack/" + b.dataset.id));
+  root.querySelectorAll("[data-numbers]").forEach(b => b.onclick = () => go("#/numbers"));
 }
 
 export function emptyNote() {

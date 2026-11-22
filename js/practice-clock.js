@@ -1,8 +1,8 @@
-// Practice minutes. Time counts only while an exercise screen is open (lesson, role-play, drill, review, placement),
+// Practice minutes. Time counts only while an exercise screen is open (lesson, role-play, drill, numbers drill, review, placement),
 // the page is visible, and the learner acted on an exercise screen in the last IDLE_MS – and only for the profile
 // that acted. Taps on Today, Me, the profile picker, etc. never count, and switching profiles stops the clock.
 export const IDLE_MS = 90000;
-export const EXERCISE = /^#\/(lesson|roleplay|drill|review|placement)\b/;
+export const EXERCISE = /^#\/(lesson|roleplay|drill|numbers|review|placement)\b/;
 
 // who(): active profile id or null; where(): current hash; visible(): bool; add(sec): adds to the active profile.
 export function practiceClock({ who, where, visible, add, now = Date.now }) {

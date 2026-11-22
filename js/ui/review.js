@@ -9,9 +9,13 @@ import { whyDue, openItems } from "../learning/weakness.js";
 import { learn } from "../learning/mistakes.js";
 import { loadExplanations } from "../learning/explanations.js";
 import { fullCard } from "../learning/card.js";
+import { loadNumbers, numbersEntry } from "../learning/numbers-ui.js";
 
 // "Practise my mistakes" entry + the full explanation cards for recent mistakes (one per item).
 function mistakesPanel() {
+  return '<section class="numbers-panel"><div class="pack-list">' + numbersEntry() + "</div></section>" + mistakeBook();
+}
+function mistakeBook() {
   const l = learn();
   const open = openItems();
   const seen = new Set();
@@ -30,7 +34,7 @@ function mistakesPanel() {
 }
 
 export async function renderReview(root, go) {
-  await loadExplanations();
+  await Promise.all([loadExplanations(), loadNumbers().catch(e => console.warn(e))]);
   const keys = srs.dueKeys(20);
   const cards = [];
   for (const k of keys) {
@@ -91,6 +95,7 @@ export async function renderReview(root, go) {
   function wirePanel() {
     const d = root.querySelector("#rv-drill");
     if (d) d.onclick = () => go("#/drill");
+    root.querySelectorAll("[data-numbers]").forEach(b => b.onclick = () => go("#/numbers"));
   }
   show();
 }
