@@ -10,9 +10,10 @@ import { goalRing, weekStrip } from "./home.js";
 import { goalProgress } from "../retention.js";
 import { esc, bi, biVi, button, confirmBi } from "./dom.js";
 import { canDoList, canDoHTML } from "../learning/real-world.js";
-import { cfg, isSimple } from "../admin-config.js";
-import { placement } from "../learning/placement.js";
-import { getCachedPack, loadAllPacks } from "../content-loader.js";
+import { cfg, isSimple, packVisible } from "../admin-config.js";
+import { lockedForMe } from "./packs.js";
+import { suggestedStart } from "../learning/placement.js";
+import { loadAllPacks } from "../content-loader.js";
 import { openItems } from "../learning/weakness.js";
 
 export function renderMe(root, go) {
@@ -35,7 +36,7 @@ export function renderMe(root, go) {
     '<div class="goal-pick">' + [5, 10, 15].map(m =>
       '<button class="goal-opt' + (state.settings.goalMin === m ? " on" : "") + '" data-m="' + m + '"><b>' + m + "</b>" + bi("min", "phút") + "</button>").join("") + "</div>" +
     '<h3 class="section-h">' + bi("Where should I start?", "Nên bắt đầu từ đâu?") + "</h3>" +
-    (placement() ? '<p class="tiny muted">' + bi("Suggested start: ", "Gợi ý bắt đầu: ") + '<a class="link" href="#/pack/' + esc(placement().recommended) + '">' +  esc(getCachedPack(placement().recommended) ? getCachedPack(placement().recommended).title.en : placement().recommended) + "</a></p>" : "") +
+    '<p class="tiny muted" id="me-suggest" hidden></p>' +
     button({ en: "Check my level again", vi: "Xem lại nên bắt đầu từ đâu", icon: "🧭", kind: "secondary", id: "me-place" }) +
     (openItems().length ? button({ en: "Practise my mistakes", vi: "Luyện lại lỗi của tôi", icon: "🎯", kind: "secondary", id: "me-drill" }) : "") +
     '<h3 class="section-h">' + bi("Speaking check", "Kiểm tra nói") + "</h3>" +
@@ -59,7 +60,16 @@ export function renderMe(root, go) {
     button({ en: "Admin mode", vi: "Chế độ quản trị", icon: "🛠️", kind: "secondary", id: "me-admin" }) +
     '<p class="tiny muted center">TalkReady Canada · v2</p></div>';
 
-  loadAllPacks().then(packs => { const slot = root.querySelector("#me-cando-slot"); if (slot) slot.outerHTML = canDoHTML(canDoList(packs)); });
+  loadAllPacks().then(packs => {
+    const slot = root.querySelector("#me-cando-slot");
+    if (slot) slot.outerHTML = canDoHTML(canDoList(packs));
+    const start = suggestedStart(packs.filter(p => packVisible(p.id) && !lockedForMe(p)));
+    const sug = root.querySelector("#me-suggest");
+    if (sug && start) {
+      sug.innerHTML = bi("Suggested start: ", "Gợi ý bắt đầu: ") + '<a class="link" href="#/pack/' + esc(start.id) + '">' + esc(start.title.en) + "</a>";
+      sug.hidden = false;
+    }
+  });
   root.querySelectorAll(".goal-opt").forEach(b => b.onclick = () => {
     state.settings.goalMin = +b.dataset.m;
     recheckGoal();
