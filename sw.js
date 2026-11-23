@@ -36,7 +36,7 @@ self.addEventListener("install", event => {
     walk(idx.hook);
     for (const u of APP) if (u.startsWith("packs/") && u !== "packs/index.json") walk(await (await cache.match(u)).json());
     await cache.addAll([...want].map(id => new Request("packs/" + id + ".json", { cache: mode })));
-    // Carry over packs cached by the previous version (fresh copy if online), so an update keeps them offline.
+    // Carry over packs (and the full-mode map module) cached by the previous version (fresh copy if online), so an update keeps them offline.
     // Revalidated in parallel (unchanged packs cost a 304), so an update does not wait for one round trip per pack.
     // Audio files are carried over as they are (their URL carries a content hash), but only those the current manifest still lists.
     const audioNow = await currentAudio(cache), carry = [];
