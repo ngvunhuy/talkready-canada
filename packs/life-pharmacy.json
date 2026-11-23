@@ -1,0 +1,635 @@
+{
+ "schemaVersion": 1,
+ "id": "life-pharmacy",
+ "version": 1,
+ "status": "complete",
+ "level": "a2",
+ "icon": "💊",
+ "title": {
+  "en": "Pharmacy",
+  "vi": "Nhà thuốc"
+ },
+ "canDo": {
+  "en": "I can pick up a prescription, ask how to take it, and ask the pharmacist to show me a child's dose.",
+  "vi": "Tôi có thể lấy thuốc theo toa, hỏi cách uống, và nhờ dược sĩ chỉ liều thuốc cho con."
+ },
+ "taskOutcome": {
+  "en": "You picked up a prescription and asked how to take it.",
+  "vi": "Bạn đã lấy thuốc theo toa và hỏi cách uống.",
+  "can": {
+   "en": "Pick up a prescription and ask how to take it",
+   "vi": "Lấy thuốc theo toa và hỏi cách uống"
+  }
+ },
+ "hero": {
+  "character": "haddad",
+  "scene": "store",
+  "hookEn": "Your medicine is at the pharmacy. Mr. Haddad, the pharmacist, will help you.",
+  "hookVi": "Thuốc của bạn đang ở nhà thuốc. Anh Haddad, dược sĩ, sẽ giúp bạn.",
+  "phrase": "p2"
+ },
+ "finishWell": {
+  "roleplay": {
+   "en": "You practised a real pharmacy visit",
+   "vi": "Bạn đã luyện một lần đến nhà thuốc thật"
+  },
+  "dialogue": {
+   "en": "You understood a real talk with a pharmacist",
+   "vi": "Bạn đã nghe hiểu một cuộc trò chuyện thật với dược sĩ"
+  }
+ },
+ "canadaNote": {
+  "en": "This app teaches phrases only. It never tells you which medicine or dose to take. Ask the pharmacist or your doctor, and read the label.",
+  "vi": "Ứng dụng này chỉ dạy cách nói. Ứng dụng không bao giờ nói bạn nên dùng thuốc nào hay liều bao nhiêu. Hãy hỏi dược sĩ hoặc bác sĩ, và đọc nhãn thuốc."
+ },
+ "roles": {
+  "you": {
+   "en": "Customer",
+   "vi": "Khách"
+  },
+  "other": {
+   "en": "Pharmacist",
+   "vi": "Dược sĩ"
+  }
+ },
+ "sections": [
+  {
+   "id": "pickup",
+   "en": "Picking up",
+   "vi": "Lấy thuốc"
+  },
+  {
+   "id": "dose",
+   "en": "How to take it",
+   "vi": "Cách uống"
+  },
+  {
+   "id": "child",
+   "en": "Medicine for children",
+   "vi": "Thuốc cho trẻ em"
+  },
+  {
+   "id": "price",
+   "en": "Price & labels",
+   "vi": "Giá & nhãn thuốc"
+  }
+ ],
+ "phrases": [
+  {
+   "id": "p1",
+   "section": "pickup",
+   "en": "Hi, I'm here to pick up a prescription.",
+   "vi": "Chào anh/chị, tôi đến lấy thuốc theo toa.",
+   "keywords": [
+    "pick",
+    "prescription"
+   ]
+  },
+  {
+   "id": "p2",
+   "section": "pickup",
+   "en": "Is it ready?",
+   "vi": "Thuốc có sẵn chưa ạ?",
+   "keywords": [
+    "ready"
+   ]
+  },
+  {
+   "id": "p3",
+   "section": "pickup",
+   "en": "I need a refill, please.",
+   "vi": "Tôi cần lấy thêm thuốc theo toa cũ (refill).",
+   "keywords": [
+    "need",
+    "refill"
+   ]
+  },
+  {
+   "id": "p4",
+   "section": "pickup",
+   "en": "My last name is Nguyen.",
+   "vi": "Họ của tôi là Nguyen.",
+   "keywords": [
+    "last",
+    "name"
+   ]
+  },
+  {
+   "id": "p5",
+   "section": "pickup",
+   "en": "My date of birth is May fifth, 1990.",
+   "vi": "Ngày sinh của tôi là ngày 5 tháng 5 năm 1990.",
+   "keywords": [
+    "date",
+    "birth"
+   ]
+  },
+  {
+   "id": "p6",
+   "section": "dose",
+   "en": "How many times a day?",
+   "vi": "Một ngày uống mấy lần?",
+   "keywords": [
+    "many",
+    "times",
+    "day"
+   ]
+  },
+  {
+   "id": "p7",
+   "section": "dose",
+   "en": "With food or without food?",
+   "vi": "Uống cùng với đồ ăn hay không cần ăn?",
+   "keywords": [
+    "food",
+    "without"
+   ]
+  },
+  {
+   "id": "p8",
+   "section": "child",
+   "en": "Can you show me the dose for my child, please?",
+   "vi": "Anh/chị chỉ cho tôi liều thuốc cho con tôi được không?",
+   "keywords": [
+    "show",
+    "dose",
+    "child"
+   ]
+  },
+  {
+   "id": "p9",
+   "section": "child",
+   "en": "Which one is for a six-year-old?",
+   "vi": "Loại nào dành cho trẻ sáu tuổi?",
+   "keywords": [
+    "which",
+    [
+     "six",
+     "6"
+    ],
+    [
+     "old",
+     "year"
+    ]
+   ]
+  },
+  {
+   "id": "p10",
+   "section": "child",
+   "en": "My son has a cold. He is six.",
+   "vi": "Con trai tôi bị cảm. Cháu sáu tuổi.",
+   "keywords": [
+    "son",
+    "cold",
+    [
+     "six",
+     "6"
+    ]
+   ]
+  },
+  {
+   "id": "p11",
+   "section": "price",
+   "en": "Is there a generic? Is it cheaper?",
+   "vi": "Có thuốc generic (cùng hoạt chất, không mang tên hãng) không? Có rẻ hơn không?",
+   "keywords": [
+    "generic",
+    "cheaper"
+   ]
+  },
+  {
+   "id": "p12",
+   "section": "price",
+   "en": "How much is the brand name?",
+   "vi": "Thuốc của hãng (tên thương hiệu) giá bao nhiêu?",
+   "keywords": [
+    "much",
+    "brand"
+   ]
+  },
+  {
+   "id": "p13",
+   "section": "price",
+   "en": "I don't understand this label.",
+   "vi": "Tôi không hiểu nhãn thuốc này.",
+   "keywords": [
+    "understand",
+    "label"
+   ]
+  },
+  {
+   "id": "p14",
+   "section": "price",
+   "en": "Can you explain it slowly, please?",
+   "vi": "Anh/chị giải thích chậm giúp tôi được không?",
+   "keywords": [
+    "explain",
+    "slowly"
+   ]
+  },
+  {
+   "id": "p15",
+   "section": "pickup",
+   "en": "Sorry, let me check — do you mean other medicine I take every day?",
+   "vi": "Xin lỗi, để tôi kiểm tra lại — ý anh là thuốc khác tôi uống hằng ngày phải không?",
+   "keywords": [
+    [
+     "mean",
+     "check"
+    ],
+    [
+     "medicine",
+     "medicines"
+    ]
+   ]
+  },
+  {
+   "id": "p16",
+   "section": "pickup",
+   "en": "No, I don't take any other medicine.",
+   "vi": "Không, tôi không dùng thuốc nào khác.",
+   "keywords": [
+    [
+     "no",
+     "don't",
+     "not",
+     "none"
+    ],
+    [
+     "medicine",
+     "medicines"
+    ]
+   ]
+  },
+  {
+   "id": "p17",
+   "section": "dose",
+   "en": "Can you write the dose down for me?",
+   "vi": "Anh/chị viết liều thuốc ra giúp tôi được không?",
+   "keywords": [
+    "write",
+    "dose"
+   ]
+  },
+  {
+   "id": "p18",
+   "section": "dose",
+   "en": "Can I talk to the pharmacist, please?",
+   "vi": "Cho tôi nói chuyện với dược sĩ được không?",
+   "keywords": [
+    "talk",
+    "pharmacist"
+   ]
+  },
+  {
+   "id": "p19",
+   "section": "pickup",
+   "en": "Thank you for your help.",
+   "vi": "Cảm ơn anh/chị đã giúp.",
+   "keywords": [
+    "thank",
+    "help"
+   ]
+  },
+  {
+   "id": "p20",
+   "section": "price",
+   "en": "I need a Vietnamese interpreter, please.",
+   "vi": "Tôi cần thông dịch viên tiếng Việt.",
+   "keywords": [
+    "vietnamese",
+    "interpreter"
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "en": "This app teaches phrases only. It never tells you which medicine or dose to take. Ask the pharmacist or your doctor, and read the label.",
+   "vi": "Ứng dụng này chỉ dạy cách nói. Ứng dụng không bao giờ nói bạn nên dùng thuốc nào hay liều bao nhiêu. Hãy hỏi dược sĩ hoặc bác sĩ, và đọc nhãn thuốc."
+  },
+  {
+   "en": "You can ask the pharmacist questions about your medicine. Asking is normal.",
+   "vi": "Bạn có thể hỏi dược sĩ về thuốc của mình. Hỏi là chuyện bình thường."
+  },
+  {
+   "en": "For a child, ask the pharmacist to show you the dose on the box or the label.",
+   "vi": "Với thuốc cho trẻ em, hãy nhờ dược sĩ chỉ liều trên hộp hoặc trên nhãn."
+  },
+  {
+   "en": "In an emergency, call 911.",
+   "vi": "Khi khẩn cấp, gọi 911."
+  }
+ ],
+ "dialogue": {
+  "title": {
+   "en": "At the pharmacy counter",
+   "vi": "Ở quầy nhà thuốc"
+  },
+  "character": "haddad",
+  "lines": [
+   {
+    "speaker": "other",
+    "en": "Hi. How can I help you?",
+    "vi": "Chào anh/chị. Tôi giúp gì được?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "p3"
+   },
+   {
+    "speaker": "other",
+    "en": "Sure. What is your last name?",
+    "vi": "Được. Họ của anh/chị là gì?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "p4"
+   },
+   {
+    "speaker": "other",
+    "en": "And your date of birth?",
+    "vi": "Còn ngày sinh?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "p5"
+   },
+   {
+    "speaker": "other",
+    "en": "Thank you. Your refill is ready. Any questions?",
+    "vi": "Cảm ơn. Thuốc của anh/chị có rồi. Có câu hỏi gì không?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "p6"
+   },
+   {
+    "speaker": "other",
+    "en": "It is written here on the label. I will show you.",
+    "vi": "Có ghi ở đây trên nhãn. Tôi sẽ chỉ cho anh/chị."
+   },
+   {
+    "speaker": "you",
+    "phrase": "p7"
+   },
+   {
+    "speaker": "other",
+    "en": "That is on the label too. Let me read it with you.",
+    "vi": "Cái đó cũng ghi trên nhãn. Để tôi đọc cùng anh/chị."
+   },
+   {
+    "speaker": "you",
+    "phrase": "p19"
+   }
+  ]
+ },
+ "chunks": [
+  "p1",
+  "p2",
+  "p6",
+  "p7",
+  "p13"
+ ],
+ "roleplays": [
+  {
+   "id": "pickup",
+   "icon": "🧾",
+   "title": {
+    "en": "Picking up a prescription",
+    "vi": "Lấy thuốc theo toa"
+   },
+   "goal": {
+    "en": "Pick up your prescription, check the fast question about other medicine, and ask how to take it.",
+    "vi": "Lấy thuốc theo toa, kiểm tra lại câu hỏi nhanh về thuốc khác, và hỏi cách uống."
+   },
+   "character": "haddad",
+   "mood": "listening",
+   "turns": [
+    {
+     "other": {
+      "en": "Hi. How can I help you?",
+      "vi": "Chào anh/chị. Tôi giúp gì được?"
+     },
+     "you": [
+      "p1"
+     ],
+     "hint": {
+      "vi": "Nói bạn đến lấy thuốc theo toa"
+     },
+     "mood": "greeting"
+    },
+    {
+     "other": {
+      "en": "Sure. What is your last name?",
+      "vi": "Được. Họ của anh/chị là gì?"
+     },
+     "you": [
+      "p4"
+     ],
+     "hint": {
+      "vi": "Nói họ của bạn"
+     }
+    },
+    {
+     "other": {
+      "en": "And your date of birth?",
+      "vi": "Còn ngày sinh?"
+     },
+     "you": [
+      "p5"
+     ],
+     "hint": {
+      "vi": "Nói ngày sinh"
+     }
+    },
+    {
+     "other": {
+      "en": "Okay-do-you-take-any-other-medicine-or-vitamins?",
+      "vi": "(Dược sĩ nói rất nhanh) Anh/chị có dùng thuốc nào khác hay vitamin không?"
+     },
+     "you": [
+      "p15"
+     ],
+     "hint": {
+      "vi": "Dược sĩ hỏi nhanh. Kiểm tra lại: ý anh là thuốc khác tôi uống hằng ngày?"
+     },
+     "offScript": {
+      "kind": "twoInOne",
+      "confirm": [
+       [
+        "medicine",
+        "vitamins",
+        "vitamin",
+        "other"
+       ]
+      ]
+     },
+     "reply": {
+      "en": "Yes. Other medicine or vitamins you take every day.",
+      "vi": "Đúng. Thuốc khác hoặc vitamin anh/chị uống hằng ngày."
+     }
+    },
+    {
+     "other": {
+      "en": "Okay. Do you take any?",
+      "vi": "Được. Anh/chị có dùng không?"
+     },
+     "you": [
+      "p16"
+     ],
+     "hint": {
+      "vi": "Không, tôi không dùng thuốc nào khác"
+     }
+    },
+    {
+     "other": {
+      "en": "Thank you. Your prescription is ready. Any questions?",
+      "vi": "Cảm ơn. Thuốc của anh/chị có rồi. Có câu hỏi gì không?"
+     },
+     "you": [
+      "p6"
+     ],
+     "hint": {
+      "vi": "Hỏi một ngày uống mấy lần"
+     }
+    },
+    {
+     "other": {
+      "en": "It is written here on the label. I will show you.",
+      "vi": "Có ghi ở đây trên nhãn. Tôi sẽ chỉ cho anh/chị."
+     },
+     "you": [
+      "p7"
+     ],
+     "hint": {
+      "vi": "Hỏi uống cùng đồ ăn hay không"
+     }
+    },
+    {
+     "other": {
+      "en": "That is on the label too. Let me read it with you.",
+      "vi": "Cái đó cũng ghi trên nhãn. Để tôi đọc cùng anh/chị."
+     },
+     "you": [
+      "p19"
+     ],
+     "hint": {
+      "vi": "Cảm ơn dược sĩ đã giúp"
+     },
+     "mood": "happy"
+    }
+   ]
+  },
+  {
+   "id": "child-cold",
+   "icon": "🤧",
+   "title": {
+    "en": "Cold medicine for your child",
+    "vi": "Mua thuốc cảm cho con"
+   },
+   "goal": {
+    "en": "Ask which medicine is for age six. The pharmacist chooses. Ask to see the dose.",
+    "vi": "Hỏi loại thuốc nào dành cho trẻ sáu tuổi. Dược sĩ sẽ chọn. Nhờ chỉ liều thuốc."
+   },
+   "character": "lin",
+   "mood": "listening",
+   "taskOutcome": {
+    "en": "You asked the pharmacist to choose a medicine for your child and to show you the dose.",
+    "vi": "Bạn đã nhờ dược sĩ chọn thuốc cho con và chỉ liều thuốc.",
+    "can": {
+     "en": "Ask a pharmacist about medicine for my child",
+     "vi": "Hỏi dược sĩ về thuốc cho con"
+    }
+   },
+   "turns": [
+    {
+     "other": {
+      "en": "Hi. Can I help you find something?",
+      "vi": "Chào anh/chị. Tôi giúp anh/chị tìm gì không?"
+     },
+     "you": [
+      "p10"
+     ],
+     "hint": {
+      "vi": "Nói con trai bị cảm, cháu sáu tuổi"
+     },
+     "mood": "greeting"
+    },
+    {
+     "other": {
+      "en": "Okay. There are many cold medicines here.",
+      "vi": "Được. Ở đây có nhiều loại thuốc cảm."
+     },
+     "you": [
+      "p9"
+     ],
+     "hint": {
+      "vi": "Hỏi loại nào dành cho trẻ sáu tuổi"
+     }
+    },
+    {
+     "other": {
+      "en": "Let me check the boxes. I will choose the right one for his age.",
+      "vi": "Để tôi xem các hộp. Tôi sẽ chọn loại phù hợp với tuổi của cháu."
+     },
+     "you": [
+      "p8"
+     ],
+     "hint": {
+      "vi": "Nhờ chỉ liều thuốc cho con"
+     }
+    },
+    {
+     "other": {
+      "en": "Yes. Look here on the box. I will show you.",
+      "vi": "Vâng. Xem ở đây trên hộp. Tôi sẽ chỉ cho anh/chị."
+     },
+     "you": [
+      "p17"
+     ],
+     "hint": {
+      "vi": "Nhờ viết liều thuốc ra"
+     }
+    },
+    {
+     "other": {
+      "en": "Sure, I will write it down. Anything else?",
+      "vi": "Được, tôi sẽ viết ra. Còn gì nữa không?"
+     },
+     "you": [
+      "p11"
+     ],
+     "hint": {
+      "vi": "Hỏi có thuốc generic rẻ hơn không"
+     }
+    },
+    {
+     "other": {
+      "en": "Yes, there is one. I will show you both prices.",
+      "vi": "Có. Tôi sẽ chỉ cho anh/chị giá của cả hai loại."
+     },
+     "you": [
+      "p19"
+     ],
+     "hint": {
+      "vi": "Cảm ơn dược sĩ đã giúp"
+     },
+     "mood": "happy"
+    }
+   ]
+  }
+ ],
+ "sos": {
+  "title": {
+   "en": "Ask the pharmacist",
+   "vi": "Hỏi dược sĩ"
+  },
+  "phrases": [
+   "p13",
+   "p14",
+   "p18",
+   "p17",
+   "p20"
+  ]
+ }
+}

@@ -151,6 +151,145 @@
      "nine"
     ]
    ]
+  },
+  {
+   "id": "d13",
+   "en": "It has hurt since yesterday.",
+   "vi": "Đau từ hôm qua đến giờ.",
+   "keywords": [
+    "hurt",
+    "since",
+    "yesterday"
+   ]
+  },
+  {
+   "id": "d14",
+   "en": "It hurts a lot.",
+   "vi": "Đau nhiều lắm.",
+   "keywords": [
+    "hurts",
+    "lot"
+   ]
+  },
+  {
+   "id": "d15",
+   "en": "It hurts a little.",
+   "vi": "Đau một chút.",
+   "keywords": [
+    "hurts",
+    "little"
+   ]
+  },
+  {
+   "id": "d16",
+   "en": "My stomach hurts.",
+   "vi": "Tôi bị đau bụng.",
+   "keywords": [
+    "stomach",
+    "hurts"
+   ]
+  },
+  {
+   "id": "d17",
+   "en": "This is my son. He has a fever.",
+   "vi": "Đây là con trai tôi. Cháu bị sốt.",
+   "keywords": [
+    "son",
+    "fever"
+   ]
+  },
+  {
+   "id": "d18",
+   "en": "He has had a fever since last night.",
+   "vi": "Cháu bị sốt từ tối qua.",
+   "keywords": [
+    "fever",
+    "since",
+    "night"
+   ]
+  },
+  {
+   "id": "d19",
+   "en": "His ear hurts.",
+   "vi": "Cháu bị đau tai.",
+   "keywords": [
+    "ear",
+    "hurts"
+   ]
+  },
+  {
+   "id": "d20",
+   "en": "Sorry, let me check — do you mean allergies to medicine?",
+   "vi": "Xin lỗi, để tôi kiểm tra lại — ý chị là dị ứng thuốc phải không?",
+   "keywords": [
+    [
+     "mean",
+     "check"
+    ],
+    [
+     "allergies",
+     "allergy",
+     "allergic"
+    ]
+   ]
+  },
+  {
+   "id": "d21",
+   "en": "No, he has no allergies.",
+   "vi": "Không, cháu không bị dị ứng gì.",
+   "keywords": [
+    "no",
+    [
+     "allergies",
+     "allergy",
+     "allergic"
+    ]
+   ]
+  },
+  {
+   "id": "d22",
+   "en": "Can I get a note for work, please?",
+   "vi": "Cho tôi xin giấy xác nhận để nộp cho chỗ làm được không?",
+   "keywords": [
+    "note",
+    "work"
+   ]
+  },
+  {
+   "id": "d23",
+   "en": "Can I get a note for his school, please?",
+   "vi": "Cho tôi xin giấy xác nhận để nộp cho trường của cháu được không?",
+   "keywords": [
+    "note",
+    "school"
+   ]
+  },
+  {
+   "id": "d24",
+   "en": "Do I need a follow-up?",
+   "vi": "Tôi có cần tái khám không?",
+   "keywords": [
+    "need",
+    "follow"
+   ]
+  },
+  {
+   "id": "d25",
+   "en": "Does he need a follow-up?",
+   "vi": "Cháu có cần tái khám không?",
+   "keywords": [
+    "need",
+    "follow"
+   ]
+  },
+  {
+   "id": "d26",
+   "en": "Okay. Thank you very much.",
+   "vi": "Vâng. Cảm ơn rất nhiều.",
+   "keywords": [
+    "thank",
+    "much"
+   ]
   }
  ],
  "notes": [
@@ -165,6 +304,14 @@
   {
    "en": "Many clinics and hospitals can arrange an interpreter. Ask!",
    "vi": "Nhiều phòng khám và bệnh viện có thể sắp xếp thông dịch viên. Hãy hỏi!"
+  },
+  {
+   "en": "In an emergency, call 911. You can practise the call in the “Emergency & 911” situation in this app. Health advice comes from your clinic, doctor or nurse, not from this app. This app only teaches the words.",
+   "vi": "Khi khẩn cấp, gọi 911. Bạn có thể luyện cuộc gọi này trong tình huống “Khẩn cấp & 911” của ứng dụng. Lời khuyên về sức khỏe là từ phòng khám, bác sĩ hoặc y tá, không phải từ ứng dụng này. Ứng dụng chỉ dạy cách nói."
+  },
+  {
+   "en": "Need a note for work or school? Ask at the clinic before you leave.",
+   "vi": "Cần giấy xác nhận cho chỗ làm hoặc trường học? Hãy hỏi ở phòng khám trước khi ra về."
   }
  ],
  "dialogue": {
@@ -323,6 +470,143 @@
    ],
    "character": "drwong",
    "mood": "listening"
+  },
+  {
+   "id": "child-visit",
+   "icon": "🧒",
+   "title": {
+    "en": "Your child's visit",
+    "vi": "Đưa con đi khám"
+   },
+   "goal": {
+    "en": "You are the parent. Say your son has a fever and since when, check the fast allergy question, and ask for a school note.",
+    "vi": "Bạn là phụ huynh. Nói con trai bị sốt và từ khi nào, kiểm tra lại câu hỏi nhanh về dị ứng, và xin giấy cho trường."
+   },
+   "character": "nurse",
+   "mood": "listening",
+   "taskOutcome": {
+    "en": "You told the nurse about your child's fever, checked the allergy question and asked for a school note.",
+    "vi": "Bạn đã nói với y tá về cơn sốt của con, kiểm tra lại câu hỏi về dị ứng và xin giấy cho trường.",
+    "can": {
+     "en": "Talk to a nurse about my sick child",
+     "vi": "Nói với y tá về con bị ốm"
+    }
+   },
+   "turns": [
+    {
+     "other": {
+      "en": "Hi. How can I help you?",
+      "vi": "Chào anh/chị. Tôi giúp gì được?"
+     },
+     "you": [
+      "d17"
+     ],
+     "hint": {
+      "vi": "Nói đây là con trai, cháu bị sốt"
+     },
+     "mood": "greeting"
+    },
+    {
+     "other": {
+      "en": "Oh no. Since when?",
+      "vi": "Ôi. Từ khi nào?"
+     },
+     "you": [
+      "d18"
+     ],
+     "hint": {
+      "vi": "Cháu sốt từ tối qua"
+     }
+    },
+    {
+     "other": {
+      "en": "Okay. Does anything hurt?",
+      "vi": "Được. Cháu có đau chỗ nào không?"
+     },
+     "you": [
+      "d19"
+     ],
+     "hint": {
+      "vi": "Cháu bị đau tai"
+     }
+    },
+    {
+     "other": {
+      "en": "Okay-any-allergies-medicine-food-anything?",
+      "vi": "(Y tá nói rất nhanh) Có dị ứng gì không — thuốc, đồ ăn, gì cũng được?"
+     },
+     "you": [
+      "d20"
+     ],
+     "hint": {
+      "vi": "Y tá hỏi nhanh hai thứ một lúc. Kiểm tra lại: ý chị là dị ứng thuốc?"
+     },
+     "offScript": {
+      "kind": "twoInOne",
+      "confirm": [
+       [
+        "allergies",
+        "allergy",
+        "allergic",
+        "medicine",
+        "food"
+       ]
+      ]
+     },
+     "reply": {
+      "en": "Yes, medicine or food. Sorry, I spoke fast.",
+      "vi": "Đúng, thuốc hoặc đồ ăn. Xin lỗi, tôi nói nhanh quá."
+     }
+    },
+    {
+     "other": {
+      "en": "So, does he have any allergies?",
+      "vi": "Vậy cháu có bị dị ứng gì không?"
+     },
+     "you": [
+      "d21"
+     ],
+     "hint": {
+      "vi": "Không, cháu không bị dị ứng"
+     }
+    },
+    {
+     "other": {
+      "en": "Thank you. The doctor will see him soon. Anything else?",
+      "vi": "Cảm ơn. Bác sĩ sẽ khám cho cháu sớm. Còn gì nữa không?"
+     },
+     "you": [
+      "d23"
+     ],
+     "hint": {
+      "vi": "Xin giấy cho trường của cháu"
+     }
+    },
+    {
+     "other": {
+      "en": "Yes, you can ask the doctor for a note.",
+      "vi": "Được, anh/chị có thể xin bác sĩ giấy xác nhận."
+     },
+     "you": [
+      "d25"
+     ],
+     "hint": {
+      "vi": "Hỏi cháu có cần tái khám không"
+     }
+    },
+    {
+     "other": {
+      "en": "The doctor will tell you after the visit.",
+      "vi": "Bác sĩ sẽ cho anh/chị biết sau khi khám."
+     },
+     "you": [
+      "d26"
+     ],
+     "hint": {
+      "vi": "Vâng, cảm ơn rất nhiều"
+     }
+    }
+   ]
   }
  ],
  "sos": {
@@ -336,5 +620,19 @@
    "d11",
    "d12"
   ]
+ },
+ "canadaNote": {
+  "en": "In an emergency, call 911. You can practise the call in the “Emergency & 911” situation in this app. Health advice comes from your clinic, doctor or nurse, not from this app. This app only teaches the words.",
+  "vi": "Khi khẩn cấp, gọi 911. Bạn có thể luyện cuộc gọi này trong tình huống “Khẩn cấp & 911” của ứng dụng. Lời khuyên về sức khỏe là từ phòng khám, bác sĩ hoặc y tá, không phải từ ứng dụng này. Ứng dụng chỉ dạy cách nói."
+ },
+ "finishWell": {
+  "roleplay": {
+   "en": "You practised a real clinic visit",
+   "vi": "Bạn đã luyện một lần đi khám thật"
+  },
+  "dialogue": {
+   "en": "You understood a real walk-in clinic conversation",
+   "vi": "Bạn đã nghe hiểu một đoạn hội thoại thật ở phòng khám"
+  }
  }
 }
