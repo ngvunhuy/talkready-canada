@@ -108,7 +108,7 @@ function miniGuide(mood) {
 
 function react(fb) {
   const ok = fb.classList.contains("good");
-  if (ok) sfx("success"); // a mistake never makes a sound
+  if (ok && !fb.closest('[data-state$="partial"]')) sfx("success"); // only a full pass; a mistake or a partial answer never makes a sound
   if (view.querySelector("#lesson-body")) {
     companionSet(ok ? "good" : "try", ok ? "happy" : "listening");
     if (ok) litKeywords(fb.closest("#lesson-body"));
