@@ -33,6 +33,14 @@
   "hookEn": "Nora is in a hurry: a medium latte, but which milk?",
   "hookVi": "Nora đang vội: một ly latte cỡ vừa, nhưng sữa loại nào?"
  },
+ "sceneCard": {
+  "place": {
+   "vi": "Quầy cà phê"
+  },
+  "goal": {
+   "vi": "Hôm nay: hỏi cỡ ly và loại sữa cho ly latte của Nora."
+  }
+ },
  "roles": {
   "you": {
    "en": "Barista",
@@ -258,7 +266,28 @@
     "phrase": "8"
    }
   ],
-  "character": "nora"
+  "character": "nora",
+  "gist": {
+   "question": {
+    "vi": "Nora muốn sữa gì?"
+   },
+   "options": [
+    {
+     "vi": "Sữa yến mạch",
+     "icon": "🌾"
+    },
+    {
+     "vi": "Sữa tách béo",
+     "icon": "🥛"
+    },
+    {
+     "vi": "Sữa 2%",
+     "icon": "🥛"
+    }
+   ],
+   "answer": 0,
+   "line": 6
+  }
  },
  "chunks": [
   "1",

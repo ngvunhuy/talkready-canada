@@ -26,7 +26,7 @@ export const KEYS = {
   // Simple mode: a presentation filter (fewer tabs, VI-first tab labels, no landing page, Large text by default).
   // Never touches learning data; turning it off removes the key, so the config is exactly as before.
   simple_mode:                { type: "boolean", def: false, scope: "profile" },
-  audio_only:                 { type: "boolean", def: false, scope: "profile" }, // admin-only: hide written English in listening steps until answered
+  audio_only:                 { type: "boolean", def: false, scope: "profile" }, // admin override (product default off): hide English in listen-and-pick + drills until answered. The dialogue step is always listen-first.
   simple_picker_guest:        { type: "boolean", def: false, scope: "global" }, // show Guest on the Simple picker
 };
 
