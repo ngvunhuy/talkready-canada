@@ -2,7 +2,7 @@
 // Voices are ranked by quality tier first (A: enhanced/premium/neural, B: plain, C: compact), region second
 // (en-CA, en-US, en-GB, other English). Every character in packs/characters.json gets a cast voice + pitch/rate.
 import { cfg, onConfigChange } from "../admin-config.js";
-import { hasLine, playLine, stopAudio, loadManifest } from "./audio.js";
+import { hasLine, playLine, stopAudio, loadManifest, primeAudio } from "./audio.js";
 const synth = typeof window !== "undefined" ? window.speechSynthesis : null;
 const listeners = new Set();
 const voiceListeners = new Set();
@@ -164,6 +164,15 @@ function speakTTS(text, { rate = cfg("tts_rate_default"), who = "you", voiceName
     setTimeout(() => finish(true), 1500 + text.length * 120 / (rate * (c ? c.rate : 1)));
     synth.speak(u);
   });
+}
+// Call inside a tap (the scene card's start button): unlocks the shared audio element and, on iOS, speech synthesis,
+// so the dialogue can auto-play right after the tap.
+export function unlockAudio() {
+  primeAudio();
+  if (!supported) return;
+  const u = new SpeechSynthesisUtterance("");
+  u.volume = 0;
+  synth.speak(u);
 }
 // Pre-flight: can any of these lines actually be heard (a recording, or a system voice)? speak()'s result can't tell:
 // its safety-net timer resolves true when a silent utterance never fires onend.
