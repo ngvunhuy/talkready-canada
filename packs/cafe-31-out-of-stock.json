@@ -1,0 +1,584 @@
+{
+ "schemaVersion": 1,
+ "id": "cafe-31-out-of-stock",
+ "version": 1,
+ "status": "complete",
+ "level": "a2",
+ "icon": "📦",
+ "title": {
+  "en": "Café 31 · Out of stock: tell the team and customers",
+  "vi": "Cà phê 31 · Hết hàng: báo nhóm và báo khách"
+ },
+ "canDo": {
+  "en": "I can tell my team and customers that something is out of stock and suggest another choice.",
+  "vi": "Tôi có thể báo cho đồng nghiệp và khách biết một món đã hết, và gợi ý lựa chọn khác."
+ },
+ "taskOutcome": {
+  "en": "You told the team, said sorry to a customer and offered another choice.",
+  "vi": "Bạn đã báo cho nhóm, xin lỗi khách và mời khách chọn món khác.",
+  "can": {
+   "en": "Tell people something is out of stock and suggest another choice",
+   "vi": "Báo món đã hết và gợi ý lựa chọn khác"
+  }
+ },
+ "hero": {
+  "character": "baohoa",
+  "scene": "cafe",
+  "hookEn": "We're out of oat milk! Tell Mai Anh, then help the customers.",
+  "hookVi": "Hết sữa yến mạch rồi! Báo chị Mai Anh, rồi giúp khách.",
+  "phrase": "1"
+ },
+ "roles": {
+  "you": {
+   "en": "Barista",
+   "vi": "Nhân viên pha chế"
+  },
+  "other": {
+   "en": "Coworker / customer",
+   "vi": "Đồng nghiệp / khách"
+  }
+ },
+ "phrases": [
+  {
+   "id": "1",
+   "n": 1,
+   "en": "Heads up, we are out of oat milk.",
+   "vi": "Báo trước nhé, mình hết sữa yến mạch rồi.",
+   "keywords": [
+    "out",
+    "oat"
+   ]
+  },
+  {
+   "id": "2",
+   "n": 2,
+   "en": "We are low on croissants.",
+   "vi": "Mình sắp hết bánh sừng bò.",
+   "keywords": [
+    "low",
+    [
+     "croissants",
+     "croissant"
+    ]
+   ]
+  },
+  {
+   "id": "3",
+   "n": 3,
+   "en": "I'll check in the back. Give me one minute.",
+   "vi": "Tôi sẽ kiểm tra ở phía sau. Cho tôi một phút.",
+   "keywords": [
+    "check",
+    "minute"
+   ]
+  },
+  {
+   "id": "4",
+   "n": 4,
+   "en": "I'll write it on the board.",
+   "vi": "Tôi sẽ ghi lên bảng.",
+   "keywords": [
+    "write",
+    "board"
+   ]
+  },
+  {
+   "id": "5",
+   "n": 5,
+   "en": "Can you tell Jake? We need to order more.",
+   "vi": "Bạn báo anh Jake được không? Mình cần đặt thêm hàng.",
+   "keywords": [
+    [
+     "jake",
+     "jack"
+    ],
+    "order"
+   ]
+  },
+  {
+   "id": "6",
+   "n": 6,
+   "en": "Sorry, we are out of oat milk today.",
+   "vi": "Xin lỗi, hôm nay quán hết sữa yến mạch.",
+   "keywords": [
+    "out",
+    "oat"
+   ]
+  },
+  {
+   "id": "7",
+   "n": 7,
+   "en": "We have soy or almond milk.",
+   "vi": "Quán có sữa đậu nành hoặc sữa hạnh nhân.",
+   "keywords": [
+    "soy",
+    "almond"
+   ]
+  },
+  {
+   "id": "8",
+   "n": 8,
+   "en": "Would you like soy milk instead?",
+   "vi": "Bạn có muốn dùng sữa đậu nành thay thế không?",
+   "keywords": [
+    "soy",
+    "instead"
+   ]
+  },
+  {
+   "id": "9",
+   "n": 9,
+   "en": "Sorry, we are out of croissants.",
+   "vi": "Xin lỗi, quán hết bánh sừng bò rồi.",
+   "keywords": [
+    "out",
+    [
+     "croissants",
+     "croissant"
+    ]
+   ]
+  },
+  {
+   "id": "10",
+   "n": 10,
+   "en": "We have muffins or a bagel.",
+   "vi": "Quán có bánh muffin hoặc bánh bagel.",
+   "keywords": [
+    [
+     "muffins",
+     "muffin"
+    ],
+    "bagel"
+   ]
+  },
+  {
+   "id": "11",
+   "n": 11,
+   "en": "Thank you for your patience.",
+   "vi": "Cảm ơn bạn đã kiên nhẫn.",
+   "keywords": [
+    "thank",
+    "patience"
+   ]
+  },
+  {
+   "id": "12",
+   "n": 12,
+   "en": "Sorry, I'm not sure. Let me check in the back.",
+   "vi": "Xin lỗi, tôi không chắc. Để tôi kiểm tra ở phía sau.",
+   "keywords": [
+    "check",
+    "back"
+   ]
+  },
+  {
+   "id": "13",
+   "n": 13,
+   "en": "One moment, please.",
+   "vi": "Xin chờ một chút.",
+   "keywords": [
+    "moment"
+   ]
+  },
+  {
+   "id": "14",
+   "n": 14,
+   "en": "Let me ask my manager.",
+   "vi": "Để tôi hỏi quản lý.",
+   "keywords": [
+    "ask",
+    "manager"
+   ]
+  },
+  {
+   "id": "15",
+   "n": 15,
+   "en": "Just to confirm, you would like me to write it on the board and tell Jake?",
+   "vi": "Xác nhận lại nhé, chị muốn em ghi lên bảng và báo anh Jake ạ?",
+   "keywords": [
+    [
+     "confirm",
+     "confirming"
+    ],
+    [
+     "board"
+    ],
+    [
+     "jake",
+     "jack"
+    ]
+   ]
+  },
+  {
+   "id": "16",
+   "n": 16,
+   "en": "Sorry, let me check — do you mean coconut milk? We have soy or almond milk.",
+   "vi": "Xin lỗi, để tôi kiểm tra lại — ý bạn là sữa dừa à? Quán có sữa đậu nành hoặc sữa hạnh nhân.",
+   "keywords": [
+    [
+     "mean",
+     "check"
+    ],
+    [
+     "coconut"
+    ]
+   ]
+  },
+  {
+   "id": "17",
+   "n": 17,
+   "en": "Thanks, Jake. I'll tell the customers.",
+   "vi": "Cảm ơn anh Jake. Em sẽ báo cho khách.",
+   "keywords": [
+    "thanks",
+    [
+     "customers",
+     "customer"
+    ]
+   ]
+  },
+  {
+   "id": "18",
+   "n": 18,
+   "en": "Thanks for your help!",
+   "vi": "Cảm ơn bạn đã giúp!",
+   "keywords": [
+    "thanks",
+    "help"
+   ]
+  },
+  {
+   "id": "19",
+   "n": 19,
+   "en": "It will be ready in two minutes.",
+   "vi": "Hai phút nữa là xong.",
+   "keywords": [
+    "ready",
+    [
+     "two",
+     "2"
+    ],
+    "minutes"
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "en": "Tell the team first: “Heads up, we are out of …”. Then tell each customer kindly.",
+   "vi": "Báo cho nhóm trước: “Heads up, we are out of …” (báo trước nhé, mình hết … rồi). Rồi báo nhẹ nhàng cho từng khách."
+  },
+  {
+   "en": "Say sorry once, then give two choices: “We have soy or almond milk.”",
+   "vi": "Xin lỗi một lần, rồi đưa ra hai lựa chọn: “We have soy or almond milk.” (quán có sữa đậu nành hoặc sữa hạnh nhân)."
+  },
+  {
+   "en": "Tell Jake early so he can order more. That is part of the job, not a mistake.",
+   "vi": "Báo anh Jake sớm để anh ấy đặt thêm hàng. Đó là một phần công việc, không phải lỗi."
+  }
+ ],
+ "dialogue": {
+  "title": {
+   "en": "Out of oat milk, with Mai Anh",
+   "vi": "Hết sữa yến mạch, cùng chị Mai Anh"
+  },
+  "lines": [
+   {
+    "speaker": "other",
+    "en": "Hi! Mai Anh here. How's the morning?",
+    "vi": "Chào em! Chị Mai Anh đây. Sáng nay sao rồi?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "1"
+   },
+   {
+    "speaker": "other",
+    "en": "Oh no. Did you check the fridge in the back?",
+    "vi": "Ôi không. Em kiểm tra tủ lạnh ở phía sau chưa?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "3"
+   },
+   {
+    "speaker": "you",
+    "en": "There is no oat milk in the back.",
+    "vi": "Ở phía sau cũng không còn sữa yến mạch."
+   },
+   {
+    "speaker": "other",
+    "en": "Okay. Let's tell everyone.",
+    "vi": "Được. Mình báo cho mọi người nhé."
+   },
+   {
+    "speaker": "you",
+    "phrase": "4"
+   },
+   {
+    "speaker": "you",
+    "phrase": "5"
+   },
+   {
+    "speaker": "other",
+    "en": "Sure. And what do we tell customers?",
+    "vi": "Được. Còn mình nói gì với khách?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "7"
+   },
+   {
+    "speaker": "other",
+    "en": "Perfect. Here comes a customer.",
+    "vi": "Tuyệt. Có khách tới kìa."
+   },
+   {
+    "speaker": "other",
+    "en": "Hi, can I get an oat milk latte?",
+    "vi": "(Khách nói) Chào, cho tôi một latte sữa yến mạch nhé?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "6"
+   },
+   {
+    "speaker": "you",
+    "phrase": "8"
+   },
+   {
+    "speaker": "other",
+    "en": "Sure, that's fine.",
+    "vi": "(Khách nói) Được, vậy cũng được."
+   },
+   {
+    "speaker": "you",
+    "phrase": "11"
+   }
+  ],
+  "character": "baohoa"
+ },
+ "chunks": [
+  "1",
+  "5",
+  "6",
+  "7",
+  "8"
+ ],
+ "roleplays": [
+  {
+   "id": "team",
+   "icon": "📣",
+   "character": "baohoa",
+   "mood": "listening",
+   "title": {
+    "en": "Tell the team",
+    "vi": "Báo cho nhóm"
+   },
+   "goal": {
+    "en": "Tell Mai Anh what is out, check her two requests, and tell Jake the plan.",
+    "vi": "Báo chị Mai Anh món đã hết, kiểm tra hai yêu cầu của chị ấy, và nói kế hoạch với anh Jake."
+   },
+   "turns": [
+    {
+     "other": {
+      "en": "Hey, how's it going?",
+      "vi": "Này, mọi việc sao rồi?"
+     },
+     "you": [
+      "1"
+     ],
+     "hint": {
+      "vi": "Báo: mình hết sữa yến mạch rồi"
+     },
+     "mood": "greeting"
+    },
+    {
+     "other": {
+      "en": "Oh no. Are you sure?",
+      "vi": "Ôi không. Em chắc không?"
+     },
+     "you": [
+      "3"
+     ],
+     "hint": {
+      "vi": "Bạn sẽ kiểm tra phía sau; cho một phút"
+     }
+    },
+    {
+     "other": {
+      "en": "Anything else running out?",
+      "vi": "Còn gì sắp hết nữa không?"
+     },
+     "you": [
+      "2"
+     ],
+     "hint": {
+      "vi": "Sắp hết bánh sừng bò"
+     }
+    },
+    {
+     "other": {
+      "en": "Okay. Can you write it on the board, and tell Jake too?",
+      "vi": "Được. Em ghi lên bảng, và báo anh Jake luôn nhé?"
+     },
+     "you": [
+      "15"
+     ],
+     "hint": {
+      "vi": "Hai việc trong một câu: nói lại để kiểm tra"
+     },
+     "offScript": {
+      "kind": "twoInOne",
+      "confirm": [
+       "board",
+       "jake",
+       "jack"
+      ]
+     },
+     "reply": {
+      "en": "Yes, the board and Jake. Thanks!",
+      "vi": "Đúng, ghi bảng và báo anh Jake. Cảm ơn em!"
+     }
+    },
+    {
+     "other": {
+      "en": "Hi, it's Jake. Mai Anh says we're out of oat milk? I'll order more today.",
+      "vi": "(Anh Jake, quản lý, nói) Chào, Jake đây. Mai Anh nói mình hết sữa yến mạch à? Hôm nay anh sẽ đặt thêm."
+     },
+     "you": [
+      "17"
+     ],
+     "hint": {
+      "vi": "Anh Jake nói: cảm ơn anh, bạn sẽ báo cho khách"
+     }
+    },
+    {
+     "other": {
+      "en": "Great. So what do we tell customers?",
+      "vi": "Tốt. Vậy mình nói gì với khách?"
+     },
+     "you": [
+      "7"
+     ],
+     "hint": {
+      "vi": "Quán có sữa đậu nành hoặc sữa hạnh nhân"
+     }
+    },
+    {
+     "other": {
+      "en": "Perfect. Good teamwork!",
+      "vi": "Tuyệt. Làm việc nhóm tốt lắm!"
+     },
+     "you": [
+      "18"
+     ],
+     "hint": {
+      "vi": "Cảm ơn đã giúp"
+     },
+     "mood": "happy"
+    }
+   ]
+  },
+  {
+   "id": "customer",
+   "icon": "🥐",
+   "character": "chloe",
+   "mood": "listening",
+   "title": {
+    "en": "Tell a customer",
+    "vi": "Báo cho khách"
+   },
+   "goal": {
+    "en": "Tell Chloé the oat milk and croissants are out, check her off-menu ask, and offer other choices.",
+    "vi": "Báo Chloé là hết sữa yến mạch và bánh sừng bò, kiểm tra món ngoài thực đơn chị ấy hỏi, và mời món khác."
+   },
+   "turns": [
+    {
+     "other": {
+      "en": "Hi! Can I get a large oat milk latte and a croissant?",
+      "vi": "(Nói nhanh, tự nhiên) Chào! Cho tôi một latte sữa yến mạch cỡ lớn và một bánh sừng bò nhé?"
+     },
+     "you": [
+      "6",
+      "7"
+     ],
+     "hint": {
+      "vi": "Câu nói nhanh: xin lỗi, hết sữa yến mạch; có sữa đậu nành hoặc hạnh nhân"
+     },
+     "mood": "greeting"
+    },
+    {
+     "other": {
+      "en": "Hmm. Then can I get coconut milk? I'll pay extra.",
+      "vi": "Hừm. Vậy cho tôi sữa dừa được không? Tôi trả thêm tiền."
+     },
+     "you": [
+      "16"
+     ],
+     "hint": {
+      "vi": "Món không có trong thực đơn: kiểm tra lại và nói món đang có"
+     },
+     "offScript": {
+      "kind": "offMenu",
+      "confirm": [
+       "coconut"
+      ]
+     },
+     "reply": {
+      "en": "Oh, no coconut? Okay, almond milk, then.",
+      "vi": "Ồ, không có sữa dừa à? Được, vậy sữa hạnh nhân."
+     }
+    },
+    {
+     "other": {
+      "en": "And the croissant?",
+      "vi": "Còn bánh sừng bò thì sao?"
+     },
+     "you": [
+      "9",
+      "10"
+     ],
+     "hint": {
+      "vi": "Xin lỗi, hết bánh sừng bò; có muffin hoặc bagel"
+     }
+    },
+    {
+     "other": {
+      "en": "A muffin is fine. Will it take long?",
+      "vi": "Muffin cũng được. Có lâu không?"
+     },
+     "you": [
+      "19"
+     ],
+     "hint": {
+      "vi": "Hai phút nữa là xong"
+     }
+    },
+    {
+     "other": {
+      "en": "Okay, thanks!",
+      "vi": "Được, cảm ơn nhé!"
+     },
+     "you": [
+      "11"
+     ],
+     "hint": {
+      "vi": "Cảm ơn khách đã kiên nhẫn"
+     },
+     "mood": "happy"
+    }
+   ]
+  }
+ ],
+ "sos": {
+  "title": {
+   "en": "When you don't know what is left",
+   "vi": "Khi bạn không biết còn món gì"
+  },
+  "phrases": [
+   "12",
+   "13",
+   "14"
+  ]
+ }
+}
