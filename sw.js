@@ -93,8 +93,9 @@ self.addEventListener("activate", event => {
 });
 
 // The page asks to keep same-origin files offline: packs and audio it fetched before this worker controlled it
-// (those requests never passed through here), and the full-mode map module (asked again after an update). Revalidated
-// (a 304 when unchanged), so an older copy left in the HTTP cache by the previous version is never stored.
+// (those requests never passed through here), and the full-mode map module (asked again after an update). Packs and the
+// map are revalidated (a 304 when unchanged), so an older copy left in the HTTP cache by the previous version is never
+// stored. Audio URLs carry their content hash (superseded ones are skipped), so the copy the page just downloaded is reused.
 self.addEventListener("message", event => {
   const d = event.data;
   if (!d || d.type !== "keep" || !Array.isArray(d.urls)) return;
@@ -108,7 +109,7 @@ self.addEventListener("message", event => {
       const audio = isAudioUrl(url), key = audio ? url.href : url.origin + url.pathname;
       if (audio && !(audioNow = audioNow || await currentAudio(cache)).has(key)) return; // superseded recording
       if (await cache.match(key)) return;
-      try { const res = await fetch(key, { cache: "no-cache" }); if (res.ok) await cache.put(key, res); } catch (e) { /* offline: try again next time */ }
+      try { const res = await fetch(key, { cache: audio ? "force-cache" : "no-cache" }); if (res.ok) await cache.put(key, res); } catch (e) { /* offline: try again next time */ }
     });
   })());
 });
