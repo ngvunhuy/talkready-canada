@@ -217,6 +217,16 @@ export function numbersIn(text) {
 // Every number in the target appears in one of the answer texts ("2 days" and "two days" agree; "three days" does not).
 // Digit by digit also counts when a run of the answer's numbers spells the same sequence: "three oh six five five five ..."
 // for "306-555-0142", "nine fifteen" or "915" for "9:15", "4217 for apartment 4" for "four, two, one, seven".
+// A written date gives its month by name: "1990-05-05" reads "1990 may 05"; "05/04/1990" reads both day-month and month-day.
+function dateReadings(text) {
+  const name = n => (+n >= 1 && +n <= 12 ? MONTH_LIST[n - 1] : null);
+  const iso = String(text || "").replace(/\b(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})\b/g, (m, y, mo, d) => (name(mo) ? `${y} ${name(mo)} ${d}` : m));
+  const slash = /\b(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})\b/g;
+  const dayFirst = iso.replace(slash, (m, a, b, y) => (name(b) ? `${a} ${name(b)} ${y}` : m));
+  const monthFirst = iso.replace(slash, (m, a, b, y) => (name(a) ? `${name(a)} ${b} ${y}` : m));
+  return dayFirst === monthFirst ? [dayFirst] : [dayFirst, monthFirst];
+}
+
 export function numbersMatch(target, texts) {
   const strip = n => n.replace(/^0+(?=\d)/, "");
   const isMonth = n => n[0] === "m";
@@ -224,15 +234,11 @@ export function numbersMatch(target, texts) {
   if (!want.length) return true;
   const wantMonths = want.filter(isMonth), wantRest = want.filter(n => !isMonth(n));
   const covers = (need, have) => { const left = have.slice(); return need.every(n => { const i = left.indexOf(n); if (i < 0) return false; left.splice(i, 1); return true; }); };
-  return [].concat(texts).some(tx => {
+  return [].concat(texts).flatMap(dateReadings).some(tx => {
     const got = numbersIn(tx);
-    // Months by name, in any order ("the fourth of March"); an answer with no month name may give it as a number ("1990-05-05").
-    const gotMonths = got.filter(isMonth), numericMonth = wantMonths.length && !gotMonths.length;
-    if (!numericMonth && !covers(wantMonths, gotMonths)) return false;
+    if (!covers(wantMonths, got.filter(isMonth))) return false; // months by name, in any order ("the fourth of March")
     const rest = got.filter(n => !isMonth(n));
-    const need = numericMonth ? wantRest.concat(wantMonths.map(m => m.slice(1))) : wantRest;
-    if (!need.length || covers(need.map(strip), rest.map(strip))) return true;
-    if (numericMonth) return false;
+    if (!wantRest.length || covers(wantRest.map(strip), rest.map(strip))) return true;
     const seq = wantRest.join("");
     for (let i = 0; i < rest.length; i++) for (let j = i, run = ""; j < rest.length && run.length < seq.length; j++) if ((run += rest[j]) === seq) return true;
     return false;
