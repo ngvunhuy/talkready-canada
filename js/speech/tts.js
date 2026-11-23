@@ -45,7 +45,7 @@ export function rankVoices(list) {
   return list.filter(isEnglish).map((v, i) => ({ v, i, s: score(v) })).sort((a, b) => a.s - b.s || a.i - b.i).map(x => x.v);
 }
 
-const findVoice = (list, name) => name ? list.find(v => v.name === name || v.voiceURI === name) || null : null;
+const findVoice = (list, name) => name ? list.find(v => v.voiceURI === name) || list.find(v => v.name === name) || null : null;
 const DEF = { pitch: 1, rate: 1, prefer: ["any"], voiceName: "" };
 const profileOf = c => Object.assign({}, DEF, (c && c.voice) || {});
 
@@ -62,9 +62,9 @@ export function buildCast(list, { order = [], profiles = {}, narrator = "" } = {
   const pick = prefer => {
     if (!pool.length) return you;
     const want = (prefer || []).find(g => g === "female" || g === "male") || null;
-    // A voice known to be the other gender is avoided while any other voice is left; unknown gender counts as neutral.
+    // Unused voices first; gender is only a tiebreak among equally used voices (unknown gender counts as neutral).
     const g = v => { const x = want && voiceGender(v); return !x ? 1 : x === want ? 0 : 2; };
-    const best = pool.map((v, i) => ({ v, k: [g(v) === 2 ? 1 : 0, uses.get(v), voiceTier(v), g(v), i] }))
+    const best = pool.map((v, i) => ({ v, k: [uses.get(v), g(v), voiceTier(v), i] }))
       .sort((a, b) => { for (let j = 0; j < a.k.length; j++) if (a.k[j] !== b.k[j]) return a.k[j] - b.k[j]; return 0; })[0].v;
     uses.set(best, uses.get(best) + 1);
     return best;
@@ -110,7 +110,7 @@ if (supported) {
 }
 
 // English device voices, best first: [{ name, lang, tier }] (admin voice picker).
-export const englishVoices = () => ranked.map(v => ({ name: v.name, lang: v.lang, tier: "ABCD"[voiceTier(v)] }));
+export const englishVoices = () => ranked.map(v => ({ name: v.name, lang: v.lang, id: v.voiceURI || v.name, tier: "ABCD"[voiceTier(v)] }));
 export const onVoices = fn => voiceListeners.add(fn);
 // Resolved casting: [{ id, voice, lang, pitch, rate }] for "you", "other" and every character.
 export function castTable() {
@@ -140,7 +140,12 @@ export function speak(text, { rate = cfg("tts_rate_default"), who = "you", voice
     let done = false;
     const finish = ok => { if (!done) { done = true; resolve(ok); } };
     u.onend = () => finish(true);
-    u.onerror = () => finish(false);
+    // A network voice (e.g. Google, offline) can fail: retry once on the best on-device voice.
+    const local = v && !v.localService ? ranked.find(x => x.localService) : null;
+    u.onerror = e => {
+      if (local && !done && !/interrupted|canceled/.test((e && e.error) || "")) { done = true; resolve(speak(text, { rate, who, voiceName: local.voiceURI || local.name })); }
+      else finish(false);
+    };
     // Safety net: some mobile browsers never fire onend.
     setTimeout(() => finish(true), 1500 + text.length * 120 / (rate * (c ? c.rate : 1)));
     synth.speak(u);
