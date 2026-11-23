@@ -25,6 +25,8 @@
   "haddad": { "name": "Mr. Haddad", "role": { "en": "Pharmacist", "vi": "Dược sĩ" }, "skin": "#c99570", "hair": "#2a1d17", "hairStyle": "short", "eyes": "#3a2618", "outfit": "#eef3f6", "accessory": "glasses", "beard": true },
   "lin": { "name": "Ms. Lin", "role": { "en": "Pharmacist", "vi": "Dược sĩ" }, "skin": "#f3d6b8", "hair": "#1c1410", "hairStyle": "bun", "eyes": "#3a2618", "outfit": "#e3f0ee", "accessory": "earrings" },
   "jordan": { "name": "Jordan", "role": { "en": "Bank teller", "vi": "Giao dịch viên ngân hàng" }, "skin": "#a86f4c", "hair": "#1a1412", "hairStyle": "short", "eyes": "#2c1c12", "outfit": "#24476b", "accessory": "tie" },
-  "fatima": { "name": "Fatima", "role": { "en": "Bank card services", "vi": "Nhân viên dịch vụ thẻ" }, "skin": "#d9a47e", "hair": "#2b2233", "hairStyle": "ponytail", "eyes": "#4b3322", "outfit": "#5b6ee1", "accessory": "glasses" }
+  "fatima": { "name": "Fatima", "role": { "en": "Bank card services", "vi": "Nhân viên dịch vụ thẻ" }, "skin": "#d9a47e", "hair": "#2b2233", "hairStyle": "ponytail", "eyes": "#4b3322", "outfit": "#5b6ee1", "accessory": "glasses" },
+  "receptionist": { "name": "Linda", "role": { "en": "Clinic receptionist", "vi": "Lễ tân phòng khám" }, "skin": "#f2cfb3", "hair": "#7a4a2a", "hairStyle": "bun", "eyes": "#4b3322", "outfit": "#3a8fb7", "accessory": "earrings" },
+  "officer": { "name": "Daniel", "role": { "en": "Service Canada officer", "vi": "Nhân viên Service Canada" }, "skin": "#b98563", "hair": "#2b1d14", "hairStyle": "short", "eyes": "#2c1c12", "outfit": "#34495e", "accessory": "tie" }
  }
 }
