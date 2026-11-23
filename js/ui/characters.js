@@ -147,12 +147,13 @@ export function characterSVG(id, mood = "listening") {
 }
 
 // Character with optional speech bubble. Re-render with setMood() as the scene changes.
-export function avatar(id, mood, { cls = "", say = "" } = {}) {
+// role: optional { en, vi } scene label that replaces the character's default role (pack role-play `role`).
+export function avatar(id, mood, { cls = "", say = "", role = null } = {}) {
   if (!getCharacter(id)) return "";
   const c = getCharacter(id);
   return '<div class="char ' + cls + '" data-char="' + esc(id) + '" data-mood="' + esc(mood) + '">' +
     '<div class="char-art">' + characterSVG(id, mood) + "</div>" +
-    (say ? '<div class="char-say">' + say + "</div>" : '<div class="char-name">' + esc(c.name) + '<span class="vi">' + esc(c.role.vi) + "</span></div>") +
+    (say ? '<div class="char-say">' + say + "</div>" : '<div class="char-name">' + esc(c.name) + '<span class="vi">' + esc((role || c.role).vi) + "</span></div>") +
     "</div>";
 }
 

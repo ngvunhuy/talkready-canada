@@ -166,7 +166,7 @@ export async function renderPlacement(root, go) {
       let hinted = false, missed = null;
       root.innerHTML = '<div class="screen placement">' + head({ en: "Mini role-play · reply " + (t + 1) + " of " + it.turns.length, vi: "Đóng vai ngắn · câu " + (t + 1) + " / " + it.turns.length }) +
         '<p class="muted">🎯 ' + bi(it.rp.goal) + "</p>" +
-        '<div class="scene">' + avatar(who, tr.mood || "listening", { cls: "center" }) + "</div>" +
+        '<div class="scene">' + avatar(who, tr.mood || "listening", { cls: "center", role: it.rp.role }) + "</div>" +
         '<div class="bubble other static"><span class="who">' + esc(it.pack.roles.other.en) + " · " + esc(it.pack.roles.other.vi) + "</span>" +
           '<span class="line">' + esc(tr.other.en) + '</span><span class="vi">' + esc(tr.other.vi || "") + "</span>" + listenRow(tr.other.en, "other") + "</div>" +
         (tr.hint && tr.hint.vi ? '<div><button class="link" id="pl-hint">💡 ' + bi("Hint", "Gợi ý") + "</button></div>" : "") +
