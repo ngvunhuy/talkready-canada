@@ -431,6 +431,28 @@
   "g4",
   "g5"
  ],
+ "listenPick": [
+  {
+   "phrase": "g1",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "g2",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "g3",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "g4",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "g5",
+   "kind": "meaning"
+  }
+ ],
  "roleplays": [
   {
    "id": "sin-counter",

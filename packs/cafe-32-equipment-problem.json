@@ -365,6 +365,88 @@
   "8",
   "9"
  ],
+ "listenPick": [
+  {
+   "phrase": "1",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Máy espresso ngừng chạy rồi."
+    },
+    {
+     "vi": "Đừng chạm vào. Nó rất nóng."
+    },
+    {
+     "vi": "Cảm ơn bạn đã kiên nhẫn."
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "4",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Tôi sẽ gọi anh Jake ngay bây giờ."
+    },
+    {
+     "vi": "Có đèn đỏ trên màn hình."
+    },
+    {
+     "vi": "Hai phút nữa là xong."
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "7",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Được, em thấy rồi. Em sẽ báo anh Jake ngay, và năm phút nữa em báo lại."
+    },
+    {
+     "vi": "Xin lỗi, tôi không biết sửa."
+    },
+    {
+     "vi": "Xin chờ một chút."
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "8",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Xin lỗi, máy espresso hiện đang không hoạt động."
+    },
+    {
+     "vi": "Em đã tắt máy. Em sẽ dán biển lên máy ngay."
+    },
+    {
+     "vi": "Xin lỗi, để tôi kiểm tra lại — ý bạn là trà xanh, không phải cà phê pha lọc à?"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "9",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Quán có thể pha cà phê pha lọc hoặc trà."
+    },
+    {
+     "vi": "Anh Jake đang kiểm tra máy."
+    },
+    {
+     "vi": "Xác nhận lại nhé, chị muốn em tắt máy và dán biển lên máy ạ?"
+    }
+   ],
+   "answer": 0
+  }
+ ],
  "roleplays": [
   {
    "id": "report",

@@ -5,7 +5,7 @@
 // Pre-recorded audio (audio/*.mp3) is never precached: a pack's files are cached when the pack is opened.
 // The progress map (js/ui/map.js, full mode only) is not precached: full-mode pages ask for it, Simple mode never downloads it.
 // Bump VERSION whenever app files or packs change.
-const VERSION = "talkready-v53";
+const VERSION = "talkready-v54";
 const APP = [
   "./", "index.html", "manifest.webmanifest", "css/app.css",
   "css/motion.css", "css/learning.css", "fonts/bvp-Regular.woff2", "fonts/bvp-SemiBold.woff2", "fonts/bvp-ExtraBold.woff2", "icons/icon.svg", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png",

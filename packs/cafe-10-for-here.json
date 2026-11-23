@@ -266,6 +266,28 @@
   "6",
   "7"
  ],
+ "listenPick": [
+  {
+   "phrase": "1",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "2",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "4",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "6",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "7",
+   "kind": "meaning"
+  }
+ ],
  "roleplays": [
   {
    "id": "for-here",

@@ -7,6 +7,7 @@ import { loadAllPacks } from "../content-loader.js";
 import { packVisible, isSimple } from "../admin-config.js";
 import { packLevel } from "../levels.js";
 import { esc, bi } from "./dom.js";
+import { earnedRoleplays } from "../learning/real-world.js";
 
 const ZONES = [
   { band: "a0a1", icon: "☕", name: { en: "The counter", vi: "Quầy thu ngân" }, sub: { en: "A0–A1 · orders and payment", vi: "A0–A1 · nhận order và tính tiền" } },
@@ -17,7 +18,9 @@ const ZONES = [
 export const isCafe = p => /^cafe-/.test(p.id);
 export function nodeDone(p, s = state) {
   const r = s.packs[p.id];
-  return !!r && (r.lessons > 0 || (r.roleplays || []).length > 0);
+  if (!r) return false;
+  // Can-do done = a role-play task was earned. A lesson stored before role-play outcomes existed (no rp records) still counts.
+  return earnedRoleplays(r).length > 0 || (r.lessons > 0 && !Object.keys(r.rp || {}).length);
 }
 // The pack's own taskOutcome can-do line (same line as Me → "Things I can do"). Only packs without one fall back to a
 // role-play's outcome (first done role-play, else the first role-play), then canDo. Role-play outcomes stay in the lesson summary.
@@ -25,7 +28,7 @@ const canOf = t => (t && t.can && t.can.en ? t.can : t);
 export function canDoLine(p, s = state) {
   const own = canOf(p.taskOutcome);
   if (own && own.en) return own;
-  const done = (s.packs[p.id] || {}).roleplays || [], rps = p.roleplays || [];
+  const done = earnedRoleplays(s.packs[p.id]), rps = p.roleplays || [];
   const c = canOf((rps.find(r => done.includes(r.id) && r.taskOutcome) || rps.find(r => r.taskOutcome) || {}).taskOutcome);
   return c && c.en ? c : p.canDo;
 }

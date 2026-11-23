@@ -380,6 +380,40 @@
   "e8",
   "e2"
  ],
+ "listenPick": [
+  {
+   "phrase": "e1",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "e3",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "e4",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Con tôi bị ốm."
+    },
+    {
+     "vi": "Có cháy."
+    },
+    {
+     "vi": "Tôi ngửi thấy mùi gas."
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "e8",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "e2",
+   "kind": "meaning"
+  }
+ ],
  "roleplays": [
   {
    "id": "call-911",

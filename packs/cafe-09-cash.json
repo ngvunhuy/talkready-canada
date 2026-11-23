@@ -305,6 +305,40 @@
   "5",
   "6"
  ],
+ "listenPick": [
+  {
+   "phrase": "1",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "2",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "3",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Tiền thối lại của bạn đây ạ."
+    },
+    {
+     "vi": "Bạn có đồng 25 xu không ạ?"
+    },
+    {
+     "vi": "Để tôi đếm lại."
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "5",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "6",
+   "kind": "meaning"
+  }
+ ],
  "roleplays": [
   {
    "id": "cash",

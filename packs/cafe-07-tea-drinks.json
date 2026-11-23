@@ -303,6 +303,40 @@
   "4",
   "6"
  ],
+ "listenPick": [
+  {
+   "phrase": "1",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "2",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "3",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Bạn muốn uống nóng hay đá ạ?"
+    },
+    {
+     "vi": "Bạn có muốn cho sữa vào trà không ạ?"
+    },
+    {
+     "vi": "Đây là thực đơn đồ uống lạnh."
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "4",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "6",
+   "kind": "meaning"
+  }
+ ],
  "roleplays": [
   {
    "id": "tea",

@@ -263,6 +263,40 @@
   "5",
   "7"
  ],
+ "listenPick": [
+  {
+   "phrase": "1",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Nhà vệ sinh ở phía sau, bên trái."
+    },
+    {
+     "vi": "Chìa khóa đây ạ."
+    },
+    {
+     "vi": "Tên mạng là Maple Café."
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "2",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "3",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "5",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "7",
+   "kind": "meaning"
+  }
+ ],
  "roleplays": [
   {
    "id": "wifi",

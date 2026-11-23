@@ -220,6 +220,36 @@
   "f4",
   "f5"
  ],
+ "listenPick": [
+  {
+   "phrase": "f1",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "f3",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "f4",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Vậy thôi, cảm ơn."
+    },
+    {
+     "vi": "Một ly Coca cỡ vừa nhé."
+    },
+    {
+     "vi": "Làm ơn để ở trước cửa."
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "f5",
+   "kind": "meaning"
+  }
+ ],
  "roleplays": [
   {
    "id": "combo",

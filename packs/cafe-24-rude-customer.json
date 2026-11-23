@@ -316,6 +316,76 @@
   "6",
   "7"
  ],
+ "listenPick": [
+  {
+   "phrase": "2",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Tôi hiểu."
+    },
+    {
+     "vi": "Xin cho tôi một phút."
+    },
+    {
+     "vi": "Anh Jake sẽ giúp bạn ngay."
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "4",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "14",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Cảm ơn bạn đã kiên nhẫn. Đồ uống của bạn sẽ xong trong hai phút."
+    },
+    {
+     "vi": "Anh Jake, anh giúp tôi được không?"
+    },
+    {
+     "vi": "Xin lỗi, tôi không hiểu. Bạn nói chậm được không?"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "6",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Tôi hiểu. Tôi sẽ gọi quản lý đến giúp chúng ta."
+    },
+    {
+     "vi": "Tôi có thể làm gì cho bạn?"
+    },
+    {
+     "vi": "Xin lỗi, để tôi kiểm tra lại — ý anh là một ly mới, cỡ lớn, nóng ạ?"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "7",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Để tôi gọi quản lý của tôi, anh Jake."
+    },
+    {
+     "vi": "Tôi ở đây để giúp bạn."
+    },
+    {
+     "vi": "Xin chờ một chút."
+    }
+   ],
+   "answer": 0
+  }
+ ],
  "roleplays": [
   {
    "id": "manager",

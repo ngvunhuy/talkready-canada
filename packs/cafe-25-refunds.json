@@ -293,6 +293,76 @@
   "6",
   "7"
  ],
+ "listenPick": [
+  {
+   "phrase": "1",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "3",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Hoặc tôi có thể đổi cho bạn đồ uống khác."
+    },
+    {
+     "vi": "Quản lý của tôi sẽ đến trong một phút."
+    },
+    {
+     "vi": "Tôi không chắc. Để tôi hỏi quản lý."
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "5",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Tôi không được phép hoàn tiền."
+    },
+    {
+     "vi": "Xin lỗi vì bạn không thích nó."
+    },
+    {
+     "vi": "Xin chờ một chút."
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "6",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Chỉ quản lý mới được hoàn tiền."
+    },
+    {
+     "vi": "Bạn có hóa đơn không?"
+    },
+    {
+     "vi": "Để tôi xem lại quy định."
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "7",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Để tôi gọi quản lý giúp bạn."
+    },
+    {
+     "vi": "Tôi có thể lấy cho bạn cái mới."
+    },
+    {
+     "vi": "Cảm ơn bạn đã kiên nhẫn."
+    }
+   ],
+   "answer": 0
+  }
+ ],
  "roleplays": [
   {
    "id": "refund",

@@ -10,9 +10,9 @@ import { abort as stopRec } from "../speech/recognition.js";
 import { esc, bi, button, confirmBi, phraseCard } from "../ui/dom.js";
 import { cfg } from "../admin-config.js";
 import { today } from "../date.js";
-import { avatar, guideId } from "../ui/characters.js";
+import { avatar, guideId, getCharacter } from "../ui/characters.js";
 import { getRepairCard, repairCardHTML } from "../ui/repair-card.js";
-import { missionFor, missionCardHTML, wireMissions } from "../learning/real-world.js";
+import { missionFor, missionCardHTML, wireMissions, rpEarned } from "../learning/real-world.js";
 import { nextRoleplay, rpLevel } from "./roleplay-level.js";
 import { sceneCardHTML } from "./scene-card.js";
 
@@ -30,7 +30,7 @@ export function runLesson(root, pack, opts = {}) {
   const steps = opts.steps || LESSON_LOOP;
   const repair = getRepairCard();
   let index = 0;
-  let lastRp = null;
+  let lastRp = null, lastReached = null;
   let cleanup = null;
 
   root.innerHTML =
@@ -89,14 +89,17 @@ export function runLesson(root, pack, opts = {}) {
     },
     isLesson: steps.length > 1,
     markRoleplay(id, fb) {
-      lastRp = id;
+      lastRp = id; lastReached = !!fb.reached;
       const pp = packProgress(pack.id);
+      const was = rpEarned(pp, id);
       if (!pp.roleplays.includes(id)) pp.roleplays.push(id);
       pp.rp = pp.rp || {};
       const prev = pp.rp[id] || { times: 0 };
+      // earned: the task was reached at least once (never taken back); reached: this run's outcome.
       pp.rp[id] = { times: prev.times + 1, last: today(), firstTry: fb.firstTry, turns: fb.turns, hints: fb.hints,
-        practice: fb.practice.map(p => p.phrase.id).filter(Boolean) };
+        practice: fb.practice.map(p => p.phrase.id).filter(Boolean), reached: !!fb.reached, earned: !!fb.reached || was };
       fb.practice.forEach(p => p.phrase.id && srs.add(pack.id, p.phrase.id));
+      if (!fb.reached) (fb.missed || []).forEach(p => p.phrase.id && srs.lapse(pack.id, p.phrase.id));
       save();
     },
   };
@@ -135,12 +138,21 @@ export function runLesson(root, pack, opts = {}) {
       save();
     }
     stepName.innerHTML = bi("Finished", "Hoàn thành");
-    body.innerHTML = '<div class="finish">' +
+    // The finish card says "You can now" only when this lesson's role-play reached its task (or there was none).
+    const rpDone = lastRp && pack.roleplays.find(r => r.id === lastRp);
+    const who = rpDone && getCharacter(rpDone.character);
+    const rpAttrs = rpDone ? ' data-rp="' + esc(rpDone.id) + '" data-rp-reached="' + lastReached + '"' +
+      (who ? ' data-rp-name="' + esc(who.name) + '" data-rp-role-en="' + esc((rpDone.role || who.role).en) + '" data-rp-role-vi="' + esc((rpDone.role || who.role).vi) + '"' : "") : "";
+    const canNow = !rpDone || lastReached;
+    body.innerHTML = '<div class="finish"' + rpAttrs + '>' +
       (avatar(guideId(), "happy", { cls: "lg center" }) || '<div class="big-emoji" aria-hidden="true">🎉</div>') +
       "<h2>" + bi("Lesson complete!", "Xong bài học!") + "</h2>" +
       (isLesson
-        ? '<div class="card cando"><div class="label">' + bi("You can now", "Bây giờ bạn có thể") + "</div>" +
-            '<div class="en">✓ ' + esc(pack.canDo.en) + '</div><div class="vi">' + esc(pack.canDo.vi) + "</div></div>" +
+        ? (canNow
+            ? '<div class="card cando"><div class="label">' + bi("You can now", "Bây giờ bạn có thể") + "</div>" +
+              '<div class="en">✓ ' + esc(pack.canDo.en) + '</div><div class="vi">' + esc(pack.canDo.vi) + "</div></div>"
+            : '<div class="card cando practising"><div class="label">' + bi("Keep practising to", "Luyện thêm để") + "</div>" +
+              '<div class="en">' + esc(pack.canDo.en) + '</div><div class="vi">' + esc(pack.canDo.vi) + "</div></div>") +
           (isGuest() ? "" : '<p class="muted center" id="lesson-review-line">' + bi("New phrases were added to your review.", "Cụm từ mới đã được thêm vào phần ôn tập.") + "</p>") +
           missionCardHTML(pack, missionFor(pack, lastRp))
         : "") +

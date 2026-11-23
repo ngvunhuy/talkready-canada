@@ -560,6 +560,64 @@
   "23",
   "33"
  ],
+ "listenPick": [
+  {
+   "phrase": "2",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Chào bạn, hôm nay bạn muốn dùng gì ạ?"
+    },
+    {
+     "vi": "Tiền mặt hay thẻ ạ?"
+    },
+    {
+     "vi": "Cẩn thận, nóng đấy!"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "4",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Cỡ nào ạ – nhỏ, vừa hay lớn?"
+    },
+    {
+     "vi": "Bạn muốn mấy phần đường ạ?"
+    },
+    {
+     "vi": "Bạn có lấy hóa đơn không ạ?"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "6",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "23",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "33",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Chúc bạn một ngày tuyệt vời!"
+    },
+    {
+     "vi": "Xin lỗi, bạn nói lại giúp tôi được không ạ?"
+    },
+    {
+     "vi": "Chờ một chút xíu thôi ạ."
+    }
+   ],
+   "answer": 0
+  }
+ ],
  "roleplays": [
   {
    "id": "regular",

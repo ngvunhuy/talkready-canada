@@ -467,6 +467,64 @@
   "k9",
   "k24"
  ],
+ "listenPick": [
+  {
+   "phrase": "k3",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Anh/chị chỉ cho tôi được không?"
+    },
+    {
+     "vi": "Ca đó từ chín giờ sáng đến năm giờ chiều."
+    },
+    {
+     "vi": "Hộp sơ cứu ở đâu?"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "k5",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "k19",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "k9",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Mình đổi ca cho nhau được không?"
+    },
+    {
+     "vi": "Tôi để đồ của mình ở đâu?"
+    },
+    {
+     "vi": "Tôi có cần giấy của bác sĩ không?"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "k24",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Tôi không hiểu. Làm ơn chỉ cho tôi."
+    },
+    {
+     "vi": "Xin lỗi, tôi sẽ đến trễ. Đường đóng băng."
+    },
+    {
+     "vi": "Tôi có cần viết báo cáo không?"
+    }
+   ],
+   "answer": 0
+  }
+ ],
  "roleplays": [
   {
    "id": "call-sick",

@@ -335,6 +335,40 @@
   "7",
   "8"
  ],
+ "listenPick": [
+  {
+   "phrase": "2",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Hôm nay bạn cần tôi làm gì?"
+    },
+    {
+     "vi": "Quán sắp hết sữa yến mạch."
+    },
+    {
+     "vi": "Máy rửa chén đầy rồi."
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "4",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "5",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "7",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "8",
+   "kind": "meaning"
+  }
+ ],
  "roleplays": [
   {
    "id": "shift",

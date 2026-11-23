@@ -324,6 +324,40 @@
   "5",
   "6"
  ],
+ "listenPick": [
+  {
+   "phrase": "1",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Xin lỗi vì để bạn phải chờ."
+    },
+    {
+     "vi": "Cho tôi xem hóa đơn được không?"
+    },
+    {
+     "vi": "Hàng chờ bắt đầu ở đây ạ."
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "2",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "3",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "5",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "6",
+   "kind": "meaning"
+  }
+ ],
  "roleplays": [
   {
    "id": "lost",

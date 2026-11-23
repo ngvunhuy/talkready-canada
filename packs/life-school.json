@@ -415,6 +415,28 @@
   "s9",
   "s16"
  ],
+ "listenPick": [
+  {
+   "phrase": "s1",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "s2",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "s3",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "s9",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "s16",
+   "kind": "meaning"
+  }
+ ],
  "roleplays": [
   {
    "id": "register",

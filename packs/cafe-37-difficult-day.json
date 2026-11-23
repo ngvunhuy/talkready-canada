@@ -465,6 +465,64 @@
   "15",
   "16"
  ],
+ "listenPick": [
+  {
+   "phrase": "10",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Xin lỗi đã để bạn chờ. Để tôi kiểm tra đơn của bạn ngay bây giờ."
+    },
+    {
+     "vi": "Chúng tôi nhận tiền mặt, thẻ ghi nợ hoặc thẻ tín dụng."
+    },
+    {
+     "vi": "Xin lỗi, súp hôm nay bán hết rồi."
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "4",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "1",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "15",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Tôi hiểu. Tôi sẽ gọi quản lý đến giúp chúng ta."
+    },
+    {
+     "vi": "Bạn có muốn lấy bánh muffin thay thế không?"
+    },
+    {
+     "vi": "Vậy là một ly sô-cô-la nóng cỡ nhỏ. Đúng không ạ?"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "16",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Anh Jake, anh giúp tôi được không?"
+    },
+    {
+     "vi": "Vui lòng chạm hoặc cắm thẻ của bạn."
+    },
+    {
+     "vi": "Xin lỗi, chúng tôi không có loại đó."
+    }
+   ],
+   "answer": 0
+  }
+ ],
  "roleplays": [
   {
    "id": "hard-day",

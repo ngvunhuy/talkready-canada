@@ -774,6 +774,52 @@
   "31",
   "35"
  ],
+ "listenPick": [
+  {
+   "phrase": "7",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "9",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Tôi có thể làm buổi sáng và cuối tuần."
+    },
+    {
+     "vi": "Tôi biết pha cà phê kiểu Việt Nam."
+    },
+    {
+     "vi": "Tôi có cần mặc đồng phục không ạ?"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "28",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "31",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "35",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Cảm ơn anh/chị đã dành thời gian."
+    },
+    {
+     "vi": "Tôi có giấy phép lao động mở."
+    },
+    {
+     "vi": "Nhân viên mới có được đào tạo không ạ?"
+    }
+   ],
+   "answer": 0
+  }
+ ],
  "roleplays": [
   {
    "id": "interview",

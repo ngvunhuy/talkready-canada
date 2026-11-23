@@ -130,7 +130,7 @@ export default {
         onAttempt: r => {
           res.attempts++;
           if (res.attempts === 1) res.firstPass = !!r.pass && !r.self;
-          res.pass = !!r.pass; res.self = !!r.self; res.typed = !!r.typed; res.missing = r.missing || [];
+          res.pass = !!r.pass; res.self = !!r.self; res.typed = !!r.typed; res.partial = !r.pass && !!r.partial; res.missing = r.missing || [];
           if (!r.self && !r.pass) miss({ pass: false, got: r.heard, typed: !!r.typed });
           setMood(scene, r.pass || r.partial ? "happy" : "listening");
           if (hintFirst && res.attempts === 1 && !res.hint && !body.querySelector("#rp-hint-btn")) {
@@ -175,18 +175,28 @@ export default {
       const typeLine = '<div class="card fb type-line"><div class="label">🧭 ' + bi("Most common mistake type", "Loại lỗi gặp nhiều nhất") + "</div>" +
         (ti ? "<p>" + ti.icon + " " + bi(ti.en, ti.vi) + ' · <a href="#/drill/' + top[0] + '" class="link" id="rp-drill">' + bi("Practise my mistakes", "Luyện lại lỗi của tôi") + "</a></p>"
           : "<p>" + bi("No mistakes noted in this role-play.", "Không ghi nhận lỗi nào trong phần đóng vai này.") + "</p>") + "</div>";
-      body.innerHTML = '<div class="rp-intro">' +
-        avatar(who, "happy", { cls: "lg center", say: bi("Goal reached!", "Đạt mục tiêu!") }) +
-        '<div class="card goal done"><div class="en">✓ ' + esc(rp.goal.en) + '</div><div class="vi">' + esc(rp.goal.vi) + "</div></div>" +
-        taskLineHTML(taskFor(pack, rp)) +
+      // Honest outcome: success copy and the earned task only when the task was reached; otherwise a warm
+      // "practise these lines" card with every reply that was not verified (already queued for review by markRoleplay).
+      const task = fb.reached ? (taskFor(pack, rp) || { en: "You reached the goal: " + rp.goal.en, vi: "Bạn đã đạt mục tiêu: " + rp.goal.vi }) : null;
+      const lineList = list => "<ul>" + list.map(p => '<li><b>' + esc(p.phrase.en) + "</b>" + bi(p.reason) + listenRow(p.phrase.en) + "</li>").join("") + "</ul>";
+      const queued = isGuest() ? "" : '<p class="tiny muted">' + bi("Added to your review.", "Đã thêm vào phần ôn tập.") + "</p>";
+      body.innerHTML = '<div class="rp-intro" data-outcome="' + (fb.reached ? "reached" : "practise") + '">' +
+        (fb.reached
+          ? avatar(who, "happy", { cls: "lg center", say: bi("Goal reached!", "Đạt mục tiêu!") }) +
+            taskLineHTML(task) +
+            '<div class="card goal done"><div class="en">✓ ' + esc(rp.goal.en) + '</div><div class="vi">' + esc(rp.goal.vi) + "</div></div>"
+          : avatar(who, "happy", { cls: "lg center", say: bi("We went through the whole scene. Let's practise these lines:", "Mình đã đi hết cảnh. Luyện thêm mấy câu này nhé:") }) +
+            '<div class="card fb practice-list" id="rp-missed"><div class="label">🎯 ' + bi("Practise these lines", "Luyện thêm mấy câu này") + "</div>" +
+              lineList(fb.missed) + queued + "</div>" +
+            '<div class="card goal"><div class="label">' + bi("Your goal", "Mục tiêu của bạn") + '</div><div class="en">' + esc(rp.goal.en) + '</div><div class="vi">' + esc(rp.goal.vi) + "</div></div>") +
         '<div class="card fb good-list"><div class="label">👍 ' + bi("What went well", "Bạn đã làm tốt") + "</div><ul>" +
           fb.well.map(w => "<li>" + bi(w) + "</li>").join("") + "</ul></div>" +
-        '<div class="card fb practice-list"><div class="label">🎯 ' + bi("Practise next", "Cần luyện thêm") + "</div>" +
-          (fb.practice.length
-            ? "<ul>" + fb.practice.map(p => '<li><b>' + esc(p.phrase.en) + "</b>" + bi(p.reason) + listenRow(p.phrase.en) + "</li>").join("") + "</ul>" +
-              (isGuest() ? "" : '<p class="tiny muted">' + bi("Added to your review.", "Đã thêm vào phần ôn tập.") + "</p>")
-            : '<p>' + bi("Nothing to fix this time. Do it again tomorrow to make it stick.", "Lần này không có gì cần sửa. Ngày mai luyện lại để nhớ lâu hơn.") + "</p>") +
-        "</div>" + typeLine + offerHTML(offer) +
+        (fb.reached
+          ? '<div class="card fb practice-list"><div class="label">🎯 ' + bi("Practise next", "Cần luyện thêm") + "</div>" +
+            (fb.practice.length ? lineList(fb.practice) + queued
+              : '<p>' + bi("Nothing to fix this time. Do it again tomorrow to make it stick.", "Lần này không có gì cần sửa. Ngày mai luyện lại để nhớ lâu hơn.") + "</p>") + "</div>"
+          : "") +
+        typeLine + offerHTML(offer) +
         (avatar(guideId(), "happy", { cls: "sm", say: isGuest() ? bi("Guest mode: progress is not saved.", "Chế độ khách: tiến độ không được lưu.")
           : bi("Progress saved on this phone.", "Tiến độ đã được lưu trên điện thoại này.") })) +
         (standalone ? missionCardHTML(pack, missionFor(pack, rp.id)) : "") +

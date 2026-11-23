@@ -589,6 +589,76 @@
   "p29",
   "p19"
  ],
+ "listenPick": [
+  {
+   "phrase": "p1",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Xin chào, Hoa nghe đây ạ."
+    },
+    {
+     "vi": "Sáng thứ Ba còn chỗ trống không ạ?"
+    },
+    {
+     "vi": "Buổi họp vào thứ Năm lúc 3 giờ 30."
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "p10",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Tôi muốn đặt lịch hẹn ạ."
+    },
+    {
+     "vi": "Ngày sinh của tôi là ngày 4 tháng 3 năm 1988."
+    },
+    {
+     "vi": "Vâng, tôi chờ được. Cảm ơn."
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "p9",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "p29",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Xin lỗi, đường dây không rõ. Anh/chị nhắc lại được không?"
+    },
+    {
+     "vi": "Họ của tôi là Nguyễn. N-G-U-Y-E-N."
+    },
+    {
+     "vi": "Buổi họp lúc mấy giờ ạ?"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "p19",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Xin gọi lại cho tôi theo số 306-555-0142."
+    },
+    {
+     "vi": "Cảm ơn. Tạm biệt."
+    },
+    {
+     "vi": "Xin lỗi, tôi phải bấm số mấy?"
+    }
+   ],
+   "answer": 0
+  }
+ ],
  "roleplays": [
   {
    "id": "book-clinic",

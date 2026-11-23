@@ -364,6 +364,64 @@
   "7",
   "8"
  ],
+ "listenPick": [
+  {
+   "phrase": "1",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Báo trước nhé, mình hết sữa yến mạch rồi."
+    },
+    {
+     "vi": "Tôi sẽ ghi lên bảng."
+    },
+    {
+     "vi": "Quán có bánh muffin hoặc bánh bagel."
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "5",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "6",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Xin lỗi, hôm nay quán hết sữa yến mạch."
+    },
+    {
+     "vi": "Tôi sẽ kiểm tra ở phía sau. Cho tôi một phút."
+    },
+    {
+     "vi": "Hai phút nữa là xong."
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "7",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Quán có sữa đậu nành hoặc sữa hạnh nhân."
+    },
+    {
+     "vi": "Xin chờ một chút."
+    },
+    {
+     "vi": "Cảm ơn bạn đã giúp!"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "8",
+   "kind": "meaning"
+  }
+ ],
  "roleplays": [
   {
    "id": "team",
