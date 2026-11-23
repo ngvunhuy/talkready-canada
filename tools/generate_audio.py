@@ -3,6 +3,8 @@
 
 Reads packs/*.json + audio/casting.json, writes audio/<packId>/<lineRef>.mp3 and audio/manifest.json.
 Only lines whose (text + voice + rate + pitch) hash changed are regenerated; files for removed lines are deleted.
+Each entry's "v" is the hash of the file's bytes: the app requests audio/<file>?h=<v>, so a file re-rendered with new
+bytes (--force, another engine) gets a new URL and the service worker never serves the old cached copy.
 Packs stay the source of truth: text is cleaned only for the generator (stage directions in parentheses dropped).
 
 lineRef scheme (stable, derived from pack structure):
@@ -70,6 +72,10 @@ def is_fast(en, casting):
 
 def digest(text, voice, rate, pitch):
     return hashlib.sha256("\n".join([text, voice, rate, pitch]).encode()).hexdigest()[:16]
+
+
+def content(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()[:16]
 
 
 def probe_seconds(path):
@@ -166,11 +172,11 @@ async def main():
                 transcode(AUDIO / f, kbps); e["kbps"] = kbps
             total = sum((AUDIO / f).stat().st_size for f in files)
         for f, e in files.items():
-            e["bytes"] = (AUDIO / f).stat().st_size
+            e["bytes"], e["v"] = (AUDIO / f).stat().st_size, content(AUDIO / f)
             if e.get("seconds") is None or any(e is j[1] for j in jobs): e["seconds"] = probe_seconds(AUDIO / f)
         for e in lines.values():                 # shared-file lines copy the owner's size/duration
             o = files[e["file"]]
-            e.update({"bytes": o["bytes"], "seconds": o["seconds"], "kbps": o.get("kbps")})
+            e.update({"bytes": o["bytes"], "v": o["v"], "seconds": o["seconds"], "kbps": o.get("kbps")})
         seconds = round(sum(e["seconds"] or 0 for e in files.values()), 1)
         manifest["packs"][pid] = {"kbps": kbps, "files": len(files), "bytes": total, "seconds": seconds,
                                   **({"bytesBeforeTranscode": before} if before else old.get("bytesBeforeTranscode") and {"bytesBeforeTranscode": old["bytesBeforeTranscode"]} or {}),

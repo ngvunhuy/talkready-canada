@@ -712,7 +712,7 @@ async function main() {
       // Update while an exercise is open: the line's URL is re-resolved from the new manifest at play time.
       {
         const realFetch = window.fetch, cur = await audio.loadManifest(), upd = JSON.parse(JSON.stringify(cur));
-        upd.packs[cc.id].lines["d-0"].hash = "0000fresh0000000";
+        upd.packs[cc.id].lines["d-0"].v = "0000fresh0000000";
         window.fetch = (u, o) => (/audio\/manifest\.json/.test(String(u)) ? Promise.resolve(new Response(JSON.stringify(upd), { status: 200 })) : realFetch(u, o));
         const srcs = [];
         proto.play = function () { srcs.push(this.src); setTimeout(() => this.onended && this.onended(), 5); return Promise.resolve(); };
@@ -722,8 +722,8 @@ async function main() {
         window.fetch = realFetch;
         await audio.manifestChanged();
         check("audio: after a service worker update an open exercise plays the current recording (URL re-resolved from the new manifest) " + JSON.stringify(srcs.map(x => x.split("?")[1])),
-          srcs.length === 2 && srcs[0].includes("h=" + cur.packs[cc.id].lines["d-0"].hash) && srcs[1].includes("h=0000fresh0000000") &&
-          audio.entryFor(line).hash === cur.packs[cc.id].lines["d-0"].hash);
+          srcs.length === 2 && srcs[0].includes("h=" + cur.packs[cc.id].lines["d-0"].v) && srcs[1].includes("h=0000fresh0000000") &&
+          audio.entryFor(line).v === cur.packs[cc.id].lines["d-0"].v);
       }
 
       // A failed manifest refresh (HTTP error or network error) keeps the recordings it had.

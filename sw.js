@@ -59,13 +59,14 @@ async function inParallel(items, n, fn) {
   await Promise.all(Array.from({ length: Math.min(n, items.length) }, async () => { while (i < items.length) await fn(items[i++]); }));
 }
 
-// Audio file URLs (incl. ?h=<hash>) listed by the cached manifest; superseded recordings are not in it.
+// Audio file URLs listed by the cached manifest; superseded recordings are not in it. Same rule as urlFor in
+// js/speech/audio.js: ?h=<v>, the hash of the file's bytes, so a re-rendered file never reuses an old cache entry.
 const isAudioUrl = u => u.pathname.includes("/audio/") && u.pathname.endsWith(".mp3");
 async function currentAudio(cache) {
   const res = await cache.match("audio/manifest.json");
   const m = res ? await res.json() : { packs: {} };
   const base = new URL("audio/", self.registration.scope);
-  return new Set(Object.values(m.packs || {}).flatMap(p => Object.values(p.lines || {}).map(e => new URL(e.file + "?h=" + e.hash, base).href)));
+  return new Set(Object.values(m.packs || {}).flatMap(p => Object.values(p.lines || {}).map(e => new URL(e.file + "?h=" + (e.v || e.hash), base).href)));
 }
 
 // Screens where a reload would interrupt the learner mid-exercise.
@@ -95,7 +96,8 @@ self.addEventListener("activate", event => {
 // The page asks to keep same-origin files offline: packs and audio it fetched before this worker controlled it
 // (those requests never passed through here), and the full-mode map module (asked again after an update). Packs and the
 // map are revalidated (a 304 when unchanged), so an older copy left in the HTTP cache by the previous version is never
-// stored. Audio URLs carry their content hash (superseded ones are skipped), so the copy the page just downloaded is reused.
+// stored. Audio URLs carry the hash of the file's bytes (superseded ones are skipped), so the copy the page just
+// downloaded is reused: new bytes always come with a new URL.
 self.addEventListener("message", event => {
   const d = event.data;
   if (!d || d.type !== "keep" || !Array.isArray(d.urls)) return;
