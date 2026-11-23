@@ -1,7 +1,7 @@
 import { esc, bi, biVi, button, phraseCard, listenRow } from "../../ui/dom.js";
 import { speak } from "../../speech/tts.js";
 import { wordsOf, wordId, wordLine, stressHTML } from "./dialogue.js";
-import { mountSpeakCheck } from "../../ui/speak-check.js";
+import { mountSpeakCheck, heardBox } from "../../ui/speak-check.js";
 import { phraseLine } from "../../speech/audio.js";
 import { cfg } from "../../admin-config.js";
 import { noteEvent } from "../../learning/mistakes.js";
@@ -50,7 +50,7 @@ export default {
 
 // Sound-focus micro-task (pack `soundFocus`, B-1): after the say-it items, each drill word once. The keyword check on the
 // word itself stands in for its final sound ("mill" is not "milk"). Feedback names only the target; no score; never blocks.
-function soundFocus(body, ctx) {
+export function soundFocus(body, ctx) {
   const sf = ctx.pack.soundFocus;
   const items = sf && Array.isArray(sf.items) ? sf.items.filter(Boolean).map(String) : [];
   if (!items.length) return ctx.next();
@@ -79,7 +79,7 @@ function soundFocus(body, ctx) {
         if (!(r && r.pass && !r.self && !r.typed)) { i++; return show(); } // self-pass, typed or moved on: done
         widget.destroy(); widget = null;
         const box = body.querySelector("#sf-box");
-        box.innerHTML = '<p class="feedback good" lang="vi">' + biVi("I can hear the ending.", "Nghe rõ âm cuối rồi!") + "</p>" +
+        box.innerHTML = heardBox(r) + '<p class="feedback good" lang="vi">' + biVi("I can hear the ending.", "Nghe rõ âm cuối rồi!") + "</p>" +
           button({ en: "Next", vi: "Tiếp theo", kind: "primary", id: "sf-next", viFirst: true });
         box.querySelector("#sf-next").onclick = () => { i++; show(); };
       },

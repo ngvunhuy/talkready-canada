@@ -992,6 +992,7 @@ async function main() {
     const { runLesson, LESSON_LOOP } = await import("../js/engine/lesson-engine.js");
     const { renderStudyScript, exchangesOf, wordsOf } = await import("../js/engine/steps/dialogue.js");
     const { mountFallback } = await import("../js/ui/speak-check.js");
+    const { soundFocus } = await import("../js/engine/steps/speech-check.js");
     const { renderReview } = await import("../js/ui/review.js");
     const tts = await import("../js/speech/tts.js");
     const wait = ms => new Promise(r => setTimeout(r, ms));
@@ -1123,6 +1124,24 @@ async function main() {
         sf.map(x => x.word).join() === cc.soundFocus.items.join() && sf.every(x => x.target === "final-consonants" && x.tip && x.done && x.noScore && x.end === cc.soundFocus.endings[x.word]) &&
         afterSf === "sos" && /Thử giữ âm cuối nhé: milk — \/k\/\./.test(retryCopy) && /Hold the ending/.test(retryCopy) && !!probe.querySelector("#sc-done"));
       view.querySelector("#sos-next").click();
+
+      // Sound focus, spoken pass: the standard "I heard" readout shows the transcript beside the ending confirmation.
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition, realStart = SR && SR.prototype.start;
+      const sfSpoken = { supported: !!SR };
+      if (SR) {
+        SR.prototype.start = function () { setTimeout(() => { const res = [{ transcript: "milk" }]; res.isFinal = true; this.onresult({ results: [res] }); this.onend(); }, 10); };
+        state.settings.recognition = true;
+        const sfBody = document.createElement("div");
+        try {
+          soundFocus(sfBody, { pack: cc, next() {}, sub() {}, setCleanup() {} });
+          sfBody.querySelector("#sc-mic").click();
+          await until(() => sfBody.querySelector("#sf-next"), 5000);
+          Object.assign(sfSpoken, { heard: (sfBody.querySelector(".heard-text") || {}).textContent, label: (sfBody.querySelector(".heard-label") || {}).textContent,
+            ok: (sfBody.querySelector(".feedback.good") || {}).textContent, next: !!sfBody.querySelector("#sf-next") });
+        } finally { SR.prototype.start = realStart; state.settings.recognition = false; }
+      }
+      check("B-1 sound focus: a spoken pass shows the “I heard” transcript beside “Nghe rõ âm cuối rồi!” " + JSON.stringify(sfSpoken),
+        sfSpoken.supported && /milk/.test(sfSpoken.heard || "") && /I heard/.test(sfSpoken.label || "") && /Nghe rõ âm cuối rồi!/.test(sfSpoken.ok || "") && /I can hear the ending/.test(sfSpoken.ok || "") && sfSpoken.next);
       const known = new Set(state.packs["cafe-counter"].known || []);
       const cards = words.map(w => ({ w: w.word, c: state.srs[srs.key("cafe-counter", srs.wordCardId(w.word))] }));
       check("B-1 word cards: finishing Lesson 1 adds a review card per target word (due today; “Đã biết” words in 3 days) " + JSON.stringify({ known: [...known], due: cards.map(x => x.w + ":" + (x.c && x.c.due)) }),
