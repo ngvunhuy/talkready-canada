@@ -179,7 +179,7 @@ export async function renderReview(root, go) {
     });
   }
 
-  // Word card: hear the word (picture beside it), then say it, or pick its meaning from 3 (the two modes alternate).
+  // Word card: hear the word, then say it (picture as the cue), or pick its meaning from 3 (no picture until the answer: it would give the meaning away).
   // Graded by the same inferred-grade engine; a word has no numbers, so the number guard does not apply.
   function showWord({ k, p, pack, w }) {
     const line = wordLine(pack, w);
@@ -190,7 +190,7 @@ export async function renderReview(root, go) {
     const done = r => reveal(k, p, pack, line, inferGrade({ attempts, hint: false, target: "" }), r, w);
     root.innerHTML = '<div class="screen rv-word" data-k="' + esc(k) + '" data-mode="' + (pick ? "pick" : "say") + '">' + head(k, pack) +
       "<h2>" + (pick ? bi("Listen. What does this word mean?", "Nghe. Từ này nghĩa là gì?") : bi("Listen, then say the word", "Nghe rồi nói lại từ này")) + "</h2>" +
-      '<div class="card rv-wcard">' + (w.picture ? '<div class="wf-pic" aria-hidden="true">' + esc(w.picture) + "</div>" : "") + listenRow(w.word, "you", { line }) + "</div>" +
+      '<div class="card rv-wcard">' + (w.picture && !pick ? '<div class="wf-pic" aria-hidden="true">' + esc(w.picture) + "</div>" : "") + listenRow(w.word, "you", { line }) + "</div>" +
       '<div id="rv-box"></div></div>' + panel();
     wirePanel();
     speak(w.word, { line });
