@@ -52,7 +52,7 @@ customer elsewhere but a new coworker here).
 
 Phrase references can be an id string (`"5"`), `{ "phrase": "5" }`, or an inline `{ "en", "vi" }` object.
 
-### Off-script turns and variants (R-06, A1+ only: café 15–40 and First week)
+### Off-script turns and variants (R-06, A1+/A2 only: café 15–40, First week, Job interview, Supermarket, Bus & train)
 
 ```jsonc
 { "other": { "en": "Oh, wait — bacon and egg, not egg and cheese.", "vi": "…" },
