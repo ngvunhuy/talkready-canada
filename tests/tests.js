@@ -1213,6 +1213,8 @@ async function main() {
           fifthMay: ok("My date of birth is May 5, 1990.", "my date of birth is 5th may 1990"), fifthMayWords: ok("My date of birth is May 5, 1990.", "my date of birth is fifth may nineteen ninety"),
           juneForMay: !ok("My date of birth is May fifth, 1990.", "my date of birth is 5th june 1990"), mayFirst: ok("My date of birth is May fifth, 1990.", "my date of birth is 5 may 1990"),
           mayVerb: ok("May I have a coffee, please?", "can i have a coffee please"), aprilForMarch: !ok(birth, "my date of birth is april 4 1988"),
+          isoDate: ok("My date of birth is May fifth, 1990.", "my date of birth is 1990-05-05"), slashDate: ok("My date of birth is May fifth, 1990.", "my date of birth is 05/05/1990"),
+          isoWrong: !ok("My date of birth is May fifth, 1990.", "my date of birth is 1990-06-05"), isoBirth: ok(birth, "my date of birth is 1988-03-04"),
           sixthDayWrong: !ok("My birthday is May 5.", "my birthday is the sixth day of may"),
           ageSix: ok("My son has a cold. He is six.", "my son has a cold he is 6"), theFourthOf: ok(birth, "my date of birth is the 4th of march 1988"),
           doorCode: ok("The door code is four, two, one, seven.", "the door code is 4217 for apartment 4"),
