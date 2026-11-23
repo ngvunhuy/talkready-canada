@@ -134,6 +134,182 @@
     "write",
     "down"
    ]
+  },
+  {
+   "id": "s12",
+   "en": "Excuse me, which aisle is the rice in?",
+   "vi": "Xin lỗi, gạo ở dãy kệ nào vậy?",
+   "keywords": [
+    "aisle",
+    "rice"
+   ]
+  },
+  {
+   "id": "s13",
+   "en": "Sorry, I can't find the eggs. Can you help me?",
+   "vi": "Xin lỗi, tôi không tìm thấy trứng. Bạn giúp tôi được không?",
+   "keywords": [
+    "find",
+    "eggs",
+    "help"
+   ]
+  },
+  {
+   "id": "s14",
+   "en": "Do you have this in a bigger size?",
+   "vi": "Món này có cỡ lớn hơn không?",
+   "keywords": [
+    "bigger",
+    "size"
+   ]
+  },
+  {
+   "id": "s15",
+   "en": "Is this sold by weight?",
+   "vi": "Món này bán theo cân phải không?",
+   "keywords": [
+    "sold",
+    "weight"
+   ]
+  },
+  {
+   "id": "s16",
+   "en": "I need two bags of apples.",
+   "vi": "Tôi cần hai túi táo.",
+   "keywords": [
+    "two",
+    [
+     "bags",
+     "bag"
+    ],
+    "apples"
+   ]
+  },
+  {
+   "id": "s17",
+   "en": "Can I get half a pound of sliced turkey, please?",
+   "vi": "Cho tôi nửa pound gà tây thái lát được không?",
+   "keywords": [
+    "half",
+    "pound",
+    "turkey"
+   ]
+  },
+  {
+   "id": "s18",
+   "en": "Thin slices, please.",
+   "vi": "Thái lát mỏng giúp tôi nhé.",
+   "keywords": [
+    "thin",
+    "slices"
+   ]
+  },
+  {
+   "id": "s19",
+   "en": "That's perfect, thank you.",
+   "vi": "Vậy là vừa rồi, cảm ơn bạn.",
+   "keywords": [
+    "perfect",
+    "thank"
+   ]
+  },
+  {
+   "id": "s20",
+   "en": "Can I have a little more, please?",
+   "vi": "Cho tôi thêm một chút được không?",
+   "keywords": [
+    "little",
+    "more"
+   ]
+  },
+  {
+   "id": "s21",
+   "en": "Sorry, there's no price on this. Can you do a price check?",
+   "vi": "Xin lỗi, món này không có giá. Bạn kiểm tra giá giúp tôi được không?",
+   "keywords": [
+    "price",
+    "check"
+   ]
+  },
+  {
+   "id": "s22",
+   "en": "Sorry, let me check — do you mean round up for the food bank?",
+   "vi": "Xin lỗi, để tôi kiểm tra lại — ý bạn là làm tròn tiền để ủng hộ ngân hàng thực phẩm à?",
+   "keywords": [
+    [
+     "mean",
+     "check"
+    ],
+    [
+     "round",
+     "food bank"
+    ]
+   ]
+  },
+  {
+   "id": "s23",
+   "en": "No thanks, I brought my own bags.",
+   "vi": "Không cần đâu, cảm ơn, tôi mang túi của mình rồi.",
+   "keywords": [
+    "brought",
+    "own",
+    [
+     "bags",
+     "bag"
+    ]
+   ]
+  },
+  {
+   "id": "s24",
+   "en": "Could you help me pack my bags, please?",
+   "vi": "Bạn giúp tôi xếp đồ vào túi được không?",
+   "keywords": [
+    "help",
+    "pack",
+    [
+     "bags",
+     "bag"
+    ]
+   ]
+  },
+  {
+   "id": "s25",
+   "en": "Oh, sorry about that. Can I try another card?",
+   "vi": "Ồ, xin lỗi nhé. Tôi thử thẻ khác được không?",
+   "keywords": [
+    "try",
+    "another",
+    "card"
+   ]
+  },
+  {
+   "id": "s26",
+   "en": "Can I try the card again, please?",
+   "vi": "Tôi thử lại thẻ này được không?",
+   "keywords": [
+    "try",
+    "card",
+    "again"
+   ]
+  },
+  {
+   "id": "s27",
+   "en": "Thanks! I'll load the car fast. It's so cold out there!",
+   "vi": "Cảm ơn! Tôi sẽ chất đồ lên xe thật nhanh. Ngoài trời lạnh quá!",
+   "keywords": [
+    "load",
+    "car",
+    "cold"
+   ]
+  },
+  {
+   "id": "s28",
+   "en": "Can you put the eggs on top, please?",
+   "vi": "Bạn để trứng lên trên cùng giúp tôi nhé?",
+   "keywords": [
+    "eggs",
+    "top"
+   ]
   }
  ],
  "notes": [
@@ -144,6 +320,18 @@
   {
    "en": "Some items have tax added at checkout.",
    "vi": "Một số món sẽ cộng thêm thuế khi tính tiền."
+  },
+  {
+   "en": "At the deli counter, take a number and wait. Ask for the amount you want, like “half a pound”.",
+   "vi": "Ở quầy đồ nguội, hãy lấy số thứ tự và chờ. Nói lượng bạn muốn, ví dụ “half a pound” (nửa pound)."
+  },
+  {
+   "en": "If your card is declined, stay calm. Say “Sorry about that” and try again or use another card.",
+   "vi": "Nếu thẻ bị từ chối, cứ bình tĩnh. Nói “Sorry about that” rồi thử lại hoặc dùng thẻ khác."
+  },
+  {
+   "en": "Regina winter: groceries can freeze in a cold car. Load the bags fast, keep eggs and fruit in a warm spot and go straight home.",
+   "vi": "Mùa đông ở Regina: đồ ăn có thể bị đông đá trong xe lạnh. Hãy chất túi lên xe thật nhanh, để trứng và trái cây ở chỗ ấm và về nhà ngay."
   }
  ],
  "dialogue": {
@@ -283,6 +471,121 @@
    ],
    "character": "priya",
    "mood": "listening"
+  },
+  {
+   "id": "aisle-help",
+   "icon": "🥚",
+   "character": "leo",
+   "mood": "listening",
+   "role": {
+    "en": "Store staff",
+    "vi": "Nhân viên siêu thị"
+   },
+   "title": {
+    "en": "Help in the aisle",
+    "vi": "Nhờ giúp ở dãy kệ"
+   },
+   "goal": {
+    "en": "Find the eggs, get a price check, check the cashier's surprise question and pay after a card problem.",
+    "vi": "Tìm trứng, nhờ kiểm tra giá, hỏi lại câu hỏi bất ngờ của thu ngân và trả tiền sau khi thẻ bị lỗi."
+   },
+   "taskOutcome": {
+    "en": "You found an item with help, got a price check and fixed a declined card politely.",
+    "vi": "Bạn đã nhờ người giúp tìm đồ, nhờ kiểm tra giá và lịch sự xử lý khi thẻ bị từ chối.",
+    "can": {
+     "en": "Get help in a store and fix a payment problem",
+     "vi": "Nhờ giúp trong cửa hàng và xử lý lỗi thanh toán"
+    }
+   },
+   "turns": [
+    {
+     "other": {
+      "en": "Hi there! Are you finding everything okay?",
+      "vi": "Chào bạn! Bạn tìm đồ có được không?"
+     },
+     "you": [
+      "s13"
+     ],
+     "hint": {
+      "vi": "Nói bạn không tìm thấy trứng và nhờ giúp"
+     },
+     "mood": "greeting"
+    },
+    {
+     "other": {
+      "en": "Sure! The eggs are at the back, by the milk. Anything else?",
+      "vi": "Được chứ! Trứng ở phía sau, cạnh sữa. Còn gì nữa không?"
+     },
+     "you": [
+      "s21"
+     ],
+     "hint": {
+      "vi": "Món này không có giá: nhờ kiểm tra giá"
+     }
+    },
+    {
+     "other": {
+      "en": "No problem, I can check it at the till. Do you want to round up for the food bank, and do you need a receipt?",
+      "vi": "Không sao, tôi kiểm tra ở quầy tính tiền nhé. Bạn có muốn làm tròn tiền để ủng hộ ngân hàng thực phẩm không, và bạn có cần hoá đơn không?"
+     },
+     "you": [
+      "s22"
+     ],
+     "hint": {
+      "vi": "Câu hỏi bất ngờ, hai ý trong một câu: hỏi lại để kiểm tra"
+     },
+     "offScript": {
+      "kind": "twoInOne",
+      "confirm": [
+       "round",
+       "food bank"
+      ]
+     },
+     "reply": {
+      "en": "Yes, round up to the next dollar for the food bank. It's okay to say no.",
+      "vi": "Đúng, làm tròn lên đô tiếp theo để ủng hộ ngân hàng thực phẩm. Bạn nói không cũng được."
+     }
+    },
+    {
+     "other": {
+      "en": "And do you need any bags today?",
+      "vi": "Hôm nay bạn có cần túi không?"
+     },
+     "you": [
+      "s23"
+     ],
+     "hint": {
+      "vi": "Bạn mang túi của mình rồi"
+     }
+    },
+    {
+     "other": {
+      "en": "Hmm, sorry, your card was declined.",
+      "vi": "Hừm, xin lỗi, thẻ của bạn bị từ chối."
+     },
+     "you": [
+      "s25",
+      "s26"
+     ],
+     "hint": {
+      "vi": "Bình tĩnh: xin lỗi và thử thẻ khác hoặc thử lại"
+     },
+     "mood": "thinking"
+    },
+    {
+     "other": {
+      "en": "That worked! Stay warm out there.",
+      "vi": "Được rồi! Ra ngoài nhớ giữ ấm nhé."
+     },
+     "you": [
+      "s27"
+     ],
+     "hint": {
+      "vi": "Cảm ơn và nói bạn sẽ chất đồ lên xe nhanh vì trời lạnh"
+     },
+     "mood": "happy"
+    }
+   ]
   }
  ],
  "sos": {
