@@ -6,7 +6,7 @@ import { state, save } from "../storage.js";
 import { cfg } from "../admin-config.js";
 import * as rec from "../speech/recognition.js";
 import { keywordsFor, check } from "../speech/keywords.js";
-import { esc, bi, button, listenRow } from "./dom.js";
+import { esc, bi, biVi, button, listenRow } from "./dom.js";
 
 // "Speech steps off": the learner's own setting or the admin switch forces self-check / type mode.
 export const speechStepsOff = () => !state.settings.recognition || !cfg("speech_recognition_enabled");
@@ -53,6 +53,7 @@ export const heardBox = (r, typed) => '<div class="heard"><div class="heard-labe
 // and by any speaking step (e.g. Shadow) whose microphone path failed.
 // opts: { phrases, who, code?, heard?: result, retry?: fn, forced?: bool, onStart, onAttempt, onDone, onFail }
 // onStart runs when a new attempt begins (speaking or typing), so callers can clear the previous attempt's feedback.
+// opts.tryMsg: { en, vi } shown instead of the generic message after a recognised answer without the key words.
 // opts.accept: extra keyword sets that also count as a pass (e.g. repair + confirm on off-script turns).
 export function judge(keywords, transcripts, accept) {
   const r = check(keywords, transcripts);
@@ -78,7 +79,7 @@ export function mountFallback(el, opts) {
   function renderPanel() {
     const msg = opts.forced
       ? '<p class="feedback">' + bi("Say it out loud, then tap “I said it” – or type it.", "Hãy nói to, rồi chạm “Tôi đã nói” – hoặc gõ câu trả lời.") + "</p>"
-      : code ? '<p class="feedback try" role="status" data-code="' + code + '">' + bi(FAIL[code][0], FAIL[code][1]) + "</p>"
+      : code ? '<p class="feedback try" role="status" data-code="' + code + '">' + (code === "nomatch" && opts.tryMsg ? biVi(opts.tryMsg) : bi(FAIL[code][0], FAIL[code][1])) + "</p>"
       : '<p class="feedback">' + bi("Say it out loud. Then listen and compare.", "Hãy nói to. Sau đó nghe và so sánh.") + "</p>";
     el.innerHTML = '<div class="speak fallback" data-state="' + (opts.forced ? "self" : code ? "fail" : "self") + '">' +
       notice + msg + (opts.heard ? heardBox(opts.heard) : "") +
@@ -147,7 +148,7 @@ export function mountSpeakCheck(el, opts) {
   let alive = true;
 
   function finish(result) { rec.abort(); opts.onDone && opts.onDone(result); }
-  const fallback = extra => mountFallback(el, Object.assign({ phrases: opts.phrases, line: opts.line, accept: opts.accept, doneOnPass: opts.doneOnPass, who: opts.who, listen: opts.listen, onStart: opts.onStart, onAttempt: opts.onAttempt, onDone: finish, onFail: opts.onFail }, extra));
+  const fallback = extra => mountFallback(el, Object.assign({ phrases: opts.phrases, line: opts.line, accept: opts.accept, tryMsg: opts.tryMsg, doneOnPass: opts.doneOnPass, who: opts.who, listen: opts.listen, onStart: opts.onStart, onAttempt: opts.onAttempt, onDone: finish, onFail: opts.onFail }, extra));
 
   function renderIdle() {
     el.innerHTML = '<div class="speak" data-state="idle">' +

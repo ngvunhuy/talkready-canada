@@ -14,6 +14,7 @@ lineRef scheme (stable, derived from pack structure):
   rp-<roleplayId>-<turn>-natural  Challenge-level natural-speed partner line (if the turn has one)
   rp-<roleplayId>-<turn>-reply  partner reply after the learner's answer (if the turn has one)
   sos-<index>             SOS card phrase <index> (narrator)
+  w-<word>                target word / sound-focus word (narrator)
 
 Usage: pip install edge-tts   (ffmpeg/ffprobe needed for durations and transcoding)
        python3 tools/generate_audio.py [--pack ID ...] [--force] [--dry-run]
@@ -63,6 +64,13 @@ def lines_for(pack, casting):
         x = resolve(pmap, ref)
         if x and x.get("en"):
             yield f"sos-{i}", learner, x["en"]
+    # B-1 target words and sound-focus drill words: one clip each (narrator).
+    seen = set()
+    for w in [x.get("word", "") for x in pack.get("words") or []] + list((pack.get("soundFocus") or {}).get("items") or []):
+        wid = str(w).strip().lower()
+        if wid and wid not in seen:
+            seen.add(wid)
+            yield f"w-{wid}", learner, str(w).strip()
 
 
 def is_fast(en, casting):

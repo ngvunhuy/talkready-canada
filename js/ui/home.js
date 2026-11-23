@@ -48,8 +48,14 @@ export function packPercent(p) {
 const FLAME = '<span class="flame" aria-hidden="true"><svg viewBox="0 0 28 32"><path class="fl-o" d="M14 1 C16 8 25 12 25 21 A11 11 0 0 1 3 21 C3 15 7 12 8 7 C10 10 11 12 12 12 C12 8 12 5 14 1 Z" fill="#e8562a"/>' +
   '<path class="fl-i" d="M14 14 C15 18 20 20 20 24 A6 6 0 0 1 8 24 C8 21 10 20 11 17 C12 19 13 19 13.5 19 C13.5 17 13 16 14 14 Z" fill="#f8c33c"/></svg></span>';
 
+// A finished lesson with target words: its Study Script one tap from its card.
+export const scriptLink = (p, s = state) => ((p.words || []).length && s.packs[p.id] && s.packs[p.id].lessons > 0
+  ? '<button class="link script-link" data-script="' + esc(p.id) + '"><span aria-hidden="true">📖</span> ' + biVi("Study script", "Đọc lại bài") + "</button>" : "");
+
 export async function renderHome(root, go) {
-  const packs = (await loadAllPacks()).filter(p => packVisible(p.id));
+  const all = await loadAllPacks();
+  srs.seedWords(all); // word cards for lessons finished before word data existed
+  const packs = all.filter(p => packVisible(p.id));
   await Promise.all([loadNumbers().catch(e => console.warn(e)), loadGreetings()]);
   const open = packs.filter(p => !lockedForMe(p));
   if (isSimple()) return renderSimpleHome(root, go, open, packs);
@@ -80,7 +86,7 @@ export async function renderHome(root, go) {
         return '<button class="pack-item small' + (lk ? " locked" : "") + '" data-pack="' + esc(p.id) + '"><span class="pack-ico" aria-hidden="true">' + esc(p.icon) + "</span>" +
           '<span class="pack-txt"><b>' + esc(p.title.en) + '</b><span class="vi">' + pc.rp + "/" + pc.total + " role-plays · " + pc.lessons + " " + (pc.lessons === 1 ? "lesson" : "lessons") + "</span>" +
           (lk ? '<span class="tiny lock-why">🔒 ' + bi(lockReason(p)) + "</span>" : '<span class="pbar thin"><span style="width:' + Math.round(pc.frac * 100) + '%"></span></span>') + "</span>" +
-          (lk ? '<span class="lock-ico" aria-label="Locked / Đã khoá">🔒</span>' : pc.frac >= 1 ? '<span class="tick">✓</span>' : '<span class="chev">›</span>') + "</button>";
+          (lk ? '<span class="lock-ico" aria-label="Locked / Đã khoá">🔒</span>' : pc.frac >= 1 ? '<span class="tick">✓</span>' : '<span class="chev">›</span>') + "</button>" + scriptLink(p);
       })) + "</div>" +
       button({ en: "Review" + (due ? " · " + due + " due now" : ""), vi: due ? "Ôn tập · " + due + " thẻ đến hạn" : "Ôn tập", icon: "🔁", kind: "secondary", id: "home-review" }) +
     "</div>";
@@ -88,6 +94,7 @@ export async function renderHome(root, go) {
   root.querySelector("#home-review").onclick = () => go("#/review");
   root.querySelector("#home-map").onclick = () => go("#/map");
   root.querySelectorAll("[data-pack]").forEach(b => b.onclick = () => go("#/pack/" + b.dataset.pack));
+  root.querySelectorAll("[data-script]").forEach(b => b.onclick = () => go("#/script/" + b.dataset.script));
   root.querySelectorAll("[data-numbers]").forEach(b => b.onclick = () => go("#/numbers"));
   wireComeback(root, go, { next, fresh });
   wireRecap(root, letter, () => renderHome(root, go));
