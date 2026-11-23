@@ -813,10 +813,14 @@ async function main() {
         const heard = pk.dialogue.lines.map(l => l.vi), phraseVi = pk.phrases.map(p => p.vi);
         const [right, ...wrong] = g.options.map(o => o.vi);
         if (right !== pk.dialogue.lines[g.line].vi || pk.dialogue.lines[g.line].speaker !== "other") dishonest.push(pk.id + " answer");
-        if (wrong.some(v => !phraseVi.includes(v) || heard.includes(v))) dishonest.push(pk.id + " distractor");
+        const n = t => " " + String(t || "").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim() + " ";
+        const inLine = v => pk.dialogue.lines.some(l => n(l.vi).includes(n(v)) || n(v).includes(n(l.vi)));
+        if (wrong.some(v => !phraseVi.includes(v) || heard.includes(v) || inLine(v))) dishonest.push(pk.id + " distractor");
       }
     }
     window.__noGist = noGist;
+    const ji = sceneInfo(all.find(p => p.id === "cafe-job-interview"));
+    check("scene card: the person she meets is the dialogue's other speaker, never the modelled job seeker " + JSON.stringify(ji), !/Mai Anh/.test(ji.other) && !ji.charId);
     check("gist: authored for the 3 pilot packs; every fallback answer is a line the other speaker says and every distractor is a pack phrase not in the dialogue (" +
       all.length + " packs, reveal-only: " + (noGist.join(", ") || "none") + ")", !dishonest.length && PILOTS.every(id => !noGist.includes(id)), dishonest.join("; "));
 
@@ -862,11 +866,13 @@ async function main() {
         wrongBtn.disabled && opts.filter(b => !b.disabled).length === opts.length - 1 && !view.querySelector("#dlg-reveal"));
       opts.find(b => +b.dataset.k === g.answer).click();
       view.querySelector("#dlg-reveal").click();
-      const revealStart = lf().dataset.phase, hiddenAtStart = [...view.querySelectorAll(".bubble")].filter(b => b.hidden).length;
+      const shown = el => getComputedStyle(el).display !== "none";
+      const revealStart = lf().dataset.phase, hiddenAtStart = [...view.querySelectorAll(".bubble")].filter(b => !shown(b)).length,
+        controlsAtStart = ["#dlg-all", "#dlg-next"].filter(sel => shown(view.querySelector(sel)));
       await until(() => !view.querySelector("#dlg-next").hidden);
       const bubbles = [...view.querySelectorAll(".bubble")];
-      check("listen-first: read & hear reveals the lines one by one as they replay; her lines are marked as hers",
-        revealStart === "reveal" && hiddenAtStart >= bubbles.length - 1 && bubbles.every(b => !b.hidden) &&
+      check("listen-first: read & hear reveals the lines one by one as they replay (unplayed lines and replay-all are not displayed); her lines are marked as hers " + JSON.stringify({ hiddenAtStart, controlsAtStart }),
+        revealStart === "reveal" && hiddenAtStart >= bubbles.length - 1 && !controlsAtStart.length && bubbles.every(shown) && shown(view.querySelector("#dlg-all")) &&
         view.querySelectorAll(".bubble.mine").length === cc.dialogue.lines.filter(l => l.speaker === "you").length && view.querySelector(".bubble.mine .mine-tag"));
       played.length = 0;
       view.querySelector('#dlg-rate .seg-opt[data-r="0.75"]').click();
