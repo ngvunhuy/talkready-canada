@@ -10,7 +10,7 @@ const view = document.getElementById("view");
 const root = document.documentElement;
 const reduce = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : { matches: false };
 const seen = new WeakSet();
-let lastStep = "", cuedStep = "";
+let lastStep = "";
 let stepsSeen = new Set();
 
 const once = el => (seen.has(el) ? false : (seen.add(el), true));
@@ -80,7 +80,7 @@ function stepKey(body) {
 
 function stepTransition() {
   const body = view.querySelector("#lesson-body");
-  if (!body) { lastStep = ""; cuedStep = ""; stepsSeen = new Set(); return; }
+  if (!body) { lastStep = ""; stepsSeen = new Set(); return; }
   const key = stepKey(body);
   if (key === lastStep) return;
   const first = !lastStep;
@@ -88,8 +88,6 @@ function stepTransition() {
   const name = view.querySelector("#lesson-step");
   if (name && !body.querySelector(".finish")) stepsSeen.add(name.childNodes[0] ? name.childNodes[0].textContent.trim() : name.textContent);
   companionSet("step", first ? "greeting" : "listening");
-  const stepName = name ? name.textContent : "";
-  if (stepName !== cuedStep && view.querySelector("#sc-mic, #sh-rec, #rp-start")) { cuedStep = stepName; sfx("attention"); } // gentle "your turn to speak", once per step
   if (!first) replay(body, "step-in");
 }
 
@@ -226,6 +224,7 @@ function scan() {
   view.querySelectorAll(".feedback.good, .feedback.try").forEach(el => once(el) && react(el));
   view.querySelectorAll(".finish").forEach(el => once(el) && finishMoment(el));
   view.querySelectorAll(".ring-fg").forEach(el => once(el) && ring(el));
+  view.querySelectorAll("#lesson-body #sc-mic, #lesson-body #sh-rec").forEach(el => once(el) && sfx("attention")); // gentle "your turn to speak" when the mic/record button appears
   pickLead();
 }
 
