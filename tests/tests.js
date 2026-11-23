@@ -1168,20 +1168,23 @@ async function main() {
           const w = words.find(x => srs.key("cafe-counter", srs.wordCardId(x.word)) === k);
           const opts = [...view.querySelectorAll(".rv-opt")];
           const wrong = opts.find(b => b.textContent !== w.vi);
-          if (graded.filter(g => g.mode === "pick").length === 0) wrong.click(); // one miss first: a recognition retry is graded again
-          opts.find(b => b.textContent === w.vi).click();
+          if (graded.filter(g => g.mode === "pick").length === 0) wrong.click(); // the first pick card is answered wrong: graded again, still revealed
+          else opts.find(b => b.textContent === w.vi).click();
           graded.push({ k, mode, pic, opts: opts.length, noText: !wcard.querySelector(".stress") });
         } else if (wcard) {
           graded.push({ k, mode, pic, noText: !wcard.querySelector(".stress") });
           view.querySelector("#sc-done").click();
         } else if (view.querySelector("#sc-done")) view.querySelector("#sc-done").click();
         if (!view.querySelector("#rv-next")) break;
-        if (wcard) graded[graded.length - 1].revealPic = !!view.querySelector(".rv-reveal .wf-pic");
+        if (wcard) {
+          const w = words.find(x => srs.key("cafe-counter", srs.wordCardId(x.word)) === k), rv = view.querySelector(".rv-reveal");
+          graded[graded.length - 1].revealPic = !!(rv && rv.querySelector(".wf-pic") && rv.querySelector(".wf-pic").textContent === w.picture && rv.textContent.includes(w.vi));
+        }
         view.querySelector("#rv-next").click();
         if (k) Object.assign(graded[graded.length - 1], { last: state.srs[k] && state.srs[k].last });
       }
       const wg = graded.filter(g => g.last);
-      check("B-1 word cards in Review: say and pick-the-meaning modes alternate (picture is the say cue; hidden on pick until the answer); both graded by the inferred-grade engine (self-pass = good, pick after a miss = again) " + JSON.stringify(graded.map(g => [g.k.split("/")[1], g.mode, g.last && g.last.how, g.last && g.last.q])),
+      check("B-1 word cards in Review: say and pick-the-meaning modes alternate (picture is the say cue; on pick it is hidden until the answer, then shown with the meaning after a right or a wrong pick); both graded by the inferred-grade engine (self-pass = good, wrong pick = again) " + JSON.stringify(graded.map(g => [g.k.split("/")[1], g.mode, g.last && g.last.how, g.last && g.last.q])),
         new Set(wg.map(g => g.k)).size === words.length && graded.some(g => g.mode === "say") && graded.some(g => g.mode === "pick" && g.opts === 3) && graded.every(g => g.noText) &&
         graded.every(g => g.revealPic && g.pic === (g.mode === "say")) &&
         wg.filter(g => g.mode === "say").every(g => g.last.how === "self" && g.last.q === srs.GRADES.good) &&
