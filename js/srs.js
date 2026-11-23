@@ -172,7 +172,7 @@ const small = t => (t in UNITS ? UNITS[t] : t in TENS ? TENS[t] : null);
 export function numbersIn(text) {
   const toks = String(text || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim().split(" ").filter(Boolean);
   const out = [];
-  const nearMonth = i => [i - 2, i - 1, i + 1, i + 2].some(j => MONTHS.has(toks[j]));
+  const nearMonth = i => [i - 3, i - 2, i - 1, i + 1, i + 2, i + 3].some(j => MONTHS.has(toks[j])); // "the fifth day of May"
   const isNum = t => t != null && (/^\d+$/.test(t) || small(t) != null);
   const valueAt = i => (/^\d+$/.test(toks[i]) ? Number(toks[i]) : small(toks[i]));
   for (let i = 0; i < toks.length; i++) {
