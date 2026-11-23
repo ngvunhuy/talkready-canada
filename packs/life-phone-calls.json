@@ -589,6 +589,28 @@
   "p29",
   "p19"
  ],
+ "listenPick": [
+  {
+   "phrase": "p1",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "p10",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "p9",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "p29",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "p19",
+   "kind": "meaning"
+  }
+ ],
  "roleplays": [
   {
    "id": "book-clinic",

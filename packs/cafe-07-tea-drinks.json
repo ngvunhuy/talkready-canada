@@ -303,6 +303,28 @@
   "4",
   "6"
  ],
+ "listenPick": [
+  {
+   "phrase": "1",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "2",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "3",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "4",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "6",
+   "kind": "meaning"
+  }
+ ],
  "roleplays": [
   {
    "id": "tea",

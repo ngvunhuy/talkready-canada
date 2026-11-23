@@ -335,6 +335,28 @@
   "7",
   "8"
  ],
+ "listenPick": [
+  {
+   "phrase": "2",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "4",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "5",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "7",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "8",
+   "kind": "meaning"
+  }
+ ],
  "roleplays": [
   {
    "id": "shift",

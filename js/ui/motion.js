@@ -142,11 +142,12 @@ function litKeywords(scope) {
 }
 
 // ---------- Completion moment ----------
-// A pack may replace any line with "finishWell": { "<key>": { "en", "vi" } }.
+// A pack may replace any line with "finishWell": { "<key>": { "en", "vi" } }. The role-play line names the
+// role-play's own counterpart (set on .finish by the lesson engine); a pack override is used only when the task was reached.
 const WELL = [
-  ["roleplay", /role|đóng vai/i, "You handled a real customer in role-play", "Bạn đã tiếp một vị khách trong phần đóng vai"],
+  ["roleplay", /role|đóng vai/i, null, null],
   ["say", /say it|speak|nói câu/i, "You spoke English on your own", "Bạn đã tự nói tiếng Anh"],
-  ["dialogue", /conversation|dialogue|hội thoại/i, "You understood a real café conversation", "Bạn đã nghe hiểu một đoạn hội thoại thật ở quán"],
+  ["dialogue", /conversation|dialogue|hội thoại/i, "You understood a real conversation", "Bạn đã nghe hiểu một đoạn hội thoại thật"],
   ["shadow", /shadow|nói theo/i, "You said the lines out loud", "Bạn đã nói to các câu"],
   ["phrases", /phrase|cụm/i, "You learned the key phrases", "Bạn đã học các cụm từ chính"],
 ];
@@ -158,8 +159,17 @@ async function finishMoment(finish) {
   const m = location.hash.match(/^#\/lesson\/([\w-]+)$/);
   const pack = m ? await loadPack(m[1]).catch(() => null) : null;
   const over = (pack && pack.finishWell) || {};
+  const d = finish.dataset;
   WELL.forEach(([key, re, en, vi]) => {
     if (!re.test(names) || said.length >= 3) return;
+    if (key === "roleplay") {
+      const reached = d.rpReached === "true";
+      if (reached && over.roleplay) said.push(bi(over.roleplay.en, over.roleplay.vi));
+      else if (d.rpName) said.push(reached
+        ? bi("You did the task with " + d.rpName + " (" + d.rpRoleEn + ") in role-play", "Bạn đã làm được việc với " + d.rpName + " (" + d.rpRoleVi + ") trong phần đóng vai")
+        : bi("You went through the whole scene with " + d.rpName + " (" + d.rpRoleEn + ")", "Bạn đã đi hết cảnh với " + d.rpName + " (" + d.rpRoleVi + ")"));
+      return;
+    }
     const o = over[key];
     said.push(o ? bi(o.en, o.vi) : bi(en, vi));
   });

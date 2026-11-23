@@ -356,6 +356,28 @@
   "5",
   "8"
  ],
+ "listenPick": [
+  {
+   "phrase": "2",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "3",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "4",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "5",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "8",
+   "kind": "meaning"
+  }
+ ],
  "roleplays": [
   {
    "id": "first-shift",

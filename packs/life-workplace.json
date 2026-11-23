@@ -467,6 +467,28 @@
   "k9",
   "k24"
  ],
+ "listenPick": [
+  {
+   "phrase": "k3",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "k5",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "k19",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "k9",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "k24",
+   "kind": "meaning"
+  }
+ ],
  "roleplays": [
   {
    "id": "call-sick",

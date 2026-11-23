@@ -436,6 +436,28 @@
   "11",
   "18"
  ],
+ "listenPick": [
+  {
+   "phrase": "2",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "7",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "9",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "11",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "18",
+   "kind": "meaning"
+  }
+ ],
  "roleplays": [
   {
    "id": "rush",

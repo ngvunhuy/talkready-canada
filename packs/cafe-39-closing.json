@@ -448,6 +448,28 @@
   "14",
   "15"
  ],
+ "listenPick": [
+  {
+   "phrase": "3",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "2",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "10",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "14",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "15",
+   "kind": "meaning"
+  }
+ ],
  "roleplays": [
   {
    "id": "last-orders",

@@ -390,6 +390,28 @@
   "p7",
   "p13"
  ],
+ "listenPick": [
+  {
+   "phrase": "p1",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "p2",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "p6",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "p7",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "p13",
+   "kind": "meaning"
+  }
+ ],
  "roleplays": [
   {
    "id": "pickup",

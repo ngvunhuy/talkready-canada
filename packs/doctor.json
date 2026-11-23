@@ -392,6 +392,24 @@
   "d4",
   "d5"
  ],
+ "listenPick": [
+  {
+   "phrase": "d2",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "d3",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "d4",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "d5",
+   "kind": "meaning"
+  }
+ ],
  "roleplays": [
   {
    "id": "walkin",

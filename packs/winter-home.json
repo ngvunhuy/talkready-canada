@@ -464,6 +464,24 @@
   "w3",
   "w4"
  ],
+ "listenPick": [
+  {
+   "phrase": "w1",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "w2",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "w3",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "w4",
+   "kind": "meaning"
+  }
+ ],
  "roleplays": [
   {
    "id": "landlord",

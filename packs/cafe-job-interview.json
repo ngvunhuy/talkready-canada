@@ -774,6 +774,28 @@
   "31",
   "35"
  ],
+ "listenPick": [
+  {
+   "phrase": "7",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "9",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "28",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "31",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "35",
+   "kind": "meaning"
+  }
+ ],
  "roleplays": [
   {
    "id": "interview",

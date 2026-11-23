@@ -470,6 +470,28 @@
   "s17",
   "s22"
  ],
+ "listenPick": [
+  {
+   "phrase": "s1",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "s2",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "s16",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "s17",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "s22",
+   "kind": "meaning"
+  }
+ ],
  "roleplays": [
   {
    "id": "meet-neighbour",

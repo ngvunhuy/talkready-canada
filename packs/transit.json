@@ -387,6 +387,24 @@
   "t4",
   "t6"
  ],
+ "listenPick": [
+  {
+   "phrase": "t1",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "t3",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "t4",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "t6",
+   "kind": "meaning"
+  }
+ ],
  "roleplays": [
   {
    "id": "driver",

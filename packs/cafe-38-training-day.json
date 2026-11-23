@@ -442,6 +442,28 @@
   "7",
   "12"
  ],
+ "listenPick": [
+  {
+   "phrase": "4",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "5",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "6",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "7",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "12",
+   "kind": "meaning"
+  }
+ ],
  "roleplays": [
   {
    "id": "train-leo",

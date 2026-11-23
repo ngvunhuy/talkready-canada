@@ -560,6 +560,28 @@
   "23",
   "33"
  ],
+ "listenPick": [
+  {
+   "phrase": "2",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "4",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "6",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "23",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "33",
+   "kind": "meaning"
+  }
+ ],
  "roleplays": [
   {
    "id": "regular",
