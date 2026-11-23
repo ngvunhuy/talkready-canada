@@ -1,0 +1,890 @@
+{
+ "schemaVersion": 1,
+ "id": "cafe-40-full-shift",
+ "version": 1,
+ "status": "complete",
+ "level": "a2",
+ "icon": "🏆",
+ "title": {
+  "en": "Café 40 · Capstone: one full shift",
+  "vi": "Cà phê 40 · Bài tổng kết: trọn một ca làm"
+ },
+ "canDo": {
+  "en": "I can work one full café shift in familiar situations: open with my team, take orders in a rush, stay calm with a problem and call Jake early, and close with a handover.",
+  "vi": "Tôi có thể làm trọn một ca ở quán cà phê trong những tình huống quen thuộc: mở cửa cùng đồng nghiệp, nhận order lúc đông khách, giữ bình tĩnh khi có vấn đề và gọi anh Jake sớm, và đóng cửa có bàn giao."
+ },
+ "taskOutcome": {
+  "en": "I can work one full café shift in familiar situations, from opening to closing.",
+  "vi": "Tôi có thể làm trọn một ca ở quán cà phê trong những tình huống quen thuộc, từ lúc mở cửa đến lúc đóng cửa.",
+  "can": {
+   "en": "I can work one full café shift",
+   "vi": "Tôi có thể làm trọn một ca ở quán cà phê"
+  }
+ },
+ "hero": {
+  "character": "baohoa",
+  "scene": "cafe",
+  "hookEn": "Opening, the rush, a problem, closing — one whole shift. You have practised every part.",
+  "hookVi": "Mở cửa, giờ cao điểm, một vấn đề, đóng cửa — trọn một ca. Bạn đã luyện từng phần rồi."
+ },
+ "roles": {
+  "you": {
+   "en": "Barista",
+   "vi": "Nhân viên pha chế"
+  },
+  "other": {
+   "en": "Team and customers",
+   "vi": "Đồng nghiệp và khách"
+  }
+ },
+ "phrases": [
+  {
+   "id": "1",
+   "n": 1,
+   "en": "Hi, everyone! Good morning.",
+   "vi": "Chào mọi người! Chào buổi sáng.",
+   "keywords": [
+    "everyone",
+    "morning"
+   ]
+  },
+  {
+   "id": "2",
+   "n": 2,
+   "en": "The espresso machine is on and warm.",
+   "vi": "Máy pha espresso đã bật và nóng rồi.",
+   "keywords": [
+    "machine",
+    "on",
+    "warm"
+   ]
+  },
+  {
+   "id": "3",
+   "n": 3,
+   "en": "I'll unlock the door at seven.",
+   "vi": "Tôi sẽ mở khóa cửa lúc bảy giờ.",
+   "keywords": [
+    [
+     "unlock",
+     "open"
+    ],
+    "door",
+    [
+     "seven",
+     "7"
+    ]
+   ]
+  },
+  {
+   "id": "4",
+   "n": 4,
+   "en": "Let me read that back.",
+   "vi": "Để tôi đọc lại đơn nhé.",
+   "keywords": [
+    "read",
+    "back"
+   ]
+  },
+  {
+   "id": "5",
+   "n": 5,
+   "en": "An iced latte with an extra shot and less ice.",
+   "vi": "Một ly latte đá thêm một shot và ít đá.",
+   "keywords": [
+    "iced",
+    "shot",
+    "less"
+   ]
+  },
+  {
+   "id": "6",
+   "n": 6,
+   "en": "So, a medium latte with oat milk. Is that right?",
+   "vi": "Vậy là một ly latte cỡ vừa sữa yến mạch. Đúng không ạ?",
+   "keywords": [
+    [
+     "is that right",
+     "that right"
+    ],
+    "medium",
+    [
+     "latte",
+     "oat"
+    ]
+   ]
+  },
+  {
+   "id": "7",
+   "n": 7,
+   "en": "We are very busy right now.",
+   "vi": "Bây giờ quán đang rất đông.",
+   "keywords": [
+    "busy"
+   ]
+  },
+  {
+   "id": "8",
+   "n": 8,
+   "en": "Your order is next.",
+   "vi": "Đơn của bạn là đơn tiếp theo.",
+   "keywords": [
+    "order",
+    "next"
+   ]
+  },
+  {
+   "id": "9",
+   "n": 9,
+   "en": "Can you help me for a minute?",
+   "vi": "Bạn giúp tôi một phút được không?",
+   "keywords": [
+    "help",
+    "minute"
+   ]
+  },
+  {
+   "id": "10",
+   "n": 10,
+   "en": "Just to confirm, you would like a muffin, not a croissant?",
+   "vi": "Xác nhận lại nhé, bạn muốn bánh muffin, không phải bánh sừng bò ạ?",
+   "keywords": [
+    [
+     "confirm",
+     "confirming"
+    ],
+    "muffin",
+    "croissant"
+   ]
+  },
+  {
+   "id": "11",
+   "n": 11,
+   "en": "I'm sorry for the wait. Let me check your order right now.",
+   "vi": "Xin lỗi đã để bạn chờ. Để tôi kiểm tra đơn của bạn ngay bây giờ.",
+   "keywords": [
+    "sorry",
+    "check",
+    "order"
+   ]
+  },
+  {
+   "id": "12",
+   "n": 12,
+   "en": "It will be about five more minutes.",
+   "vi": "Khoảng năm phút nữa sẽ xong.",
+   "keywords": [
+    [
+     "five",
+     "5"
+    ],
+    "minutes"
+   ]
+  },
+  {
+   "id": "13",
+   "n": 13,
+   "en": "I understand. I'll get my manager to help us.",
+   "vi": "Tôi hiểu. Tôi sẽ gọi quản lý đến giúp chúng ta.",
+   "keywords": [
+    "understand",
+    "manager"
+   ]
+  },
+  {
+   "id": "14",
+   "n": 14,
+   "en": "Jake, can you help me, please?",
+   "vi": "Anh Jake, anh giúp tôi được không?",
+   "keywords": [
+    [
+     "jake",
+     "jack"
+    ],
+    "help"
+   ]
+  },
+  {
+   "id": "15",
+   "n": 15,
+   "en": "Sorry, it says declined.",
+   "vi": "Xin lỗi, máy báo thẻ bị từ chối.",
+   "keywords": [
+    "declined"
+   ]
+  },
+  {
+   "id": "16",
+   "n": 16,
+   "en": "Do you have another card?",
+   "vi": "Bạn có thẻ khác không?",
+   "keywords": [
+    "another",
+    "card"
+   ]
+  },
+  {
+   "id": "17",
+   "n": 17,
+   "en": "It went through. Thank you!",
+   "vi": "Thanh toán thành công rồi. Cảm ơn bạn!",
+   "keywords": [
+    "went",
+    "through"
+   ]
+  },
+  {
+   "id": "18",
+   "n": 18,
+   "en": "Last call! Anything else?",
+   "vi": "Gọi món lần cuối! Còn gì nữa không ạ?",
+   "keywords": [
+    "last",
+    "call"
+   ]
+  },
+  {
+   "id": "19",
+   "n": 19,
+   "en": "We close in ten minutes.",
+   "vi": "Mười phút nữa chúng tôi đóng cửa.",
+   "keywords": [
+    "close",
+    [
+     "ten",
+     "10"
+    ],
+    "minutes"
+   ]
+  },
+  {
+   "id": "20",
+   "n": 20,
+   "en": "I'll clean the tables, and you do the dishes.",
+   "vi": "Tôi lau bàn, còn bạn rửa chén.",
+   "keywords": [
+    "tables",
+    "dishes"
+   ]
+  },
+  {
+   "id": "21",
+   "n": 21,
+   "en": "Jake, the register is ready to count.",
+   "vi": "Anh Jake, quầy thu ngân sẵn sàng để đếm tiền rồi.",
+   "keywords": [
+    "jake",
+    "register",
+    "count"
+   ]
+  },
+  {
+   "id": "22",
+   "n": 22,
+   "en": "Here is a quick handover.",
+   "vi": "Đây là phần bàn giao nhanh.",
+   "keywords": [
+    [
+     "handover",
+     "hand over"
+    ]
+   ]
+  },
+  {
+   "id": "23",
+   "n": 23,
+   "en": "We are low on oat milk.",
+   "vi": "Quán sắp hết sữa yến mạch.",
+   "keywords": [
+    "low",
+    [
+     "oat",
+     "oats"
+    ],
+    "milk"
+   ]
+  },
+  {
+   "id": "24",
+   "n": 24,
+   "en": "Just to confirm, you would like me to restock the cups and call Jake?",
+   "vi": "Xác nhận lại nhé, chị muốn em bổ sung cốc và gọi Jake ạ?",
+   "keywords": [
+    [
+     "confirm",
+     "confirming"
+    ],
+    [
+     "cups",
+     "cup"
+    ],
+    [
+     "jake"
+    ]
+   ]
+  },
+  {
+   "id": "25",
+   "n": 25,
+   "en": "Sorry, could you say that again?",
+   "vi": "Xin lỗi, bạn nói lại được không ạ?",
+   "keywords": [
+    "say",
+    "again"
+   ]
+  },
+  {
+   "id": "26",
+   "n": 26,
+   "en": "Sorry, I'm still learning.",
+   "vi": "Xin lỗi, tôi vẫn đang học việc.",
+   "keywords": [
+    "still",
+    "learning"
+   ]
+  },
+  {
+   "id": "27",
+   "n": 27,
+   "en": "Let me get my manager, Jake.",
+   "vi": "Để tôi gọi quản lý của tôi, anh Jake.",
+   "keywords": [
+    "manager",
+    [
+     "jake",
+     "jack"
+    ]
+   ]
+  },
+  {
+   "id": "28",
+   "n": 28,
+   "en": "I can do a full shift now. Thanks for your help!",
+   "vi": "Giờ tôi có thể làm trọn một ca rồi. Cảm ơn chị đã giúp!",
+   "keywords": [
+    [
+     "full",
+     "whole"
+    ],
+    "shift"
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "en": "A shift has four parts: opening, the rush, a problem, closing. You already know the lines for each part.",
+   "vi": "Một ca có bốn phần: mở cửa, giờ cao điểm, một vấn đề, đóng cửa. Bạn đã biết các câu cho từng phần."
+  },
+  {
+   "en": "Not sure? Check and confirm: “Sorry, let me check — do you mean …?” or “So, … Is that right?”",
+   "vi": "Không chắc? Hỏi lại và xác nhận: “Sorry, let me check — do you mean …?” hoặc “So, … Is that right?”"
+  },
+  {
+   "en": "For a problem: say sorry, say what you will do, say when.",
+   "vi": "Khi có vấn đề: xin lỗi, nói bạn sẽ làm gì, nói khi nào xong."
+  },
+  {
+   "en": "Safety rule: if a customer is rude or you feel unsafe, call Jake early. Calling early is the safe rule, not a failure.",
+   "vi": "Quy tắc an toàn: nếu khách thô lỗ hoặc bạn thấy không an toàn, hãy gọi anh Jake sớm. Gọi sớm là quy tắc an toàn, không phải thất bại."
+  }
+ ],
+ "dialogue": {
+  "title": {
+   "en": "One shift, four parts",
+   "vi": "Một ca làm, bốn phần"
+  },
+  "character": "baohoa",
+  "lines": [
+   {
+    "speaker": "other",
+    "en": "Good morning! I'm Bao Hoa, the senior barista. Ready to open?",
+    "vi": "Chào buổi sáng! Chị là Bao Hoa, nhân viên pha chế lâu năm. Mình mở cửa nhé?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "1"
+   },
+   {
+    "speaker": "you",
+    "phrase": "2"
+   },
+   {
+    "speaker": "you",
+    "phrase": "3"
+   },
+   {
+    "speaker": "other",
+    "en": "An iced latte, extra shot, less ice!",
+    "vi": "(Khách lúc đông) Một ly latte đá, thêm shot, ít đá!"
+   },
+   {
+    "speaker": "you",
+    "phrase": "4"
+   },
+   {
+    "speaker": "you",
+    "phrase": "5"
+   },
+   {
+    "speaker": "other",
+    "en": "I've been waiting ten minutes!",
+    "vi": "(Khách khác) Tôi chờ mười phút rồi đấy!"
+   },
+   {
+    "speaker": "you",
+    "phrase": "11"
+   },
+   {
+    "speaker": "you",
+    "phrase": "12"
+   },
+   {
+    "speaker": "other",
+    "en": "It's ten o'clock. Time to close.",
+    "vi": "(Chị Bao Hoa) Mười giờ rồi. Đến giờ đóng cửa."
+   },
+   {
+    "speaker": "you",
+    "phrase": "20"
+   },
+   {
+    "speaker": "you",
+    "phrase": "28"
+   }
+  ]
+ },
+ "chunks": [
+  "4",
+  "11",
+  "13",
+  "18",
+  "28"
+ ],
+ "roleplays": [
+  {
+   "id": "full-shift",
+   "icon": "🏆",
+   "character": "baohoa",
+   "mood": "listening",
+   "title": {
+    "en": "The whole shift",
+    "vi": "Trọn một ca làm"
+   },
+   "goal": {
+    "en": "Open with Bao Hoa, serve the rush, stay calm with a problem and call Jake early, then close and give a handover.",
+    "vi": "Mở cửa với chị Bao Hoa, phục vụ giờ cao điểm, giữ bình tĩnh khi có vấn đề và gọi anh Jake sớm, rồi đóng cửa và bàn giao."
+   },
+   "taskOutcome": {
+    "en": "I can work one full café shift in familiar situations, from opening to closing.",
+    "vi": "Tôi có thể làm trọn một ca ở quán cà phê trong những tình huống quen thuộc, từ lúc mở cửa đến lúc đóng cửa.",
+    "can": {
+     "en": "I can work one full café shift",
+     "vi": "Tôi có thể làm trọn một ca ở quán cà phê"
+    }
+   },
+   "turns": [
+    {
+     "other": {
+      "en": "Good morning! I'm Bao Hoa, the senior barista. Let's open.",
+      "vi": "(Mở cửa – chị Bao Hoa, nhân viên pha chế lâu năm) Chào buổi sáng! Chị là Bao Hoa. Mình mở cửa nhé."
+     },
+     "you": [
+      "1"
+     ],
+     "hint": {
+      "vi": "Chào mọi người; chào buổi sáng"
+     },
+     "mood": "greeting"
+    },
+    {
+     "other": {
+      "en": "Is the machine ready?",
+      "vi": "(Chị Bao Hoa) Máy sẵn chưa em?"
+     },
+     "you": [
+      "2"
+     ],
+     "hint": {
+      "vi": "Máy espresso đã bật và nóng"
+     }
+    },
+    {
+     "other": {
+      "en": "Great. What time do we open?",
+      "vi": "(Chị Bao Hoa) Tốt. Mấy giờ mình mở cửa?"
+     },
+     "you": [
+      "3"
+     ],
+     "hint": {
+      "vi": "Bạn sẽ mở khóa cửa lúc bảy giờ"
+     }
+    },
+    {
+     "other": {
+      "en": "Iced latte, extra shot, less ice. Quick, please!",
+      "vi": "(Giờ cao điểm – Raj, đang vội) Latte đá, thêm shot, ít đá. Nhanh giúp nhé!"
+     },
+     "you": [
+      "4",
+      "5"
+     ],
+     "hint": {
+      "vi": "Đọc lại order: latte đá, thêm shot, ít đá"
+     },
+     "mood": "rush"
+    },
+    {
+     "other": {
+      "en": "Hi! Canigeta medium latte with oat milk?",
+      "vi": "(Giọng thứ hai – Lucie, giọng Québec, nói nhanh, nối chữ) Chào! Cho tôi một ly latte vừa sữa yến mạch?"
+     },
+     "you": [
+      "6"
+     ],
+     "hint": {
+      "vi": "Khách nói nhanh: “Canigeta…” = “Can I get a…”. Nói lại món để kiểm tra: “So, … Is that right?”"
+     },
+     "reply": {
+      "en": "Oui — yes! “Can I get a medium latte with oat milk?”",
+      "vi": "Oui — đúng rồi! “Can I get a medium latte with oat milk?” (Cho tôi một ly latte vừa sữa yến mạch.)"
+     }
+    },
+    {
+     "other": {
+      "en": "And a croissant — no, wait, a muffin, please.",
+      "vi": "(Lucie) Thêm một bánh sừng bò — à không, khoan, cho tôi bánh muffin."
+     },
+     "you": [
+      "10"
+     ],
+     "hint": {
+      "vi": "Khách đổi ý: xác nhận lại món bánh"
+     },
+     "offScript": {
+      "kind": "changeMind",
+      "confirm": [
+       "muffin",
+       "croissant"
+      ]
+     },
+     "reply": {
+      "en": "Yes, a muffin. Not a croissant.",
+      "vi": "Đúng, bánh muffin. Không phải bánh sừng bò."
+     }
+    },
+    {
+     "other": {
+      "en": "Is it going to take long?",
+      "vi": "(Lucie) Có lâu không bạn?"
+     },
+     "you": [
+      "7",
+      "8"
+     ],
+     "hint": {
+      "vi": "Bây giờ quán rất đông; đơn của bạn là đơn tiếp theo"
+     }
+    },
+    {
+     "other": {
+      "en": "The line is so long!",
+      "vi": "(Chị Bao Hoa) Hàng dài quá!"
+     },
+     "you": [
+      "9"
+     ],
+     "hint": {
+      "vi": "Nhờ chị ấy giúp một phút"
+     },
+     "mood": "rush"
+    },
+    {
+     "other": {
+      "en": "Excuse me! I've been waiting ten minutes!",
+      "vi": "(Vấn đề – khách đang chờ) Xin lỗi! Tôi chờ mười phút rồi đấy!"
+     },
+     "you": [
+      "11",
+      "12"
+     ],
+     "hint": {
+      "vi": "Xin lỗi + hành động + thời gian: kiểm tra đơn ngay; khoảng năm phút nữa"
+     },
+     "mood": "rush"
+    },
+    {
+     "other": {
+      "en": "Five minutes? That's ridiculous! You're useless!",
+      "vi": "(Khách đang chờ) Năm phút nữa? Thật vô lý! Bạn vô dụng quá!"
+     },
+     "you": [
+      "13"
+     ],
+     "hint": {
+      "vi": "Khách xúc phạm: đừng tranh cãi; gọi quản lý ngay"
+     },
+     "mood": "rush"
+    },
+    {
+     "other": {
+      "en": "Hi, I'm Jake, the manager. What's going on?",
+      "vi": "(Anh Jake, quản lý) Chào, anh là Jake, quản lý. Có chuyện gì vậy?"
+     },
+     "you": [
+      "14"
+     ],
+     "hint": {
+      "vi": "Nhờ anh Jake giúp với khách này"
+     }
+    },
+    {
+     "other": {
+      "en": "Here's my card. Oh — it says declined.",
+      "vi": "(Khách tiếp theo) Thẻ của tôi đây. Ồ — máy báo bị từ chối."
+     },
+     "you": [
+      "15",
+      "16"
+     ],
+     "hint": {
+      "vi": "Thẻ bị từ chối; nhẹ nhàng hỏi có thẻ khác không?"
+     }
+    },
+    {
+     "other": {
+      "en": "Yes, this one.",
+      "vi": "(Khách tiếp theo) Có, thẻ này."
+     },
+     "you": [
+      "17"
+     ],
+     "hint": {
+      "vi": "Thanh toán được rồi; cảm ơn"
+     }
+    },
+    {
+     "other": {
+      "en": "It's nine fifty. Can you restock the cups and call Jake for the cash-out?",
+      "vi": "(Đóng cửa – chị Bao Hoa) Chín giờ năm mươi rồi. Em bổ sung cốc rồi gọi anh Jake để đếm tiền được không?"
+     },
+     "you": [
+      "24"
+     ],
+     "hint": {
+      "vi": "Hai việc trong một câu: nói lại để kiểm tra"
+     },
+     "offScript": {
+      "kind": "twoInOne",
+      "confirm": [
+       "cups",
+       "jake"
+      ]
+     },
+     "reply": {
+      "en": "Yes, the cups first, then Jake.",
+      "vi": "Đúng rồi, bổ sung cốc trước, rồi gọi anh Jake."
+     }
+    },
+    {
+     "other": {
+      "en": "Thanks! Now tell the customers.",
+      "vi": "(Chị Bao Hoa) Cảm ơn em! Giờ báo khách đi."
+     },
+     "you": [
+      "19",
+      "18"
+     ],
+     "hint": {
+      "vi": "Mười phút nữa đóng cửa; gọi món lần cuối!"
+     }
+    },
+    {
+     "other": {
+      "en": "We're closed. Let's clean up!",
+      "vi": "(Chị Bao Hoa) Đóng cửa rồi. Mình dọn dẹp thôi!"
+     },
+     "you": [
+      "20"
+     ],
+     "hint": {
+      "vi": "Bạn lau bàn, chị ấy rửa chén"
+     }
+    },
+    {
+     "other": {
+      "en": "Good work today. Is the register ready?",
+      "vi": "(Anh Jake) Hôm nay làm tốt lắm. Quầy thu ngân sẵn chưa em?"
+     },
+     "you": [
+      "21"
+     ],
+     "hint": {
+      "vi": "Quầy thu ngân sẵn sàng để đếm tiền"
+     }
+    },
+    {
+     "other": {
+      "en": "Anything for the morning team?",
+      "vi": "(Anh Jake) Có gì cần bàn giao cho ca sáng không?"
+     },
+     "you": [
+      "22",
+      "23"
+     ],
+     "hint": {
+      "vi": "Bàn giao nhanh; sắp hết sữa yến mạch"
+     }
+    },
+    {
+     "other": {
+      "en": "You did the whole shift today! How do you feel?",
+      "vi": "(Chị Bao Hoa) Hôm nay em làm trọn cả ca rồi! Em thấy thế nào?"
+     },
+     "you": [
+      "28"
+     ],
+     "hint": {
+      "vi": "Nói điều bạn có thể làm: “I can do a full shift now.”"
+     },
+     "mood": "happy"
+    }
+   ]
+  },
+  {
+   "id": "short-shift",
+   "icon": "⚡",
+   "character": "priya",
+   "mood": "listening",
+   "title": {
+    "en": "A short shift, start to finish",
+    "vi": "Một ca ngắn, từ đầu đến cuối"
+   },
+   "goal": {
+    "en": "Do a quick version of the shift: open, take a changed order, handle a declined card, and close.",
+    "vi": "Làm phiên bản ngắn của ca: mở cửa, nhận order khách đổi ý, xử lý thẻ bị từ chối, và đóng cửa."
+   },
+   "taskOutcome": {
+    "en": "I can do the main parts of a café shift in familiar situations.",
+    "vi": "Tôi có thể làm các phần chính của một ca ở quán cà phê trong những tình huống quen thuộc.",
+    "can": {
+     "en": "I can do the main parts of a café shift",
+     "vi": "Tôi có thể làm các phần chính của một ca ở quán cà phê"
+    }
+   },
+   "turns": [
+    {
+     "other": {
+      "en": "Good morning! Are you open?",
+      "vi": "(Priya, khách đầu tiên) Chào buổi sáng! Quán mở cửa chưa?"
+     },
+     "you": [
+      "3"
+     ],
+     "hint": {
+      "vi": "Bạn sẽ mở khóa cửa lúc bảy giờ"
+     },
+     "mood": "greeting"
+    },
+    {
+     "other": {
+      "en": "A croissant — no, wait, a muffin, please.",
+      "vi": "(Priya) Một bánh sừng bò — à không, khoan, cho tôi bánh muffin."
+     },
+     "you": [
+      "10"
+     ],
+     "hint": {
+      "vi": "Khách đổi ý: xác nhận lại món bánh"
+     },
+     "offScript": {
+      "kind": "changeMind",
+      "confirm": [
+       "muffin",
+       "croissant"
+      ]
+     },
+     "reply": {
+      "en": "Yes, a muffin, please.",
+      "vi": "Đúng, bánh muffin nhé."
+     }
+    },
+    {
+     "other": {
+      "en": "Here's my card. Hmm, it says declined.",
+      "vi": "(Priya) Thẻ của tôi đây. Hừm, máy báo bị từ chối."
+     },
+     "you": [
+      "15",
+      "16"
+     ],
+     "hint": {
+      "vi": "Thẻ bị từ chối; nhẹ nhàng hỏi có thẻ khác không?"
+     }
+    },
+    {
+     "other": {
+      "en": "Yes, this one works.",
+      "vi": "(Priya) Có, thẻ này được."
+     },
+     "you": [
+      "17"
+     ],
+     "hint": {
+      "vi": "Thanh toán được rồi; cảm ơn"
+     },
+     "mood": "happy"
+    },
+    {
+     "other": {
+      "en": "It's nine fifty. Can you tell the customers?",
+      "vi": "(Chị Bao Hoa) Chín giờ năm mươi rồi. Em báo khách nhé?"
+     },
+     "you": [
+      "19",
+      "18"
+     ],
+     "hint": {
+      "vi": "Mười phút nữa đóng cửa; gọi món lần cuối!"
+     }
+    },
+    {
+     "other": {
+      "en": "Anything for the morning team?",
+      "vi": "(Anh Jake, quản lý) Có gì cần bàn giao cho ca sáng không?"
+     },
+     "you": [
+      "22",
+      "23"
+     ],
+     "hint": {
+      "vi": "Bàn giao nhanh; sắp hết sữa yến mạch"
+     }
+    }
+   ]
+  }
+ ],
+ "sos": {
+  "title": {
+   "en": "When the shift gets hard",
+   "vi": "Khi ca làm trở nên khó khăn"
+  },
+  "phrases": [
+   {
+    "en": "Calling the manager early is the safe rule, not a failure.",
+    "vi": "Gọi quản lý sớm là quy tắc an toàn, không phải thất bại."
+   },
+   "25",
+   "9",
+   "26",
+   "27"
+  ]
+ },
+ "missions": [
+  {
+   "id": "whole-shift",
+   "en": "This week, say one line from each part of the shift out loud: opening, rush, problem, closing. Tap Done when you did it.",
+   "vi": "Tuần này, hãy nói to một câu cho mỗi phần của ca làm: mở cửa, giờ cao điểm, vấn đề, đóng cửa. Làm xong thì chạm Xong."
+  }
+ ]
+}

@@ -1,0 +1,805 @@
+{
+ "schemaVersion": 1,
+ "id": "cafe-36-morning-rush",
+ "version": 1,
+ "status": "complete",
+ "level": "a2",
+ "icon": "⏱️",
+ "title": {
+  "en": "Café 36 · Shift simulation: the morning rush",
+  "vi": "Cà phê 36 · Mô phỏng ca làm: giờ cao điểm buổi sáng"
+ },
+ "canDo": {
+  "en": "I can handle a morning rush in familiar situations: take quick orders, check fast or changed orders, ask a coworker for help, and tell waiting customers what I will do and when.",
+  "vi": "Tôi có thể xử lý giờ cao điểm buổi sáng trong những tình huống quen thuộc: nhận order nhanh, kiểm tra lại khi khách nói nhanh hoặc đổi món, nhờ đồng nghiệp giúp, và nói cho khách đang chờ biết tôi sẽ làm gì và khi nào xong."
+ },
+ "taskOutcome": {
+  "en": "I can take orders in a busy morning rush and keep waiting customers updated.",
+  "vi": "Tôi có thể nhận order trong giờ cao điểm buổi sáng và báo cho khách đang chờ.",
+  "can": {
+   "en": "I can work a busy morning rush",
+   "vi": "Tôi có thể làm việc trong giờ cao điểm buổi sáng"
+  }
+ },
+ "hero": {
+  "character": "raj",
+  "scene": "cafe",
+  "hookEn": "8 a.m. The line is out the door. One customer at a time — you can do this.",
+  "hookVi": "8 giờ sáng. Hàng người dài ra tận cửa. Từng khách một thôi — bạn làm được."
+ },
+ "roles": {
+  "you": {
+   "en": "Barista",
+   "vi": "Nhân viên pha chế"
+  },
+  "other": {
+   "en": "Customers and coworker",
+   "vi": "Khách và đồng nghiệp"
+  }
+ },
+ "phrases": [
+  {
+   "id": "1",
+   "n": 1,
+   "en": "Hi, what can I get for you today?",
+   "vi": "Chào bạn, hôm nay bạn muốn dùng gì ạ?",
+   "keywords": [
+    "get",
+    "today"
+   ]
+  },
+  {
+   "id": "2",
+   "n": 2,
+   "en": "Let me read that back.",
+   "vi": "Để tôi đọc lại đơn nhé.",
+   "keywords": [
+    "read",
+    "back"
+   ]
+  },
+  {
+   "id": "3",
+   "n": 3,
+   "en": "An iced latte with an extra shot and less ice.",
+   "vi": "Một ly latte đá thêm một shot và ít đá.",
+   "keywords": [
+    "iced",
+    "shot",
+    "less"
+   ]
+  },
+  {
+   "id": "4",
+   "n": 4,
+   "en": "A large decaf latte, half-sweet, extra hot.",
+   "vi": "Một ly latte lớn không caffeine, ngọt một nửa, thật nóng.",
+   "keywords": [
+    "decaf",
+    "latte",
+    "hot"
+   ]
+  },
+  {
+   "id": "5",
+   "n": 5,
+   "en": "Please tap or insert your card.",
+   "vi": "Vui lòng chạm hoặc cắm thẻ của bạn.",
+   "keywords": [
+    "tap",
+    "insert",
+    "card"
+   ]
+  },
+  {
+   "id": "6",
+   "n": 6,
+   "en": "It went through. Thank you!",
+   "vi": "Thanh toán thành công rồi. Cảm ơn bạn!",
+   "keywords": [
+    "went",
+    "through"
+   ]
+  },
+  {
+   "id": "7",
+   "n": 7,
+   "en": "We are very busy right now.",
+   "vi": "Bây giờ quán đang rất đông.",
+   "keywords": [
+    "busy"
+   ]
+  },
+  {
+   "id": "8",
+   "n": 8,
+   "en": "Your order is next.",
+   "vi": "Đơn của bạn là đơn tiếp theo.",
+   "keywords": [
+    "order",
+    "next"
+   ]
+  },
+  {
+   "id": "9",
+   "n": 9,
+   "en": "I'm sorry for the wait. Let me check your order right now.",
+   "vi": "Xin lỗi đã để bạn chờ. Để tôi kiểm tra đơn của bạn ngay bây giờ.",
+   "keywords": [
+    "sorry",
+    "check",
+    "order"
+   ]
+  },
+  {
+   "id": "10",
+   "n": 10,
+   "en": "It will be about five more minutes.",
+   "vi": "Khoảng năm phút nữa sẽ xong.",
+   "keywords": [
+    [
+     "five",
+     "5"
+    ],
+    "minutes"
+   ]
+  },
+  {
+   "id": "11",
+   "n": 11,
+   "en": "Can you help me for a minute?",
+   "vi": "Bạn giúp tôi một phút được không?",
+   "keywords": [
+    "help",
+    "minute"
+   ]
+  },
+  {
+   "id": "12",
+   "n": 12,
+   "en": "Can you make the drinks? I'll take orders.",
+   "vi": "Bạn pha đồ uống được không? Tôi sẽ nhận đơn.",
+   "keywords": [
+    "drinks",
+    "orders"
+   ]
+  },
+  {
+   "id": "13",
+   "n": 13,
+   "en": "The line starts here, please.",
+   "vi": "Hàng chờ bắt đầu ở đây ạ.",
+   "keywords": [
+    "line",
+    "starts"
+   ]
+  },
+  {
+   "id": "14",
+   "n": 14,
+   "en": "Your mobile order is ready, Alex.",
+   "vi": "Đơn đặt qua ứng dụng của bạn xong rồi, Alex.",
+   "keywords": [
+    "mobile",
+    "ready"
+   ]
+  },
+  {
+   "id": "15",
+   "n": 15,
+   "en": "Hi, Gord! Good to see you.",
+   "vi": "Chào Gord! Rất vui được gặp anh.",
+   "keywords": [
+    "good",
+    "see"
+   ]
+  },
+  {
+   "id": "16",
+   "n": 16,
+   "en": "The usual?",
+   "vi": "Như mọi khi ạ?",
+   "keywords": [
+    "usual"
+   ]
+  },
+  {
+   "id": "17",
+   "n": 17,
+   "en": "Blueberry or chocolate chip?",
+   "vi": "Vị việt quất hay sô-cô-la chip ạ?",
+   "keywords": [
+    "blueberry",
+    "chocolate"
+   ]
+  },
+  {
+   "id": "18",
+   "n": 18,
+   "en": "Your drink is almost ready.",
+   "vi": "Đồ uống của bạn sắp xong rồi ạ."
+  },
+  {
+   "id": "19",
+   "n": 19,
+   "en": "Have a great day!",
+   "vi": "Chúc bạn một ngày tuyệt vời!",
+   "keywords": [
+    "great",
+    "day"
+   ]
+  },
+  {
+   "id": "20",
+   "n": 20,
+   "en": "For here in a mug?",
+   "vi": "Uống tại đây bằng cốc sứ phải không ạ?",
+   "keywords": [
+    "here",
+    "mug"
+   ]
+  },
+  {
+   "id": "21",
+   "n": 21,
+   "en": "Sorry, we don't have that.",
+   "vi": "Xin lỗi, chúng tôi không có loại đó.",
+   "keywords": [
+    [
+     "don't",
+     "do not"
+    ],
+    "have"
+   ]
+  },
+  {
+   "id": "22",
+   "n": 22,
+   "en": "We have caramel or vanilla syrup.",
+   "vi": "Quán có siro caramel hoặc vani.",
+   "keywords": [
+    "caramel",
+    "vanilla"
+   ]
+  },
+  {
+   "id": "23",
+   "n": 23,
+   "en": "Just to confirm: one small black coffee, to go?",
+   "vi": "Xác nhận lại nhé: một ly cà phê đen cỡ nhỏ, mang đi, đúng không ạ?"
+  },
+  {
+   "id": "24",
+   "n": 24,
+   "en": "So, a large iced coffee with no sugar. Is that right?",
+   "vi": "Vậy là một ly cà phê đá cỡ lớn, không đường. Đúng không ạ?",
+   "keywords": [
+    [
+     "is that right",
+     "that right"
+    ],
+    "large",
+    "iced",
+    "sugar"
+   ]
+  },
+  {
+   "id": "25",
+   "n": 25,
+   "en": "Just to confirm, you would like oat milk, not almond?",
+   "vi": "Xác nhận lại nhé, bạn muốn sữa yến mạch, không phải sữa hạnh nhân ạ?",
+   "keywords": [
+    [
+     "confirm",
+     "confirming"
+    ],
+    "oat",
+    "almond"
+   ]
+  },
+  {
+   "id": "26",
+   "n": 26,
+   "en": "Sorry, let me check — do you mean pumpkin spice syrup in your latte?",
+   "vi": "Xin lỗi, để tôi kiểm tra lại — ý bạn là thêm si-rô bí ngô vào ly latte ạ?",
+   "keywords": [
+    [
+     "mean",
+     "check"
+    ],
+    [
+     "pumpkin"
+    ],
+    [
+     "syrup"
+    ]
+   ]
+  },
+  {
+   "id": "27",
+   "n": 27,
+   "en": "Sorry, could you say that again?",
+   "vi": "Xin lỗi, bạn nói lại được không ạ?",
+   "keywords": [
+    "say",
+    "again"
+   ]
+  },
+  {
+   "id": "28",
+   "n": 28,
+   "en": "Let me get my manager, Jake.",
+   "vi": "Để tôi gọi quản lý của tôi, anh Jake.",
+   "keywords": [
+    "manager",
+    [
+     "jake",
+     "jack"
+    ]
+   ]
+  },
+  {
+   "id": "29",
+   "n": 29,
+   "en": "Sorry, I'm still learning.",
+   "vi": "Xin lỗi, tôi vẫn đang học việc.",
+   "keywords": [
+    "still",
+    "learning"
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "en": "In a rush, keep each answer short. Read the order back once: “Let me read that back.”",
+   "vi": "Lúc đông khách, trả lời thật ngắn. Đọc lại order một lần: “Let me read that back.”"
+  },
+  {
+   "en": "When someone waits too long: say sorry, say what you will do, and say when. “I'm sorry for the wait. Let me check your order right now. It will be about five more minutes.”",
+   "vi": "Khi khách chờ lâu: xin lỗi, nói bạn sẽ làm gì, và nói khi nào xong. “I'm sorry for the wait. Let me check your order right now. It will be about five more minutes.”"
+  },
+  {
+   "en": "Ask for help early: “Can you help me for a minute?” A long line is a team job.",
+   "vi": "Nhờ giúp sớm: “Can you help me for a minute?” Hàng dài là việc của cả nhóm."
+  },
+  {
+   "en": "Safety rule: if a customer gets angry or you feel unsafe, call the manager, Jake, early. That is the safe rule, not a failure.",
+   "vi": "Quy tắc an toàn: nếu khách nổi giận hoặc bạn thấy không an toàn, hãy gọi quản lý, anh Jake, sớm. Đó là quy tắc an toàn, không phải thất bại."
+  }
+ ],
+ "dialogue": {
+  "title": {
+   "en": "One minute of the morning rush",
+   "vi": "Một phút giờ cao điểm buổi sáng"
+  },
+  "character": "raj",
+  "lines": [
+   {
+    "speaker": "other",
+    "en": "Hi! Iced latte, extra shot, less ice. Quick, please!",
+    "vi": "Chào! Latte đá, thêm một shot, ít đá. Nhanh giúp nhé!"
+   },
+   {
+    "speaker": "you",
+    "phrase": "2"
+   },
+   {
+    "speaker": "you",
+    "phrase": "3"
+   },
+   {
+    "speaker": "other",
+    "en": "Yes. Card.",
+    "vi": "Đúng. Trả thẻ."
+   },
+   {
+    "speaker": "you",
+    "phrase": "5"
+   },
+   {
+    "speaker": "other",
+    "en": "Okay, done.",
+    "vi": "Được, xong rồi."
+   },
+   {
+    "speaker": "you",
+    "phrase": "6"
+   },
+   {
+    "speaker": "other",
+    "en": "Is it going to take long?",
+    "vi": "(Khách tiếp theo) Có lâu không bạn?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "7"
+   },
+   {
+    "speaker": "you",
+    "phrase": "8"
+   },
+   {
+    "speaker": "other",
+    "en": "Okay, thanks.",
+    "vi": "Được, cảm ơn."
+   },
+   {
+    "speaker": "you",
+    "phrase": "18"
+   }
+  ]
+ },
+ "chunks": [
+  "2",
+  "7",
+  "9",
+  "11",
+  "18"
+ ],
+ "roleplays": [
+  {
+   "id": "rush",
+   "icon": "⏱️",
+   "character": "raj",
+   "mood": "rush",
+   "title": {
+    "en": "The 8 a.m. rush",
+    "vi": "Giờ cao điểm lúc 8 giờ sáng"
+   },
+   "goal": {
+    "en": "Serve a line of different customers: read orders back, check fast and changed orders, get help, and keep people updated.",
+    "vi": "Phục vụ một hàng khách khác nhau: đọc lại order, kiểm tra khi khách nói nhanh hoặc đổi món, nhờ giúp, và báo cho khách biết."
+   },
+   "taskOutcome": {
+    "en": "I can take orders in a busy morning rush and keep waiting customers updated.",
+    "vi": "Tôi có thể nhận order trong giờ cao điểm buổi sáng và báo cho khách đang chờ.",
+    "can": {
+     "en": "I can work a busy morning rush",
+     "vi": "Tôi có thể làm việc trong giờ cao điểm buổi sáng"
+    }
+   },
+   "turns": [
+    {
+     "other": {
+      "en": "Iced latte, extra shot, less ice. Quick, please!",
+      "vi": "(Raj, đang vội) Latte đá, thêm một shot, ít đá. Nhanh giúp nhé!"
+     },
+     "you": [
+      "2",
+      "3"
+     ],
+     "hint": {
+      "vi": "Đọc lại order: latte đá, thêm shot, ít đá"
+     },
+     "mood": "rush"
+    },
+    {
+     "other": {
+      "en": "Yes. Card.",
+      "vi": "Đúng. Trả thẻ."
+     },
+     "you": [
+      "5"
+     ],
+     "hint": {
+      "vi": "Mời khách chạm hoặc cắm thẻ"
+     },
+     "mood": "rush"
+    },
+    {
+     "other": {
+      "en": "Okay. Did it work?",
+      "vi": "Được. Được chưa?"
+     },
+     "you": [
+      "6"
+     ],
+     "hint": {
+      "vi": "Thanh toán xong rồi; cảm ơn"
+     }
+    },
+    {
+     "other": {
+      "en": "Hi! Canigeta large iced coffee, no sugar?",
+      "vi": "(Giọng thứ hai – Lucie, giọng Québec, nói nhanh, nối chữ) Chào! Cho tôi một ly cà phê đá lớn, không đường?"
+     },
+     "you": [
+      "24"
+     ],
+     "hint": {
+      "vi": "Khách nói nhanh: “Canigeta…” = “Can I get a…”. Nói lại món để kiểm tra: “So, … Is that right?”"
+     },
+     "reply": {
+      "en": "Oui — yes! “Can I get a large iced coffee, no sugar?” Sorry, I talk fast.",
+      "vi": "Oui — đúng rồi! “Can I get a large iced coffee, no sugar?” (Cho tôi một ly cà phê đá lớn, không đường.) Xin lỗi, tôi nói nhanh quá."
+     }
+    },
+    {
+     "other": {
+      "en": "Is it going to take long? The line is huge.",
+      "vi": "(Lucie) Có lâu không? Hàng dài quá."
+     },
+     "you": [
+      "7",
+      "8"
+     ],
+     "hint": {
+      "vi": "Bây giờ quán rất đông; đơn của bạn là đơn tiếp theo"
+     }
+    },
+    {
+     "other": {
+      "en": "A medium latte with almond milk — oh, no, wait. Oat milk, please.",
+      "vi": "(Khách thứ ba) Một ly latte cỡ vừa sữa hạnh nhân — à không, khoan. Sữa yến mạch nhé."
+     },
+     "you": [
+      "25"
+     ],
+     "hint": {
+      "vi": "Khách đổi ý: xác nhận lại loại sữa"
+     },
+     "offScript": {
+      "kind": "changeMind",
+      "confirm": [
+       "oat",
+       "almond"
+      ]
+     },
+     "reply": {
+      "en": "Yes, oat milk. Not almond.",
+      "vi": "Đúng, sữa yến mạch. Không phải hạnh nhân."
+     }
+    },
+    {
+     "other": {
+      "en": "Hi, I'm Bao Hoa, the senior barista. I'm here. Wow, the line is long!",
+      "vi": "(Chị Bao Hoa, nhân viên pha chế lâu năm) Chào em, chị là Bao Hoa. Chị đến rồi. Chà, hàng dài quá!"
+     },
+     "you": [
+      "11",
+      "12"
+     ],
+     "hint": {
+      "vi": "Nhờ giúp một phút; chị ấy pha đồ uống, bạn nhận order"
+     },
+     "mood": "listening"
+    },
+    {
+     "other": {
+      "en": "Excuse me, where does the line start?",
+      "vi": "(Một khách mới vào) Xin lỗi, xếp hàng ở đâu vậy?"
+     },
+     "you": [
+      "13"
+     ],
+     "hint": {
+      "vi": "Chỉ chỗ bắt đầu xếp hàng"
+     }
+    },
+    {
+     "other": {
+      "en": "Hi, I ordered on the app. The name is Alex.",
+      "vi": "(Alex, khách đặt qua ứng dụng) Chào, tôi đặt qua ứng dụng. Tên là Alex."
+     },
+     "you": [
+      "14"
+     ],
+     "hint": {
+      "vi": "Đơn đặt qua ứng dụng của Alex xong rồi"
+     }
+    },
+    {
+     "other": {
+      "en": "Excuse me! I've been waiting ten minutes for my latte!",
+      "vi": "(Khách đang chờ) Xin lỗi! Tôi chờ ly latte mười phút rồi đấy!"
+     },
+     "you": [
+      "9",
+      "10"
+     ],
+     "hint": {
+      "vi": "Xin lỗi + hành động + thời gian: kiểm tra đơn ngay; khoảng năm phút nữa"
+     },
+     "mood": "rush"
+    },
+    {
+     "other": {
+      "en": "Morning! Busy day today, eh?",
+      "vi": "(Gord, khách quen) Chào buổi sáng! Hôm nay đông khách nhỉ?"
+     },
+     "you": [
+      "15",
+      "16"
+     ],
+     "hint": {
+      "vi": "Chào Gord; hỏi “như mọi khi chứ?”"
+     },
+     "mood": "greeting"
+    },
+    {
+     "other": {
+      "en": "Yes, please. And a muffin.",
+      "vi": "(Gord) Ừ, như mọi khi. Thêm một bánh muffin."
+     },
+     "you": [
+      "17"
+     ],
+     "hint": {
+      "vi": "Hỏi: việt quất hay sô-cô-la chip?"
+     }
+    },
+    {
+     "other": {
+      "en": "Blueberry. Thanks! You're doing great in this rush.",
+      "vi": "(Gord) Việt quất. Cảm ơn! Giờ cao điểm mà bạn làm tốt lắm."
+     },
+     "you": [
+      "19"
+     ],
+     "hint": {
+      "vi": "Chúc khách một ngày tuyệt vời"
+     },
+     "mood": "happy"
+    }
+   ]
+  },
+  {
+   "id": "rush-custom",
+   "icon": "🧾",
+   "character": "chloe",
+   "mood": "listening",
+   "title": {
+    "en": "Custom orders in the rush",
+    "vi": "Order theo yêu cầu lúc đông khách"
+   },
+   "goal": {
+    "en": "Take custom drinks during the rush, check an off-menu ask, and keep the next customer moving.",
+    "vi": "Nhận đồ uống theo yêu cầu lúc đông khách, kiểm tra khi khách hỏi món không có, và phục vụ tiếp khách sau."
+   },
+   "taskOutcome": {
+    "en": "I can take custom orders in a rush and check an off-menu ask.",
+    "vi": "Tôi có thể nhận order theo yêu cầu lúc đông khách và kiểm tra khi khách hỏi món không có.",
+    "can": {
+     "en": "I can take custom orders in a rush",
+     "vi": "Tôi có thể nhận order theo yêu cầu lúc đông khách"
+    }
+   },
+   "turns": [
+    {
+     "other": {
+      "en": "Hi! Can I order a few custom drinks?",
+      "vi": "Chào! Tôi gọi vài đồ uống theo yêu cầu được không?"
+     },
+     "you": [
+      "1"
+     ],
+     "hint": {
+      "vi": "Hỏi hôm nay khách muốn dùng gì"
+     },
+     "mood": "greeting"
+    },
+    {
+     "other": {
+      "en": "A large decaf latte, half-sweet, extra hot.",
+      "vi": "Một ly latte decaf cỡ lớn, nửa ngọt, thật nóng."
+     },
+     "you": [
+      "2",
+      "4"
+     ],
+     "hint": {
+      "vi": "Đọc lại order: latte decaf lớn, nửa ngọt, thật nóng"
+     }
+    },
+    {
+     "other": {
+      "en": "And a pumpkin spice one? Is that a thing here?",
+      "vi": "Thêm một ly vị bí ngô (pumpkin spice) nữa? Ở đây có không?"
+     },
+     "you": [
+      "26"
+     ],
+     "hint": {
+      "vi": "Khách hỏi món không có trong thực đơn: hỏi lại để kiểm tra"
+     },
+     "offScript": {
+      "kind": "offMenu",
+      "confirm": [
+       "pumpkin",
+       "spice"
+      ]
+     },
+     "reply": {
+      "en": "Yes, pumpkin spice syrup in a latte.",
+      "vi": "Đúng, siro bí ngô trong ly latte."
+     }
+    },
+    {
+     "other": {
+      "en": "So, do you have it?",
+      "vi": "Vậy quán có không?"
+     },
+     "you": [
+      "21",
+      "22"
+     ],
+     "hint": {
+      "vi": "Xin lỗi, quán không có; có siro caramel hoặc vani"
+     }
+    },
+    {
+     "other": {
+      "en": "Caramel, then. I'll have it here.",
+      "vi": "Vậy caramel. Tôi dùng ở đây."
+     },
+     "you": [
+      "20"
+     ],
+     "hint": {
+      "vi": "Hỏi: dùng ở đây trong cốc sứ nhé?"
+     }
+    },
+    {
+     "other": {
+      "en": "Excuse me, I'm next. One small black coffee to go.",
+      "vi": "(Giọng thứ hai – Omar, khách đang chờ) Xin lỗi, tới lượt tôi. Một ly cà phê đen nhỏ mang đi."
+     },
+     "you": [
+      "23"
+     ],
+     "hint": {
+      "vi": "Xác nhận lại: một ly cà phê đen nhỏ, mang đi"
+     }
+    },
+    {
+     "other": {
+      "en": "Is my drink ready?",
+      "vi": "(Chloé) Đồ uống của tôi xong chưa?"
+     },
+     "you": [
+      "18"
+     ],
+     "hint": {
+      "vi": "Đồ uống sắp xong rồi"
+     }
+    },
+    {
+     "other": {
+      "en": "Thanks! You're so calm in this rush.",
+      "vi": "(Chloé) Cảm ơn! Đông thế mà bạn bình tĩnh ghê."
+     },
+     "you": [
+      "19"
+     ],
+     "hint": {
+      "vi": "Chúc khách một ngày tuyệt vời"
+     },
+     "mood": "happy"
+    }
+   ]
+  }
+ ],
+ "sos": {
+  "title": {
+   "en": "When the rush is too much",
+   "vi": "Khi đông khách quá sức"
+  },
+  "phrases": [
+   {
+    "en": "Calling the manager early is the safe rule, not a failure.",
+    "vi": "Gọi quản lý sớm là quy tắc an toàn, không phải thất bại."
+   },
+   "27",
+   "11",
+   "29",
+   "28"
+  ]
+ },
+ "missions": [
+  {
+   "id": "read-back",
+   "en": "This week, when you order a drink, listen for the read-back, or read your own order back in English. Tap Done when you did it.",
+   "vi": "Tuần này, khi gọi đồ uống, hãy nghe nhân viên đọc lại order, hoặc tự đọc lại order của bạn bằng tiếng Anh. Làm xong thì chạm Xong."
+  }
+ ]
+}

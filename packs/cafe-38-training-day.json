@@ -1,0 +1,767 @@
+{
+ "schemaVersion": 1,
+ "id": "cafe-38-training-day",
+ "version": 1,
+ "status": "complete",
+ "level": "a2",
+ "icon": "🎓",
+ "title": {
+  "en": "Café 38 · Shift simulation: training day",
+  "vi": "Cà phê 38 · Mô phỏng ca làm: ngày đào tạo"
+ },
+ "canDo": {
+  "en": "I can train a new coworker: show a task step by step, check they understood, teach the read-back, and tell them to call Jake early.",
+  "vi": "Tôi có thể đào tạo đồng nghiệp mới: chỉ từng bước một việc, kiểm tra bạn ấy đã hiểu, dạy đọc lại order, và dặn gọi anh Jake sớm."
+ },
+ "taskOutcome": {
+  "en": "I can train a new coworker step by step.",
+  "vi": "Tôi có thể đào tạo đồng nghiệp mới từng bước một.",
+  "can": {
+   "en": "I can train a new coworker",
+   "vi": "Tôi có thể đào tạo đồng nghiệp mới"
+  }
+ },
+ "hero": {
+  "character": "baohoa",
+  "scene": "cafe",
+  "hookEn": "Bao Hoa trained you. Today you train Leo. Watch her first, then you try.",
+  "hookVi": "Chị Bao Hoa đã đào tạo bạn. Hôm nay bạn đào tạo Leo. Xem chị ấy làm trước, rồi bạn thử."
+ },
+ "roles": {
+  "you": {
+   "en": "Trainer",
+   "vi": "Người hướng dẫn"
+  },
+  "other": {
+   "en": "New coworker",
+   "vi": "Đồng nghiệp mới"
+  }
+ },
+ "phrases": [
+  {
+   "id": "1",
+   "n": 1,
+   "en": "Nice to meet you. I'm Linh.",
+   "vi": "Rất vui được gặp bạn. Tôi là Linh.",
+   "keywords": [
+    "nice",
+    "meet"
+   ]
+  },
+  {
+   "id": "2",
+   "n": 2,
+   "en": "Welcome to the team!",
+   "vi": "Chào mừng bạn đến với nhóm!",
+   "keywords": [
+    "welcome",
+    "team"
+   ]
+  },
+  {
+   "id": "3",
+   "n": 3,
+   "en": "You clock in on the tablet by the door.",
+   "vi": "Bạn chấm công trên máy tính bảng cạnh cửa.",
+   "keywords": [
+    "clock",
+    "tablet"
+   ]
+  },
+  {
+   "id": "4",
+   "n": 4,
+   "en": "Watch me first. Then you try.",
+   "vi": "Xem tôi làm trước. Rồi bạn thử.",
+   "keywords": [
+    "watch",
+    "try"
+   ]
+  },
+  {
+   "id": "5",
+   "n": 5,
+   "en": "First, tap your name. Then type your code.",
+   "vi": "Trước tiên, chạm vào tên bạn. Sau đó nhập mã số.",
+   "keywords": [
+    [
+     "tap",
+     "name"
+    ],
+    "code"
+   ]
+  },
+  {
+   "id": "6",
+   "n": 6,
+   "en": "Yes, that's right. Good job!",
+   "vi": "Đúng rồi. Làm tốt lắm!",
+   "keywords": [
+    "right",
+    [
+     "good",
+     "job"
+    ]
+   ]
+  },
+  {
+   "id": "7",
+   "n": 7,
+   "en": "Not quite. Let me show you again.",
+   "vi": "Chưa đúng lắm. Để tôi chỉ lại cho bạn.",
+   "keywords": [
+    "show",
+    "again"
+   ]
+  },
+  {
+   "id": "8",
+   "n": 8,
+   "en": "Take your time.",
+   "vi": "Cứ từ từ nhé.",
+   "keywords": [
+    "take",
+    "time"
+   ]
+  },
+  {
+   "id": "9",
+   "n": 9,
+   "en": "Always read the order back.",
+   "vi": "Luôn đọc lại order cho khách.",
+   "keywords": [
+    [
+     "always",
+     "read"
+    ],
+    "back"
+   ]
+  },
+  {
+   "id": "10",
+   "n": 10,
+   "en": "So, a small mocha. Is that right?",
+   "vi": "Vậy là một ly mocha cỡ nhỏ. Đúng không ạ?",
+   "keywords": [
+    [
+     "is that right",
+     "that right"
+    ],
+    "small",
+    "mocha"
+   ]
+  },
+  {
+   "id": "11",
+   "n": 11,
+   "en": "Sorry, let me check — do you mean drinks first, then the register?",
+   "vi": "Xin lỗi, để tôi kiểm tra lại — ý bạn là pha đồ uống trước, rồi mới đứng quầy thu ngân à?",
+   "keywords": [
+    [
+     "mean",
+     "check"
+    ],
+    [
+     "drinks",
+     "drink"
+    ],
+    "register"
+   ]
+  },
+  {
+   "id": "12",
+   "n": 12,
+   "en": "If a customer is rude or you feel unsafe, call Jake right away.",
+   "vi": "Nếu khách thô lỗ hoặc bạn thấy không an toàn, hãy gọi anh Jake ngay.",
+   "keywords": [
+    [
+     "rude",
+     "unsafe"
+    ],
+    "jake"
+   ]
+  },
+  {
+   "id": "13",
+   "n": 13,
+   "en": "Do you have any questions?",
+   "vi": "Bạn có câu hỏi nào không?",
+   "keywords": [
+    [
+     "questions",
+     "question"
+    ]
+   ]
+  },
+  {
+   "id": "14",
+   "n": 14,
+   "en": "Thanks. Have a good shift!",
+   "vi": "Cảm ơn. Chúc bạn làm ca vui vẻ!",
+   "keywords": [
+    "thanks",
+    "shift"
+   ]
+  },
+  {
+   "id": "15",
+   "n": 15,
+   "en": "Press this button first, then this one.",
+   "vi": "Bấm nút này trước, rồi nút này.",
+   "keywords": [
+    "button",
+    "first"
+   ]
+  },
+  {
+   "id": "16",
+   "n": 16,
+   "en": "Sorry, let me check — do you mean the tables first, then the napkins?",
+   "vi": "Xin lỗi, để em kiểm tra lại — ý chị là lau bàn trước, rồi mới bỏ khăn giấy ạ?",
+   "keywords": [
+    [
+     "mean",
+     "check"
+    ],
+    [
+     "tables",
+     "table"
+    ],
+    [
+     "napkins",
+     "napkin"
+    ]
+   ]
+  },
+  {
+   "id": "17",
+   "n": 17,
+   "en": "Here is a quick handover.",
+   "vi": "Đây là phần bàn giao nhanh.",
+   "keywords": [
+    [
+     "handover",
+     "hand over"
+    ]
+   ]
+  },
+  {
+   "id": "18",
+   "n": 18,
+   "en": "The dishwasher is full.",
+   "vi": "Máy rửa chén đầy rồi.",
+   "keywords": [
+    "dishwasher",
+    "full"
+   ]
+  },
+  {
+   "id": "19",
+   "n": 19,
+   "en": "Let me know if you need help too.",
+   "vi": "Nếu bạn cũng cần giúp thì cứ nói với tôi nhé.",
+   "keywords": [
+    "know",
+    "help"
+   ]
+  },
+  {
+   "id": "20",
+   "n": 20,
+   "en": "Thanks for your help!",
+   "vi": "Cảm ơn bạn đã giúp!",
+   "keywords": [
+    "thanks",
+    "help"
+   ]
+  },
+  {
+   "id": "21",
+   "n": 21,
+   "en": "Sorry, can you show me how?",
+   "vi": "Xin lỗi, bạn chỉ tôi cách làm được không?",
+   "keywords": [
+    "show",
+    "how"
+   ]
+  },
+  {
+   "id": "22",
+   "n": 22,
+   "en": "Can you write it down for me?",
+   "vi": "Bạn viết ra giúp tôi được không?",
+   "keywords": [
+    "write",
+    "down"
+   ]
+  },
+  {
+   "id": "23",
+   "n": 23,
+   "en": "Sorry, I'm still learning.",
+   "vi": "Xin lỗi, tôi vẫn đang học việc.",
+   "keywords": [
+    "still",
+    "learning"
+   ]
+  },
+  {
+   "id": "24",
+   "n": 24,
+   "en": "Is it okay if I ask Jake?",
+   "vi": "Tôi hỏi anh Jake có được không?",
+   "keywords": [
+    "ask",
+    [
+     "jake",
+     "jack"
+    ]
+   ]
+  },
+  {
+   "id": "25",
+   "n": 25,
+   "en": "Let me read that back.",
+   "vi": "Để tôi đọc lại đơn nhé.",
+   "keywords": [
+    "read",
+    "back"
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "en": "Train in three steps: show (“Watch me first. Then you try.”), let them try, then check (“Is this right?” – “Yes, that's right. Good job!”).",
+   "vi": "Hướng dẫn theo ba bước: làm mẫu (“Watch me first. Then you try.”), để bạn ấy thử, rồi kiểm tra (“Is this right?” – “Yes, that's right. Good job!”)."
+  },
+  {
+   "en": "Use short steps with “First… Then…”. One step at a time is easier for a new person.",
+   "vi": "Dùng câu ngắn với “First… Then…” (Trước tiên… Sau đó…). Từng bước một sẽ dễ hơn cho người mới."
+  },
+  {
+   "en": "Be kind about mistakes: “Not quite. Let me show you again.” and “Take your time.”",
+   "vi": "Nhẹ nhàng khi bạn ấy làm sai: “Not quite. Let me show you again.” và “Take your time.”"
+  },
+  {
+   "en": "Teach the safety rule on day one: if a customer is rude or you feel unsafe, call the manager, Jake, right away. Calling early is not a failure.",
+   "vi": "Dạy quy tắc an toàn ngay ngày đầu: nếu khách thô lỗ hoặc bạn thấy không an toàn, hãy gọi quản lý, anh Jake, ngay. Gọi sớm không phải là thất bại."
+  }
+ ],
+ "dialogue": {
+  "title": {
+   "en": "Bao Hoa shows you how to train",
+   "vi": "Chị Bao Hoa chỉ bạn cách hướng dẫn người mới"
+  },
+  "character": "baohoa",
+  "lines": [
+   {
+    "speaker": "other",
+    "en": "Hi! I'm Bao Hoa, the senior barista. Today you will train Leo, our new barista.",
+    "vi": "Chào em! Chị là Bao Hoa, nhân viên pha chế lâu năm. Hôm nay em sẽ hướng dẫn Leo, nhân viên pha chế mới."
+   },
+   {
+    "speaker": "other",
+    "en": "Let me show you first. Pretend you're new.",
+    "vi": "Để chị làm mẫu trước. Em giả vờ là người mới nhé."
+   },
+   {
+    "speaker": "other",
+    "en": "Welcome to the team! Watch me first. Then you try.",
+    "vi": "Chào mừng em đến với nhóm! Xem chị làm trước. Rồi em thử."
+   },
+   {
+    "speaker": "other",
+    "en": "First, tap your name. Then type your code.",
+    "vi": "Trước tiên, chạm vào tên em. Sau đó nhập mã số."
+   },
+   {
+    "speaker": "you",
+    "en": "Is this right?",
+    "vi": "Như thế này đúng chưa ạ?"
+   },
+   {
+    "speaker": "other",
+    "en": "Yes, that's right. Good job! Do you have any questions?",
+    "vi": "Đúng rồi. Làm tốt lắm! Em có câu hỏi nào không?"
+   },
+   {
+    "speaker": "you",
+    "en": "No, thanks. I got it.",
+    "vi": "Không ạ, cảm ơn chị. Em hiểu rồi."
+   },
+   {
+    "speaker": "other",
+    "en": "Great. Now you try. Here's Leo.",
+    "vi": "Tuyệt. Giờ em thử nhé. Leo đến rồi."
+   },
+   {
+    "speaker": "you",
+    "phrase": "1"
+   },
+   {
+    "speaker": "you",
+    "phrase": "2"
+   },
+   {
+    "speaker": "you",
+    "phrase": "4"
+   },
+   {
+    "speaker": "other",
+    "en": "Thanks! I'm Leo. I'm a bit nervous.",
+    "vi": "(Leo, nhân viên mới) Cảm ơn chị! Em là Leo. Em hơi hồi hộp."
+   },
+   {
+    "speaker": "you",
+    "phrase": "8"
+   },
+   {
+    "speaker": "other",
+    "en": "Okay. I tapped my name, then the code. Is this right?",
+    "vi": "(Leo) Dạ. Em chạm vào tên, rồi nhập mã. Như thế này đúng chưa ạ?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "6"
+   },
+   {
+    "speaker": "other",
+    "en": "You're a great trainer!",
+    "vi": "(Chị Bao Hoa) Em hướng dẫn giỏi lắm!"
+   },
+   {
+    "speaker": "you",
+    "phrase": "20"
+   }
+  ]
+ },
+ "chunks": [
+  "4",
+  "5",
+  "6",
+  "7",
+  "12"
+ ],
+ "roleplays": [
+  {
+   "id": "train-leo",
+   "icon": "🎓",
+   "character": "leo",
+   "mood": "listening",
+   "title": {
+    "en": "Train Leo",
+    "vi": "Hướng dẫn Leo"
+   },
+   "goal": {
+    "en": "Welcome Leo, show the clock-in, check he understood, teach the read-back and the safety rule.",
+    "vi": "Chào đón Leo, chỉ cách chấm công, kiểm tra bạn ấy đã hiểu, dạy đọc lại order và quy tắc an toàn."
+   },
+   "taskOutcome": {
+    "en": "I can train a new coworker step by step.",
+    "vi": "Tôi có thể đào tạo đồng nghiệp mới từng bước một.",
+    "can": {
+     "en": "I can train a new coworker",
+     "vi": "Tôi có thể đào tạo đồng nghiệp mới"
+    }
+   },
+   "turns": [
+    {
+     "other": {
+      "en": "Hi! I'm Leo. It's my first day.",
+      "vi": "Chào chị! Em là Leo. Hôm nay là ngày đầu tiên của em."
+     },
+     "you": [
+      "1",
+      "2"
+     ],
+     "hint": {
+      "vi": "Giới thiệu tên bạn; chào mừng vào nhóm"
+     },
+     "mood": "greeting"
+    },
+    {
+     "other": {
+      "en": "Where do I clock in?",
+      "vi": "Em chấm công ở đâu ạ?"
+     },
+     "you": [
+      "3"
+     ],
+     "hint": {
+      "vi": "Chấm công trên máy tính bảng cạnh cửa"
+     }
+    },
+    {
+     "other": {
+      "en": "Can you show me?",
+      "vi": "Chị chỉ em được không?"
+     },
+     "you": [
+      "4"
+     ],
+     "hint": {
+      "vi": "Xem tôi làm trước; rồi bạn thử"
+     }
+    },
+    {
+     "other": {
+      "en": "Okay, I'm watching.",
+      "vi": "Dạ, em đang xem."
+     },
+     "you": [
+      "5"
+     ],
+     "hint": {
+      "vi": "Trước tiên chạm vào tên; sau đó nhập mã số"
+     }
+    },
+    {
+     "other": {
+      "en": "Like this? Is this right?",
+      "vi": "Như thế này ạ? Đúng chưa ạ?"
+     },
+     "you": [
+      "6"
+     ],
+     "hint": {
+      "vi": "Đúng rồi; làm tốt lắm"
+     },
+     "mood": "happy"
+    },
+    {
+     "other": {
+      "en": "Hi, I'm Bao Hoa, the senior barista. Nice work! What should Leo learn about orders?",
+      "vi": "(Giọng thứ hai – chị Bao Hoa, nhân viên pha chế lâu năm) Chào, chị là Bao Hoa. Làm tốt lắm! Leo cần học gì về order nhỉ?"
+     },
+     "you": [
+      "9"
+     ],
+     "hint": {
+      "vi": "Dạy Leo: luôn đọc lại order"
+     }
+    },
+    {
+     "other": {
+      "en": "Hi! Canigeta small mocha?",
+      "vi": "(Một khách nói nhanh, nối chữ) Chào! Cho tôi một ly mocha nhỏ?"
+     },
+     "you": [
+      "10"
+     ],
+     "hint": {
+      "vi": "Làm mẫu cho Leo: “Canigeta…” = “Can I get a…”. Nói lại món: “So, … Is that right?”"
+     },
+     "reply": {
+      "en": "Yes! “Can I get a small mocha?” Thanks!",
+      "vi": "Đúng rồi! “Can I get a small mocha?” (Cho tôi một ly mocha nhỏ.) Cảm ơn!"
+     }
+    },
+    {
+     "other": {
+      "en": "Can I do the register now? Oh — no, wait. I want to make drinks first. Then the register.",
+      "vi": "(Leo) Giờ em đứng quầy thu ngân được không? À — không, khoan. Em muốn pha đồ uống trước. Rồi mới ra quầy."
+     },
+     "you": [
+      "11"
+     ],
+     "hint": {
+      "vi": "Leo đổi ý: xác nhận lại thứ tự"
+     },
+     "offScript": {
+      "kind": "changeMind",
+      "confirm": [
+       "drinks",
+       "drink",
+       "register"
+      ]
+     },
+     "reply": {
+      "en": "Yes, drinks first, then the register.",
+      "vi": "Dạ đúng, pha đồ uống trước, rồi ra quầy."
+     }
+    },
+    {
+     "other": {
+      "en": "What if a customer yells at me?",
+      "vi": "(Leo) Nếu khách quát em thì sao ạ?"
+     },
+     "you": [
+      "12"
+     ],
+     "hint": {
+      "vi": "Dạy quy tắc an toàn: khách thô lỗ hoặc không an toàn thì gọi anh Jake ngay"
+     }
+    },
+    {
+     "other": {
+      "en": "Okay. That's good to know.",
+      "vi": "(Leo) Dạ. Biết vậy thì tốt quá."
+     },
+     "you": [
+      "13"
+     ],
+     "hint": {
+      "vi": "Hỏi Leo có câu hỏi nào không"
+     }
+    },
+    {
+     "other": {
+      "en": "No, I think I got it. Thanks!",
+      "vi": "(Leo) Dạ không, em nghĩ em hiểu rồi. Cảm ơn chị!"
+     },
+     "you": [
+      "14"
+     ],
+     "hint": {
+      "vi": "Cảm ơn; chúc làm ca vui vẻ"
+     },
+     "mood": "happy"
+    }
+   ]
+  },
+  {
+   "id": "train-nora",
+   "icon": "🍽️",
+   "character": "nora",
+   "mood": "listening",
+   "title": {
+    "en": "Train Nora on the evening shift",
+    "vi": "Hướng dẫn Nora ca tối"
+   },
+   "goal": {
+    "en": "Show Nora the dishwasher, check two tasks in one sentence, and teach a handover.",
+    "vi": "Chỉ Nora cách dùng máy rửa chén, kiểm tra khi bạn ấy nói hai việc trong một câu, và dạy cách bàn giao."
+   },
+   "taskOutcome": {
+    "en": "I can show a new coworker a task and teach a handover.",
+    "vi": "Tôi có thể chỉ đồng nghiệp mới một việc và dạy cách bàn giao.",
+    "can": {
+     "en": "I can show a new coworker how to do a task",
+     "vi": "Tôi có thể chỉ đồng nghiệp mới cách làm một việc"
+    }
+   },
+   "turns": [
+    {
+     "other": {
+      "en": "Hi, I'm Nora. I'm new on the evening shift.",
+      "vi": "Chào chị, em là Nora. Em mới vào ca tối."
+     },
+     "you": [
+      "1",
+      "2"
+     ],
+     "hint": {
+      "vi": "Giới thiệu tên bạn; chào mừng vào nhóm"
+     },
+     "mood": "greeting"
+    },
+    {
+     "other": {
+      "en": "Can you show me the dishwasher?",
+      "vi": "Chị chỉ em máy rửa chén được không?"
+     },
+     "you": [
+      "4"
+     ],
+     "hint": {
+      "vi": "Xem tôi làm trước; rồi bạn thử"
+     }
+    },
+    {
+     "other": {
+      "en": "Hmm. Which button first?",
+      "vi": "Hừm. Nút nào trước ạ?"
+     },
+     "you": [
+      "15"
+     ],
+     "hint": {
+      "vi": "Bấm nút này trước, rồi nút này"
+     }
+    },
+    {
+     "other": {
+      "en": "Oops, wrong one. Sorry, I'm still learning.",
+      "vi": "Ối, nhầm rồi. Xin lỗi, em vẫn đang học."
+     },
+     "you": [
+      "7",
+      "8"
+     ],
+     "hint": {
+      "vi": "Nhẹ nhàng: chưa đúng, để tôi chỉ lại; cứ từ từ"
+     }
+    },
+    {
+     "other": {
+      "en": "Should I wipe the tables and then fill the napkins?",
+      "vi": "Em lau bàn rồi châm khăn giấy ạ?"
+     },
+     "you": [
+      "16"
+     ],
+     "hint": {
+      "vi": "Hai việc trong một câu: nói lại thứ tự để kiểm tra"
+     },
+     "offScript": {
+      "kind": "twoInOne",
+      "confirm": [
+       "tables",
+       "napkins"
+      ]
+     },
+     "reply": {
+      "en": "Yes, tables first, then napkins. Got it.",
+      "vi": "Dạ đúng, lau bàn trước, rồi châm khăn giấy. Em hiểu rồi."
+     }
+    },
+    {
+     "other": {
+      "en": "My shift ends soon. What do I tell the next person?",
+      "vi": "Sắp hết ca của em rồi. Em nói gì với người ca sau ạ?"
+     },
+     "you": [
+      "17",
+      "18"
+     ],
+     "hint": {
+      "vi": "Dạy bàn giao: ví dụ máy rửa chén đầy rồi"
+     }
+    },
+    {
+     "other": {
+      "en": "Thanks for training me!",
+      "vi": "Cảm ơn chị đã hướng dẫn em!"
+     },
+     "you": [
+      "19"
+     ],
+     "hint": {
+      "vi": "Nếu cần giúp thì cứ nói nhé"
+     },
+     "mood": "happy"
+    }
+   ]
+  }
+ ],
+ "sos": {
+  "title": {
+   "en": "When you're not sure how to explain",
+   "vi": "Khi bạn không chắc giải thích thế nào"
+  },
+  "phrases": [
+   "24",
+   "21",
+   "22",
+   "23",
+   "25"
+  ]
+ },
+ "missions": [
+  {
+   "id": "teach",
+   "en": "This week, teach someone one small thing in English with “First… Then…”. Tap Done when you did it.",
+   "vi": "Tuần này, hãy dạy ai đó một việc nhỏ bằng tiếng Anh với “First… Then…”. Làm xong thì chạm Xong."
+  }
+ ]
+}
