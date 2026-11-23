@@ -48,8 +48,14 @@ export function packPercent(p) {
 const FLAME = '<span class="flame" aria-hidden="true"><svg viewBox="0 0 28 32"><path class="fl-o" d="M14 1 C16 8 25 12 25 21 A11 11 0 0 1 3 21 C3 15 7 12 8 7 C10 10 11 12 12 12 C12 8 12 5 14 1 Z" fill="#e8562a"/>' +
   '<path class="fl-i" d="M14 14 C15 18 20 20 20 24 A6 6 0 0 1 8 24 C8 21 10 20 11 17 C12 19 13 19 13.5 19 C13.5 17 13 16 14 14 Z" fill="#f8c33c"/></svg></span>';
 
+// A finished lesson with target words: its Study Script one tap from its card.
+export const scriptLink = (p, s = state) => ((p.words || []).length && s.packs[p.id] && s.packs[p.id].lessons > 0
+  ? '<button class="link script-link" data-script="' + esc(p.id) + '"><span aria-hidden="true">📖</span> ' + biVi("Study script", "Đọc lại bài") + "</button>" : "");
+
 export async function renderHome(root, go) {
-  const packs = (await loadAllPacks()).filter(p => packVisible(p.id));
+  const all = await loadAllPacks();
+  srs.seedWords(all); // word cards for lessons finished before word data existed
+  const packs = all.filter(p => packVisible(p.id));
   await Promise.all([loadNumbers().catch(e => console.warn(e)), loadGreetings()]);
   const open = packs.filter(p => !lockedForMe(p));
   if (isSimple()) return renderSimpleHome(root, go, open, packs);
@@ -80,7 +86,7 @@ export async function renderHome(root, go) {
         return '<button class="pack-item small' + (lk ? " locked" : "") + '" data-pack="' + esc(p.id) + '"><span class="pack-ico" aria-hidden="true">' + esc(p.icon) + "</span>" +
           '<span class="pack-txt"><b>' + esc(p.title.en) + '</b><span class="vi">' + pc.rp + "/" + pc.total + " role-plays · " + pc.lessons + " " + (pc.lessons === 1 ? "lesson" : "lessons") + "</span>" +
           (lk ? '<span class="tiny lock-why">🔒 ' + bi(lockReason(p)) + "</span>" : '<span class="pbar thin"><span style="width:' + Math.round(pc.frac * 100) + '%"></span></span>') + "</span>" +
-          (lk ? '<span class="lock-ico" aria-label="Locked / Đã khoá">🔒</span>' : pc.frac >= 1 ? '<span class="tick">✓</span>' : '<span class="chev">›</span>') + "</button>";
+          (lk ? '<span class="lock-ico" aria-label="Locked / Đã khoá">🔒</span>' : pc.frac >= 1 ? '<span class="tick">✓</span>' : '<span class="chev">›</span>') + "</button>" + scriptLink(p);
       })) + "</div>" +
       button({ en: "Review" + (due ? " · " + due + " due now" : ""), vi: due ? "Ôn tập · " + due + " thẻ đến hạn" : "Ôn tập", icon: "🔁", kind: "secondary", id: "home-review" }) +
     "</div>";
@@ -88,29 +94,34 @@ export async function renderHome(root, go) {
   root.querySelector("#home-review").onclick = () => go("#/review");
   root.querySelector("#home-map").onclick = () => go("#/map");
   root.querySelectorAll("[data-pack]").forEach(b => b.onclick = () => go("#/pack/" + b.dataset.pack));
+  root.querySelectorAll("[data-script]").forEach(b => b.onclick = () => go("#/script/" + b.dataset.script));
   root.querySelectorAll("[data-numbers]").forEach(b => b.onclick = () => go("#/numbers"));
   wireComeback(root, go, { next, fresh });
   wireRecap(root, letter, () => renderHome(root, go));
 }
 
 // Simple Home: the same data as the full dashboard, filtered to three big choices (Continue, Review when due, SOS)
+// and the latest finished lesson's Study Script link,
 // under the hero (Mai greets by name, names the next step), plus one streak line. Never writes learning data.
 function renderSimpleHome(root, go, open, packs) {
   const next = nextPack(open);
   const cb = comebackLevel(), fresh = freshPack(open, next), letter = currentRecap(packs, next);
   const due = srs.dueCount() > 0;
   const n = state.streak.count;
+  const script = packs.filter(p => scriptLink(p)).sort((x, y) => String(state.packs[y.id].last || "").localeCompare(String(state.packs[x.id].last || "")))[0]; // the latest finished lesson's script
   root.innerHTML =
     '<div class="screen dash simple-home">' +
       homeHero(next, next ? button({ en: "Continue", vi: "Học tiếp", icon: "▶", kind: "primary big", id: "home-start", viFirst: true }) : emptyNote(),
         { simple: true, extra: recapCard(letter, { simple: true }) + comebackCard(cb, { next, fresh, simple: true }) }) +
       (cb ? "" : '<p class="s-streak' + (n ? "" : " cold") + '"><span aria-hidden="true">🔥</span> <b>' + n + "</b> " + biVi("day streak", "ngày liên tiếp") + "</p>") +
+      (script ? scriptLink(script) : "") +
       (due ? button({ en: "Review", vi: "Ôn tập", icon: "🔁", kind: "secondary big", id: "home-review", viFirst: true }) : "") +
       button({ en: "SOS · show the phone", vi: "Cứu nguy", icon: "🆘", kind: "sos big", id: "home-sos", viFirst: true }) +
     "</div>";
   if (next) root.querySelector("#home-start").onclick = () => go("#/lesson/" + next.id);
   root.querySelector("#home-sos").onclick = () => go("#/sos-show"); // general SOS card, not the lesson's repair phrases
   if (due) root.querySelector("#home-review").onclick = () => go("#/review");
+  root.querySelectorAll("[data-script]").forEach(b => b.onclick = () => go("#/script/" + b.dataset.script));
   wireComeback(root, go, { next, fresh });
   wireRecap(root, letter, () => renderHome(root, go));
 }

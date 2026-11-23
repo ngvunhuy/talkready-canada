@@ -325,6 +325,55 @@ if mf.exists():
         for ref in got: need(ref in want, "audio", f"{apid} {ref}: no such line any more (run tools/generate_audio.py)")
     print(f"audio: {sum(len(p.get('lines', {})) for p in man.get('packs', {}).values())} lines in {len(man.get('packs', {}))} packs")
 
+# B-1 beginner words (`words`, `soundFocus`): optional; when present every word is taught by a line of this pack.
+def words_errors(p, pmap):
+    out = []
+    ws, sf = p.get("words"), p.get("soundFocus")
+    if ws is None and sf is None: return out
+    lines = p.get("dialogue", {}).get("lines", [])
+    dlg = [ref_en(pmap, l) or "" for l in lines]
+    texts = dlg + [x.get("en", "") for x in p.get("phrases", [])]
+    has = lambda t, w: re.search(r"(?<![A-Za-z])" + re.escape(w) + r"(?![A-Za-z])", t, re.I) is not None
+    ids = set()
+    if ws is not None:
+        if not isinstance(ws, list) or not 1 <= len(ws) <= 8: return ["words must be a list of 1-8 entries"]
+        for k, w in enumerate(ws):
+            where = f"words[{k}]"
+            if not isinstance(w, dict) or not all(isinstance(w.get(x), str) and w.get(x).strip() for x in ("word", "vi", "stress")):
+                out.append(f"{where}: needs word, vi and stress"); continue
+            wid = w["word"].strip().lower()
+            if wid in ids: out.append(f"{where}: duplicate word {wid!r}")
+            ids.add(wid)
+            if w["stress"].lower() != w["word"].lower() or not re.search(r"[A-Z]", w["stress"]):
+                out.append(f"{where}: stress must be the word with the stressed syllable in UPPERCASE ({w['stress']!r})")
+            if not any(has(t, w["word"]) for t in texts): out.append(f"{where}: {w['word']!r} is not in this pack's dialogue or phrases")
+            if "picture" in w: need(isinstance(w["picture"], str) and w["picture"].strip(), p["id"], f"{where}: picture must be an emoji or icon string")
+            ref = str(w.get("lineRef", ""))
+            m = re.fullmatch(r"d-(\d+)", ref)
+            line = dlg[int(m.group(1))] if m and int(m.group(1)) < len(dlg) else (pmap.get(ref) or {}).get("en")
+            if not line: out.append(f"{where}: lineRef {ref!r} must be a phrase id or d-<dialogue line>")
+            elif not has(line, w["word"]): out.append(f"{where}: lineRef {ref!r} does not contain {w['word']!r}")
+    if sf is not None:
+        if not isinstance(sf, dict): return out + ["soundFocus must be an object"]
+        for x in ("target", "titleVi", "titleEn", "tipVi"):
+            if not (isinstance(sf.get(x), str) and sf[x].strip()): out.append(f"soundFocus.{x} missing")
+        items = sf.get("items")
+        if not isinstance(items, list) or not items: out.append("soundFocus.items must be a non-empty list"); items = []
+        for it in items:
+            if not isinstance(it, str) or not (it.lower() in ids or any(has(t, it) for t in dlg)):
+                out.append(f"soundFocus item {it!r} must be a pack word or a word of the dialogue")
+        for k in (sf.get("endings") or {}): 
+            if k not in items: out.append(f"soundFocus.endings.{k} is not an item")
+    return out
+n_words = n_sf = 0
+for pid in idx["packs"]:
+    f = ROOT / f"{pid}.json"
+    if not f.exists(): continue
+    p = json.loads(f.read_text()); pmap = {str(x["id"]): x for x in p.get("phrases", [])}
+    for e in words_errors(p, pmap): errors.append(f"{pid}: {e}")
+    n_words += len(p.get("words") or []); n_sf += 1 if p.get("soundFocus") else 0
+print(f"words: {n_words} target words, {n_sf} sound-focus packs")
+
 hook = idx.get("hook", {})
 need(hook.get("pack") in idx["packs"], "index", "hook.pack must be a listed pack")
 if errors:

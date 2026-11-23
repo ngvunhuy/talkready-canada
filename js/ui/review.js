@@ -3,9 +3,9 @@
 import * as srs from "../srs.js";
 import { loadPack } from "../content-loader.js";
 import { countReview } from "../retention.js";
-import { speak, stop } from "../speech/tts.js";
+import { speak, stop, canHear } from "../speech/tts.js";
 import { phraseLine } from "../speech/audio.js";
-import { esc, bi, button, phraseCard } from "./dom.js";
+import { esc, bi, button, phraseCard, listenRow, shuffle } from "./dom.js";
 import { mountSpeakCheck, heardBox } from "./speak-check.js";
 import { state } from "../storage.js";
 import { today, daysBetween, addDays } from "../date.js";
@@ -17,6 +17,7 @@ import { fullCard } from "../learning/card.js";
 import { loadNumbers, numbersEntry } from "../learning/numbers-ui.js";
 import { numbersData } from "../learning/numbers.js";
 import { isSimple, cfg } from "../admin-config.js";
+import { wordsOf, wordLine, stressHTML } from "../engine/steps/dialogue.js";
 
 // "Practise my mistakes" entry + the full explanation cards for recent mistakes (one per item).
 function mistakesPanel() {
@@ -84,18 +85,26 @@ export function reviewSummary(good, soon, later = 0) {
 
 export async function renderReview(root, go) {
   await Promise.all([loadExplanations(), loadNumbers().catch(e => console.warn(e))]);
-  const keys = srs.dueKeys(20);
+  // Word cards for every finished lesson with target words (lessons finished before word data existed included).
+  const doneIds = Object.keys(state.packs || {}).filter(id => state.packs[id] && state.packs[id].lessons > 0);
+  srs.seedWords((await Promise.all(doneIds.map(id => loadPack(id).catch(() => null)))).filter(Boolean));
+  const keys = srs.dueKeys(20); // phrase and word cards share the session cap
   const cards = [];
   for (const k of keys) {
     const [packId, phraseId] = srs.splitKey(k);
     try {
       const pack = await loadPack(packId);
+      if (srs.isWordCard(phraseId)) {
+        const w = wordsOf(pack).find(x => srs.wordCardId(x.word) === phraseId);
+        if (w) cards.push({ k, w, pack, p: { id: phraseId, en: w.word, vi: w.vi, keywords: [w.word] } }); else srs.remove(packId, phraseId);
+        continue;
+      }
       const p = pack.phraseMap[phraseId];
       if (p) cards.push({ k, p, pack }); else srs.remove(packId, phraseId);
     } catch (e) { /* pack missing: keep the card for later */ }
   }
   const queue = cards.slice();
-  let done = 0, widget = null;
+  let done = 0, widget = null, wordTurn = 0;
   const again = new Set();
   const outcome = new Map(); // card -> remembered on its first showing this session
   const simple = isSimple();
@@ -142,6 +151,7 @@ export async function renderReview(root, go) {
   function show() {
     if (widget) { widget.destroy(); widget = null; }
     if (!queue.length) return empty();
+    if (queue[0].w) return showWord(queue[0]);
     const { k, p, pack } = queue[0];
     const line = phraseLine(pack, p);
     const attempts = [];
@@ -169,8 +179,50 @@ export async function renderReview(root, go) {
     });
   }
 
+  // Word card: hear the word, then say it (picture as the cue), or pick its meaning from 3 (no picture until the answer: it would give the meaning away).
+  // Graded by the same inferred-grade engine; a word has no numbers, so the number guard does not apply.
+  function showWord({ k, p, pack, w }) {
+    const line = wordLine(pack, w);
+    const others = wordsOf(pack).filter(x => x !== w && x.vi !== w.vi);
+    const pick = wordTurn++ % 2 === 1 && others.length >= 2;
+    const attempts = [];
+    let assisted = false;
+    const done = r => reveal(k, p, pack, line, inferGrade({ attempts, hint: false, target: "" }), r, w, pick);
+    root.innerHTML = '<div class="screen rv-word" data-k="' + esc(k) + '" data-mode="' + (pick ? "pick" : "say") + '">' + head(k, pack) +
+      "<h2>" + (pick ? bi("Listen. What does this word mean?", "Nghe. Từ này nghĩa là gì?") : bi("Listen, then say the word", "Nghe rồi nói lại từ này")) + "</h2>" +
+      '<div class="card rv-wcard">' + (w.picture && !pick ? '<div class="wf-pic" aria-hidden="true">' + esc(w.picture) + "</div>" : "") + listenRow(w.word, "you", { line }) + "</div>" +
+      '<div id="rv-box"></div></div>' + panel();
+    wirePanel();
+    speak(w.word, { line });
+    const box = root.querySelector("#rv-box");
+    // Nothing on this device can play the word: show it written, so the meaning question is read, never a blind guess.
+    const card = root.querySelector(".rv-word .rv-wcard");
+    if (pick) canHear([line]).then(ok => {
+      if (!ok && root.contains(card)) card.insertAdjacentHTML("afterbegin", '<p class="wf-word">' + stressHTML(w) + "</p>");
+    });
+    if (pick) {
+      const opts = shuffle([w].concat(shuffle(others).slice(0, 2)));
+      box.innerHTML = '<div class="options rv-options">' + opts.map((o, j) => '<button class="option rv-opt" data-j="' + j + '" lang="vi">' + esc(o.vi) + "</button>").join("") + "</div>";
+      // One pick, right or wrong, then the feedback: picture, word and its meaning together.
+      box.querySelectorAll(".rv-opt").forEach(b => b.onclick = () => {
+        attempts.push({ pass: opts[+b.dataset.j] === w, typed: true, heard: "", matched: [], missing: [], assisted: false });
+        done(null);
+      });
+      return;
+    }
+    widget = mountSpeakCheck(box, {
+      phrases: [p], line, doneOnPass: true,
+      // Hearing the word is the prompt itself; a typed miss shows the model word, so a retry after it is copying.
+      onAttempt: r => {
+        attempts.push(Object.assign({}, r, { assisted }));
+        if (!r.pass && (r.typed || r.partial)) assisted = true;
+      },
+      onDone: r => { if (!attempts.length && r) attempts.push(r); done(r); },
+    });
+  }
+
   // The answer: the recorded line plays and the text shows. One tap moves on.
-  function reveal(k, p, pack, line, inferred, r) {
+  function reveal(k, p, pack, line, inferred, r, w = null, picked = false) {
     if (widget) { widget.destroy(); widget = null; }
     const pin = !simple && firstWeekOver();
     let pinned = false;
@@ -179,9 +231,12 @@ export async function renderReview(root, go) {
       '<div class="card prompt-vi">' + esc(p.vi) + "</div>" +
       (r && r.heard && !r.self ? heardBox(r, r.typed) : "") +
       '<p class="feedback good">' + (ok && inferred.firstTry ? bi("Nice – you remembered it.", "Tốt lắm – bạn đã nhớ câu này.")
+        : picked ? bi("Not that one. Here is the word and its meaning.", "Chưa đúng. Đây là từ và nghĩa của nó.") // one pick per word card: no retry to point to
         : inferred.why === "wrong-number" ? bi("Check the number, then say it once more.", "Hãy kiểm tra lại con số, rồi nói lại một lần nữa.")
         : bi("Here it is. Listen, then say it once more.", "Câu đây. Hãy nghe rồi nói lại một lần nữa.")) + "</p>" +
-      phraseCard(p, { vi: false, line }) +
+      (w ? '<div class="card phrase rv-wcard">' + (w.picture ? '<div class="wf-pic" aria-hidden="true">' + esc(w.picture) + "</div>" : "") +
+          '<div class="en big-en wf-word">' + stressHTML(w) + "</div>" + listenRow(w.word, "you", { line }) + "</div>"
+        : phraseCard(p, { vi: false, line })) +
       (pin ? '<button class="link rv-pin" id="rv-pin" aria-pressed="false">📌 ' + bi("Practise this line again soon", "Luyện lại câu này") + "</button>" : "") +
       button({ en: "Next", vi: "Tiếp", kind: "primary sticky", id: "rv-next" }) + "</div>" + panel();
     wirePanel();

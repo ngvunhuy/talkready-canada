@@ -179,6 +179,15 @@ async function main() {
     await renderHome(el, go);
     const dueIds = ids(), reviewTxt = el.querySelector("#home-review").textContent;
     let sosTo = ""; const go2 = h => { sosTo = h; }; await renderHome(el, go2); el.querySelector("#home-sos").click();
+    const ccRec = JSON.stringify(storage.state.packs["cafe-counter"] || null), srsKeys = new Set(Object.keys(storage.state.srs));
+    storage.state.packs["cafe-counter"] = Object.assign({}, storage.state.packs["cafe-counter"], { lessons: 1, last: today() });
+    let scriptTo = ""; await renderHome(el, h => { scriptTo = h; });
+    const sLink = el.querySelector('.script-link[data-script="cafe-counter"]'), sLinkTxt = sLink ? sLink.textContent : "";
+    if (sLink) sLink.click();
+    if (ccRec === "null") delete storage.state.packs["cafe-counter"]; else storage.state.packs["cafe-counter"] = JSON.parse(ccRec);
+    for (const k of Object.keys(storage.state.srs)) if (!srsKeys.has(k)) delete storage.state.srs[k]; // the word cards Home seeded for the simulated lesson
+    check("B-1 simple home: after Lesson 1 the Study Script link is on Simple Home (lesson end → Home → script: 2 taps) and opens #/script/cafe-counter " + JSON.stringify({ sLinkTxt, scriptTo }),
+      !!sLink && /Đọc lại bài/.test(sLinkTxt) && scriptTo === "#/script/cafe-counter");
     srs.remove("cafe-counter", "17");
     config.setProfile(a, "simple_mode", undefined);
     await renderHome(el, go);
@@ -864,7 +873,8 @@ async function main() {
     try {
       storage.activate(a);
       const cc = all.find(p => p.id === "cafe-counter");
-      let run = runLesson(view, cc, { steps: LESSON_LOOP, onExit() {} });
+      // The v53 listen-first flow, unchanged, for a pack without target words (cafe-counter's own words run the B-1 track below).
+      let run = runLesson(view, Object.assign({}, cc, { words: undefined, soundFocus: undefined }), { steps: LESSON_LOOP, onExit() {} });
       const card = view.querySelector("#scene-card"), info = sceneInfo(cc);
       check("scene card: step 0 of a lesson shows place, her role, who she meets and today's goal in Vietnamese with one button; no dialogue English, no menu " + JSON.stringify(info),
         card && view.querySelector("#scene-go") && card.querySelectorAll("button").length === 1 && card.querySelector(".hero-mai") &&
@@ -980,6 +990,254 @@ async function main() {
       if (synth) { if (voices) Object.defineProperty(synth, "getVoices", voices); else delete synth.getVoices; }
       proto.play = realPlay;
       if (synth) synth.speak = realSpeak;
+      tts.stop();
+      view.innerHTML = ""; view.remove();
+    }
+  }
+
+  // ---- B-1: beginner track — Words First → chunked dialogue → whole pass → gist; Study Script; sound focus; word cards ----
+  {
+    const srs = await import("../js/srs.js");
+    const { runLesson, LESSON_LOOP } = await import("../js/engine/lesson-engine.js");
+    const { renderStudyScript, exchangesOf, wordsOf } = await import("../js/engine/steps/dialogue.js");
+    const { mountFallback } = await import("../js/ui/speak-check.js");
+    const { soundFocus } = await import("../js/engine/steps/speech-check.js");
+    const { renderReview } = await import("../js/ui/review.js");
+    const tts = await import("../js/speech/tts.js");
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+    const until = async (fn, ms = 20000) => { const t0 = performance.now(); while (!fn() && performance.now() - t0 < ms) await wait(40); return fn(); };
+    const low = t => String(t).toLowerCase().replace(/\s+/g, " ");
+    const proto = HTMLMediaElement.prototype, realPlay = proto.play, played = [];
+    const synth = window.speechSynthesis, realSpeak = synth && synth.speak, spoken = [];
+    const voices = synth && Object.getOwnPropertyDescriptor(synth, "getVoices");
+    proto.play = function () { played.push(this.src); setTimeout(() => this.onended && this.onended(), 5); return Promise.resolve(); };
+    if (synth) { synth.speak = u => { spoken.push(u.text); setTimeout(() => u.onend && u.onend(), 5); }; synth.getVoices = () => [{ name: "Test voice", lang: "zz-ZZ", voiceURI: "test-zz", localService: true, default: true }]; }
+    const view = Object.assign(document.createElement("div"), { id: "view" });
+    document.body.appendChild(view);
+    const sheets = ["css/app.css", "css/learning.css"].map(href => Object.assign(document.createElement("link"), { rel: "stylesheet", href }));
+    await Promise.all(sheets.map(l => new Promise(r => { l.onload = l.onerror = r; document.head.appendChild(l); })));
+    const cc = await loadPack("cafe-counter"), food = await loadPack("cafe-08-food");
+    const words = wordsOf(cc), lines = cc.dialogue.lines, ex = exchangesOf(lines);
+    const inText = (t, w) => new RegExp("(^|[^a-z])" + w + "(?![a-z])", "i").test(t);
+    const enShown = el => lines.map(l => l.en).filter(en => low(el.textContent).includes(low(en)));
+    const state = storage.state;
+    const man = await (await fetch("audio/manifest.json")).json();
+    const fileOf = i => "audio/" + man.packs["cafe-counter"].lines["d-" + i].file; // identical lines share one recording
+    const heardSince = n => played.slice(n).map(src => src.replace(/^.*?(audio\/)/, "$1").split("?")[0]).filter(src => !/\/w-/.test(src));
+    let from = 0;
+    try {
+      storage.startGuest();
+      state.settings.recognition = false; // forced self-check / type: the never-blocking fallback, no microphone
+
+      // Pack WITHOUT words: the unchanged v53 flow (scene card → listen-first dialogue, no Words First, no exchanges).
+      let run = runLesson(view, food, { steps: LESSON_LOOP, onExit() {} });
+      view.querySelector("#scene-go").click();
+      await wait(200);
+      const v53 = { step: view.querySelector(".lesson").dataset.step, phase: (view.querySelector(".listen-first") || {}).dataset?.phase,
+        chunked: !!view.querySelector(".dx, .words-first"), name: view.querySelector("#lesson-step").textContent.slice(0, 4) };
+      await until(() => view.querySelector(".listen-first").dataset.phase === "gist");
+      v53.gist = view.querySelector(".listen-first").dataset.phase;
+      run.destroy();
+      check("B-1: a pack without words keeps the v53 flow (scene card → listen-first hear → gist; no Words First, no exchanges) " + JSON.stringify(v53),
+        v53.step === "dialogue" && v53.phase === "hear" && !v53.chunked && v53.name === "1/8 " && v53.gist === "gist" && !food.words);
+
+      // Pack WITH words: scene card → Words First (one word per screen) → exchanges → whole dialogue → gist.
+      run = runLesson(view, cc, { steps: LESSON_LOOP, onExit() {} });
+      view.querySelector("#scene-go").click();
+      const flow = { first: view.querySelector(".lesson").dataset.step, screens: [], bad: [] };
+      for (let i = 0; i < words.length; i++) {
+        const wf = view.querySelector(".words-first"), w = words[i];
+        if (!wf) { flow.bad.push("no screen " + i); break; }
+        const st = wf.querySelector(".stress");
+        flow.screens.push(wf.dataset.word);
+        if (wf.dataset.word !== w.word || wf.querySelector(".wf-pic").textContent !== w.picture || wf.querySelector(".wf-vi").textContent !== w.vi ||
+          !st || st.textContent !== w.stress.replace(/[^A-Z]/g, "").toLowerCase() || !wf.querySelector('[data-rate="0.75"]') || !wf.querySelector("#sc-done") ||
+          !wf.querySelector("#sc-type") || !wf.querySelector("#wf-known") || wf.querySelectorAll(".wf-dots i").length !== words.length ||
+          view.querySelectorAll("#lesson-body .btn.primary").length > 1) flow.bad.push(w.word);
+        from = played.length;
+        (i % 3 === 1 ? view.querySelector("#wf-known") : view.querySelector("#sc-done")).click();
+      }
+      await wait(50);
+      check("B-1 Words First: after the scene card, one target word per screen (picture, stressed syllable marked, Vietnamese, slow replay, Nói theo with the 3-path fallback, Đã biết), ≤8 words " + JSON.stringify(flow),
+        flow.first === "words" && flow.screens.join() === words.map(w => w.word).join() && !flow.bad.length && words.length <= 8 && played.some(src => /audio\/cafe-counter\/w-coffee\.mp3/.test(src)));
+
+      const chunks = [];
+      let pop = null;
+      for (let k = 0; k < ex.length; k++) {
+        const lf = view.querySelector(".listen-first");
+        const r = { k, step: view.querySelector(".lesson").dataset.step, phase: lf && lf.dataset.phase, ex: lf && lf.dataset.ex };
+        r.hidden = !!lf && !enShown(view.querySelector("#lesson-body")).length && !view.querySelector("#lesson-body .line, #lesson-body .tw");
+        await until(() => !view.querySelector("#dx-reveal").hidden);
+        r.heard = heardSince(from);
+        r.want0 = ex[k].map(fileOf);
+        view.querySelector("#dx-reveal").click();
+        r.revealPhase = view.querySelector(".listen-first").dataset.phase;
+        r.hiddenAtStart = [...view.querySelectorAll(".wline")].filter(b => b.hidden).length;
+        await until(() => !view.querySelector("#dx-next").hidden);
+        const bs = [...view.querySelectorAll(".wline")];
+        r.lines = bs.map(b => +b.dataset.i);
+        r.text = bs.every(b => b.querySelector(".line").textContent === lines[+b.dataset.i].en && b.querySelector(".vi").textContent === lines[+b.dataset.i].vi);
+        r.tw = [...view.querySelectorAll(".wline .tw")].map(b => b.dataset.w);
+        r.want = ex[k].flatMap(i => words.filter(w => inText(lines[i].en, w.word)).map(w => w.word));
+        if (!pop && r.tw.length) {
+          let n = played.length;
+          const b = view.querySelector(".wline .tw");
+          b.click();
+          await wait(50);
+          const p = view.querySelector(".tw-pop"), w = words.find(x => x.word === b.dataset.w);
+          pop = { word: b.dataset.w, vi: p && p.querySelector(".tw-vi").textContent === w.vi, stress: p && !!p.querySelector(".stress"), audio: played.slice(n), expanded: b.getAttribute("aria-expanded") };
+          n = played.length;
+          bs[0].click();
+          await until(() => played.length > n, 3000);
+          pop.line = heardSince(n);
+        }
+        chunks.push(r);
+        from = played.length;
+        view.querySelector("#dx-next").click();
+      }
+      const okChunks = chunks.every((r, k) => r.step === "dialogue" && r.phase === "chunk-hear" && +r.ex === k && r.hidden && r.heard.join() === r.want0.join() &&
+        r.revealPhase === "chunk-reveal" && r.hiddenAtStart >= ex[k].length - 1 && r.lines.join() === ex[k].join() && r.text && r.tw.slice().sort().join() === r.want.slice().sort().join());
+      check("B-1 dialogue v2: " + ex.length + " exchanges (" + ex.map(e => e.join("+")).join(", ") + "); each is heard with the English hidden, then revealed line by line EN + VI with its target words tappable " + JSON.stringify(chunks.map(r => [r.k, r.phase, r.hidden, r.heard.join("+"), r.tw.join("+")])),
+        ex.length === 8 && ex.every(e => e.length === 2) && okChunks, JSON.stringify(chunks));
+      check("B-1 dialogue v2: tapping a target word plays the word (recording) and opens its VI meaning + stress popover; tapping the line replays the line " + JSON.stringify(pop),
+        pop && pop.vi && pop.stress && pop.expanded === "true" && pop.audio.length === 1 && new RegExp("audio/cafe-counter/w-" + pop.word + "\\.mp3").test(pop.audio[0]) && pop.line[0] === fileOf(ex.find(e => e.some(i => words.some(w => inText(lines[i].en, w.word))))[0]));
+      const integ = { phase: view.querySelector(".listen-first").dataset.phase, hidden: !enShown(view.querySelector("#lesson-body")).length && !view.querySelector("#lesson-body .line") };
+      await until(() => view.querySelector(".listen-first").dataset.phase === "gist");
+      integ.heard = heardSince(from).join() === lines.map((_, i) => fileOf(i)).join();
+      integ.q = (view.querySelector(".gist-q") || {}).textContent;
+      integ.hiddenAtGist = !enShown(view.querySelector("#lesson-body")).length;
+      const right = [...view.querySelectorAll(".gist-opt")].find(b => +b.dataset.k === cc.dialogue.gist.answer);
+      right.click();
+      view.querySelector("#dlg-next").click();
+      integ.after = view.querySelector(".lesson").dataset.step;
+      run.destroy();
+      check("B-1 dialogue v2: after the exchanges the whole dialogue plays once with the English hidden, then the pack's gist question, then the lesson goes on " + JSON.stringify(integ),
+        integ.phase === "hear" && integ.hidden && integ.heard && integ.q === cc.dialogue.gist.question.vi && integ.hiddenAtGist && integ.after === "chunks");
+
+      // Sound focus (Say It) + lesson completion: word cards enter review; Đã biết words start 3 days later.
+      let toScript = null;
+      run = runLesson(view, cc, { steps: ["speechCheck", "sos"], onExit() {}, onScript: id => { toScript = id; } });
+      for (let i = 0; i < cc.chunkPhrases.length; i++) view.querySelector("#sc-done").click();
+      const sf = [];
+      for (let i = 0; i < cc.soundFocus.items.length; i++) {
+        const box = view.querySelector(".sound-focus");
+        sf.push({ word: box && box.dataset.word, target: box && box.dataset.target, tip: box && box.querySelector(".sf-tip").textContent === cc.soundFocus.tipVi,
+          end: box && (box.querySelector(".sf-end b") || {}).textContent, done: !!view.querySelector("#sc-done"), noScore: !/%|điểm|score/i.test(view.querySelector("#lesson-body").textContent) });
+        view.querySelector("#sc-done").click();
+      }
+      const afterSf = view.querySelector(".lesson").dataset.step;
+      const probe = document.createElement("div");
+      mountFallback(probe, { phrases: [{ en: "milk", keywords: ["milk"] }], code: "nomatch", heard: { heard: "mill", matched: [], missing: ["milk"] }, retry() {}, tryMsg: { en: "Hold the ending: milk — /k/.", vi: "Thử giữ âm cuối nhé: milk — /k/." } });
+      const retryCopy = probe.querySelector(".feedback.try").textContent;
+      check("B-1 sound focus: after the say-it items, one micro-task over the pack's items (milk, card, get) with the Vietnamese tip and each ending; self-pass finishes each, no score; a recognised miss names only the target " + JSON.stringify({ sf, afterSf, retryCopy }),
+        sf.map(x => x.word).join() === cc.soundFocus.items.join() && sf.every(x => x.target === "final-consonants" && x.tip && x.done && x.noScore && x.end === cc.soundFocus.endings[x.word]) &&
+        afterSf === "sos" && /Thử giữ âm cuối nhé: milk — \/k\/\./.test(retryCopy) && /Hold the ending/.test(retryCopy) && !!probe.querySelector("#sc-done"));
+      view.querySelector("#sos-next").click();
+
+      // Sound focus, spoken pass: the standard "I heard" readout shows the transcript beside the ending confirmation.
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition, realStart = SR && SR.prototype.start;
+      const sfSpoken = { supported: !!SR };
+      if (SR) {
+        SR.prototype.start = function () { setTimeout(() => { const res = [{ transcript: "milk" }]; res.isFinal = true; this.onresult({ results: [res] }); this.onend(); }, 10); };
+        state.settings.recognition = true;
+        const sfBody = document.createElement("div");
+        try {
+          soundFocus(sfBody, { pack: cc, next() {}, sub() {}, setCleanup() {} });
+          sfBody.querySelector("#sc-mic").click();
+          await until(() => sfBody.querySelector("#sf-next"), 5000);
+          Object.assign(sfSpoken, { heard: (sfBody.querySelector(".heard-text") || {}).textContent, label: (sfBody.querySelector(".heard-label") || {}).textContent,
+            ok: (sfBody.querySelector(".feedback.good") || {}).textContent, next: !!sfBody.querySelector("#sf-next") });
+        } finally { SR.prototype.start = realStart; state.settings.recognition = false; }
+      }
+      // The recognizer is bound at import, so a browser without native recognition cannot take the stub: skipped there.
+      check("B-1 sound focus: a spoken pass shows the “I heard” transcript beside “Nghe rõ âm cuối rồi!” " + (sfSpoken.supported ? "" : "(skipped: no native recognition) ") + JSON.stringify(sfSpoken),
+        !sfSpoken.supported || /milk/.test(sfSpoken.heard || "") && /I heard/.test(sfSpoken.label || "") && /Nghe rõ âm cuối rồi!/.test(sfSpoken.ok || "") && /I can hear the ending/.test(sfSpoken.ok || "") && sfSpoken.next);
+      const known = new Set(state.packs["cafe-counter"].known || []);
+      const cards = words.map(w => ({ w: w.word, c: state.srs[srs.key("cafe-counter", srs.wordCardId(w.word))] }));
+      check("B-1 word cards: finishing Lesson 1 adds a review card per target word (due today; “Đã biết” words in 3 days) " + JSON.stringify({ known: [...known], due: cards.map(x => x.w + ":" + (x.c && x.c.due)) }),
+        known.size > 0 && cards.every(x => x.c && (known.has(x.w) ? x.c.due > today() : x.c.due === today())));
+      view.querySelector("#lesson-script").click();
+      run.destroy();
+
+      // Study Script: all 16 lines EN + VI, every target word tappable (dialogue words in the lines, all words in the word list).
+      check("B-1 study script: the lesson finish card opens it", toScript === "cafe-counter");
+      const page = renderStudyScript(view, cc);
+      const sl = [...view.querySelectorAll(".study-script .wline")];
+      const inLines = words.filter(w => lines.some(l => inText(l.en, w.word))).map(w => w.word);
+      const lineTw = new Set([...view.querySelectorAll(".study-script .wline .tw")].map(b => b.dataset.w));
+      const listTw = [...view.querySelectorAll(".study-script .ss-word")].map(b => b.dataset.w);
+      played.length = 0;
+      view.querySelector('.ss-word[data-w="milk"]').click();
+      await wait(30);
+      const wordAudio = played.slice();
+      played.length = 0;
+      const tw = view.querySelector(".study-script .wline .tw");
+      tw.click();
+      await wait(30);
+      const ss = { lines: sl.length, text: sl.every((b, i) => b.querySelector(".line").textContent === lines[i].en && b.querySelector(".vi").textContent === lines[i].vi),
+        inLines, lineTw: [...lineTw], listTw, wordAudio, pop: !!view.querySelector(".study-script .tw-pop"), noScore: !/%|điểm|score/i.test(view.textContent), play: !!view.querySelector("#ss-play") };
+      const n0 = played.length;
+      view.querySelector("#ss-play").click();
+      await until(() => !view.querySelector("#ss-play").dataset.on, 20000);
+      ss.playAll = heardSince(n0).join() === lines.map((_, i) => fileOf(i)).join();
+      page.destroy();
+      check("B-1 study script: renders all " + lines.length + " dialogue lines EN + VI; every target word is tappable (" + inLines.join(", ") + " in the lines; all " + words.length + " in the word list); play-all; no score " + JSON.stringify(ss),
+        lines.length === 16 && ss.lines === 16 && ss.text && inLines.every(w => lineTw.has(w)) && ss.listTw.join() === words.map(w => w.word).join() &&
+        /w-milk\.mp3/.test(ss.wordAudio[0] || "") && ss.pop && ss.noScore && ss.play && ss.playAll);
+
+      // Review: word cards share the queue (and its 20 cap) with phrase cards; each is graded by the inferred-grade path.
+      for (const x of cards) if (x.c) x.c.due = today();
+      await renderReview(view, () => {});
+      const graded = [];
+      for (let n = 0; n < 40 && view.querySelector("#rv-box, .rv-reveal"); n++) {
+        const wcard = view.querySelector(".rv-word");
+        const k = wcard ? wcard.dataset.k : null, mode = wcard && wcard.dataset.mode;
+        const pic = !!(wcard && wcard.querySelector(".wf-pic"));
+        if (wcard && mode === "pick") {
+          const w = words.find(x => srs.key("cafe-counter", srs.wordCardId(x.word)) === k);
+          const opts = [...view.querySelectorAll(".rv-opt")];
+          const wrong = opts.find(b => b.textContent !== w.vi);
+          if (graded.filter(g => g.mode === "pick").length === 0) wrong.click(); // the first pick card is answered wrong: graded again, still revealed
+          else opts.find(b => b.textContent === w.vi).click();
+          graded.push({ k, mode, pic, opts: opts.length, noText: !wcard.querySelector(".stress") });
+        } else if (wcard) {
+          graded.push({ k, mode, pic, noText: !wcard.querySelector(".stress") });
+          view.querySelector("#sc-done").click();
+        } else if (view.querySelector("#sc-done")) view.querySelector("#sc-done").click();
+        if (!view.querySelector("#rv-next")) break;
+        if (wcard) {
+          const w = words.find(x => srs.key("cafe-counter", srs.wordCardId(x.word)) === k), rv = view.querySelector(".rv-reveal");
+          graded[graded.length - 1].revealPic = !!(rv && rv.querySelector(".wf-pic") && rv.querySelector(".wf-pic").textContent === w.picture && rv.textContent.includes(w.vi));
+          graded[graded.length - 1].fb = rv ? rv.querySelector(".feedback").textContent : "";
+        }
+        view.querySelector("#rv-next").click();
+        if (k) Object.assign(graded[graded.length - 1], { last: state.srs[k] && state.srs[k].last });
+      }
+      const wg = graded.filter(g => g.last);
+      check("B-1 word cards in Review: say and pick-the-meaning modes alternate (picture is the say cue; on pick it is hidden until the answer, then shown with the meaning after a right or a wrong pick); both graded by the inferred-grade engine (self-pass = good, wrong pick = again) " + JSON.stringify(graded.map(g => [g.k.split("/")[1], g.mode, g.last && g.last.how, g.last && g.last.q])),
+        new Set(wg.map(g => g.k)).size === words.length && graded.some(g => g.mode === "say") && graded.some(g => g.mode === "pick" && g.opts === 3) && graded.every(g => g.noText) &&
+        graded.every(g => g.revealPic && g.pic === (g.mode === "say")) &&
+        wg.filter(g => g.mode === "say").every(g => g.last.how === "self" && g.last.q === srs.GRADES.good) &&
+        wg.filter(g => g.mode === "pick")[0].last.q === srs.GRADES.again && wg.filter(g => g.mode === "pick").slice(1).every(g => g.last.q === srs.GRADES.good));
+
+      const wrongPick = graded.find(g => g.mode === "pick") || {};
+      check("B-1 word cards in Review: the feedback after a wrong pick says what happened and points to no retry (a word card has one pick) " + JSON.stringify(wrongPick.fb),
+        /Not that one/.test(wrongPick.fb || "") && /Chưa đúng/.test(wrongPick.fb || "") && !/retry|once more|try again|again|lần nữa|thử lại/i.test(wrongPick.fb || ""));
+
+      // Migration: a lesson finished before word data existed gets its word cards (new, due today, not known); nothing else changes.
+      storage.startGuest();
+      state.packs["cafe-counter"] = { lessons: 2, roleplays: ["regular"], last: "2026-11-01" };
+      srs.add("cafe-counter", "2");
+      const before = JSON.stringify(state.srs[srs.key("cafe-counter", "2")]);
+      const added = srs.seedWords([cc, food]), again = srs.seedWords([cc]);
+      const wc = words.map(w => state.srs[srs.key("cafe-counter", srs.wordCardId(w.word))]);
+      check("B-1 migration: word cards are seeded once for already-finished lessons (due today, reps 0, not known); existing cards and progress untouched " + JSON.stringify({ added, again }),
+        added === words.length && again === 0 && wc.every(c => c && c.due === today() && c.reps === 0) && !state.packs["cafe-counter"].known &&
+        JSON.stringify(state.srs[srs.key("cafe-counter", "2")]) === before && state.packs["cafe-counter"].lessons === 2);
+    } finally {
+      sheets.forEach(l => l.remove());
+      proto.play = realPlay;
+      if (synth) { synth.speak = realSpeak; if (voices) Object.defineProperty(synth, "getVoices", voices); else delete synth.getVoices; }
       tts.stop();
       view.innerHTML = ""; view.remove();
     }
