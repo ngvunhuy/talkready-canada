@@ -190,10 +190,7 @@
    "section": "call",
    "en": "The window doesn't close.",
    "vi": "Cửa sổ không đóng lại được.",
-   "keywords": [
-    "window",
-    "close"
-   ]
+   "keywords": ["window", ["doesn't close", "does not close", "won't close"]]
   },
   {
    "id": "w17",
@@ -303,24 +300,14 @@
    "section": "winter",
    "en": "Sure, I can do the back steps.",
    "vi": "Được, tôi sẽ dọn bậc thềm phía sau.",
-   "keywords": [
-    "back",
-    "steps"
-   ]
+   "keywords": [["sure", "yes", "can do"], "steps"]
   },
   {
    "id": "w28",
    "section": "night",
    "en": "The heat is not working, and it's very cold inside.",
    "vi": "Máy sưởi không hoạt động, và trong nhà rất lạnh.",
-   "keywords": [
-    "heat",
-    [
-     "not working",
-     "isn't working",
-     "cold"
-    ]
-   ]
+   "keywords": ["heat", ["not working", "isn't working", "doesn't work", "does not work"]]
   },
   {
    "id": "w29",
@@ -340,10 +327,7 @@
    "section": "night",
    "en": "Yes, the thermostat is on. No warm air comes out.",
    "vi": "Có, máy điều nhiệt đang bật. Nhưng không có hơi ấm thổi ra.",
-   "keywords": [
-    "thermostat",
-    "warm"
-   ]
+   "keywords": ["thermostat", ["no warm", "not warm"]]
   },
   {
    "id": "w31",

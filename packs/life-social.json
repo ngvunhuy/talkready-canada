@@ -109,10 +109,7 @@
    "section": "ritual",
    "en": "Not bad. How about you?",
    "vi": "Cũng được. Còn bạn thì sao?",
-   "keywords": [
-    "bad",
-    "about"
-   ]
+   "keywords": ["not bad", "about"]
   },
   {
    "id": "s4",
@@ -199,10 +196,7 @@
    "section": "neighbours",
    "en": "It won't happen again.",
    "vi": "Sẽ không có lần sau đâu.",
-   "keywords": [
-    "happen",
-    "again"
-   ]
+   "keywords": [["won't", "will not"], "again"]
   },
   {
    "id": "s13",
@@ -302,14 +296,7 @@
    "section": "playdate",
    "en": "We can't this week — maybe next week?",
    "vi": "Tuần này nhà tôi không được — có lẽ tuần sau nhé?",
-   "keywords": [
-    [
-     "can't",
-     "cannot",
-     "can not"
-    ],
-    "next week"
-   ]
+   "keywords": [["can't this week", "cannot this week", "can not this week"], "next week"]
   },
   {
    "id": "s23",
@@ -383,10 +370,7 @@
    "section": "help",
    "en": "Sorry, I don't understand. Can you speak slowly?",
    "vi": "Xin lỗi, tôi không hiểu. Bạn nói chậm được không?",
-   "keywords": [
-    "understand",
-    "slowly"
-   ]
+   "keywords": [["don't understand", "do not understand"], "slowly"]
   },
   {
    "id": "s30",
