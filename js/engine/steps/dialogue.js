@@ -133,8 +133,8 @@ export default {
       ctx.sub(2, 3);
       body.innerHTML =
         '<div class="listen-first" data-phase="reveal">' +
-          '<p class="muted">' + bi("Read and listen. Tap a line to hear it again.", "Đọc và nghe. Chạm vào một câu để nghe lại.") + "</p>" +
-          '<div class="seg small rate-seg" id="dlg-rate" role="radiogroup">' + [[1, "▶ 1×"], [0.75, "🐢 0.75×"]].map(([r, t]) =>
+          '<p class="muted">' + (silent ? bi("Read the conversation.", "Đọc đoạn hội thoại.") : bi("Read and listen. Tap a line to hear it again.", "Đọc và nghe. Chạm vào một câu để nghe lại.")) + "</p>" +
+          '<div class="seg small rate-seg" id="dlg-rate" role="radiogroup"' + (silent ? " hidden" : "") + '>' + [[1, "▶ 1×"], [0.75, "🐢 0.75×"]].map(([r, t]) =>
             '<button class="seg-opt' + (r === rate ? " on" : "") + '" role="radio" aria-checked="' + (r === rate) + '" data-r="' + r + '">' + t + "</button>").join("") + "</div>" +
           '<div class="chat">' + lines.map((l, i) =>
             '<button class="bubble ' + l.speaker + (l.speaker === "you" ? " mine" : "") + '" data-i="' + i + '" hidden>' +
@@ -164,7 +164,7 @@ export default {
         }
         if (t === token) done();
       }
-      bubbles.forEach(b => b.onclick = async () => {
+      if (!silent) bubbles.forEach(b => b.onclick = async () => {
         const i = +b.dataset.i, t = ++token;
         stop(); done(); mark(i);
         await say(i);
