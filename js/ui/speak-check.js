@@ -45,7 +45,7 @@ const chips = r => '<div class="chips">' +
   r.matched.map(k => '<span class="chip ok">✓ ' + esc(k) + "</span>").join("") +
   r.missing.map(k => '<span class="chip miss">○ ' + esc(k) + "</span>").join("") + "</div>";
 
-const heardBox = (r, typed) => '<div class="heard"><div class="heard-label">' +
+export const heardBox = (r, typed) => '<div class="heard"><div class="heard-label">' +
   (typed ? bi("You typed:", "Bạn đã gõ:") : bi("I heard:", "Mình nghe được:")) + "</div>" +
   '<div class="heard-text">“' + esc(r.heard || "…") + "”</div>" + chips(r) + "</div>";
 
@@ -119,6 +119,7 @@ export function mountFallback(el, opts) {
     r.typed = true;
     const partial = !r.pass && r.matched.length > 0;
     opts.onAttempt && opts.onAttempt(Object.assign({ partial }, r));
+    if (r.pass && opts.doneOnPass) return opts.onDone && opts.onDone(r);
     el.innerHTML = '<div class="speak" data-state="typed-' + (r.pass ? "pass" : partial ? "partial" : "miss") + '">' + heardBox(r, true) +
       (r.pass
         ? '<p class="feedback good">' + bi("Nice! Your answer has the key words.", "Tốt lắm! Câu trả lời có đủ từ khóa.") + "</p>"
@@ -137,7 +138,8 @@ export function mountFallback(el, opts) {
   renderPanel();
 }
 
-// opts: { phrases: [phrase], onStart(), onAttempt(result), onDone(result), onFail(code), who }
+// opts: { phrases: [phrase], onStart(), onAttempt(result), onDone(result), onFail(code), who, doneOnPass? }
+// doneOnPass: a passing answer (spoken or typed) finishes at once, for callers that show their own reveal.
 export function mountSpeakCheck(el, opts) {
   const keywords = keywordsFor(opts.phrases);
   const modelText = opts.phrases.map(p => p.en).join(" ");
@@ -145,7 +147,7 @@ export function mountSpeakCheck(el, opts) {
   let alive = true;
 
   function finish(result) { rec.abort(); opts.onDone && opts.onDone(result); }
-  const fallback = extra => mountFallback(el, Object.assign({ phrases: opts.phrases, line: opts.line, accept: opts.accept, who: opts.who, listen: opts.listen, onStart: opts.onStart, onAttempt: opts.onAttempt, onDone: finish, onFail: opts.onFail }, extra));
+  const fallback = extra => mountFallback(el, Object.assign({ phrases: opts.phrases, line: opts.line, accept: opts.accept, doneOnPass: opts.doneOnPass, who: opts.who, listen: opts.listen, onStart: opts.onStart, onAttempt: opts.onAttempt, onDone: finish, onFail: opts.onFail }, extra));
 
   function renderIdle() {
     el.innerHTML = '<div class="speak" data-state="idle">' +
@@ -166,9 +168,11 @@ export function mountSpeakCheck(el, opts) {
       .then(({ transcripts }) => {
         if (!alive) return;
         const r = judge(keywords, transcripts, opts.accept);
+        r.transcripts = transcripts;
         r.partial = !r.pass && r.matched.length > 0;
         if (!r.pass && !r.partial) { opts.onAttempt && opts.onAttempt(r); return fallback({ code: "nomatch", heard: r, retry: startListening }); }
         opts.onAttempt && opts.onAttempt(r);
+        if (r.pass && opts.doneOnPass) return finish(r);
         renderResult(r);
       })
       .catch(err => { if (alive) fallback({ code: (err && err.code) || "other", retry: startListening }); });
