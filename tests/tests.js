@@ -251,7 +251,7 @@ async function main() {
     const el = document.createElement("div");
     let to = ""; const go = h => { to = h; };
     await renderReview(el, go);
-    const fullLog = el.querySelector(".mistake-book").outerHTML, fullHub = !el.querySelector("#rv-phrases") && !!el.querySelector("#rv-show") && !!el.querySelector(".numbers-panel [data-numbers]");
+    const fullLog = el.querySelector(".mistake-book").outerHTML, fullHub = !el.querySelector("#rv-phrases") && !!el.querySelector("#rv-box") && !!el.querySelector(".numbers-panel [data-numbers]");
     config.setProfile(a, "simple_mode", true); storage.save();
     const before = raw();
     await renderReview(el, go);
@@ -259,11 +259,11 @@ async function main() {
     const top = btns.slice(0, 2).map(b => b.id).join(","), last = btns[btns.length - 1];
     const book = el.querySelector(".mistake-book");
     const s5 = { top, closed: book && !book.open, same: book && book.outerHTML === fullLog, link: last.matches(".link[data-numbers]"),
-      txt: [...el.querySelectorAll(".btn.big")].map(b => b.textContent).join("|"), noCard: !el.querySelector("#rv-show") };
+      txt: [...el.querySelectorAll(".btn.big")].map(b => b.textContent).join("|"), noCard: !el.querySelector("#rv-box") };
     el.querySelector("#rv-drill").click(); const drillTo = to;
     last.click(); const numTo = to;
     el.querySelector("#rv-phrases").click();
-    const cardFlow = !!el.querySelector("#rv-show") && !el.querySelector(".mistakes-panel");
+    const cardFlow = !!el.querySelector("#rv-box") && !el.querySelector(".mistakes-panel");
     storage.save(); const untouched = raw() === before;
     config.setProfile(a, "simple_mode", undefined);
     srs.remove("cafe-counter", "17"); storage.save();
@@ -983,6 +983,371 @@ async function main() {
       tts.stop();
       view.innerHTML = ""; view.remove();
     }
+  }
+
+  // ---- P0-2: Review infers the result from performance (no self-grading); confirmation-return rule; pin; migration ----
+  {
+    const srs = await import("../js/srs.js");
+    const { inferGrade } = await import("../js/srs.js");
+    const { renderReview, firstWeekOver } = await import("../js/ui/review.js");
+    const config = await import("../js/admin-config.js");
+    const { addDays } = await import("../js/date.js");
+    const G = srs.GRADES, day0 = today(), state = storage.state;
+    const S = o => Object.assign({ pass: false, partial: false, typed: false, self: false, matched: [], missing: [] }, o);
+
+    // Mapping table: signal -> internal grade (the learner never sees it).
+    const map = {
+      firstSpoken: inferGrade({ attempts: [S({ pass: true })] }), firstTyped: inferGrade({ attempts: [S({ pass: true, typed: true })] }),
+      secondTry: inferGrade({ attempts: [S({ partial: true }), S({ pass: true })] }), thirdTry: inferGrade({ attempts: [S({}), S({ typed: true }), S({ pass: true, typed: true })] }),
+      hint: inferGrade({ attempts: [S({ pass: true })], hint: true }), self: inferGrade({ attempts: [S({ self: true, pass: true })] }),
+      selfAfterMiss: inferGrade({ attempts: [S({}), S({ self: true, pass: true })] }), partialOnly: inferGrade({ attempts: [S({ partial: true })] }),
+      typedMiss: inferGrade({ attempts: [S({ typed: true })] }),
+      assisted: inferGrade({ attempts: [S({ typed: true }), S({ pass: true, typed: true, assisted: true })] }),
+    };
+    const want = { firstSpoken: G.easy, firstTyped: G.good, secondTry: G.good, thirdTry: G.again, hint: G.again, self: G.good, selfAfterMiss: G.again, partialOnly: G.again, typedMiss: G.again, assisted: G.again };
+    const mapBad = Object.keys(want).filter(k => map[k].q !== want[k]);
+    check("review inference: signal → grade mapping (first-try spoken = easy, typed/second try/self-pass = good, hint/3+ tries/self after a miss/not yet = again); a self-pass is recorded as self and never easy",
+      !mapBad.length && map.self.how === "self" && map.selfAfterMiss.how === "self" && map.firstTyped.how === "typed" && map.firstSpoken.firstTry && !map.secondTry.firstTry, JSON.stringify({ mapBad, map }));
+
+    // Confirmation-return rule, both directions.
+    const fresh = () => ({ ef: 2.5, reps: 0, int: 0, due: day0, added: day0 });
+    const easy = map.firstSpoken, weak = map.hint, ok = map.firstTyped;
+    const u1 = srs.scheduleInferred(fresh(), easy, day0), u2 = srs.scheduleInferred(u1, easy, u1.due);
+    const mature = { ef: 2.5, reps: 4, int: 20, due: day0, added: "2026-01-01" };
+    const m1 = srs.scheduleInferred(mature, easy, day0), m2 = srs.scheduleInferred(m1, easy, m1.due);
+    const d1 = srs.scheduleInferred(mature, weak, day0), d2 = srs.scheduleInferred(d1, weak, d1.due), d2ok = srs.scheduleInferred(d1, ok, d1.due);
+    const sm = q => srs.nextState(mature, q, day0);
+    const cap = {
+      upFirst: [u1.int, u1.pend], upConfirmed: [u2.int, u2.pend], matureUp: [m1.int, sm(G.easy).int, sm(G.good).int], matureUpConfirmed: m2.int,
+      downFirst: [d1.reps, d1.int, d1.ef, d1.pend], downFull: [sm(G.again).reps, sm(G.again).int], downConfirmed: [d2.reps, d2.int, d2.pend], downThenGood: [d2ok.reps, d2ok.int, d2ok.pend],
+    };
+    check("review inference: confirmation-return rule caps a jump in both directions (one rung per review; the full jump only on a confirming result at the next review) " + JSON.stringify(cap),
+      u1.int === 1 && u1.pend === "up" && u2.int === srs.nextState(u1, G.easy, u1.due).int && u2.int === 6 && !u2.pend &&
+      m1.int === sm(G.good).int && m1.int < sm(G.easy).int && m2.int === srs.nextState(m1, G.easy, m1.due).int && m2.int > srs.nextState(m1, G.good, m1.due).int &&
+      d1.reps === 3 && d1.int === 8 && d1.int > 0 && d1.ef === 2.5 && d1.pend === "down" && d1.due === addDays(day0, 8) &&
+      d2.reps === 0 && d2.int === 0 && d2.due === d1.due && !d2.pend && d2ok.reps === 4 && !d2ok.pend && mature.int === 20 && !mature.pend);
+
+    // Two scripted learner profiles, identical review sets, driven through the real Review screen.
+    const proto = HTMLMediaElement.prototype, realPlay = proto.play;
+    const synth = window.speechSynthesis, realSpeak = synth && synth.speak;
+    proto.play = function () { return Promise.resolve(); };
+    if (synth) synth.speak = () => {};
+    const view = document.createElement("div"); document.body.appendChild(view);
+    const appCss = Object.assign(document.createElement("link"), { rel: "stylesheet", href: "../css/app.css" });
+    await new Promise(r => { appCss.onload = appCss.onerror = r; document.head.appendChild(appCss); });
+    const ids = ["1", "2", "3", "4", "5", "6"];
+    const seen = { gradeUi: [], primaries: [], nextLabels: [], pins: 0 };
+    const scan = () => {
+      const t = view.textContent;
+      if (view.querySelector("#g-again,#g-good,#g-easy,.grades") || /How was it|Bạn nói thế nào|Chưa nhớ/.test(t) || /\bAgain\b|\bEasy\b/.test(t)) seen.gradeUi.push(t.slice(0, 80));
+    };
+    const typeIt = text => {
+      if (view.querySelector("#sc-self")) view.querySelector("#sc-self").click();
+      view.querySelector("#sc-type").click();
+      view.querySelector("#sc-input").value = text;
+      view.querySelector("#sc-check").click();
+    };
+    // policy(cardIndex, round) -> "typed" | "hint" | "miss" | "retry" | "self"
+    async function runProfile(policy, rounds) {
+      storage.startGuest();
+      state.settings.recognition = false; // forced self-check / type: no microphone needed
+      for (const id of ids) srs.add("cafe-counter", id);
+      const ints = ids.map(() => []), summaries = [], retryQ = [];
+      let reshows = 0, maxShown = 0;
+      for (let round = 0; round < rounds; round++) {
+        for (const id of ids) state.srs[srs.key("cafe-counter", id)].due = today(); // the next review date has arrived
+        await renderReview(view, () => {});
+        const shown = {};
+        for (let n = 0; n < 60 && !view.querySelector("#rv-summary"); n++) {
+          scan();
+          const model = view.querySelector("#rv-box").dataset.model;
+          const cardId = ids.find(x => state.srs[srs.key("cafe-counter", x)] && view.querySelector(".prompt-vi").textContent === (window.__ccPack.phraseMap[x].vi));
+          if (shown[cardId]) reshows++;
+          const how = shown[cardId] ? (round === 0 ? "hint" : "typed") : policy(ids.indexOf(cardId), round); // round 0: she still needs the hint when it comes round again
+          shown[cardId] = (shown[cardId] || 0) + 1;
+          maxShown = Math.max(maxShown, shown[cardId]);
+          if (how === "hint") { view.querySelector("#rv-hint").click(); typeIt(model); }
+          else if (how === "typed") typeIt(model);
+          else if (how === "self") { view.querySelector("#sc-done").click(); }
+          else if (how === "miss" || how === "retry") {
+            typeIt("hello there");
+            scan();
+            if (how === "retry") { view.querySelector("#sc-type").click(); view.querySelector("#sc-input").value = model; view.querySelector("#sc-check").click(); }
+            else view.querySelector("#sc-next").click();
+          }
+          scan();
+          seen.primaries.push(view.querySelectorAll(".btn.primary").length);
+          seen.nextLabels.push(view.querySelector("#rv-next") ? view.querySelector("#rv-next").textContent : "");
+          if (view.querySelector("#rv-pin")) seen.pins++;
+          view.querySelector("#rv-next").click();
+          if (how === "retry") retryQ.push(state.srs[srs.key("cafe-counter", cardId)].last.q);
+        }
+        const sum = view.querySelector("#rv-summary");
+        summaries.push(sum ? sum.textContent : "");
+        ids.forEach((id, j) => ints[j].push(state.srs[srs.key("cafe-counter", id)].int));
+      }
+      return { ints, summaries, reshows, retryQ, maxShown, hows: ids.map(id => state.srs[srs.key("cafe-counter", id)].last.how) };
+    }
+    window.__ccPack = await loadPack("cafe-counter");
+    try {
+      const strong = await runProfile(() => "typed", 4);
+      const weakP = await runProfile((i, r) => ["hint", "miss", "retry", "self", "hint", "miss"][(i + r) % 6], 4);
+      const fin = p => p.ints.map(x => x[x.length - 1]);
+      const diverge = fin(strong).every((v, j) => v > fin(weakP)[j]);
+      check("review inference: two learner profiles on identical review sets diverge (strong performer's intervals grow, struggling performer's stay short) " +
+        JSON.stringify({ strong: strong.ints, struggling: weakP.ints, strongSummary: strong.summaries[0], strugglingSummary: weakP.summaries[0] }),
+        diverge && strong.ints.every(x => x[3] > x[0]) && weakP.ints.every(x => Math.max(...x) <= 3) &&
+        /Today you remembered 6 lines well\./.test(strong.summaries[0]) && /Hôm nay bạn nhớ tốt 6 câu\./.test(strong.summaries[0]) &&
+        /\d+ câu sẽ quay lại sớm/.test(weakP.summaries[0]) && !/%/.test(strong.summaries.concat(weakP.summaries).join("")));
+      check("review: no self-grading UI anywhere in the Review flow; the reveal has one primary action (Next / Tiếp); no pin in the first week " + JSON.stringify({ gradeUi: seen.gradeUi.slice(0, 3), primaries: [...new Set(seen.primaries)], label: seen.nextLabels[0], pins: seen.pins }),
+        !seen.gradeUi.length && seen.primaries.every(n => n === 1) && seen.nextLabels.every(l => /Next.*Tiếp/.test(l)) && seen.pins === 0 && seen.primaries.length >= 48);
+      check("review: a line still due today after a miss (pinned or not) comes round once more in the same session, never endlessly; a retry after the model line was shown counts as a miss " +
+        JSON.stringify({ strongReshows: strong.reshows, strugglingReshows: weakP.reshows, maxShown: weakP.maxShown, retryQ: weakP.retryQ }),
+        strong.reshows === 0 && weakP.reshows > 0 && weakP.maxShown <= 2 && weakP.retryQ.length > 0 && weakP.retryQ.every(q => q === G.again));
+
+      // Pin: full mode after the first week only; never in Simple mode; it is not a grade.
+      storage.startGuest();
+      state.settings.recognition = false;
+      state.days[addDays(today(), -10)] = { sec: 60 };
+      srs.add("cafe-counter", "1"); srs.add("cafe-counter", "2");
+      Object.assign(state.srs["cafe-counter/1"], { ef: 2.5, reps: 3, int: 10, due: today() });
+      Object.assign(state.srs["cafe-counter/2"], { ef: 2.5, reps: 3, int: 10, due: today() });
+      const expect = srs.scheduleInferred(state.srs["cafe-counter/1"], map.firstTyped, today());
+      await renderReview(view, () => {});
+      const pinCard = () => ids.find(x => view.querySelector(".prompt-vi").textContent === window.__ccPack.phraseMap[x].vi);
+      const firstId = pinCard();
+      typeIt(view.querySelector("#rv-box").dataset.model);
+      const pinFull = view.querySelector("#rv-pin");
+      const pinTap = pinFull ? pinFull.getBoundingClientRect().height : 0;
+      if (pinFull) pinFull.click();
+      view.querySelector("#rv-next").click();
+      const pc = state.srs["cafe-counter/" + firstId];
+      const pinOk = pc.due === addDays(today(), 1) && pc.int === expect.int && pc.ef === expect.ef && pc.reps === expect.reps && pc.last.q === G.good && !pc.pend;
+      const fullWeek = firstWeekOver();
+      storage.activate(b);
+      config.setProfile(b, "simple_mode", true); storage.save();
+      state.days[addDays(today(), -10)] = { sec: 60 };
+      srs.add("cafe-counter", "3");
+      await renderReview(view, () => {});
+      view.querySelector("#rv-phrases").click();
+      scan();
+      typeIt(view.querySelector("#rv-box").dataset.model);
+      scan();
+      const pinSimple = !!view.querySelector("#rv-pin"), simpleNext = view.querySelectorAll(".btn.primary").length === 1 && !!view.querySelector("#rv-next");
+      view.querySelector("#rv-next").click();
+      srs.remove("cafe-counter", "3"); delete state.days[addDays(today(), -10)];
+      config.setProfile(b, "simple_mode", undefined); storage.save();
+      check("review pin: shown in full mode after the first week (≥56px), absent in Simple mode; tapping it only brings the line back tomorrow (interval, ease, reps and inferred result unchanged) " +
+        JSON.stringify({ fullWeek, pinFull: !!pinFull, pinTap, pinOk, pinSimple, simpleNext }),
+        fullWeek && !!pinFull && pinTap >= 56 && pinOk && !pinSimple && simpleNext && !seen.gradeUi.length);
+
+      // Numbers: a keyword pass with the wrong number is a miss in Review ("three days" for "two days").
+      {
+        const { numbersIn, numbersMatch } = await import("../js/srs.js");
+        const { check: kwCheck, keywordsFor } = await import("../js/speech/keywords.js");
+        const doc = await loadPack("doctor");
+        const d5 = doc.phraseMap.d5;
+        const T = (target, heard, extra) => inferGrade({ target, attempts: [S(Object.assign({ pass: true, typed: true, heard }, extra))] });
+        const nums = {
+          words: numbersIn("That's four seventy-five."), digits: numbersIn("$4.75"), which: numbersIn("Sorry, which one?"),
+          threeForTwo: T(d5.en, "It started three days ago").q, twoWord: T(d5.en, "It started two days ago").q, twoDigit: T(d5.en, "It started 2 days ago").q,
+          noNumber: T(d5.en, "It started days ago").q, sixForFive: T("That's five dollars, please.", "That's six dollars, please.").q,
+          fiveDigit: T("That's five dollars, please.", "That's $5, please.").q, price: T("That's four seventy-five.", "That's 4.75").q,
+          priceWrong: T("That's four seventy-five.", "That's four sixty-five").q, whichQ: T("Sorry, which one?", "Sorry, which one?").q,
+          spokenAlt: inferGrade({ target: d5.en, attempts: [S({ pass: true, heard: "it started to days ago", transcripts: ["it started to days ago", "it started two days ago"] })] }).q,
+          why: T(d5.en, "It started three days ago").why, kwPasses: kwCheck(keywordsFor([d5]), ["It started three days ago"]).pass,
+          noTarget: numbersMatch("Hello there", ["Hi"]),
+        };
+        storage.startGuest();
+        state.settings.recognition = false;
+        srs.add("doctor", "d5");
+        Object.assign(state.srs["doctor/d5"], { ef: 2.5, reps: 2, int: 3, due: today() });
+        await renderReview(view, () => {});
+        typeIt("It started three days ago");
+        const wrongMsg = /Check the number/.test(view.textContent);
+        view.querySelector("#rv-next").click();
+        const wrong = state.srs["doctor/d5"];
+        nums.ui = { q: wrong.last.q, int: wrong.int, wrongMsg };
+        storage.startGuest();
+        state.settings.recognition = false;
+        srs.add("doctor", "d5");
+        Object.assign(state.srs["doctor/d5"], { ef: 2.5, reps: 2, int: 3, due: today() });
+        await renderReview(view, () => {});
+        typeIt("It started two days ago");
+        view.querySelector("#rv-next").click();
+        nums.uiRight = { q: state.srs["doctor/d5"].last.q, int: state.srs["doctor/d5"].int };
+        check("review numbers: a keyword pass with the wrong number counts as a miss (two vs three days, five vs six dollars, 4.75 vs 4.65); the same number in words or digits counts " + JSON.stringify(nums),
+          JSON.stringify(nums.words) === '["4","75"]' && JSON.stringify(nums.digits) === '["4","75"]' && Array.isArray(nums.which) && !nums.which.length && nums.kwPasses &&
+          nums.threeForTwo === G.again && nums.why === "wrong-number" && nums.twoWord === G.good && nums.twoDigit === G.good && nums.noNumber === G.again &&
+          nums.sixForFive === G.again && nums.fiveDigit === G.good && nums.price === G.good && nums.priceWrong === G.again && nums.whichQ === G.good &&
+          nums.spokenAlt === G.easy && nums.noTarget && nums.ui.q === G.again && nums.ui.int < 3 && nums.ui.wrongMsg && nums.uiRight.q === G.good && nums.uiRight.int > 3);
+      }
+
+      // Numbers said another way still count: phone digits one by one, times ("half past three"), ordinals ("March fourth"),
+      // "two hundred and ten". Every number-bearing keyword alternative in every pack, put into its line, passes the check.
+      {
+        const { numbersMatch } = await import("../js/srs.js");
+        const { normalize } = await import("../js/speech/keywords.js");
+        const ok = (t, a) => numbersMatch(t, [a]);
+        const phone = "My phone number is 306-555-0142.", birth = "My date of birth is March 4, 1988.";
+        const cases = {
+          phoneDigits: ok(phone, "my phone number is 3065550142"), phoneWords: ok(phone, "my phone number is three zero six five five five zero one four two"),
+          phoneOh: ok(phone, "my phone number is three oh six five five five oh one four two"), phoneGroups: ok(phone, "my phone number is 306 555 0142"),
+          phoneWrong: !ok(phone, "my phone number is 306 555 0143"), phoneWrongWords: !ok(phone, "my phone number is three oh six five five five oh one four three"),
+          halfPast: ok("The meeting is on Thursday at 3:30.", "the meeting is on thursday at half past three"),
+          quarterPast: ok("So, Wednesday at 9:15. Is that right?", "so wednesday at a quarter past nine is that right"),
+          nineFifteen: ok("So, Wednesday at 9:15. Is that right?", "wednesday at nine fifteen"), compact: ok("So, Wednesday at 9:15. Is that right?", "wednesday at 915"),
+          quarterTo: ok("See you at 8:45.", "see you at quarter to nine"), oclock: ok("Come at 3:00.", "come at three o'clock"),
+          halfWrong: !ok("The meeting is on Thursday at 3:30.", "the meeting is on thursday at half past four"),
+          fourth: ok(birth, "my date of birth is march fourth 1988"), fourthOf: ok(birth, "my birthday is the fourth of march nineteen eighty eight"),
+          fourthTh: ok(birth, "my date of birth is march 4th 1988"), fifthWrong: !ok(birth, "my date of birth is march fifth 1988"),
+          firstMonth: ok("It's on May 1.", "it's on may first"), firstNotNumber: ok("Is this your first visit?", "is this your first visit"),
+          cash: ok("I counted the cash. It's two hundred and ten dollars.", "i counted the cash it's 210 dollars"),
+          cashWords: ok("I counted the cash. It's two hundred and ten dollars.", "it's two hundred ten dollars"),
+          cashWrong: !ok("I counted the cash. It's two hundred and ten dollars.", "it's two hundred and twenty dollars"),
+          twelveForTwo: !ok("It started two days ago.", "it started twelve days ago"),
+          sixthGrade: !ok("My son has a cold. He is six.", "my son has a cold he is in sixth grade"), sixthDigit: !ok("My son has a cold. He is six.", "my son has a cold he's in 6th grade"),
+          fifthDayOf: ok("My birthday is May 5.", "my birthday is the fifth day of may"), fifthDayDigit: ok("My birthday is May 5.", "my birthday is the 5th day of may"),
+          sixthGradeSeptember: !ok("My son has a cold. He is six.", "my son has a cold he starts sixth grade this september"),
+          fifthOfMay: ok("My birthday is May 5.", "my birthday is the fifth of may"), mayFifth: ok("My birthday is May 5.", "my birthday is may the fifth"),
+          fifthMay: ok("My date of birth is May 5, 1990.", "my date of birth is 5th may 1990"), fifthMayWords: ok("My date of birth is May 5, 1990.", "my date of birth is fifth may nineteen ninety"),
+          juneForMay: !ok("My date of birth is May fifth, 1990.", "my date of birth is 5th june 1990"), mayFirst: ok("My date of birth is May fifth, 1990.", "my date of birth is 5 may 1990"),
+          mayVerb: ok("May I have a coffee, please?", "can i have a coffee please"), aprilForMarch: !ok(birth, "my date of birth is april 4 1988"),
+          isoDate: ok("My date of birth is May fifth, 1990.", "my date of birth is 1990-05-05"), slashDate: ok("My date of birth is May fifth, 1990.", "my date of birth is 05/05/1990"),
+          isoWrong: !ok("My date of birth is May fifth, 1990.", "my date of birth is 1990-06-05"), isoBirth: ok(birth, "my date of birth is 1988-03-04"),
+          isoHour: !ok("My date of birth is May fifth, 1990.", "my date of birth is 1990-06-05 at 5 am"), usDate: ok(birth, "my date of birth is 03/04/1988"),
+          spacedDate: ok("My date of birth is May fifth, 1990.", "my date of birth is 05 / 05 / 1990"), spacedWrong: !ok("My date of birth is May fifth, 1990.", "my date of birth is 05 / 06 / 1990"),
+          newOne: ok("I can make you a new one.", "i can make you a new latte"), aMoment: ok("One moment, please.", "just a moment please"),
+          aMuffin: ok("Two large lattes and one muffin. Is that right?", "two large lattes and a muffin is that right"), aLatte: ok("One medium latte with oat milk?", "a medium latte with oat milk"),
+          twoSteps: !ok("One step at a time.", "two steps at a time"), nineOneOne: ok("Please make a nine-one-one call.", "please make a 911 call") && ok("Please make a nine-one-one call.", "please make a nine one one call"),
+          twoForOne: !ok("One medium latte with oat milk?", "two medium lattes with oat milk"),
+          sixthDayWrong: !ok("My birthday is May 5.", "my birthday is the sixth day of may"),
+          ageSix: ok("My son has a cold. He is six.", "my son has a cold he is 6"), theFourthOf: ok(birth, "my date of birth is the 4th of march 1988"),
+          doorCode: ok("The door code is four, two, one, seven.", "the door code is 4217 for apartment 4"),
+          doorWords: ok("The door code is four, two, one, seven.", "the door code is four two one seven"),
+          doorWrong: !ok("The door code is four, two, one, seven.", "the door code is 4218 for apartment 4"),
+        };
+        const idx2 = await loadIndex();
+        const fails = [];
+        let tried = 0;
+        const has = (hay, n) => new RegExp("(^| )" + n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "( |$)").test(hay);
+        for (const id of idx2.packs) {
+          const pk = await loadPack(id);
+          for (const p of pk.phrases) {
+            const en = normalize(p.en);
+            for (const g of p.keywords || []) {
+              if (!Array.isArray(g)) continue;
+              const alts = g.map(normalize).filter(x => /\d|zero|one|two|three|four|five|six|seven|eight|nine|ten|twenty|thirty|forty|fifty|hundred|half|quarter|fourth/.test(x));
+              const base = alts.find(x => has(en, x));
+              if (!base) continue;
+              for (const alt of alts) {
+                tried++;
+                const said = en.replace(new RegExp("(^| )" + base.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "( |$)"), "$1" + alt + "$2");
+                if (!ok(p.en, said)) fails.push(id + "/" + p.id + ": " + said);
+              }
+            }
+          }
+        }
+        // Keyword alternatives that are only part of the number (kept so a cut-off recognition still matches the key words)
+        // do not say the number: they stay misses in Review. "nine one one" still counts for 911.
+        const partial = ["cafe-counter/22: that comes to six twenty", "cafe-09-cash/11: that's four seventy", "doctor/d12: it's an emergency please call nine"];
+        cases.nineOneOne = ok("It's an emergency. Please call 911.", "it's an emergency please call nine one one");
+        const unexpected = fails.filter(f => !partial.includes(f));
+        const bad = Object.keys(cases).filter(k => !cases[k]);
+        check("review numbers: the same number said another way counts (phone digits, door codes, half/quarter past, date ordinals but not 'sixth grade', hundred and ten); every keyword alternative in the packs that says the whole number passes " +
+          JSON.stringify({ bad, tried, partialMisses: fails.length - unexpected.length, unexpected: unexpected.slice(0, 8) }), !bad.length && tried > 200 && !unexpected.length && fails.length === partial.length);
+      }
+
+      // A pinned miss still due today comes round once more, then the session ends; whyDue and the summary tell the truth.
+      {
+        const { whyDue } = await import("../js/learning/weakness.js");
+        const { reviewSummary } = await import("../js/ui/review.js");
+        const pinWhy = whyDue("cafe-counter/" + firstId, pc).en;
+        storage.startGuest();
+        state.settings.recognition = false;
+        state.days[addDays(today(), -10)] = { sec: 60 };
+        srs.add("cafe-counter", "1");
+        await renderReview(view, () => {});
+        const showings = [];
+        for (let n = 0; n < 5 && !view.querySelector("#rv-summary"); n++) {
+          showings.push(view.querySelector(".prompt-vi").textContent);
+          view.querySelector("#rv-hint").click();
+          typeIt(view.querySelector("#rv-box").dataset.model);
+          const pb = view.querySelector("#rv-pin");
+          if (pb) pb.click();
+          view.querySelector("#rv-next").click();
+        }
+        const pinnedMiss = { showings: showings.length, summary: (view.querySelector("#rv-summary") || {}).textContent || "", due: state.srs["cafe-counter/1"].due };
+        storage.startGuest();
+        state.settings.recognition = false;
+        srs.add("cafe-counter", "1");
+        Object.assign(state.srs["cafe-counter/1"], { ef: 2.5, reps: 5, int: 100, prev: 70, due: today() });
+        await renderReview(view, () => {});
+        view.querySelector("#rv-hint").click();
+        typeIt(view.querySelector("#rv-box").dataset.model);
+        view.querySelector("#rv-next").click();
+        const longMiss = { int: state.srs["cafe-counter/1"].int, summary: (view.querySelector("#rv-summary") || {}).textContent || "" };
+        const mixed = reviewSummary(2, 1, 1);
+        check("review: a pinned miss still due today comes round once more and the session ends; a pinned card's reason uses its real 1-day gap; a long-interval miss is 'later', never 'soon' " +
+          JSON.stringify({ pinWhy, pinnedMiss, longMiss, mixed }),
+          pinnedMiss.showings === 2 && pinnedMiss.due === today() && /coming back soon/.test(pinnedMiss.summary) &&
+          /Due again 1 day\(s\)/.test(pinWhy) && longMiss.int === 70 && /come back later/.test(longMiss.summary) && /quay lại sau/.test(longMiss.summary) &&
+          !/soon|sớm/.test(longMiss.summary) && /2 lines well, and 1 line will come back soon, and 1 line will come back later/.test(mixed.en) && !/%/.test(mixed.en + mixed.vi));
+      }
+
+      // Migration: cards stored by the previous version keep their schedule until their own next review.
+      storage.startGuest();
+      state.settings.recognition = false;
+      const old = {
+        "cafe-counter/1": { ef: 2.36, reps: 5, int: 41, due: today(), added: "2026-09-01" },
+        "cafe-counter/2": { ef: 2.6, reps: 2, int: 6, due: addDays(today(), 4), added: "2026-10-02" },
+        "cafe-counter/3": { ef: 1.3, reps: 0, int: 0, due: addDays(today(), 1), added: "2026-11-20", later: true },
+      };
+      Object.assign(state.srs, JSON.parse(JSON.stringify(old)));
+      await renderReview(view, () => {});
+      const dueNow = srs.dueKeys(20);
+      view.querySelector("#sc-done").click(); // a self-pass: one rung up at most
+      view.querySelector("#rv-next").click();
+      const r1 = state.srs["cafe-counter/1"];
+      const untouched = JSON.stringify(state.srs["cafe-counter/2"]) === JSON.stringify(old["cafe-counter/2"]) && JSON.stringify(state.srs["cafe-counter/3"]) === JSON.stringify(old["cafe-counter/3"]);
+      const migMove = { reps: r1.reps, int: r1.int, good: srs.nextState(old["cafe-counter/1"], G.good).int, how: r1.last.how };
+      check("review migration: previous-version cards load intact; only the reviewed card changes, by one rung " + JSON.stringify({ dueNow, migMove }),
+        dueNow.join() === "cafe-counter/1" && untouched && r1.reps === 6 && r1.int === migMove.good && migMove.how === "self");
+    } finally {
+      proto.play = realPlay;
+      if (synth) synth.speak = realSpeak;
+      view.remove(); appCss.remove();
+      delete window.__ccPack;
+    }
+
+    // Migration: a store written by the previous version (SW v52 shape, no inference fields) loads byte-for-byte.
+    const before = localStorage.getItem("talkready.v2");
+    const pid = "00000000-0000-4000-8000-0000000000aa";
+    const prevState = {
+      version: 1, onboarded: true, settings: { goalMin: 15, slow: false, recognition: true, recNoticeShown: true },
+      days: { "2026-11-01": { sec: 900, goalMet: true, active: true, lessons: 1, reviews: 12 }, "2026-11-22": { sec: 300, goalMet: false, active: true, lessons: 0, reviews: 20 } },
+      streak: { count: 2, best: 5, last: "2026-11-22", freezes: 1, frozen: [] },
+      srs: { "cafe-counter/1": { ef: 2.36, reps: 5, int: 41, due: "2026-12-20", added: "2026-09-01" }, "cafe-counter/7": { ef: 1.3, reps: 0, int: 0, due: "2026-11-22", added: "2026-11-01" },
+        "cafe-06-sizes-milk/4": { ef: 2.6, reps: 2, int: 6, due: "2026-11-28", added: "2026-10-02", later: true } },
+      packs: { "cafe-counter": { lessons: 3, roleplays: ["order"], last: "2026-11-22" } }, missions: {}, recap: null, mapLit: ["cafe-counter"],
+      learn: { placement: null, log: [], older: { total: 0, byType: {} }, items: {} }, rpLevels: {},
+    };
+    const prevDb = { schema: 2, migrated: true, lastId: pid, profiles: [{ id: pid, name: "Previous", avatar: null, pin: null, created: "2026-09-01T00:00:00.000Z", lastUsed: "2026-11-22T00:00:00.000Z" }],
+      data: { [pid]: prevState }, admin: { version: 1, values: {}, profiles: {}, lock: { pin: null } } };
+    let migLoad = {};
+    try {
+      sessionStorage.removeItem("talkready.session");
+      localStorage.setItem("talkready.v2", JSON.stringify(prevDb));
+      const mig = await import("../js/storage.js?prev-version");
+      const ms = mig.state;
+      migLoad = { active: mig.activeId() === pid, srs: JSON.stringify(ms.srs) === JSON.stringify(prevState.srs), days: JSON.stringify(ms.days) === JSON.stringify(prevState.days),
+        packs: JSON.stringify(ms.packs) === JSON.stringify(prevState.packs), streak: JSON.stringify(ms.streak) === JSON.stringify(prevState.streak),
+        stored: JSON.stringify(JSON.parse(localStorage.getItem("talkready.v2")).data[pid].srs) === JSON.stringify(prevState.srs) };
+    } finally {
+      localStorage.setItem("talkready.v2", before);
+    }
+    check("review migration: progress stored by the previous version loads intact (schedules, days, packs, streak; nothing reset) " + JSON.stringify(migLoad),
+      Object.keys(migLoad).length === 6 && Object.values(migLoad).every(Boolean));
   }
 
   const failed = results.filter(r => !r.ok);

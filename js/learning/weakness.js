@@ -1,6 +1,7 @@
 // Per-profile weakness stats read from the mistake log: error-type counts, open items, review ordering
 // and the honest "why is this due" line. Read-only; mistakes.js writes the log.
 import { state } from "../storage.js";
+import { daysBetween } from "../date.js";
 import { typeInfo } from "./explanations.js";
 
 const WEEK_MS = 7 * 86400000;
@@ -83,5 +84,7 @@ export function whyDue(cardKey, card, s = state) {
   }
   if (card && card.later) return { en: "From a situation before your starting point, saved for later", vi: "Từ tình huống trước điểm bắt đầu của bạn, để ôn sau" };
   if (card && !card.reps) return { en: "New phrase from your practice", vi: "Cụm từ mới từ bài luyện của bạn" };
-  return { en: "Due again " + (card ? card.int : 1) + " day(s) after your last review", vi: "Đến lịch ôn lại sau " + (card ? card.int : 1) + " ngày kể từ lần ôn trước" };
+  // The real gap from the last review to the due date, so a pinned card (brought back early) says 1 day, not its interval.
+  const gap = !card ? 1 : card.last && card.last.d && card.due ? Math.max(1, daysBetween(card.last.d, card.due)) : card.int;
+  return { en: "Due again " + gap + " day(s) after your last review", vi: "Đến lịch ôn lại sau " + gap + " ngày kể từ lần ôn trước" };
 }
