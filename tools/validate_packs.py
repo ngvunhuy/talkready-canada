@@ -26,6 +26,7 @@ def listen_pick_errors(p, pmap):
     if lp is None: return out
     if not isinstance(lp, list) or not lp: return ["listenPick must be a non-empty list"]
     heard = {ref_en(pmap, l) for l in p.get("dialogue", {}).get("lines", [])} - {None}
+    used = {}
     for k, it in enumerate(lp):
         where = f"listenPick[{k}]"
         if not isinstance(it, dict): out.append(f"{where} must be an object"); continue
@@ -44,6 +45,12 @@ def listen_pick_errors(p, pmap):
             tvi = (pmap.get(str(it.get("phrase"))) or {}).get("vi")
             ans = opts[it["answer"]]
             if tvi and isinstance(ans, dict) and ans.get("vi") and ans["vi"] != tvi: out.append(f"{where}: the answer option's vi must be the heard phrase's vi")
+            # A wrong option shared by two items gives the answer away once the first is revealed.
+            for j, o in enumerate(opts):
+                v = isinstance(o, dict) and o.get("vi")
+                if j == it["answer"] or not v: continue
+                if v in used: out.append(f"{where}: wrong option {v!r} is also a wrong option of listenPick[{used[v]}]")
+                used[v] = k
         else:
             ens = [ref_en(pmap, o) for o in opts] if isinstance(opts, list) else []
             if len(ens) != 2 or None in ens or ens[0] == ens[1]: out.append(f"{where}: a discrimination item needs exactly two different English lines"); continue
@@ -63,6 +70,10 @@ def _lp_self_test():
            {"phrase": "1", "kind": "meaning", "options": [{"vi": "Một ly latte"}, {"vi": "Một ly latte"}], "answer": 0}]
     assert not case(good), case(good)
     assert all(case([b]) for b in bad), [case([b]) for b in bad]
+    pm["2"]["vi"] = "Một ly lớn"
+    shared = lambda d: {"phrase": "1", "kind": "meaning", "options": [{"vi": "Một ly latte"}, {"vi": d}], "answer": 0}
+    assert case([shared("Một ly trà"), dict(shared("Một ly trà"), phrase="2", options=[{"vi": "Một ly lớn"}, {"vi": "Một ly trà"}], answer=0)])
+    assert not case([shared("Một ly trà"), dict(shared("x"), phrase="2", options=[{"vi": "Một ly lớn"}, {"vi": "Bánh"}], answer=0)])
 _lp_self_test()
 
 idx = json.loads((ROOT / "index.json").read_text())
