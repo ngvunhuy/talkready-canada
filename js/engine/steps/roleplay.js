@@ -36,7 +36,7 @@ export default {
       t = 0; results = [];
       body.innerHTML =
         '<div class="rp-intro">' +
-        (avatar(who, rp.turns[0].mood || baseMood, { cls: "lg center" }) || '<div class="big-emoji" aria-hidden="true">' + esc(rp.icon || pack.icon) + "</div>") +
+        (avatar(who, rp.turns[0].mood || baseMood, { cls: "lg center", role: rp.role }) || '<div class="big-emoji" aria-hidden="true">' + esc(rp.icon || pack.icon) + "</div>") +
         "<h2>" + bi(rp.title) + "</h2>" +
         '<div class="card goal"><div class="label">🎯 ' + bi("Your goal", "Mục tiêu của bạn") + "</div>" +
           '<div class="en">' + esc(rp.goal.en) + '</div><div class="vi">' + esc(rp.goal.vi) + "</div></div>" +
@@ -54,7 +54,7 @@ export default {
       const hint = cfg("hints_enabled") && tr.hint && tr.hint.vi;
       body.innerHTML =
         '<p class="counter">🎯 <span>' + esc(rp.goal.en) + " · " + (t + 1) + "/" + rp.turns.length + '<span class="vi">' + esc(rp.goal.vi || "") + "</span></span></p>" +
-        '<div class="scene">' + avatar(who, mood, { cls: "center" }) + "</div>" +
+        '<div class="scene">' + avatar(who, mood, { cls: "center", role: rp.role }) + "</div>" +
         '<div class="bubble other static"><span class="who">' + esc(pack.roles.other.en) + " · " + esc(pack.roles.other.vi) + "</span>" +
           '<span class="line">' + esc(tr.other.en) + '</span><span class="vi">' + esc(tr.other.vi || "") + "</span>" +
           listenRow(tr.other.en, "other") + "</div>" +
@@ -121,7 +121,7 @@ export default {
       if (widget) { widget.destroy(); widget = null; }
       body.innerHTML =
         '<p class="counter">🎯 <span>' + esc(rp.goal.en) + " · " + (t + 1) + "/" + rp.turns.length + '<span class="vi">' + esc(rp.goal.vi || "") + "</span></span></p>" +
-        '<div class="scene">' + avatar(who, "happy", { cls: "center" }) + "</div>" +
+        '<div class="scene">' + avatar(who, "happy", { cls: "center", role: rp.role }) + "</div>" +
         '<div class="bubble other static"><span class="who">' + esc(pack.roles.other.en) + " · " + esc(pack.roles.other.vi) + "</span>" +
           '<span class="line">' + esc(tr.reply.en) + '</span><span class="vi">' + esc(tr.reply.vi || "") + "</span>" +
           listenRow(tr.reply.en, "other") + "</div>" +

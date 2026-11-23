@@ -46,6 +46,10 @@ The lesson engine reads only these fields; it has no pack-specific code.
 }
 ```
 
+A role-play may set `"role": { "en": "Trainee", "vi": "Nhân viên đang học việc" }` to replace the
+character's default `characters.json` role under the avatar in that role-play only (e.g. a character who is a
+customer elsewhere but a new coworker here).
+
 Phrase references can be an id string (`"5"`), `{ "phrase": "5" }`, or an inline `{ "en", "vi" }` object.
 
 ### Off-script turns and variants (R-06, A1+ only: café 15–40 and First week)
