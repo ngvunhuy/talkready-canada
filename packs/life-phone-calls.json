@@ -157,7 +157,10 @@
     [
      "306 555 0142",
      "3065550142",
-     "306 5550142"
+     "306 5550142",
+     "three oh six five five five oh one four two",
+     "three zero six five five five zero one four two",
+     "three oh six five five five zero one four two"
     ]
    ]
   },
@@ -174,7 +177,11 @@
     [
      "march 4",
      "march fourth",
-     "march 4th"
+     "march 4th",
+     "march the fourth",
+     "march the 4th",
+     "fourth of march",
+     "4th of march"
     ]
    ]
   },
@@ -240,7 +247,10 @@
      "wednesday at 9:15",
      "wednesday at nine fifteen",
      "wednesday 9:15",
-     "wednesday at 915"
+     "wednesday at 915",
+     "wednesday at quarter past nine",
+     "wednesday at a quarter past nine",
+     "wednesday at nine fifteen"
     ],
     [
      "is that right",
@@ -306,7 +316,10 @@
     [
      "306 555 0142",
      "3065550142",
-     "306 5550142"
+     "306 5550142",
+     "three oh six five five five oh one four two",
+     "three zero six five five five zero one four two",
+     "three oh six five five five zero one four two"
     ]
    ]
   },
@@ -342,7 +355,9 @@
      "thursday at 3:30",
      "thursday at three thirty",
      "thursday 3:30",
-     "thursday at 330"
+     "thursday at 330",
+     "thursday at half past three",
+     "thursday half past three"
     ]
    ]
   },
@@ -363,14 +378,35 @@
    "vi": "Vậy là thứ Năm lúc 3 giờ 30 ở phòng 12. Đúng không ạ?",
    "keywords": [
     [
-     "thursday at 3:30",
-     "thursday at three thirty",
-     "thursday 3:30",
-     "thursday at 330"
+     "3:30 in room 12",
+     "3:30 in room twelve",
+     "3:30 room 12",
+     "3:30 room twelve",
+     "3:30 at room 12",
+     "3:30 at room twelve",
+     "three thirty in room 12",
+     "three thirty in room twelve",
+     "three thirty room 12",
+     "three thirty room twelve",
+     "three thirty at room 12",
+     "three thirty at room twelve",
+     "half past three in room 12",
+     "half past three in room twelve",
+     "half past three room 12",
+     "half past three room twelve",
+     "half past three at room 12",
+     "half past three at room twelve",
+     "330 in room 12",
+     "330 in room twelve",
+     "330 room 12",
+     "330 room twelve",
+     "330 at room 12",
+     "330 at room twelve"
     ],
     [
-     "room 12",
-     "room twelve"
+     "is that right",
+     "that right",
+     "is that correct"
     ]
    ]
   },
