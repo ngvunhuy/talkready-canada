@@ -251,7 +251,7 @@ async function main() {
     const el = document.createElement("div");
     let to = ""; const go = h => { to = h; };
     await renderReview(el, go);
-    const fullLog = el.querySelector(".mistake-book").outerHTML, fullHub = !el.querySelector("#rv-phrases") && !!el.querySelector("#rv-show") && !!el.querySelector(".numbers-panel [data-numbers]");
+    const fullLog = el.querySelector(".mistake-book").outerHTML, fullHub = !el.querySelector("#rv-phrases") && !!el.querySelector("#rv-box") && !!el.querySelector(".numbers-panel [data-numbers]");
     config.setProfile(a, "simple_mode", true); storage.save();
     const before = raw();
     await renderReview(el, go);
@@ -259,11 +259,11 @@ async function main() {
     const top = btns.slice(0, 2).map(b => b.id).join(","), last = btns[btns.length - 1];
     const book = el.querySelector(".mistake-book");
     const s5 = { top, closed: book && !book.open, same: book && book.outerHTML === fullLog, link: last.matches(".link[data-numbers]"),
-      txt: [...el.querySelectorAll(".btn.big")].map(b => b.textContent).join("|"), noCard: !el.querySelector("#rv-show") };
+      txt: [...el.querySelectorAll(".btn.big")].map(b => b.textContent).join("|"), noCard: !el.querySelector("#rv-box") };
     el.querySelector("#rv-drill").click(); const drillTo = to;
     last.click(); const numTo = to;
     el.querySelector("#rv-phrases").click();
-    const cardFlow = !!el.querySelector("#rv-show") && !el.querySelector(".mistakes-panel");
+    const cardFlow = !!el.querySelector("#rv-box") && !el.querySelector(".mistakes-panel");
     storage.save(); const untouched = raw() === before;
     config.setProfile(a, "simple_mode", undefined);
     srs.remove("cafe-counter", "17"); storage.save();
@@ -983,6 +983,207 @@ async function main() {
       tts.stop();
       view.innerHTML = ""; view.remove();
     }
+  }
+
+  // ---- P0-2: Review infers the result from performance (no self-grading); confirmation-return rule; pin; migration ----
+  {
+    const srs = await import("../js/srs.js");
+    const { inferGrade } = await import("../js/learning/infer.js");
+    const { renderReview, firstWeekOver } = await import("../js/ui/review.js");
+    const config = await import("../js/admin-config.js");
+    const { addDays } = await import("../js/date.js");
+    const G = srs.GRADES, day0 = today(), state = storage.state;
+    const S = o => Object.assign({ pass: false, partial: false, typed: false, self: false, matched: [], missing: [] }, o);
+
+    // Mapping table: signal -> internal grade (the learner never sees it).
+    const map = {
+      firstSpoken: inferGrade({ attempts: [S({ pass: true })] }), firstTyped: inferGrade({ attempts: [S({ pass: true, typed: true })] }),
+      secondTry: inferGrade({ attempts: [S({ partial: true }), S({ pass: true })] }), thirdTry: inferGrade({ attempts: [S({}), S({ typed: true }), S({ pass: true, typed: true })] }),
+      hint: inferGrade({ attempts: [S({ pass: true })], hint: true }), self: inferGrade({ attempts: [S({ self: true, pass: true })] }),
+      selfAfterMiss: inferGrade({ attempts: [S({}), S({ self: true, pass: true })] }), partialOnly: inferGrade({ attempts: [S({ partial: true })] }),
+      typedMiss: inferGrade({ attempts: [S({ typed: true })] }),
+    };
+    const want = { firstSpoken: G.easy, firstTyped: G.good, secondTry: G.good, thirdTry: G.again, hint: G.again, self: G.good, selfAfterMiss: G.again, partialOnly: G.again, typedMiss: G.again };
+    const mapBad = Object.keys(want).filter(k => map[k].q !== want[k]);
+    check("review inference: signal → grade mapping (first-try spoken = easy, typed/second try/self-pass = good, hint/3+ tries/self after a miss/not yet = again); a self-pass is recorded as self and never easy",
+      !mapBad.length && map.self.how === "self" && map.selfAfterMiss.how === "self" && map.firstTyped.how === "typed" && map.firstSpoken.firstTry && !map.secondTry.firstTry, JSON.stringify({ mapBad, map }));
+
+    // Confirmation-return rule, both directions.
+    const fresh = () => ({ ef: 2.5, reps: 0, int: 0, due: day0, added: day0 });
+    const easy = map.firstSpoken, weak = map.hint, ok = map.firstTyped;
+    const u1 = srs.scheduleInferred(fresh(), easy, day0), u2 = srs.scheduleInferred(u1, easy, u1.due);
+    const mature = { ef: 2.5, reps: 4, int: 20, due: day0, added: "2026-01-01" };
+    const m1 = srs.scheduleInferred(mature, easy, day0), m2 = srs.scheduleInferred(m1, easy, m1.due);
+    const d1 = srs.scheduleInferred(mature, weak, day0), d2 = srs.scheduleInferred(d1, weak, d1.due), d2ok = srs.scheduleInferred(d1, ok, d1.due);
+    const sm = q => srs.nextState(mature, q, day0);
+    const cap = {
+      upFirst: [u1.int, u1.pend], upConfirmed: [u2.int, u2.pend], matureUp: [m1.int, sm(G.easy).int, sm(G.good).int], matureUpConfirmed: m2.int,
+      downFirst: [d1.reps, d1.int, d1.ef, d1.pend], downFull: [sm(G.again).reps, sm(G.again).int], downConfirmed: [d2.reps, d2.int, d2.pend], downThenGood: [d2ok.reps, d2ok.int, d2ok.pend],
+    };
+    check("review inference: confirmation-return rule caps a jump in both directions (one rung per review; the full jump only on a confirming result at the next review) " + JSON.stringify(cap),
+      u1.int === 1 && u1.pend === "up" && u2.int === srs.nextState(u1, G.easy, u1.due).int && u2.int === 6 && !u2.pend &&
+      m1.int === sm(G.good).int && m1.int < sm(G.easy).int && m2.int === srs.nextState(m1, G.easy, m1.due).int && m2.int > srs.nextState(m1, G.good, m1.due).int &&
+      d1.reps === 3 && d1.int === 8 && d1.int > 0 && d1.ef === 2.5 && d1.pend === "down" && d1.due === addDays(day0, 8) &&
+      d2.reps === 0 && d2.int === 0 && d2.due === d1.due && !d2.pend && d2ok.reps === 4 && !d2ok.pend && mature.int === 20 && !mature.pend);
+
+    // Two scripted learner profiles, identical review sets, driven through the real Review screen.
+    const proto = HTMLMediaElement.prototype, realPlay = proto.play;
+    const synth = window.speechSynthesis, realSpeak = synth && synth.speak;
+    proto.play = function () { return Promise.resolve(); };
+    if (synth) synth.speak = () => {};
+    const view = document.createElement("div"); document.body.appendChild(view);
+    const appCss = Object.assign(document.createElement("link"), { rel: "stylesheet", href: "../css/app.css" });
+    await new Promise(r => { appCss.onload = appCss.onerror = r; document.head.appendChild(appCss); });
+    const ids = ["1", "2", "3", "4", "5", "6"];
+    const seen = { gradeUi: [], primaries: [], nextLabels: [], pins: 0 };
+    const scan = () => {
+      const t = view.textContent;
+      if (view.querySelector("#g-again,#g-good,#g-easy,.grades") || /How was it|Bạn nói thế nào|Chưa nhớ/.test(t) || /\bAgain\b|\bEasy\b/.test(t)) seen.gradeUi.push(t.slice(0, 80));
+    };
+    const typeIt = text => {
+      if (view.querySelector("#sc-self")) view.querySelector("#sc-self").click();
+      view.querySelector("#sc-type").click();
+      view.querySelector("#sc-input").value = text;
+      view.querySelector("#sc-check").click();
+    };
+    // policy(cardIndex, round) -> "typed" | "hint" | "miss" | "retry" | "self"
+    async function runProfile(policy, rounds) {
+      storage.startGuest();
+      state.settings.recognition = false; // forced self-check / type: no microphone needed
+      for (const id of ids) srs.add("cafe-counter", id);
+      const ints = ids.map(() => []), summaries = [];
+      for (let round = 0; round < rounds; round++) {
+        for (const id of ids) state.srs[srs.key("cafe-counter", id)].due = today(); // the next review date has arrived
+        await renderReview(view, () => {});
+        for (let n = 0; n < ids.length; n++) {
+          scan();
+          const model = view.querySelector("#rv-box").dataset.model;
+          const cardId = ids.find(x => state.srs[srs.key("cafe-counter", x)] && view.querySelector(".prompt-vi").textContent === (window.__ccPack.phraseMap[x].vi));
+          const how = policy(ids.indexOf(cardId), round);
+          if (how === "hint") { view.querySelector("#rv-hint").click(); typeIt(model); }
+          else if (how === "typed") typeIt(model);
+          else if (how === "self") { view.querySelector("#sc-done").click(); }
+          else if (how === "miss" || how === "retry") {
+            typeIt("hello there");
+            scan();
+            if (how === "retry") { view.querySelector("#sc-type").click(); view.querySelector("#sc-input").value = model; view.querySelector("#sc-check").click(); }
+            else view.querySelector("#sc-next").click();
+          }
+          scan();
+          seen.primaries.push(view.querySelectorAll(".btn.primary").length);
+          seen.nextLabels.push(view.querySelector("#rv-next") ? view.querySelector("#rv-next").textContent : "");
+          if (view.querySelector("#rv-pin")) seen.pins++;
+          view.querySelector("#rv-next").click();
+        }
+        const sum = view.querySelector("#rv-summary");
+        summaries.push(sum ? sum.textContent : "");
+        ids.forEach((id, j) => ints[j].push(state.srs[srs.key("cafe-counter", id)].int));
+      }
+      return { ints, summaries, hows: ids.map(id => state.srs[srs.key("cafe-counter", id)].last.how) };
+    }
+    window.__ccPack = await loadPack("cafe-counter");
+    try {
+      const strong = await runProfile(() => "typed", 4);
+      const weakP = await runProfile((i, r) => ["hint", "miss", "retry", "self", "hint", "miss"][(i + r) % 6], 4);
+      const fin = p => p.ints.map(x => x[x.length - 1]);
+      const diverge = fin(strong).every((v, j) => v > fin(weakP)[j]);
+      check("review inference: two learner profiles on identical review sets diverge (strong performer's intervals grow, struggling performer's stay short) " +
+        JSON.stringify({ strong: strong.ints, struggling: weakP.ints, strongSummary: strong.summaries[0], strugglingSummary: weakP.summaries[0] }),
+        diverge && strong.ints.every(x => x[3] > x[0]) && weakP.ints.every(x => Math.max(...x) <= 3) &&
+        /Today you remembered 6 lines well\./.test(strong.summaries[0]) && /Hôm nay bạn nhớ tốt 6 câu\./.test(strong.summaries[0]) &&
+        /\d+ câu sẽ quay lại sớm/.test(weakP.summaries[0]) && !/%/.test(strong.summaries.concat(weakP.summaries).join("")));
+      check("review: no self-grading UI anywhere in the Review flow; the reveal has one primary action (Next / Tiếp); no pin in the first week " + JSON.stringify({ gradeUi: seen.gradeUi.slice(0, 3), primaries: [...new Set(seen.primaries)], label: seen.nextLabels[0], pins: seen.pins }),
+        !seen.gradeUi.length && seen.primaries.every(n => n === 1) && seen.nextLabels.every(l => /Next.*Tiếp/.test(l)) && seen.pins === 0 && seen.primaries.length === 48);
+
+      // Pin: full mode after the first week only; never in Simple mode; it is not a grade.
+      storage.startGuest();
+      state.settings.recognition = false;
+      state.days[addDays(today(), -10)] = { sec: 60 };
+      srs.add("cafe-counter", "1"); srs.add("cafe-counter", "2");
+      Object.assign(state.srs["cafe-counter/1"], { ef: 2.5, reps: 3, int: 10, due: today() });
+      Object.assign(state.srs["cafe-counter/2"], { ef: 2.5, reps: 3, int: 10, due: today() });
+      const expect = srs.scheduleInferred(state.srs["cafe-counter/1"], map.firstTyped, today());
+      await renderReview(view, () => {});
+      const pinCard = () => ids.find(x => view.querySelector(".prompt-vi").textContent === window.__ccPack.phraseMap[x].vi);
+      const firstId = pinCard();
+      typeIt(view.querySelector("#rv-box").dataset.model);
+      const pinFull = view.querySelector("#rv-pin");
+      const pinTap = pinFull ? pinFull.getBoundingClientRect().height : 0;
+      if (pinFull) pinFull.click();
+      view.querySelector("#rv-next").click();
+      const pc = state.srs["cafe-counter/" + firstId];
+      const pinOk = pc.due === addDays(today(), 1) && pc.int === expect.int && pc.ef === expect.ef && pc.reps === expect.reps && pc.last.q === G.good && !pc.pend;
+      const fullWeek = firstWeekOver();
+      storage.activate(b);
+      config.setProfile(b, "simple_mode", true); storage.save();
+      state.days[addDays(today(), -10)] = { sec: 60 };
+      srs.add("cafe-counter", "3");
+      await renderReview(view, () => {});
+      view.querySelector("#rv-phrases").click();
+      scan();
+      typeIt(view.querySelector("#rv-box").dataset.model);
+      scan();
+      const pinSimple = !!view.querySelector("#rv-pin"), simpleNext = view.querySelectorAll(".btn.primary").length === 1 && !!view.querySelector("#rv-next");
+      view.querySelector("#rv-next").click();
+      srs.remove("cafe-counter", "3"); delete state.days[addDays(today(), -10)];
+      config.setProfile(b, "simple_mode", undefined); storage.save();
+      check("review pin: shown in full mode after the first week (≥56px), absent in Simple mode; tapping it only brings the line back tomorrow (interval, ease, reps and inferred result unchanged) " +
+        JSON.stringify({ fullWeek, pinFull: !!pinFull, pinTap, pinOk, pinSimple, simpleNext }),
+        fullWeek && !!pinFull && pinTap >= 56 && pinOk && !pinSimple && simpleNext && !seen.gradeUi.length);
+
+      // Migration: cards stored by the previous version keep their schedule until their own next review.
+      storage.startGuest();
+      state.settings.recognition = false;
+      const old = {
+        "cafe-counter/1": { ef: 2.36, reps: 5, int: 41, due: today(), added: "2026-09-01" },
+        "cafe-counter/2": { ef: 2.6, reps: 2, int: 6, due: addDays(today(), 4), added: "2026-10-02" },
+        "cafe-counter/3": { ef: 1.3, reps: 0, int: 0, due: addDays(today(), 1), added: "2026-11-20", later: true },
+      };
+      Object.assign(state.srs, JSON.parse(JSON.stringify(old)));
+      await renderReview(view, () => {});
+      const dueNow = srs.dueKeys(20);
+      view.querySelector("#sc-done").click(); // a self-pass: one rung up at most
+      view.querySelector("#rv-next").click();
+      const r1 = state.srs["cafe-counter/1"];
+      const untouched = JSON.stringify(state.srs["cafe-counter/2"]) === JSON.stringify(old["cafe-counter/2"]) && JSON.stringify(state.srs["cafe-counter/3"]) === JSON.stringify(old["cafe-counter/3"]);
+      const migMove = { reps: r1.reps, int: r1.int, good: srs.nextState(old["cafe-counter/1"], G.good).int, how: r1.last.how };
+      check("review migration: previous-version cards load intact; only the reviewed card changes, by one rung " + JSON.stringify({ dueNow, migMove }),
+        dueNow.join() === "cafe-counter/1" && untouched && r1.reps === 6 && r1.int === migMove.good && migMove.how === "self");
+    } finally {
+      proto.play = realPlay;
+      if (synth) synth.speak = realSpeak;
+      view.remove(); appCss.remove();
+      delete window.__ccPack;
+    }
+
+    // Migration: a store written by the previous version (SW v52 shape, no inference fields) loads byte-for-byte.
+    const before = localStorage.getItem("talkready.v2");
+    const pid = "00000000-0000-4000-8000-0000000000aa";
+    const prevState = {
+      version: 1, onboarded: true, settings: { goalMin: 15, slow: false, recognition: true, recNoticeShown: true },
+      days: { "2026-11-01": { sec: 900, goalMet: true, active: true, lessons: 1, reviews: 12 }, "2026-11-22": { sec: 300, goalMet: false, active: true, lessons: 0, reviews: 20 } },
+      streak: { count: 2, best: 5, last: "2026-11-22", freezes: 1, frozen: [] },
+      srs: { "cafe-counter/1": { ef: 2.36, reps: 5, int: 41, due: "2026-12-20", added: "2026-09-01" }, "cafe-counter/7": { ef: 1.3, reps: 0, int: 0, due: "2026-11-22", added: "2026-11-01" },
+        "cafe-06-sizes-milk/4": { ef: 2.6, reps: 2, int: 6, due: "2026-11-28", added: "2026-10-02", later: true } },
+      packs: { "cafe-counter": { lessons: 3, roleplays: ["order"], last: "2026-11-22" } }, missions: {}, recap: null, mapLit: ["cafe-counter"],
+      learn: { placement: null, log: [], older: { total: 0, byType: {} }, items: {} }, rpLevels: {},
+    };
+    const prevDb = { schema: 2, migrated: true, lastId: pid, profiles: [{ id: pid, name: "Previous", avatar: null, pin: null, created: "2026-09-01T00:00:00.000Z", lastUsed: "2026-11-22T00:00:00.000Z" }],
+      data: { [pid]: prevState }, admin: { version: 1, values: {}, profiles: {}, lock: { pin: null } } };
+    let migLoad = {};
+    try {
+      sessionStorage.removeItem("talkready.session");
+      localStorage.setItem("talkready.v2", JSON.stringify(prevDb));
+      const mig = await import("../js/storage.js?prev-version");
+      const ms = mig.state;
+      migLoad = { active: mig.activeId() === pid, srs: JSON.stringify(ms.srs) === JSON.stringify(prevState.srs), days: JSON.stringify(ms.days) === JSON.stringify(prevState.days),
+        packs: JSON.stringify(ms.packs) === JSON.stringify(prevState.packs), streak: JSON.stringify(ms.streak) === JSON.stringify(prevState.streak),
+        stored: JSON.stringify(JSON.parse(localStorage.getItem("talkready.v2")).data[pid].srs) === JSON.stringify(prevState.srs) };
+    } finally {
+      localStorage.setItem("talkready.v2", before);
+    }
+    check("review migration: progress stored by the previous version loads intact (schedules, days, packs, streak; nothing reset) " + JSON.stringify(migLoad),
+      Object.keys(migLoad).length === 6 && Object.values(migLoad).every(Boolean));
   }
 
   const failed = results.filter(r => !r.ok);
