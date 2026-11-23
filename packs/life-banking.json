@@ -423,7 +423,19 @@
   },
   {
    "phrase": "b6",
-   "kind": "meaning"
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Làm sao để chuyển tiền qua email?"
+    },
+    {
+     "vi": "Hôm qua, ở siêu thị."
+    },
+    {
+     "vi": "Máy ATM bị hỏng."
+    }
+   ],
+   "answer": 0
   },
   {
    "phrase": "b8",

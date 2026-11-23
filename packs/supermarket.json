@@ -409,7 +409,19 @@
   },
   {
    "phrase": "s3",
-   "kind": "meaning"
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Không cần túi, cảm ơn."
+    },
+    {
+     "vi": "Món này có đang giảm giá không?"
+    },
+    {
+     "vi": "Món này bán theo cân phải không?"
+    }
+   ],
+   "answer": 0
   },
   {
    "phrase": "s4",

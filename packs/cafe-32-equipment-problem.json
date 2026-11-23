@@ -368,23 +368,83 @@
  "listenPick": [
   {
    "phrase": "1",
-   "kind": "meaning"
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Máy espresso ngừng chạy rồi."
+    },
+    {
+     "vi": "Đừng chạm vào. Nó rất nóng."
+    },
+    {
+     "vi": "Quán có thể pha cà phê pha lọc hoặc trà."
+    }
+   ],
+   "answer": 0
   },
   {
    "phrase": "4",
-   "kind": "meaning"
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Tôi sẽ gọi anh Jake ngay bây giờ."
+    },
+    {
+     "vi": "Có đèn đỏ trên màn hình."
+    },
+    {
+     "vi": "Đừng chạm vào. Nó rất nóng."
+    }
+   ],
+   "answer": 0
   },
   {
    "phrase": "7",
-   "kind": "meaning"
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Được, em thấy rồi. Em sẽ báo anh Jake ngay, và năm phút nữa em báo lại."
+    },
+    {
+     "vi": "Có đèn đỏ trên màn hình."
+    },
+    {
+     "vi": "Bạn có muốn dùng cà phê pha lọc thay thế không?"
+    }
+   ],
+   "answer": 0
   },
   {
    "phrase": "8",
-   "kind": "meaning"
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Xin lỗi, máy espresso hiện đang không hoạt động."
+    },
+    {
+     "vi": "Có đèn đỏ trên màn hình."
+    },
+    {
+     "vi": "Đừng chạm vào. Nó rất nóng."
+    }
+   ],
+   "answer": 0
   },
   {
    "phrase": "9",
-   "kind": "meaning"
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Quán có thể pha cà phê pha lọc hoặc trà."
+    },
+    {
+     "vi": "Có đèn đỏ trên màn hình."
+    },
+    {
+     "vi": "Em đã tắt máy. Em sẽ dán biển lên máy ngay."
+    }
+   ],
+   "answer": 0
   }
  ],
  "roleplays": [

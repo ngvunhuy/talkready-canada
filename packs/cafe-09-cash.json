@@ -316,7 +316,19 @@
   },
   {
    "phrase": "3",
-   "kind": "meaning"
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Tiền thối lại của bạn đây ạ."
+    },
+    {
+     "vi": "Bạn có đồng 25 xu không ạ?"
+    },
+    {
+     "vi": "Để tôi đếm lại."
+    }
+   ],
+   "answer": 0
   },
   {
    "phrase": "5",

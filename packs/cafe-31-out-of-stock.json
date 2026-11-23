@@ -367,7 +367,19 @@
  "listenPick": [
   {
    "phrase": "1",
-   "kind": "meaning"
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Báo trước nhé, mình hết sữa yến mạch rồi."
+    },
+    {
+     "vi": "Tôi sẽ ghi lên bảng."
+    },
+    {
+     "vi": "Quán có bánh muffin hoặc bánh bagel."
+    }
+   ],
+   "answer": 0
   },
   {
    "phrase": "5",
@@ -375,11 +387,35 @@
   },
   {
    "phrase": "6",
-   "kind": "meaning"
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Xin lỗi, hôm nay quán hết sữa yến mạch."
+    },
+    {
+     "vi": "Tôi sẽ ghi lên bảng."
+    },
+    {
+     "vi": "Quán có bánh muffin hoặc bánh bagel."
+    }
+   ],
+   "answer": 0
   },
   {
    "phrase": "7",
-   "kind": "meaning"
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Quán có sữa đậu nành hoặc sữa hạnh nhân."
+    },
+    {
+     "vi": "Mình sắp hết bánh sừng bò."
+    },
+    {
+     "vi": "Xin chờ một chút."
+    }
+   ],
+   "answer": 0
   },
   {
    "phrase": "8",

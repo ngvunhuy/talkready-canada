@@ -231,7 +231,19 @@
   },
   {
    "phrase": "f4",
-   "kind": "meaning"
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Vậy thôi, cảm ơn."
+    },
+    {
+     "vi": "Một ly Coca cỡ vừa nhé."
+    },
+    {
+     "vi": "Làm ơn để ở trước cửa."
+    }
+   ],
+   "answer": 0
   },
   {
    "phrase": "f5",

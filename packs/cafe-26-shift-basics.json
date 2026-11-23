@@ -338,7 +338,19 @@
  "listenPick": [
   {
    "phrase": "2",
-   "kind": "meaning"
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Hôm nay bạn cần tôi làm gì?"
+    },
+    {
+     "vi": "Quán sắp hết sữa yến mạch."
+    },
+    {
+     "vi": "Máy rửa chén đầy rồi."
+    }
+   ],
+   "answer": 0
   },
   {
    "phrase": "4",

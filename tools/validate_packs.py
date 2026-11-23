@@ -38,7 +38,12 @@ def listen_pick_errors(p, pmap):
             if not isinstance(opts, list) or not 2 <= len(opts) <= 4: out.append(f"{where}: meaning options must be a list of 2-4"); continue
             if any(not isinstance(o, dict) or o.get("en") or "phrase" in o for o in opts): out.append(f"{where}: a meaning item must not have English options (use vi and/or icon)")
             elif any(not (o.get("vi") or o.get("icon")) for o in opts): out.append(f"{where}: every meaning option needs vi or icon")
-            if not (isinstance(it.get("answer"), int) and 0 <= it["answer"] < len(opts)): out.append(f"{where}: answer must index options")
+            if not (isinstance(it.get("answer"), int) and 0 <= it["answer"] < len(opts)): out.append(f"{where}: answer must index options"); continue
+            vis = [o.get("vi") for o in opts if isinstance(o, dict) and o.get("vi")]
+            if len(set(vis)) != len(vis): out.append(f"{where}: two meaning options share the same Vietnamese")
+            tvi = (pmap.get(str(it.get("phrase"))) or {}).get("vi")
+            ans = opts[it["answer"]]
+            if tvi and isinstance(ans, dict) and ans.get("vi") and ans["vi"] != tvi: out.append(f"{where}: the answer option's vi must be the heard phrase's vi")
         else:
             ens = [ref_en(pmap, o) for o in opts] if isinstance(opts, list) else []
             if len(ens) != 2 or None in ens or ens[0] == ens[1]: out.append(f"{where}: a discrimination item needs exactly two different English lines"); continue
@@ -47,13 +52,15 @@ def listen_pick_errors(p, pmap):
     return out
 
 def _lp_self_test():
-    pm = {"1": {"en": "A latte, please."}, "2": {"en": "A large, please."}, "3": {"en": "Not in the dialogue."}}
+    pm = {"1": {"en": "A latte, please.", "vi": "Một ly latte"}, "2": {"en": "A large, please."}, "3": {"en": "Not in the dialogue."}}
     base = {"dialogue": {"lines": [{"phrase": "1"}, {"en": "A large, please."}]}}
     case = lambda items: listen_pick_errors(dict(base, listenPick=items), pm)
     good = [{"phrase": "1", "kind": "meaning"}, {"phrase": "1"}, {"phrase": "1", "kind": "meaning", "options": [{"vi": "Một ly latte", "icon": "☕"}, {"vi": "Một ly trà"}], "answer": 0},
             {"phrase": "1", "kind": "discrimination", "options": ["1", "2"]}]
     bad = [{"phrase": "1", "kind": "meaning", "options": [{"en": "A latte"}, {"vi": "x"}], "answer": 0}, {"phrase": "1", "kind": "meaning", "options": ["1", "2"], "answer": 0},
-           {"phrase": "1", "kind": "discrimination", "options": ["1", "3"]}, {"phrase": "1", "kind": "discrimination", "options": ["1"]}, {"phrase": "1", "kind": "other"}]
+           {"phrase": "1", "kind": "discrimination", "options": ["1", "3"]}, {"phrase": "1", "kind": "discrimination", "options": ["1"]}, {"phrase": "1", "kind": "other"},
+           {"phrase": "1", "kind": "meaning", "options": [{"vi": "Một ly trà"}, {"vi": "Một ly latte"}], "answer": 0},
+           {"phrase": "1", "kind": "meaning", "options": [{"vi": "Một ly latte"}, {"vi": "Một ly latte"}], "answer": 0}]
     assert not case(good), case(good)
     assert all(case([b]) for b in bad), [case([b]) for b in bad]
 _lp_self_test()

@@ -316,7 +316,19 @@
   },
   {
    "phrase": "8",
-   "kind": "meaning"
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Tôi không muốn đoán. Để tôi gọi quản lý."
+    },
+    {
+     "vi": "Đây là danh sách thành phần."
+    },
+    {
+     "vi": "Tôi sẽ dùng một ca đánh sữa sạch."
+    }
+   ],
+   "answer": 0
   }
  ],
  "roleplays": [

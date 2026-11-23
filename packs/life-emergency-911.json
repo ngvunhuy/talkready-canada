@@ -391,7 +391,19 @@
   },
   {
    "phrase": "e4",
-   "kind": "meaning"
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Con tôi bị ốm."
+    },
+    {
+     "vi": "Có cháy."
+    },
+    {
+     "vi": "Tôi ngửi thấy mùi gas."
+    }
+   ],
+   "answer": 0
   },
   {
    "phrase": "e8",

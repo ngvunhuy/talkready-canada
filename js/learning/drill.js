@@ -49,11 +49,19 @@ export function buildQuestion(it, pack, rnd = Math.random) {
 }
 const DRILL_KINDS = ["listenPick", "wordOrder", "say"]; // say-it and shadow mistakes (pronunciation, typed vocabulary) are re-asked as "say"
 
+// The pack listen-pick item a drill question re-asks: same phrase AND the kind the learner missed (meaning when unknown).
+export function lpItemOf(q) {
+  const kind = q.it && q.it.meta && q.it.meta.lpKind === "discrimination" ? "discrimination" : "meaning";
+  return listenItems(q.pack).find(x => x.target.en === q.phrase.en && x.kind === kind) || null;
+}
+
 // Listen-and-pick options: the key, the near-miss (if any), then other pack lines. Never a second copy of the key.
+// An item with authored options (pack listenPick[].options) is re-asked with exactly those options.
 export function listenOptions(q, rnd = Math.random) {
   const key = q.phrase.en;
-  const item = listenItems(q.pack).find(x => x.target.en === key);
+  const item = lpItemOf(q);
   if (item && item.kind === "discrimination") return shuffle(item.options.map(o => (o.en === key ? q.phrase : o)), rnd);
+  if (item && item.options) return shuffle(item.options.map((o, k) => (k === item.answer ? q.phrase : { vi: o.vi || "", icon: o.icon || "", en: "" })), rnd);
   // Meaning: the options are shown in Vietnamese, so no two may share a meaning.
   const vis = new Set([q.phrase.vi]);
   const pool = shuffle(q.pack.chunkPhrases.concat(q.pack.phrases).filter(p => p.en !== key), rnd);
@@ -112,8 +120,10 @@ export async function renderDrill(root, go, type = null) {
 
   const audioOnly = cfg("audio_only") === true; // admin-only: no English to read until the learner answers
   // Audio only: the intro lists every item in Vietnamese, so no English shows before it is asked.
+  // A listening item is listed by its situation only: its sentence or meaning would be the answer.
   const numberLabelVi = q => { const c = numbersData().categories[q.item.cat]; return c.icon + " " + c.label.vi + (q.mode === "listen" ? "" : ": " + writtenVi(q.item.cat, q.item.v)); };
-  const introLine = q => (!audioOnly ? lineOf(q) : q.kind === "numbers" ? numberLabelVi(q) : meaningOf(q));
+  const listenLine = q => (audioOnly ? q.pack.title.vi : q.pack.title.en + " · " + q.pack.title.vi);
+  const introLine = q => (q.kind === "listenPick" ? listenLine(q) : !audioOnly ? lineOf(q) : q.kind === "numbers" ? numberLabelVi(q) : meaningOf(q));
   const tagText = l => (audioOnly ? esc(l.vi) : bi(l)); // audio only: item subtitles are Vietnamese only
 
   function intro() {
@@ -159,7 +169,7 @@ export async function renderDrill(root, go, type = null) {
     const options = listenOptions(q);
     // Rendered strictly by the pack item's kind: meaning (default) shows only Vietnamese until answered; discrimination
     // shows the two English dialogue lines. Admin audio-only adds nothing for meaning items: English is never an option.
-    const item = listenItems(q.pack).find(x => x.target.en === q.phrase.en);
+    const item = lpItemOf(q);
     const kind = item && item.kind === "discrimination" ? "discrimination" : "meaning";
     const optHTML = o => kind === "meaning"
       ? '<span class="lp-en" hidden>' + esc(o.en) + '</span><span class="vi lp-vi">' + esc(o.vi) + "</span>"

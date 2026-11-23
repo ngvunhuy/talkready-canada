@@ -384,23 +384,83 @@
  "listenPick": [
   {
    "phrase": "1",
-   "kind": "meaning"
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Mình đổi ca thứ Bảy được không?"
+    },
+    {
+     "vi": "Tôi có lịch hẹn bác sĩ."
+    },
+    {
+     "vi": "Bạn viết ra giúp tôi được không?"
+    }
+   ],
+   "answer": 0
   },
   {
    "phrase": "4",
-   "kind": "meaning"
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Ca của tôi từ bảy giờ đến ba giờ."
+    },
+    {
+     "vi": "Tôi có lịch hẹn bác sĩ."
+    },
+    {
+     "vi": "Hôm nay tôi sẽ báo anh Jake."
+    }
+   ],
+   "answer": 0
   },
   {
    "phrase": "6",
-   "kind": "meaning"
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Anh Jake, tụi em đổi ca có được không ạ?"
+    },
+    {
+     "vi": "Tôi có lịch hẹn bác sĩ."
+    },
+    {
+     "vi": "Bạn viết ra giúp tôi được không?"
+    }
+   ],
+   "answer": 0
   },
   {
    "phrase": "9",
-   "kind": "meaning"
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Vậy là thứ Tư từ bảy giờ đến ba giờ. Đúng không?"
+    },
+    {
+     "vi": "Tôi có lịch hẹn bác sĩ."
+    },
+    {
+     "vi": "Bạn viết ra giúp tôi được không?"
+    }
+   ],
+   "answer": 0
   },
   {
    "phrase": "10",
-   "kind": "meaning"
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Cảm ơn bạn rất nhiều. Bạn cứu tôi rồi!"
+    },
+    {
+     "vi": "Tôi có lịch hẹn bác sĩ."
+    },
+    {
+     "vi": "Bạn viết ra giúp tôi được không?"
+    }
+   ],
+   "answer": 0
   }
  ],
  "roleplays": [

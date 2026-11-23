@@ -6,6 +6,7 @@ import { bi, esc } from "./dom.js";
 import { loadPack, resolve } from "../content-loader.js";
 import { play as sfx, playWhenQuiet } from "./sfx.js";
 import { playing as recordingPlaying } from "../speech/audio.js";
+import { rpWellLine } from "../engine/roleplay-feedback.js";
 
 const view = document.getElementById("view");
 const root = document.documentElement;
@@ -143,7 +144,7 @@ function litKeywords(scope) {
 
 // ---------- Completion moment ----------
 // A pack may replace any line with "finishWell": { "<key>": { "en", "vi" } }. The role-play line names the
-// role-play's own counterpart (set on .finish by the lesson engine); a pack override is used only when the task was reached.
+// role-play's own counterpart and scene (set on .finish by the lesson engine): see rpWellLine.
 const WELL = [
   ["roleplay", /role|đóng vai/i, null, null],
   ["say", /say it|speak|nói câu/i, "You spoke English on your own", "Bạn đã tự nói tiếng Anh"],
@@ -163,11 +164,8 @@ async function finishMoment(finish) {
   WELL.forEach(([key, re, en, vi]) => {
     if (!re.test(names) || said.length >= 3) return;
     if (key === "roleplay") {
-      const reached = d.rpReached === "true";
-      if (reached && over.roleplay) said.push(bi(over.roleplay.en, over.roleplay.vi));
-      else if (d.rpName) said.push(reached
-        ? bi("You did the task with " + d.rpName + " (" + d.rpRoleEn + ") in role-play", "Bạn đã làm được việc với " + d.rpName + " (" + d.rpRoleVi + ") trong phần đóng vai")
-        : bi("You went through the whole scene with " + d.rpName + " (" + d.rpRoleEn + ")", "Bạn đã đi hết cảnh với " + d.rpName + " (" + d.rpRoleVi + ")"));
+      const line = rpWellLine(pack, d);
+      if (line) said.push(bi(line.en, line.vi));
       return;
     }
     const o = over[key];

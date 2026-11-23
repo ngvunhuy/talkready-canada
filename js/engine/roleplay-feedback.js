@@ -1,6 +1,22 @@
 // End-of-role-play feedback: what went well + at most 3 things to practise. No scores.
 const MAX_PRACTICE = 3;
 
+// The completion-recap line for a role-play, from the .finish data attributes (d.rp, d.rpReached, d.rpName, d.rpRole*).
+// Reached: what she did in THIS scene (its taskOutcome) and with whom. A pack-wide finishWell.roleplay is written for
+// a pack's single role-play, so it is used only when the pack has one; otherwise it could credit another scene.
+export function rpWellLine(pack, d) {
+  const reached = d.rpReached === "true";
+  const rps = (pack && pack.roleplays) || [];
+  const over = pack && pack.finishWell && pack.finishWell.roleplay;
+  if (reached && over && rps.length === 1) return over;
+  if (!d.rpName) return null;
+  const with_ = { en: d.rpName + " (" + d.rpRoleEn + ")", vi: d.rpName + " (" + d.rpRoleVi + ")" };
+  if (!reached) return { en: "You went through the whole scene with " + with_.en, vi: "Bạn đã đi hết cảnh với " + with_.vi };
+  const t = (rps.find(r => r.id === d.rp) || {}).taskOutcome;
+  return t ? { en: t.en.replace(/\.$/, "") + " – role-play with " + with_.en, vi: t.vi.replace(/\.$/, "") + " – đóng vai với " + with_.vi }
+    : { en: "You did the task with " + with_.en + " in role-play", vi: "Bạn đã làm được việc với " + with_.vi + " trong phần đóng vai" };
+}
+
 export function buildFeedback(rp, results) {
   const n = rp.turns.length;
   const spoken = r => r && !r.self && !r.typed; // typed answers are checked too, but are not "said"

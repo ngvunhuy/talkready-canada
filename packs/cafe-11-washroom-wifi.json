@@ -266,7 +266,19 @@
  "listenPick": [
   {
    "phrase": "1",
-   "kind": "meaning"
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Nhà vệ sinh ở phía sau, bên trái."
+    },
+    {
+     "vi": "Chìa khóa đây ạ."
+    },
+    {
+     "vi": "Tên mạng là Maple Café."
+    }
+   ],
+   "answer": 0
   },
   {
    "phrase": "2",

@@ -70,7 +70,7 @@ export default {
         });
         if (!chosen.ok) b.classList.add("wrong");
         const got = chosen.phrase ? chosen.phrase.en : chosen.vi;
-        const miss = chosen.ok ? null : noteEvent({ kind: "listenPick", packId: pack.id, phraseId: target.id, expected: target.en, got, meaning: target.vi, replayed });
+        const miss = chosen.ok ? null : noteEvent({ kind: "listenPick", packId: pack.id, phraseId: target.id, expected: target.en, got, meaning: target.vi, replayed, meta: { lpKind: item.kind } });
         body.querySelector("#lp-after").innerHTML =
           '<p class="feedback ' + (chosen.ok ? "good" : "try") + '">' +
             (chosen.ok ? bi("Correct!", "Đúng rồi!") : bi("Not quite. The answer is in green.", "Chưa đúng. Đáp án là câu màu xanh.")) + "</p>" +

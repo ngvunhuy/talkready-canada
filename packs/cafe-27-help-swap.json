@@ -314,15 +314,51 @@
   },
   {
    "phrase": "4",
-   "kind": "meaning"
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Chúng ta đổi việc được không?"
+    },
+    {
+     "vi": "Hàng chờ dài quá."
+    },
+    {
+     "vi": "Tôi có lịch hẹn bác sĩ."
+    }
+   ],
+   "answer": 0
   },
   {
    "phrase": "6",
-   "kind": "meaning"
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Chúng ta đổi ca vào thứ Sáu được không?"
+    },
+    {
+     "vi": "Hàng chờ dài quá."
+    },
+    {
+     "vi": "Tôi thật sự cảm kích."
+    }
+   ],
+   "answer": 0
   },
   {
    "phrase": "9",
-   "kind": "meaning"
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Cảm ơn bạn rất nhiều. Bạn cứu tôi rồi!"
+    },
+    {
+     "vi": "Hàng chờ dài quá."
+    },
+    {
+     "vi": "Tôi có lịch hẹn bác sĩ."
+    }
+   ],
+   "answer": 0
   }
  ],
  "roleplays": [

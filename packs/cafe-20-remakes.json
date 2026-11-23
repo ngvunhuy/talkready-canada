@@ -303,11 +303,35 @@
  "listenPick": [
   {
    "phrase": "1",
-   "kind": "meaning"
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Tôi thật sự xin lỗi về việc đó."
+    },
+    {
+     "vi": "Đồ uống của bạn đây."
+    },
+    {
+     "vi": "Ly này quán mời."
+    }
+   ],
+   "answer": 0
   },
   {
    "phrase": "2",
-   "kind": "meaning"
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Để tôi làm lại ngay."
+    },
+    {
+     "vi": "Ly này đúng ý bạn chưa?"
+    },
+    {
+     "vi": "Để tôi gọi quản lý."
+    }
+   ],
+   "answer": 0
   },
   {
    "phrase": "4",

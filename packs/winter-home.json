@@ -467,19 +467,67 @@
  "listenPick": [
   {
    "phrase": "w1",
-   "kind": "meaning"
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Máy sưởi không hoạt động."
+    },
+    {
+     "vi": "Rác và đồ tái chế để ở đâu?"
+    },
+    {
+     "vi": "Đây là tiền thuê nhà tháng này."
+    }
+   ],
+   "answer": 0
   },
   {
    "phrase": "w2",
-   "kind": "meaning"
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Có ai sửa giúp được không?"
+    },
+    {
+     "vi": "Rác và đồ tái chế để ở đâu?"
+    },
+    {
+     "vi": "Đây là tiền thuê nhà tháng này."
+    }
+   ],
+   "answer": 0
   },
   {
    "phrase": "w3",
-   "kind": "meaning"
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Khi nào bạn đến được?"
+    },
+    {
+     "vi": "Rác và đồ tái chế để ở đâu?"
+    },
+    {
+     "vi": "Đây là tiền thuê nhà tháng này."
+    }
+   ],
+   "answer": 0
   },
   {
    "phrase": "w4",
-   "kind": "meaning"
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Phòng tắm bị rò nước."
+    },
+    {
+     "vi": "Rác và đồ tái chế để ở đâu?"
+    },
+    {
+     "vi": "Đây là tiền thuê nhà tháng này."
+    }
+   ],
+   "answer": 0
   }
  ],
  "roleplays": [

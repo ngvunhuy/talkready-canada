@@ -473,7 +473,19 @@
   },
   {
    "phrase": "12",
-   "kind": "meaning"
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Chào buổi sáng! Quán mở cửa rồi ạ."
+    },
+    {
+     "vi": "Máy xay đã đầy hạt cà phê."
+    },
+    {
+     "vi": "Tủ lạnh đủ lạnh. Sữa vẫn ổn."
+    }
+   ],
+   "answer": 0
   }
  ],
  "roleplays": [
