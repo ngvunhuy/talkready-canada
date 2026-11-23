@@ -1,15 +1,17 @@
-// Offline-first service worker: precaches the app shell plus the packs its data files point to
-// (first lesson `hook`, placement tiers, SOS and repair cards).
-// Other packs are cached when they are first fetched, so packs the learner has opened keep working offline.
+// Offline-first service worker. Precache = the app shell plus every pack its data files point to (first lesson `hook`,
+// placement tiers, SOS and repair cards): today 14 packs, 140 KB (178 KB with the data files). First visit ≈ 0.76 MB
+// on the wire, measured by tools/sw_checks.py (budget 1.5 MB). Other packs are cached when they are first fetched, so packs the learner has opened keep working offline;
+// a pack the page fetched before this worker controlled it is cached on the page's request (message "keep").
 // Pre-recorded audio (audio/*.mp3) is never precached: a pack's files are cached when the pack is opened.
+// The progress map (js/ui/map.js, full mode only) is not precached: full-mode pages ask for it, Simple mode never downloads it.
 // Bump VERSION whenever app files or packs change.
-const VERSION = "talkready-v50";
+const VERSION = "talkready-v51";
 const APP = [
   "./", "index.html", "manifest.webmanifest", "css/app.css",
   "css/motion.css", "css/learning.css", "fonts/bvp-Regular.woff2", "fonts/bvp-SemiBold.woff2", "fonts/bvp-ExtraBold.woff2", "icons/icon.svg", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png",
   "js/main.js", "js/practice-clock.js", "js/admin-config.js", "js/levels.js", "js/date.js", "js/storage.js", "js/retention.js", "js/srs.js", "js/content-loader.js",
   "js/speech/tts.js", "js/speech/audio.js", "js/speech/recognition.js", "js/speech/keywords.js", "js/speech/recorder.js",
-  "js/ui/dom.js", "js/ui/speak-check.js", "js/ui/onboarding.js", "js/ui/home.js", "js/ui/packs.js", "js/ui/review.js", "js/ui/me.js", "js/ui/help.js", "js/ui/admin.js", "js/ui/profiles.js", "js/ui/backup.js", "js/ui/landing.js", "js/ui/characters.js", "js/ui/motion.js", "js/ui/hero.js", "js/ui/scenes.js", "js/ui/net-status.js", "js/ui/hero-demo.js", "js/ui/repair-card.js", "js/ui/map.js", "js/ui/sfx.js", "js/engine/roleplay-feedback.js",
+  "js/ui/dom.js", "js/ui/speak-check.js", "js/ui/onboarding.js", "js/ui/home.js", "js/ui/packs.js", "js/ui/review.js", "js/ui/me.js", "js/ui/help.js", "js/ui/admin.js", "js/ui/profiles.js", "js/ui/backup.js", "js/ui/landing.js", "js/ui/characters.js", "js/ui/motion.js", "js/ui/hero.js", "js/ui/scenes.js", "js/ui/net-status.js", "js/ui/hero-demo.js", "js/ui/repair-card.js", "js/ui/sfx.js", "js/engine/roleplay-feedback.js",
   "js/engine/lesson-engine.js", "js/engine/steps/index.js", "js/engine/steps/dialogue.js", "js/engine/steps/chunks.js",
   "js/engine/steps/listen-pick.js", "js/engine/steps/word-order.js", "js/engine/steps/shadow.js",
   "js/engine/steps/speech-check.js", "js/engine/steps/roleplay.js", "js/engine/off-script.js", "js/engine/roleplay-level.js", "js/engine/steps/sos.js",
@@ -35,22 +37,27 @@ self.addEventListener("install", event => {
     for (const u of APP) if (u.startsWith("packs/") && u !== "packs/index.json") walk(await (await cache.match(u)).json());
     await cache.addAll([...want].map(id => new Request("packs/" + id + ".json", { cache: mode })));
     // Carry over packs cached by the previous version (fresh copy if online), so an update keeps them offline.
+    // Revalidated in parallel (unchanged packs cost a 304), so an update does not wait for one round trip per pack.
     // Audio files are carried over as they are (their URL carries a content hash), but only those the current manifest still lists.
-    const audioNow = await currentAudio(cache);
-    for (const k of old) {
-      const oc = await caches.open(k);
-      for (const req of await oc.keys()) {
-        const u = new URL(req.url);
-        if (isAudioUrl(u)) { if (audioNow.has(req.url) && !(await cache.match(req))) await cache.put(req.url, await oc.match(req)); continue; }
-        if (!u.pathname.includes("/packs/") || await cache.match(req)) continue;
-        let res = null;
-        try { res = await fetch(req.url, { cache: "no-cache" }); } catch (e) { /* offline: keep the old copy */ }
-        await cache.put(req.url, res && res.ok ? res : await oc.match(req));
-      }
-    }
+    const audioNow = await currentAudio(cache), carry = [];
+    for (const k of old) { const oc = await caches.open(k); for (const req of await oc.keys()) carry.push([oc, req]); }
+    await inParallel(carry, 8, async ([oc, req]) => {
+      const u = new URL(req.url);
+      if (isAudioUrl(u)) { if (audioNow.has(req.url) && !(await cache.match(req))) await cache.put(req.url, await oc.match(req)); return; }
+      if (!u.pathname.includes("/packs/") || await cache.match(req)) return;
+      let res = null;
+      try { res = await fetch(req.url, { cache: "no-cache" }); } catch (e) { /* offline: keep the old copy */ }
+      await cache.put(req.url, res && res.ok ? res : await oc.match(req));
+    });
     await self.skipWaiting();
   })());
 });
+
+// Runs fn over items with at most n in flight.
+async function inParallel(items, n, fn) {
+  let i = 0;
+  await Promise.all(Array.from({ length: Math.min(n, items.length) }, async () => { while (i < items.length) await fn(items[i++]); }));
+}
 
 // Audio file URLs (incl. ?h=<hash>) listed by the cached manifest; superseded recordings are not in it.
 const isAudioUrl = u => u.pathname.includes("/audio/") && u.pathname.endsWith(".mp3");
@@ -82,6 +89,26 @@ self.addEventListener("activate", event => {
         c.navigate(url.href).catch(() => {});
       }
     }
+  })());
+});
+
+// The page asks to keep same-origin files offline: packs and audio it fetched before this worker controlled it
+// (those requests never passed through here), and the full-mode map module. Read from the HTTP cache when possible.
+self.addEventListener("message", event => {
+  const d = event.data;
+  if (!d || d.type !== "keep" || !Array.isArray(d.urls)) return;
+  event.waitUntil((async () => {
+    const cache = await caches.open(VERSION);
+    let audioNow = null;
+    await inParallel(d.urls, 8, async raw => {
+      let url;
+      try { url = new URL(raw, self.location.href); } catch (e) { return; }
+      if (url.origin !== self.location.origin) return;
+      const audio = isAudioUrl(url), key = audio ? url.href : url.origin + url.pathname;
+      if (audio && !(audioNow = audioNow || await currentAudio(cache)).has(key)) return; // superseded recording
+      if (await cache.match(key)) return;
+      try { const res = await fetch(key, { cache: "force-cache" }); if (res.ok) await cache.put(key, res); } catch (e) { /* offline: try again next time */ }
+    });
   })());
 });
 

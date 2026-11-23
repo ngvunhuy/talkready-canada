@@ -1,5 +1,6 @@
 // Pre-recorded neural audio (audio/manifest.json, made by tools/generate_audio.py).
 // speak() in tts.js plays a file first when the line has one; anything else falls back to speechSynthesis.
+import { controlled, keepOffline } from "../content-loader.js";
 const BASE = "audio/";
 let manifest = null, loading = null, el = null, token = 0, stopper = null, busy = false;
 const quiet = new Set();
@@ -11,13 +12,30 @@ export const playing = () => busy;
 // fn runs once when the current recording ends (or is stopped / fails). Runs at once if nothing is playing.
 export function afterLine(fn) { if (busy) quiet.add(fn); else fn(); }
 
-export function loadManifest() {
-  if (!loading) loading = fetch(BASE + "manifest.json", { cache: "no-cache" })
+// fresh: refetch even if loaded (an update may have regenerated lines). A failed refetch keeps the manifest it had.
+export function loadManifest(fresh = false) {
+  if (!loading || fresh) loading = fetch(BASE + "manifest.json", { cache: "no-cache" })
     .then(r => (r.ok ? r.json() : null)).then(m => { manifest = m || { packs: {} }; return manifest; })
-    .catch(() => { manifest = null; loading = null; return null; });
+    .catch(() => { loading = null; return manifest; });
   return loading;
 }
 if (typeof window !== "undefined" && typeof fetch === "function") loadManifest();
+// An updated service worker took over: re-resolve line URLs from its manifest, so an exercise left open plays the
+// current recording, not a pruned one (playLine waits for the refetch).
+let refreshing = null;
+export function manifestChanged() {
+  const p = refreshing = loadManifest(true).finally(() => { if (refreshing === p) refreshing = null; });
+  return p;
+}
+// A first install taking over an uncontrolled page changes nothing: the manifest was just fetched.
+if (typeof navigator !== "undefined" && navigator.serviceWorker) {
+  let owner = navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    const had = owner;
+    owner = navigator.serviceWorker.controller;
+    if (had) manifestChanged();
+  });
+}
 
 // line: { pack, ref }. Returns the manifest entry or null.
 export function entryFor(line) {
@@ -31,6 +49,7 @@ export const phraseLine = (pack, p) => (pack && p && p.id != null ? { pack: pack
 
 // Resolves true when the file played to the end, false if it was stopped, null if it could not play (caller falls back).
 export function playLine(line, rate = 1) {
+  if (refreshing) return refreshing.then(() => playLine(line, rate));
   const e = entryFor(line);
   if (!e || typeof Audio === "undefined") return Promise.resolve(null);
   stopAudio();
@@ -43,7 +62,7 @@ export function playLine(line, rate = 1) {
   if ("preservesPitch" in el) el.preservesPitch = true;
   busy = true;
   return new Promise(resolve => {
-    let done = false, timer = 0, last = -1;
+    let done = false, timer = 0, last = 0; // stalled at 0 (unpaused, never started) is not progress
     const finish = v => {
       if (done) return;
       done = true; clearTimeout(timer); el.onended = el.onerror = null;
@@ -87,6 +106,7 @@ export async function warmPack(packId) {
   for (let i = 0; i < urls.length; i += 4) {
     await Promise.all(urls.slice(i, i + 4).map(u => fetch(u).then(r => { if (!r.ok) throw r; return r.blob(); }).catch(() => { failed++; })));
   }
+  if (!controlled()) keepOffline(urls);
   // Offline or a failed file: not warmed, so opening the pack again (back online) retries.
   if (failed) warmed.delete(packId);
   return !failed;
