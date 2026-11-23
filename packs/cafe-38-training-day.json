@@ -623,6 +623,10 @@
    "id": "train-nora",
    "icon": "🍽️",
    "character": "nora",
+   "role": {
+    "en": "Trainee",
+    "vi": "Nhân viên đang học việc"
+   },
    "mood": "listening",
    "title": {
     "en": "Train Nora on the evening shift",

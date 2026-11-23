@@ -37,6 +37,7 @@ for pid in idx["packs"]:
     need(p.get("roleplays"), pid, "no roleplays")
     for rp in p.get("roleplays", []):
         need(rp.get("id") and rp.get("goal") and rp.get("turns"), pid, f"roleplay {rp.get('id')} needs id, goal, turns")
+        if rp.get("role") is not None: need(isinstance(rp["role"], dict) and rp["role"].get("en") and rp["role"].get("vi"), pid, f"roleplay {rp.get('id')}: role needs en + vi")
         for t in rp.get("turns", []):
             need(t.get("other", {}).get("en"), pid, f"roleplay {rp.get('id')}: turn needs other.en")
             need(t.get("other", {}).get("vi"), pid, f"roleplay {rp.get('id')}: turn needs other.vi")
