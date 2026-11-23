@@ -11,6 +11,7 @@ import { pinPad, profileAvatar } from "./profiles.js";
 import { esc, bi, button } from "./dom.js";
 import { weakestType } from "../learning/weakness.js";
 import { loadExplanations, typeInfo } from "../learning/explanations.js";
+import { englishVoices, onVoices, speak } from "../speech/tts.js";
 
 const UNLOCK_MS = 10 * 60 * 1000;
 let unlockedUntil = 0; // in memory only: closing the app locks admin mode again
@@ -192,6 +193,11 @@ async function renderConfig(root, go, pid) {
       note("Off = everyone self-checks; no audio goes to the browser's speech service.", "Tắt = mọi người tự kiểm tra; không gửi âm thanh tới dịch vụ giọng nói của trình duyệt.") +
       h("Voice speed (default)", "Tốc độ giọng đọc (mặc định)") +
       seg("tts_rate_default", [[0.75, "0.75× slower", "0.75× chậm hơn"], [1, "1× normal", "1× bình thường"]], cfg("tts_rate_default")) +
+      h("Narrator voice", "Giọng đọc chính") +
+      '<div class="voice-pick"><select id="ad-voice" aria-label="Narrator voice / Giọng đọc chính"></select>' +
+        button({ en: "Test", vi: "Nghe thử", icon: "🔊", kind: "secondary", id: "ad-voice-test" }) + "</div>" +
+      note("Automatic picks the best English voice on this phone. Each character still gets their own voice and pitch.",
+        "Tự động chọn giọng tiếng Anh tốt nhất trên điện thoại này. Mỗi nhân vật vẫn có giọng và độ cao riêng.") +
       h("Text size", "Cỡ chữ") +
       seg("ui_font_size", FONT_OPTS, config.getGlobal("ui_font_size")) +
       h("App language", "Ngôn ngữ ứng dụng") +
@@ -242,6 +248,21 @@ async function renderConfig(root, go, pid) {
   wireHeader(root, go);
   const rerender = () => { const y = window.scrollY; renderConfig(root, go, pid).then(() => window.scrollTo(0, y)); };
   const typed = (key, raw) => KEYS[key].type === "number" ? +raw : raw;
+  const vs = root.querySelector("#ad-voice");
+  if (vs) {
+    const fill = () => {
+      if (!vs.isConnected) return;
+      const cur = config.getGlobal("tts_voice"), list = englishVoices();
+      vs.innerHTML = '<option value="">' + esc("Automatic / Tự động") + "</option>" +
+        list.map(v => '<option value="' + esc(v.name) + '"' + (v.name === cur ? " selected" : "") + ">" + esc(v.name + " (" + v.lang + ")") + "</option>").join("") +
+        (cur && !list.some(v => v.name === cur) ? '<option value="' + esc(cur) + '" selected>' + esc(cur + " (not on this phone / không có trên máy)") + "</option>" : "");
+    };
+    fill();
+    onVoices(fill);
+    vs.onchange = () => config.setGlobal("tts_voice", vs.value || undefined);
+    const p0 = packs[0], line = p0 && p0.phrases && p0.phrases[0];
+    root.querySelector("#ad-voice-test").onclick = () => line && speak(line.en, { who: "you" });
+  }
   root.querySelectorAll(".seg[data-key] .seg-opt").forEach(b => b.onclick = () => {
     const key = b.parentElement.dataset.key;
     if (prof) config.setProfile(prof.id, key, b.dataset.v === "" ? undefined : typed(key, b.dataset.v));
