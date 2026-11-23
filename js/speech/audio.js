@@ -12,10 +12,12 @@ export const playing = () => busy;
 // fn runs once when the current recording ends (or is stopped / fails). Runs at once if nothing is playing.
 export function afterLine(fn) { if (busy) quiet.add(fn); else fn(); }
 
-// fresh: refetch even if loaded (an update may have regenerated lines). A failed refetch keeps the manifest it had.
+// fresh: refetch even if loaded (an update may have regenerated lines). A failed refetch (HTTP error, network error or
+// bad JSON) keeps the manifest it had, and the next call tries again.
 export function loadManifest(fresh = false) {
   if (!loading || fresh) loading = fetch(BASE + "manifest.json", { cache: "no-cache" })
-    .then(r => (r.ok ? r.json() : null)).then(m => { manifest = m || { packs: {} }; return manifest; })
+    .then(r => { if (!r.ok) throw new Error("manifest " + r.status); return r.json(); })
+    .then(m => (manifest = m && m.packs ? m : manifest))
     .catch(() => { loading = null; return manifest; });
   return loading;
 }

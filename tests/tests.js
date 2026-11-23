@@ -721,6 +721,19 @@ async function main() {
           audio.entryFor(line).hash === cur.packs[cc.id].lines["d-0"].hash);
       }
 
+      // A failed manifest refresh (HTTP error or network error) keeps the recordings it had.
+      {
+        const realFetch = window.fetch, had = audio.entryFor(line), kept = [];
+        for (const fail of [() => Promise.resolve(new Response("", { status: 500 })), () => Promise.reject(new TypeError("offline"))]) {
+          window.fetch = (u, o) => (/audio\/manifest\.json/.test(String(u)) ? fail() : realFetch(u, o));
+          await audio.manifestChanged();
+          kept.push(audio.entryFor(line) === had && audio.hasLine(line));
+        }
+        window.fetch = realFetch;
+        check("audio: a failed manifest refresh (HTTP 500, network error) keeps the previous manifest, recordings still play " + JSON.stringify(kept),
+          !!had && kept.length === 2 && kept.every(Boolean));
+      }
+
       // Warm: a failed download leaves the pack un-warmed, so reopening it retries.
       const realFetch = window.fetch, calls = [];
       window.fetch = u => { calls.push(String(u)); return Promise.reject(new TypeError("offline")); };
