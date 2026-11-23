@@ -158,7 +158,8 @@ def main():
         page.reload()
         page.wait_for_timeout(2000)
         kept = page.evaluate("caches.match('js/ui/map.js').then(r => !!r)")
-        check("profile picker with a full-mode profile keeps the map offline", "#/profiles" in page.url and kept, {"url": page.url.split("/")[-1], "cached": kept})
+        picker = page.is_visible("#pk-guest")
+        check("profile picker with a full-mode profile keeps the map offline", picker and kept, {"picker": picker, "cached": kept})
         ctx.close()
 
         # 5. Update activation time on a slow connection, all packs cached: previous worker vs this one.
