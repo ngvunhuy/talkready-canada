@@ -159,38 +159,66 @@ function stepBack(c, day) {
 const UNITS = { zero: 0, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12,
   thirteen: 13, fourteen: 14, fifteen: 15, sixteen: 16, seventeen: 17, eighteen: 18, nineteen: 19 };
 const TENS = { twenty: 20, thirty: 30, forty: 40, fifty: 50, sixty: 60, seventy: 70, eighty: 80, ninety: 90 };
+const ORD = { third: 3, fourth: 4, fifth: 5, sixth: 6, seventh: 7, eighth: 8, ninth: 9, tenth: 10, eleventh: 11, twelfth: 12, thirteenth: 13,
+  fourteenth: 14, fifteenth: 15, sixteenth: 16, seventeenth: 17, eighteenth: 18, nineteenth: 19, twentieth: 20, thirtieth: 30 };
+const MONTHS = new Set("january february march april may june july august september october november december".split(" "));
 const PRONOUN_ONE = new Set(["which", "this", "that", "the", "each", "any", "every", "another", "other", "no", "big", "small", "first", "last"]);
-const word = t => (t in UNITS ? UNITS[t] : t in TENS ? TENS[t] : null);
+const unit = t => (t in UNITS ? UNITS[t] : null);
+const small = t => (t in UNITS ? UNITS[t] : t in TENS ? TENS[t] : null);
 
-// The numbers in a line, words and digits alike: "four seventy-five" and "4.75" both give [4, 75]. "which one" is not a number.
+// The numbers in a line as digit strings, words and digits alike: "four seventy-five" and "4.75" both give ["4", "75"];
+// "half past three" and "3:30" give ["3", "30"]; "March fourth" and "March 4th" give ["4"]; "two hundred and ten" gives ["210"].
+// Leading zeros are kept ("0142"), ":00" minutes and "o'clock" add nothing, "which one" is not a number.
 export function numbersIn(text) {
   const toks = String(text || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim().split(" ").filter(Boolean);
   const out = [];
+  const nearMonth = i => [i - 2, i - 1, i + 1, i + 2].some(j => MONTHS.has(toks[j]));
+  const isNum = t => t != null && (/^\d+$/.test(t) || small(t) != null);
+  const valueAt = i => (/^\d+$/.test(toks[i]) ? Number(toks[i]) : small(toks[i]));
   for (let i = 0; i < toks.length; i++) {
     const t = toks[i];
-    if (/^\d+$/.test(t)) { out.push(Number(t)); continue; }
-    if (t === "one" && PRONOUN_ONE.has(toks[i - 1])) continue;
-    let v = word(t);
-    if (v == null) continue;
-    if (t in TENS && UNITS[toks[i + 1]] > 0 && UNITS[toks[i + 1]] < 10) v += UNITS[toks[++i]];
-    if (toks[i + 1] === "hundred") {
-      v *= 100; i++;
-      const w = word(toks[i + 1]);
-      if (w != null && w < 100) { v += w; i++; if (toks[i] in TENS && UNITS[toks[i + 1]] > 0 && UNITS[toks[i + 1]] < 10) v += UNITS[toks[++i]]; }
+    if ((t === "half" || t === "quarter") && /^(past|after|to)$/.test(toks[i + 1]) && isNum(toks[i + 2])) {
+      const h = valueAt(i + 2), to = toks[i + 1] === "to";
+      out.push(String(to ? (h + 10) % 12 + 1 : h), t === "half" ? "30" : to ? "45" : "15");
+      i += 2; continue;
     }
-    out.push(v);
+    let m;
+    if ((m = /^(\d+)(st|nd|rd|th)?$/.test(t) && t.match(/^(\d+)/))) { if (t !== "00") out.push(m[1]); continue; }
+    if (t === "oh" && isNum(toks[i - 1]) && isNum(toks[i + 1])) { out.push("0"); continue; }
+    if (t in ORD) { out.push(String(ORD[t])); continue; }
+    if ((t === "first" || t === "second") && nearMonth(i)) { out.push(t === "first" ? "1" : "2"); continue; }
+    if (t === "one" && PRONOUN_ONE.has(toks[i - 1])) continue;
+    let v = small(t);
+    if (v == null) continue;
+    const tail = () => { // a tens word followed by a unit or a unit ordinal: "seventy five", "twenty fourth"
+      const n = toks[i + 1];
+      if (v % 10 === 0 && v >= 20 && v < 100 && (unit(n) > 0 && unit(n) < 10 || ORD[n] < 10)) { v += unit(n) != null ? unit(n) : ORD[n]; i++; }
+    };
+    tail();
+    if (toks[i + 1] === "thousand") { v *= 1000; i++; const w = small(toks[i + 1]); if (w != null && toks[i + 2] === "hundred") { v += w * 100; i += 2; } }
+    else if (toks[i + 1] === "hundred") { v *= 100; i++; }
+    if (v >= 100) {
+      let j = i + 1;
+      if (toks[j] === "and" && small(toks[j + 1]) != null) j++;
+      const w = small(toks[j]);
+      if (w != null) { i = j; let r = w; const save = v; v = r; tail(); v = save + v; }
+    }
+    out.push(String(v));
   }
   return out;
 }
 
 // Every number in the target appears in one of the answer texts ("2 days" and "two days" agree; "three days" does not).
+// Digit by digit also counts when the whole sequence is the same: "three oh six five five five ..." for "306-555-0142",
+// "nine fifteen" or "915" for "9:15".
 export function numbersMatch(target, texts) {
   const want = numbersIn(target);
   if (!want.length) return true;
+  const strip = n => n.replace(/^0+(?=\d)/, "");
   return [].concat(texts).some(tx => {
-    const got = numbersIn(tx), left = got.slice();
-    const all = want.every(n => { const i = left.indexOf(n); if (i < 0) return false; left.splice(i, 1); return true; });
-    return all || (got.length > 0 && got.join("").includes(want.join("")));
+    const got = numbersIn(tx), left = got.map(strip);
+    const all = want.every(n => { const i = left.indexOf(strip(n)); if (i < 0) return false; left.splice(i, 1); return true; });
+    return all || (got.length > 0 && got.join("") === want.join(""));
   });
 }
 
