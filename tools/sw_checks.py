@@ -127,14 +127,15 @@ def main():
               {"pack": pid, "beforeControl": early, "cached": cached, "offlineAfterReload": offline})
         ctx.close()
 
-        # 4. Simple mode never downloads the map module; full mode keeps it offline.
+        # 4. Simple mode never downloads the map module (not even when #/map is typed in). Full mode keeps it offline in
+        # the background: the page never opens the map online, so only the "keep" request can have cached it.
         for simple in (True, False):
             srv.reset()
             ctx, page = fresh(b, srv)
             wait_controlled(page)
             seed(page, simple)
             page.reload()
-            for h in ("#/home", "#/packs", "#/map", "#/me"):
+            for h in ("#/home", "#/packs", "#/map", "#/me") if simple else ("#/home", "#/packs", "#/me"):
                 page.evaluate("h => location.hash = h", h)
                 page.wait_for_timeout(500)
             page.wait_for_timeout(1000)
@@ -143,7 +144,13 @@ def main():
             if simple:
                 check("Simple mode: map module never downloaded or cached", not got and not kept, {"fetched": got, "cached": kept})
             else:
-                check("full mode: map module cached for offline", kept, {"fetched": got, "cached": kept})
+                imported = page.evaluate("performance.getEntriesByType('resource').some(e => e.name.includes('/js/ui/map.js'))")
+                ctx.set_offline(True)
+                page.evaluate("location.hash = '#/map'")
+                page.wait_for_timeout(1500)
+                shown = page.is_visible(".map-screen")
+                check("full mode: map module cached in the background, opens offline", got and kept and not imported and shown,
+                      {"fetchedByWorker": got, "importedByPage": imported, "cached": kept, "offlineMap": shown})
             ctx.close()
 
         # 4b. The picker keeps the map while a saved profile uses full mode (an update's reload can land there).
