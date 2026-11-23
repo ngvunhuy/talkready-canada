@@ -16,7 +16,9 @@ function authored(pack) {
 // the two distractors are meanings of pack phrases that are not in the conversation at all. Nothing is invented.
 export function fallbackGist(pack) {
   const lines = pack.dialogue.lines;
-  const heardEn = new Set(lines.map(l => norm(l.en))), heardVi = new Set(lines.map(l => norm(l.vi)));
+  const heardEn = lines.map(l => " " + norm(l.en) + " "), heardVi = lines.map(l => " " + norm(l.vi) + " ");
+  // A phrase counts as heard when it is (part of) a line or a line is part of it, e.g. one sentence of a two-sentence line.
+  const heard = (all, s) => !!s.trim() && all.some(l => l.includes(" " + s + " ") || (l.trim() && (" " + s + " ").includes(l)));
   let line = -1;
   lines.forEach((l, i) => {
     if (l.speaker !== "other" || !l.vi || !l.en) return;
@@ -26,7 +28,7 @@ export function fallbackGist(pack) {
   const seen = new Set([norm(lines[line].vi)]), wrong = [];
   for (const p of pack.phrases) {
     const vi = norm(p.vi);
-    if (!p.vi || !vi || heardEn.has(norm(p.en)) || heardVi.has(vi) || seen.has(vi)) continue;
+    if (!p.vi || !vi || heard(heardEn, norm(p.en)) || heard(heardVi, vi) || seen.has(vi)) continue;
     seen.add(vi);
     wrong.push({ vi: p.vi });
     if (wrong.length === 2) break;
