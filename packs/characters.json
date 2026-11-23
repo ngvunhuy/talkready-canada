@@ -21,6 +21,10 @@
   "operator": { "name": "Sam", "role": { "en": "911 operator", "vi": "Tổng đài viên 911" }, "skin": "#c99570", "hair": "#2a1d17", "hairStyle": "short", "eyes": "#3a2618", "outfit": "#2c3e66", "accessory": "glasses" },
   "nurse": { "name": "Nurse Grace", "role": { "en": "Triage nurse", "vi": "Y tá tiếp nhận" }, "skin": "#8d5a3b", "hair": "#1a1412", "hairStyle": "bun", "eyes": "#2c1c12", "outfit": "#4aa3a2", "accessory": "stethoscope" },
   "secretary": { "name": "Mrs. Kowalski", "role": { "en": "School secretary", "vi": "Thư ký trường" }, "skin": "#f3d6c1", "hair": "#b0a090", "hairStyle": "bob", "eyes": "#4a6b8a", "outfit": "#7a5c9e", "accessory": "glasses" },
-  "teacher": { "name": "Chloé", "role": { "en": "Teacher", "vi": "Cô giáo" }, "skin": "#fbe1d0", "hair": "#c9824a", "hairStyle": "long", "eyes": "#3e7a5e", "outfit": "#8a4fa3", "accessory": "earrings" }
+  "teacher": { "name": "Chloé", "role": { "en": "Teacher", "vi": "Cô giáo" }, "skin": "#fbe1d0", "hair": "#c9824a", "hairStyle": "long", "eyes": "#3e7a5e", "outfit": "#8a4fa3", "accessory": "earrings" },
+  "haddad": { "name": "Mr. Haddad", "role": { "en": "Pharmacist", "vi": "Dược sĩ" }, "skin": "#c99570", "hair": "#2a1d17", "hairStyle": "short", "eyes": "#3a2618", "outfit": "#eef3f6", "accessory": "glasses", "beard": true },
+  "lin": { "name": "Ms. Lin", "role": { "en": "Pharmacist", "vi": "Dược sĩ" }, "skin": "#f3d6b8", "hair": "#1c1410", "hairStyle": "bun", "eyes": "#3a2618", "outfit": "#e3f0ee", "accessory": "earrings" },
+  "jordan": { "name": "Jordan", "role": { "en": "Bank teller", "vi": "Giao dịch viên ngân hàng" }, "skin": "#a86f4c", "hair": "#1a1412", "hairStyle": "short", "eyes": "#2c1c12", "outfit": "#24476b", "accessory": "tie" },
+  "fatima": { "name": "Fatima", "role": { "en": "Bank card services", "vi": "Nhân viên dịch vụ thẻ" }, "skin": "#d9a47e", "hair": "#2b2233", "hairStyle": "ponytail", "eyes": "#4b3322", "outfit": "#5b6ee1", "accessory": "glasses" }
  }
 }
