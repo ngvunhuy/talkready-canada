@@ -1,0 +1,823 @@
+{
+ "schemaVersion": 1,
+ "id": "cafe-37-difficult-day",
+ "version": 1,
+ "status": "complete",
+ "level": "a2",
+ "icon": "🌧️",
+ "title": {
+  "en": "Café 37 · Shift simulation: a difficult day",
+  "vi": "Cà phê 37 · Mô phỏng ca làm: một ngày khó khăn"
+ },
+ "canDo": {
+  "en": "I can stay calm on a hard shift in familiar situations: a declined card, a rude customer and an item that is out. I say sorry, say what I will do and when, and call my manager, Jake, early.",
+  "vi": "Tôi có thể giữ bình tĩnh trong một ca khó ở những tình huống quen thuộc: thẻ bị từ chối, khách thô lỗ và món đã hết. Tôi xin lỗi, nói tôi sẽ làm gì và khi nào xong, và gọi quản lý, anh Jake, sớm."
+ },
+ "taskOutcome": {
+  "en": "I can stay calm on a hard shift and call my manager early.",
+  "vi": "Tôi có thể giữ bình tĩnh trong một ca khó và gọi quản lý sớm.",
+  "can": {
+   "en": "I can stay calm on a hard shift",
+   "vi": "Tôi có thể giữ bình tĩnh trong một ca khó"
+  }
+ },
+ "hero": {
+  "character": "dana",
+  "scene": "cafe",
+  "hookEn": "A card is declined, a customer is angry, and you are out of croissants. Breathe — Jake is here to help.",
+  "hookVi": "Thẻ bị từ chối, khách đang giận, và quán hết bánh sừng bò. Hít thở nhé — anh Jake ở đây để giúp."
+ },
+ "roles": {
+  "you": {
+   "en": "Barista",
+   "vi": "Nhân viên pha chế"
+  },
+  "other": {
+   "en": "Customers and manager",
+   "vi": "Khách và quản lý"
+  }
+ },
+ "phrases": [
+  {
+   "id": "1",
+   "n": 1,
+   "en": "Sorry, we are out of croissants.",
+   "vi": "Xin lỗi, chúng tôi hết bánh sừng bò rồi.",
+   "keywords": [
+    "out",
+    "croissants"
+   ]
+  },
+  {
+   "id": "2",
+   "n": 2,
+   "en": "Would you like a muffin instead?",
+   "vi": "Bạn có muốn lấy bánh muffin thay thế không?",
+   "keywords": [
+    "muffin",
+    "instead"
+   ]
+  },
+  {
+   "id": "3",
+   "n": 3,
+   "en": "Please tap or insert your card.",
+   "vi": "Vui lòng chạm hoặc cắm thẻ của bạn.",
+   "keywords": [
+    "tap",
+    "insert",
+    "card"
+   ]
+  },
+  {
+   "id": "4",
+   "n": 4,
+   "en": "Sorry, it says declined.",
+   "vi": "Xin lỗi, máy báo thẻ bị từ chối.",
+   "keywords": [
+    "declined"
+   ]
+  },
+  {
+   "id": "5",
+   "n": 5,
+   "en": "No problem at all.",
+   "vi": "Không sao đâu ạ.",
+   "keywords": [
+    "problem"
+   ]
+  },
+  {
+   "id": "6",
+   "n": 6,
+   "en": "Would you like to try again?",
+   "vi": "Bạn có muốn thử lại không?",
+   "keywords": [
+    "try",
+    "again"
+   ]
+  },
+  {
+   "id": "7",
+   "n": 7,
+   "en": "Do you have another card?",
+   "vi": "Bạn có thẻ khác không?",
+   "keywords": [
+    "another",
+    "card"
+   ]
+  },
+  {
+   "id": "8",
+   "n": 8,
+   "en": "We take cash, debit or credit.",
+   "vi": "Chúng tôi nhận tiền mặt, thẻ ghi nợ hoặc thẻ tín dụng.",
+   "keywords": [
+    "cash",
+    "debit",
+    "credit"
+   ]
+  },
+  {
+   "id": "9",
+   "n": 9,
+   "en": "Here is your change.",
+   "vi": "Tiền thối lại của bạn đây ạ.",
+   "keywords": [
+    "here",
+    "change"
+   ]
+  },
+  {
+   "id": "10",
+   "n": 10,
+   "en": "I'm sorry for the wait. Let me check your order right now.",
+   "vi": "Xin lỗi đã để bạn chờ. Để tôi kiểm tra đơn của bạn ngay bây giờ.",
+   "keywords": [
+    "sorry",
+    "check",
+    "order"
+   ]
+  },
+  {
+   "id": "11",
+   "n": 11,
+   "en": "It will be about five more minutes.",
+   "vi": "Khoảng năm phút nữa sẽ xong.",
+   "keywords": [
+    [
+     "five",
+     "5"
+    ],
+    "minutes"
+   ]
+  },
+  {
+   "id": "12",
+   "n": 12,
+   "en": "I understand.",
+   "vi": "Tôi hiểu.",
+   "keywords": [
+    "understand"
+   ]
+  },
+  {
+   "id": "13",
+   "n": 13,
+   "en": "Please give me one minute.",
+   "vi": "Xin cho tôi một phút.",
+   "keywords": [
+    [
+     "one",
+     "1"
+    ],
+    "minute"
+   ]
+  },
+  {
+   "id": "14",
+   "n": 14,
+   "en": "Just to confirm, you would like a refund, a new drink and my manager?",
+   "vi": "Xác nhận lại nhé, anh muốn hoàn tiền, một ly mới và gặp quản lý của tôi ạ?",
+   "keywords": [
+    [
+     "confirm",
+     "confirming"
+    ],
+    [
+     "refund"
+    ],
+    [
+     "manager"
+    ]
+   ]
+  },
+  {
+   "id": "15",
+   "n": 15,
+   "en": "I understand. I'll get my manager to help us.",
+   "vi": "Tôi hiểu. Tôi sẽ gọi quản lý đến giúp chúng ta.",
+   "keywords": [
+    "understand",
+    "manager"
+   ]
+  },
+  {
+   "id": "16",
+   "n": 16,
+   "en": "Jake, can you help me, please?",
+   "vi": "Anh Jake, anh giúp tôi được không?",
+   "keywords": [
+    [
+     "jake",
+     "jack"
+    ],
+    "help"
+   ]
+  },
+  {
+   "id": "17",
+   "n": 17,
+   "en": "Jake, this customer wants a refund.",
+   "vi": "Anh Jake, khách này muốn được hoàn tiền.",
+   "keywords": [
+    [
+     "jake",
+     "jack"
+    ],
+    "refund"
+   ]
+  },
+  {
+   "id": "18",
+   "n": 18,
+   "en": "Jake will help you now.",
+   "vi": "Anh Jake sẽ giúp bạn ngay.",
+   "keywords": [
+    [
+     "jake",
+     "jack"
+    ],
+    "help"
+   ]
+  },
+  {
+   "id": "19",
+   "n": 19,
+   "en": "So, a small hot chocolate. Is that right?",
+   "vi": "Vậy là một ly sô-cô-la nóng cỡ nhỏ. Đúng không ạ?",
+   "keywords": [
+    [
+     "is that right",
+     "that right"
+    ],
+    "small",
+    "chocolate"
+   ]
+  },
+  {
+   "id": "20",
+   "n": 20,
+   "en": "Sorry, we are out of oat milk today. We have soy or almond.",
+   "vi": "Xin lỗi, hôm nay quán hết sữa yến mạch. Quán có sữa đậu nành hoặc hạnh nhân.",
+   "keywords": [
+    "out",
+    "oat",
+    [
+     "soy",
+     "almond"
+    ]
+   ]
+  },
+  {
+   "id": "21",
+   "n": 21,
+   "en": "Thank you for waiting.",
+   "vi": "Cảm ơn bạn đã chờ.",
+   "keywords": [
+    "thank",
+    "waiting"
+   ]
+  },
+  {
+   "id": "22",
+   "n": 22,
+   "en": "Sorry, the soup is sold out today.",
+   "vi": "Xin lỗi, súp hôm nay bán hết rồi.",
+   "keywords": [
+    "soup",
+    [
+     "sold",
+     "out"
+    ]
+   ]
+  },
+  {
+   "id": "23",
+   "n": 23,
+   "en": "Sorry, let me check — do you mean a cheese sandwich, toasted?",
+   "vi": "Xin lỗi, để tôi kiểm tra lại — ý bạn là bánh mì kẹp phô mai, nướng giòn ạ?",
+   "keywords": [
+    [
+     "mean",
+     "check"
+    ],
+    "cheese",
+    "toasted"
+   ]
+  },
+  {
+   "id": "24",
+   "n": 24,
+   "en": "Let me ask my manager.",
+   "vi": "Để tôi hỏi quản lý.",
+   "keywords": [
+    "ask",
+    "manager"
+   ]
+  },
+  {
+   "id": "25",
+   "n": 25,
+   "en": "Sorry, we don't have that.",
+   "vi": "Xin lỗi, chúng tôi không có loại đó.",
+   "keywords": [
+    [
+     "don't",
+     "do not"
+    ],
+    "have"
+   ]
+  },
+  {
+   "id": "26",
+   "n": 26,
+   "en": "Would you like a breakfast sandwich?",
+   "vi": "Bạn có muốn một bánh mì kẹp bữa sáng không?",
+   "keywords": [
+    "breakfast",
+    "sandwich"
+   ]
+  },
+  {
+   "id": "27",
+   "n": 27,
+   "en": "It went through. Thank you!",
+   "vi": "Thanh toán thành công rồi. Cảm ơn bạn!",
+   "keywords": [
+    "went",
+    "through"
+   ]
+  },
+  {
+   "id": "28",
+   "n": 28,
+   "en": "Sorry, I don't understand. Can you say it slowly?",
+   "vi": "Xin lỗi, tôi không hiểu. Bạn nói chậm được không?",
+   "keywords": [
+    "understand",
+    "slowly"
+   ]
+  },
+  {
+   "id": "29",
+   "n": 29,
+   "en": "I need to get my manager.",
+   "vi": "Tôi cần gọi quản lý.",
+   "keywords": [
+    "need",
+    "manager"
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "en": "Three steps for every problem: say sorry, say what you will do, say when. “I'm sorry for the wait. Let me check your order right now. It will be about five more minutes.”",
+   "vi": "Ba bước cho mọi vấn đề: xin lỗi, nói bạn sẽ làm gì, nói khi nào xong. “I'm sorry for the wait. Let me check your order right now. It will be about five more minutes.”"
+  },
+  {
+   "en": "A declined card is not your fault and not the customer's shame. Keep it quiet and kind: “No problem at all. Do you have another card?”",
+   "vi": "Thẻ bị từ chối không phải lỗi của bạn, cũng không phải điều đáng xấu hổ cho khách. Nói nhỏ nhẹ, tử tế: “No problem at all. Do you have another card?”"
+  },
+  {
+   "en": "When something is out, offer something else: “Sorry, we are out of croissants. Would you like a muffin instead?”",
+   "vi": "Khi món đã hết, hãy gợi ý món khác: “Sorry, we are out of croissants. Would you like a muffin instead?”"
+  },
+  {
+   "en": "Safety rule: if a customer insults you or you feel unsafe, stop, step back, and call Jake early. Calling early is the safe rule, not a failure.",
+   "vi": "Quy tắc an toàn: nếu khách xúc phạm bạn hoặc bạn thấy không an toàn, hãy dừng lại, lùi lại, và gọi anh Jake sớm. Gọi sớm là quy tắc an toàn, không phải thất bại."
+  }
+ ],
+ "dialogue": {
+  "title": {
+   "en": "A hard morning",
+   "vi": "Một buổi sáng khó khăn"
+  },
+  "character": "dana",
+  "lines": [
+   {
+    "speaker": "other",
+    "en": "A latte and a croissant, please.",
+    "vi": "Cho tôi một ly latte và một bánh sừng bò."
+   },
+   {
+    "speaker": "you",
+    "phrase": "1"
+   },
+   {
+    "speaker": "you",
+    "phrase": "2"
+   },
+   {
+    "speaker": "other",
+    "en": "Fine. Here's my card.",
+    "vi": "Được thôi. Thẻ của tôi đây."
+   },
+   {
+    "speaker": "you",
+    "phrase": "4"
+   },
+   {
+    "speaker": "you",
+    "phrase": "6"
+   },
+   {
+    "speaker": "other",
+    "en": "Still no? Ugh.",
+    "vi": "Vẫn không được à? Chán thật."
+   },
+   {
+    "speaker": "you",
+    "phrase": "5"
+   },
+   {
+    "speaker": "you",
+    "phrase": "7"
+   },
+   {
+    "speaker": "other",
+    "en": "This is taking forever! This café is terrible!",
+    "vi": "Lâu quá đi mất! Quán này tệ quá!"
+   },
+   {
+    "speaker": "you",
+    "phrase": "15"
+   },
+   {
+    "speaker": "you",
+    "phrase": "16"
+   },
+   {
+    "speaker": "other",
+    "en": "Sure, I'm here. What's going on?",
+    "vi": "(Anh Jake, quản lý) Được, anh đây. Có chuyện gì vậy?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "18"
+   }
+  ]
+ },
+ "chunks": [
+  "10",
+  "4",
+  "1",
+  "15",
+  "16"
+ ],
+ "roleplays": [
+  {
+   "id": "hard-day",
+   "icon": "🌧️",
+   "character": "dana",
+   "mood": "listening",
+   "title": {
+    "en": "One hard shift",
+    "vi": "Một ca làm khó khăn"
+   },
+   "goal": {
+    "en": "Handle a declined card, a rude customer and items that are out — call Jake early and stay calm.",
+    "vi": "Xử lý thẻ bị từ chối, khách thô lỗ và món đã hết — gọi anh Jake sớm và giữ bình tĩnh."
+   },
+   "taskOutcome": {
+    "en": "I can stay calm on a hard shift and call my manager early.",
+    "vi": "Tôi có thể giữ bình tĩnh trong một ca khó và gọi quản lý sớm.",
+    "can": {
+     "en": "I can stay calm on a hard shift",
+     "vi": "Tôi có thể giữ bình tĩnh trong một ca khó"
+    }
+   },
+   "turns": [
+    {
+     "other": {
+      "en": "Hi. A medium latte and a croissant, please.",
+      "vi": "(Khách đầu tiên – Omar) Chào. Cho tôi một ly latte cỡ vừa và một bánh sừng bò."
+     },
+     "you": [
+      "1",
+      "2"
+     ],
+     "hint": {
+      "vi": "Hết bánh sừng bò; gợi ý bánh muffin thay thế"
+     }
+    },
+    {
+     "other": {
+      "en": "Sure, a muffin. Here's my card.",
+      "vi": "(Omar) Được, bánh muffin. Thẻ của tôi đây."
+     },
+     "you": [
+      "3"
+     ],
+     "hint": {
+      "vi": "Mời khách chạm hoặc cắm thẻ"
+     }
+    },
+    {
+     "other": {
+      "en": "Okay, I tapped it.",
+      "vi": "(Omar) Được, tôi chạm rồi."
+     },
+     "you": [
+      "4",
+      "6"
+     ],
+     "hint": {
+      "vi": "Máy báo bị từ chối; hỏi có muốn thử lại không"
+     }
+    },
+    {
+     "other": {
+      "en": "Hmm, it didn't work again. That's embarrassing.",
+      "vi": "(Omar) Hừm, lại không được. Ngại quá."
+     },
+     "you": [
+      "5",
+      "7"
+     ],
+     "hint": {
+      "vi": "Nhẹ nhàng: không sao cả; có thẻ khác không?"
+     }
+    },
+    {
+     "other": {
+      "en": "No, only this one. Do you take cash?",
+      "vi": "(Omar) Không, tôi chỉ có thẻ này. Quán nhận tiền mặt không?"
+     },
+     "you": [
+      "8"
+     ],
+     "hint": {
+      "vi": "Quán nhận tiền mặt, thẻ ghi nợ hoặc thẻ tín dụng"
+     }
+    },
+    {
+     "other": {
+      "en": "Here's ten dollars.",
+      "vi": "(Omar) Mười đô đây."
+     },
+     "you": [
+      "9"
+     ],
+     "hint": {
+      "vi": "Tiền thối lại của bạn đây"
+     }
+    },
+    {
+     "other": {
+      "en": "Hey! I've been standing here forever! This is ridiculous!",
+      "vi": "(Khách thứ hai – Raj, đang rất bực) Này! Tôi đứng đây lâu lắm rồi! Thật vô lý!"
+     },
+     "you": [
+      "10",
+      "11"
+     ],
+     "hint": {
+      "vi": "Xin lỗi + hành động + thời gian: kiểm tra đơn ngay; khoảng năm phút nữa"
+     },
+     "mood": "rush"
+    },
+    {
+     "other": {
+      "en": "Give me my money back — no, a new coffee — and get your manager!",
+      "vi": "(Raj) Trả tiền lại cho tôi — à không, làm ly cà phê mới — và gọi quản lý ra đây!"
+     },
+     "you": [
+      "14"
+     ],
+     "hint": {
+      "vi": "Khách giận, đòi nhiều thứ một lúc: bình tĩnh, nói lại cả ba yêu cầu"
+     },
+     "offScript": {
+      "kind": "twoInOne",
+      "confirm": [
+       "refund",
+       "drink",
+       "manager"
+      ]
+     },
+     "reply": {
+      "en": "Yes! All of it. Hurry up!",
+      "vi": "Đúng! Tất cả. Nhanh lên!"
+     }
+    },
+    {
+     "other": {
+      "en": "Are you even listening? Useless!",
+      "vi": "(Raj) Bạn có nghe không vậy? Vô dụng!"
+     },
+     "you": [
+      "15"
+     ],
+     "hint": {
+      "vi": "Khách xúc phạm: đừng tranh cãi. “Tôi hiểu” và gọi quản lý ngay"
+     },
+     "mood": "rush"
+    },
+    {
+     "other": {
+      "en": "Hi, I'm Jake, the manager. What's going on?",
+      "vi": "(Giọng thứ hai – anh Jake, quản lý) Chào, anh là Jake, quản lý. Có chuyện gì vậy?"
+     },
+     "you": [
+      "17"
+     ],
+     "hint": {
+      "vi": "Báo anh Jake: khách này muốn hoàn tiền"
+     }
+    },
+    {
+     "other": {
+      "en": "Thanks for calling me early. Tell him I'm coming.",
+      "vi": "(Anh Jake) Cảm ơn em đã gọi anh sớm. Nói với anh ấy là anh tới ngay."
+     },
+     "you": [
+      "18"
+     ],
+     "hint": {
+      "vi": "Nói với khách: anh Jake sẽ giúp bạn ngay"
+     }
+    },
+    {
+     "other": {
+      "en": "Hi. Canigeta small hot chocolate?",
+      "vi": "(Khách thứ ba – Ben, nói nhanh, nối chữ) Chào. Cho tôi một ly sô-cô-la nóng nhỏ?"
+     },
+     "you": [
+      "19"
+     ],
+     "hint": {
+      "vi": "Khách nói nhanh: “Canigeta…” = “Can I get a…”. Nói lại món để kiểm tra: “So, … Is that right?”"
+     },
+     "reply": {
+      "en": "Yes. “Can I get a small hot chocolate?” Rough morning, eh? Take your time.",
+      "vi": "Đúng. “Can I get a small hot chocolate?” (Cho tôi một ly sô-cô-la nóng nhỏ.) Sáng nay vất vả nhỉ? Cứ từ từ nhé."
+     }
+    },
+    {
+     "other": {
+      "en": "With oat milk, please.",
+      "vi": "(Ben) Dùng sữa yến mạch nhé."
+     },
+     "you": [
+      "20"
+     ],
+     "hint": {
+      "vi": "Hết sữa yến mạch; có sữa đậu nành hoặc hạnh nhân"
+     }
+    },
+    {
+     "other": {
+      "en": "Soy is fine. Don't worry, you're doing great.",
+      "vi": "(Ben) Sữa đậu nành cũng được. Đừng lo, bạn làm tốt lắm."
+     },
+     "you": [
+      "21"
+     ],
+     "hint": {
+      "vi": "Cảm ơn khách đã chờ"
+     },
+     "mood": "happy"
+    }
+   ]
+  },
+  {
+   "id": "lunch-trouble",
+   "icon": "🥪",
+   "character": "priya",
+   "mood": "listening",
+   "title": {
+    "en": "Lunch trouble",
+    "vi": "Trục trặc giờ ăn trưa"
+   },
+   "goal": {
+    "en": "Tell a customer the soup is sold out, check an off-menu ask, ask Jake, and handle a declined card.",
+    "vi": "Báo khách súp đã bán hết, kiểm tra khi khách hỏi món không có, hỏi anh Jake, và xử lý thẻ bị từ chối."
+   },
+   "taskOutcome": {
+    "en": "I can tell a customer something is out and check an off-menu ask with my manager.",
+    "vi": "Tôi có thể báo khách món đã hết và hỏi quản lý khi khách hỏi món không có.",
+    "can": {
+     "en": "I can handle items that are out",
+     "vi": "Tôi có thể xử lý khi món đã hết"
+    }
+   },
+   "turns": [
+    {
+     "other": {
+      "en": "Hi! Can I get the tomato soup?",
+      "vi": "Chào! Cho tôi súp cà chua được không?"
+     },
+     "you": [
+      "22"
+     ],
+     "hint": {
+      "vi": "Xin lỗi, súp hôm nay bán hết rồi"
+     }
+    },
+    {
+     "other": {
+      "en": "Oh no. Can you make me a grilled cheese instead? I know it's not on the menu.",
+      "vi": "Ôi. Vậy làm cho tôi bánh mì phô mai nướng được không? Tôi biết là không có trong thực đơn."
+     },
+     "you": [
+      "23"
+     ],
+     "hint": {
+      "vi": "Khách hỏi món không có trong thực đơn: hỏi lại để kiểm tra"
+     },
+     "offScript": {
+      "kind": "offMenu",
+      "confirm": [
+       "cheese",
+       "toasted",
+       "grilled"
+      ]
+     },
+     "reply": {
+      "en": "Yes, a toasted cheese sandwich.",
+      "vi": "Đúng, bánh mì kẹp phô mai nướng giòn."
+     }
+    },
+    {
+     "other": {
+      "en": "So, can you make it?",
+      "vi": "Vậy bạn làm được không?"
+     },
+     "you": [
+      "24"
+     ],
+     "hint": {
+      "vi": "Bạn không chắc: để tôi hỏi quản lý"
+     }
+    },
+    {
+     "other": {
+      "en": "Jake here. Sorry, we can't make food that is not on the menu.",
+      "vi": "(Giọng thứ hai – anh Jake, quản lý) Anh Jake đây. Xin lỗi, mình không làm món ngoài thực đơn được."
+     },
+     "you": [
+      "25",
+      "26"
+     ],
+     "hint": {
+      "vi": "Nói với khách: xin lỗi, quán không có món đó; gợi ý bánh mì kẹp bữa sáng"
+     }
+    },
+    {
+     "other": {
+      "en": "Sure, egg and cheese. Card — oh no, it says declined.",
+      "vi": "Được, trứng và phô mai. Trả thẻ — ôi không, máy báo bị từ chối."
+     },
+     "you": [
+      "5",
+      "7"
+     ],
+     "hint": {
+      "vi": "Nhẹ nhàng: không sao cả; có thẻ khác không?"
+     }
+    },
+    {
+     "other": {
+      "en": "Here, try this one.",
+      "vi": "Đây, thử thẻ này nhé."
+     },
+     "you": [
+      "27"
+     ],
+     "hint": {
+      "vi": "Thanh toán được rồi; cảm ơn"
+     },
+     "mood": "happy"
+    }
+   ]
+  }
+ ],
+ "sos": {
+  "title": {
+   "en": "When the day gets hard",
+   "vi": "Khi ngày làm việc trở nên khó khăn"
+  },
+  "phrases": [
+   {
+    "en": "Safety rule: if a customer insults you or you feel unsafe, stop, step back, and get the manager.",
+    "vi": "Quy tắc an toàn: nếu khách xúc phạm bạn hoặc bạn thấy không an toàn, hãy dừng lại, lùi lại, và gọi quản lý."
+   },
+   {
+    "en": "Calling the manager early is the safe rule, not a failure.",
+    "vi": "Gọi quản lý sớm là quy tắc an toàn, không phải thất bại."
+   },
+   "29",
+   "12",
+   "13",
+   "28"
+  ]
+ },
+ "missions": [
+  {
+   "id": "calm-line",
+   "en": "This week, say the three steps out loud once at home: sorry, what I will do, when. Tap Done when you did it.",
+   "vi": "Tuần này, ở nhà hãy nói to ba bước một lần: xin lỗi, tôi sẽ làm gì, khi nào xong. Làm xong thì chạm Xong."
+  }
+ ]
+}

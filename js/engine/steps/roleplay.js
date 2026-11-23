@@ -53,7 +53,7 @@ export default {
       results[t] = res;
       const hint = cfg("hints_enabled") && tr.hint && tr.hint.vi;
       body.innerHTML =
-        '<p class="counter">🎯 ' + esc(rp.goal.en) + " · " + (t + 1) + "/" + rp.turns.length + "</p>" +
+        '<p class="counter">🎯 <span>' + esc(rp.goal.en) + " · " + (t + 1) + "/" + rp.turns.length + '<span class="vi">' + esc(rp.goal.vi || "") + "</span></span></p>" +
         '<div class="scene">' + avatar(who, mood, { cls: "center" }) + "</div>" +
         '<div class="bubble other static"><span class="who">' + esc(pack.roles.other.en) + " · " + esc(pack.roles.other.vi) + "</span>" +
           '<span class="line">' + esc(tr.other.en) + '</span><span class="vi">' + esc(tr.other.vi || "") + "</span>" +
@@ -120,7 +120,7 @@ export default {
     function reply(tr) {
       if (widget) { widget.destroy(); widget = null; }
       body.innerHTML =
-        '<p class="counter">🎯 ' + esc(rp.goal.en) + " · " + (t + 1) + "/" + rp.turns.length + "</p>" +
+        '<p class="counter">🎯 <span>' + esc(rp.goal.en) + " · " + (t + 1) + "/" + rp.turns.length + '<span class="vi">' + esc(rp.goal.vi || "") + "</span></span></p>" +
         '<div class="scene">' + avatar(who, "happy", { cls: "center" }) + "</div>" +
         '<div class="bubble other static"><span class="who">' + esc(pack.roles.other.en) + " · " + esc(pack.roles.other.vi) + "</span>" +
           '<span class="line">' + esc(tr.reply.en) + '</span><span class="vi">' + esc(tr.reply.vi || "") + "</span>" +

@@ -96,7 +96,7 @@ need(nd.get("unlockAfter") in idx["packs"] and nd.get("placeAfter") in idx["pack
 need(len(nd.get("words", {}).get("ones", [])) == 20 and len(nd["words"].get("tens", [])) == 10, "numbers", "words.ones needs 0-19, words.tens 10 entries")
 print(f"numbers: {len(cats)} categories, {len(nd.get('rules', []))} rules")
 
-# Off-script role-play turns (R-06): A1+ only (café 15–34 + First week). The model answer must pass the same
+# Off-script role-play turns (R-06): A1+ only (café 15–40 + First week). The model answer must pass the same
 # keyword rule the app uses: one repair + confirm pattern from the repair card plus one of the turn's confirm words.
 import re
 STOP = set(("a an the to of and or in on at for is are am be my your our it this that you me i we can could would "
@@ -124,7 +124,7 @@ patterns = [x["keywords"] for s in rc.get("strategies", []) for x in s.get("phra
 need(len(patterns) >= 2, "repair-card", "needs at least two repair + confirm patterns with keywords")
 def a1plus(pid):
     m = re.match(r"cafe-(\d+)", pid)
-    return pid == "cafe-13a-first-week" or bool(m and 15 <= int(m.group(1)) <= 34 and not pid.startswith("cafe-13a"))
+    return pid == "cafe-13a-first-week" or bool(m and 15 <= int(m.group(1)) <= 40 and not pid.startswith("cafe-13a"))
 os_turns = os_packs = variants = 0
 for pid in idx["packs"]:
     f = ROOT / f"{pid}.json"
@@ -142,7 +142,7 @@ for pid in idx["packs"]:
             o = t.get("offScript")
             if not o: continue
             n_os += 1; where = f"{rp.get('id')} turn {ti + 1}"
-            need(a1plus(pid), pid, f"{where}: off-script turns are A1+ only (café 15–34, First week)")
+            need(a1plus(pid), pid, f"{where}: off-script turns are A1+/A2 only (café 15–40, First week)")
             need(o.get("kind") in KINDS, pid, f"{where}: offScript.kind must be one of {sorted(KINDS)}")
             need(isinstance(o.get("confirm"), list) and o["confirm"], pid, f"{where}: offScript.confirm words missing")
             need(bil2(t.get("reply")), pid, f"{where}: reply needs en + vi")
