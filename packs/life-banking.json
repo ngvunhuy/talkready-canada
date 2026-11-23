@@ -172,7 +172,8 @@
      "stop",
      "block",
      "freeze",
-     "cancel"
+     "cancel",
+     "lock"
     ]
    ]
   },
