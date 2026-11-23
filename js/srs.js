@@ -172,8 +172,8 @@ const small = t => (t in UNITS ? UNITS[t] : t in TENS ? TENS[t] : null);
 export function numbersIn(text) {
   const toks = String(text || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim().split(" ").filter(Boolean);
   const out = [];
-  // An ordinal in a date: "March fourth", "March the 4th", "the fourth of March", "the fifth day of May" (not "sixth grade this September").
-  const nearMonth = i => MONTHS.has(toks[i - 1]) || (toks[i - 1] === "the" && MONTHS.has(toks[i - 2])) ||
+  // An ordinal in a date: "March fourth", "5th May", "March the 4th", "the fourth of March", "the fifth day of May" (not "sixth grade this September").
+  const nearMonth = i => MONTHS.has(toks[i - 1]) || MONTHS.has(toks[i + 1]) || (toks[i - 1] === "the" && MONTHS.has(toks[i - 2])) ||
     (toks[i + 1] === "of" && MONTHS.has(toks[i + 2])) || (toks[i + 1] === "day" && toks[i + 2] === "of" && MONTHS.has(toks[i + 3]));
   const isNum = t => t != null && (/^\d+$/.test(t) || small(t) != null);
   const valueAt = i => (/^\d+$/.test(toks[i]) ? Number(toks[i]) : small(toks[i]));
