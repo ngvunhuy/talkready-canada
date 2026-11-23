@@ -582,11 +582,16 @@ async function main() {
     const farLi = () => el.querySelector('[data-pack="' + far + '"]').closest(".map-node");
     const offscreen = farLi().getBoundingClientRect().top > innerHeight;
     const before = { cls: farLi().className, seen: S.mapLit.includes(far) };
+    // Edge contact: a few pixels of the node in view is not seen.
+    farLi().scrollIntoView({ block: "start" });
+    window.scrollBy(0, farLi().getBoundingClientRect().top - innerHeight + 4); await frames(8);
+    const r = farLi().getBoundingClientRect(), edge = { shown: Math.round(innerHeight - r.top), of: Math.round(r.height), cls: farLi().className, seen: S.mapLit.includes(far) };
     farLi().scrollIntoView({ block: "center" }); await frames(8);
     const after = { cls: farLi().className, seen: S.mapLit.includes(far) };
     window.scrollTo(0, 0);
-    check("map: an offscreen new node stays unseen (no light-up spent) until it enters the viewport, then lights up once " + JSON.stringify({ far, offscreen, before, after }),
-      offscreen && /lit-wait/.test(before.cls) && !before.seen && /lit-new/.test(after.cls) && after.seen);
+    check("map: an offscreen new node stays unseen (no light-up spent) at the viewport edge, then lights up once half in view " + JSON.stringify({ far, offscreen, before, edge, after }),
+      offscreen && /lit-wait/.test(before.cls) && !before.seen && edge.shown > 0 && edge.shown < edge.of / 2 && /lit-wait/.test(edge.cls) && !edge.seen &&
+      /lit-new/.test(after.cls) && after.seen);
     const doc = visible.find(p => p.id === "doctor"), docRp = doc.roleplays.find(r => r.taskOutcome);
     const docLine = map.canDoLine(doc, { packs: { doctor: { lessons: 1, roleplays: [docRp.id] } } });
     check("map: a pack with its own taskOutcome shows that can-do line, not a role-play outcome " + JSON.stringify({ docLine }),
