@@ -161,7 +161,8 @@ const UNITS = { zero: 0, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, sev
 const TENS = { twenty: 20, thirty: 30, forty: 40, fifty: 50, sixty: 60, seventy: 70, eighty: 80, ninety: 90 };
 const ORD = { third: 3, fourth: 4, fifth: 5, sixth: 6, seventh: 7, eighth: 8, ninth: 9, tenth: 10, eleventh: 11, twelfth: 12, thirteenth: 13,
   fourteenth: 14, fifteenth: 15, sixteenth: 16, seventeenth: 17, eighteenth: 18, nineteenth: 19, twentieth: 20, thirtieth: 30 };
-const MONTHS = new Set("january february march april may june july august september october november december".split(" "));
+const MONTH_LIST = "january february march april may june july august september october november december".split(" ");
+const MONTHS = new Set(MONTH_LIST);
 const PRONOUN_ONE = new Set(["which", "this", "that", "the", "each", "any", "every", "another", "other", "no", "big", "small", "first", "last"]);
 const unit = t => (t in UNITS ? UNITS[t] : null);
 const small = t => (t in UNITS ? UNITS[t] : t in TENS ? TENS[t] : null);
@@ -169,6 +170,7 @@ const small = t => (t in UNITS ? UNITS[t] : t in TENS ? TENS[t] : null);
 // The numbers in a line as digit strings, words and digits alike: "four seventy-five" and "4.75" both give ["4", "75"];
 // "half past three" and "3:30" give ["3", "30"]; "March fourth" and "March 4th" give ["4"]; "two hundred and ten" gives ["210"].
 // Leading zeros are kept ("0142"), ":00" minutes and "o'clock" add nothing, "which one" is not a number.
+// A month next to a number counts as one ("m5" for May), so the wrong month is a wrong number.
 export function numbersIn(text) {
   const toks = String(text || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim().split(" ").filter(Boolean);
   const out = [];
@@ -189,6 +191,8 @@ export function numbersIn(text) {
     if (t === "oh" && isNum(toks[i - 1]) && isNum(toks[i + 1])) { out.push("0"); continue; }
     // Ordinals are numbers only in dates ("March fourth", "the 4th of March"): "sixth grade" is not an age of six.
     if (t in ORD || t === "first" || t === "second") { if (nearMonth(i)) out.push(t === "first" ? "1" : t === "second" ? "2" : String(ORD[t])); continue; }
+    // A month in a date is part of the number ("June 5" is not "May 5"); "May I ..." is not a date.
+    if (MONTHS.has(t)) { if ([i - 3, i - 2, i - 1, i + 1, i + 2].some(j => isNum(toks[j]) || toks[j] in ORD || toks[j] === "first" || toks[j] === "second" || /^\d+(st|nd|rd|th)$/.test(toks[j] || ""))) out.push("m" + (MONTH_LIST.indexOf(t) + 1)); continue; }
     if (t === "one" && PRONOUN_ONE.has(toks[i - 1])) continue;
     let v = small(t);
     if (v == null) continue;
@@ -214,15 +218,19 @@ export function numbersIn(text) {
 // Digit by digit also counts when a run of the answer's numbers spells the same sequence: "three oh six five five five ..."
 // for "306-555-0142", "nine fifteen" or "915" for "9:15", "4217 for apartment 4" for "four, two, one, seven".
 export function numbersMatch(target, texts) {
+  const strip = n => n.replace(/^0+(?=\d)/, "");
+  const isMonth = n => n[0] === "m";
   const want = numbersIn(target);
   if (!want.length) return true;
-  const strip = n => n.replace(/^0+(?=\d)/, "");
+  const wantMonths = want.filter(isMonth), wantRest = want.filter(n => !isMonth(n));
+  const covers = (need, have) => { const left = have.slice(); return need.every(n => { const i = left.indexOf(n); if (i < 0) return false; left.splice(i, 1); return true; }); };
   return [].concat(texts).some(tx => {
-    const got = numbersIn(tx), left = got.map(strip);
-    const all = want.every(n => { const i = left.indexOf(strip(n)); if (i < 0) return false; left.splice(i, 1); return true; });
-    if (all) return true;
-    const seq = want.join("");
-    for (let i = 0; i < got.length; i++) for (let j = i, run = ""; j < got.length && run.length < seq.length; j++) if ((run += got[j]) === seq) return true;
+    const got = numbersIn(tx);
+    if (!covers(wantMonths, got.filter(isMonth))) return false; // months by name, in any order ("the fourth of March")
+    const rest = got.filter(n => !isMonth(n));
+    if (!wantRest.length || covers(wantRest.map(strip), rest.map(strip))) return true;
+    const seq = wantRest.join("");
+    for (let i = 0; i < rest.length; i++) for (let j = i, run = ""; j < rest.length && run.length < seq.length; j++) if ((run += rest[j]) === seq) return true;
     return false;
   });
 }
