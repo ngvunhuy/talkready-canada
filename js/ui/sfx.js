@@ -32,14 +32,24 @@ export function playWhenQuiet(kind, el, tries = 25) {
   play(kind);
 }
 
-let ctx = null;
+let ctx = null, meter = null, last = Promise.resolve(false);
+// Tests: the audio context, an analyser on the output, and the promise of the latest cue (true once its tones started).
+export const audioContext = () => ctx;
+export const output = () => meter;
+export const lastCue = () => last;
+
+// Returns true when the cue is accepted. It is recorded in `played` only once the audio context is running
+// and the tones have started (a suspended context is resumed first), so `played` means actually played.
 export function play(kind) {
   if (!TONES[kind] || !cfg("sound_fx") || document.hidden || listening()) return false;
   const AC = window.AudioContext || window.webkitAudioContext;
   if (!AC) return false;
   try {
     ctx = ctx || new AC();
-    if (ctx.state === "suspended") ctx.resume();
+    if (!meter) { meter = ctx.createAnalyser(); meter.connect(ctx.destination); }
+  } catch (e) { return false; }
+  last = (ctx.state === "running" ? Promise.resolve() : ctx.resume()).then(() => {
+    if (ctx.state !== "running") return false;
     const t0 = ctx.currentTime + 0.01;
     for (const [f, at, len] of TONES[kind]) {
       const o = ctx.createOscillator(), g = ctx.createGain();
@@ -48,11 +58,12 @@ export function play(kind) {
       g.gain.setValueAtTime(0.0001, t0 + at);
       g.gain.linearRampToValueAtTime(0.08, t0 + at + 0.02);
       g.gain.exponentialRampToValueAtTime(0.0001, t0 + at + len);
-      o.connect(g).connect(ctx.destination);
+      o.connect(g).connect(meter);
       o.start(t0 + at);
       o.stop(t0 + at + len + 0.02);
     }
-  } catch (e) { return false; }
-  played.push(kind);
+    played.push(kind);
+    return true;
+  }).catch(() => false);
   return true;
 }

@@ -220,12 +220,23 @@ function ring(fg) {
   fg.classList.add("ring-anim"); // opacity fade only: stroke-dashoffset is never animated
 }
 
+// Gentle "your turn to speak" on the FIRST speaking turn of each step only: not on later role-play turns,
+// later Say it items, Try again or Record again.
+let cued = { body: null, step: "" };
+function speakCue(el) {
+  const body = view.querySelector("#lesson-body"), name = view.querySelector("#lesson-step");
+  const step = name ? name.textContent : "";
+  if (cued.body === body && cued.step === step) return;
+  cued = { body, step };
+  playWhenQuiet("attention", el);
+}
+
 function scan() {
   stepTransition();
   view.querySelectorAll(".feedback.good, .feedback.try").forEach(el => once(el) && react(el));
   view.querySelectorAll(".finish").forEach(el => once(el) && finishMoment(el));
   view.querySelectorAll(".ring-fg").forEach(el => once(el) && ring(el));
-  view.querySelectorAll('#lesson-body .speak[data-state="idle"] #sc-mic, #lesson-body #sh-rec.btn').forEach(el => once(el) && playWhenQuiet("attention", el)); // gentle "your turn to speak" on a new turn, not on Try again / Record again
+  view.querySelectorAll('#lesson-body .speak[data-state="idle"] #sc-mic, #lesson-body #sh-rec.btn').forEach(el => once(el) && speakCue(el));
   pickLead();
 }
 
