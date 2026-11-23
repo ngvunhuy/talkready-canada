@@ -1,4 +1,5 @@
-// Offline-first service worker: precaches the app shell and the first lesson's pack (index.json `hook.pack`).
+// Offline-first service worker: precaches the app shell plus the packs its data files point to
+// (first lesson `hook`, placement tiers, SOS and repair cards).
 // Other packs are cached when they are first fetched, so packs the learner has opened keep working offline.
 // Bump VERSION whenever app files or packs change.
 const VERSION = "talkready-v49";
@@ -25,7 +26,12 @@ self.addEventListener("install", event => {
     const mode = old.length ? "no-cache" : "force-cache";
     await cache.addAll(APP.map(u => new Request(u, { cache: mode })));
     const idx = await (await cache.match("packs/index.json")).json();
-    if (idx.hook && idx.hook.pack) await cache.add(new Request("packs/" + idx.hook.pack + ".json", { cache: mode }));
+    // Packs the precached data points to (first lesson, placement tiers, SOS and repair cards), read from the data itself.
+    const ids = new Set(idx.packs), want = new Set();
+    const walk = v => { if (typeof v === "string") { if (ids.has(v)) want.add(v); } else if (v && typeof v === "object") Object.values(v).forEach(walk); };
+    walk(idx.hook);
+    for (const u of APP) if (u.startsWith("packs/") && u !== "packs/index.json") walk(await (await cache.match(u)).json());
+    await cache.addAll([...want].map(id => new Request("packs/" + id + ".json", { cache: mode })));
     // Carry over packs cached by the previous version (fresh copy if online), so an update keeps them offline.
     for (const k of old) {
       const oc = await caches.open(k);
