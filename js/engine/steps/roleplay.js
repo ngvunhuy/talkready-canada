@@ -11,6 +11,8 @@ import { typeInfo } from "../../learning/explanations.js";
 import { getRepairCard, repairCardHTML } from "../../ui/repair-card.js";
 import { acceptFor, offScriptTag } from "../off-script.js";
 import { taskFor, taskLineHTML, missionFor, missionCardHTML, wireMissions } from "../../learning/real-world.js";
+import { isSimple } from "../../admin-config.js";
+import { RP_LEVELS, rpLevel, turnsAt, otherLine, recordRun, acceptOffer, dismissOffer } from "../roleplay-level.js";
 
 function offTag(tr) {
   const o = offScriptTag(tr);
@@ -30,14 +32,19 @@ export default {
     let t = 0;
     let widget = null;
     let results = [];
+    let lv = 1, turns = [], played = rp;
     ctx.setCleanup(() => widget && widget.destroy());
 
     function intro() {
       t = 0; results = [];
+      lv = rpLevel(pack.id);
+      turns = turnsAt(rp, lv);
+      played = Object.assign({}, rp, { turns: turns.map(x => x.tr) });
       body.innerHTML =
         '<div class="rp-intro">' +
-        (avatar(who, rp.turns[0].mood || baseMood, { cls: "lg center", role: rp.role }) || '<div class="big-emoji" aria-hidden="true">' + esc(rp.icon || pack.icon) + "</div>") +
+        (avatar(who, turns[0].tr.mood || baseMood, { cls: "lg center", role: rp.role }) || '<div class="big-emoji" aria-hidden="true">' + esc(rp.icon || pack.icon) + "</div>") +
         "<h2>" + bi(rp.title) + "</h2>" +
+        (isSimple() ? "" : '<p class="rp-level-tag"><span class="tag">' + bi(RP_LEVELS[lv].en, RP_LEVELS[lv].vi) + "</span></p>") +
         '<div class="card goal"><div class="label">🎯 ' + bi("Your goal", "Mục tiêu của bạn") + "</div>" +
           '<div class="en">' + esc(rp.goal.en) + '</div><div class="vi">' + esc(rp.goal.vi) + "</div></div>" +
         '<p class="muted">' + bi("You are the " + pack.roles.you.en.toLowerCase() + ". Answer out loud.", "Bạn là " + pack.roles.you.vi.toLowerCase() + ". Hãy trả lời thành tiếng.") + "</p>" +
@@ -46,20 +53,27 @@ export default {
     }
 
     function turn() {
-      ctx.sub(t, rp.turns.length);
-      const tr = rp.turns[t];
+      ctx.sub(t, turns.length);
+      const { tr, i: turnIndex } = turns[t];
       const mood = tr.mood || baseMood;
       const res = { attempts: 0, firstPass: false, pass: false, self: false, hint: false, sos: false, missing: [], miss: null };
       results[t] = res;
-      const hint = cfg("hints_enabled") && tr.hint && tr.hint.vi;
+      const hintsOn = cfg("hints_enabled");
+      const hint = hintsOn && tr.hint && tr.hint.vi;
+      // Supported: Hint shows the VI hint, the model answer shows after every try (the original behaviour).
+      // Standard: Hint shows the VI hint + model answer, nothing until tapped. Challenge: as Standard, Hint only after the first try.
+      const tapModel = lv >= 2 && hintsOn;
+      const hintFirst = lv >= 3 && tapModel;
+      const line = otherLine(tr, lv);
+      const hintBtn = '<button class="link" id="rp-hint-btn">💡 ' + bi("Hint", "Gợi ý") + "</button>";
       body.innerHTML =
-        '<p class="counter">🎯 <span>' + esc(rp.goal.en) + " · " + (t + 1) + "/" + rp.turns.length + '<span class="vi">' + esc(rp.goal.vi || "") + "</span></span></p>" +
+        '<p class="counter">🎯 <span>' + esc(rp.goal.en) + " · " + (t + 1) + "/" + turns.length + '<span class="vi">' + esc(rp.goal.vi || "") + "</span></span></p>" +
         '<div class="scene">' + avatar(who, mood, { cls: "center", role: rp.role }) + "</div>" +
         '<div class="bubble other static"><span class="who">' + esc(pack.roles.other.en) + " · " + esc(pack.roles.other.vi) + "</span>" +
-          '<span class="line">' + esc(tr.other.en) + '</span><span class="vi">' + esc(tr.other.vi || "") + "</span>" +
-          listenRow(tr.other.en, "other") + "</div>" +
+          '<span class="line">' + esc(line.en) + '</span><span class="vi">' + esc(line.vi) + "</span>" +
+          listenRow(line.en, "other") + "</div>" +
         offTag(tr) +
-        '<div id="rp-hint">' + (hint ? '<button class="link" id="rp-hint-btn">💡 ' + bi("Hint", "Gợi ý") + "</button>" : "") +
+        '<div id="rp-hint">' + ((tapModel ? !hintFirst : hint) ? hintBtn : "") +
           (pack.sosPhrases.length ? '<button class="link" id="rp-sos-btn">🆘 ' + bi("I'm stuck", "Tôi bị bí") + "</button>" : "") +
           (getRepairCard() ? '<button class="link" id="rp-repair-btn" aria-expanded="false">❓ ' + bi("Don't understand?", "Không hiểu?") + "</button>" : "") + "</div>" +
         '<div id="rp-repair"></div><div id="rp-sos"></div><div id="rp-explain"></div><div id="rp-model"></div><div id="rp-box"></div>';
@@ -69,13 +83,22 @@ export default {
         if (res.miss) return showMiss(shortCard(Object.assign({}, res.miss, "got" in ev ? { got: ev.got || "", via: ev.typed ? "typed" : ev.got ? "heard" : null } : {})));
         res.miss = noteEvent({ kind: "roleplay", packId: pack.id, scenarioId: rp.id, phraseId: you[0].id, expected: you.map(p => p.en).join(" "),
           meaning: you.map(p => p.vi).join(" "), got: ev.got || "", typed: ev.typed, hint: ev.hint, sos: ev.sos, pass: ev.pass, self: ev.self,
-          meta: { rp: rp.id, turn: t, other: { en: tr.other.en, vi: tr.other.vi || "" }, character: who } });
+          meta: { rp: rp.id, turn: turnIndex, other: { en: tr.other.en, vi: tr.other.vi || "" }, character: who } });
         showMiss();
       };
       const showMiss = (html = res.miss ? shortCard(res.miss) : "") => { body.querySelector("#rp-explain").innerHTML = html; };
       const scene = body.querySelector(".scene");
-      const hb = body.querySelector("#rp-hint-btn");
-      if (hb) hb.onclick = () => { res.hint = true; hb.outerHTML = '<div class="card hint">💡 ' + esc(hint) + "</div>"; miss({ hint: true }); };
+      const wireHint = () => {
+        const hb = body.querySelector("#rp-hint-btn");
+        if (!hb) return;
+        hb.onclick = () => {
+          res.hint = true;
+          hb.outerHTML = hint ? '<div class="card hint">💡 ' + esc(hint) + "</div>" : "";
+          if (tapModel) showModel();
+          miss({ hint: true });
+        };
+      };
+      wireHint();
       const sb = body.querySelector("#rp-sos-btn");
       if (sb) sb.onclick = () => {
         res.sos = true; sb.remove();
@@ -99,6 +122,7 @@ export default {
       widget = mountSpeakCheck(body.querySelector("#rp-box"), {
         phrases: tr.youPhrases,
         accept: acceptFor(tr),
+        listen: hintFirst ? () => res.attempts > 0 : true,
         onStart: () => showMiss(""),
         onAttempt: r => {
           res.attempts++;
@@ -106,21 +130,25 @@ export default {
           res.pass = !!r.pass; res.self = !!r.self; res.typed = !!r.typed; res.missing = r.missing || [];
           if (!r.self && !r.pass) miss({ pass: false, got: r.heard, typed: !!r.typed });
           setMood(scene, r.pass || r.partial ? "happy" : "listening");
-          showModel();
+          if (hintFirst && res.attempts === 1 && !res.hint && !body.querySelector("#rp-hint-btn")) {
+            body.querySelector("#rp-hint").insertAdjacentHTML("afterbegin", hintBtn);
+            wireHint();
+          }
+          if (!tapModel) showModel();
         },
-        onFail: showModel,
+        onFail: () => { if (!tapModel) showModel(); },
         onDone: () => (tr.reply ? reply(tr) : nextTurn()),
       });
-      speak(tr.other.en, { who: "other" });
+      speak(line.en, line.natural ? { who: "other", rate: 1 } : { who: "other" });
     }
 
-    function nextTurn() { t++; t < rp.turns.length ? turn() : done(); }
+    function nextTurn() { t++; t < turns.length ? turn() : done(); }
 
     // The customer answers the learner's check-and-confirm question, then the role-play goes on.
     function reply(tr) {
       if (widget) { widget.destroy(); widget = null; }
       body.innerHTML =
-        '<p class="counter">🎯 <span>' + esc(rp.goal.en) + " · " + (t + 1) + "/" + rp.turns.length + '<span class="vi">' + esc(rp.goal.vi || "") + "</span></span></p>" +
+        '<p class="counter">🎯 <span>' + esc(rp.goal.en) + " · " + (t + 1) + "/" + turns.length + '<span class="vi">' + esc(rp.goal.vi || "") + "</span></span></p>" +
         '<div class="scene">' + avatar(who, "happy", { cls: "center", role: rp.role }) + "</div>" +
         '<div class="bubble other static"><span class="who">' + esc(pack.roles.other.en) + " · " + esc(pack.roles.other.vi) + "</span>" +
           '<span class="line">' + esc(tr.reply.en) + '</span><span class="vi">' + esc(tr.reply.vi || "") + "</span>" +
@@ -131,8 +159,9 @@ export default {
     }
 
     function done() {
-      const fb = buildFeedback(rp, results);
+      const fb = buildFeedback(played, results);
       ctx.markRoleplay(rp.id, fb);
+      const offer = recordRun(pack.id, fb.reached);
       ctx.sub(1, 1);
       const standalone = !ctx.isLesson;
       const types = {};
@@ -153,7 +182,7 @@ export default {
             ? "<ul>" + fb.practice.map(p => '<li><b>' + esc(p.phrase.en) + "</b>" + bi(p.reason) + listenRow(p.phrase.en) + "</li>").join("") + "</ul>" +
               (isGuest() ? "" : '<p class="tiny muted">' + bi("Added to your review.", "Đã thêm vào phần ôn tập.") + "</p>")
             : '<p>' + bi("Nothing to fix this time. Do it again tomorrow to make it stick.", "Lần này không có gì cần sửa. Ngày mai luyện lại để nhớ lâu hơn.") + "</p>") +
-        "</div>" + typeLine +
+        "</div>" + typeLine + offerHTML(offer) +
         (avatar(guideId(), "happy", { cls: "sm", say: isGuest() ? bi("Guest mode: progress is not saved.", "Chế độ khách: tiến độ không được lưu.")
           : bi("Progress saved on this phone.", "Tiến độ đã được lưu trên điện thoại này.") })) +
         (standalone ? missionCardHTML(pack, missionFor(pack, rp.id)) : "") +
@@ -161,8 +190,27 @@ export default {
         button({ en: standalone ? "Back to the situation" : "Next", vi: standalone ? "Về tình huống" : "Tiếp theo", kind: "primary sticky", id: "rp-next" }) + "</div>";
       body.querySelector("#rp-next").onclick = () => ctx.next();
       wireMissions(body, pack);
+      wireOffer(offer);
       const again = body.querySelector("#rp-again");
       if (again) again.onclick = intro;
+    }
+
+    // Level offers: one tap to accept, dismissible, never automatic. Simple mode never names the level.
+    function offerHTML(kind) {
+      if (!kind) return "";
+      const q = kind === "up" ? ["Try the harder version next time?", "Lần sau thử mức khó hơn?"] : ["Try the version with more help next time?", "Lần sau thử mức có nhiều trợ giúp hơn?"];
+      return '<div class="card level-offer" id="rp-level-offer" data-offer="' + kind + '"><p class="offer-q">' + bi(q[0], q[1]) + "</p>" +
+        '<div class="offer-acts">' + button({ en: "Yes, next time", vi: "Có, lần sau", kind: "secondary", id: "rp-level-yes" }) +
+        '<button class="link" id="rp-level-no">' + bi("Not now", "Để sau") + "</button></div></div>";
+    }
+    function wireOffer(kind) {
+      const card = body.querySelector("#rp-level-offer");
+      if (!card) return;
+      card.querySelector("#rp-level-yes").onclick = () => {
+        const to = acceptOffer(pack.id, kind);
+        card.innerHTML = '<p class="offer-ok">✓ ' + (to && !isSimple() ? bi("Next time: " + RP_LEVELS[to].en + ".", "Lần sau: " + RP_LEVELS[to].vi + ".") : bi("OK, next time.", "Được, lần sau nhé.")) + "</p>";
+      };
+      card.querySelector("#rp-level-no").onclick = () => { dismissOffer(pack.id, kind); card.remove(); };
     }
 
     intro();

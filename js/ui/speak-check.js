@@ -73,6 +73,8 @@ export function mountFallback(el, opts) {
   const notice = code && !opts.forced ? noticeHtml() : "";
   if (code) opts.onFail && opts.onFail(code);
 
+  // opts.listen: false (or a function returning false) hides the model's listen buttons on this panel.
+  const listenOK = () => (typeof opts.listen === "function" ? opts.listen() : opts.listen !== false);
   function renderPanel() {
     const msg = opts.forced
       ? '<p class="feedback">' + bi("Say it out loud, then tap “I said it” – or type it.", "Hãy nói to, rồi chạm “Tôi đã nói” – hoặc gõ câu trả lời.") + "</p>"
@@ -80,7 +82,7 @@ export function mountFallback(el, opts) {
       : '<p class="feedback">' + bi("Say it out loud. Then listen and compare.", "Hãy nói to. Sau đó nghe và so sánh.") + "</p>";
     el.innerHTML = '<div class="speak fallback" data-state="' + (opts.forced ? "self" : code ? "fail" : "self") + '">' +
       notice + msg + (opts.heard ? heardBox(opts.heard) : "") +
-      listenRow(modelText, opts.who || "you") +
+      (listenOK() ? listenRow(modelText, opts.who || "you") : "") +
       '<div class="paths">' +
         (opts.retry ? button({ en: "Try again", vi: "Thử lại", icon: "🎤", kind: "path", id: "sc-retry" }) : "") +
         button({ en: "I said it ✓", vi: "Tôi đã nói", kind: "path", id: "sc-done" }) +
@@ -143,7 +145,7 @@ export function mountSpeakCheck(el, opts) {
   let alive = true;
 
   function finish(result) { rec.abort(); opts.onDone && opts.onDone(result); }
-  const fallback = extra => mountFallback(el, Object.assign({ phrases: opts.phrases, accept: opts.accept, who: opts.who, onStart: opts.onStart, onAttempt: opts.onAttempt, onDone: finish, onFail: opts.onFail }, extra));
+  const fallback = extra => mountFallback(el, Object.assign({ phrases: opts.phrases, accept: opts.accept, who: opts.who, listen: opts.listen, onStart: opts.onStart, onAttempt: opts.onAttempt, onDone: finish, onFail: opts.onFail }, extra));
 
   function renderIdle() {
     el.innerHTML = '<div class="speak" data-state="idle">' +

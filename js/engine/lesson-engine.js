@@ -12,6 +12,7 @@ import { today } from "../date.js";
 import { avatar, guideId } from "../ui/characters.js";
 import { getRepairCard, repairCardHTML } from "../ui/repair-card.js";
 import { missionFor, missionCardHTML, wireMissions } from "../learning/real-world.js";
+import { nextRoleplay, rpLevel } from "./roleplay-level.js";
 
 export const LESSON_LOOP = ["dialogue", "chunks", "listenPick", "wordOrder", "shadow", "speechCheck", "roleplay", "sos"];
 
@@ -78,8 +79,7 @@ export function runLesson(root, pack, opts = {}) {
     setCleanup(fn) { cleanup = fn; },
     pickRoleplay() {
       if (opts.roleplayId) return pack.roleplays.find(r => r.id === opts.roleplayId) || pack.roleplays[0];
-      const done = packProgress(pack.id).roleplays;
-      return pack.roleplays.find(r => !done.includes(r.id)) || pack.roleplays[packProgress(pack.id).lessons % pack.roleplays.length];
+      return nextRoleplay(pack, packProgress(pack.id), rpLevel(pack.id));
     },
     isLesson: steps.length > 1,
     markRoleplay(id, fb) {
