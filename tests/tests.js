@@ -514,6 +514,35 @@ async function main() {
       !!v.querySelector("#pl-retry") && !!v.querySelector("#pl-skip") && plui.missingTiers(c, {}).length === tiers.length;
     c.tiers = tiers; v.remove();
     check("placement offline: Start with uncached tier packs shows a bilingual message (Try again / Skip), no exception", ok, err || "");
+
+    // Offline first, then back online: Try again reloads the tier packs and the check starts.
+    const realFetch = window.fetch, raw = await (await realFetch("../packs/cafe-08-food.json")).text();
+    let online = false, asked = 0;
+    window.fetch = (u, o) => {
+      const m = /packs\/(zz-retry-[\w-]+)\.json/.exec(String(u));
+      if (!m) return realFetch(u, o);
+      asked++;
+      if (!online) return Promise.reject(new TypeError("offline"));
+      return Promise.resolve(new Response(raw.replace('"id": "cafe-08-food"', '"id": "' + m[1] + '"').replace('"id":"cafe-08-food"', '"id":"' + m[1] + '"'), { status: 200 }));
+    };
+    const tag = "zz-retry-" + Date.now();
+    c.tiers = tiers.map(t => (t.id === tiers[0].id ? t : { ...t, packs: [tag + "-" + t.id] }));
+    const r = document.createElement("div"); document.body.appendChild(r);
+    const until = async f => { for (let k = 0; k < 50 && !f(); k++) await new Promise(x => setTimeout(x, 40)); return !!f(); };
+    let rerr = null, offline = false, recovered = false, firstItem = "";
+    try {
+      await plui.renderPlacement(r, () => {}); r.querySelector("#pl-start").click();
+      offline = !!r.querySelector("#pl-not-ready");
+      online = true;
+      r.querySelector("#pl-retry").click();
+      await until(() => r.querySelector("#pl-start"));
+      r.querySelector("#pl-start").click();
+      recovered = await until(() => r.querySelector(".placement .counter"));
+      firstItem = (r.querySelector(".placement .counter") || {}).textContent || "";
+    } catch (e) { rerr = String(e); }
+    window.fetch = realFetch; c.tiers = tiers; r.remove();
+    check("placement offline: Try again after reconnecting reloads the tier packs and starts the check " + JSON.stringify({ offline, asked, firstItem }),
+      !rerr && offline && recovered && /^1 \/ /.test(firstItem) && !r.querySelector("#pl-not-ready") && asked >= 4, rerr || "");
   }
 
   // ---- D-05 progress map (full mode only) + D-09 sound effects (admin flag, default off) ----
@@ -528,15 +557,17 @@ async function main() {
     const visible = (await loadAllPacks()).filter(p => config.packVisible(p.id));
     S.packs["cafe-counter"] = { lessons: 1, roleplays: [], last: null }; S.mapLit = [];
     const el = document.createElement("div"); let to = ""; const go = h => { to = h; };
-    await map.renderMap(el, go);
+    const frames = async (n = 4) => { for (let k = 0; k < n; k++) await new Promise(r => requestAnimationFrame(() => setTimeout(r, 0))); };
+    document.body.prepend(el); window.scrollTo(0, 0);
+    await map.renderMap(el, go); await frames();
     const nodes = [...el.querySelectorAll(".map-node")], zones = [...el.querySelectorAll("#map-cafe .map-zone")].map(z => z.dataset.zone).join(",");
     const ids = nodes.map(n => n.querySelector("[data-pack]").dataset.pack);
     const street = [...el.querySelectorAll("#map-street [data-pack]")].map(b => b.dataset.pack);
     const done = el.querySelector('[data-pack="cafe-counter"]').closest(".map-node"), want = map.canDoLine(visible.find(p => p.id === "cafe-counter"));
-    const states = new Set(nodes.map(n => n.className.replace(" lit-new", "")));
+    const states = new Set(nodes.map(n => n.className.replace(/ lit-(new|wait)/, "")));
     const m = { nodes: nodes.length, packs: visible.length, zones, street: street.length, states: [...states], lit: el.querySelectorAll(".lit-new").length };
     done.querySelector("button").click(); const opened = to;
-    await map.renderMap(el, go); const litAgain = el.querySelectorAll(".lit-new").length;
+    await map.renderMap(el, go); await frames(); const litAgain = el.querySelectorAll(".lit-new, .lit-wait").length;
     check("map: every visible pack is one node, café in 3 band zones, life packs on the Regina street, two states only " + JSON.stringify(m),
       m.nodes === m.packs && new Set(ids).size === ids.length && zones === "a0a1,a1plus,a2" && street.length && street.every(id => !/^cafe-/.test(id)) &&
       [...states].every(c => c === "map-node done" || c === "map-node todo") && !/%|★|☆|\bpoints?\b|\bstars?\b/i.test(el.textContent));
@@ -544,6 +575,27 @@ async function main() {
       done.classList.contains("done") && done.querySelector(".mn-can .en").textContent === want.en && done.querySelector(".mn-can .vi").textContent === want.vi &&
       want.en === "Take a coffee order and take payment" && map.canDoLine(visible.find(p => p.id === "cafe-07-tea-drinks")).en === (t => (t.can || t).en)(visible.find(p => p.id === "cafe-07-tea-drinks").taskOutcome) && opened === "#/pack/cafe-counter" && m.lit === 1 && litAgain === 0 && !el.querySelectorAll(".map-node.todo .mn-can").length,
       JSON.stringify({ want, opened, lit: m.lit, litAgain }));
+    // An offscreen done node (bottom of the Regina street) keeps its light-up until it is scrolled into view.
+    const far = [...el.querySelectorAll("#map-street [data-pack]")].pop().dataset.pack;
+    S.packs[far] = { lessons: 1, roleplays: [], last: null };
+    await map.renderMap(el, go); await frames();
+    const farLi = () => el.querySelector('[data-pack="' + far + '"]').closest(".map-node");
+    const offscreen = farLi().getBoundingClientRect().top > innerHeight;
+    const before = { cls: farLi().className, seen: S.mapLit.includes(far) };
+    // Edge contact: a few pixels of the node in view is not seen.
+    farLi().scrollIntoView({ block: "start" });
+    window.scrollBy(0, farLi().getBoundingClientRect().top - innerHeight + 4); await frames(8);
+    const r = farLi().getBoundingClientRect(), edge = { shown: Math.round(innerHeight - r.top), of: Math.round(r.height), cls: farLi().className, seen: S.mapLit.includes(far) };
+    farLi().scrollIntoView({ block: "center" }); await frames(8);
+    const after = { cls: farLi().className, seen: S.mapLit.includes(far) };
+    window.scrollTo(0, 0);
+    check("map: an offscreen new node stays unseen (no light-up spent) at the viewport edge, then lights up once half in view " + JSON.stringify({ far, offscreen, before, edge, after }),
+      offscreen && /lit-wait/.test(before.cls) && !before.seen && edge.shown > 0 && edge.shown < edge.of / 2 && /lit-wait/.test(edge.cls) && !edge.seen &&
+      /lit-new/.test(after.cls) && after.seen);
+    const doc = visible.find(p => p.id === "doctor"), docRp = doc.roleplays.find(r => r.taskOutcome);
+    const docLine = map.canDoLine(doc, { packs: { doctor: { lessons: 1, roleplays: [docRp.id] } } });
+    check("map: a pack with its own taskOutcome shows that can-do line, not a role-play outcome " + JSON.stringify({ docLine }),
+      docLine.en === (doc.taskOutcome.can || doc.taskOutcome).en && docLine.en !== (docRp.taskOutcome.can || docRp.taskOutcome).en);
     const fullLinks = { home: 0, packs: 0 };
     await renderHome(el, go); fullLinks.home = !!el.querySelector("#home-map"); el.querySelector("#home-map").click(); const homeTo = to;
     await renderPacks(el, go); fullLinks.packs = !!el.querySelector("#packs-map");
@@ -552,18 +604,29 @@ async function main() {
     to = ""; await map.renderMap(el, go); const simpleMap = { to, empty: !el.querySelector(".map-screen") };
     for (const [name, fn] of [["home", renderHome], ["packs", renderPacks]]) { await fn(el, go); crawl.push(name + ":" + (el.querySelector("#home-map, #packs-map, .map-screen") || /My map|Bản đồ/.test(el.textContent) ? "MAP" : "ok")); }
     config.setProfile(a, "simple_mode", undefined);
-    S.packs = JSON.parse(keep.packs); S.mapLit = keep.lit; storage.save();
+    S.packs = JSON.parse(keep.packs); S.mapLit = keep.lit; storage.save(); el.remove();
     check("map: full Home + Situations link to #/map; Simple mode has no link and the map renders nothing (redirects Home) " + JSON.stringify({ fullLinks, homeTo, simpleMap, crawl }),
       fullLinks.home && fullLinks.packs && homeTo === "#/map" && simpleMap.to === "#/home" && simpleMap.empty && crawl.join() === "home:ok,packs:ok");
 
     const sfx = await import("../js/ui/sfx.js");
     const off = { def: config.KEYS.sound_fx.def, scope: config.KEYS.sound_fx.scope, now: config.cfg("sound_fx"), plays: sfx.SOUNDS.map(k => sfx.play(k)) };
     config.setGlobal("sound_fx", true);
-    const on = Object.fromEntries(sfx.SOUNDS.map(k => [k, sfx.play(k)]));
+    const on = {}, audible = {};
+    // Polls the output (render-thread latency varies) until the level matches, up to 2 s; returns the last peak seen.
+    const level = async (meter, ok) => { const buf = new Float32Array(meter.fftSize); let pk = 0; for (let n = 0; n < 100; n++) { await new Promise(r => setTimeout(r, 20)); meter.getFloatTimeDomainData(buf); pk = Math.max(...buf.map(Math.abs)); if (ok(pk)) break; } return +pk.toFixed(4); };
+    for (const k of sfx.SOUNDS) {
+      on[k] = sfx.play(k);
+      const started = await sfx.lastCue(), ac = sfx.audioContext(), meter = sfx.output();
+      // Sample the output while the cue plays (signal present), then after it ended (silence): audible, not just scheduled.
+      const t0 = ac.currentTime, peak = await level(meter, v => v > 0.02);
+      audible[k] = { started, state: ac.state, peak, after: await level(meter, v => v === 0), rendered: ac.currentTime > t0 };
+    }
     const bad = ["wrong", "error", "fail", "incorrect"].map(k => sfx.play(k));
     const v = document.createElement("div"); v.id = "view"; v.innerHTML = '<div class="options"></div>'; document.body.appendChild(v);
     const duringListen = sfx.SOUNDS.map(k => sfx.play(k)); v.remove();
     config.setGlobal("sound_fx", undefined);
+    check("sound fx: each cue actually plays (audio context running, tone audible at the output), recorded only after it started " + JSON.stringify(audible),
+      sfx.SOUNDS.every(k => audible[k].started === true && audible[k].state === "running" && audible[k].peak > 0.02 && audible[k].after === 0 && audible[k].rendered));
     check("sound fx: global flag off by default (nothing plays); on plays exactly success/completion/attention; no wrong-answer sound; silent during listening " + JSON.stringify({ off, on, played: sfx.played }),
       off.def === false && off.scope === "global" && off.now === false && off.plays.every(x => !x) && sfx.SOUNDS.join() === "success,completion,attention" &&
       Object.values(on).every(Boolean) && bad.every(x => !x) && duringListen.every(x => !x) && sfx.played.join() === "success,completion,attention" && config.cfg("sound_fx") === false);
@@ -632,6 +695,50 @@ async function main() {
       check("audio watchdog: a stuck file is stopped and falls back to system speech; a slow but playing file is not cut off " + JSON.stringify({ stuck, stuckSpoken, slow, took: Math.round(took), spoken }),
         stuck === true && (!synth || stuckSpoken.length === 1) && slow === true && took >= 850 && !spoken.length && !audio.playing());
 
+      // Stalled buffering: unpaused but stuck at time 0 -> no progress, fallback at the first check (not one poll later).
+      Object.assign(audio.watchdog, { graceMs: 100, pollMs: 400 });
+      const zero = { paused: true };
+      Object.defineProperty(proto, "paused", { configurable: true, get: () => zero.paused });
+      Object.defineProperty(proto, "currentTime", { configurable: true, get: () => 0, set() {} });
+      proto.play = function () { zero.paused = false; return Promise.resolve(); };
+      const firstCheck = (audio.entryFor(line).seconds / 16) * 1000 + audio.watchdog.graceMs;
+      const z0 = performance.now(), stalled = await tts.speak(en, { who: "other", rate: 16, line }), zTook = performance.now() - z0;
+      const stalledSpoken = spoken.slice(); spoken.length = 0;
+      Object.defineProperty(proto, "paused", pausedD); Object.defineProperty(proto, "currentTime", timeD);
+      Object.assign(audio.watchdog, { graceMs: 100, pollMs: 100 });
+      check("audio watchdog: unpaused media stalled at time 0 counts as no progress and falls back on schedule " + JSON.stringify({ stalled, stalledSpoken, took: Math.round(zTook), firstCheck: Math.round(firstCheck) }),
+        stalled === true && (!synth || stalledSpoken.length === 1) && zTook >= firstCheck - 20 && zTook < firstCheck + 300 && !audio.playing());
+
+      // Update while an exercise is open: the line's URL is re-resolved from the new manifest at play time.
+      {
+        const realFetch = window.fetch, cur = await audio.loadManifest(), upd = JSON.parse(JSON.stringify(cur));
+        upd.packs[cc.id].lines["d-0"].v = "0000fresh0000000";
+        window.fetch = (u, o) => (/audio\/manifest\.json/.test(String(u)) ? Promise.resolve(new Response(JSON.stringify(upd), { status: 200 })) : realFetch(u, o));
+        const srcs = [];
+        proto.play = function () { srcs.push(this.src); setTimeout(() => this.onended && this.onended(), 5); return Promise.resolve(); };
+        await audio.playLine(line);
+        audio.manifestChanged(); // what an updated worker taking over (controllerchange) runs; play does not wait for it here
+        await audio.playLine(line);
+        window.fetch = realFetch;
+        await audio.manifestChanged();
+        check("audio: after a service worker update an open exercise plays the current recording (URL re-resolved from the new manifest) " + JSON.stringify(srcs.map(x => x.split("?")[1])),
+          srcs.length === 2 && srcs[0].includes("h=" + cur.packs[cc.id].lines["d-0"].v) && srcs[1].includes("h=0000fresh0000000") &&
+          audio.entryFor(line).v === cur.packs[cc.id].lines["d-0"].v);
+      }
+
+      // A failed manifest refresh (HTTP error or network error) keeps the recordings it had.
+      {
+        const realFetch = window.fetch, had = audio.entryFor(line), kept = [];
+        for (const fail of [() => Promise.resolve(new Response("", { status: 500 })), () => Promise.reject(new TypeError("offline"))]) {
+          window.fetch = (u, o) => (/audio\/manifest\.json/.test(String(u)) ? fail() : realFetch(u, o));
+          await audio.manifestChanged();
+          kept.push(audio.entryFor(line) === had && audio.hasLine(line));
+        }
+        window.fetch = realFetch;
+        check("audio: a failed manifest refresh (HTTP 500, network error) keeps the previous manifest, recordings still play " + JSON.stringify(kept),
+          !!had && kept.length === 2 && kept.every(Boolean));
+      }
+
       // Warm: a failed download leaves the pack un-warmed, so reopening it retries.
       const realFetch = window.fetch, calls = [];
       window.fetch = u => { calls.push(String(u)); return Promise.reject(new TypeError("offline")); };
@@ -660,11 +767,20 @@ async function main() {
       await wait(300);
       const mic = !!view.querySelector("#sc-mic"), early = cues.filter(c => c.k === "attention").length;
       await wait(2200);
-      const cue = cues.filter(c => c.k === "attention");
+      const cue = cues.filter(c => c.k === "attention"), turn1 = { ended, playedSrc: playedSrc.slice() };
+      // Turn 2 mounts a new mic in the same step: no second cue.
+      view.querySelector("#sc-self").click(); await wait(50);
+      view.querySelector("#sc-done").click(); await wait(100);
+      if (view.querySelector("#rp-cont")) { view.querySelector("#rp-cont").click(); await wait(100); }
+      const counter2 = (view.querySelector("#lesson-body .counter") || {}).textContent || "";
+      await wait(2600);
+      const mic2 = !!view.querySelector('.speak[data-state="idle"] #sc-mic'), cue2 = cues.filter(c => c.k === "attention").length;
+      check("sfx: the speaking cue sounds on the first speaking turn of a step only, not on later role-play turns " + JSON.stringify({ counter2, mic2, cue2 }),
+        mic2 && /2\//.test(counter2) && cue2 === 1);
       config.setGlobal("sound_fx", undefined); tts.stop(); sfx.played.push = realPush;
       view.innerHTML = ""; view.remove();
-      check("sfx: in role-play the mic cue sounds once, only after the recorded customer line has ended " + JSON.stringify({ mic, playedSrc, early, cue: cue.map(c => Math.round(c.t - ended)) }),
-        mic && playedSrc.length === 1 && /audio\/cafe-counter\/rp-regular-0\.mp3\?h=/.test(playedSrc[0]) && early === 0 && cue.length === 1 && ended > 0 && cue[0].t >= ended);
+      check("sfx: in role-play the mic cue sounds once, only after the recorded customer line has ended " + JSON.stringify({ mic, playedSrc: turn1.playedSrc, early, cue: cue.map(c => Math.round(c.t - turn1.ended)) }),
+        mic && turn1.playedSrc.length === 1 && /audio\/cafe-counter\/rp-regular-0\.mp3\?h=/.test(turn1.playedSrc[0]) && early === 0 && cue.length === 1 && turn1.ended > 0 && cue[0].t >= turn1.ended);
     } finally {
       proto.play = realPlay;
       Object.defineProperty(proto, "paused", pausedD); Object.defineProperty(proto, "currentTime", timeD);

@@ -5,9 +5,30 @@ const cache = new Map();
 let indexData = null;
 
 async function fetchJSON(url) {
+  const bypass = !controlled(); // decided when the request starts: a worker taking over mid-download never sees it
   const res = await fetch(url, { cache: "no-cache" });
   if (!res.ok) throw new Error("Could not load " + url + " (" + res.status + ")");
+  if (bypass) keepOffline(url);
   return res.json();
+}
+
+// First visit: files fetched before the service worker controls the page never pass through it, and this module keeps
+// them in memory only, so ask the worker to cache them (sw.js "keep"); reopening them offline later then works.
+const sw = () => (typeof navigator !== "undefined" && navigator.serviceWorker && typeof location !== "undefined" && location.protocol !== "file:" ? navigator.serviceWorker : null);
+export const controlled = () => !sw() || !!sw().controller;
+let keep = null;
+export function keepOffline(urls) {
+  const w = sw();
+  if (!w) return;
+  if (!keep) {
+    keep = new Set();
+    setTimeout(() => {
+      const list = [...keep].map(u => new URL(u, location.href).href);
+      keep = null;
+      w.ready.then(r => r.active && r.active.postMessage({ type: "keep", urls: list })).catch(() => {});
+    }, 0);
+  }
+  [].concat(urls).forEach(u => keep.add(u));
 }
 
 export async function loadIndex() {
