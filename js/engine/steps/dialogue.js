@@ -8,6 +8,7 @@ export default {
   render(body, ctx) {
     const { pack } = ctx;
     const lines = pack.dialogue.lines;
+    const voiceOf = l => l.speaker === "other" && pack.dialogue.character ? pack.dialogue.character : l.speaker;
     let playing = 0;
     const audioOnly = cfg("audio_only") === true; // admin-only: English hidden until the learner answers "Did you catch it?"
     body.innerHTML =
@@ -35,7 +36,7 @@ export default {
         mark(i);
         setMood(body, lines[i].speaker === "other" ? "greeting" : "listening");
         bubbles[i].scrollIntoView({ block: "nearest", behavior: "smooth" });
-        await speak(lines[i].en, { rate, who: lines[i].speaker });
+        await speak(lines[i].en, { rate, who: voiceOf(lines[i]) });
         await new Promise(r => setTimeout(r, 350));
       }
       if (token === playing) mark(-1);
@@ -46,7 +47,7 @@ export default {
       playing++;
       const l = lines[+b.dataset.i];
       mark(+b.dataset.i);
-      speak(l.en, { who: l.speaker });
+      speak(l.en, { who: voiceOf(l) });
     });
     body.querySelector("#dlg-next").onclick = () => ctx.next();
     if (audioOnly) {

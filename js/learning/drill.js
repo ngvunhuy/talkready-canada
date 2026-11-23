@@ -216,7 +216,7 @@ export async function renderDrill(root, go, type = null) {
     root.innerHTML = '<div class="screen drill">' + head(q) +
       '<div class="scene">' + avatar(q.customer, "listening", { cls: "center" }) + "</div>" +
       '<div class="bubble other static"><span class="who">' + esc(q.pack.roles.other.en) + " · " + esc(q.pack.roles.other.vi) + "</span>" +
-        '<span class="line"' + (audioOnly ? " hidden" : "") + ">" + esc(q.other.en) + "</span>" + (audioOnly ? '<span class="line hidden-en" aria-hidden="true">🔊 · · ·</span>' : "") + '<span class="vi">' + esc(q.other.vi || "") + "</span>" + listenRow(q.other.en, "other") + "</div>" +
+        '<span class="line"' + (audioOnly ? " hidden" : "") + ">" + esc(q.other.en) + "</span>" + (audioOnly ? '<span class="line hidden-en" aria-hidden="true">🔊 · · ·</span>' : "") + '<span class="vi">' + esc(q.other.vi || "") + "</span>" + listenRow(q.other.en, q.customer || "other") + "</div>" +
       (q.hint && q.hint.vi ? '<div id="dr-hint"><button class="link" id="dr-hint-btn">💡 ' + bi("Hint", "Gợi ý") + "</button></div>" : "") +
       '<div id="dr-box"></div><div id="dr-after"></div></div>';
     const hb = root.querySelector("#dr-hint-btn");
@@ -233,7 +233,7 @@ export async function renderDrill(root, go, type = null) {
       onAttempt: r => { last = r; reveal(); },
       onDone: r => { reveal(); const x = r || last || {}; answered(q, !!x.pass && !hinted, x.heard); },
     });
-    speak(q.other.en, { who: "other" });
+    speak(q.other.en, { who: q.customer || "other" });
   }
 
   function numbers(q) {

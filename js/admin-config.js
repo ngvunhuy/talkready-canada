@@ -19,6 +19,7 @@ export const KEYS = {
   sos_always_visible:         { type: "boolean", def: false, scope: "global" },
   speech_recognition_enabled: { type: "boolean", def: true, scope: "global" },
   tts_rate_default:           { type: "number", def: 1, values: [0.75, 1], scope: "global" },
+  tts_voice:                  { type: "string", def: "", scope: "global" }, // narrator voice name; "" = automatic best voice
   ui_font_size:               { type: "string", def: "standard", values: ["standard", "large"], scope: "both", simpleDef: "large" },
   ui_language:                { type: "string", def: "en", values: ["en", "vi"], scope: "global" },
   // Simple mode: a presentation filter (fewer tabs, VI-first tab labels, no landing page, Large text by default).

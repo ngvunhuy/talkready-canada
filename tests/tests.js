@@ -465,6 +465,41 @@ async function main() {
     storage.save();
   }
 
+  // ---- Voices: quality tier beats region; every character cast; Lesson 1 customer ≠ barista ----
+  {
+    const tts = await import("../js/speech/tts.js");
+    const cfgm = await import("../js/admin-config.js");
+    const chars = await (await fetch("../packs/characters.json")).json();
+    const V = (name, lang, voiceURI = name, localService = true) => ({ name, lang, voiceURI, localService });
+    const compactCA = V("Amélie", "en-CA", "com.apple.voice.compact.en-CA.Amelie"), enhUS = V("Samantha (Enhanced)", "en-US", "com.apple.voice.enhanced.en-US.Samantha");
+    const compactCA2 = V("Nicky", "en-CA", "com.apple.voice.compact.en-CA.Nicky"), premCA = V("Evan (Premium)", "en-CA", "com.apple.voice.premium.en-CA.Evan");
+    check("voices: enhanced en-US beats compact en-CA; premium en-CA beats everything; non-English dropped",
+      tts.rankVoices([compactCA, enhUS, V("Thomas", "fr-FR")])[0] === enhUS && tts.rankVoices([compactCA, enhUS, premCA]).map(v => v.name)[0] === premCA.name &&
+      tts.rankVoices([compactCA, enhUS, V("Thomas", "fr-FR")]).length === 2 && tts.voiceTier(V("Fred", "en-US", "com.apple.speech.synthesis.voice.Fred")) === 1 && tts.voiceTier(compactCA2) === 2);
+    const order = Object.keys(chars.characters).concat(Object.keys(chars.extraVoices || {}));
+    const profiles = {}; order.forEach(id => { profiles[id] = (chars.characters[id] || chars.extraVoices[id]).voice; });
+    const pool = [compactCA, enhUS, V("Ava (Premium)", "en-US", "com.apple.voice.premium.en-US.Ava"), V("Daniel (Enhanced)", "en-GB", "com.apple.voice.enhanced.en-GB.Daniel"),
+      V("Karen (Enhanced)", "en-AU", "com.apple.voice.enhanced.en-AU.Karen"), V("Tom (Enhanced)", "en-US", "com.apple.voice.enhanced.en-US.Tom")];
+    const c = tts.buildCast(pool, { order, profiles });
+    const allCast = order.every(id => c.chars[id] && c.chars[id].voice);
+    const anyOrder = order.map(id => Object.assign({}, profiles[id], { prefer: ["any"] }));
+    const neutral = tts.buildCast(pool, { order, profiles: Object.fromEntries(order.map((id, k) => [id, anyOrder[k]])) });
+    const firstFour = order.slice(0, 4).map(id => neutral.chars[id].voice.name);
+    check("casting: narrator = best voice; every character cast; distinct voices before reuse; Lesson 1 customer (ben) ≠ narrator " + JSON.stringify(firstFour),
+      c.you.voice === enhUS && allCast && new Set(firstFour).size === 4 && c.chars.ben.voice !== c.you.voice && !order.some(id => c.chars[id].voice === compactCA));
+    check("casting: a female character never gets a known male voice while a female/neutral one is free (chloe, priya)",
+      !["chloe", "priya", "nurse"].some(id => tts.voiceGender(c.chars[id].voice) === "male"));
+    check("casting: gender hint is a soft tiebreak (ben → a male voice name when one is free)", ["Daniel (Enhanced)", "Tom (Enhanced)"].includes(c.chars.ben.voice.name));
+    const one = tts.buildCast([enhUS], { order, profiles });
+    const audible = order.every(id => Math.abs(one.chars[id].pitch - 1) >= 0.08 || Math.abs(one.chars[id].rate - 1) >= 0.05);
+    check("casting: one voice → everyone shares it but differs from the narrator by pitch ≥ 0.08 or rate ≥ 0.05", one.chars.ben.voice === enhUS && audible);
+    const pick = tts.buildCast(pool, { order, profiles, narrator: "Karen (Enhanced)" });
+    check("casting: admin narrator voice override wins; characters avoid it", pick.you.voice.name === "Karen (Enhanced)" && pick.chars.ben.voice.name !== "Karen (Enhanced)");
+    const dupA = V("Daniel", "en-GB", "uri.daniel.a"), dupB = V("Daniel", "en-US", "uri.daniel.b");
+    check("casting: narrator override by voiceURI picks the right one of two same-named voices", tts.buildCast([dupA, dupB], { narrator: "uri.daniel.b" }).you.voice === dupB);
+    check("voices: tts_voice adminConfig key is global, default automatic", cfgm.KEYS.tts_voice.scope === "global" && cfgm.cfg("tts_voice") === "");
+  }
+
   const failed = results.filter(r => !r.ok);
   out.innerHTML = results.map(r => '<span class="' + (r.ok ? "pass" : "fail") + '">' + (r.ok ? "PASS " : "FAIL ") + "</span>" + r.name.replace(/</g, "&lt;") + (r.ok ? "" : "\n    " + r.detail.replace(/</g, "&lt;"))).join("\n") +
     "\n\n" + (results.length - failed.length) + "/" + results.length + " passed";
