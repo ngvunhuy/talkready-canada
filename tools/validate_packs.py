@@ -164,6 +164,22 @@ print(f"off-script: {os_turns} turns in {os_packs} packs, {variants} role-play v
 
 # Hero headers (W-B): optional; when present, a known character + scene and a bilingual hook (hookVi required).
 CAST = set(json.loads((ROOT / "characters.json").read_text())["characters"])
+# Character voice profiles (optional): pitch/rate within a natural range, a gender hint, an optional device voice name.
+CHARS = json.loads((ROOT / "characters.json").read_text())
+def voice_ok(cid, v):
+    if v is None: return
+    need(isinstance(v, dict), "characters", f"{cid}: voice must be an object")
+    if not isinstance(v, dict): return
+    need(set(v) <= {"pitch", "rate", "prefer", "voiceName"}, "characters", f"{cid}: unknown voice keys {sorted(set(v) - {'pitch', 'rate', 'prefer', 'voiceName'})}")
+    for k, lo, hi in (("pitch", 0.8, 1.4), ("rate", 0.85, 1.15)):
+        if k in v: need(isinstance(v[k], (int, float)) and lo <= v[k] <= hi, "characters", f"{cid}: voice.{k} must be {lo}-{hi}")
+    if "prefer" in v: need(isinstance(v["prefer"], list) and v["prefer"] and set(v["prefer"]) <= {"female", "male", "any"}, "characters", f"{cid}: voice.prefer must list female/male/any")
+    if "voiceName" in v: need(isinstance(v["voiceName"], str), "characters", f"{cid}: voice.voiceName must be a string")
+for cid, c in CHARS["characters"].items(): voice_ok(cid, c.get("voice"))
+for cid, c in (CHARS.get("extraVoices") or {}).items():
+    need(cid not in CAST, "characters", f"extraVoices.{cid} duplicates a character")
+    voice_ok(cid, (c or {}).get("voice"))
+print(f"characters: {len(CAST)} cast, {sum(1 for c in CHARS['characters'].values() if c.get('voice'))} with a voice, {len(CHARS.get('extraVoices') or {})} voice-only")
 SCENES = {"cafe", "clinic", "phone", "school", "store", "bus", "home"}
 heroes = 0
 for pid in idx["packs"]:
