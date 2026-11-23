@@ -203,12 +203,10 @@ export async function renderReview(root, go) {
     if (pick) {
       const opts = shuffle([w].concat(shuffle(others).slice(0, 2)));
       box.innerHTML = '<div class="options rv-options">' + opts.map((o, j) => '<button class="option rv-opt" data-j="' + j + '" lang="vi">' + esc(o.vi) + "</button>").join("") + "</div>";
+      // One pick, right or wrong, then the feedback: picture, word and its meaning together.
       box.querySelectorAll(".rv-opt").forEach(b => b.onclick = () => {
-        const ok = opts[+b.dataset.j] === w;
-        attempts.push({ pass: ok, typed: true, heard: "", matched: [], missing: [], assisted: attempts.length > 0 }); // a pick is recognition, not recall
-        if (ok) return done(null);
-        b.classList.add("wrong");
-        b.disabled = true;
+        attempts.push({ pass: opts[+b.dataset.j] === w, typed: true, heard: "", matched: [], missing: [], assisted: false });
+        done(null);
       });
       return;
     }
