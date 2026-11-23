@@ -15,7 +15,7 @@ HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 class Server:
     def __init__(self, root, port):
-        self.root, self.delay, self.log, self.lock = root, 0.0, [], threading.Lock()
+        self.root, self.delay, self.log, self.reval, self.lock = root, 0.0, [], [], threading.Lock()
         srv = self
 
         class H(http.server.SimpleHTTPRequestHandler):
@@ -35,6 +35,8 @@ class Server:
             def do_GET(self):
                 # Roots are swapped mid-run, so a file's date is not its version: always send the worker script.
                 if self.path.split("?")[0] == "/sw.js": del self.headers["If-Modified-Since"]
+                elif self.headers.get("If-Modified-Since") or self.headers.get("If-None-Match"):
+                    with srv.lock: srv.reval.append(self.path.split("?")[0])
                 if srv.delay: time.sleep(srv.delay)
                 super().do_GET()
 
@@ -45,7 +47,7 @@ class Server:
         threading.Thread(target=self.httpd.serve_forever, daemon=True).start()
 
     def reset(self):
-        with self.lock: self.log = []
+        with self.lock: self.log, self.reval = [], []
 
     def fetched(self, frag): return [p for p, _ in self.log if frag in p]
 
@@ -125,6 +127,24 @@ def main():
         offline = page.evaluate("id => fetch('packs/' + id + '.json').then(r => r.ok, () => false)", pid)
         check("a pack fetched before worker control is cached and opens offline", early and cached and offline,
               {"pack": pid, "beforeControl": early, "cached": cached, "offlineAfterReload": offline})
+        ctx.close()
+
+        # 3b. Recordings downloaded before worker control are stored from the page's fresh copy (no second request).
+        srv.reset()
+        ctx, page = fresh(b, srv)
+        aud = page.evaluate("""async () => {
+          const a = await import('./js/speech/audio.js'), m = await a.loadManifest(), id = 'cafe-06-sizes-milk';
+          const urls = [...new Set(Object.values(m.packs[id].lines).map(a.urlFor))];
+          const early = !navigator.serviceWorker.controller;
+          await a.warmPack(id);
+          return { early, urls: urls.map(u => new URL(u, location.href).pathname) };
+        }""")
+        wait_controlled(page)
+        page.wait_for_timeout(1500)
+        stored = page.evaluate("us => Promise.all(us.map(u => caches.match(u, { ignoreSearch: true }).then(r => !!r)))", aud["urls"])
+        again = [u for u in srv.reval if u in aud["urls"]] + [u for u in aud["urls"] if len(srv.fetched(u)) > 1]
+        check("recordings fetched before worker control are cached without a second request", aud["early"] and all(stored) and not again,
+              {"files": len(aud["urls"]), "beforeControl": aud["early"], "cached": sum(stored), "refetched": len(again)})
         ctx.close()
 
         # 4. Simple mode never downloads the map module (not even when #/map is typed in). Full mode keeps it offline in
