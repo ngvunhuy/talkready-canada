@@ -1002,8 +1002,9 @@ async function main() {
       hint: inferGrade({ attempts: [S({ pass: true })], hint: true }), self: inferGrade({ attempts: [S({ self: true, pass: true })] }),
       selfAfterMiss: inferGrade({ attempts: [S({}), S({ self: true, pass: true })] }), partialOnly: inferGrade({ attempts: [S({ partial: true })] }),
       typedMiss: inferGrade({ attempts: [S({ typed: true })] }),
+      assisted: inferGrade({ attempts: [S({ typed: true }), S({ pass: true, typed: true, assisted: true })] }),
     };
-    const want = { firstSpoken: G.easy, firstTyped: G.good, secondTry: G.good, thirdTry: G.again, hint: G.again, self: G.good, selfAfterMiss: G.again, partialOnly: G.again, typedMiss: G.again };
+    const want = { firstSpoken: G.easy, firstTyped: G.good, secondTry: G.good, thirdTry: G.again, hint: G.again, self: G.good, selfAfterMiss: G.again, partialOnly: G.again, typedMiss: G.again, assisted: G.again };
     const mapBad = Object.keys(want).filter(k => map[k].q !== want[k]);
     check("review inference: signal → grade mapping (first-try spoken = easy, typed/second try/self-pass = good, hint/3+ tries/self after a miss/not yet = again); a self-pass is recorded as self and never easy",
       !mapBad.length && map.self.how === "self" && map.selfAfterMiss.how === "self" && map.firstTyped.how === "typed" && map.firstSpoken.firstTry && !map.secondTry.firstTry, JSON.stringify({ mapBad, map }));
@@ -1051,15 +1052,19 @@ async function main() {
       storage.startGuest();
       state.settings.recognition = false; // forced self-check / type: no microphone needed
       for (const id of ids) srs.add("cafe-counter", id);
-      const ints = ids.map(() => []), summaries = [];
+      const ints = ids.map(() => []), summaries = [], retryQ = [];
+      let reshows = 0;
       for (let round = 0; round < rounds; round++) {
         for (const id of ids) state.srs[srs.key("cafe-counter", id)].due = today(); // the next review date has arrived
         await renderReview(view, () => {});
-        for (let n = 0; n < ids.length; n++) {
+        const shown = {};
+        for (let n = 0; n < 60 && !view.querySelector("#rv-summary"); n++) {
           scan();
           const model = view.querySelector("#rv-box").dataset.model;
           const cardId = ids.find(x => state.srs[srs.key("cafe-counter", x)] && view.querySelector(".prompt-vi").textContent === (window.__ccPack.phraseMap[x].vi));
-          const how = policy(ids.indexOf(cardId), round);
+          if (shown[cardId]) reshows++;
+          const how = shown[cardId] ? "typed" : policy(ids.indexOf(cardId), round); // a line that comes round again in the session: she gets it this time
+          shown[cardId] = (shown[cardId] || 0) + 1;
           if (how === "hint") { view.querySelector("#rv-hint").click(); typeIt(model); }
           else if (how === "typed") typeIt(model);
           else if (how === "self") { view.querySelector("#sc-done").click(); }
@@ -1074,12 +1079,13 @@ async function main() {
           seen.nextLabels.push(view.querySelector("#rv-next") ? view.querySelector("#rv-next").textContent : "");
           if (view.querySelector("#rv-pin")) seen.pins++;
           view.querySelector("#rv-next").click();
+          if (how === "retry") retryQ.push(state.srs[srs.key("cafe-counter", cardId)].last.q);
         }
         const sum = view.querySelector("#rv-summary");
         summaries.push(sum ? sum.textContent : "");
         ids.forEach((id, j) => ints[j].push(state.srs[srs.key("cafe-counter", id)].int));
       }
-      return { ints, summaries, hows: ids.map(id => state.srs[srs.key("cafe-counter", id)].last.how) };
+      return { ints, summaries, reshows, retryQ, hows: ids.map(id => state.srs[srs.key("cafe-counter", id)].last.how) };
     }
     window.__ccPack = await loadPack("cafe-counter");
     try {
@@ -1093,7 +1099,10 @@ async function main() {
         /Today you remembered 6 lines well\./.test(strong.summaries[0]) && /Hôm nay bạn nhớ tốt 6 câu\./.test(strong.summaries[0]) &&
         /\d+ câu sẽ quay lại sớm/.test(weakP.summaries[0]) && !/%/.test(strong.summaries.concat(weakP.summaries).join("")));
       check("review: no self-grading UI anywhere in the Review flow; the reveal has one primary action (Next / Tiếp); no pin in the first week " + JSON.stringify({ gradeUi: seen.gradeUi.slice(0, 3), primaries: [...new Set(seen.primaries)], label: seen.nextLabels[0], pins: seen.pins }),
-        !seen.gradeUi.length && seen.primaries.every(n => n === 1) && seen.nextLabels.every(l => /Next.*Tiếp/.test(l)) && seen.pins === 0 && seen.primaries.length === 48);
+        !seen.gradeUi.length && seen.primaries.every(n => n === 1) && seen.nextLabels.every(l => /Next.*Tiếp/.test(l)) && seen.pins === 0 && seen.primaries.length >= 48);
+      check("review: a line still due today after a miss comes round again in the same session (as before); a retry after the model line was shown counts as a miss " +
+        JSON.stringify({ strongReshows: strong.reshows, strugglingReshows: weakP.reshows, retryQ: weakP.retryQ }),
+        strong.reshows === 0 && weakP.reshows > 0 && weakP.retryQ.length > 0 && weakP.retryQ.every(q => q === G.again));
 
       // Pin: full mode after the first week only; never in Simple mode; it is not a grade.
       storage.startGuest();
