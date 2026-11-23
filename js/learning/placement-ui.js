@@ -15,6 +15,12 @@ import { loadPlacementConfig, bandPacks, recommend, applyPlacement, placement } 
 const words = s => s.split(/\s+/).map(w => w.replace(/^[^\w'$]+|[^\w'$.]+$/g, "").replace(/\.$/, "")).filter(Boolean);
 const pick = a => a[Math.floor(Math.random() * a.length)];
 
+// Tiers the check samples from that have no pack loaded (e.g. offline before the packs were saved).
+export const missingTiers = (c, packs) => [...new Set(c.items.map(s => s.tier))].filter(id => {
+  const t = c.tiers.find(x => x.id === id);
+  return !t || !t.packs.some(p => packs[p]);
+});
+
 // Builds the item list: each item samples a pack of its tier and a phrase not used yet.
 function sample(c, packs) {
   const used = new Set();
@@ -62,7 +68,23 @@ export async function renderPlacement(root, go) {
       (prev ? '<p class="tiny muted">' + bi("Doing it again only changes the suggestion. Your progress stays.", "Làm lại chỉ thay đổi gợi ý. Tiến độ của bạn vẫn giữ nguyên.") + "</p>" : "") +
       button({ en: "Start", vi: "Bắt đầu", kind: "primary", id: "pl-start" }) +
       '<button class="link" id="pl-skip">' + (firstTime ? bi("Skip, I'll choose myself", "Bỏ qua, tôi tự chọn") : bi("Not now", "Để sau")) + "</button></div>";
-    root.querySelector("#pl-start").onclick = () => { items = sample(c, packs); results = []; i = 0; show(); };
+    root.querySelector("#pl-start").onclick = () => {
+      if (missingTiers(c, packs).length) return notReady();
+      try { items = sample(c, packs); } catch (e) { console.warn("Placement sample failed", e); return notReady(); }
+      results = []; i = 0; show();
+    };
+    root.querySelector("#pl-skip").onclick = leave;
+  }
+
+  function notReady() {
+    root.innerHTML = '<div class="screen placement" id="pl-not-ready">' +
+      avatar(guideId(), "greeting", { cls: "sm", say: bi("No problem. We can do this later.", "Không sao. Mình làm sau cũng được.") }) +
+      "<h1>" + bi("This check needs the internet once", "Phần kiểm tra này cần mạng một lần") + "</h1>" +
+      '<p class="muted">' + bi("Some practice for this check is not on this phone yet. Connect to the internet, then try again. Or skip it and choose a situation yourself.",
+        "Một số bài cho phần kiểm tra này chưa có trên điện thoại. Hãy kết nối mạng rồi thử lại. Hoặc bỏ qua và tự chọn tình huống.") + "</p>" +
+      button({ en: "Try again", vi: "Thử lại", kind: "primary", id: "pl-retry" }) +
+      '<button class="link" id="pl-skip">' + (firstTime ? bi("Skip, I'll choose myself", "Bỏ qua, tôi tự chọn") : bi("Not now", "Để sau")) + "</button></div>";
+    root.querySelector("#pl-retry").onclick = () => renderPlacement(root, go);
     root.querySelector("#pl-skip").onclick = leave;
   }
 

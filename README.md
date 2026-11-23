@@ -27,7 +27,7 @@ Service workers need `https://` or `localhost`.
 | Role-play feedback | `js/engine/roleplay-feedback.js` | What went well + at most 3 practice points (no scores) |
 | Characters | `packs/characters.json`, `js/ui/characters.js` | Original inline-SVG anime characters; moods: greeting, listening, happy, sorry, rush |
 | UI | `js/ui/`, `css/app.css` | Landing, dashboard, screens and shared widgets |
-| Offline | `sw.js`, `manifest.webmanifest` | Precaches app + every pack in the index |
+| Offline | `sw.js`, `manifest.webmanifest` | Precaches the app + the packs its data files point to (first lesson, placement, SOS and repair cards); other packs are cached when first opened |
 
 Characters: a pack sets `dialogue.character`, and each role-play sets `character`, `mood` and optional per-turn `mood`. To add a persona, add an entry to `packs/characters.json` (colours, hair style, accessory).
 

@@ -52,6 +52,7 @@ export async function renderPacks(root, go) {
   await loadNumbers().catch(e => console.warn(e));
   if (isSimple()) return renderSimplePacks(root, go, packs);
   root.innerHTML = '<div class="screen"><h1>' + bi("Situations", "Tình huống") + "</h1>" +
+    button({ en: "My map", vi: "Bản đồ của tôi", icon: "🗺️", kind: "secondary", id: "packs-map" }) +
     '<div class="pack-list">' + withNumbersEntry(packs, packs.map(p => {
       const pp = packProgress(p.id);
       const lk = lockedForMe(p);
@@ -65,6 +66,7 @@ export async function renderPacks(root, go) {
     })) + "</div>" + (packs.length ? "" : emptyNote()) + "</div>";
   root.querySelectorAll(".pack-item[data-id]").forEach(b => b.onclick = () => go("#/pack/" + b.dataset.id));
   root.querySelectorAll("[data-numbers]").forEach(b => b.onclick = () => go("#/numbers"));
+  root.querySelector("#packs-map").onclick = () => go("#/map");
 }
 
 // Simple mode: compact rows (icon, English + Vietnamese title, ✓ once a lesson is finished), no counts

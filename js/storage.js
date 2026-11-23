@@ -19,6 +19,7 @@ function defaults() {
     packs: {},       // packId -> { lessons, roleplays: [ids], last }
     missions: {}, // D-07: "packId/missionId" -> day marked Done in real life
     recap: null, // D-08: { week, day } of the last weekly letter shown
+    mapLit: [], // D-05: pack ids whose map node already played its light-up (full-mode map only)
     learn: { placement: null, log: [], older: { total: 0, byType: {} }, items: {} }, // js/learning/: starting point, mistake log, drill items
     rpLevels: {},    // packId -> { level: 1|2|3, wins } (js/engine/roleplay-level.js)
   };

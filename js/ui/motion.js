@@ -4,6 +4,7 @@
 import { characterSVG, guideId, getCharacter } from "./characters.js";
 import { bi, esc } from "./dom.js";
 import { loadPack, resolve } from "../content-loader.js";
+import { play as sfx, playWhenQuiet } from "./sfx.js";
 
 const view = document.getElementById("view");
 const root = document.documentElement;
@@ -105,6 +106,7 @@ function miniGuide(mood) {
 
 function react(fb) {
   const ok = fb.classList.contains("good");
+  if (ok && !fb.closest('[data-state$="partial"]')) sfx("success"); // only a full pass; a mistake or a partial answer never makes a sound
   if (view.querySelector("#lesson-body")) {
     companionSet(ok ? "good" : "try", ok ? "happy" : "listening");
     if (ok) litKeywords(fb.closest("#lesson-body"));
@@ -167,6 +169,7 @@ async function finishMoment(finish) {
   const h = finish.querySelector("h2");
   if (h) h.after(card);
   if (pack) finishStar(finish, pack);
+  sfx("completion");
   if (reduce.matches) return;
   const box = document.createElement("div");
   box.className = "confetti";
@@ -213,14 +216,7 @@ function finishStar(finish, pack) {
 
 function ring(fg) {
   if (reduce.matches || fg.getAttribute("stroke-opacity") === "0") return;
-  const target = fg.getAttribute("stroke-dashoffset");
-  const full = fg.getAttribute("stroke-dasharray");
-  fg.style.transition = "none";
-  fg.style.strokeDashoffset = full;
-  fg.getBoundingClientRect();
-  fg.style.transition = "";
-  fg.classList.add("ring-anim");
-  requestAnimationFrame(() => requestAnimationFrame(() => { fg.style.strokeDashoffset = target; }));
+  fg.classList.add("ring-anim"); // opacity fade only: stroke-dashoffset is never animated
 }
 
 function scan() {
@@ -228,6 +224,7 @@ function scan() {
   view.querySelectorAll(".feedback.good, .feedback.try").forEach(el => once(el) && react(el));
   view.querySelectorAll(".finish").forEach(el => once(el) && finishMoment(el));
   view.querySelectorAll(".ring-fg").forEach(el => once(el) && ring(el));
+  view.querySelectorAll('#lesson-body .speak[data-state="idle"] #sc-mic, #lesson-body #sh-rec.btn').forEach(el => once(el) && playWhenQuiet("attention", el)); // gentle "your turn to speak" on a new turn, not on Try again / Record again
   pickLead();
 }
 

@@ -1,0 +1,65 @@
+// D-05 progress map — FULL MODE ONLY (Simple mode never imports, links or routes here).
+// The café as three zones by band and the life packs as a Regina street line. Each scenario is a node
+// with exactly two states: not yet / can-do done (no stars, points or percentages). Reads progress only;
+// the one write is the list of done nodes that already lit up, so the light-up plays once per node.
+import { state, save } from "../storage.js";
+import { loadAllPacks } from "../content-loader.js";
+import { packVisible, isSimple } from "../admin-config.js";
+import { packLevel } from "../levels.js";
+import { taskFor } from "../learning/real-world.js";
+import { esc, bi } from "./dom.js";
+
+const ZONES = [
+  { band: "a0a1", icon: "☕", name: { en: "The counter", vi: "Quầy thu ngân" }, sub: { en: "A0–A1 · orders and payment", vi: "A0–A1 · nhận order và tính tiền" } },
+  { band: "a1plus", icon: "🪑", name: { en: "The floor", vi: "Khu bàn khách" }, sub: { en: "A1+ · problems and coworkers", vi: "A1+ · xử lý vấn đề và đồng nghiệp" } },
+  { band: "a2", icon: "🕘", name: { en: "The full shift", vi: "Trọn một ca làm" }, sub: { en: "A2 · open to close", vi: "A2 · từ mở cửa đến đóng cửa" } },
+];
+
+export const isCafe = p => /^cafe-/.test(p.id);
+export function nodeDone(p, s = state) {
+  const r = s.packs[p.id];
+  return !!r && (r.lessons > 0 || (r.roleplays || []).length > 0);
+}
+// The pack's taskOutcome can-do line (same line as Me → "Things I can do"). Packs that keep their outcomes on
+// the role-plays use the first done role-play's (else the first role-play's); canDo when there is none at all.
+export function canDoLine(p, s = state) {
+  const done = (s.packs[p.id] || {}).roleplays || [], rps = p.roleplays || [];
+  const t = taskFor(p, rps.find(r => done.includes(r.id) && r.taskOutcome) || rps.find(r => r.taskOutcome));
+  const c = t && (t.can && t.can.en ? t.can : t);
+  return c && c.en ? c : p.canDo;
+}
+
+function node(p, lit) {
+  const done = nodeDone(p);
+  const c = done ? canDoLine(p) : null;
+  const label = p.title.en + " / " + p.title.vi + " – " + (done ? "Done / Đã xong: " + c.en + " / " + c.vi : "Not yet / Chưa");
+  return '<li class="map-node ' + (done ? "done" : "todo") + (lit ? " lit-new" : "") + '">' +
+    '<button class="mn-btn" data-pack="' + esc(p.id) + '" aria-label="' + esc(label) + '">' +
+      '<span class="mn-dot" aria-hidden="true"><span class="mn-ico">' + esc(p.icon || "•") + "</span>" + (done ? '<span class="mn-tick">✓</span>' : "") + "</span>" +
+      '<span class="mn-txt"><b>' + esc(p.title.en) + '</b><span class="vi">' + esc(p.title.vi) + "</span>" +
+        (done ? '<span class="mn-can"><span class="en">' + esc(c.en) + '</span><span class="vi">' + esc(c.vi) + "</span></span>"
+          : '<span class="mn-not">' + bi("Not yet", "Chưa") + "</span>") +
+      "</span></button></li>";
+}
+
+export async function renderMap(root, go) {
+  if (isSimple()) return go("#/home");
+  const packs = (await loadAllPacks()).filter(p => packVisible(p.id));
+  const seen = new Set(Array.isArray(state.mapLit) ? state.mapLit : []);
+  const fresh = packs.filter(p => nodeDone(p) && !seen.has(p.id)).map(p => p.id);
+  const n = p => node(p, fresh.includes(p.id));
+  const cafe = packs.filter(isCafe), life = packs.filter(p => !isCafe(p));
+  const zones = ZONES.map(z => ({ ...z, packs: cafe.filter(p => packLevel(p) === z.band) })).filter(z => z.packs.length);
+  root.innerHTML = '<div class="screen map-screen">' +
+    "<h1>" + bi("My map", "Bản đồ của tôi") + "</h1>" +
+    '<p class="muted">' + bi("Every place you can handle lights up. Tap a place to open it.", "Mỗi nơi bạn làm được sẽ sáng lên. Chạm vào một nơi để mở.") + "</p>" +
+    (cafe.length ? '<section class="map-cafe" id="map-cafe"><h3 class="section-h">☕ ' + bi("The café", "Quán cà phê") + "</h3>" +
+      zones.map(z => '<section class="map-zone" data-zone="' + z.band + '"><header class="mz-head"><span class="mz-ico" aria-hidden="true">' + z.icon + "</span>" +
+        '<span class="mz-txt"><b>' + esc(z.name.en) + '</b><span class="vi">' + esc(z.name.vi) + '</span><span class="mz-sub">' + bi(z.sub) + "</span></span></header>" +
+        '<ol class="map-path">' + z.packs.map(n).join("") + "</ol></section>").join("") + "</section>" : "") +
+    (life.length ? '<section class="map-street" id="map-street"><h3 class="section-h">🍁 ' + bi("Around Regina", "Quanh thành phố Regina") + "</h3>" +
+      '<ol class="map-path street">' + life.map(n).join("") + "</ol></section>" : "") +
+    "</div>";
+  root.querySelectorAll(".mn-btn[data-pack]").forEach(b => b.onclick = () => go("#/pack/" + b.dataset.pack));
+  if (fresh.length) { state.mapLit = Array.from(seen).concat(fresh); save(); }
+}

@@ -73,6 +73,7 @@ export async function renderHome(root, go) {
         "</div>" + weekStrip() +
       "</section>" +
       '<h3 class="section-h">' + bi("Your situations", "Các tình huống của bạn") + "</h3>" +
+      button({ en: "My map", vi: "Bản đồ của tôi", icon: "🗺️", kind: "secondary", id: "home-map" }) +
       '<div class="pack-list">' + withNumbersEntry(packs, packs.map(p => {
         const pc = packPercent(p);
         const lk = lockedForMe(p);
@@ -85,6 +86,7 @@ export async function renderHome(root, go) {
     "</div>";
   if (next) root.querySelector("#home-start").onclick = () => go("#/lesson/" + next.id);
   root.querySelector("#home-review").onclick = () => go("#/review");
+  root.querySelector("#home-map").onclick = () => go("#/map");
   root.querySelectorAll("[data-pack]").forEach(b => b.onclick = () => go("#/pack/" + b.dataset.pack));
   root.querySelectorAll("[data-numbers]").forEach(b => b.onclick = () => go("#/numbers"));
   wireComeback(root, go, { next, fresh });
