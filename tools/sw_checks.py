@@ -4,7 +4,8 @@
 
 Measures first-visit bytes, offline placement on a fresh install, offline caching of a pack fetched before the
 worker controlled the page, Simple mode never downloading the map module, and (with --base, a checkout of the
-previous version) update activation time on a slow connection, previous worker vs this one.
+previous version) update activation time on a slow connection, previous worker vs this one, and that an update
+does not carry the map module over for a learner nobody asked it for.
 """
 import argparse, functools, http.server, json, os, re, shutil, sys, tempfile, threading, time
 from playwright.sync_api import sync_playwright
@@ -174,12 +175,15 @@ def main():
                   return -1;
                 }""")
                 n = page.evaluate("async () => (await (await caches.open((await caches.keys())[0])).keys()).filter(r => r.url.includes('/packs/')).length")
-                timing[label] = {"ms": ms, "packsCached": n}
+                # No learner is active, so nothing asks for the map: the update must not carry it over (Simple mode).
+                m = page.evaluate("caches.match('js/ui/map.js').then(r => !!r)")
+                timing[label] = {"ms": ms, "packsCached": n, "mapCached": m}
                 ctx.close()
             srv.root, srv.delay = HERE, 0
             shutil.rmtree(tmp)
             check("update activation on a slow connection (%d ms/request)" % int(a.delay * 1000),
-                  0 < timing["this worker"]["ms"] < timing["previous worker"]["ms"] and timing["this worker"]["packsCached"] >= len(base_ids), timing)
+                  0 < timing["this worker"]["ms"] < timing["previous worker"]["ms"] and timing["this worker"]["packsCached"] >= len(base_ids)
+                  and not timing["this worker"]["mapCached"], timing)
         b.close()
     print("\n%d/%d passed" % (sum(results), len(results)))
     sys.exit(0 if all(results) else 1)
