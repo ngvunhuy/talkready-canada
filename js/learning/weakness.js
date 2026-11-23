@@ -83,7 +83,8 @@ export function whyDue(cardKey, card, s = state) {
       vi: "Trước đây bạn sai câu này " + it.misses + " lần, chưa sửa xong (" + t.vi.toLowerCase() + ")" };
   }
   if (card && card.later) return { en: "From a situation before your starting point, saved for later", vi: "Từ tình huống trước điểm bắt đầu của bạn, để ôn sau" };
-  if (card && !card.reps) return { en: "New phrase from your practice", vi: "Cụm từ mới từ bài luyện của bạn" };
+  if (card && !card.reps) return cardKey.includes("/w:") ? { en: "New word from your lesson", vi: "Từ mới trong bài học của bạn" }
+    : { en: "New phrase from your practice", vi: "Cụm từ mới từ bài luyện của bạn" };
   // The real gap from the last review to the due date, so a pinned card (brought back early) says 1 day, not its interval.
   const gap = !card ? 1 : card.last && card.last.d && card.due ? Math.max(1, daysBetween(card.last.d, card.due)) : card.int;
   return { en: "Due again " + gap + " day(s) after your last review", vi: "Đến lịch ôn lại sau " + gap + " ngày kể từ lần ôn trước" };

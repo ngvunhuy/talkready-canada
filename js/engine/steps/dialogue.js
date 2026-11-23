@@ -130,9 +130,9 @@ export default {
         '<div class="listen-first dx" data-phase="chunk-hear" data-ex="' + k + '">' + exHead() +
           '<p class="gist-line" lang="vi">' + esc(d.title.vi) + "</p>" + stageHTML() +
           '<p class="ls-status" id="dlg-status" aria-live="polite">' + biVi("Listen first. Then see the words.", "Nghe trước. Sau đó xem chữ.") + "</p>" +
-          button({ en: "Show the words", vi: "Xem chữ", icon: "📖", kind: "primary sticky", id: "dx-reveal", viFirst: true, attrs: "hidden" }) +
           button({ en: "Play again", vi: "Nghe lại", icon: "🔁", kind: "secondary", id: "dx-replay", viFirst: true }) +
           '<button class="link ls-slow" id="dx-slow">🐢 ' + biVi("Slower (0.75×)", "Nghe chậm (0.75×)") + "</button>" +
+          button({ en: "Show the words", vi: "Xem chữ", icon: "📖", kind: "primary sticky", id: "dx-reveal", viFirst: true, attrs: "hidden" }) +
         "</div>";
       const stage = body.querySelector("#dlg-stage"), show = body.querySelector("#dx-reveal");
       const play = async r => {
@@ -150,8 +150,8 @@ export default {
         '<div class="listen-first dx" data-phase="chunk-reveal" data-ex="' + k + '">' + exHead() +
           '<p class="muted" lang="vi">' + biVi("Tap a bold word to hear it. Tap a line to hear it again.", "Chạm vào từ in đậm để nghe. Chạm vào câu để nghe lại.") + "</p>" +
           '<div class="chat">' + exchanges[k].map(i => lineHTML(pack, char, words, lines[i], i, true)).join("") + "</div>" +
-          button({ en: "Next", vi: "Tiếp theo", kind: "primary sticky", id: "dx-next", viFirst: true, attrs: "hidden" }) +
           button({ en: "Listen again with the words", vi: "Nghe lại", icon: "🔁", kind: "secondary", id: "dx-again", viFirst: true, attrs: "hidden" }) +
+          button({ en: "Next", vi: "Tiếp theo", kind: "primary sticky", id: "dx-next", viFirst: true, attrs: "hidden" }) +
         "</div>";
       wireWords(body.querySelector(".chat"), pack);
       const bubbles = [...body.querySelectorAll(".wline")];
