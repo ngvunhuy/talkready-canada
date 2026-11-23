@@ -174,26 +174,14 @@
    "section": "shift",
    "en": "Sure, I can work your Tuesday shift.",
    "vi": "Được, tôi làm ca thứ Ba cho bạn.",
-   "keywords": [
-    "tuesday",
-    "shift"
-   ]
+   "keywords": [["sure", "yes", "can work"], "tuesday"]
   },
   {
    "id": "k12",
    "section": "shift",
    "en": "It's from nine to five.",
    "vi": "Ca đó từ chín giờ sáng đến năm giờ chiều.",
-   "keywords": [
-    [
-     "nine",
-     "9"
-    ],
-    [
-     "five",
-     "5"
-    ]
-   ]
+   "keywords": [["nine to five", "9 to 5", "9 00 to 5 00", "9 am to 5 pm", "nine am to five pm"]]
   },
   {
    "id": "k13",
@@ -220,10 +208,7 @@
    "section": "shift",
    "en": "Not yet. I'll ask Alex today.",
    "vi": "Chưa. Hôm nay tôi sẽ hỏi anh Alex.",
-   "keywords": [
-    "ask",
-    "today"
-   ]
+   "keywords": ["not yet", "ask"]
   },
   {
    "id": "k16",
@@ -322,10 +307,7 @@
    "section": "safety",
    "en": "I don't understand. Please show me.",
    "vi": "Tôi không hiểu. Làm ơn chỉ cho tôi.",
-   "keywords": [
-    "understand",
-    "show"
-   ]
+   "keywords": [["don't understand", "do not understand"], "show"]
   },
   {
    "id": "k25",
