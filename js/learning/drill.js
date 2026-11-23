@@ -44,7 +44,9 @@ export function buildQuestion(it, pack, rnd = Math.random) {
       label: { en: "different customer", vi: "khách khác" } };
   }
   const kind = DRILL_KINDS.includes(it.kind) ? it.kind : "say";
-  const near = kind === "listenPick" ? vary(p, pack, rnd) : null;
+  // An item with fixed options (authored meaning, discrimination) is re-asked with exactly those: no near-miss, no near-miss label.
+  const fixed = kind === "listenPick" && !!(lpItemOf({ it, pack, phrase: p }) || {}).options;
+  const near = kind === "listenPick" && !fixed ? vary(p, pack, rnd) : null;
   return { it, pack, kind, phrase: p, near: near && near.en !== p.en ? near : null, label: near ? near.label : null };
 }
 const DRILL_KINDS = ["listenPick", "wordOrder", "say"]; // say-it and shadow mistakes (pronunciation, typed vocabulary) are re-asked as "say"
