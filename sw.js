@@ -36,7 +36,7 @@ self.addEventListener("install", event => {
     walk(idx.hook);
     for (const u of APP) if (u.startsWith("packs/") && u !== "packs/index.json") walk(await (await cache.match(u)).json());
     await cache.addAll([...want].map(id => new Request("packs/" + id + ".json", { cache: mode })));
-    // Carry over packs (and the full-mode map module) cached by the previous version (fresh copy if online), so an update keeps them offline.
+    // Carry over packs cached by the previous version (fresh copy if online), so an update keeps them offline.
     // Revalidated in parallel (unchanged packs cost a 304), so an update does not wait for one round trip per pack.
     // Audio files are carried over as they are (their URL carries a content hash), but only those the current manifest still lists.
     const audioNow = await currentAudio(cache), carry = [];
@@ -44,7 +44,7 @@ self.addEventListener("install", event => {
     await inParallel(carry, 8, async ([oc, req]) => {
       const u = new URL(req.url);
       if (isAudioUrl(u)) { if (audioNow.has(req.url) && !(await cache.match(req))) await cache.put(req.url, await oc.match(req)); return; }
-      if (!(u.pathname.includes("/packs/") || u.pathname.endsWith("/js/ui/map.js")) || await cache.match(req)) return;
+      if (!u.pathname.includes("/packs/") || await cache.match(req)) return;
       let res = null;
       try { res = await fetch(req.url, { cache: "no-cache" }); } catch (e) { /* offline: keep the old copy */ }
       await cache.put(req.url, res && res.ok ? res : await oc.match(req));
@@ -93,8 +93,8 @@ self.addEventListener("activate", event => {
 });
 
 // The page asks to keep same-origin files offline: packs and audio it fetched before this worker controlled it
-// (those requests never passed through here), and the full-mode map module. Revalidated (a 304 when unchanged), so an
-// older copy left in the HTTP cache by the previous version is never stored.
+// (those requests never passed through here), and the full-mode map module (asked again after an update). Revalidated
+// (a 304 when unchanged), so an older copy left in the HTTP cache by the previous version is never stored.
 self.addEventListener("message", event => {
   const d = event.data;
   if (!d || d.type !== "keep" || !Array.isArray(d.urls)) return;
@@ -161,7 +161,9 @@ self.addEventListener("fetch", event => {
     const hit = await cache.match(req, { ignoreSearch: true });
     if (hit) return hit;
     try {
-      const res = await fetch(req);
+      // The map module is not precached (Simple mode never downloads it) nor carried over on update: revalidate it, so a
+      // full-mode page never caches an older copy left in the HTTP cache by the previous version.
+      const res = await (url.pathname.endsWith("/js/ui/map.js") ? fetch(url.href, { cache: "no-cache" }) : fetch(req));
       if (res.ok) cache.put(req, res.clone());
       return res;
     } catch (e) {
