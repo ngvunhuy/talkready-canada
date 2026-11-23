@@ -1,0 +1,816 @@
+{
+ "schemaVersion": 1,
+ "id": "life-phone-calls",
+ "version": 1,
+ "status": "complete",
+ "level": "a1plus",
+ "icon": "📞",
+ "title": {
+  "en": "Phone calls",
+  "vi": "Gọi điện thoại"
+ },
+ "canDo": {
+  "en": "I can answer the phone, spell my name, say my number, book or change an appointment, leave a voicemail and ask the caller to repeat.",
+  "vi": "Tôi có thể nghe máy, đánh vần tên, đọc số điện thoại, đặt hoặc đổi lịch hẹn, để lại tin nhắn thoại và nhờ người gọi nhắc lại."
+ },
+ "taskOutcome": {
+  "en": "You made real phone calls: you booked an appointment and left a voicemail.",
+  "vi": "Bạn đã gọi điện thật sự: bạn đặt được lịch hẹn và để lại tin nhắn thoại.",
+  "can": {
+   "en": "Make a phone call to book an appointment or leave a message",
+   "vi": "Gọi điện để đặt lịch hẹn hoặc để lại lời nhắn"
+  }
+ },
+ "hero": {
+  "character": "receptionist",
+  "scene": "phone",
+  "phrase": "p1",
+  "hookEn": "On the phone there are no faces and no hands — only your voice. Let's make calls easy.",
+  "hookVi": "Khi gọi điện, không thấy mặt, không thấy cử chỉ — chỉ có giọng nói. Mình cùng làm cho việc gọi điện dễ hơn nhé."
+ },
+ "finishWell": {
+  "roleplay": {
+   "en": "You booked an appointment by phone",
+   "vi": "Bạn đã đặt lịch hẹn qua điện thoại"
+  },
+  "dialogue": {
+   "en": "You understood a real phone call",
+   "vi": "Bạn đã nghe hiểu một cuộc gọi thật"
+  }
+ },
+ "roles": {
+  "you": {
+   "en": "Caller",
+   "vi": "Người gọi"
+  },
+  "other": {
+   "en": "Person on the phone",
+   "vi": "Người ở đầu dây"
+  }
+ },
+ "sections": [
+  {
+   "id": "start",
+   "en": "Answering and starting a call",
+   "vi": "Nghe máy và bắt đầu cuộc gọi"
+  },
+  {
+   "id": "spell",
+   "en": "Names, numbers and dates",
+   "vi": "Tên, số và ngày tháng"
+  },
+  {
+   "id": "book",
+   "en": "Booking and changing",
+   "vi": "Đặt và đổi lịch hẹn"
+  },
+  {
+   "id": "voicemail",
+   "en": "Voicemail",
+   "vi": "Tin nhắn thoại"
+  },
+  {
+   "id": "menu",
+   "en": "Phone menus and waiting",
+   "vi": "Tổng đài tự động và chờ máy"
+  },
+  {
+   "id": "repair",
+   "en": "Bad line? Ask again",
+   "vi": "Đường dây kém? Hỏi lại"
+  }
+ ],
+ "phrases": [
+  {
+   "id": "p1",
+   "section": "start",
+   "en": "Hello, this is Hoa speaking.",
+   "vi": "Xin chào, Hoa nghe đây ạ.",
+   "keywords": [
+    "hello",
+    "speaking"
+   ]
+  },
+  {
+   "id": "p2",
+   "section": "start",
+   "en": "Hi, this is Hoa calling.",
+   "vi": "Chào anh/chị, tôi là Hoa, tôi gọi đến ạ.",
+   "keywords": [
+    "hi",
+    "calling"
+   ]
+  },
+  {
+   "id": "p3",
+   "section": "start",
+   "en": "Sorry, who is calling, please?",
+   "vi": "Xin lỗi, ai đang gọi vậy ạ?",
+   "keywords": [
+    "who",
+    "calling"
+   ]
+  },
+  {
+   "id": "p4",
+   "section": "start",
+   "en": "I'm calling about my appointment.",
+   "vi": "Tôi gọi về lịch hẹn của tôi.",
+   "keywords": [
+    "calling",
+    "appointment"
+   ]
+  },
+  {
+   "id": "p5",
+   "section": "spell",
+   "en": "My name is Hoa. H-O-A.",
+   "vi": "Tôi tên là Hoa. H-O-A.",
+   "keywords": [
+    "name"
+   ]
+  },
+  {
+   "id": "p6",
+   "section": "spell",
+   "en": "My last name is Nguyen. N-G-U-Y-E-N.",
+   "vi": "Họ của tôi là Nguyễn. N-G-U-Y-E-N.",
+   "keywords": [
+    "last",
+    "name"
+   ]
+  },
+  {
+   "id": "p7",
+   "section": "spell",
+   "en": "My phone number is 306-555-0142.",
+   "vi": "Số điện thoại của tôi là 306-555-0142.",
+   "keywords": [
+    "phone",
+    "number"
+   ]
+  },
+  {
+   "id": "p8",
+   "section": "spell",
+   "en": "My date of birth is March 4, 1988.",
+   "vi": "Ngày sinh của tôi là ngày 4 tháng 3 năm 1988.",
+   "keywords": [
+    [
+     "birth",
+     "birthday"
+    ],
+    "march"
+   ]
+  },
+  {
+   "id": "p9",
+   "section": "spell",
+   "en": "Could you spell that, please?",
+   "vi": "Anh/chị đánh vần giúp tôi được không?",
+   "keywords": [
+    "spell"
+   ]
+  },
+  {
+   "id": "p10",
+   "section": "book",
+   "en": "I'd like to book an appointment, please.",
+   "vi": "Tôi muốn đặt lịch hẹn ạ.",
+   "keywords": [
+    "book",
+    "appointment"
+   ]
+  },
+  {
+   "id": "p11",
+   "section": "book",
+   "en": "I need to change my appointment.",
+   "vi": "Tôi cần đổi lịch hẹn.",
+   "keywords": [
+    "change",
+    "appointment"
+   ]
+  },
+  {
+   "id": "p12",
+   "section": "book",
+   "en": "Do you have anything on Tuesday morning?",
+   "vi": "Sáng thứ Ba còn chỗ trống không ạ?",
+   "keywords": [
+    "tuesday",
+    "morning"
+   ]
+  },
+  {
+   "id": "p13",
+   "section": "book",
+   "en": "Sorry, let me check — do you mean Wednesday at 9:15?",
+   "vi": "Xin lỗi, để tôi kiểm tra lại — ý chị là thứ Tư lúc 9 giờ 15 phải không?",
+   "keywords": [
+    [
+     "mean",
+     "check"
+    ],
+    "wednesday"
+   ]
+  },
+  {
+   "id": "p14",
+   "section": "book",
+   "en": "So, Wednesday at 9:15. Is that right?",
+   "vi": "Vậy là thứ Tư lúc 9 giờ 15. Đúng không ạ?",
+   "keywords": [
+    "wednesday",
+    [
+     "is that right",
+     "that right",
+     "is that correct"
+    ]
+   ]
+  },
+  {
+   "id": "p15",
+   "section": "book",
+   "en": "Can I book a haircut for Saturday?",
+   "vi": "Tôi đặt lịch cắt tóc vào thứ Bảy được không?",
+   "keywords": [
+    "haircut",
+    "saturday"
+   ]
+  },
+  {
+   "id": "p16",
+   "section": "book",
+   "en": "Thank you. Goodbye.",
+   "vi": "Cảm ơn. Tạm biệt.",
+   "keywords": [
+    "thank",
+    [
+     "goodbye",
+     "bye"
+    ]
+   ]
+  },
+  {
+   "id": "p17",
+   "section": "voicemail",
+   "en": "Hi, this is Hoa, Như Ý's mom.",
+   "vi": "Chào cô, tôi là Hoa, mẹ của Như Ý.",
+   "keywords": [
+    [
+     "mom",
+     "mother"
+    ]
+   ]
+  },
+  {
+   "id": "p18",
+   "section": "voicemail",
+   "en": "I got your message about the meeting.",
+   "vi": "Tôi đã nhận được tin nhắn của cô về buổi họp.",
+   "keywords": [
+    "message",
+    "meeting"
+   ]
+  },
+  {
+   "id": "p19",
+   "section": "voicemail",
+   "en": "Please call me back at 306-555-0142.",
+   "vi": "Xin gọi lại cho tôi theo số 306-555-0142.",
+   "keywords": [
+    "call",
+    "back"
+   ]
+  },
+  {
+   "id": "p20",
+   "section": "voicemail",
+   "en": "I'm returning your call.",
+   "vi": "Tôi gọi lại cho anh/chị ạ.",
+   "keywords": [
+    "returning",
+    "call"
+   ]
+  },
+  {
+   "id": "p21",
+   "section": "voicemail",
+   "en": "Thank you for calling me back.",
+   "vi": "Cảm ơn cô đã gọi lại cho tôi.",
+   "keywords": [
+    "thank",
+    "calling",
+    "back"
+   ]
+  },
+  {
+   "id": "p22",
+   "section": "voicemail",
+   "en": "The meeting is on Thursday at 3:30.",
+   "vi": "Buổi họp vào thứ Năm lúc 3 giờ 30.",
+   "keywords": [
+    "meeting",
+    "thursday"
+   ]
+  },
+  {
+   "id": "p23",
+   "section": "voicemail",
+   "en": "What time is the meeting?",
+   "vi": "Buổi họp lúc mấy giờ ạ?",
+   "keywords": [
+    "time",
+    "meeting"
+   ]
+  },
+  {
+   "id": "p24",
+   "section": "voicemail",
+   "en": "So, Thursday at 3:30 in Room 12. Is that right?",
+   "vi": "Vậy là thứ Năm lúc 3 giờ 30 ở phòng 12. Đúng không ạ?",
+   "keywords": [
+    "thursday",
+    [
+     "is that right",
+     "that right",
+     "is that correct"
+    ]
+   ]
+  },
+  {
+   "id": "p25",
+   "section": "menu",
+   "en": "Can I speak to a person, please?",
+   "vi": "Cho tôi nói chuyện với nhân viên được không ạ?",
+   "keywords": [
+    "speak",
+    "person"
+   ]
+  },
+  {
+   "id": "p26",
+   "section": "menu",
+   "en": "Representative.",
+   "vi": "Gặp nhân viên. (nói với tổng đài tự động)",
+   "keywords": [
+    "representative"
+   ]
+  },
+  {
+   "id": "p33",
+   "section": "menu",
+   "en": "Press 1 for appointments.",
+   "vi": "Bấm số 1 để đặt lịch hẹn. (câu tổng đài tự động hay nói)",
+   "keywords": [
+    "press",
+    "appointments"
+   ]
+  },
+  {
+   "id": "p27",
+   "section": "menu",
+   "en": "Sorry, which number do I press?",
+   "vi": "Xin lỗi, tôi phải bấm số mấy?",
+   "keywords": [
+    "number",
+    "press"
+   ]
+  },
+  {
+   "id": "p28",
+   "section": "menu",
+   "en": "Okay, I can wait. Thank you.",
+   "vi": "Vâng, tôi chờ được. Cảm ơn.",
+   "keywords": [
+    "wait"
+   ]
+  },
+  {
+   "id": "p29",
+   "section": "repair",
+   "en": "Sorry, the line is bad. Could you repeat that?",
+   "vi": "Xin lỗi, đường dây không rõ. Anh/chị nhắc lại được không?",
+   "keywords": [
+    "line",
+    "repeat"
+   ]
+  },
+  {
+   "id": "p30",
+   "section": "repair",
+   "en": "Could you speak a little slower, please?",
+   "vi": "Anh/chị nói chậm hơn một chút được không?",
+   "keywords": [
+    "speak",
+    "slower"
+   ]
+  },
+  {
+   "id": "p31",
+   "section": "repair",
+   "en": "Sorry, I can't hear you very well.",
+   "vi": "Xin lỗi, tôi nghe không rõ lắm.",
+   "keywords": [
+    "hear",
+    "well"
+   ]
+  },
+  {
+   "id": "p32",
+   "section": "repair",
+   "en": "Can you send me a text to confirm, please?",
+   "vi": "Anh/chị nhắn tin xác nhận cho tôi được không?",
+   "keywords": [
+    "text",
+    "confirm"
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "en": "Say a phone number in three groups, with a short pause: 306 – 555 – 0142.",
+   "vi": "Đọc số điện thoại theo ba nhóm, ngừng một chút giữa các nhóm: 306 – 555 – 0142."
+  },
+  {
+   "en": "The numbers in this lesson (555-01…) are practice numbers, not real ones. Use your own number in real life.",
+   "vi": "Các số trong bài này (555-01…) là số để luyện tập, không phải số thật. Ngoài đời, hãy dùng số của bạn."
+  },
+  {
+   "en": "Spell names letter by letter. If a letter is hard to hear, say a word: “N as in Nancy”.",
+   "vi": "Đánh vần tên từng chữ cái. Nếu chữ khó nghe, hãy nói kèm một từ: “N as in Nancy” (N như trong Nancy)."
+  },
+  {
+   "en": "On the phone people cannot see your face. It is normal to ask them to repeat, slow down or spell. They do it all the time.",
+   "vi": "Khi gọi điện, người kia không thấy mặt bạn. Nhờ họ nhắc lại, nói chậm hoặc đánh vần là chuyện bình thường. Ai cũng làm vậy."
+  },
+  {
+   "en": "Automatic phone menus are different for each place. Listen for the word you need, or ask: “Can I speak to a person, please?”",
+   "vi": "Mỗi nơi có tổng đài tự động khác nhau. Hãy nghe từ bạn cần, hoặc hỏi: “Can I speak to a person, please?”"
+  },
+  {
+   "en": "Missed a call? Listen to your voicemail before you call back, and write down the name and the time.",
+   "vi": "Lỡ cuộc gọi? Hãy nghe tin nhắn thoại trước khi gọi lại, và ghi tên người gọi cùng giờ hẹn."
+  }
+ ],
+ "dialogue": {
+  "title": {
+   "en": "The clinic calls you",
+   "vi": "Phòng khám gọi cho bạn"
+  },
+  "character": "receptionist",
+  "lines": [
+   {
+    "speaker": "you",
+    "phrase": "p1"
+   },
+   {
+    "speaker": "other",
+    "en": "Hi Hoa, this is Linda from the clinic. I need to change your appointment on Tuesday.",
+    "vi": "Chào chị Hoa, tôi là Linda ở phòng khám. Tôi cần đổi lịch hẹn thứ Ba của chị."
+   },
+   {
+    "speaker": "you",
+    "phrase": "p29"
+   },
+   {
+    "speaker": "other",
+    "en": "Sorry! Your appointment on Tuesday. The doctor is away that day.",
+    "vi": "Xin lỗi! Lịch hẹn thứ Ba của chị. Hôm đó bác sĩ vắng mặt."
+   },
+   {
+    "speaker": "you",
+    "en": "Okay. Do you have anything on Thursday?",
+    "vi": "Vâng. Thứ Năm còn chỗ không ạ?"
+   },
+   {
+    "speaker": "other",
+    "en": "Yes, Thursday at two o'clock.",
+    "vi": "Có, thứ Năm lúc hai giờ."
+   },
+   {
+    "speaker": "you",
+    "en": "So, Thursday at two. Is that right?",
+    "vi": "Vậy là thứ Năm lúc hai giờ. Đúng không ạ?"
+   },
+   {
+    "speaker": "other",
+    "en": "Yes, that's right. Can you spell your last name for me?",
+    "vi": "Đúng rồi. Chị đánh vần họ của chị giúp tôi nhé?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "p6"
+   },
+   {
+    "speaker": "other",
+    "en": "Thank you, Hoa. See you on Thursday!",
+    "vi": "Cảm ơn chị Hoa. Hẹn gặp chị thứ Năm!"
+   },
+   {
+    "speaker": "you",
+    "phrase": "p16"
+   }
+  ]
+ },
+ "chunks": [
+  "p1",
+  "p10",
+  "p9",
+  "p29",
+  "p19"
+ ],
+ "roleplays": [
+  {
+   "id": "book-clinic",
+   "icon": "🩺",
+   "character": "receptionist",
+   "mood": "listening",
+   "title": {
+    "en": "Booking a clinic appointment by phone",
+    "vi": "Gọi điện đặt lịch ở phòng khám"
+   },
+   "goal": {
+    "en": "Book an appointment, spell your name, fix a bad line, and confirm the day.",
+    "vi": "Đặt lịch hẹn, đánh vần tên, xử lý khi đường dây kém và xác nhận lại ngày hẹn."
+   },
+   "taskOutcome": {
+    "en": "You booked a clinic appointment by phone, asked again on a bad line, and confirmed the new day.",
+    "vi": "Bạn đã gọi điện đặt lịch ở phòng khám, hỏi lại khi đường dây kém và xác nhận ngày hẹn mới.",
+    "can": {
+     "en": "Book an appointment by phone",
+     "vi": "Đặt lịch hẹn qua điện thoại"
+    }
+   },
+   "turns": [
+    {
+     "other": {
+      "en": "Good morning, family clinic. How can I help you?",
+      "vi": "Chào buổi sáng, phòng khám gia đình xin nghe. Tôi giúp gì được ạ?"
+     },
+     "you": [
+      "p10"
+     ],
+     "hint": {
+      "vi": "Nói bạn muốn đặt lịch hẹn"
+     },
+     "mood": "greeting"
+    },
+    {
+     "other": {
+      "en": "Sure. Can I have your name, please?",
+      "vi": "Được ạ. Cho tôi xin tên của chị?"
+     },
+     "you": [
+      "p5"
+     ],
+     "hint": {
+      "vi": "Nói tên và đánh vần: H-O-A"
+     }
+    },
+    {
+     "other": {
+      "en": "Thank you. And your last name? Can you spell it?",
+      "vi": "Cảm ơn. Còn họ của chị? Chị đánh vần giúp nhé?"
+     },
+     "you": [
+      "p6"
+     ],
+     "hint": {
+      "vi": "Nói họ và đánh vần từng chữ: N-G-U-Y-E-N"
+     }
+    },
+    {
+     "other": {
+      "en": "(The line is bad.) …and your date of… …please?",
+      "vi": "(Đường dây kém, bạn nghe không rõ.) …và ngày… …ạ?"
+     },
+     "you": [
+      "p29"
+     ],
+     "hint": {
+      "vi": "Bạn không nghe rõ: nói đường dây kém, nhờ nhắc lại"
+     }
+    },
+    {
+     "other": {
+      "en": "Of course. What is your date of birth?",
+      "vi": "Dạ được. Ngày sinh của chị là ngày nào?"
+     },
+     "you": [
+      "p8"
+     ],
+     "hint": {
+      "vi": "Nói ngày sinh: tháng trước, ngày sau, rồi năm"
+     }
+    },
+    {
+     "other": {
+      "en": "Thanks. What day is good for you?",
+      "vi": "Cảm ơn. Ngày nào tiện cho chị?"
+     },
+     "you": [
+      "p12"
+     ],
+     "hint": {
+      "vi": "Hỏi sáng thứ Ba còn chỗ không"
+     }
+    },
+    {
+     "other": {
+      "en": "Oh, Tuesday is full. I can do Wednesday at nine fifteen — the only spot this week. Does that work?",
+      "vi": "Ồ, thứ Ba kín rồi. Tôi xếp được thứ Tư lúc chín giờ mười lăm — chỗ duy nhất tuần này. Được không chị?"
+     },
+     "you": [
+      "p13"
+     ],
+     "hint": {
+      "vi": "Cô ấy đổi ngày và nói nhanh: kiểm tra lại — “Sorry, let me check — do you mean…?”"
+     },
+     "reply": {
+      "en": "Yes, Wednesday at nine fifteen in the morning.",
+      "vi": "Vâng, thứ Tư lúc chín giờ mười lăm sáng."
+     },
+     "offScript": {
+      "kind": "changeMind",
+      "confirm": [
+       [
+        "wednesday"
+       ]
+      ]
+     }
+    },
+    {
+     "other": {
+      "en": "Okay. What is the best phone number for you?",
+      "vi": "Được. Số điện thoại nào tiện nhất để liên lạc với chị?"
+     },
+     "you": [
+      "p7"
+     ],
+     "hint": {
+      "vi": "Đọc số điện thoại theo ba nhóm: 306 – 555 – 0142"
+     }
+    },
+    {
+     "other": {
+      "en": "Great. You're booked. Please come ten minutes early.",
+      "vi": "Tốt. Chị đã có lịch hẹn. Chị nhớ đến sớm mười phút nhé."
+     },
+     "you": [
+      "p14"
+     ],
+     "hint": {
+      "vi": "Xác nhận lại: “So, Wednesday at 9:15. Is that right?”"
+     }
+    },
+    {
+     "other": {
+      "en": "Yes, that's right. See you on Wednesday!",
+      "vi": "Đúng rồi. Hẹn gặp chị thứ Tư!"
+     },
+     "you": [
+      "p16"
+     ],
+     "hint": {
+      "vi": "Cảm ơn và chào tạm biệt"
+     },
+     "mood": "happy"
+    }
+   ]
+  },
+  {
+   "id": "voicemail",
+   "icon": "📩",
+   "character": "secretary",
+   "mood": "listening",
+   "title": {
+    "en": "A voicemail from the school",
+    "vi": "Tin nhắn thoại từ trường"
+   },
+   "goal": {
+    "en": "Understand the school's voicemail, leave a message, and confirm the meeting time.",
+    "vi": "Nghe hiểu tin nhắn thoại của trường, để lại lời nhắn và xác nhận giờ họp."
+   },
+   "taskOutcome": {
+    "en": "You understood a voicemail from the school, left a clear message, and confirmed the meeting.",
+    "vi": "Bạn đã nghe hiểu tin nhắn thoại của trường, để lại lời nhắn rõ ràng và xác nhận buổi họp.",
+    "can": {
+     "en": "Understand and leave a voicemail",
+     "vi": "Nghe hiểu và để lại tin nhắn thoại"
+    }
+   },
+   "turns": [
+    {
+     "other": {
+      "en": "(Voicemail) Hi, this message is for Hoa. This is Mrs. Kowalski from the school office. There is a parent meeting on Thursday at 3:30. Please call me back. Thank you!",
+      "vi": "(Tin nhắn thoại) Chào chị, tin nhắn này dành cho chị Hoa. Tôi là cô Kowalski ở văn phòng trường. Có buổi họp phụ huynh vào thứ Năm lúc 3 giờ 30. Chị gọi lại cho tôi nhé. Cảm ơn chị!"
+     },
+     "you": [
+      "p22"
+     ],
+     "hint": {
+      "vi": "Nói lại thông tin chính bạn nghe được: buổi họp vào thứ Năm lúc 3 giờ 30"
+     }
+    },
+    {
+     "other": {
+      "en": "(You call back.) Hi, you've reached Mrs. Kowalski at the school office. Please leave a message after the tone. (Beep)",
+      "vi": "(Bạn gọi lại.) Xin chào, đây là máy của cô Kowalski ở văn phòng trường. Vui lòng để lại lời nhắn sau tiếng bíp. (Bíp)"
+     },
+     "you": [
+      "p17",
+      "p18",
+      "p19"
+     ],
+     "hint": {
+      "vi": "Để lại lời nhắn: bạn là ai, bạn nhận được tin nhắn về buổi họp, xin gọi lại số của bạn"
+     }
+    },
+    {
+     "other": {
+      "en": "(Later, your phone rings.) Hi, is this Hoa? This is Mrs. Kowalski from the school. I'm calling you back.",
+      "vi": "(Lát sau, điện thoại reo.) Chào chị, có phải chị Hoa không? Tôi là cô Kowalski ở trường. Tôi gọi lại cho chị."
+     },
+     "you": [
+      "p21"
+     ],
+     "hint": {
+      "vi": "Cảm ơn cô ấy đã gọi lại"
+     }
+    },
+    {
+     "other": {
+      "en": "No problem. Can you come to the parent meeting?",
+      "vi": "Không có gì. Chị đến dự buổi họp phụ huynh được không?"
+     },
+     "you": [
+      "p23"
+     ],
+     "hint": {
+      "vi": "Hỏi buổi họp lúc mấy giờ"
+     }
+    },
+    {
+     "other": {
+      "en": "Three-thirty-Thursday-Room-twelve-and-bring-the-signed-form-okay?",
+      "vi": "(Cô ấy nói rất nhanh) Ba giờ rưỡi thứ Năm phòng mười hai và mang tờ đơn đã ký nhé?"
+     },
+     "you": [
+      "p29"
+     ],
+     "hint": {
+      "vi": "Cô ấy nói quá nhanh: nói đường dây kém, nhờ nhắc lại"
+     }
+    },
+    {
+     "other": {
+      "en": "Sorry! Thursday at 3:30, in Room 12. Please bring the signed form.",
+      "vi": "Xin lỗi chị! Thứ Năm lúc 3 giờ 30, ở phòng 12. Chị nhớ mang tờ đơn đã ký nhé."
+     },
+     "you": [
+      "p24"
+     ],
+     "hint": {
+      "vi": "Xác nhận lại: “So, Thursday at 3:30 in Room 12. Is that right?”"
+     }
+    },
+    {
+     "other": {
+      "en": "Yes, that's right. See you on Thursday!",
+      "vi": "Đúng rồi. Hẹn gặp chị thứ Năm!"
+     },
+     "you": [
+      "p16"
+     ],
+     "hint": {
+      "vi": "Cảm ơn và chào tạm biệt"
+     },
+     "mood": "happy"
+    }
+   ]
+  }
+ ],
+ "missions": [
+  {
+   "id": "spell-number",
+   "en": "This week, practise with a friend or family member: spell your name and say your phone number in three groups. Tap Done when you did it.",
+   "vi": "Tuần này, hãy luyện với bạn bè hoặc người nhà: đánh vần tên và đọc số điện thoại theo ba nhóm. Làm xong thì chạm Xong."
+  }
+ ],
+ "sos": {
+  "title": {
+   "en": "Phone survival lines",
+   "vi": "Câu cứu nguy khi gọi điện"
+  },
+  "phrases": [
+   "p29",
+   "p30",
+   "p9",
+   "p25",
+   "p28",
+   "p19"
+  ]
+ }
+}

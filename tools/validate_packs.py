@@ -125,7 +125,7 @@ patterns = [x["keywords"] for s in rc.get("strategies", []) for x in s.get("phra
 need(len(patterns) >= 2, "repair-card", "needs at least two repair + confirm patterns with keywords")
 def a1plus(pid):
     m = re.match(r"cafe-(\d+)", pid)
-    return pid in ("cafe-13a-first-week", "cafe-job-interview", "supermarket", "transit", "doctor", "life-pharmacy") or bool(m and 15 <= int(m.group(1)) <= 40 and not pid.startswith("cafe-13a"))
+    return pid in ("cafe-13a-first-week", "cafe-job-interview", "supermarket", "transit", "doctor", "life-pharmacy", "life-phone-calls") or bool(m and 15 <= int(m.group(1)) <= 40 and not pid.startswith("cafe-13a"))
 os_turns = os_packs = variants = 0
 for pid in idx["packs"]:
     f = ROOT / f"{pid}.json"
