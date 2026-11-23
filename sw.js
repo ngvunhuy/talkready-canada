@@ -1,4 +1,5 @@
-// Offline-first service worker: precaches the app shell and every content pack.
+// Offline-first service worker: precaches the app shell and the first lesson's pack (index.json `hook.pack`).
+// Other packs are cached when they are first fetched, so packs the learner has opened keep working offline.
 // Bump VERSION whenever app files or packs change.
 const VERSION = "talkready-v49";
 const APP = [
@@ -17,11 +18,24 @@ const APP = [
 
 self.addEventListener("install", event => {
   event.waitUntil((async () => {
+    const old = (await caches.keys()).filter(k => k !== VERSION);
     const cache = await caches.open(VERSION);
-    await cache.addAll(APP.map(u => new Request(u, { cache: "reload" })));
-    // Cache every pack listed in the index, so new packs need no code change here.
-    const idx = await (await fetch("packs/index.json", { cache: "reload" })).json();
-    await cache.addAll(idx.packs.map(id => new Request("packs/" + id + ".json", { cache: "reload" })));
+    // First install: reuse the responses the page has just downloaded (HTTP cache) instead of fetching them twice.
+    // Update: revalidate, so unchanged files cost a 304 and changed files are fresh.
+    const mode = old.length ? "no-cache" : "force-cache";
+    await cache.addAll(APP.map(u => new Request(u, { cache: mode })));
+    const idx = await (await cache.match("packs/index.json")).json();
+    if (idx.hook && idx.hook.pack) await cache.add(new Request("packs/" + idx.hook.pack + ".json", { cache: mode }));
+    // Carry over packs cached by the previous version (fresh copy if online), so an update keeps them offline.
+    for (const k of old) {
+      const oc = await caches.open(k);
+      for (const req of await oc.keys()) {
+        if (!new URL(req.url).pathname.includes("/packs/") || await cache.match(req)) continue;
+        let res = null;
+        try { res = await fetch(req.url, { cache: "no-cache" }); } catch (e) { /* offline: keep the old copy */ }
+        await cache.put(req.url, res && res.ok ? res : await oc.match(req));
+      }
+    }
     await self.skipWaiting();
   })());
 });
@@ -47,7 +61,7 @@ self.addEventListener("activate", event => {
   })());
 });
 
-// Packs: network first (fresh content), fall back to cache. Everything else: cache first.
+// Packs: network first (fresh content) and cached on the way through, fall back to cache. Everything else: cache first.
 self.addEventListener("fetch", event => {
   const req = event.request;
   if (req.method !== "GET" || new URL(req.url).origin !== self.location.origin) return;
