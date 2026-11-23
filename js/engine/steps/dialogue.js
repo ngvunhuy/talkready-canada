@@ -1,9 +1,9 @@
 import { esc, bi, button } from "../../ui/dom.js";
 import { speak, stop } from "../../speech/tts.js";
-const lineRef = (pack, i) => ({ pack: pack.id, ref: "d-" + i });
 import { avatar, setMood } from "../../ui/characters.js";
 import { cfg } from "../../admin-config.js";
 
+const lineRef = (pack, i) => ({ pack: pack.id, ref: "d-" + i });
 export default {
   title: { en: "Hear the conversation", vi: "Nghe hội thoại" },
   render(body, ctx) {
