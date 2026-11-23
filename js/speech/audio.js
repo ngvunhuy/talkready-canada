@@ -46,6 +46,18 @@ export function entryFor(line) {
   return (p && p.lines && p.lines[line.ref]) || null;
 }
 export const hasLine = line => !!entryFor(line);
+export const manifestReady = () => !!manifest;
+// Call inside a tap. iOS lets a media element play without a gesture only after a play() call made inside one; this
+// shared element then plays every later line, even after async work (waiting for the manifest, the voice check).
+const SILENCE = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=";
+export function primeAudio() {
+  if (typeof Audio === "undefined") return;
+  el = el || new Audio();
+  if (busy || !el.paused) return;
+  el.src = SILENCE;
+  const p = el.play();
+  if (p && p.catch) p.catch(() => {});
+}
 // v: hash of the file's bytes (a re-render with new bytes gets a new URL); hash (synthesis inputs) for older manifests.
 export const urlFor = e => BASE + e.file + "?h=" + (e.v || e.hash);
 export const phraseLine = (pack, p) => (pack && p && p.id != null ? { pack: pack.id || pack, ref: "p-" + p.id } : null);

@@ -4,7 +4,8 @@ import { STEPS } from "./steps/index.js";
 import { state, save, isGuest } from "../storage.js";
 import * as srs from "../srs.js";
 import { countLesson } from "../retention.js";
-import { stop as stopSpeech } from "../speech/tts.js";
+import { stop as stopSpeech, unlockAudio } from "../speech/tts.js";
+import { loadManifest } from "../speech/audio.js";
 import { abort as stopRec } from "../speech/recognition.js";
 import { esc, bi, button, confirmBi, phraseCard } from "../ui/dom.js";
 import { cfg } from "../admin-config.js";
@@ -105,7 +106,9 @@ export function runLesson(root, pack, opts = {}) {
     stepName.innerHTML = "";
     bar.style.width = "0%";
     body.innerHTML = sceneCardHTML(pack);
-    body.querySelector("#scene-go").onclick = () => show();
+    loadManifest(); // usually loaded at app start; started here at the latest, so it is ready when the dialogue plays
+    // The tap that starts the lesson also unlocks audio (iOS), because the dialogue auto-plays right after it.
+    body.querySelector("#scene-go").onclick = () => { unlockAudio(); show(); };
   }
 
   function show() {
