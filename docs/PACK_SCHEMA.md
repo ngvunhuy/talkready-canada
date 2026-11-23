@@ -48,7 +48,7 @@ The lesson engine reads only these fields; it has no pack-specific code.
 
 Phrase references can be an id string (`"5"`), `{ "phrase": "5" }`, or an inline `{ "en", "vi" }` object.
 
-### Off-script turns and variants (R-06, A1+ only: café 15–34 and First week)
+### Off-script turns and variants (R-06, A1+ only: café 15–40 and First week)
 
 ```jsonc
 { "other": { "en": "Oh, wait — bacon and egg, not egg and cheese.", "vi": "…" },
@@ -60,7 +60,7 @@ Phrase references can be an id string (`"5"`), `{ "phrase": "5" }`, or an inline
 
 - The model phrase must use a repair + confirm pattern ("Sorry, let me check — do you mean…?", "Just to confirm, you would like…?").
 - The turn also passes when the learner says ANY pattern from `packs/repair-card.json` (phrases with `keywords`) plus one `confirm` word.
-- A1+ packs need at least one off-script turn and (café 15–34) a second role-play with a different `character`; extra role-plays open at `#/roleplay/<pack>/<id>`.
+- A1+ packs need at least one off-script turn and (café 15–40) a second role-play with a different `character`; extra role-plays open at `#/roleplay/<pack>/<id>`.
 Run `python3 tools/validate_packs.py` after editing.
 
 ## `taskOutcome` (optional, P1-04)

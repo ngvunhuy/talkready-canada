@@ -1,0 +1,785 @@
+{
+ "schemaVersion": 1,
+ "id": "cafe-35-opening",
+ "version": 1,
+ "status": "complete",
+ "level": "a2",
+ "icon": "🔑",
+ "title": {
+  "en": "Café 35 · Shift simulation: opening the café",
+  "vi": "Cà phê 35 · Mô phỏng ca làm: mở cửa quán"
+ },
+ "canDo": {
+  "en": "I can open the café with a coworker: unlock, check the machines, say what is low, and greet the first customers.",
+  "vi": "Tôi có thể mở cửa quán cùng đồng nghiệp: mở khóa, kiểm tra máy móc, nói thứ gì sắp hết, và chào những vị khách đầu tiên."
+ },
+ "taskOutcome": {
+  "en": "I can open the café with a coworker and greet the first customers.",
+  "vi": "Tôi có thể mở cửa quán cùng đồng nghiệp và chào những vị khách đầu tiên.",
+  "can": {
+   "en": "I can open the café with a coworker",
+   "vi": "Tôi có thể mở cửa quán cùng đồng nghiệp"
+  }
+ },
+ "hero": {
+  "character": "baohoa",
+  "scene": "cafe",
+  "hookEn": "6:30 a.m. Mai Anh has the keys. Open the café together.",
+  "hookVi": "6 giờ 30 sáng. Chị Mai Anh cầm chìa khóa. Cùng nhau mở cửa quán nhé."
+ },
+ "roles": {
+  "you": {
+   "en": "Barista",
+   "vi": "Nhân viên pha chế"
+  },
+  "other": {
+   "en": "Coworker and customers",
+   "vi": "Đồng nghiệp và khách"
+  }
+ },
+ "phrases": [
+  {
+   "id": "1",
+   "n": 1,
+   "en": "Hi, everyone! Good morning.",
+   "vi": "Chào mọi người! Chào buổi sáng.",
+   "keywords": [
+    "everyone",
+    "morning"
+   ]
+  },
+  {
+   "id": "2",
+   "n": 2,
+   "en": "What do you need me to do today?",
+   "vi": "Hôm nay bạn cần tôi làm gì?",
+   "keywords": [
+    "need",
+    "today"
+   ]
+  },
+  {
+   "id": "3",
+   "n": 3,
+   "en": "Where should I start?",
+   "vi": "Tôi nên bắt đầu từ đâu?",
+   "keywords": [
+    "start"
+   ]
+  },
+  {
+   "id": "4",
+   "n": 4,
+   "en": "I'll unlock the front door.",
+   "vi": "Tôi sẽ mở khóa cửa trước.",
+   "keywords": [
+    "unlock",
+    "door"
+   ]
+  },
+  {
+   "id": "5",
+   "n": 5,
+   "en": "I'll turn on the lights.",
+   "vi": "Tôi sẽ bật đèn.",
+   "keywords": [
+    [
+     "turn",
+     "on"
+    ],
+    "lights"
+   ]
+  },
+  {
+   "id": "6",
+   "n": 6,
+   "en": "The espresso machine is on.",
+   "vi": "Máy pha espresso đã bật rồi.",
+   "keywords": [
+    "espresso",
+    "machine"
+   ]
+  },
+  {
+   "id": "7",
+   "n": 7,
+   "en": "The grinder is full of beans.",
+   "vi": "Máy xay đã đầy hạt cà phê.",
+   "keywords": [
+    "grinder",
+    [
+     "beans",
+     "bean"
+    ]
+   ]
+  },
+  {
+   "id": "8",
+   "n": 8,
+   "en": "The fridge is cold. The milk is okay.",
+   "vi": "Tủ lạnh đủ lạnh. Sữa vẫn ổn.",
+   "keywords": [
+    "fridge",
+    "cold",
+    "milk"
+   ]
+  },
+  {
+   "id": "9",
+   "n": 9,
+   "en": "We are low on oat milk.",
+   "vi": "Quán sắp hết sữa yến mạch.",
+   "keywords": [
+    "low",
+    [
+     "oat",
+     "oats"
+    ],
+    "milk"
+   ]
+  },
+  {
+   "id": "10",
+   "n": 10,
+   "en": "I'll put out the muffins and croissants.",
+   "vi": "Tôi sẽ bày bánh muffin và bánh sừng bò ra.",
+   "keywords": [
+    [
+     "muffins",
+     "muffin"
+    ],
+    [
+     "croissants",
+     "croissant"
+    ]
+   ]
+  },
+  {
+   "id": "11",
+   "n": 11,
+   "en": "I counted the cash. The register is open.",
+   "vi": "Tôi đã đếm tiền. Quầy thu ngân đã mở.",
+   "keywords": [
+    [
+     "counted",
+     "count"
+    ],
+    "cash",
+    "register"
+   ]
+  },
+  {
+   "id": "12",
+   "n": 12,
+   "en": "Good morning! We're open.",
+   "vi": "Chào buổi sáng! Quán mở cửa rồi ạ.",
+   "keywords": [
+    "morning",
+    "open"
+   ]
+  },
+  {
+   "id": "13",
+   "n": 13,
+   "en": "We open at seven.",
+   "vi": "Chúng tôi mở cửa lúc 7 giờ.",
+   "keywords": [
+    "open",
+    [
+     "seven",
+     "7"
+    ]
+   ]
+  },
+  {
+   "id": "14",
+   "n": 14,
+   "en": "Good morning! What can I get started for you?",
+   "vi": "Chào buổi sáng! Bạn muốn gọi món gì ạ?"
+  },
+  {
+   "id": "15",
+   "n": 15,
+   "en": "Sorry, the espresso machine is still warming up.",
+   "vi": "Xin lỗi, máy pha espresso vẫn đang làm nóng.",
+   "keywords": [
+    "machine",
+    [
+     "warming",
+     "warm"
+    ]
+   ]
+  },
+  {
+   "id": "16",
+   "n": 16,
+   "en": "It will be about five more minutes.",
+   "vi": "Khoảng năm phút nữa sẽ xong.",
+   "keywords": [
+    [
+     "five",
+     "5"
+    ],
+    "minutes"
+   ]
+  },
+  {
+   "id": "17",
+   "n": 17,
+   "en": "Thank you for waiting.",
+   "vi": "Cảm ơn bạn đã chờ.",
+   "keywords": [
+    "thank",
+    "waiting"
+   ]
+  },
+  {
+   "id": "18",
+   "n": 18,
+   "en": "Sorry, let me check — do you mean the pastries first, then the door?",
+   "vi": "Xin lỗi, để em kiểm tra lại — ý chị là bày bánh trước, rồi mới mở cửa ạ?",
+   "keywords": [
+    [
+     "mean",
+     "check"
+    ],
+    [
+     "pastries",
+     "pastry"
+    ],
+    "door"
+   ]
+  },
+  {
+   "id": "19",
+   "n": 19,
+   "en": "Just to confirm, you would like a large coffee and a blueberry muffin?",
+   "vi": "Xác nhận lại nhé, anh muốn một ly cà phê cỡ lớn và một bánh muffin việt quất ạ?",
+   "keywords": [
+    [
+     "confirm",
+     "confirming"
+    ],
+    "large",
+    "muffin"
+   ]
+  },
+  {
+   "id": "20",
+   "n": 20,
+   "en": "So, a medium dark roast to go. Is that right?",
+   "vi": "Vậy là một ly cà phê rang đậm cỡ vừa, mang đi. Đúng không ạ?",
+   "keywords": [
+    [
+     "is that right",
+     "that right"
+    ],
+    "medium",
+    [
+     "dark",
+     "roast"
+    ]
+   ]
+  },
+  {
+   "id": "21",
+   "n": 21,
+   "en": "Let me ask my manager.",
+   "vi": "Để tôi hỏi quản lý.",
+   "keywords": [
+    "ask",
+    "manager"
+   ]
+  },
+  {
+   "id": "22",
+   "n": 22,
+   "en": "See you tomorrow!",
+   "vi": "Hẹn gặp lại ngày mai!",
+   "keywords": [
+    "see",
+    "tomorrow"
+   ]
+  },
+  {
+   "id": "23",
+   "n": 23,
+   "en": "Can you show me how to do this?",
+   "vi": "Bạn chỉ tôi cách làm cái này được không?",
+   "keywords": [
+    "show",
+    "how"
+   ]
+  },
+  {
+   "id": "24",
+   "n": 24,
+   "en": "Is it okay if I ask Jake?",
+   "vi": "Tôi hỏi anh Jake có được không?",
+   "keywords": [
+    "ask",
+    [
+     "jake",
+     "jack"
+    ]
+   ]
+  },
+  {
+   "id": "25",
+   "n": 25,
+   "en": "Thanks for your help!",
+   "vi": "Cảm ơn bạn đã giúp!",
+   "keywords": [
+    "thanks",
+    "help"
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "en": "Opening is a routine: lights, machines, fridge, pastries, cash, then the front door. Say each step out loud so your coworker knows.",
+   "vi": "Mở cửa quán là việc theo thứ tự: đèn, máy móc, tủ lạnh, bánh, tiền, rồi mới mở cửa trước. Nói to từng bước để đồng nghiệp biết."
+  },
+  {
+   "en": "Say what is low early: “We are low on oat milk.” Then your manager, Jake, can order more.",
+   "vi": "Nói sớm thứ gì sắp hết: “We are low on oat milk.” Khi đó quản lý, anh Jake, có thể đặt thêm."
+  },
+  {
+   "en": "Safety rule: if a machine leaks, smells like burning, or the fridge is warm, stop and call Jake early. Calling early is the safe rule, not a failure.",
+   "vi": "Quy tắc an toàn: nếu máy bị rò, có mùi khét, hoặc tủ lạnh không lạnh, hãy dừng lại và gọi anh Jake sớm. Gọi sớm là quy tắc an toàn, không phải thất bại."
+  },
+  {
+   "en": "Early customers often talk fast: “Canigeta…” means “Can I get a…”. Check it back: “So, … Is that right?”",
+   "vi": "Khách buổi sáng sớm hay nói nhanh: “Canigeta…” nghĩa là “Can I get a…” (Cho tôi một…). Hãy nói lại để kiểm tra: “So, … Is that right?”"
+  }
+ ],
+ "dialogue": {
+  "title": {
+   "en": "Opening the café with Mai Anh",
+   "vi": "Mở cửa quán với chị Mai Anh"
+  },
+  "character": "baohoa",
+  "lines": [
+   {
+    "speaker": "other",
+    "en": "Hi! I'm Mai Anh, the senior barista. I'll open with you today.",
+    "vi": "Chào em! Chị là Mai Anh, nhân viên pha chế lâu năm. Hôm nay chị mở quán cùng em."
+   },
+   {
+    "speaker": "you",
+    "phrase": "1"
+   },
+   {
+    "speaker": "other",
+    "en": "It's six thirty. We open at seven.",
+    "vi": "Bây giờ là sáu giờ rưỡi. Bảy giờ quán mở cửa."
+   },
+   {
+    "speaker": "you",
+    "phrase": "3"
+   },
+   {
+    "speaker": "other",
+    "en": "Lights first, then the machines.",
+    "vi": "Bật đèn trước, rồi đến máy móc."
+   },
+   {
+    "speaker": "you",
+    "phrase": "5"
+   },
+   {
+    "speaker": "other",
+    "en": "Good. Is the espresso machine on?",
+    "vi": "Tốt. Máy pha espresso bật chưa em?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "6"
+   },
+   {
+    "speaker": "other",
+    "en": "And the fridge?",
+    "vi": "Còn tủ lạnh thì sao?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "8"
+   },
+   {
+    "speaker": "you",
+    "phrase": "9"
+   },
+   {
+    "speaker": "other",
+    "en": "Okay, I'll tell Jake. What about the pastries?",
+    "vi": "Được, chị sẽ báo anh Jake. Còn bánh thì sao?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "10"
+   },
+   {
+    "speaker": "other",
+    "en": "Thanks. Can you open the register?",
+    "vi": "Cảm ơn em. Em mở quầy thu ngân nhé?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "11"
+   },
+   {
+    "speaker": "other",
+    "en": "Great. It's seven o'clock!",
+    "vi": "Tuyệt. Bảy giờ rồi!"
+   },
+   {
+    "speaker": "you",
+    "phrase": "4"
+   },
+   {
+    "speaker": "other",
+    "en": "Morning! Are you open?",
+    "vi": "(Khách đầu tiên) Chào buổi sáng! Quán mở cửa chưa?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "12"
+   }
+  ]
+ },
+ "chunks": [
+  "4",
+  "6",
+  "9",
+  "11",
+  "12"
+ ],
+ "roleplays": [
+  {
+   "id": "open",
+   "icon": "🔑",
+   "character": "baohoa",
+   "mood": "greeting",
+   "title": {
+    "en": "Open the café with Mai Anh",
+    "vi": "Mở cửa quán với chị Mai Anh"
+   },
+   "goal": {
+    "en": "Open the café with Mai Anh: lights, machines, what is low, cash, door, and the first customer.",
+    "vi": "Mở cửa quán với chị Mai Anh: đèn, máy móc, thứ sắp hết, tiền, cửa, và vị khách đầu tiên."
+   },
+   "taskOutcome": {
+    "en": "I can open the café with a coworker and serve the first customer.",
+    "vi": "Tôi có thể mở cửa quán cùng đồng nghiệp và phục vụ vị khách đầu tiên.",
+    "can": {
+     "en": "I can open the café with a coworker",
+     "vi": "Tôi có thể mở cửa quán cùng đồng nghiệp"
+    }
+   },
+   "turns": [
+    {
+     "other": {
+      "en": "Morning! I'm Mai Anh, the senior barista. Let's open together.",
+      "vi": "Chào buổi sáng! Chị là Mai Anh, nhân viên pha chế lâu năm. Mình cùng mở quán nhé."
+     },
+     "you": [
+      "1"
+     ],
+     "hint": {
+      "vi": "Chào mọi người buổi sáng"
+     },
+     "mood": "greeting"
+    },
+    {
+     "other": {
+      "en": "We open at seven. We have thirty minutes.",
+      "vi": "Bảy giờ mình mở cửa. Mình còn ba mươi phút."
+     },
+     "you": [
+      "2"
+     ],
+     "hint": {
+      "vi": "Hỏi hôm nay chị cần bạn làm gì"
+     },
+     "mood": "listening"
+    },
+    {
+     "other": {
+      "en": "Lights first, then check the espresso machine.",
+      "vi": "Bật đèn trước, rồi kiểm tra máy pha espresso."
+     },
+     "you": [
+      "5",
+      "6"
+     ],
+     "hint": {
+      "vi": "Bật đèn; máy espresso đã bật"
+     }
+    },
+    {
+     "other": {
+      "en": "Good. What about the grinder and the fridge?",
+      "vi": "Tốt. Còn máy xay và tủ lạnh thì sao?"
+     },
+     "you": [
+      "7",
+      "8"
+     ],
+     "hint": {
+      "vi": "Máy xay đầy hạt; tủ lạnh lạnh, sữa ổn"
+     }
+    },
+    {
+     "other": {
+      "en": "Okay. Is anything low?",
+      "vi": "Được. Có gì sắp hết không?"
+     },
+     "you": [
+      "9"
+     ],
+     "hint": {
+      "vi": "Sắp hết sữa yến mạch"
+     }
+    },
+    {
+     "other": {
+      "en": "Can you put out the pastries and unlock the front door? Pastries first.",
+      "vi": "Em bày bánh ra và mở khóa cửa trước giúp chị nhé? Bánh trước."
+     },
+     "you": [
+      "18"
+     ],
+     "hint": {
+      "vi": "Hai việc trong một câu: nói lại thứ tự để kiểm tra"
+     },
+     "offScript": {
+      "kind": "twoInOne",
+      "confirm": [
+       "pastries",
+       "pastry",
+       "door"
+      ]
+     },
+     "reply": {
+      "en": "Yes, pastries first, then the door. Thanks!",
+      "vi": "Đúng rồi, bày bánh trước, rồi mở cửa. Cảm ơn em!"
+     }
+    },
+    {
+     "other": {
+      "en": "The cash is in the safe. Can you open the register?",
+      "vi": "Tiền ở trong két. Em mở quầy thu ngân nhé?"
+     },
+     "you": [
+      "11"
+     ],
+     "hint": {
+      "vi": "Đã đếm tiền; quầy thu ngân đã mở"
+     }
+    },
+    {
+     "other": {
+      "en": "Perfect. It's seven o'clock!",
+      "vi": "Hoàn hảo. Bảy giờ rồi!"
+     },
+     "you": [
+      "4",
+      "12"
+     ],
+     "hint": {
+      "vi": "Mở khóa cửa trước; chào: quán mở cửa rồi"
+     },
+     "mood": "happy"
+    },
+    {
+     "other": {
+      "en": "Morning! Canigeta medium dark roast to go?",
+      "vi": "(Giọng thứ hai – Gord, khách đầu tiên, giọng Canada, nói nhanh, nối chữ) Chào buổi sáng! Cho tôi một ly cà phê rang đậm cỡ vừa mang đi?"
+     },
+     "you": [
+      "20"
+     ],
+     "hint": {
+      "vi": "Khách nói nhanh: “Canigeta…” = “Can I get a…”. Nói lại món để kiểm tra: “So, … Is that right?”"
+     },
+     "reply": {
+      "en": "Yes! “Can I get a medium dark roast to go?” Sorry, I talk fast before coffee!",
+      "vi": "Đúng rồi! “Can I get a medium dark roast to go?” (Cho tôi một ly cà phê rang đậm cỡ vừa mang đi.) Xin lỗi, chưa uống cà phê là tôi nói nhanh lắm!"
+     }
+    },
+    {
+     "other": {
+      "en": "The machine says five more minutes.",
+      "vi": "(Chị Mai Anh) Máy báo còn năm phút nữa."
+     },
+     "you": [
+      "15",
+      "16"
+     ],
+     "hint": {
+      "vi": "Nói với khách: máy còn đang làm nóng; khoảng năm phút nữa"
+     }
+    },
+    {
+     "other": {
+      "en": "No problem, eh. I'll wait.",
+      "vi": "(Gord) Không sao đâu. Tôi chờ."
+     },
+     "you": [
+      "17"
+     ],
+     "hint": {
+      "vi": "Cảm ơn khách đã chờ"
+     },
+     "mood": "happy"
+    }
+   ]
+  },
+  {
+   "id": "first-customers",
+   "icon": "☀️",
+   "character": "ben",
+   "mood": "listening",
+   "title": {
+    "en": "The first customers",
+    "vi": "Những vị khách đầu tiên"
+   },
+   "goal": {
+    "en": "Greet the first customers, explain the machine is warming up, and check a changed order.",
+    "vi": "Chào những vị khách đầu tiên, giải thích máy đang làm nóng, và kiểm tra lại khi khách đổi món."
+   },
+   "taskOutcome": {
+    "en": "I can greet the first customers and check a changed order.",
+    "vi": "Tôi có thể chào những vị khách đầu tiên và kiểm tra lại khi khách đổi món.",
+    "can": {
+     "en": "I can serve the first customers of the day",
+     "vi": "Tôi có thể phục vụ những vị khách đầu tiên trong ngày"
+    }
+   },
+   "turns": [
+    {
+     "other": {
+      "en": "Morning! Are you open yet?",
+      "vi": "Chào buổi sáng! Quán mở cửa chưa?"
+     },
+     "you": [
+      "12"
+     ],
+     "hint": {
+      "vi": "Chào buổi sáng; quán mở rồi"
+     },
+     "mood": "greeting"
+    },
+    {
+     "other": {
+      "en": "Great. I'm Ben. I come here every morning.",
+      "vi": "Tuyệt. Tôi là Ben. Sáng nào tôi cũng đến đây."
+     },
+     "you": [
+      "14"
+     ],
+     "hint": {
+      "vi": "Chào buổi sáng; hỏi khách muốn gọi gì"
+     }
+    },
+    {
+     "other": {
+      "en": "A medium latte, please. Is the machine ready?",
+      "vi": "Cho tôi một ly latte cỡ vừa. Máy sẵn sàng chưa?"
+     },
+     "you": [
+      "15",
+      "16"
+     ],
+     "hint": {
+      "vi": "Máy còn đang làm nóng; khoảng năm phút nữa"
+     }
+    },
+    {
+     "other": {
+      "en": "Okay, I'll wait. Oh, wait — make it a large coffee. And a blueberry muffin, please.",
+      "vi": "Được, tôi chờ. À, khoan — cho tôi một ly cà phê cỡ lớn. Và một bánh muffin việt quất nhé."
+     },
+     "you": [
+      "19"
+     ],
+     "hint": {
+      "vi": "Khách đổi ý và gọi thêm: xác nhận lại cả hai món"
+     },
+     "offScript": {
+      "kind": "changeMind",
+      "confirm": [
+       "large",
+       "muffin",
+       "blueberry"
+      ]
+     },
+     "reply": {
+      "en": "Yes, a large coffee and a blueberry muffin.",
+      "vi": "Đúng, một ly cà phê lớn và một bánh muffin việt quất."
+     }
+    },
+    {
+     "other": {
+      "en": "Excuse me, sorry to interrupt. What time do you open every day?",
+      "vi": "(Giọng thứ hai – Priya, một khách khác) Xin lỗi chen ngang. Ngày nào quán cũng mở cửa lúc mấy giờ?"
+     },
+     "you": [
+      "13"
+     ],
+     "hint": {
+      "vi": "Quán mở cửa lúc bảy giờ"
+     }
+    },
+    {
+     "other": {
+      "en": "Do you take this new coffee app?",
+      "vi": "(Ben) Quán có nhận ứng dụng cà phê mới này không?"
+     },
+     "you": [
+      "21"
+     ],
+     "hint": {
+      "vi": "Bạn không chắc: để tôi hỏi quản lý"
+     }
+    },
+    {
+     "other": {
+      "en": "No problem. Thanks! See you tomorrow.",
+      "vi": "Không sao. Cảm ơn! Hẹn mai gặp lại."
+     },
+     "you": [
+      "22"
+     ],
+     "hint": {
+      "vi": "Hẹn gặp lại ngày mai"
+     },
+     "mood": "happy"
+    }
+   ]
+  }
+ ],
+ "sos": {
+  "title": {
+   "en": "When opening goes wrong",
+   "vi": "Khi mở cửa quán gặp trục trặc"
+  },
+  "phrases": [
+   {
+    "en": "If a machine leaks or smells like burning, stop and call Jake early.",
+    "vi": "Nếu máy bị rò hoặc có mùi khét, hãy dừng lại và gọi anh Jake sớm."
+   },
+   "23",
+   "24",
+   "21",
+   "25"
+  ]
+ },
+ "missions": [
+  {
+   "id": "morning",
+   "en": "This week, when you arrive at work, say “Hi, everyone! Good morning.” Tap Done when you did it.",
+   "vi": "Tuần này, khi đến chỗ làm, hãy nói “Hi, everyone! Good morning.” Làm xong thì chạm Xong."
+  }
+ ]
+}
