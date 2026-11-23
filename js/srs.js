@@ -8,6 +8,22 @@ export const GRADES = { again: 1, good: 4, easy: 5 };
 export function key(packId, phraseId) { return packId + "/" + phraseId; }
 export function splitKey(k) { const i = k.indexOf("/"); return [k.slice(0, i), k.slice(i + 1)]; }
 
+// Word cards (B-1): "packId/w:<word>" next to the phrase cards, same scheduler and the same session cap.
+export const WORD = "w:";
+export const wordCardId = word => WORD + String(word).trim().toLowerCase();
+export const isWordCard = phraseId => String(phraseId).startsWith(WORD);
+// Every target word of a pack whose lesson is done has a card (cards already there are untouched). Lessons completed
+// before word data existed get theirs here on the next launch: new, due today, never marked known.
+export function seedWords(packs, s = state) {
+  let n = 0;
+  for (const p of packs) {
+    const pp = p && s.packs && s.packs[p.id];
+    if (!pp || !(pp.lessons > 0) || !Array.isArray(p.words)) continue;
+    for (const w of p.words) if (w && w.word && add(p.id, wordCardId(w.word))) n++;
+  }
+  return n;
+}
+
 export function has(packId, phraseId) { return !!state.srs[key(packId, phraseId)]; }
 
 // opts.due: first due date (default today); opts.later: saved by the starting-point check for later review.

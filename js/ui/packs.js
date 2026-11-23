@@ -112,7 +112,7 @@ export async function renderPack(root, go, id) {
     (lk ? "" : levelCard(p)) +
     rpList(p, pp, lk) +
     ((p.missions || []).length ? '<div class="pack-missions" id="pk-missions">' + p.missions.map(m => missionCardHTML(p, m)).join("") + "</div>" : "") +
-    '<h3 class="section-h">' + bi("Tools", "Công cụ") + "</h3>" +
+    '<h3 class="section-h">' + bi("Tools", "Công cụ") + "</h3>" + scriptBtn(p) +
     '<div class="row2">' +
       button({ en: "Phrasebook", vi: p.phrases.length + " cụm từ", icon: "📖", kind: "secondary", id: "pk-phrases" }) +
       button({ en: "SOS card", vi: "Thẻ cứu nguy", icon: "🆘", kind: "secondary", id: "pk-sos" }) + "</div>" +
@@ -122,6 +122,8 @@ export async function renderPack(root, go, id) {
   wirePack(root, go, p);
 }
 
+// Study Script (packs with target words): the dialogue to read and hear again.
+const scriptBtn = p => ((p.words || []).length ? button({ en: "Study script", vi: "Đọc lại bài", icon: "📖", kind: "secondary", id: "pk-script", viFirst: true }) : "");
 const packHeroHTML = p => packHero(p) || '<div class="pack-hero"><span class="pack-ico big" aria-hidden="true">' + esc(p.icon) + "</span><h1>" + bi(p.title) + "</h1></div>";
 const packTop = p => packHeroHTML(p) + canDoCard(p);
 const canDoCard = p => '<div class="card cando"><div class="label">' + bi("Can-do goal", "Mục tiêu") + "</div>" +
@@ -139,6 +141,8 @@ function wirePack(root, go, p) {
   const rp = root.querySelector("#pk-rp");
   if (rp) rp.onclick = () => go("#/roleplay/" + p.id + "/" + rp.dataset.next);
   root.querySelector("#pk-phrases").onclick = () => go("#/phrases/" + p.id);
+  const script = root.querySelector("#pk-script");
+  if (script) script.onclick = () => go("#/script/" + p.id);
   root.querySelector("#pk-sos").onclick = () => go("#/sos/" + p.id);
   root.querySelector("#pk-repair").onclick = () => go("#/repair/" + p.id);
   root.querySelectorAll("[data-rp]").forEach(b => b.onclick = () => go("#/roleplay/" + p.id + "/" + b.dataset.rp));
@@ -160,7 +164,7 @@ function renderSimplePack(root, go, p, lk) {
   root.innerHTML = '<div class="screen simple-pack">' + packHeroHTML(p) +
     (lk ? lockCard(p) : big("Start lesson", "Bắt đầu học", "▶", "primary", "pk-start") +
       (next ? big("Role-play", "Đóng vai", "🎭", "secondary", "pk-rp", 'data-next="' + esc(next.id) + '"') : "")) +
-    big("SOS card", "Thẻ cứu nguy", "🆘", "sos", "pk-sos") + canDoCard(p) +
+    big("SOS card", "Thẻ cứu nguy", "🆘", "sos", "pk-sos") + scriptBtn(p) + canDoCard(p) +
     '<details class="s-more" id="pk-tools"><summary>🧰 ' + biVi("More: role-plays & tools", "Thêm: đóng vai & công cụ") + "</summary>" +
       button({ en: "Phrasebook", vi: p.phrases.length + " cụm từ", icon: "📖", kind: "secondary", id: "pk-phrases", viFirst: true }) +
       button({ en: "When you don't understand", vi: "Khi bạn không hiểu", icon: "❓", kind: "secondary", id: "pk-repair", viFirst: true }) +
