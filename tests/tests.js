@@ -1206,6 +1206,11 @@ async function main() {
           cashWords: ok("I counted the cash. It's two hundred and ten dollars.", "it's two hundred ten dollars"),
           cashWrong: !ok("I counted the cash. It's two hundred and ten dollars.", "it's two hundred and twenty dollars"),
           twelveForTwo: !ok("It started two days ago.", "it started twelve days ago"),
+          sixthGrade: !ok("My son has a cold. He is six.", "my son has a cold he is in sixth grade"), sixthDigit: !ok("My son has a cold. He is six.", "my son has a cold he's in 6th grade"),
+          ageSix: ok("My son has a cold. He is six.", "my son has a cold he is 6"), theFourthOf: ok(birth, "my date of birth is the 4th of march 1988"),
+          doorCode: ok("The door code is four, two, one, seven.", "the door code is 4217 for apartment 4"),
+          doorWords: ok("The door code is four, two, one, seven.", "the door code is four two one seven"),
+          doorWrong: !ok("The door code is four, two, one, seven.", "the door code is 4218 for apartment 4"),
         };
         const idx2 = await loadIndex();
         const fails = [];
@@ -1234,7 +1239,7 @@ async function main() {
         cases.nineOneOne = ok("It's an emergency. Please call 911.", "it's an emergency please call nine one one");
         const unexpected = fails.filter(f => !partial.includes(f));
         const bad = Object.keys(cases).filter(k => !cases[k]);
-        check("review numbers: the same number said another way counts (phone digits, half/quarter past, ordinals, hundred and ten); every keyword alternative in the packs that says the whole number passes " +
+        check("review numbers: the same number said another way counts (phone digits, door codes, half/quarter past, date ordinals but not 'sixth grade', hundred and ten); every keyword alternative in the packs that says the whole number passes " +
           JSON.stringify({ bad, tried, partialMisses: fails.length - unexpected.length, unexpected: unexpected.slice(0, 8) }), !bad.length && tried > 200 && !unexpected.length && fails.length === partial.length);
       }
 

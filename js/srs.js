@@ -183,10 +183,10 @@ export function numbersIn(text) {
       i += 2; continue;
     }
     let m;
-    if ((m = /^(\d+)(st|nd|rd|th)?$/.test(t) && t.match(/^(\d+)/))) { if (t !== "00") out.push(m[1]); continue; }
+    if ((m = t.match(/^(\d+)(st|nd|rd|th)?$/))) { if (t !== "00" && (!m[2] || nearMonth(i))) out.push(m[1]); continue; }
     if (t === "oh" && isNum(toks[i - 1]) && isNum(toks[i + 1])) { out.push("0"); continue; }
-    if (t in ORD) { out.push(String(ORD[t])); continue; }
-    if ((t === "first" || t === "second") && nearMonth(i)) { out.push(t === "first" ? "1" : "2"); continue; }
+    // Ordinals are numbers only in dates ("March fourth", "the 4th of March"): "sixth grade" is not an age of six.
+    if (t in ORD || t === "first" || t === "second") { if (nearMonth(i)) out.push(t === "first" ? "1" : t === "second" ? "2" : String(ORD[t])); continue; }
     if (t === "one" && PRONOUN_ONE.has(toks[i - 1])) continue;
     let v = small(t);
     if (v == null) continue;
@@ -209,8 +209,8 @@ export function numbersIn(text) {
 }
 
 // Every number in the target appears in one of the answer texts ("2 days" and "two days" agree; "three days" does not).
-// Digit by digit also counts when the whole sequence is the same: "three oh six five five five ..." for "306-555-0142",
-// "nine fifteen" or "915" for "9:15".
+// Digit by digit also counts when a run of the answer's numbers spells the same sequence: "three oh six five five five ..."
+// for "306-555-0142", "nine fifteen" or "915" for "9:15", "4217 for apartment 4" for "four, two, one, seven".
 export function numbersMatch(target, texts) {
   const want = numbersIn(target);
   if (!want.length) return true;
@@ -218,7 +218,10 @@ export function numbersMatch(target, texts) {
   return [].concat(texts).some(tx => {
     const got = numbersIn(tx), left = got.map(strip);
     const all = want.every(n => { const i = left.indexOf(strip(n)); if (i < 0) return false; left.splice(i, 1); return true; });
-    return all || (got.length > 0 && got.join("") === want.join(""));
+    if (all) return true;
+    const seq = want.join("");
+    for (let i = 0; i < got.length; i++) for (let j = i, run = ""; j < got.length && run.length < seq.length; j++) if ((run += got[j]) === seq) return true;
+    return false;
   });
 }
 
