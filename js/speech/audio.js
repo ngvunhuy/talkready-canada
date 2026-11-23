@@ -46,7 +46,8 @@ export function entryFor(line) {
   return (p && p.lines && p.lines[line.ref]) || null;
 }
 export const hasLine = line => !!entryFor(line);
-export const urlFor = e => BASE + e.file + "?h=" + e.hash;
+// v: hash of the file's bytes (a re-render with new bytes gets a new URL); hash (synthesis inputs) for older manifests.
+export const urlFor = e => BASE + e.file + "?h=" + (e.v || e.hash);
 export const phraseLine = (pack, p) => (pack && p && p.id != null ? { pack: pack.id || pack, ref: "p-" + p.id } : null);
 
 // Resolves true when the file played to the end, false if it was stopped, null if it could not play (caller falls back).
