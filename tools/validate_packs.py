@@ -134,14 +134,17 @@ for pid in idx["packs"]:
     rps = p.get("roleplays", []); n_os = 0
     need(len({r.get("id") for r in rps}) == len(rps), pid, "role-play ids must be unique")
     for ri, rp in enumerate(rps):
+        need(any(not (t.get("offScript") or {}).get("fromLevel") for t in rp.get("turns", [])), pid, f"{rp.get('id')}: needs at least one turn at the Supported level")
         if ri:
             variants += 1
             need(bil2(rp.get("title")) and bil2(rp.get("goal")), pid, f"variant {rp.get('id')} needs bilingual title + goal")
             need(rp.get("character") and rp.get("character") != rps[0].get("character"), pid, f"variant {rp.get('id')} needs a different character")
         for ti, t in enumerate(rp.get("turns", [])):
             if ri: need(t.get("hint", {}).get("vi"), pid, f"{rp.get('id')} turn {ti + 1}: hint.vi missing")
+            if t.get("natural") is not None: need(isinstance(t["natural"], dict) and t["natural"].get("en"), pid, f"{rp.get('id')} turn {ti + 1}: natural needs en (vi optional)")
             o = t.get("offScript")
             if not o: continue
+            need(o.get("fromLevel") in (None, 2, 3), pid, f"{rp.get('id')} turn {ti + 1}: offScript.fromLevel must be 2 or 3")
             n_os += 1; where = f"{rp.get('id')} turn {ti + 1}"
             need(a1plus(pid), pid, f"{where}: off-script turns are A1+/A2 only (café 15–40, First week, Job interview, Supermarket, Bus & train, Doctor, Pharmacy)")
             need(o.get("kind") in KINDS, pid, f"{where}: offScript.kind must be one of {sorted(KINDS)}")

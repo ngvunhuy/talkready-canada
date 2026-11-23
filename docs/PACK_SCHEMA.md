@@ -65,6 +65,14 @@ Phrase references can be an id string (`"5"`), `{ "phrase": "5" }`, or an inline
 - The model phrase must use a repair + confirm pattern ("Sorry, let me check — do you mean…?", "Just to confirm, you would like…?").
 - The turn also passes when the learner says ANY pattern from `packs/repair-card.json` (phrases with `keywords`) plus one `confirm` word.
 - A1+ packs need at least one off-script turn and (café 15–40) a second role-play with a different `character`; extra role-plays open at `#/roleplay/<pack>/<id>`.
+- Optional `"offScript": { …, "fromLevel": 2 }` leaves the turn out at the Supported role-play level (it is played from Standard, or 3 = Challenge only).
+
+### Role-play levels (#23)
+
+Each profile has a level per pack: 1 Supported (model answer after each try), 2 Standard (hint + model answer only on tap),
+3 Challenge (Hint only after the first try; prefers the pack's second role-plays in lessons; natural-speed lines).
+An optional turn field `"natural": { "en": "…", "vi": "…" }` is the other person's line at natural speed (vi optional,
+defaults to `other.vi`); it replaces `other` at Challenge and is spoken at 1×. Packs without these fields work at every level.
 Run `python3 tools/validate_packs.py` after editing.
 
 ## `taskOutcome` (optional, P1-04)
