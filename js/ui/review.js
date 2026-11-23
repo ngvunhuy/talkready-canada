@@ -196,9 +196,9 @@ export async function renderReview(root, go) {
     speak(w.word, { line });
     const box = root.querySelector("#rv-box");
     // Nothing on this device can play the word: show it written, so the meaning question is read, never a blind guess.
+    const card = root.querySelector(".rv-word .rv-wcard");
     if (pick) canHear([line]).then(ok => {
-      const card = root.querySelector(".rv-word .rv-wcard");
-      if (!ok && card && !card.querySelector(".stress-word")) card.insertAdjacentHTML("afterbegin", '<p class="wf-word">' + stressHTML(w) + "</p>");
+      if (!ok && root.contains(card)) card.insertAdjacentHTML("afterbegin", '<p class="wf-word">' + stressHTML(w) + "</p>");
     });
     if (pick) {
       const opts = shuffle([w].concat(shuffle(others).slice(0, 2)));
