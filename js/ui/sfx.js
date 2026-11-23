@@ -3,6 +3,7 @@
 // Never plays during listening steps, while the app or a recording is playing audio, or while the tab is hidden.
 import { cfg } from "../admin-config.js";
 import { STEPS } from "../engine/steps/index.js";
+import { playing, afterLine } from "../speech/audio.js";
 
 // [frequency Hz, start s, length s]
 const TONES = {
@@ -19,12 +20,14 @@ export function listening() {
   if (name && LISTEN_TITLES.some(t => name.textContent.includes(t))) return true;
   if (document.querySelector("#view .options, #view .play-big, #view #lp-play")) return true; // listen-and-pick in lessons, drills, numbers, placement
   const synth = window.speechSynthesis;
-  return !!(synth && synth.speaking) || Array.from(document.querySelectorAll("audio")).some(a => !a.paused);
+  return playing() || !!(synth && synth.speaking) || Array.from(document.querySelectorAll("audio")).some(a => !a.paused);
 }
 
 // For a cue tied to an element (the mic appears while the other speaker is still talking): wait until quiet.
+// A pre-recorded line: wait for its end event (its length is not bounded by the retries). System speech: poll.
 export function playWhenQuiet(kind, el, tries = 25) {
   if (!cfg("sound_fx") || !el.isConnected) return;
+  if (playing()) { afterLine(() => setTimeout(() => playWhenQuiet(kind, el, tries), 250)); return; }
   if (listening() || document.hidden) { if (tries > 0) setTimeout(() => playWhenQuiet(kind, el, tries - 1), 400); return; }
   play(kind);
 }

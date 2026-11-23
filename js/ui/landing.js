@@ -3,6 +3,7 @@ import { loadAllPacks, loadIndex, resolve } from "../content-loader.js";
 import { state } from "../storage.js";
 import { esc, bi, button } from "./dom.js";
 import { guideId, characterSVG } from "./characters.js";
+import { phraseLine } from "../speech/audio.js";
 import { mountHeroDemo } from "./hero-demo.js";
 import { CAFE_WALL as WALL, CAFE_COUNTER as COUNTER, CUP } from "./scenes.js";
 
@@ -48,7 +49,7 @@ export async function renderLanding(root, go) {
   const cafe = packs.find(p => p.id === idx.hook.pack);
   const line = cafe && resolve(cafe, idx.hook.phrase);
   const demo = root.querySelector("#hero-demo");
-  if (line) mountHeroDemo(demo, line, root.querySelector("#hero-scene"));
+  if (line) mountHeroDemo(demo, line, root.querySelector("#hero-scene"), phraseLine(cafe, line));
   else demo.remove();
   root.querySelector("#ld-start").onclick = () => go(state.onboarded ? "#/lesson/cafe-counter" : "#/welcome");
   const h = root.querySelector("#ld-home");
