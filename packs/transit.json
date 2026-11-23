@@ -135,6 +135,179 @@
     "speak",
     "slowly"
    ]
+  },
+  {
+   "id": "t12",
+   "en": "Excuse me, is the bus late, or is it cancelled?",
+   "vi": "Xin lỗi, xe buýt bị trễ hay bị huỷ vậy?",
+   "keywords": [
+    "late",
+    "cancelled"
+   ]
+  },
+  {
+   "id": "t13",
+   "en": "How long is the wait for the next bus?",
+   "vi": "Phải chờ chuyến sau bao lâu?",
+   "keywords": [
+    "long",
+    "wait",
+    "next"
+   ]
+  },
+  {
+   "id": "t14",
+   "en": "Excuse me, has the bus come yet?",
+   "vi": "Xin lỗi, xe buýt đến chưa vậy?",
+   "keywords": [
+    "bus",
+    "come",
+    "yet"
+   ]
+  },
+  {
+   "id": "t15",
+   "en": "Is there a warm place to wait near here?",
+   "vi": "Gần đây có chỗ nào ấm để chờ không?",
+   "keywords": [
+    "warm",
+    "place",
+    "wait"
+   ]
+  },
+  {
+   "id": "t16",
+   "en": "Can I wait inside the shelter with you?",
+   "vi": "Tôi chờ trong nhà chờ cùng bạn được không?",
+   "keywords": [
+    "wait",
+    "inside",
+    "shelter"
+   ]
+  },
+  {
+   "id": "t17",
+   "en": "It's so cold today. Stay warm!",
+   "vi": "Hôm nay lạnh quá. Giữ ấm nhé!",
+   "keywords": [
+    "cold",
+    "warm"
+   ]
+  },
+  {
+   "id": "t18",
+   "en": "That's okay. I'm just glad the bus came.",
+   "vi": "Không sao. Tôi chỉ mừng là xe buýt đã đến.",
+   "keywords": [
+    "glad",
+    "bus",
+    "came"
+   ]
+  },
+  {
+   "id": "t19",
+   "en": "It's dark and I can't see the signs. Can you tell me when we get to the hospital?",
+   "vi": "Trời tối và tôi không nhìn thấy biển báo. Khi đến bệnh viện bạn báo tôi được không?",
+   "keywords": [
+    "dark",
+    "tell",
+    "hospital"
+   ]
+  },
+  {
+   "id": "t20",
+   "en": "Sorry, let me check — do you mean this bus ends at the next stop?",
+   "vi": "Xin lỗi, để tôi kiểm tra lại — ý bạn là xe này dừng chạy ở trạm tới à?",
+   "keywords": [
+    [
+     "mean",
+     "check"
+    ],
+    [
+     "ends",
+     "end",
+     "next stop"
+    ]
+   ]
+  },
+  {
+   "id": "t21",
+   "en": "Is this my stop? Where do I wait for the next bus?",
+   "vi": "Đây là trạm của tôi phải không? Tôi chờ chuyến sau ở đâu?",
+   "keywords": [
+    "stop",
+    "wait",
+    "next"
+   ]
+  },
+  {
+   "id": "t22",
+   "en": "Thanks for your help. Have a good night!",
+   "vi": "Cảm ơn bạn đã giúp. Chúc buổi tối vui vẻ!",
+   "keywords": [
+    "thanks",
+    "help",
+    "night"
+   ]
+  },
+  {
+   "id": "t23",
+   "en": "Sorry to bother you. My phone is almost dead. Could I borrow your charger for a minute?",
+   "vi": "Xin lỗi đã làm phiền. Điện thoại tôi sắp hết pin. Tôi mượn sạc của bạn một chút được không?",
+   "keywords": [
+    "phone",
+    "borrow",
+    "charger"
+   ]
+  },
+  {
+   "id": "t24",
+   "en": "Sorry, I didn't hear the announcement. What did the driver say?",
+   "vi": "Xin lỗi, tôi không nghe rõ thông báo. Tài xế nói gì vậy?",
+   "keywords": [
+    "hear",
+    "announcement",
+    "say"
+   ]
+  },
+  {
+   "id": "t25",
+   "en": "Excuse me, is this bus still running tonight?",
+   "vi": "Xin lỗi, tối nay xe buýt này còn chạy không?",
+   "keywords": [
+    "still",
+    "running",
+    "tonight"
+   ]
+  },
+  {
+   "id": "t26",
+   "en": "Girls, hold my hand. Our stop is next.",
+   "vi": "Các con, nắm tay mẹ nhé. Trạm tới là mình xuống.",
+   "keywords": [
+    "hold",
+    "hand",
+    "next"
+   ]
+  },
+  {
+   "id": "t27",
+   "en": "Can my daughter sit here with me?",
+   "vi": "Con gái tôi ngồi đây với tôi được không?",
+   "keywords": [
+    "daughter",
+    "sit"
+   ]
+  },
+  {
+   "id": "t28",
+   "en": "How much is a monthly pass?",
+   "vi": "Vé tháng bao nhiêu tiền?",
+   "keywords": [
+    "much",
+    "monthly",
+    "pass"
+   ]
   }
  ],
  "notes": [
@@ -145,6 +318,18 @@
   {
    "en": "Many people say “Thank you!” to the driver when they get off.",
    "vi": "Nhiều người nói “Thank you!” với tài xế khi xuống xe."
+  },
+  {
+   "en": "Regina winter: in deep cold, buses can be late or cancelled. Check the bus app before you leave, and wait in a heated shelter if there is one.",
+   "vi": "Mùa đông ở Regina: khi trời rất lạnh, xe buýt có thể trễ hoặc bị huỷ. Hãy xem ứng dụng xe buýt trước khi đi, và chờ trong nhà chờ có sưởi nếu có."
+  },
+  {
+   "en": "Cold drains your phone battery fast. Keep your phone in an inside pocket and charge it before you go out.",
+   "vi": "Trời lạnh làm điện thoại nhanh hết pin. Hãy để điện thoại trong túi áo bên trong và sạc đầy trước khi ra ngoài."
+  },
+  {
+   "en": "Winter nights are dark early. Ask the driver to tell you your stop, and sit near the front.",
+   "vi": "Đêm mùa đông tối rất sớm. Hãy nhờ tài xế báo trạm của bạn, và ngồi gần phía trước."
   }
  ],
  "dialogue": {
@@ -279,6 +464,109 @@
    ],
    "character": "marc",
    "mood": "listening"
+  },
+  {
+   "id": "night-bus",
+   "icon": "❄️",
+   "character": "omar",
+   "mood": "listening",
+   "role": {
+    "en": "Night bus driver",
+    "vi": "Tài xế xe buýt đêm"
+   },
+   "title": {
+    "en": "Late bus on a cold night",
+    "vi": "Xe buýt trễ trong đêm lạnh"
+   },
+   "goal": {
+    "en": "Get on a late bus in the cold, check an announcement you half-heard and find where to wait for the next bus.",
+    "vi": "Lên một chuyến xe buýt trễ trong trời lạnh, hỏi lại thông báo bạn nghe không rõ và biết chờ chuyến sau ở đâu."
+   },
+   "taskOutcome": {
+    "en": "You rode a late bus on a cold, dark night, checked an announcement and found your next bus.",
+    "vi": "Bạn đã đi một chuyến xe buýt trễ trong đêm lạnh và tối, hỏi lại thông báo và tìm được chuyến xe tiếp theo.",
+    "can": {
+     "en": "Take the bus in winter when plans change",
+     "vi": "Đi xe buýt mùa đông khi lịch thay đổi"
+    }
+   },
+   "turns": [
+    {
+     "other": {
+      "en": "Hi there. Sorry about the wait. The roads are icy tonight.",
+      "vi": "Chào bạn. Xin lỗi đã để bạn chờ. Tối nay đường đóng băng."
+     },
+     "you": [
+      "t18"
+     ],
+     "hint": {
+      "vi": "Nói không sao, bạn mừng là xe đã đến"
+     },
+     "mood": "greeting"
+    },
+    {
+     "other": {
+      "en": "Just tap your card or pay the fare here.",
+      "vi": "Bạn chạm thẻ hoặc trả tiền vé ở đây."
+     },
+     "you": [
+      "t19"
+     ],
+     "hint": {
+      "vi": "Trời tối: nhờ tài xế báo khi đến bệnh viện"
+     }
+    },
+    {
+     "other": {
+      "en": "(on the speaker) Attention, folks… this bus ends at the next stop… the next bus is right behind us.",
+      "vi": "(Thông báo qua loa, nghe không rõ) Mọi người chú ý… xe này dừng chạy ở trạm tới… chuyến sau đang chạy ngay phía sau."
+     },
+     "you": [
+      "t20"
+     ],
+     "hint": {
+      "vi": "Bạn nghe không rõ, có hai ý: hỏi lại để kiểm tra"
+     },
+     "offScript": {
+      "kind": "twoInOne",
+      "confirm": [
+       "ends",
+       "end",
+       "next stop"
+      ]
+     },
+     "reply": {
+      "en": "Yes, this bus ends at the next stop. The next bus is right behind us.",
+      "vi": "Đúng, xe này dừng chạy ở trạm tới. Chuyến sau đang chạy ngay phía sau."
+     }
+    },
+    {
+     "other": {
+      "en": "Okay, this is the last stop for this bus.",
+      "vi": "Được rồi, đây là trạm cuối của xe này."
+     },
+     "you": [
+      "t21"
+     ],
+     "hint": {
+      "vi": "Hỏi có phải trạm của bạn không và chờ chuyến sau ở đâu"
+     },
+     "mood": "thinking"
+    },
+    {
+     "other": {
+      "en": "Wait in the heated shelter, right there. The next bus goes to the hospital.",
+      "vi": "Bạn chờ trong nhà chờ có sưởi ngay đó. Chuyến sau có đi đến bệnh viện."
+     },
+     "you": [
+      "t22"
+     ],
+     "hint": {
+      "vi": "Cảm ơn tài xế và chúc buổi tối vui vẻ"
+     },
+     "mood": "happy"
+    }
+   ]
   }
  ],
  "sos": {
