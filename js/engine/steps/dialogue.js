@@ -4,6 +4,7 @@ import { esc, bi, biVi, button, shuffle } from "../../ui/dom.js";
 import { speak, stop, canHear } from "../../speech/tts.js";
 import { characterSVG, getCharacter } from "../../ui/characters.js";
 import { gistFor } from "../gist.js";
+import { manifestReady } from "../../speech/audio.js";
 
 const lineRef = (pack, i) => ({ pack: pack.id, ref: "d-" + i });
 const smooth = () => (matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth");
@@ -54,6 +55,7 @@ export default {
     async function hearAll(r) {
       const t = ++token;
       rate = r;
+      if (!manifestReady()) statusVi("Loading the audio…", "Đang tải âm thanh…");
       if (!(await canHear(lines.map((_, i) => lineRef(pack, i))))) { if (t === token) noAudio(); return; }
       if (t !== token) return;
       statusVi("Listening…", "Đang nghe…");
@@ -137,10 +139,10 @@ export default {
           '<div class="seg small rate-seg" id="dlg-rate" role="radiogroup"' + (silent ? " hidden" : "") + '>' + [[1, "▶ 1×"], [0.75, "🐢 0.75×"]].map(([r, t]) =>
             '<button class="seg-opt' + (r === rate ? " on" : "") + '" role="radio" aria-checked="' + (r === rate) + '" data-r="' + r + '">' + t + "</button>").join("") + "</div>" +
           '<div class="chat">' + lines.map((l, i) =>
-            '<button class="bubble ' + l.speaker + (l.speaker === "you" ? " mine" : "") + '" data-i="' + i + '" hidden>' +
+            "<" + (silent ? 'div class="bubble read vi-open ' : 'button class="bubble ') + l.speaker + (l.speaker === "you" ? " mine" : "") + '" data-i="' + i + '" hidden>' +
               '<span class="who">' + (l.speaker === "you" ? esc(pack.roles.you.en) + " · " + esc(pack.roles.you.vi) + ' <span class="mine-tag" lang="vi">Câu của bạn</span>'
                 : (char ? esc(char.name) + " · " : "") + esc(pack.roles.other.en) + " · " + esc(pack.roles.other.vi)) + "</span>" +
-              '<span class="line">' + esc(l.en) + '</span><span class="vi">' + esc(l.vi) + "</span></button>").join("") + "</div>" +
+              '<span class="line">' + esc(l.en) + '</span><span class="vi">' + esc(l.vi) + "</span></" + (silent ? "div>" : "button>")).join("") + "</div>" +
           button({ en: "Play it all again", vi: "Nghe lại cả đoạn", icon: "🔁", kind: "secondary", id: "dlg-all", attrs: "hidden" }) +
           button({ en: "Next", vi: "Tiếp theo", kind: "primary sticky", id: "dlg-next", attrs: "hidden" }) +
         "</div>";

@@ -691,4 +691,5 @@ html.vi-minimal .tabs .tab-txt > .vi:not(.en-sub) { display: none; }
 .lesson[data-register="build"] .answer-line { min-height: 96px; border: 2px solid color-mix(in srgb, var(--board) 40%, transparent); background: color-mix(in srgb, var(--board) 10%, var(--surface)); box-shadow: inset 0 2px 6px rgba(0,0,0,.08); }
 .lesson[data-register="build"] .tiles { padding: 18px 12px 22px; border-radius: var(--r-lg); background: linear-gradient(180deg, var(--wood-top), var(--wood)); box-shadow: inset 0 -8px 0 var(--wood-2), var(--sh-1); }
 .lesson[data-register="build"] .tiles .tile { box-shadow: 0 4px 0 var(--wood-2); border-color: transparent; }
+.listen-first .bubble.read { cursor: default; }
 .listen-first [hidden] { display: none !important; } /* .bubble/.btn set display, which would beat the UA [hidden] rule */
