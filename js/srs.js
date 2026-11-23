@@ -226,9 +226,13 @@ export function numbersMatch(target, texts) {
   const covers = (need, have) => { const left = have.slice(); return need.every(n => { const i = left.indexOf(n); if (i < 0) return false; left.splice(i, 1); return true; }); };
   return [].concat(texts).some(tx => {
     const got = numbersIn(tx);
-    if (!covers(wantMonths, got.filter(isMonth))) return false; // months by name, in any order ("the fourth of March")
+    // Months by name, in any order ("the fourth of March"); an answer with no month name may give it as a number ("1990-05-05").
+    const gotMonths = got.filter(isMonth), numericMonth = wantMonths.length && !gotMonths.length;
+    if (!numericMonth && !covers(wantMonths, gotMonths)) return false;
     const rest = got.filter(n => !isMonth(n));
-    if (!wantRest.length || covers(wantRest.map(strip), rest.map(strip))) return true;
+    const need = numericMonth ? wantRest.concat(wantMonths.map(m => m.slice(1))) : wantRest;
+    if (!need.length || covers(need.map(strip), rest.map(strip))) return true;
+    if (numericMonth) return false;
     const seq = wantRest.join("");
     for (let i = 0; i < rest.length; i++) for (let j = i, run = ""; j < rest.length && run.length < seq.length; j++) if ((run += rest[j]) === seq) return true;
     return false;
