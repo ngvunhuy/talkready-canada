@@ -1,0 +1,611 @@
+{
+ "schemaVersion": 1,
+ "id": "cafe-30-training-coworker",
+ "version": 1,
+ "status": "complete",
+ "level": "a2",
+ "icon": "🎓",
+ "title": {
+  "en": "Café 30 · Training a new coworker",
+  "vi": "Cà phê 30 · Hướng dẫn đồng nghiệp mới"
+ },
+ "canDo": {
+  "en": "I can show a new coworker the espresso machine with short 1–3 step instructions and check that they understand.",
+  "vi": "Tôi có thể chỉ đồng nghiệp mới cách dùng máy espresso bằng hướng dẫn ngắn 1–3 bước và kiểm tra xem họ hiểu chưa."
+ },
+ "taskOutcome": {
+  "en": "You showed a new coworker how to make an espresso, step by step.",
+  "vi": "Bạn đã chỉ đồng nghiệp mới cách pha espresso, từng bước một.",
+  "can": {
+   "en": "Show a new coworker a simple task, step by step",
+   "vi": "Chỉ đồng nghiệp mới một việc đơn giản, từng bước một"
+  }
+ },
+ "hero": {
+  "character": "baohoa",
+  "scene": "cafe",
+  "hookEn": "Mai Anh, our senior barista, asks you to train a new coworker on the espresso machine.",
+  "hookVi": "Chị Mai Anh, nhân viên pha chế lâu năm, nhờ bạn hướng dẫn đồng nghiệp mới dùng máy espresso.",
+  "phrase": "1"
+ },
+ "roles": {
+  "you": {
+   "en": "Barista",
+   "vi": "Nhân viên pha chế"
+  },
+  "other": {
+   "en": "Coworker",
+   "vi": "Đồng nghiệp"
+  }
+ },
+ "phrases": [
+  {
+   "id": "1",
+   "n": 1,
+   "en": "Let me show you the espresso machine.",
+   "vi": "Để tôi chỉ bạn máy pha espresso.",
+   "keywords": [
+    "show",
+    "espresso",
+    "machine"
+   ]
+  },
+  {
+   "id": "2",
+   "n": 2,
+   "en": "First, grind the coffee.",
+   "vi": "Đầu tiên, xay cà phê.",
+   "keywords": [
+    "first",
+    "grind"
+   ]
+  },
+  {
+   "id": "3",
+   "n": 3,
+   "en": "Then, put it in the handle and press it down.",
+   "vi": "Sau đó, cho vào tay cầm và nén xuống.",
+   "keywords": [
+    "handle",
+    "press"
+   ]
+  },
+  {
+   "id": "4",
+   "n": 4,
+   "en": "Next, lock it in and press this button.",
+   "vi": "Tiếp theo, gắn chặt vào máy và bấm nút này.",
+   "keywords": [
+    "lock",
+    "button"
+   ]
+  },
+  {
+   "id": "5",
+   "n": 5,
+   "en": "Wait about twenty-five seconds.",
+   "vi": "Chờ khoảng hai mươi lăm giây.",
+   "keywords": [
+    "wait",
+    "seconds"
+   ]
+  },
+  {
+   "id": "6",
+   "n": 6,
+   "en": "Careful, it's hot!",
+   "vi": "Cẩn thận, nóng đấy!",
+   "keywords": [
+    "careful",
+    "hot"
+   ]
+  },
+  {
+   "id": "7",
+   "n": 7,
+   "en": "Now you try.",
+   "vi": "Giờ bạn thử nhé.",
+   "keywords": [
+    "now",
+    "try"
+   ]
+  },
+  {
+   "id": "8",
+   "n": 8,
+   "en": "Yes, that's right. Good job!",
+   "vi": "Đúng rồi. Làm tốt lắm!",
+   "keywords": [
+    "right",
+    "job"
+   ]
+  },
+  {
+   "id": "9",
+   "n": 9,
+   "en": "Almost. Press it down a little harder.",
+   "vi": "Gần đúng rồi. Nén mạnh hơn một chút.",
+   "keywords": [
+    "almost",
+    "harder"
+   ]
+  },
+  {
+   "id": "10",
+   "n": 10,
+   "en": "Do you have any questions?",
+   "vi": "Bạn có câu hỏi gì không?",
+   "keywords": [
+    "questions"
+   ]
+  },
+  {
+   "id": "11",
+   "n": 11,
+   "en": "If you're not sure, ask me or Mai Anh.",
+   "vi": "Nếu không chắc, hãy hỏi tôi hoặc chị Mai Anh.",
+   "keywords": [
+    "sure",
+    "ask"
+   ]
+  },
+  {
+   "id": "12",
+   "n": 12,
+   "en": "Can you show me one time?",
+   "vi": "Chị chỉ em một lần được không?",
+   "keywords": [
+    "show"
+   ]
+  },
+  {
+   "id": "13",
+   "n": 13,
+   "en": "Sorry, can you show me how?",
+   "vi": "Xin lỗi, chị chỉ em cách làm được không?",
+   "keywords": [
+    "show",
+    "how"
+   ]
+  },
+  {
+   "id": "14",
+   "n": 14,
+   "en": "Let me ask Mai Anh.",
+   "vi": "Để tôi hỏi chị Mai Anh.",
+   "keywords": [
+    "ask"
+   ]
+  },
+  {
+   "id": "15",
+   "n": 15,
+   "en": "Sorry, let me check — do you mean the milk steamer first, not the espresso?",
+   "vi": "Xin lỗi, để tôi kiểm tra lại — ý bạn là làm vòi đánh sữa trước, không phải espresso à?",
+   "keywords": [
+    [
+     "mean",
+     "check"
+    ],
+    [
+     "steamer",
+     "steam"
+    ],
+    [
+     "milk"
+    ]
+   ]
+  },
+  {
+   "id": "16",
+   "n": 16,
+   "en": "Just to confirm, you would like me to show you a latte and the cleaning?",
+   "vi": "Xác nhận lại nhé, bạn muốn tôi chỉ cách làm latte và cách vệ sinh máy à?",
+   "keywords": [
+    [
+     "confirm",
+     "confirming"
+    ],
+    [
+     "latte"
+    ],
+    [
+     "cleaning",
+     "clean"
+    ]
+   ]
+  },
+  {
+   "id": "17",
+   "n": 17,
+   "en": "One step at a time.",
+   "vi": "Từng bước một.",
+   "keywords": [
+    "step",
+    "time"
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "en": "Give one step at a time: “First …”, “Then …”, “Next …”. Short steps are easy to follow.",
+   "vi": "Hướng dẫn từng bước một: “First …” (đầu tiên), “Then …” (sau đó), “Next …” (tiếp theo). Bước ngắn thì dễ làm theo."
+  },
+  {
+   "en": "Let the new person try. Say what is good first, then one thing to fix.",
+   "vi": "Để người mới tự làm thử. Khen điều làm tốt trước, rồi chỉ một điều cần sửa."
+  },
+  {
+   "en": "If the machine makes a strange noise or leaks, stop and call Jake early. That is a safety rule, never a failure.",
+   "vi": "Nếu máy kêu lạ hoặc bị rò nước, hãy dừng lại và gọi anh Jake sớm. Đó là quy tắc an toàn, không bao giờ là thất bại."
+  }
+ ],
+ "dialogue": {
+  "title": {
+   "en": "Training Leo, with Mai Anh watching",
+   "vi": "Hướng dẫn Leo, có chị Mai Anh theo dõi"
+  },
+  "lines": [
+   {
+    "speaker": "other",
+    "en": "Hi! Mai Anh here. Today you train Leo on the espresso machine. I'll watch.",
+    "vi": "(Chị Mai Anh nói) Chào em! Chị Mai Anh đây. Hôm nay em hướng dẫn Leo dùng máy espresso. Chị sẽ đứng xem."
+   },
+   {
+    "speaker": "other",
+    "en": "Hi, I'm Leo. It's my first day.",
+    "vi": "(Leo nói) Chào, mình là Leo. Hôm nay là ngày đầu của mình."
+   },
+   {
+    "speaker": "you",
+    "phrase": "1"
+   },
+   {
+    "speaker": "other",
+    "en": "Great, thanks!",
+    "vi": "Tuyệt, cảm ơn nhé!"
+   },
+   {
+    "speaker": "you",
+    "phrase": "2"
+   },
+   {
+    "speaker": "you",
+    "phrase": "3"
+   },
+   {
+    "speaker": "other",
+    "en": "Like this?",
+    "vi": "Như thế này à?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "9"
+   },
+   {
+    "speaker": "other",
+    "en": "Okay. Is this right?",
+    "vi": "Được. Thế này đúng chưa?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "8"
+   },
+   {
+    "speaker": "you",
+    "phrase": "4"
+   },
+   {
+    "speaker": "you",
+    "phrase": "5"
+   },
+   {
+    "speaker": "you",
+    "phrase": "6"
+   },
+   {
+    "speaker": "other",
+    "en": "Wow, it looks good!",
+    "vi": "Ồ, trông ngon quá!"
+   },
+   {
+    "speaker": "you",
+    "phrase": "7"
+   },
+   {
+    "speaker": "other",
+    "en": "Nice training, you two!",
+    "vi": "(Chị Mai Anh nói) Hai em làm tốt lắm!"
+   }
+  ],
+  "character": "baohoa"
+ },
+ "chunks": [
+  "1",
+  "2",
+  "4",
+  "7",
+  "9"
+ ],
+ "roleplays": [
+  {
+   "id": "espresso",
+   "icon": "☕",
+   "character": "leo",
+   "mood": "listening",
+   "title": {
+    "en": "Show Leo the espresso machine",
+    "vi": "Chỉ Leo dùng máy espresso"
+   },
+   "goal": {
+    "en": "Show Leo how to make an espresso in short steps, check his two-in-one question, and help him try.",
+    "vi": "Chỉ Leo cách pha espresso bằng các bước ngắn, kiểm tra câu hỏi hai ý của bạn ấy, và giúp bạn ấy làm thử."
+   },
+   "turns": [
+    {
+     "other": {
+      "en": "Hi! I'm Leo. It's my first day.",
+      "vi": "Chào! Mình là Leo. Hôm nay là ngày đầu của mình."
+     },
+     "you": [
+      "1"
+     ],
+     "hint": {
+      "vi": "Nói: để tôi chỉ bạn máy espresso"
+     },
+     "mood": "greeting"
+    },
+    {
+     "other": {
+      "en": "Thanks! Where do I start?",
+      "vi": "Cảm ơn! Mình bắt đầu từ đâu?"
+     },
+     "you": [
+      "2"
+     ],
+     "hint": {
+      "vi": "Đầu tiên, xay cà phê"
+     }
+    },
+    {
+     "other": {
+      "en": "Okay, done. What's next?",
+      "vi": "Được, xong rồi. Tiếp theo là gì?"
+     },
+     "you": [
+      "3"
+     ],
+     "hint": {
+      "vi": "Cho vào tay cầm và nén xuống"
+     }
+    },
+    {
+     "other": {
+      "en": "Got it. And then?",
+      "vi": "Hiểu rồi. Rồi sao nữa?"
+     },
+     "you": [
+      "4",
+      "5"
+     ],
+     "hint": {
+      "vi": "Gắn vào máy, bấm nút; chờ khoảng 25 giây"
+     }
+    },
+    {
+     "other": {
+      "en": "Cool! Can you show me a latte, and the cleaning too?",
+      "vi": "Hay quá! Bạn chỉ mình làm latte, và cả cách vệ sinh máy nữa nhé?"
+     },
+     "you": [
+      "16"
+     ],
+     "hint": {
+      "vi": "Hai việc trong một câu: nói lại để kiểm tra"
+     },
+     "offScript": {
+      "kind": "twoInOne",
+      "confirm": [
+       "latte",
+       "cleaning",
+       "clean"
+      ]
+     },
+     "reply": {
+      "en": "Yes, a latte and the cleaning. Thanks!",
+      "vi": "Đúng, latte và vệ sinh máy. Cảm ơn nhé!"
+     }
+    },
+    {
+     "other": {
+      "en": "Okay, my turn. I'll press it down now. Like this?",
+      "vi": "Được, tới lượt mình. Mình nén xuống đây. Như thế này à?"
+     },
+     "you": [
+      "9"
+     ],
+     "hint": {
+      "vi": "Gần đúng; nén mạnh hơn một chút"
+     }
+    },
+    {
+     "other": {
+      "en": "Okay. Is this right?",
+      "vi": "Được. Thế này đúng chưa?"
+     },
+     "you": [
+      "8"
+     ],
+     "hint": {
+      "vi": "Đúng rồi, làm tốt lắm"
+     }
+    },
+    {
+     "other": {
+      "en": "Thanks! You're a good teacher.",
+      "vi": "Cảm ơn! Bạn dạy hay lắm."
+     },
+     "you": [
+      "10"
+     ],
+     "hint": {
+      "vi": "Hỏi bạn ấy có câu hỏi gì không"
+     },
+     "mood": "happy"
+    },
+    {
+     "other": {
+      "en": "No questions right now.",
+      "vi": "Bây giờ thì chưa có câu hỏi nào."
+     },
+     "you": [
+      "11"
+     ],
+     "hint": {
+      "vi": "Nếu không chắc thì hỏi bạn hoặc chị Mai Anh"
+     },
+     "mood": "happy"
+    }
+   ]
+  },
+  {
+   "id": "steamer",
+   "icon": "🥛",
+   "character": "nora",
+   "mood": "listening",
+   "title": {
+    "en": "Show Nora, a new coworker",
+    "vi": "Chỉ Nora, đồng nghiệp mới"
+   },
+   "goal": {
+    "en": "Show Nora the espresso steps, check when she changes her mind, and let her try.",
+    "vi": "Chỉ Nora các bước pha espresso, kiểm tra khi bạn ấy đổi ý, và để bạn ấy làm thử."
+   },
+   "turns": [
+    {
+     "other": {
+      "en": "Hi! I'm Nora, I'm new. Can I get a quick look at the machine? I'll take notes.",
+      "vi": "(Nói nhanh, tự nhiên) Chào! Mình là Nora, mình mới vào. Cho mình xem máy một chút nhé? Mình sẽ ghi chép."
+     },
+     "you": [
+      "1"
+     ],
+     "hint": {
+      "vi": "Câu nói nhanh: nói “để tôi chỉ bạn máy espresso”"
+     },
+     "mood": "greeting"
+    },
+    {
+     "other": {
+      "en": "Great. What do I do first?",
+      "vi": "Tuyệt. Mình làm gì trước?"
+     },
+     "you": [
+      "2"
+     ],
+     "hint": {
+      "vi": "Đầu tiên, xay cà phê"
+     }
+    },
+    {
+     "other": {
+      "en": "Oh, actually — can we do the milk steamer first? I'm a little scared of it.",
+      "vi": "À, thật ra — mình làm vòi đánh sữa trước được không? Mình hơi sợ nó."
+     },
+     "you": [
+      "15"
+     ],
+     "hint": {
+      "vi": "Bạn ấy đổi ý: kiểm tra lại"
+     },
+     "offScript": {
+      "kind": "changeMind",
+      "confirm": [
+       "steamer",
+       "steam",
+       "milk"
+      ]
+     },
+     "reply": {
+      "en": "Yes, the steamer first, please. Thanks!",
+      "vi": "Đúng, vòi đánh sữa trước nhé. Cảm ơn!"
+     }
+    },
+    {
+     "other": {
+      "en": "Wow, the steamer is so loud!",
+      "vi": "Ồ, vòi đánh sữa kêu to quá!"
+     },
+     "you": [
+      "6"
+     ],
+     "hint": {
+      "vi": "Nhắc: cẩn thận, nóng đấy!"
+     }
+    },
+    {
+     "other": {
+      "en": "Okay, back to the espresso. What's next?",
+      "vi": "Được, quay lại espresso. Tiếp theo là gì?"
+     },
+     "you": [
+      "3",
+      "17"
+     ],
+     "hint": {
+      "vi": "Cho vào tay cầm, nén xuống; từng bước một"
+     }
+    },
+    {
+     "other": {
+      "en": "Then what?",
+      "vi": "Rồi sao nữa?"
+     },
+     "you": [
+      "4",
+      "5"
+     ],
+     "hint": {
+      "vi": "Gắn vào máy, bấm nút; chờ khoảng 25 giây"
+     }
+    },
+    {
+     "other": {
+      "en": "Done! Is this right?",
+      "vi": "Xong! Thế này đúng chưa?"
+     },
+     "you": [
+      "8"
+     ],
+     "hint": {
+      "vi": "Đúng rồi, làm tốt lắm"
+     }
+    },
+    {
+     "other": {
+      "en": "Thanks so much!",
+      "vi": "Cảm ơn bạn nhiều!"
+     },
+     "you": [
+      "11"
+     ],
+     "hint": {
+      "vi": "Nếu không chắc thì hỏi bạn hoặc chị Mai Anh"
+     },
+     "mood": "happy"
+    }
+   ]
+  }
+ ],
+ "sos": {
+  "title": {
+   "en": "When you're not sure how to explain",
+   "vi": "Khi bạn không chắc cách giải thích"
+  },
+  "phrases": [
+   "12",
+   "13",
+   "14"
+  ]
+ }
+}

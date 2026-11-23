@@ -1,0 +1,622 @@
+{
+ "schemaVersion": 1,
+ "id": "cafe-29-shift-handover",
+ "version": 1,
+ "status": "complete",
+ "level": "a2",
+ "icon": "📋",
+ "title": {
+  "en": "Café 29 · Shift handover: done, left, watch",
+  "vi": "Cà phê 29 · Bàn giao ca: đã xong, còn lại, cần để ý"
+ },
+ "canDo": {
+  "en": "I can tell the next barista what is done, what is left and what to watch, and check what they ask.",
+  "vi": "Tôi có thể nói cho người pha chế ca sau việc gì đã xong, việc gì còn lại, điều gì cần để ý, và kiểm tra lại điều họ hỏi."
+ },
+ "taskOutcome": {
+  "en": "You gave a clear handover: what is done, what is left and what to watch.",
+  "vi": "Bạn đã bàn giao ca rõ ràng: việc đã xong, việc còn lại và điều cần để ý.",
+  "can": {
+   "en": "Give a shift handover to the next barista",
+   "vi": "Bàn giao ca cho người pha chế ca sau"
+  }
+ },
+ "hero": {
+  "character": "baohoa",
+  "scene": "cafe",
+  "hookEn": "Meet Mai Anh, our senior barista. Your shift ends — hand over to her.",
+  "hookVi": "Đây là chị Mai Anh, nhân viên pha chế lâu năm. Hết ca rồi — hãy bàn giao cho chị ấy.",
+  "phrase": "1"
+ },
+ "roles": {
+  "you": {
+   "en": "Barista",
+   "vi": "Nhân viên pha chế"
+  },
+  "other": {
+   "en": "Coworker",
+   "vi": "Đồng nghiệp"
+  }
+ },
+ "phrases": [
+  {
+   "id": "1",
+   "n": 1,
+   "en": "Here is a quick handover.",
+   "vi": "Đây là phần bàn giao nhanh.",
+   "keywords": [
+    "quick",
+    "handover"
+   ]
+  },
+  {
+   "id": "2",
+   "n": 2,
+   "en": "The tables are done.",
+   "vi": "Bàn đã lau xong.",
+   "keywords": [
+    [
+     "tables",
+     "table"
+    ],
+    "done"
+   ]
+  },
+  {
+   "id": "3",
+   "n": 3,
+   "en": "I restocked the cups and lids.",
+   "vi": "Tôi đã bổ sung cốc và nắp.",
+   "keywords": [
+    [
+     "restocked",
+     "restock"
+    ],
+    [
+     "cups",
+     "cup"
+    ],
+    [
+     "lids",
+     "lid"
+    ]
+   ]
+  },
+  {
+   "id": "4",
+   "n": 4,
+   "en": "The dishes are not done yet.",
+   "vi": "Chén bát chưa rửa xong.",
+   "keywords": [
+    [
+     "dishes",
+     "dish"
+    ],
+    [
+     "yet",
+     "not"
+    ]
+   ]
+  },
+  {
+   "id": "5",
+   "n": 5,
+   "en": "We are low on oat milk.",
+   "vi": "Chúng ta sắp hết sữa yến mạch.",
+   "keywords": [
+    "low",
+    "oat"
+   ]
+  },
+  {
+   "id": "6",
+   "n": 6,
+   "en": "Table four is waiting for a muffin.",
+   "vi": "Bàn số bốn đang chờ một bánh muffin.",
+   "keywords": [
+    [
+     "four",
+     "4"
+    ],
+    "muffin"
+   ]
+  },
+  {
+   "id": "7",
+   "n": 7,
+   "en": "Please watch the milk fridge. It's a little warm.",
+   "vi": "Nhớ để ý tủ lạnh sữa nhé. Nó hơi ấm.",
+   "keywords": [
+    "watch",
+    "fridge",
+    "warm"
+   ]
+  },
+  {
+   "id": "8",
+   "n": 8,
+   "en": "I told Jake about it.",
+   "vi": "Tôi đã báo anh Jake rồi.",
+   "keywords": [
+    [
+     "told",
+     "tell"
+    ],
+    [
+     "jake",
+     "jack"
+    ]
+   ]
+  },
+  {
+   "id": "9",
+   "n": 9,
+   "en": "A mobile order is coming at three.",
+   "vi": "Có một đơn đặt qua ứng dụng lúc ba giờ.",
+   "keywords": [
+    "mobile",
+    [
+     "three",
+     "3"
+    ]
+   ]
+  },
+  {
+   "id": "10",
+   "n": 10,
+   "en": "Thanks. Have a good shift!",
+   "vi": "Cảm ơn. Chúc ca làm việc vui vẻ!",
+   "keywords": [
+    "thanks",
+    "shift"
+   ]
+  },
+  {
+   "id": "11",
+   "n": 11,
+   "en": "The dishwasher is full.",
+   "vi": "Máy rửa chén đầy rồi.",
+   "keywords": [
+    "dishwasher",
+    "full"
+   ]
+  },
+  {
+   "id": "12",
+   "n": 12,
+   "en": "Sorry, I forgot one thing.",
+   "vi": "Xin lỗi, tôi quên một việc.",
+   "keywords": [
+    "forgot",
+    "thing"
+   ]
+  },
+  {
+   "id": "13",
+   "n": 13,
+   "en": "Can you write it down for me?",
+   "vi": "Bạn viết ra giúp tôi được không?",
+   "keywords": [
+    "write",
+    "down"
+   ]
+  },
+  {
+   "id": "14",
+   "n": 14,
+   "en": "Sorry, I'm still learning.",
+   "vi": "Xin lỗi, tôi vẫn đang học.",
+   "keywords": [
+    "still",
+    "learning"
+   ]
+  },
+  {
+   "id": "15",
+   "n": 15,
+   "en": "Sorry, let me check — do you mean the oat milk, not the almond milk?",
+   "vi": "Xin lỗi, để em kiểm tra lại — ý chị là sữa yến mạch, không phải sữa hạnh nhân ạ?",
+   "keywords": [
+    [
+     "mean",
+     "check"
+    ],
+    [
+     "oat"
+    ],
+    [
+     "almond"
+    ]
+   ]
+  },
+  {
+   "id": "16",
+   "n": 16,
+   "en": "Just to confirm, you would like me to finish the dishes and take out the trash?",
+   "vi": "Xác nhận lại nhé, chị muốn em rửa xong chén bát và đổ rác ạ?",
+   "keywords": [
+    [
+     "confirm",
+     "confirming"
+    ],
+    [
+     "dishes",
+     "dish"
+    ],
+    [
+     "trash"
+    ]
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "en": "A good handover has three parts: what is done, what is left, and what to watch.",
+   "vi": "Bàn giao tốt có ba phần: việc đã xong, việc còn lại, và điều cần để ý."
+  },
+  {
+   "en": "If something is not safe, like a warm milk fridge, tell Jake early. Calling the manager early is a safety rule, never a failure.",
+   "vi": "Nếu có gì không an toàn, như tủ sữa bị ấm, hãy báo anh Jake sớm. Gọi quản lý sớm là quy tắc an toàn, không bao giờ là thất bại."
+  },
+  {
+   "en": "Short and clear is best: “done”, “not done yet”, “please watch …”.",
+   "vi": "Ngắn gọn và rõ ràng là tốt nhất: “done” (xong rồi), “not done yet” (chưa xong), “please watch …” (nhớ để ý …)."
+  }
+ ],
+ "dialogue": {
+  "title": {
+   "en": "Meet Mai Anh: the end of your shift",
+   "vi": "Gặp chị Mai Anh: cuối ca của bạn"
+  },
+  "lines": [
+   {
+    "speaker": "other",
+    "en": "Hi! I'm Mai Anh, the senior barista. I'm on the next shift.",
+    "vi": "Chào em! Chị là Mai Anh, nhân viên pha chế lâu năm. Chị làm ca sau."
+   },
+   {
+    "speaker": "other",
+    "en": "If you have a question, just ask me.",
+    "vi": "Nếu có thắc mắc gì, cứ hỏi chị nhé."
+   },
+   {
+    "speaker": "you",
+    "phrase": "1"
+   },
+   {
+    "speaker": "other",
+    "en": "Great. What's done?",
+    "vi": "Tốt. Việc gì xong rồi?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "2"
+   },
+   {
+    "speaker": "you",
+    "phrase": "3"
+   },
+   {
+    "speaker": "other",
+    "en": "Nice. What's left?",
+    "vi": "Tốt lắm. Còn việc gì?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "4"
+   },
+   {
+    "speaker": "you",
+    "phrase": "5"
+   },
+   {
+    "speaker": "other",
+    "en": "Okay. Anything to watch?",
+    "vi": "Được. Có gì cần để ý không?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "7"
+   },
+   {
+    "speaker": "you",
+    "phrase": "8"
+   },
+   {
+    "speaker": "other",
+    "en": "Good. You did the right thing.",
+    "vi": "Tốt. Em làm đúng rồi đấy."
+   },
+   {
+    "speaker": "you",
+    "phrase": "10"
+   }
+  ],
+  "character": "baohoa"
+ },
+ "chunks": [
+  "1",
+  "2",
+  "4",
+  "7",
+  "10"
+ ],
+ "roleplays": [
+  {
+   "id": "handover",
+   "icon": "📋",
+   "character": "baohoa",
+   "mood": "listening",
+   "title": {
+    "en": "Hand over to Mai Anh",
+    "vi": "Bàn giao cho chị Mai Anh"
+   },
+   "goal": {
+    "en": "Tell Mai Anh what is done, what is left and what to watch, and check her two requests.",
+    "vi": "Nói cho chị Mai Anh việc đã xong, việc còn lại, điều cần để ý, và kiểm tra hai yêu cầu của chị ấy."
+   },
+   "turns": [
+    {
+     "other": {
+      "en": "Hi! I'm here for the next shift. How's it going?",
+      "vi": "Chào em! Chị vào ca sau đây. Mọi việc sao rồi?"
+     },
+     "you": [
+      "1"
+     ],
+     "hint": {
+      "vi": "Nói: đây là phần bàn giao nhanh"
+     },
+     "mood": "greeting"
+    },
+    {
+     "other": {
+      "en": "Okay. What's done?",
+      "vi": "Được. Việc gì xong rồi?"
+     },
+     "you": [
+      "2",
+      "3"
+     ],
+     "hint": {
+      "vi": "Bàn đã xong; đã bổ sung cốc và nắp"
+     }
+    },
+    {
+     "other": {
+      "en": "Great. And what's left?",
+      "vi": "Tốt. Còn việc gì?"
+     },
+     "you": [
+      "4"
+     ],
+     "hint": {
+      "vi": "Chén bát chưa rửa xong"
+     }
+    },
+    {
+     "other": {
+      "en": "Okay. Can you finish the dishes before you go, and take out the trash too?",
+      "vi": "Được. Em rửa xong chén bát trước khi về, và đổ rác luôn nhé?"
+     },
+     "you": [
+      "16"
+     ],
+     "hint": {
+      "vi": "Hai việc trong một câu: nói lại để kiểm tra"
+     },
+     "offScript": {
+      "kind": "twoInOne",
+      "confirm": [
+       "dishes",
+       "dish",
+       "trash"
+      ]
+     },
+     "reply": {
+      "en": "Yes, the dishes and the trash. Thanks!",
+      "vi": "Đúng, chén bát và rác. Cảm ơn em!"
+     }
+    },
+    {
+     "other": {
+      "en": "Are we low on anything?",
+      "vi": "Mình có sắp hết gì không?"
+     },
+     "you": [
+      "5"
+     ],
+     "hint": {
+      "vi": "Sắp hết sữa yến mạch"
+     }
+    },
+    {
+     "other": {
+      "en": "Good to know. Anything to watch?",
+      "vi": "Biết vậy là tốt. Có gì cần để ý không?"
+     },
+     "you": [
+      "7"
+     ],
+     "hint": {
+      "vi": "Nhờ để ý tủ sữa vì hơi ấm"
+     }
+    },
+    {
+     "other": {
+      "en": "Does Jake know about the fridge?",
+      "vi": "Anh Jake biết chuyện tủ sữa chưa?"
+     },
+     "you": [
+      "8"
+     ],
+     "hint": {
+      "vi": "Bạn đã báo anh Jake rồi"
+     }
+    },
+    {
+     "other": {
+      "en": "Got it, I'll keep an eye on it. Anything else I should know?",
+      "vi": "Rồi, chị sẽ để ý. Còn gì chị cần biết nữa không?"
+     },
+     "you": [
+      "9"
+     ],
+     "hint": {
+      "vi": "Có đơn qua ứng dụng lúc ba giờ"
+     }
+    },
+    {
+     "other": {
+      "en": "Perfect. You can go. See you tomorrow!",
+      "vi": "Tuyệt. Em về được rồi. Mai gặp nhé!"
+     },
+     "you": [
+      "10"
+     ],
+     "hint": {
+      "vi": "Cảm ơn; chúc ca làm việc vui vẻ"
+     },
+     "mood": "happy"
+    }
+   ]
+  },
+  {
+   "id": "night",
+   "icon": "🌙",
+   "character": "priya",
+   "mood": "listening",
+   "title": {
+    "en": "Hand over to Priya",
+    "vi": "Bàn giao cho Priya"
+   },
+   "goal": {
+    "en": "Give Priya a fast handover, check her changed request, and answer Jake.",
+    "vi": "Bàn giao nhanh cho Priya, kiểm tra khi chị ấy đổi ý, và trả lời anh Jake."
+   },
+   "turns": [
+    {
+     "other": {
+      "en": "Hey! Can I get a quick handover? I've only got a minute.",
+      "vi": "(Nói nhanh, tự nhiên) Này! Bàn giao nhanh cho chị nhé? Chị chỉ có một phút thôi."
+     },
+     "you": [
+      "1"
+     ],
+     "hint": {
+      "vi": "Câu nói nhanh: nói “đây là phần bàn giao nhanh”"
+     },
+     "mood": "greeting"
+    },
+    {
+     "other": {
+      "en": "What's done and what's left?",
+      "vi": "Việc gì xong, việc gì còn?"
+     },
+     "you": [
+      "2",
+      "4"
+     ],
+     "hint": {
+      "vi": "Bàn đã xong; chén bát chưa xong"
+     }
+    },
+    {
+     "other": {
+      "en": "Okay. Anything else?",
+      "vi": "Được. Còn gì nữa không?"
+     },
+     "you": [
+      "11"
+     ],
+     "hint": {
+      "vi": "Máy rửa chén đầy rồi"
+     }
+    },
+    {
+     "other": {
+      "en": "Do we need anything?",
+      "vi": "Mình có cần gì không?"
+     },
+     "you": [
+      "5"
+     ],
+     "hint": {
+      "vi": "Sắp hết sữa yến mạch"
+     }
+    },
+    {
+     "other": {
+      "en": "Okay, I'll order more almond milk. Oh, no, wait — you said oat milk?",
+      "vi": "Được, chị sẽ đặt thêm sữa hạnh nhân. À không, khoan — em nói sữa yến mạch à?"
+     },
+     "you": [
+      "15"
+     ],
+     "hint": {
+      "vi": "Chị ấy đổi ý giữa chừng: kiểm tra lại loại sữa"
+     },
+     "offScript": {
+      "kind": "changeMind",
+      "confirm": [
+       "oat",
+       "almond"
+      ]
+     },
+     "reply": {
+      "en": "Yes, the oat milk. Got it!",
+      "vi": "Đúng, sữa yến mạch. Chị rõ rồi!"
+     }
+    },
+    {
+     "other": {
+      "en": "Anything I should watch?",
+      "vi": "Có gì chị cần để ý không?"
+     },
+     "you": [
+      "7"
+     ],
+     "hint": {
+      "vi": "Nhờ để ý tủ sữa vì hơi ấm"
+     }
+    },
+    {
+     "other": {
+      "en": "Hi, it's Jake. Thanks for telling me about the fridge. Anything else for tonight?",
+      "vi": "(Anh Jake, quản lý, nói) Chào, Jake đây. Cảm ơn em đã báo chuyện tủ sữa. Tối nay còn gì nữa không?"
+     },
+     "you": [
+      "9"
+     ],
+     "hint": {
+      "vi": "Anh Jake hỏi: nói về đơn qua ứng dụng lúc ba giờ"
+     }
+    },
+    {
+     "other": {
+      "en": "Great. Thanks — see you next time!",
+      "vi": "Tuyệt. Cảm ơn em — hẹn gặp lần sau!"
+     },
+     "you": [
+      "10"
+     ],
+     "hint": {
+      "vi": "Cảm ơn; chúc ca làm việc vui vẻ"
+     },
+     "mood": "happy"
+    }
+   ]
+  }
+ ],
+ "sos": {
+  "title": {
+   "en": "When you forget part of the handover",
+   "vi": "Khi bạn quên một phần bàn giao"
+  },
+  "phrases": [
+   "12",
+   "13",
+   "14"
+  ]
+ }
+}
