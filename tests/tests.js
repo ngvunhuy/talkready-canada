@@ -179,6 +179,14 @@ async function main() {
     await renderHome(el, go);
     const dueIds = ids(), reviewTxt = el.querySelector("#home-review").textContent;
     let sosTo = ""; const go2 = h => { sosTo = h; }; await renderHome(el, go2); el.querySelector("#home-sos").click();
+    const ccRec = JSON.stringify(storage.state.packs["cafe-counter"] || null);
+    storage.state.packs["cafe-counter"] = Object.assign({}, storage.state.packs["cafe-counter"], { lessons: 1, last: today() });
+    let scriptTo = ""; await renderHome(el, h => { scriptTo = h; });
+    const sLink = el.querySelector('.script-link[data-script="cafe-counter"]'), sLinkTxt = sLink ? sLink.textContent : "";
+    if (sLink) sLink.click();
+    if (ccRec === "null") delete storage.state.packs["cafe-counter"]; else storage.state.packs["cafe-counter"] = JSON.parse(ccRec);
+    check("B-1 simple home: after Lesson 1 the Study Script link is on Simple Home (lesson end → Home → script: 2 taps) and opens #/script/cafe-counter " + JSON.stringify({ sLinkTxt, scriptTo }),
+      !!sLink && /Đọc lại bài/.test(sLinkTxt) && scriptTo === "#/script/cafe-counter");
     srs.remove("cafe-counter", "17");
     config.setProfile(a, "simple_mode", undefined);
     await renderHome(el, go);
