@@ -49,7 +49,9 @@
   "doctor",
   "life-pharmacy",
   "life-banking",
-  "winter-home"
+  "winter-home",
+  "life-workplace",
+  "life-social"
  ],
  "hook": {
   "pack": "cafe-counter",

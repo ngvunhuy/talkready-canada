@@ -1,0 +1,715 @@
+{
+ "schemaVersion": 1,
+ "id": "life-workplace",
+ "version": 1,
+ "status": "complete",
+ "level": "a0a1",
+ "icon": "🦺",
+ "title": {
+  "en": "At work (not café)",
+  "vi": "Ở nơi làm việc (ngoài quán cà phê)"
+ },
+ "canDo": {
+  "en": "I can talk to coworkers on my first day, call in sick, ask to swap a shift, and say when I don't understand.",
+  "vi": "Tôi có thể nói chuyện với đồng nghiệp ngày đầu đi làm, gọi báo ốm, xin đổi ca, và nói khi tôi không hiểu."
+ },
+ "taskOutcome": {
+  "en": "You called in sick and asked about your next shift.",
+  "vi": "Bạn đã gọi báo ốm và hỏi về ca làm tiếp theo.",
+  "can": {
+   "en": "Call in sick and ask about my next shift",
+   "vi": "Gọi báo ốm và hỏi về ca làm tiếp theo"
+  }
+ },
+ "hero": {
+  "character": "supervisor",
+  "scene": "store",
+  "phrase": "k3",
+  "hookEn": "First day at a new job in the stockroom. Alex, your supervisor, is here to help.",
+  "hookVi": "Ngày đầu đi làm ở kho hàng. Anh Alex, quản lý ca của bạn, sẽ giúp bạn."
+ },
+ "finishWell": {
+  "roleplay": {
+   "en": "You called in sick the clear and polite way",
+   "vi": "Bạn đã gọi báo ốm rõ ràng và lịch sự"
+  },
+  "dialogue": {
+   "en": "You understood a real first day at work",
+   "vi": "Bạn đã nghe hiểu một ngày đầu đi làm thật"
+  }
+ },
+ "roles": {
+  "you": {
+   "en": "Worker",
+   "vi": "Nhân viên"
+  },
+  "other": {
+   "en": "Supervisor / coworker",
+   "vi": "Quản lý / đồng nghiệp"
+  }
+ },
+ "sections": [
+  {
+   "id": "first",
+   "en": "First day",
+   "vi": "Ngày đầu đi làm"
+  },
+  {
+   "id": "shift",
+   "en": "Shifts and days off",
+   "vi": "Ca làm và ngày nghỉ"
+  },
+  {
+   "id": "sick",
+   "en": "Calling in sick",
+   "vi": "Gọi báo ốm"
+  },
+  {
+   "id": "safety",
+   "en": "Safety and help",
+   "vi": "An toàn và nhờ giúp"
+  }
+ ],
+ "phrases": [
+  {
+   "id": "k1",
+   "section": "first",
+   "en": "Hi, I'm Hoa. I'm new here.",
+   "vi": "Chào anh/chị, tôi là Hoa. Tôi mới đến làm.",
+   "keywords": [
+    "new"
+   ]
+  },
+  {
+   "id": "k2",
+   "section": "first",
+   "en": "Nice to meet you.",
+   "vi": "Rất vui được gặp anh/chị.",
+   "keywords": [
+    "nice",
+    "meet"
+   ]
+  },
+  {
+   "id": "k3",
+   "section": "first",
+   "en": "Can you show me?",
+   "vi": "Anh/chị chỉ cho tôi được không?",
+   "keywords": [
+    "show"
+   ]
+  },
+  {
+   "id": "k4",
+   "section": "first",
+   "en": "Where do I put my things?",
+   "vi": "Tôi để đồ của mình ở đâu?",
+   "keywords": [
+    "where",
+    "things"
+   ]
+  },
+  {
+   "id": "k5",
+   "section": "first",
+   "en": "When is my break?",
+   "vi": "Khi nào tôi được nghỉ giải lao?",
+   "keywords": [
+    "when",
+    "break"
+   ]
+  },
+  {
+   "id": "k6",
+   "section": "first",
+   "en": "How long is the break?",
+   "vi": "Giờ nghỉ giải lao dài bao lâu?",
+   "keywords": [
+    "long",
+    "break"
+   ]
+  },
+  {
+   "id": "k7",
+   "section": "first",
+   "en": "Who do I ask if I have a question?",
+   "vi": "Nếu có câu hỏi thì tôi hỏi ai?",
+   "keywords": [
+    "who",
+    "question"
+   ]
+  },
+  {
+   "id": "k8",
+   "section": "first",
+   "en": "Can I ask you something?",
+   "vi": "Tôi hỏi anh/chị một chuyện được không?",
+   "keywords": [
+    "ask",
+    "something"
+   ]
+  },
+  {
+   "id": "k9",
+   "section": "shift",
+   "en": "Can we swap shifts?",
+   "vi": "Mình đổi ca cho nhau được không?",
+   "keywords": [
+    "swap",
+    "shift"
+   ]
+  },
+  {
+   "id": "k10",
+   "section": "shift",
+   "en": "Can you work my Saturday shift?",
+   "vi": "Bạn làm ca thứ Bảy giúp tôi được không?",
+   "keywords": [
+    "saturday",
+    "shift"
+   ]
+  },
+  {
+   "id": "k11",
+   "section": "shift",
+   "en": "Sure, I can work your Tuesday shift.",
+   "vi": "Được, tôi làm ca thứ Ba cho bạn.",
+   "keywords": [
+    "tuesday",
+    "shift"
+   ]
+  },
+  {
+   "id": "k12",
+   "section": "shift",
+   "en": "It's from nine to five.",
+   "vi": "Ca đó từ chín giờ sáng đến năm giờ chiều.",
+   "keywords": [
+    [
+     "nine",
+     "9"
+    ],
+    [
+     "five",
+     "5"
+    ]
+   ]
+  },
+  {
+   "id": "k13",
+   "section": "shift",
+   "en": "Can I have Friday off, please?",
+   "vi": "Cho tôi xin nghỉ thứ Sáu được không ạ?",
+   "keywords": [
+    "friday",
+    "off"
+   ]
+  },
+  {
+   "id": "k14",
+   "section": "shift",
+   "en": "I have an appointment that day.",
+   "vi": "Hôm đó tôi có lịch hẹn.",
+   "keywords": [
+    "appointment",
+    "day"
+   ]
+  },
+  {
+   "id": "k15",
+   "section": "shift",
+   "en": "Not yet. I'll ask Alex today.",
+   "vi": "Chưa. Hôm nay tôi sẽ hỏi anh Alex.",
+   "keywords": [
+    "ask",
+    "today"
+   ]
+  },
+  {
+   "id": "k16",
+   "section": "shift",
+   "en": "Sorry, I'm running late. The roads are icy.",
+   "vi": "Xin lỗi, tôi sẽ đến trễ. Đường đóng băng.",
+   "keywords": [
+    "late",
+    "icy"
+   ]
+  },
+  {
+   "id": "k17",
+   "section": "shift",
+   "en": "I'll be there in twenty minutes.",
+   "vi": "Hai mươi phút nữa tôi sẽ đến.",
+   "keywords": [
+    [
+     "twenty",
+     "20"
+    ],
+    "minutes"
+   ]
+  },
+  {
+   "id": "k18",
+   "section": "sick",
+   "en": "Hi Alex, it's Hoa calling.",
+   "vi": "Chào anh Alex, Hoa gọi đây ạ.",
+   "keywords": [
+    "hi",
+    "calling"
+   ]
+  },
+  {
+   "id": "k19",
+   "section": "sick",
+   "en": "I am sick today. I can't come in.",
+   "vi": "Hôm nay tôi bị ốm. Tôi không đi làm được.",
+   "keywords": [
+    "sick",
+    [
+     "can't come",
+     "cannot come",
+     "can not come",
+     "can't"
+    ]
+   ]
+  },
+  {
+   "id": "k20",
+   "section": "sick",
+   "en": "Sorry for the short notice.",
+   "vi": "Xin lỗi vì báo gấp.",
+   "keywords": [
+    "short",
+    "notice"
+   ]
+  },
+  {
+   "id": "k21",
+   "section": "sick",
+   "en": "Do I need a doctor's note?",
+   "vi": "Tôi có cần giấy của bác sĩ không?",
+   "keywords": [
+    [
+     "doctor's",
+     "doctor",
+     "doctors"
+    ],
+    "note"
+   ]
+  },
+  {
+   "id": "k22",
+   "section": "sick",
+   "en": "When is my next shift?",
+   "vi": "Ca làm tiếp theo của tôi là khi nào?",
+   "keywords": [
+    "next",
+    "shift"
+   ]
+  },
+  {
+   "id": "k23",
+   "section": "sick",
+   "en": "Yes. I'll call you tomorrow morning to confirm.",
+   "vi": "Dạ được. Sáng mai tôi sẽ gọi lại để xác nhận.",
+   "keywords": [
+    "call",
+    "tomorrow"
+   ]
+  },
+  {
+   "id": "k24",
+   "section": "safety",
+   "en": "I don't understand. Please show me.",
+   "vi": "Tôi không hiểu. Làm ơn chỉ cho tôi.",
+   "keywords": [
+    "understand",
+    "show"
+   ]
+  },
+  {
+   "id": "k25",
+   "section": "safety",
+   "en": "Sorry, can you speak slowly, please?",
+   "vi": "Xin lỗi, anh/chị nói chậm lại được không?",
+   "keywords": [
+    "speak",
+    "slowly"
+   ]
+  },
+  {
+   "id": "k26",
+   "section": "safety",
+   "en": "Can you say that again, please?",
+   "vi": "Anh/chị nói lại được không?",
+   "keywords": [
+    "say",
+    "again"
+   ]
+  },
+  {
+   "id": "k27",
+   "section": "safety",
+   "en": "I hurt my hand. It's a small cut.",
+   "vi": "Tôi bị đau tay. Chỉ là một vết cắt nhỏ.",
+   "keywords": [
+    "hurt",
+    "hand"
+   ]
+  },
+  {
+   "id": "k28",
+   "section": "safety",
+   "en": "Where is the first aid kit?",
+   "vi": "Hộp sơ cứu ở đâu?",
+   "keywords": [
+    "first aid",
+    "kit"
+   ]
+  },
+  {
+   "id": "k29",
+   "section": "safety",
+   "en": "Do I need to write a report?",
+   "vi": "Tôi có cần viết báo cáo không?",
+   "keywords": [
+    "write",
+    "report"
+   ]
+  },
+  {
+   "id": "k30",
+   "section": "first",
+   "en": "Thanks for your help!",
+   "vi": "Cảm ơn anh/chị đã giúp!",
+   "keywords": [
+    "thanks",
+    "help"
+   ]
+  },
+  {
+   "id": "k31",
+   "section": "shift",
+   "en": "Thanks, Lily. You're the best!",
+   "vi": "Cảm ơn Lily. Bạn tốt quá!",
+   "keywords": [
+    "thanks",
+    "best"
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "en": "Work rules (sick days, breaks, pay) are different at each job. This lesson teaches phrases only. Ask your supervisor.",
+   "vi": "Quy định ở mỗi nơi làm (ngày nghỉ ốm, giờ nghỉ, lương) đều khác nhau. Bài này chỉ dạy cách nói. Hãy hỏi quản lý của bạn."
+  },
+  {
+   "en": "On your first day, ask how to call in sick: a phone call or a text. Call before your shift starts.",
+   "vi": "Ngày đầu đi làm, hãy hỏi cách báo ốm: gọi điện hay nhắn tin. Hãy báo trước khi ca làm bắt đầu."
+  },
+  {
+   "en": "“Can you show me?” is a normal question on the first day. Nobody expects you to know everything.",
+   "vi": "“Can you show me?” là câu hỏi bình thường trong ngày đầu. Không ai nghĩ bạn phải biết hết mọi thứ."
+  },
+  {
+   "en": "Before you swap a shift with a coworker, ask your supervisor if it is okay.",
+   "vi": "Trước khi đổi ca với đồng nghiệp, hãy hỏi quản lý xem có được không."
+  },
+  {
+   "en": "If you get hurt at work, even a small cut, tell your supervisor the same day.",
+   "vi": "Nếu bị thương khi làm việc, dù chỉ là vết cắt nhỏ, hãy báo quản lý ngay trong ngày."
+  },
+  {
+   "en": "In winter, roads can be icy. Leave early, and call before your shift if you will be late.",
+   "vi": "Mùa đông đường có thể đóng băng. Hãy đi sớm, và gọi báo trước ca làm nếu bạn sẽ đến trễ."
+  }
+ ],
+ "dialogue": {
+  "title": {
+   "en": "First day in the stockroom",
+   "vi": "Ngày đầu ở kho hàng"
+  },
+  "character": "supervisor",
+  "lines": [
+   {
+    "speaker": "other",
+    "en": "Hi! I'm Alex, the supervisor. Welcome to the team!",
+    "vi": "Chào bạn! Tôi là Alex, quản lý ca. Chào mừng bạn vào nhóm!"
+   },
+   {
+    "speaker": "you",
+    "phrase": "k1"
+   },
+   {
+    "speaker": "other",
+    "en": "Great to have you, Hoa. You can put your coat and boots in this locker.",
+    "vi": "Rất vui có bạn ở đây, Hoa. Bạn có thể để áo khoác và giày bốt trong tủ này."
+   },
+   {
+    "speaker": "you",
+    "phrase": "k5"
+   },
+   {
+    "speaker": "other",
+    "en": "At eleven. It's fifteen minutes.",
+    "vi": "Lúc mười một giờ. Nghỉ mười lăm phút."
+   },
+   {
+    "speaker": "you",
+    "phrase": "k7"
+   },
+   {
+    "speaker": "other",
+    "en": "Ask me or Lily. Now, first you scan the boxes, then you put them on the shelf.",
+    "vi": "Hỏi tôi hoặc Lily. Giờ thì, trước tiên bạn quét mã các thùng hàng, rồi xếp lên kệ."
+   },
+   {
+    "speaker": "you",
+    "phrase": "k24"
+   },
+   {
+    "speaker": "other",
+    "en": "No problem. Watch: scan here, then the shelf number is on the screen.",
+    "vi": "Không sao. Nhìn này: quét ở đây, rồi số kệ hiện trên màn hình."
+   },
+   {
+    "speaker": "you",
+    "phrase": "k30"
+   }
+  ]
+ },
+ "chunks": [
+  "k3",
+  "k5",
+  "k19",
+  "k9",
+  "k24"
+ ],
+ "roleplays": [
+  {
+   "id": "call-sick",
+   "icon": "🤒",
+   "character": "supervisor",
+   "mood": "listening",
+   "title": {
+    "en": "Call in sick",
+    "vi": "Gọi báo ốm"
+   },
+   "goal": {
+    "en": "You are sick. Call Alex, your supervisor, before your shift. Say you can't come in and ask about your next shift.",
+    "vi": "Bạn bị ốm. Gọi cho anh Alex, quản lý của bạn, trước giờ làm. Nói bạn không đi làm được và hỏi về ca làm tiếp theo."
+   },
+   "turns": [
+    {
+     "other": {
+      "en": "Hello, this is Alex.",
+      "vi": "Alô, Alex đây."
+     },
+     "you": [
+      "k18"
+     ],
+     "hint": {
+      "vi": "Chào và nói Hoa đang gọi"
+     },
+     "mood": "greeting"
+    },
+    {
+     "other": {
+      "en": "Hi Hoa. What's up?",
+      "vi": "Chào Hoa. Có chuyện gì vậy?"
+     },
+     "you": [
+      "k19"
+     ],
+     "hint": {
+      "vi": "Nói hôm nay bạn bị ốm, không đi làm được"
+     }
+    },
+    {
+     "other": {
+      "en": "Oh, I'm sorry to hear that. Thanks for calling before your shift.",
+      "vi": "Ôi, tiếc quá. Cảm ơn bạn đã gọi trước giờ làm."
+     },
+     "you": [
+      "k20"
+     ],
+     "hint": {
+      "vi": "Xin lỗi vì báo gấp"
+     }
+    },
+    {
+     "other": {
+      "en": "That's okay. I'll find someone for today.",
+      "vi": "Không sao. Tôi sẽ tìm người làm thay hôm nay."
+     },
+     "you": [
+      "k21"
+     ],
+     "hint": {
+      "vi": "Hỏi có cần giấy của bác sĩ không"
+     }
+    },
+    {
+     "other": {
+      "en": "For one day, no. Just rest and feel better.",
+      "vi": "Nghỉ một ngày thì không cần. Bạn cứ nghỉ ngơi cho khỏe."
+     },
+     "you": [
+      "k22"
+     ],
+     "hint": {
+      "vi": "Hỏi ca làm tiếp theo là khi nào"
+     }
+    },
+    {
+     "other": {
+      "en": "Thursday at eight in the morning. Do you think you can come?",
+      "vi": "Thứ Năm lúc tám giờ sáng. Bạn nghĩ bạn đi làm được không?"
+     },
+     "you": [
+      "k23"
+     ],
+     "hint": {
+      "vi": "Nói được, sáng mai bạn sẽ gọi lại để xác nhận"
+     }
+    },
+    {
+     "other": {
+      "en": "Perfect. Feel better, Hoa!",
+      "vi": "Tốt quá. Mau khỏe nhé, Hoa!"
+     },
+     "you": [
+      "k30"
+     ],
+     "hint": {
+      "vi": "Cảm ơn anh ấy đã giúp"
+     },
+     "mood": "happy"
+    }
+   ]
+  },
+  {
+   "id": "swap-saturday",
+   "icon": "🔁",
+   "character": "lily",
+   "mood": "listening",
+   "role": {
+    "en": "Coworker",
+    "vi": "Đồng nghiệp"
+   },
+   "title": {
+    "en": "Ask Lily to swap Saturday",
+    "vi": "Nhờ Lily đổi ca thứ Bảy"
+   },
+   "goal": {
+    "en": "You have a family event on Saturday. Ask Lily, your coworker, to work your Saturday shift and offer to work one of hers.",
+    "vi": "Thứ Bảy bạn có việc gia đình. Nhờ Lily, đồng nghiệp của bạn, làm ca thứ Bảy giúp bạn, và đề nghị làm lại một ca của chị ấy."
+   },
+   "taskOutcome": {
+    "en": "You asked a coworker to swap your Saturday shift and agreed on a trade.",
+    "vi": "Bạn đã nhờ đồng nghiệp đổi ca thứ Bảy và thỏa thuận đổi ca với nhau.",
+    "can": {
+     "en": "Ask a coworker to swap a shift",
+     "vi": "Nhờ đồng nghiệp đổi ca"
+    }
+   },
+   "turns": [
+    {
+     "other": {
+      "en": "Hey Hoa! How's it going?",
+      "vi": "Chào Hoa! Dạo này sao rồi?"
+     },
+     "you": [
+      "k8"
+     ],
+     "hint": {
+      "vi": "Hỏi Lily bạn hỏi một chuyện được không"
+     },
+     "mood": "greeting"
+    },
+    {
+     "other": {
+      "en": "Sure, what's up?",
+      "vi": "Được chứ, chuyện gì vậy?"
+     },
+     "you": [
+      "k10"
+     ],
+     "hint": {
+      "vi": "Nhờ Lily làm ca thứ Bảy giúp bạn"
+     }
+    },
+    {
+     "other": {
+      "en": "Hmm, this Saturday? What time is it?",
+      "vi": "Hừm, thứ Bảy này à? Ca mấy giờ?"
+     },
+     "you": [
+      "k12"
+     ],
+     "hint": {
+      "vi": "Nói ca từ chín giờ đến năm giờ"
+     }
+    },
+    {
+     "other": {
+      "en": "Okay, I can do it. Can you work my Tuesday evening then?",
+      "vi": "Được, mình làm được. Vậy bạn làm ca tối thứ Ba cho mình nhé?"
+     },
+     "you": [
+      "k11"
+     ],
+     "hint": {
+      "vi": "Nói được, bạn sẽ làm ca thứ Ba cho Lily"
+     }
+    },
+    {
+     "other": {
+      "en": "Deal! Did you ask Alex?",
+      "vi": "Chốt nhé! Bạn đã hỏi anh Alex chưa?"
+     },
+     "you": [
+      "k15"
+     ],
+     "hint": {
+      "vi": "Nói chưa, hôm nay bạn sẽ hỏi anh Alex"
+     }
+    },
+    {
+     "other": {
+      "en": "Okay. Tell me what Alex says.",
+      "vi": "Được. Anh Alex nói sao thì báo mình nhé."
+     },
+     "you": [
+      "k31"
+     ],
+     "hint": {
+      "vi": "Cảm ơn Lily"
+     },
+     "mood": "happy"
+    }
+   ]
+  }
+ ],
+ "missions": [
+  {
+   "id": "sick-how",
+   "rp": "call-sick",
+   "en": "At your job this week, ask how to call in sick: a phone call or a text, and to whom. Tap Done when you did it.",
+   "vi": "Tuần này ở chỗ làm, hãy hỏi cách báo ốm: gọi điện hay nhắn tin, và báo cho ai. Làm xong thì chạm Xong."
+  }
+ ],
+ "sos": {
+  "title": {
+   "en": "When you don't understand at work",
+   "vi": "Khi không hiểu ở chỗ làm"
+  },
+  "phrases": [
+   "k24",
+   "k3",
+   "k26",
+   "k25",
+   "k27"
+  ]
+ }
+}
