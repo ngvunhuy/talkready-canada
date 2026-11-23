@@ -127,7 +127,11 @@
    "en": "My name is Hoa. H-O-A.",
    "vi": "Tôi tên là Hoa. H-O-A.",
    "keywords": [
-    "name"
+    "name",
+    [
+     "h o a",
+     "hoa"
+    ]
    ]
   },
   {
@@ -136,8 +140,11 @@
    "en": "My last name is Nguyen. N-G-U-Y-E-N.",
    "vi": "Họ của tôi là Nguyễn. N-G-U-Y-E-N.",
    "keywords": [
-    "last",
-    "name"
+    "last name",
+    [
+     "n g u y e n",
+     "nguyen"
+    ]
    ]
   },
   {
@@ -146,8 +153,12 @@
    "en": "My phone number is 306-555-0142.",
    "vi": "Số điện thoại của tôi là 306-555-0142.",
    "keywords": [
-    "phone",
-    "number"
+    "phone number",
+    [
+     "306 555 0142",
+     "3065550142",
+     "306 5550142"
+    ]
    ]
   },
   {
@@ -160,7 +171,11 @@
      "birth",
      "birthday"
     ],
-    "march"
+    [
+     "march 4",
+     "march fourth",
+     "march 4th"
+    ]
    ]
   },
   {
@@ -221,7 +236,12 @@
    "en": "So, Wednesday at 9:15. Is that right?",
    "vi": "Vậy là thứ Tư lúc 9 giờ 15. Đúng không ạ?",
    "keywords": [
-    "wednesday",
+    [
+     "wednesday at 9:15",
+     "wednesday at nine fifteen",
+     "wednesday 9:15",
+     "wednesday at 915"
+    ],
     [
      "is that right",
      "that right",
@@ -270,7 +290,6 @@
    "en": "I got your message about the meeting.",
    "vi": "Tôi đã nhận được tin nhắn của cô về buổi họp.",
    "keywords": [
-    "message",
     "meeting"
    ]
   },
@@ -280,8 +299,15 @@
    "en": "Please call me back at 306-555-0142.",
    "vi": "Xin gọi lại cho tôi theo số 306-555-0142.",
    "keywords": [
-    "call",
-    "back"
+    [
+     "call me back",
+     "call back"
+    ],
+    [
+     "306 555 0142",
+     "3065550142",
+     "306 5550142"
+    ]
    ]
   },
   {
@@ -312,7 +338,12 @@
    "vi": "Buổi họp vào thứ Năm lúc 3 giờ 30.",
    "keywords": [
     "meeting",
-    "thursday"
+    [
+     "thursday at 3:30",
+     "thursday at three thirty",
+     "thursday 3:30",
+     "thursday at 330"
+    ]
    ]
   },
   {
@@ -331,11 +362,15 @@
    "en": "So, Thursday at 3:30 in Room 12. Is that right?",
    "vi": "Vậy là thứ Năm lúc 3 giờ 30 ở phòng 12. Đúng không ạ?",
    "keywords": [
-    "thursday",
     [
-     "is that right",
-     "that right",
-     "is that correct"
+     "thursday at 3:30",
+     "thursday at three thirty",
+     "thursday 3:30",
+     "thursday at 330"
+    ],
+    [
+     "room 12",
+     "room twelve"
     ]
    ]
   },
