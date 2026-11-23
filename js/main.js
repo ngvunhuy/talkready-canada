@@ -5,6 +5,7 @@ import { reconcileStreak, addPracticeSeconds } from "./retention.js";
 import { loadPack } from "./content-loader.js";
 import { runLesson, LESSON_LOOP } from "./engine/lesson-engine.js";
 import { speak, stop as stopSpeech } from "./speech/tts.js";
+import { warmPack } from "./speech/audio.js";
 import { abort as stopRec } from "./speech/recognition.js";
 import { renderOnboarding } from "./ui/onboarding.js";
 import { renderHome } from "./ui/home.js";
@@ -60,6 +61,7 @@ const ROUTES = [
 async function lesson(id, opts, exitTo = "#/home") {
   const [pack] = await Promise.all([loadPack(id), loadExplanations(), loadRepairCard().catch(e => console.warn(e))]);
   if (isLocked(pack, cfg("roleplay_cap"))) return go("#/pack/" + id); // the pack page shows why it is locked
+  warmPack(pack.id);
   current = runLesson(view, pack, { steps: LESSON_LOOP, ...opts, onExit: () => go(exitTo) });
 }
 
@@ -152,7 +154,8 @@ who.onclick = () => go("#/profiles");
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-say]");
   if (!b) return;
-  speak(b.dataset.say, { rate: +b.dataset.rate || cfg("tts_rate_default"), who: b.dataset.who || "you" });
+  speak(b.dataset.say, { rate: +b.dataset.rate || cfg("tts_rate_default"), who: b.dataset.who || "you",
+    line: b.dataset.ref ? { pack: b.dataset.pack, ref: b.dataset.ref } : null });
 });
 
 // Reduced / minimal Vietnamese support: translations start hidden; tap the card to show them.

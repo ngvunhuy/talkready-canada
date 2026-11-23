@@ -1,0 +1,18 @@
+{
+ "schemaVersion": 1,
+ "about": "Voice casting for pre-recorded neural audio (tools/generate_audio.py, edge-tts). One voice per character id from packs/characters.json; the learner's model lines use the narrator.",
+ "packs": ["cafe-counter", "cafe-06-sizes-milk", "cafe-07-tea-drinks"],
+ "narrator": "mai",
+ "learner": "mai",
+ "fastTalk": { "rate": "+35%", "minRunLetters": 18, "about": "Deliberate jammed-together customer lines (a word of 18+ letters) are spoken rushed; the text stays exactly as written." },
+ "size": { "maxPackMB": 1.5, "transcodeKbps": 32 },
+ "characters": {
+  "mai":   { "voice": "en-CA-ClaraNeural",  "gender": "female", "rate": "+0%", "pitch": "+0Hz", "note": "Narrator / guide; also the learner's model lines" },
+  "ben":   { "voice": "en-CA-LiamNeural",   "gender": "male",   "rate": "+0%", "pitch": "+0Hz", "note": "Lead male" },
+  "chloe": { "voice": "en-US-AvaNeural",    "gender": "female", "rate": "+0%", "pitch": "+0Hz" },
+  "dana":  { "voice": "en-US-EmmaNeural",   "gender": "female", "rate": "+0%", "pitch": "+0Hz" },
+  "nora":  { "voice": "en-US-EmmaNeural",   "gender": "female", "rate": "+0%", "pitch": "+0Hz" },
+  "raj":   { "voice": "en-US-AndrewNeural", "gender": "male",   "rate": "+0%", "pitch": "+0Hz" },
+  "gord":  { "voice": "en-US-BrianNeural",  "gender": "male",   "rate": "+0%", "pitch": "+0Hz" }
+ }
+}

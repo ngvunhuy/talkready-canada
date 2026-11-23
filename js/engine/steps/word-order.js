@@ -1,5 +1,6 @@
 import { esc, bi, button, shuffle } from "../../ui/dom.js";
 import { speak } from "../../speech/tts.js";
+import { phraseLine } from "../../speech/audio.js";
 import { noteEvent } from "../../learning/mistakes.js";
 import { shortCard } from "../../learning/card.js";
 
@@ -48,7 +49,7 @@ export default {
           after.innerHTML = '<p class="feedback good">' + bi("Perfect!", "Hoàn hảo!") + "</p>" +
             button({ en: "Next", vi: "Tiếp theo", kind: "primary sticky", id: "wo-next" });
           body.querySelector("#wo-next").onclick = () => { i++; i < items.length ? show() : ctx.next(); };
-          speak(p.en);
+          speak(p.en, { line: phraseLine(ctx.pack, p) });
         } else {
           const miss = logged ? null : noteEvent({ kind: "wordOrder", packId: ctx.pack.id, phraseId: p.id, expected: p.en, got: answer.map(t => t.w).join(" "), meaning: p.vi, correct: false });
           logged = true;
@@ -58,7 +59,7 @@ export default {
             button({ en: "Next", vi: "Tiếp theo", kind: "primary", id: "wo-next" }) + "</div>";
           body.querySelector("#wo-retry").onclick = () => { answer.length = 0; render(); };
           body.querySelector("#wo-next").onclick = () => { i++; i < items.length ? show() : ctx.next(); };
-          speak(p.en);
+          speak(p.en, { line: phraseLine(ctx.pack, p) });
         }
       }
       render();
