@@ -44,7 +44,7 @@ self.addEventListener("install", event => {
     await inParallel(carry, 8, async ([oc, req]) => {
       const u = new URL(req.url);
       if (isAudioUrl(u)) { if (audioNow.has(req.url) && !(await cache.match(req))) await cache.put(req.url, await oc.match(req)); return; }
-      if (!u.pathname.includes("/packs/") || await cache.match(req)) return;
+      if (!(u.pathname.includes("/packs/") || u.pathname.endsWith("/js/ui/map.js")) || await cache.match(req)) return;
       let res = null;
       try { res = await fetch(req.url, { cache: "no-cache" }); } catch (e) { /* offline: keep the old copy */ }
       await cache.put(req.url, res && res.ok ? res : await oc.match(req));
@@ -93,7 +93,8 @@ self.addEventListener("activate", event => {
 });
 
 // The page asks to keep same-origin files offline: packs and audio it fetched before this worker controlled it
-// (those requests never passed through here), and the full-mode map module. Read from the HTTP cache when possible.
+// (those requests never passed through here), and the full-mode map module. Revalidated (a 304 when unchanged), so an
+// older copy left in the HTTP cache by the previous version is never stored.
 self.addEventListener("message", event => {
   const d = event.data;
   if (!d || d.type !== "keep" || !Array.isArray(d.urls)) return;
@@ -107,7 +108,7 @@ self.addEventListener("message", event => {
       const audio = isAudioUrl(url), key = audio ? url.href : url.origin + url.pathname;
       if (audio && !(audioNow = audioNow || await currentAudio(cache)).has(key)) return; // superseded recording
       if (await cache.match(key)) return;
-      try { const res = await fetch(key, { cache: "force-cache" }); if (res.ok) await cache.put(key, res); } catch (e) { /* offline: try again next time */ }
+      try { const res = await fetch(key, { cache: "no-cache" }); if (res.ok) await cache.put(key, res); } catch (e) { /* offline: try again next time */ }
     });
   })());
 });
