@@ -1,0 +1,699 @@
+{
+ "schemaVersion": 1,
+ "id": "life-social",
+ "version": 1,
+ "status": "complete",
+ "level": "a0a1",
+ "icon": "👋",
+ "title": {
+  "en": "Neighbours & small talk",
+  "vi": "Hàng xóm & chuyện phiếm"
+ },
+ "canDo": {
+  "en": "I can greet my neighbours, make small talk, and say yes or a polite no to a playdate.",
+  "vi": "Tôi có thể chào hàng xóm, nói chuyện phiếm, và đồng ý hoặc từ chối lịch sự một buổi cho con chơi cùng nhau."
+ },
+ "taskOutcome": {
+  "en": "You met a new neighbour, made small talk, and ended the chat in a friendly way.",
+  "vi": "Bạn đã làm quen với hàng xóm mới, nói chuyện phiếm, và kết thúc cuộc trò chuyện thật thân thiện.",
+  "can": {
+   "en": "Meet a neighbour and make small talk",
+   "vi": "Làm quen với hàng xóm và nói chuyện phiếm"
+  }
+ },
+ "hero": {
+  "character": "lily",
+  "scene": "home",
+  "phrase": "s2",
+  "hookEn": "“How's it going?” is not a real question — it's a hello. Let's learn the Canadian small-talk game.",
+  "hookVi": "“How's it going?” không phải câu hỏi thật — đó là lời chào. Mình cùng học cách nói chuyện phiếm kiểu Canada nhé."
+ },
+ "finishWell": {
+  "roleplay": {
+   "en": "You made friendly small talk with a neighbour",
+   "vi": "Bạn đã nói chuyện phiếm thân thiện với hàng xóm"
+  },
+  "dialogue": {
+   "en": "You understood real Canadian small talk",
+   "vi": "Bạn đã nghe hiểu chuyện phiếm thật kiểu Canada"
+  }
+ },
+ "canadaNote": {
+  "en": "Safe small talk with new neighbours: the weather and weekend plans. With new neighbours, don't ask about money (pay, rent, house prices), politics or religion.",
+  "vi": "Chuyện phiếm an toàn với hàng xóm mới: thời tiết và kế hoạch cuối tuần. Với hàng xóm mới, đừng hỏi về tiền bạc (lương, tiền thuê nhà, giá nhà), chính trị hay tôn giáo."
+ },
+ "roles": {
+  "you": {
+   "en": "Neighbour / parent",
+   "vi": "Hàng xóm / phụ huynh"
+  },
+  "other": {
+   "en": "Neighbour / parent",
+   "vi": "Hàng xóm / phụ huynh"
+  }
+ },
+ "sections": [
+  {
+   "id": "ritual",
+   "en": "Canadian greetings",
+   "vi": "Câu chào kiểu Canada"
+  },
+  {
+   "id": "neighbours",
+   "en": "Neighbours",
+   "vi": "Hàng xóm"
+  },
+  {
+   "id": "exits",
+   "en": "Ending a chat",
+   "vi": "Kết thúc trò chuyện"
+  },
+  {
+   "id": "playdate",
+   "en": "Playdates and school parents",
+   "vi": "Cho con chơi cùng và phụ huynh ở trường"
+  },
+  {
+   "id": "help",
+   "en": "When you're stuck",
+   "vi": "Khi bạn bí"
+  }
+ ],
+ "phrases": [
+  {
+   "id": "s1",
+   "section": "ritual",
+   "en": "How's it going?",
+   "vi": "Dạo này thế nào?",
+   "keywords": [
+    [
+     "how's",
+     "how is",
+     "how"
+    ],
+    "going"
+   ]
+  },
+  {
+   "id": "s2",
+   "section": "ritual",
+   "en": "Good, thanks! You?",
+   "vi": "Ổn, cảm ơn! Còn bạn?",
+   "keywords": [
+    "good",
+    "thanks"
+   ]
+  },
+  {
+   "id": "s3",
+   "section": "ritual",
+   "en": "Not bad. How about you?",
+   "vi": "Cũng được. Còn bạn thì sao?",
+   "keywords": [
+    "bad",
+    "about"
+   ]
+  },
+  {
+   "id": "s4",
+   "section": "ritual",
+   "en": "Pretty good!",
+   "vi": "Khá tốt!",
+   "keywords": [
+    "pretty",
+    "good"
+   ]
+  },
+  {
+   "id": "s5",
+   "section": "neighbours",
+   "en": "Hi, I'm Mai. I just moved in next door.",
+   "vi": "Chào bạn, tôi là Mai. Tôi mới chuyển đến nhà bên cạnh.",
+   "keywords": [
+    "moved",
+    "next door"
+   ]
+  },
+  {
+   "id": "s6",
+   "section": "neighbours",
+   "en": "Nice to meet you!",
+   "vi": "Rất vui được gặp bạn!",
+   "keywords": [
+    "nice",
+    "meet"
+   ]
+  },
+  {
+   "id": "s7",
+   "section": "neighbours",
+   "en": "Cold today, eh?",
+   "vi": "Hôm nay lạnh nhỉ?",
+   "keywords": [
+    "cold",
+    "today"
+   ]
+  },
+  {
+   "id": "s8",
+   "section": "neighbours",
+   "en": "Yeah, it's freezing! Stay warm.",
+   "vi": "Ừ, lạnh cóng luôn! Giữ ấm nhé.",
+   "keywords": [
+    "freezing",
+    "warm"
+   ]
+  },
+  {
+   "id": "s9",
+   "section": "neighbours",
+   "en": "Sorry to bother you. Can I borrow a snow shovel?",
+   "vi": "Xin lỗi làm phiền bạn. Cho tôi mượn cái xẻng xúc tuyết được không?",
+   "keywords": [
+    "borrow",
+    "shovel"
+   ]
+  },
+  {
+   "id": "s10",
+   "section": "neighbours",
+   "en": "I'll bring it back today.",
+   "vi": "Hôm nay tôi sẽ mang trả lại.",
+   "keywords": [
+    "bring",
+    "back"
+   ]
+  },
+  {
+   "id": "s11",
+   "section": "neighbours",
+   "en": "Sorry about the noise last night.",
+   "vi": "Xin lỗi về tiếng ồn tối qua.",
+   "keywords": [
+    "sorry",
+    "noise"
+   ]
+  },
+  {
+   "id": "s12",
+   "section": "neighbours",
+   "en": "It won't happen again.",
+   "vi": "Sẽ không có lần sau đâu.",
+   "keywords": [
+    "happen",
+    "again"
+   ]
+  },
+  {
+   "id": "s13",
+   "section": "neighbours",
+   "en": "Any plans for the weekend?",
+   "vi": "Cuối tuần có kế hoạch gì không?",
+   "keywords": [
+    "plans",
+    "weekend"
+   ]
+  },
+  {
+   "id": "s14",
+   "section": "neighbours",
+   "en": "Not much. Maybe the library with my daughters.",
+   "vi": "Không có gì nhiều. Có lẽ đi thư viện với các con gái.",
+   "keywords": [
+    "library",
+    "daughters"
+   ]
+  },
+  {
+   "id": "s15",
+   "section": "neighbours",
+   "en": "Sorry, what does “bunny hug” mean?",
+   "vi": "Xin lỗi, “bunny hug” nghĩa là gì?",
+   "keywords": [
+    "bunny hug",
+    "mean"
+   ]
+  },
+  {
+   "id": "s16",
+   "section": "exits",
+   "en": "Sounds good!",
+   "vi": "Nghe được đó!",
+   "keywords": [
+    "sounds",
+    "good"
+   ]
+  },
+  {
+   "id": "s17",
+   "section": "exits",
+   "en": "Have a good weekend!",
+   "vi": "Cuối tuần vui vẻ nhé!",
+   "keywords": [
+    "good",
+    "weekend"
+   ]
+  },
+  {
+   "id": "s18",
+   "section": "exits",
+   "en": "See you around!",
+   "vi": "Hẹn gặp lại nhé!",
+   "keywords": [
+    "see",
+    "around"
+   ]
+  },
+  {
+   "id": "s19",
+   "section": "exits",
+   "en": "You too! See you around!",
+   "vi": "Bạn cũng vậy nhé! Hẹn gặp lại!",
+   "keywords": [
+    "too",
+    "around"
+   ]
+  },
+  {
+   "id": "s20",
+   "section": "playdate",
+   "en": "Yes, I'm Mai, An's mom. Nice to meet you!",
+   "vi": "Vâng, tôi là Mai, mẹ của An. Rất vui được gặp chị!",
+   "keywords": [
+    [
+     "mom",
+     "mother"
+    ],
+    "nice"
+   ]
+  },
+  {
+   "id": "s21",
+   "section": "playdate",
+   "en": "Would your son like to come and play this weekend?",
+   "vi": "Cuối tuần này con trai chị có muốn sang chơi không?",
+   "keywords": [
+    "play",
+    "weekend"
+   ]
+  },
+  {
+   "id": "s22",
+   "section": "playdate",
+   "en": "We can't this week — maybe next week?",
+   "vi": "Tuần này nhà tôi không được — có lẽ tuần sau nhé?",
+   "keywords": [
+    [
+     "can't",
+     "cannot",
+     "can not"
+    ],
+    "next week"
+   ]
+  },
+  {
+   "id": "s23",
+   "section": "playdate",
+   "en": "Yes, that would be great!",
+   "vi": "Vâng, vậy thì tốt quá!",
+   "keywords": [
+    "yes",
+    "great"
+   ]
+  },
+  {
+   "id": "s24",
+   "section": "playdate",
+   "en": "No, she doesn't. Thanks for asking!",
+   "vi": "Không, cháu không bị. Cảm ơn chị đã hỏi!",
+   "keywords": [
+    [
+     "no",
+     "doesn't",
+     "does not"
+    ],
+    [
+     "asking",
+     "thanks"
+    ]
+   ]
+  },
+  {
+   "id": "s25",
+   "section": "playdate",
+   "en": "What time should I pick her up?",
+   "vi": "Mấy giờ tôi nên đến đón cháu?",
+   "keywords": [
+    "time",
+    "pick"
+   ]
+  },
+  {
+   "id": "s26",
+   "section": "playdate",
+   "en": "Sounds good! See you then.",
+   "vi": "Được đó! Hẹn gặp chị lúc đó.",
+   "keywords": [
+    "sounds",
+    "then"
+   ]
+  },
+  {
+   "id": "s27",
+   "section": "playdate",
+   "en": "Can I get your number? I'll text you.",
+   "vi": "Cho tôi xin số của chị nhé? Tôi sẽ nhắn tin cho chị.",
+   "keywords": [
+    "number",
+    "text"
+   ]
+  },
+  {
+   "id": "s28",
+   "section": "help",
+   "en": "Sorry, can you say that again?",
+   "vi": "Xin lỗi, bạn nói lại được không?",
+   "keywords": [
+    "say",
+    "again"
+   ]
+  },
+  {
+   "id": "s29",
+   "section": "help",
+   "en": "Sorry, I don't understand. Can you speak slowly?",
+   "vi": "Xin lỗi, tôi không hiểu. Bạn nói chậm được không?",
+   "keywords": [
+    "understand",
+    "slowly"
+   ]
+  },
+  {
+   "id": "s30",
+   "section": "help",
+   "en": "Sorry, what does that word mean?",
+   "vi": "Xin lỗi, từ đó nghĩa là gì?",
+   "keywords": [
+    "word",
+    "mean"
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "en": "Safe small talk with new neighbours: the weather and weekend plans. With new neighbours, don't ask about money (pay, rent, house prices), politics or religion.",
+   "vi": "Chuyện phiếm an toàn với hàng xóm mới: thời tiết và kế hoạch cuối tuần. Với hàng xóm mới, đừng hỏi về tiền bạc (lương, tiền thuê nhà, giá nhà), chính trị hay tôn giáo."
+  },
+  {
+   "en": "“How's it going?” is a greeting, not a real question. Answer short: “Good, thanks! You?”",
+   "vi": "“How's it going?” là lời chào, không phải câu hỏi thật. Trả lời ngắn: “Good, thanks! You?”"
+  },
+  {
+   "en": "To end a chat in a friendly way, say “Sounds good!”, “Have a good weekend!” or “See you around!”",
+   "vi": "Để kết thúc cuộc trò chuyện thân thiện, hãy nói “Sounds good!”, “Have a good weekend!” hoặc “See you around!”"
+  },
+  {
+   "en": "A polite no is normal: “We can't this week — maybe next week?”",
+   "vi": "Từ chối lịch sự là chuyện bình thường: “We can't this week — maybe next week?”"
+  },
+  {
+   "en": "For a playdate, parents agree on the day, the time and pick-up. It's okay to ask about allergies.",
+   "vi": "Khi cho con chơi cùng nhau, phụ huynh thống nhất ngày, giờ và giờ đón. Hỏi về dị ứng là bình thường."
+  },
+  {
+   "en": "In Saskatchewan, “bunny hug” means a hoodie.",
+   "vi": "Ở Saskatchewan, “bunny hug” nghĩa là áo hoodie (áo nỉ có mũ)."
+  }
+ ],
+ "dialogue": {
+  "title": {
+   "en": "Small talk in the hallway",
+   "vi": "Chuyện phiếm ngoài hành lang"
+  },
+  "character": "lily",
+  "lines": [
+   {
+    "speaker": "other",
+    "en": "Hey! How's it going?",
+    "vi": "Chào! Dạo này thế nào?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "s2"
+   },
+   {
+    "speaker": "other",
+    "en": "Not bad! Cold today, eh?",
+    "vi": "Cũng được! Hôm nay lạnh nhỉ?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "s8"
+   },
+   {
+    "speaker": "other",
+    "en": "Ha, you too! Any plans for the weekend?",
+    "vi": "Ha, bạn cũng vậy nhé! Cuối tuần có kế hoạch gì không?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "s14"
+   },
+   {
+    "speaker": "other",
+    "en": "Nice! Want to have coffee sometime?",
+    "vi": "Hay đó! Hôm nào đi uống cà phê nhé?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "s16"
+   },
+   {
+    "speaker": "other",
+    "en": "Okay! Have a good weekend!",
+    "vi": "Được! Cuối tuần vui vẻ nhé!"
+   },
+   {
+    "speaker": "you",
+    "phrase": "s19"
+   }
+  ]
+ },
+ "chunks": [
+  "s1",
+  "s2",
+  "s16",
+  "s17",
+  "s22"
+ ],
+ "roleplays": [
+  {
+   "id": "meet-neighbour",
+   "icon": "🏘️",
+   "character": "lily",
+   "mood": "listening",
+   "title": {
+    "en": "Meet your neighbour",
+    "vi": "Làm quen với hàng xóm"
+   },
+   "goal": {
+    "en": "You just moved in. Say hi to Lily next door, answer “How's it going?”, ask about a new word, and end the chat in a friendly way.",
+    "vi": "Bạn mới chuyển đến. Chào Lily nhà bên cạnh, trả lời “How's it going?”, hỏi một từ mới, và kết thúc cuộc trò chuyện thật thân thiện."
+   },
+   "turns": [
+    {
+     "other": {
+      "en": "Hi there! Are you new in the building?",
+      "vi": "Chào bạn! Bạn mới đến tòa nhà này à?"
+     },
+     "you": [
+      "s5"
+     ],
+     "hint": {
+      "vi": "Giới thiệu tên và nói bạn mới chuyển đến nhà bên cạnh"
+     },
+     "mood": "greeting"
+    },
+    {
+     "other": {
+      "en": "Welcome! I'm Lily. How's it going?",
+      "vi": "Chào mừng bạn! Mình là Lily. Dạo này thế nào?"
+     },
+     "you": [
+      "s2"
+     ],
+     "hint": {
+      "vi": "Trả lời ngắn: ổn, cảm ơn, còn bạn?"
+     }
+    },
+    {
+     "other": {
+      "en": "Good! Cold today, eh? Good thing you have your bunny hug on!",
+      "vi": "Ổn! Hôm nay lạnh nhỉ? May mà bạn mặc “bunny hug”!"
+     },
+     "you": [
+      "s15"
+     ],
+     "hint": {
+      "vi": "Hỏi “bunny hug” nghĩa là gì"
+     }
+    },
+    {
+     "other": {
+      "en": "Ha! It means a hoodie. That's a Saskatchewan word.",
+      "vi": "Ha! Nghĩa là áo hoodie. Đó là từ của người Saskatchewan."
+     },
+     "you": [
+      "s13"
+     ],
+     "hint": {
+      "vi": "Hỏi cuối tuần cô ấy có kế hoạch gì không"
+     }
+    },
+    {
+     "other": {
+      "en": "Just skating with friends. You?",
+      "vi": "Chỉ đi trượt băng với bạn bè thôi. Còn bạn?"
+     },
+     "you": [
+      "s14"
+     ],
+     "hint": {
+      "vi": "Nói không có gì nhiều, có lẽ đi thư viện với các con gái"
+     }
+    },
+    {
+     "other": {
+      "en": "Sounds fun! Well, I should go. Have a good weekend!",
+      "vi": "Nghe vui đó! Thôi mình đi đây. Cuối tuần vui vẻ nhé!"
+     },
+     "you": [
+      "s19"
+     ],
+     "hint": {
+      "vi": "Nói bạn cũng vậy, hẹn gặp lại"
+     },
+     "mood": "happy"
+    }
+   ]
+  },
+  {
+   "id": "playdate",
+   "icon": "🧸",
+   "character": "patel",
+   "mood": "listening",
+   "title": {
+    "en": "Arrange a playdate",
+    "vi": "Hẹn cho con chơi cùng nhau"
+   },
+   "goal": {
+    "en": "At school pick-up, Mrs. Patel asks about a playdate. Say a polite no for this week, agree on next week, and ask about pick-up time.",
+    "vi": "Lúc đón con ở trường, chị Patel hỏi về việc cho con chơi cùng nhau. Từ chối lịch sự cho tuần này, đồng ý tuần sau, và hỏi giờ đón."
+   },
+   "taskOutcome": {
+    "en": "You said a polite no, agreed on another day, and arranged a playdate with another parent.",
+    "vi": "Bạn đã từ chối lịch sự, đồng ý một ngày khác, và hẹn cho con chơi cùng với một phụ huynh khác.",
+    "can": {
+     "en": "Arrange a playdate with another parent",
+     "vi": "Hẹn cho con chơi cùng với phụ huynh khác"
+    }
+   },
+   "turns": [
+    {
+     "other": {
+      "en": "Hi! Are you An's mom? I'm Mrs. Patel, Arjun's mom.",
+      "vi": "Chào chị! Chị là mẹ của An phải không? Tôi là chị Patel, mẹ của Arjun."
+     },
+     "you": [
+      "s20"
+     ],
+     "hint": {
+      "vi": "Nói đúng, bạn là Mai, mẹ của An, rất vui được gặp"
+     },
+     "mood": "greeting"
+    },
+    {
+     "other": {
+      "en": "Arjun talks about An all the time! Can she come and play on Saturday?",
+      "vi": "Arjun nói về An suốt! Thứ Bảy cháu sang chơi được không?"
+     },
+     "you": [
+      "s22"
+     ],
+     "hint": {
+      "vi": "Từ chối lịch sự: tuần này không được, có lẽ tuần sau"
+     }
+    },
+    {
+     "other": {
+      "en": "Sure! How about next Saturday afternoon?",
+      "vi": "Được chứ! Chiều thứ Bảy tuần sau thì sao?"
+     },
+     "you": [
+      "s23"
+     ],
+     "hint": {
+      "vi": "Nói vâng, vậy thì tốt quá"
+     }
+    },
+    {
+     "other": {
+      "en": "Great! Does An have any allergies?",
+      "vi": "Tốt quá! An có bị dị ứng gì không?"
+     },
+     "you": [
+      "s24"
+     ],
+     "hint": {
+      "vi": "Nói không, cháu không bị, cảm ơn chị đã hỏi"
+     }
+    },
+    {
+     "other": {
+      "en": "Okay. Let's share numbers, and I'll text you the plan.",
+      "vi": "Được. Mình cho nhau số điện thoại nhé, rồi tôi nhắn kế hoạch cho chị."
+     },
+     "you": [
+      "s25"
+     ],
+     "hint": {
+      "vi": "Hỏi mấy giờ bạn nên đến đón cháu"
+     }
+    },
+    {
+     "other": {
+      "en": "Around four o'clock?",
+      "vi": "Khoảng bốn giờ nhé?"
+     },
+     "you": [
+      "s26"
+     ],
+     "hint": {
+      "vi": "Nói được đó, hẹn gặp lúc đó"
+     },
+     "mood": "happy"
+    }
+   ]
+  }
+ ],
+ "missions": [
+  {
+   "id": "hows-it-going",
+   "rp": "meet-neighbour",
+   "en": "This week, say “How's it going?” to a neighbour or a parent at school, and answer theirs. Tap Done when you did it.",
+   "vi": "Tuần này, hãy nói “How's it going?” với một người hàng xóm hoặc phụ huynh ở trường, và trả lời họ. Làm xong thì chạm Xong."
+  }
+ ],
+ "sos": {
+  "title": {
+   "en": "When you're stuck",
+   "vi": "Khi bạn bí"
+  },
+  "phrases": [
+   "s28",
+   "s29",
+   "s30",
+   "s16"
+  ]
+ }
+}
