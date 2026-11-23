@@ -499,8 +499,14 @@
    "en": "When is pay day?",
    "vi": "Khi nào là ngày nhận lương ạ?",
    "keywords": [
-    "pay",
-    "day"
+    [
+     "pay",
+     "payday"
+    ],
+    [
+     "day",
+     "payday"
+    ]
    ]
   },
   {
