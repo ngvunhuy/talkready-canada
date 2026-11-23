@@ -8,8 +8,8 @@ import { phraseLine } from "../speech/audio.js";
 import { esc, bi, button, phraseCard } from "./dom.js";
 import { mountSpeakCheck, heardBox } from "./speak-check.js";
 import { state } from "../storage.js";
-import { today, daysBetween } from "../date.js";
-import { inferGrade, remembered } from "../learning/infer.js";
+import { today, daysBetween, addDays } from "../date.js";
+import { inferGrade, remembered } from "../srs.js";
 import { whyDue, openItems } from "../learning/weakness.js";
 import { learn } from "../learning/mistakes.js";
 import { loadExplanations } from "../learning/explanations.js";
@@ -64,8 +64,17 @@ export function firstWeekOver(s = state, day = today()) {
 }
 
 const lines = (n, en) => n + " " + (n === 1 ? en : en + "s");
-// End-of-review summary in words: lines remembered and lines coming back soon. No score.
-export function reviewSummary(good, soon) {
+export const SOON_DAYS = 3;
+// End-of-review summary in words: lines remembered, lines coming back soon (due within SOON_DAYS) and lines
+// coming back later. No score.
+export function reviewSummary(good, soon, later = 0) {
+  if (later) {
+    const en = [], vi = [];
+    if (soon) { en.push(lines(soon, "line") + " will come back soon"); vi.push(soon + " câu sẽ quay lại sớm"); }
+    en.push(lines(later, "line") + " will come back later for another look"); vi.push(later + " câu sẽ quay lại sau để ôn thêm");
+    return good ? { en: "Today you remembered " + lines(good, "line") + " well, and " + en.join(", and ") + ".", vi: "Hôm nay bạn nhớ tốt " + good + " câu, " + vi.join(", ") + "." }
+      : { en: en.join(", and ") + ".", vi: vi.join(", ") + "." };
+  }
   if (good && soon) return { en: "Today you remembered " + lines(good, "line") + " well, and " + lines(soon, "line") + " will come back soon.",
     vi: "Hôm nay bạn nhớ tốt " + good + " câu, " + soon + " câu sẽ quay lại sớm." };
   if (good) return { en: "Today you remembered " + lines(good, "line") + " well.", vi: "Hôm nay bạn nhớ tốt " + good + " câu." };
@@ -92,9 +101,16 @@ export async function renderReview(root, go) {
   const simple = isSimple();
   const panel = () => (simple ? "" : mistakesPanel());
 
+  // Remembered (first showing) / back within SOON_DAYS / back later: "soon" is only claimed when the due date is near.
   function tally() {
-    const v = [...outcome.values()];
-    return [v.filter(Boolean).length, v.filter(x => !x).length];
+    const by = addDays(today(), SOON_DAYS);
+    let good = 0, soon = 0, later = 0;
+    for (const [k, ok] of outcome) {
+      if (ok) good++;
+      else if (!state.srs[k] || state.srs[k].due <= by) soon++;
+      else later++;
+    }
+    return [good, soon, later];
   }
 
   function hub() {
@@ -148,7 +164,7 @@ export async function renderReview(root, go) {
       },
       onDone: r => {
         if (!attempts.length && r) attempts.push(r);
-        reveal(k, p, pack, line, inferGrade({ attempts, hint }), r);
+        reveal(k, p, pack, line, inferGrade({ attempts, hint, target: p.en }), r);
       },
     });
   }
@@ -163,6 +179,7 @@ export async function renderReview(root, go) {
       '<div class="card prompt-vi">' + esc(p.vi) + "</div>" +
       (r && r.heard && !r.self ? heardBox(r, r.typed) : "") +
       '<p class="feedback good">' + (ok && inferred.firstTry ? bi("Nice – you remembered it.", "Tốt lắm – bạn đã nhớ câu này.")
+        : inferred.why === "wrong-number" ? bi("Check the number, then say it once more.", "Hãy kiểm tra lại con số, rồi nói lại một lần nữa.")
         : bi("Here it is. Listen, then say it once more.", "Câu đây. Hãy nghe rồi nói lại một lần nữa.")) + "</p>" +
       phraseCard(p, { vi: false, line }) +
       (pin ? '<button class="link rv-pin" id="rv-pin" aria-pressed="false">📌 ' + bi("Practise this line again soon", "Luyện lại câu này") + "</button>" : "") +
