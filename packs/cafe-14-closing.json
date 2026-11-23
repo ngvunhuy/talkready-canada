@@ -283,6 +283,28 @@
   "10",
   "11"
  ],
+ "listenPick": [
+  {
+   "phrase": "3",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "4",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "5",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "10",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "11",
+   "kind": "meaning"
+  }
+ ],
  "roleplays": [
   {
    "id": "closing",

@@ -460,6 +460,28 @@
   "18",
   "28"
  ],
+ "listenPick": [
+  {
+   "phrase": "4",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "11",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "13",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "18",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "28",
+   "kind": "meaning"
+  }
+ ],
  "roleplays": [
   {
    "id": "full-shift",

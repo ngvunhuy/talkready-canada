@@ -308,6 +308,28 @@
   "6",
   "8"
  ],
+ "listenPick": [
+  {
+   "phrase": "1",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "4",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "5",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "6",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "8",
+   "kind": "meaning"
+  }
+ ],
  "roleplays": [
   {
    "id": "fix",

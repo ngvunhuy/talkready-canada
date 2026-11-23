@@ -13,7 +13,7 @@ import { isLocked, packLevel, LEVELS, CAPS } from "../levels.js";
 import { isStartHere, isReviewLater } from "../learning/placement.js";
 import { loadNumbers, withNumbersEntry } from "../learning/numbers-ui.js";
 import { numbersData } from "../learning/numbers.js";
-import { missionCardHTML, wireMissions } from "../learning/real-world.js";
+import { missionCardHTML, wireMissions, rpEarned } from "../learning/real-world.js";
 import { RP_LEVELS, MAX_LEVEL, rpLevel, setRpLevel, levelLocked, nextRoleplay } from "../engine/roleplay-level.js";
 
 export const lockedForMe = p => isLocked(p, cfg("roleplay_cap"));
@@ -131,7 +131,7 @@ const notesHTML = p => p.notes.map(n => '<div class="card note"><div class="en">
 const rpList = (p, pp, lk) => '<div class="pack-list">' + p.roleplays.map(r =>
       '<button class="pack-item small' + (lk ? " locked" : "") + '" data-rp="' + esc(r.id) + '"' + (lk ? " disabled" : "") + '><span class="pack-ico" aria-hidden="true">' + esc(r.icon || "🎭") + "</span>" +
       '<span class="pack-txt"><b>' + esc(r.title.en) + '</b><span class="vi">' + esc(r.title.vi) + "</span></span>" +
-      (lk ? '<span class="lock-ico" aria-label="Locked / Đã khoá">🔒</span>' : pp.roleplays.includes(r.id) ? '<span class="tick">✓' + (pp.rp && pp.rp[r.id] && pp.rp[r.id].times > 1 ? " ×" + pp.rp[r.id].times : "") + "</span>" : '<span class="chev">›</span>') + "</button>").join("") + "</div>";
+      (lk ? '<span class="lock-ico" aria-label="Locked / Đã khoá">🔒</span>' : rpEarned(pp, r.id) ? '<span class="tick">✓' + (pp.rp && pp.rp[r.id] && pp.rp[r.id].times > 1 ? " ×" + pp.rp[r.id].times : "") + "</span>" : '<span class="chev">›</span>') + "</button>").join("") + "</div>";
 
 function wirePack(root, go, p) {
   const start = root.querySelector("#pk-start");

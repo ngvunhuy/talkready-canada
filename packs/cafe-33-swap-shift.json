@@ -381,6 +381,28 @@
   "9",
   "10"
  ],
+ "listenPick": [
+  {
+   "phrase": "1",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "4",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "6",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "9",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "10",
+   "kind": "meaning"
+  }
+ ],
  "roleplays": [
   {
    "id": "leo",

@@ -465,6 +465,28 @@
   "15",
   "16"
  ],
+ "listenPick": [
+  {
+   "phrase": "10",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "4",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "1",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "15",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "16",
+   "kind": "meaning"
+  }
+ ],
  "roleplays": [
   {
    "id": "hard-day",

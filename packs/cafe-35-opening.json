@@ -454,6 +454,28 @@
   "11",
   "12"
  ],
+ "listenPick": [
+  {
+   "phrase": "4",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "6",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "9",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "11",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "12",
+   "kind": "meaning"
+  }
+ ],
  "roleplays": [
   {
    "id": "open",

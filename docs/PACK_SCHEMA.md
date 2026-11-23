@@ -39,6 +39,7 @@ The lesson engine reads only these fields; it has no pack-specific code.
   },
   "sceneCard": { "place": { "vi": "Quầy cà phê" }, "goal": { "vi": "Hôm nay: nhận order latte từ Ben." } },   // optional step-0 text; default place = title.vi, goal = canDo.vi
   "chunks": ["1", "4", "7"],          // 3–5 phrase ids: the key phrases of the lesson
+  "listenPick": [ { "phrase": "1", "kind": "meaning" } ],   // Listen-and-pick items (P0-4); see below
   "roleplays": [
     {
       "id": "checkout", "icon": "🧾",
@@ -81,6 +82,38 @@ Each profile has a level per pack: 1 Supported (model answer after each try), 2 
 An optional turn field `"natural": { "en": "…", "vi": "…" }` is the other person's line at natural speed (vi optional,
 defaults to `other.vi`); it replaces `other` at Challenge and is spoken at 1×. Packs without these fields work at every level.
 Run `python3 tools/validate_packs.py` after editing.
+
+## `listenPick` (P0-4)
+
+One item per Listen-and-pick question. The learner hears `phrase` and picks an answer; options are rendered
+strictly by `kind`, so the step can only be passed by listening:
+
+| kind | question | options |
+|---|---|---|
+| `meaning` (default) | "What does it mean?" | Vietnamese and/or pictures, never English. Without `options` the engine uses the phrase's `vi` plus two other pack phrases' `vi` |
+| `discrimination` | "Which line did you hear?" | exactly two English lines, both from this pack's `dialogue.lines` (heard and read in the reveal) |
+
+```json
+"listenPick": [
+  { "phrase": "4", "kind": "meaning" },
+  { "phrase": "4", "kind": "meaning", "options": [{ "vi": "Một ly latte", "icon": "☕" }, { "vi": "Một ly trà", "icon": "🍵" }], "answer": 0 },
+  { "phrase": "4", "kind": "discrimination", "options": ["4", "9"] }
+]
+```
+
+An item with a missing or unknown `kind`, or a discrimination item that breaks its rule, is shown as a meaning item.
+A pack without `listenPick` uses its `chunks` as meaning items. The validator fails a meaning item with English
+options and a discrimination item whose options are not two different lines of the same pack's dialogue.
+Classification is metadata only: never rewrite a published phrase to make an item fit.
+
+## Role-play outcome (P0-5)
+
+A role-play always runs to the end. At the end the engine computes the outcome from the turns: the task is
+**reached** when no reply ended missed (spoken/typed keywords not found) and at least half the replies were
+verified (spoken or typed with the key words). "I said it" is a self-pass: not a miss, not verified. Reached → the
+`taskOutcome` is shown and recorded as earned (`rp.<id>.earned`), which the map and "Things I can do" read.
+Not reached → "Mình đã đi hết cảnh. Luyện thêm mấy câu này nhé:" with every reply that was not verified, queued for
+review. The finish card names the role-play's own counterpart (`role`, else the character's role).
 
 ## `taskOutcome` (optional, P1-04)
 

@@ -604,6 +604,9 @@ html.vi-minimal .tabs .tab-txt > .vi:not(.en-sub) { display: none; }
 .bubble .hidden-en { color: var(--muted, #667); letter-spacing: .2em; }
 .option .lp-en { display: block; }
 .option .lp-vi { display: block; font-weight: 500; }
+.option .lp-ico { display: block; font-size: 1.8rem; line-height: 1.1; }
+.options[data-kind="meaning"] .option .lp-vi { font-size: 1.05rem; }
+.card.cando.practising { border-left: 6px solid var(--warn, #f2b84b); }
 
 /* M4-R task outcome, Things I can do, real-world missions */
 .card.task-done { border-left: 6px solid var(--ok, #2e7d32); }

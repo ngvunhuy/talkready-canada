@@ -17,6 +17,7 @@ import { numberQuestion, sayItLikeThis } from "./numbers-ui.js";
 import { loadRepairCard } from "../ui/repair-card.js";
 import { acceptFor } from "../engine/off-script.js";
 import { cfg } from "../admin-config.js";
+import { listenItems } from "../engine/steps/listen-pick.js";
 
 const words = s => s.split(/\s+/).map(w => w.replace(/^[^\w'$]+|[^\w'$.]+$/g, "").replace(/\.$/, "")).filter(Boolean);
 
@@ -51,8 +52,12 @@ const DRILL_KINDS = ["listenPick", "wordOrder", "say"]; // say-it and shadow mis
 // Listen-and-pick options: the key, the near-miss (if any), then other pack lines. Never a second copy of the key.
 export function listenOptions(q, rnd = Math.random) {
   const key = q.phrase.en;
+  const item = listenItems(q.pack).find(x => x.target.en === key);
+  if (item && item.kind === "discrimination") return shuffle(item.options.map(o => (o.en === key ? q.phrase : o)), rnd);
+  // Meaning: the options are shown in Vietnamese, so no two may share a meaning.
+  const vis = new Set([q.phrase.vi]);
   const pool = shuffle(q.pack.chunkPhrases.concat(q.pack.phrases).filter(p => p.en !== key), rnd);
-  const distractors = [...new Map((q.near ? [q.near] : []).concat(pool).map(p => [p.en, p])).values()].slice(0, 2);
+  const distractors = [...new Map((q.near ? [q.near] : []).concat(pool).map(p => [p.en, p])).values()].filter(p => p.vi && !vis.has(p.vi) && vis.add(p.vi)).slice(0, 2);
   return shuffle([q.phrase, ...distractors], rnd);
 }
 
@@ -152,13 +157,17 @@ export async function renderDrill(root, go, type = null) {
 
   function listenPick(q) {
     const options = listenOptions(q);
-    const optHTML = o => audioOnly
+    // Rendered strictly by the pack item's kind: meaning (default) shows only Vietnamese until answered; discrimination
+    // shows the two English dialogue lines. Admin audio-only adds nothing for meaning items: English is never an option.
+    const item = listenItems(q.pack).find(x => x.target.en === q.phrase.en);
+    const kind = item && item.kind === "discrimination" ? "discrimination" : "meaning";
+    const optHTML = o => kind === "meaning"
       ? '<span class="lp-en" hidden>' + esc(o.en) + '</span><span class="vi lp-vi">' + esc(o.vi) + "</span>"
-      : esc(o.en);
+      : '<span class="lp-en">' + esc(o.en) + "</span>";
     root.innerHTML = '<div class="screen drill">' + head(q) + "<h2>" + bi("What did you hear?", "Bạn nghe thấy câu nào?") + "</h2>" +
       (audioOnly ? '<p class="tiny muted center" id="dr-audio-only">' + bi("Listen. The English shows after you answer.", "Hãy nghe. Chữ tiếng Anh hiện ra sau khi bạn trả lời.") + "</p>" : "") +
       '<button class="btn secondary play-big" id="dr-play">🔊 <span>' + bi("Play again", "Nghe lại") + "</span></button>" +
-      '<div class="options">' + options.map((o, k) => '<button class="option" data-k="' + k + '">' + optHTML(o) + "</button>").join("") + "</div>" +
+      '<div class="options" data-kind="' + kind + '">' + options.map((o, k) => '<button class="option" data-k="' + k + '">' + optHTML(o) + "</button>").join("") + "</div>" +
       '<div id="dr-after"></div></div>';
     root.querySelector("#dr-play").onclick = () => speak(q.phrase.en);
     const btns = root.querySelectorAll(".option");

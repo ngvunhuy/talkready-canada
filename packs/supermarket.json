@@ -398,6 +398,24 @@
   "s3",
   "s4"
  ],
+ "listenPick": [
+  {
+   "phrase": "s1",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "s2",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "s3",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "s4",
+   "kind": "meaning"
+  }
+ ],
  "roleplays": [
   {
    "id": "checkout",

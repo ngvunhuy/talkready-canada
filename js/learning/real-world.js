@@ -7,12 +7,21 @@ import { avatar, guideId } from "../ui/characters.js";
 export const taskFor = (pack, rp) => (rp && rp.taskOutcome) || (pack && pack.taskOutcome) || null;
 const canLine = t => (t.can && t.can.en ? t.can : t);
 
+// P0-5: a role-play's task is earned once a run reached it (pp.rp[id].earned). Records written before outcomes
+// were stored (no earned field) keep counting as earned. Map, Me and the lesson summary all read this one rule.
+export function rpEarned(rec, id) {
+  if (!rec || !(rec.roleplays || []).includes(id)) return false;
+  const r = rec.rp && rec.rp[id];
+  return !r || r.earned !== false;
+}
+export const earnedRoleplays = rec => ((rec && rec.roleplays) || []).filter(id => rpEarned(rec, id));
+
 // One line per completed scenario task, newest first. No numbers.
 export function canDoList(packs, s = state) {
   const out = [], seen = new Set();
   packs.forEach(p => {
     const rec = s.packs[p.id];
-    (rec && rec.roleplays || []).forEach(id => {
+    earnedRoleplays(rec).forEach(id => {
       const t = taskFor(p, p.roleplays.find(r => r.id === id));
       if (!t) return;
       const c = canLine(t);

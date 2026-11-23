@@ -220,6 +220,24 @@
   "f4",
   "f5"
  ],
+ "listenPick": [
+  {
+   "phrase": "f1",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "f3",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "f4",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "f5",
+   "kind": "meaning"
+  }
+ ],
  "roleplays": [
   {
    "id": "combo",

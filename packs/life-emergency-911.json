@@ -380,6 +380,28 @@
   "e8",
   "e2"
  ],
+ "listenPick": [
+  {
+   "phrase": "e1",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "e3",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "e4",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "e8",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "e2",
+   "kind": "meaning"
+  }
+ ],
  "roleplays": [
   {
    "id": "call-911",
