@@ -500,6 +500,22 @@ async function main() {
     check("voices: tts_voice adminConfig key is global, default automatic", cfgm.KEYS.tts_voice.scope === "global" && cfgm.cfg("tts_voice") === "");
   }
 
+  // ---- Placement offline: Start with a tier whose packs are not on the phone shows a bilingual message, never throws ----
+  {
+    const pl = await import("../js/learning/placement.js");
+    const plui = await import("../js/learning/placement-ui.js");
+    const c = await pl.loadPlacementConfig(), tiers = c.tiers;
+    c.tiers = tiers.map(t => (t.id === tiers[0].id ? t : { ...t, packs: t.packs.map(id => id + "-not-cached") }));
+    const v = document.createElement("div"); document.body.appendChild(v);
+    let err = null;
+    try { await plui.renderPlacement(v, () => {}); v.querySelector("#pl-start").click(); } catch (e) { err = String(e); }
+    const msg = v.querySelector("#pl-not-ready");
+    const ok = !err && !!msg && /needs the internet once/.test(msg.textContent) && /cần mạng một lần/.test(msg.textContent) &&
+      !!v.querySelector("#pl-retry") && !!v.querySelector("#pl-skip") && plui.missingTiers(c, {}).length === tiers.length;
+    c.tiers = tiers; v.remove();
+    check("placement offline: Start with uncached tier packs shows a bilingual message (Try again / Skip), no exception", ok, err || "");
+  }
+
   // ---- D-05 progress map (full mode only) + D-09 sound effects (admin flag, default off) ----
   {
     const config = await import("../js/admin-config.js");
