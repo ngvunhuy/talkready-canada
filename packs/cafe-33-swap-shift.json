@@ -1,0 +1,670 @@
+{
+ "schemaVersion": 1,
+ "id": "cafe-33-swap-shift",
+ "version": 1,
+ "status": "complete",
+ "level": "a2",
+ "icon": "🔁",
+ "title": {
+  "en": "Café 33 · Swapping a shift: ask, tell Jake, confirm",
+  "vi": "Cà phê 33 · Đổi ca: hỏi, báo anh Jake, xác nhận"
+ },
+ "canDo": {
+  "en": "I can ask a coworker to swap a shift, tell Jake, and confirm the new day and time.",
+  "vi": "Tôi có thể nhờ đồng nghiệp đổi ca, báo anh Jake, và xác nhận ngày giờ mới."
+ },
+ "taskOutcome": {
+  "en": "You swapped a shift, told Jake and confirmed the new time.",
+  "vi": "Bạn đã đổi ca, báo anh Jake và xác nhận giờ làm mới.",
+  "can": {
+   "en": "Swap a shift and confirm the new time",
+   "vi": "Đổi ca và xác nhận giờ làm mới"
+  }
+ },
+ "hero": {
+  "character": "baohoa",
+  "scene": "cafe",
+  "hookEn": "You need Saturday off. Bao Hoa says: ask a coworker, then tell Jake.",
+  "hookVi": "Bạn cần nghỉ thứ Bảy. Chị Bao Hoa bảo: hỏi đồng nghiệp trước, rồi báo anh Jake.",
+  "phrase": "1"
+ },
+ "roles": {
+  "you": {
+   "en": "Barista",
+   "vi": "Nhân viên pha chế"
+  },
+  "other": {
+   "en": "Coworker",
+   "vi": "Đồng nghiệp"
+  }
+ },
+ "phrases": [
+  {
+   "id": "1",
+   "n": 1,
+   "en": "Can we swap shifts on Saturday?",
+   "vi": "Mình đổi ca thứ Bảy được không?",
+   "keywords": [
+    "swap",
+    [
+     "shifts",
+     "shift"
+    ],
+    "saturday"
+   ]
+  },
+  {
+   "id": "2",
+   "n": 2,
+   "en": "I have a doctor's appointment.",
+   "vi": "Tôi có lịch hẹn bác sĩ.",
+   "keywords": [
+    [
+     "doctor's",
+     "doctor",
+     "doctors"
+    ],
+    "appointment"
+   ]
+  },
+  {
+   "id": "3",
+   "n": 3,
+   "en": "I can work your Tuesday shift.",
+   "vi": "Tôi có thể làm ca thứ Ba của bạn.",
+   "keywords": [
+    "tuesday",
+    "shift"
+   ]
+  },
+  {
+   "id": "4",
+   "n": 4,
+   "en": "My shift is from seven to three.",
+   "vi": "Ca của tôi từ bảy giờ đến ba giờ.",
+   "keywords": [
+    [
+     "seven",
+     "7"
+    ],
+    [
+     "three",
+     "3"
+    ]
+   ]
+  },
+  {
+   "id": "5",
+   "n": 5,
+   "en": "I'll tell Jake today.",
+   "vi": "Hôm nay tôi sẽ báo anh Jake.",
+   "keywords": [
+    "tell",
+    [
+     "jake",
+     "jack"
+    ],
+    "today"
+   ]
+  },
+  {
+   "id": "6",
+   "n": 6,
+   "en": "Jake, is it okay if we swap shifts?",
+   "vi": "Anh Jake, tụi em đổi ca có được không ạ?",
+   "keywords": [
+    [
+     "jake",
+     "jack"
+    ],
+    "okay",
+    "swap"
+   ]
+  },
+  {
+   "id": "7",
+   "n": 7,
+   "en": "I'll work Wednesday, and Leo will work Saturday.",
+   "vi": "Em làm thứ Tư, còn Leo làm thứ Bảy.",
+   "keywords": [
+    "wednesday",
+    "leo",
+    "saturday"
+   ]
+  },
+  {
+   "id": "8",
+   "n": 8,
+   "en": "Yes. I'll work Friday, and you'll work Saturday.",
+   "vi": "Đúng. Tôi làm thứ Sáu, còn chị làm thứ Bảy.",
+   "keywords": [
+    "friday",
+    "saturday"
+   ]
+  },
+  {
+   "id": "9",
+   "n": 9,
+   "en": "So, Wednesday from seven to three. Is that right?",
+   "vi": "Vậy là thứ Tư từ bảy giờ đến ba giờ. Đúng không?",
+   "keywords": [
+    [
+     "is that right",
+     "that right"
+    ],
+    "wednesday"
+   ]
+  },
+  {
+   "id": "10",
+   "n": 10,
+   "en": "Thank you so much. You saved me!",
+   "vi": "Cảm ơn bạn rất nhiều. Bạn cứu tôi rồi!",
+   "keywords": [
+    "thank",
+    "saved"
+   ]
+  },
+  {
+   "id": "11",
+   "n": 11,
+   "en": "I really appreciate it.",
+   "vi": "Tôi thật sự cảm kích.",
+   "keywords": [
+    "appreciate"
+   ]
+  },
+  {
+   "id": "12",
+   "n": 12,
+   "en": "Sorry, which day?",
+   "vi": "Xin lỗi, ngày nào ạ?",
+   "keywords": [
+    "which",
+    "day"
+   ]
+  },
+  {
+   "id": "13",
+   "n": 13,
+   "en": "Can you write it down for me?",
+   "vi": "Bạn viết ra giúp tôi được không?",
+   "keywords": [
+    "write",
+    "down"
+   ]
+  },
+  {
+   "id": "14",
+   "n": 14,
+   "en": "Is it okay if I ask Jake?",
+   "vi": "Tôi hỏi anh Jake có được không?",
+   "keywords": [
+    "ask",
+    [
+     "jake",
+     "jack"
+    ]
+   ]
+  },
+  {
+   "id": "15",
+   "n": 15,
+   "en": "Just to confirm, you would like me to write it on the schedule and text you?",
+   "vi": "Xác nhận lại nhé, anh muốn em ghi vào lịch làm việc và nhắn tin cho anh ạ?",
+   "keywords": [
+    [
+     "confirm",
+     "confirming"
+    ],
+    [
+     "schedule"
+    ],
+    [
+     "text"
+    ]
+   ]
+  },
+  {
+   "id": "16",
+   "n": 16,
+   "en": "Sorry, let me check — do you mean Friday evening, not Thursday?",
+   "vi": "Xin lỗi, để em kiểm tra lại — ý chị là tối thứ Sáu, không phải thứ Năm ạ?",
+   "keywords": [
+    [
+     "mean",
+     "check"
+    ],
+    [
+     "friday"
+    ],
+    [
+     "evening"
+    ]
+   ]
+  },
+  {
+   "id": "17",
+   "n": 17,
+   "en": "My new shift is Wednesday from seven to three.",
+   "vi": "Ca mới của em là thứ Tư từ bảy giờ đến ba giờ.",
+   "keywords": [
+    "wednesday",
+    [
+     "seven",
+     "7"
+    ],
+    [
+     "three",
+     "3"
+    ]
+   ]
+  },
+  {
+   "id": "18",
+   "n": 18,
+   "en": "My new shift is Friday from four to ten.",
+   "vi": "Ca mới của tôi là thứ Sáu từ bốn giờ đến mười giờ.",
+   "keywords": [
+    "friday",
+    [
+     "four",
+     "4"
+    ],
+    [
+     "ten",
+     "10"
+    ]
+   ]
+  },
+  {
+   "id": "19",
+   "n": 19,
+   "en": "I can work your Thursday shift.",
+   "vi": "Tôi có thể làm ca thứ Năm của chị.",
+   "keywords": [
+    "thursday",
+    "shift"
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "en": "Ask the coworker first, then tell Jake. A swap is final only when Jake says okay.",
+   "vi": "Hỏi đồng nghiệp trước, rồi báo anh Jake. Đổi ca chỉ chắc chắn khi anh Jake đồng ý."
+  },
+  {
+   "en": "Always say the day and the time: “Wednesday from seven to three.” Then check it back.",
+   "vi": "Luôn nói cả ngày và giờ: “Wednesday from seven to three.” (thứ Tư từ bảy đến ba giờ). Rồi kiểm tra lại."
+  },
+  {
+   "en": "Write the new shift on the schedule so everyone knows.",
+   "vi": "Ghi ca mới vào lịch làm việc để mọi người cùng biết."
+  }
+ ],
+ "dialogue": {
+  "title": {
+   "en": "Bao Hoa helps you plan a swap",
+   "vi": "Chị Bao Hoa giúp bạn tính chuyện đổi ca"
+  },
+  "lines": [
+   {
+    "speaker": "other",
+    "en": "Hi! Bao Hoa here. You look worried. What's up?",
+    "vi": "(Chị Bao Hoa nói) Chào em! Chị Bao Hoa đây. Trông em lo lắng thế. Có chuyện gì vậy?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "2"
+   },
+   {
+    "speaker": "other",
+    "en": "On Saturday? Ask Leo. He likes extra shifts.",
+    "vi": "Vào thứ Bảy à? Hỏi Leo đi. Cậu ấy thích làm thêm ca."
+   },
+   {
+    "speaker": "other",
+    "en": "Hey, it's Leo. What's up?",
+    "vi": "(Leo nói) Này, Leo đây. Có chuyện gì?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "1"
+   },
+   {
+    "speaker": "other",
+    "en": "Sure. What's your shift?",
+    "vi": "Được. Ca của bạn mấy giờ?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "4"
+   },
+   {
+    "speaker": "you",
+    "phrase": "3"
+   },
+   {
+    "speaker": "other",
+    "en": "Oh, wait — not Tuesday. Can you do Wednesday? Same time.",
+    "vi": "À, khoan — không phải thứ Ba. Bạn làm thứ Tư được không? Cùng giờ."
+   },
+   {
+    "speaker": "you",
+    "phrase": "9"
+   },
+   {
+    "speaker": "other",
+    "en": "Yes. Deal!",
+    "vi": "Đúng. Chốt nhé!"
+   },
+   {
+    "speaker": "you",
+    "phrase": "10"
+   },
+   {
+    "speaker": "other",
+    "en": "Now tell Jake, okay?",
+    "vi": "(Chị Bao Hoa nói) Giờ báo anh Jake nhé?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "5"
+   }
+  ],
+  "character": "baohoa"
+ },
+ "chunks": [
+  "1",
+  "4",
+  "6",
+  "9",
+  "10"
+ ],
+ "roleplays": [
+  {
+   "id": "leo",
+   "icon": "🔁",
+   "character": "leo",
+   "mood": "listening",
+   "title": {
+    "en": "Swap with Leo, then tell Jake",
+    "vi": "Đổi ca với Leo, rồi báo anh Jake"
+   },
+   "goal": {
+    "en": "Ask Leo to swap, check his changed day, tell Jake, and confirm the new time.",
+    "vi": "Nhờ Leo đổi ca, kiểm tra khi bạn ấy đổi ngày, báo anh Jake, và xác nhận giờ mới."
+   },
+   "turns": [
+    {
+     "other": {
+      "en": "Hey! What's up?",
+      "vi": "Này! Có chuyện gì vậy?"
+     },
+     "you": [
+      "1"
+     ],
+     "hint": {
+      "vi": "Hỏi đổi ca thứ Bảy"
+     },
+     "mood": "greeting"
+    },
+    {
+     "other": {
+      "en": "Saturday? Why?",
+      "vi": "Thứ Bảy à? Sao vậy?"
+     },
+     "you": [
+      "2"
+     ],
+     "hint": {
+      "vi": "Có lịch hẹn bác sĩ"
+     }
+    },
+    {
+     "other": {
+      "en": "Okay, I can work Saturday. What can you work for me?",
+      "vi": "Được, mình làm thứ Bảy được. Bạn làm ca nào cho mình?"
+     },
+     "you": [
+      "3"
+     ],
+     "hint": {
+      "vi": "Bạn làm ca thứ Ba của Leo"
+     }
+    },
+    {
+     "other": {
+      "en": "Oh, wait — not Tuesday. Can you do Wednesday? Same time, seven to three.",
+      "vi": "À, khoan — không phải thứ Ba. Bạn làm thứ Tư được không? Cùng giờ, bảy đến ba giờ."
+     },
+     "you": [
+      "9"
+     ],
+     "hint": {
+      "vi": "Bạn ấy đổi ý: nói lại ngày giờ để kiểm tra"
+     },
+     "offScript": {
+      "kind": "changeMind",
+      "confirm": [
+       "wednesday"
+      ]
+     },
+     "reply": {
+      "en": "Yes, Wednesday, seven to three. Thanks!",
+      "vi": "Đúng, thứ Tư, bảy đến ba giờ. Cảm ơn nhé!"
+     }
+    },
+    {
+     "other": {
+      "en": "Great, it's a deal. Who tells Jake?",
+      "vi": "Tuyệt, chốt nhé. Ai báo anh Jake?"
+     },
+     "you": [
+      "5"
+     ],
+     "hint": {
+      "vi": "Hôm nay bạn sẽ báo anh Jake"
+     }
+    },
+    {
+     "other": {
+      "en": "Hi, it's Jake. I hear you two want to swap?",
+      "vi": "(Anh Jake, quản lý, nói) Chào, Jake đây. Nghe nói hai em muốn đổi ca?"
+     },
+     "you": [
+      "6",
+      "7"
+     ],
+     "hint": {
+      "vi": "Hỏi anh Jake có được không; nói ai làm ngày nào"
+     }
+    },
+    {
+     "other": {
+      "en": "That's fine. Can you write it on the schedule and text me?",
+      "vi": "(Anh Jake nói) Được thôi. Em ghi vào lịch làm việc và nhắn tin cho anh nhé?"
+     },
+     "you": [
+      "15"
+     ],
+     "hint": {
+      "vi": "Hai việc trong một câu: nói lại để kiểm tra"
+     },
+     "offScript": {
+      "kind": "twoInOne",
+      "confirm": [
+       "schedule",
+       "text"
+      ]
+     },
+     "reply": {
+      "en": "Yes, the schedule and a text. Thanks!",
+      "vi": "Đúng, ghi lịch và nhắn tin. Cảm ơn em!"
+     }
+    },
+    {
+     "other": {
+      "en": "So what's your new shift?",
+      "vi": "(Anh Jake hỏi) Vậy ca mới của em là khi nào?"
+     },
+     "you": [
+      "17"
+     ],
+     "hint": {
+      "vi": "Ca mới: thứ Tư từ bảy đến ba giờ"
+     }
+    },
+    {
+     "other": {
+      "en": "All set! Have a good weekend.",
+      "vi": "(Leo nói) Xong hết rồi! Cuối tuần vui vẻ nhé."
+     },
+     "you": [
+      "10"
+     ],
+     "hint": {
+      "vi": "Cảm ơn rất nhiều"
+     },
+     "mood": "happy"
+    }
+   ]
+  },
+  {
+   "id": "priya",
+   "icon": "📅",
+   "character": "priya",
+   "mood": "listening",
+   "title": {
+    "en": "Swap with Priya",
+    "vi": "Đổi ca với Priya"
+   },
+   "goal": {
+    "en": "Ask Priya to swap, check her changed day, and confirm the new time.",
+    "vi": "Nhờ Priya đổi ca, kiểm tra khi chị ấy đổi ngày, và xác nhận giờ mới."
+   },
+   "turns": [
+    {
+     "other": {
+      "en": "Hey, what's up? I'll be on break in a sec.",
+      "vi": "(Nói nhanh, tự nhiên) Này, có chuyện gì? Chút nữa chị nghỉ giải lao."
+     },
+     "you": [
+      "1"
+     ],
+     "hint": {
+      "vi": "Câu nói nhanh: hỏi đổi ca thứ Bảy"
+     },
+     "mood": "greeting"
+    },
+    {
+     "other": {
+      "en": "Saturday? Maybe. Why?",
+      "vi": "Thứ Bảy à? Có thể. Sao vậy?"
+     },
+     "you": [
+      "2"
+     ],
+     "hint": {
+      "vi": "Có lịch hẹn bác sĩ"
+     }
+    },
+    {
+     "other": {
+      "en": "Okay. Can you work one of my shifts?",
+      "vi": "Được. Em làm giúp chị một ca được không?"
+     },
+     "you": [
+      "19"
+     ],
+     "hint": {
+      "vi": "Bạn làm ca thứ Năm của chị ấy"
+     }
+    },
+    {
+     "other": {
+      "en": "Thursday... oh, wait — Friday is better for me. Friday evening, four to ten.",
+      "vi": "Thứ Năm... à, khoan — thứ Sáu thì tiện hơn cho chị. Tối thứ Sáu, bốn đến mười giờ."
+     },
+     "you": [
+      "16"
+     ],
+     "hint": {
+      "vi": "Chị ấy đổi ý: kiểm tra lại ngày"
+     },
+     "offScript": {
+      "kind": "changeMind",
+      "confirm": [
+       "friday",
+       "evening"
+      ]
+     },
+     "reply": {
+      "en": "Yes, Friday evening. Thanks!",
+      "vi": "Đúng, tối thứ Sáu. Cảm ơn em!"
+     }
+    },
+    {
+     "other": {
+      "en": "So you work my Friday, and I work your Saturday. Good?",
+      "vi": "Vậy em làm thứ Sáu của chị, chị làm thứ Bảy của em. Được không?"
+     },
+     "you": [
+      "8"
+     ],
+     "hint": {
+      "vi": "Đồng ý: bạn làm thứ Sáu, chị ấy làm thứ Bảy"
+     }
+    },
+    {
+     "other": {
+      "en": "What time is your new shift? Say it back to me.",
+      "vi": "Ca mới của em mấy giờ? Nói lại cho chị nghe."
+     },
+     "you": [
+      "18"
+     ],
+     "hint": {
+      "vi": "Ca mới: thứ Sáu từ bốn đến mười giờ"
+     }
+    },
+    {
+     "other": {
+      "en": "Great. Don't forget to tell Jake.",
+      "vi": "Tốt. Đừng quên báo anh Jake nhé."
+     },
+     "you": [
+      "5"
+     ],
+     "hint": {
+      "vi": "Hôm nay bạn sẽ báo anh Jake"
+     }
+    },
+    {
+     "other": {
+      "en": "Thanks for asking me first!",
+      "vi": "Cảm ơn em đã hỏi chị trước!"
+     },
+     "you": [
+      "11"
+     ],
+     "hint": {
+      "vi": "Nói bạn thật sự cảm kích"
+     },
+     "mood": "happy"
+    }
+   ]
+  }
+ ],
+ "sos": {
+  "title": {
+   "en": "When the day or time is not clear",
+   "vi": "Khi ngày hoặc giờ chưa rõ"
+  },
+  "phrases": [
+   "12",
+   "13",
+   "14"
+  ]
+ }
+}

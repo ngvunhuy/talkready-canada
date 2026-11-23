@@ -1,0 +1,577 @@
+{
+ "schemaVersion": 1,
+ "id": "cafe-34-rush-teamwork",
+ "version": 1,
+ "status": "complete",
+ "level": "a2",
+ "icon": "⚡",
+ "title": {
+  "en": "Café 34 · Rush teamwork: short calls across the counter",
+  "vi": "Cà phê 34 · Làm việc nhóm giờ cao điểm: gọi nhau ngắn gọn qua quầy"
+ },
+ "canDo": {
+  "en": "I can use short, fast calls in a rush — “Behind you!”, “I need more milk!” — and check a fast request.",
+  "vi": "Tôi có thể dùng những câu gọi ngắn, nhanh khi quán đông — “Behind you!”, “I need more milk!” — và kiểm tra lại một yêu cầu nói nhanh."
+ },
+ "taskOutcome": {
+  "en": "You worked as a team in a rush with short, clear calls.",
+  "vi": "Bạn đã làm việc nhóm lúc quán đông bằng những câu gọi ngắn, rõ ràng.",
+  "can": {
+   "en": "Use short team calls in a rush",
+   "vi": "Dùng câu gọi ngắn với đồng nghiệp lúc quán đông"
+  }
+ },
+ "hero": {
+  "character": "baohoa",
+  "scene": "cafe",
+  "hookEn": "Rush time! Bao Hoa is on bar. Keep your calls short and clear.",
+  "hookVi": "Giờ cao điểm! Chị Bao Hoa pha đồ uống. Gọi nhau ngắn gọn, rõ ràng nhé.",
+  "phrase": "1"
+ },
+ "roles": {
+  "you": {
+   "en": "Barista",
+   "vi": "Nhân viên pha chế"
+  },
+  "other": {
+   "en": "Coworker",
+   "vi": "Đồng nghiệp"
+  }
+ },
+ "phrases": [
+  {
+   "id": "1",
+   "n": 1,
+   "en": "Behind you!",
+   "vi": "Tôi ở sau lưng bạn!",
+   "keywords": [
+    "behind"
+   ]
+  },
+  {
+   "id": "2",
+   "n": 2,
+   "en": "Hot! Coming through!",
+   "vi": "Nóng! Cho tôi đi qua!",
+   "keywords": [
+    "hot",
+    [
+     "coming",
+     "through"
+    ]
+   ]
+  },
+  {
+   "id": "3",
+   "n": 3,
+   "en": "I need more milk!",
+   "vi": "Tôi cần thêm sữa!",
+   "keywords": [
+    "need",
+    "milk"
+   ]
+  },
+  {
+   "id": "4",
+   "n": 4,
+   "en": "Can you grab more cups?",
+   "vi": "Bạn lấy thêm cốc được không?",
+   "keywords": [
+    "grab",
+    [
+     "cups",
+     "cup"
+    ]
+   ]
+  },
+  {
+   "id": "5",
+   "n": 5,
+   "en": "I'm on register. You're on bar.",
+   "vi": "Tôi đứng quầy thu ngân. Bạn pha đồ uống.",
+   "keywords": [
+    "register",
+    "bar"
+   ]
+  },
+  {
+   "id": "6",
+   "n": 6,
+   "en": "Two lattes, one mocha!",
+   "vi": "Hai latte, một mocha!",
+   "keywords": [
+    [
+     "lattes",
+     "latte"
+    ],
+    "mocha"
+   ]
+  },
+  {
+   "id": "7",
+   "n": 7,
+   "en": "Medium latte for Sarah!",
+   "vi": "Latte cỡ vừa cho Sarah!",
+   "keywords": [
+    "latte",
+    [
+     "sarah",
+     "sara"
+    ]
+   ]
+  },
+  {
+   "id": "8",
+   "n": 8,
+   "en": "Got it!",
+   "vi": "Rõ rồi!",
+   "keywords": [
+    "got"
+   ]
+  },
+  {
+   "id": "9",
+   "n": 9,
+   "en": "I'll be right back. Thirty seconds!",
+   "vi": "Tôi quay lại ngay. Ba mươi giây!",
+   "keywords": [
+    "back",
+    [
+     "thirty",
+     "30"
+    ],
+    "seconds"
+   ]
+  },
+  {
+   "id": "10",
+   "n": 10,
+   "en": "We are low on oat milk.",
+   "vi": "Chúng ta sắp hết sữa yến mạch.",
+   "keywords": [
+    "low",
+    "oat"
+   ]
+  },
+  {
+   "id": "11",
+   "n": 11,
+   "en": "Can you help me for a minute?",
+   "vi": "Bạn giúp tôi một phút được không?",
+   "keywords": [
+    "help",
+    "minute"
+   ]
+  },
+  {
+   "id": "12",
+   "n": 12,
+   "en": "Corner!",
+   "vi": "Có người ở góc khuất!",
+   "keywords": [
+    "corner"
+   ]
+  },
+  {
+   "id": "13",
+   "n": 13,
+   "en": "Sorry, can you say that again?",
+   "vi": "Xin lỗi, bạn nói lại được không?",
+   "keywords": [
+    "again"
+   ]
+  },
+  {
+   "id": "14",
+   "n": 14,
+   "en": "Slowly, please.",
+   "vi": "Làm ơn nói chậm thôi.",
+   "keywords": [
+    "slowly"
+   ]
+  },
+  {
+   "id": "15",
+   "n": 15,
+   "en": "Just to confirm, you would like oat milk and more lids?",
+   "vi": "Xác nhận lại nhé, chị cần sữa yến mạch và thêm nắp ạ?",
+   "keywords": [
+    [
+     "confirm",
+     "confirming"
+    ],
+    [
+     "oat"
+    ],
+    [
+     "lids",
+     "lid"
+    ]
+   ]
+  },
+  {
+   "id": "16",
+   "n": 16,
+   "en": "Sorry, let me check — do you mean two lattes, not three?",
+   "vi": "Xin lỗi, để tôi kiểm tra lại — ý bạn là hai latte, không phải ba à?",
+   "keywords": [
+    [
+     "mean",
+     "check"
+    ],
+    [
+     "two",
+     "2"
+    ],
+    [
+     "three",
+     "3"
+    ]
+   ]
+  },
+  {
+   "id": "17",
+   "n": 17,
+   "en": "Thanks, team. Good job!",
+   "vi": "Cảm ơn cả nhóm. Làm tốt lắm!",
+   "keywords": [
+    "thanks",
+    "job"
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "en": "In a rush, short calls keep everyone safe: “Behind you!”, “Hot!”, “Corner!”. Say them loud and early.",
+   "vi": "Lúc quán đông, câu gọi ngắn giúp mọi người an toàn: “Behind you!” (tôi ở sau lưng bạn), “Hot!” (nóng), “Corner!” (góc khuất). Nói to và nói sớm."
+  },
+  {
+   "en": "Say what you need in two or three words: “I need more milk!”. No need to say sorry.",
+   "vi": "Nói điều bạn cần bằng hai, ba từ: “I need more milk!” (tôi cần thêm sữa). Không cần xin lỗi."
+  },
+  {
+   "en": "If a call is too fast, it's okay to check: “Sorry, can you say that again?”",
+   "vi": "Nếu ai đó nói quá nhanh, kiểm tra lại là bình thường: “Sorry, can you say that again?” (xin lỗi, bạn nói lại được không?)"
+  },
+  {
+   "en": "If someone gets burned or hurt, tell Jake right away. That is a safety rule.",
+   "vi": "Nếu có ai bị bỏng hoặc bị thương, báo anh Jake ngay. Đó là quy tắc an toàn."
+  }
+ ],
+ "dialogue": {
+  "title": {
+   "en": "Morning rush with Bao Hoa",
+   "vi": "Giờ cao điểm buổi sáng với chị Bao Hoa"
+  },
+  "lines": [
+   {
+    "speaker": "other",
+    "en": "Bao Hoa here. Here comes the rush! Where do you want to be?",
+    "vi": "(Chị Bao Hoa nói) Chị Bao Hoa đây. Khách đông rồi! Em muốn đứng chỗ nào?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "5"
+   },
+   {
+    "speaker": "other",
+    "en": "Great. Let's go!",
+    "vi": "Tốt. Làm thôi!"
+   },
+   {
+    "speaker": "you",
+    "phrase": "6"
+   },
+   {
+    "speaker": "other",
+    "en": "Got it! Hot! Coming through!",
+    "vi": "Rõ rồi! Nóng! Cho chị đi qua!"
+   },
+   {
+    "speaker": "you",
+    "phrase": "1"
+   },
+   {
+    "speaker": "other",
+    "en": "Thanks! I need more milk!",
+    "vi": "Cảm ơn! Chị cần thêm sữa!"
+   },
+   {
+    "speaker": "you",
+    "phrase": "8"
+   },
+   {
+    "speaker": "you",
+    "phrase": "9"
+   },
+   {
+    "speaker": "other",
+    "en": "Thanks. Can you grab more cups, too?",
+    "vi": "Cảm ơn. Em lấy thêm cốc nữa nhé?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "8"
+   },
+   {
+    "speaker": "other",
+    "en": "The rush is over. Great teamwork!",
+    "vi": "Hết đông khách rồi. Làm việc nhóm tốt lắm!"
+   },
+   {
+    "speaker": "you",
+    "phrase": "17"
+   }
+  ],
+  "character": "baohoa"
+ },
+ "chunks": [
+  "1",
+  "3",
+  "4",
+  "5",
+  "9"
+ ],
+ "roleplays": [
+  {
+   "id": "bar",
+   "icon": "⚡",
+   "character": "baohoa",
+   "mood": "listening",
+   "title": {
+    "en": "Rush with Bao Hoa",
+    "vi": "Giờ cao điểm với chị Bao Hoa"
+   },
+   "goal": {
+    "en": "Make short calls with Bao Hoa in a rush and check her fast two-in-one request.",
+    "vi": "Gọi nhau ngắn gọn với chị Bao Hoa lúc quán đông và kiểm tra yêu cầu hai ý nói nhanh của chị ấy."
+   },
+   "turns": [
+    {
+     "other": {
+      "en": "Here comes the rush! Where do you want to be?",
+      "vi": "Khách đông rồi! Em muốn đứng chỗ nào?"
+     },
+     "you": [
+      "5"
+     ],
+     "hint": {
+      "vi": "Bạn đứng quầy thu ngân; chị ấy pha đồ uống"
+     },
+     "mood": "rush"
+    },
+    {
+     "other": {
+      "en": "Okay! What's the next order?",
+      "vi": "Được! Đơn tiếp theo là gì?"
+     },
+     "you": [
+      "6"
+     ],
+     "hint": {
+      "vi": "Hai latte, một mocha"
+     }
+    },
+    {
+     "other": {
+      "en": "I'm steaming milk at the bar. You need to walk behind me.",
+      "vi": "Chị đang đánh sữa ở quầy pha. Em cần đi qua sau lưng chị."
+     },
+     "you": [
+      "1"
+     ],
+     "hint": {
+      "vi": "Báo: tôi ở sau lưng bạn!"
+     }
+    },
+    {
+     "other": {
+      "en": "Thanks! Can you grab oat milk from the back, and more lids too?",
+      "vi": "(Nói nhanh, tự nhiên) Cảm ơn! Em lấy sữa yến mạch ở phía sau, và thêm nắp nữa nhé?"
+     },
+     "you": [
+      "15"
+     ],
+     "hint": {
+      "vi": "Hai việc trong một câu: nói lại để kiểm tra"
+     },
+     "offScript": {
+      "kind": "twoInOne",
+      "confirm": [
+       "oat",
+       "lids",
+       "lid"
+      ]
+     },
+     "reply": {
+      "en": "Yep, oat milk and lids. Thanks!",
+      "vi": "Ừ, sữa yến mạch và nắp. Cảm ơn em!"
+     }
+    },
+    {
+     "other": {
+      "en": "Can you take this hot water to the front?",
+      "vi": "Em mang ấm nước nóng này ra phía trước nhé?"
+     },
+     "you": [
+      "2"
+     ],
+     "hint": {
+      "vi": "Báo: nóng! cho tôi đi qua!"
+     }
+    },
+    {
+     "other": {
+      "en": "We're almost out of milk on the bar!",
+      "vi": "Quầy pha sắp hết sữa rồi!"
+     },
+     "you": [
+      "9"
+     ],
+     "hint": {
+      "vi": "Bạn quay lại ngay; ba mươi giây"
+     }
+    },
+    {
+     "other": {
+      "en": "The rush is over. Great teamwork!",
+      "vi": "Hết đông khách rồi. Làm việc nhóm tốt lắm!"
+     },
+     "you": [
+      "17"
+     ],
+     "hint": {
+      "vi": "Cảm ơn cả nhóm"
+     },
+     "mood": "happy"
+    }
+   ]
+  },
+  {
+   "id": "counter",
+   "icon": "🏃",
+   "character": "leo",
+   "mood": "listening",
+   "title": {
+    "en": "Rush with Leo",
+    "vi": "Giờ cao điểm với Leo"
+   },
+   "goal": {
+    "en": "Work the counter with Leo, check his changed call, and keep your calls short.",
+    "vi": "Làm quầy cùng Leo, kiểm tra khi bạn ấy đổi ý, và gọi nhau thật ngắn gọn."
+   },
+   "turns": [
+    {
+     "other": {
+      "en": "Hey! Can I get a hand? I'll take the register, you're on bar, okay?",
+      "vi": "(Nói nhanh, tự nhiên) Này! Giúp mình một tay nhé? Mình đứng quầy thu ngân, bạn pha đồ uống, được không?"
+     },
+     "you": [
+      "8"
+     ],
+     "hint": {
+      "vi": "Câu nói nhanh: trả lời ngắn “rõ rồi!”"
+     },
+     "mood": "rush"
+    },
+    {
+     "other": {
+      "en": "Three lattes! Oh, wait — no, two lattes. One person left.",
+      "vi": "Ba latte! À, khoan — không, hai latte thôi. Một người về rồi."
+     },
+     "you": [
+      "16"
+     ],
+     "hint": {
+      "vi": "Bạn ấy đổi ý: kiểm tra lại số lượng"
+     },
+     "offScript": {
+      "kind": "changeMind",
+      "confirm": [
+       "two",
+       "three",
+       "2",
+       "3"
+      ]
+     },
+     "reply": {
+      "en": "Yeah, just two lattes.",
+      "vi": "Ừ, chỉ hai latte thôi."
+     }
+    },
+    {
+     "other": {
+      "en": "The first latte is ready. The name on the cup is Sarah.",
+      "vi": "Latte đầu tiên xong rồi. Tên trên cốc là Sarah."
+     },
+     "you": [
+      "7"
+     ],
+     "hint": {
+      "vi": "Gọi to: latte cỡ vừa cho Sarah!"
+     }
+    },
+    {
+     "other": {
+      "en": "I'm right around the corner with the dishes.",
+      "vi": "Mình đang ở ngay góc khuất với chồng chén bát."
+     },
+     "you": [
+      "12"
+     ],
+     "hint": {
+      "vi": "Báo: góc khuất!"
+     }
+    },
+    {
+     "other": {
+      "en": "What do you need on bar?",
+      "vi": "Ở quầy pha bạn cần gì?"
+     },
+     "you": [
+      "3"
+     ],
+     "hint": {
+      "vi": "Cần thêm sữa"
+     }
+    },
+    {
+     "other": {
+      "en": "On it! Anything else?",
+      "vi": "Làm ngay! Còn gì nữa không?"
+     },
+     "you": [
+      "4"
+     ],
+     "hint": {
+      "vi": "Nhờ lấy thêm cốc"
+     }
+    },
+    {
+     "other": {
+      "en": "Done. Nice work, partner!",
+      "vi": "Xong. Làm tốt lắm, đồng đội!"
+     },
+     "you": [
+      "17"
+     ],
+     "hint": {
+      "vi": "Cảm ơn cả nhóm"
+     },
+     "mood": "happy"
+    }
+   ]
+  }
+ ],
+ "sos": {
+  "title": {
+   "en": "When a call is too fast",
+   "vi": "Khi câu gọi quá nhanh"
+  },
+  "phrases": [
+   "13",
+   "14",
+   "11"
+  ]
+ }
+}
