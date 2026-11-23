@@ -18,6 +18,7 @@ export const KEYS = {
   hints_enabled:              { type: "boolean", def: true, scope: "global" },
   sos_always_visible:         { type: "boolean", def: false, scope: "global" },
   speech_recognition_enabled: { type: "boolean", def: true, scope: "global" },
+  sound_fx:                   { type: "boolean", def: false, scope: "global" }, // D-09: 3 small sounds (success, completion, attention); off by default
   tts_rate_default:           { type: "number", def: 1, values: [0.75, 1], scope: "global" },
   tts_voice:                  { type: "string", def: "", scope: "global" }, // narrator voice name; "" = automatic best voice
   ui_font_size:               { type: "string", def: "standard", values: ["standard", "large"], scope: "both", simpleDef: "large" },

@@ -1,0 +1,48 @@
+// D-09 sound effects: exactly three small WebAudio cues, synthesised (no audio files).
+// Behind the admin flag sound_fx (default OFF). There is no "wrong answer" sound.
+// Never plays during listening steps, while the app or a recording is playing audio, or while the tab is hidden.
+import { cfg } from "../admin-config.js";
+import { STEPS } from "../engine/steps/index.js";
+
+// [frequency Hz, start s, length s]
+const TONES = {
+  success: [[659.25, 0, .12], [880, .08, .18]],
+  completion: [[523.25, 0, .16], [659.25, .12, .16], [783.99, .24, .32]],
+  attention: [[587.33, 0, .26]],
+};
+export const SOUNDS = Object.keys(TONES);
+export const played = []; // kinds actually played this page load (read by tests)
+
+const LISTEN_TITLES = [STEPS.dialogue.title.en, STEPS.listenPick.title.en];
+export function listening() {
+  const name = document.getElementById("lesson-step");
+  if (name && LISTEN_TITLES.some(t => name.textContent.includes(t))) return true;
+  if (document.querySelector("#view .options, #view .play-big, #view #lp-play")) return true; // listen-and-pick in lessons, drills, numbers, placement
+  const synth = window.speechSynthesis;
+  return !!(synth && synth.speaking) || Array.from(document.querySelectorAll("audio")).some(a => !a.paused);
+}
+
+let ctx = null;
+export function play(kind) {
+  if (!TONES[kind] || !cfg("sound_fx") || document.hidden || listening()) return false;
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return false;
+  try {
+    ctx = ctx || new AC();
+    if (ctx.state === "suspended") ctx.resume();
+    const t0 = ctx.currentTime + 0.01;
+    for (const [f, at, len] of TONES[kind]) {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = "sine";
+      o.frequency.value = f;
+      g.gain.setValueAtTime(0.0001, t0 + at);
+      g.gain.linearRampToValueAtTime(0.08, t0 + at + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + at + len);
+      o.connect(g).connect(ctx.destination);
+      o.start(t0 + at);
+      o.stop(t0 + at + len + 0.02);
+    }
+  } catch (e) { return false; }
+  played.push(kind);
+  return true;
+}

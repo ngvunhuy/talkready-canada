@@ -500,6 +500,59 @@ async function main() {
     check("voices: tts_voice adminConfig key is global, default automatic", cfgm.KEYS.tts_voice.scope === "global" && cfgm.cfg("tts_voice") === "");
   }
 
+  // ---- D-05 progress map (full mode only) + D-09 sound effects (admin flag, default off) ----
+  {
+    const config = await import("../js/admin-config.js");
+    const map = await import("../js/ui/map.js");
+    const { renderHome } = await import("../js/ui/home.js");
+    const { renderPacks } = await import("../js/ui/packs.js");
+    const { loadAllPacks } = await import("../js/content-loader.js");
+    storage.activate(a);
+    const S = storage.state, keep = { packs: JSON.stringify(S.packs), lit: S.mapLit };
+    const visible = (await loadAllPacks()).filter(p => config.packVisible(p.id));
+    S.packs["cafe-counter"] = { lessons: 1, roleplays: [], last: null }; S.mapLit = [];
+    const el = document.createElement("div"); let to = ""; const go = h => { to = h; };
+    await map.renderMap(el, go);
+    const nodes = [...el.querySelectorAll(".map-node")], zones = [...el.querySelectorAll("#map-cafe .map-zone")].map(z => z.dataset.zone).join(",");
+    const ids = nodes.map(n => n.querySelector("[data-pack]").dataset.pack);
+    const street = [...el.querySelectorAll("#map-street [data-pack]")].map(b => b.dataset.pack);
+    const done = el.querySelector('[data-pack="cafe-counter"]').closest(".map-node"), want = map.canDoLine(visible.find(p => p.id === "cafe-counter"));
+    const states = new Set(nodes.map(n => n.className.replace(" lit-new", "")));
+    const m = { nodes: nodes.length, packs: visible.length, zones, street: street.length, states: [...states], lit: el.querySelectorAll(".lit-new").length };
+    done.querySelector("button").click(); const opened = to;
+    await map.renderMap(el, go); const litAgain = el.querySelectorAll(".lit-new").length;
+    check("map: every visible pack is one node, café in 3 band zones, life packs on the Regina street, two states only " + JSON.stringify(m),
+      m.nodes === m.packs && new Set(ids).size === ids.length && zones === "a0a1,a1plus,a2" && street.length && street.every(id => !/^cafe-/.test(id)) &&
+      [...states].every(c => c === "map-node done" || c === "map-node todo") && !/%|★|☆|\bpoints?\b|\bstars?\b/i.test(el.textContent));
+    check("map: a done node shows its taskOutcome can-do line EN+VI, opens the pack, lights up once",
+      done.classList.contains("done") && done.querySelector(".mn-can .en").textContent === want.en && done.querySelector(".mn-can .vi").textContent === want.vi &&
+      want.en === "Take a coffee order and take payment" && map.canDoLine(visible.find(p => p.id === "cafe-07-tea-drinks")).en === (t => (t.can || t).en)(visible.find(p => p.id === "cafe-07-tea-drinks").taskOutcome) && opened === "#/pack/cafe-counter" && m.lit === 1 && litAgain === 0 && !el.querySelectorAll(".map-node.todo .mn-can").length,
+      JSON.stringify({ want, opened, lit: m.lit, litAgain }));
+    const fullLinks = { home: 0, packs: 0 };
+    await renderHome(el, go); fullLinks.home = !!el.querySelector("#home-map"); el.querySelector("#home-map").click(); const homeTo = to;
+    await renderPacks(el, go); fullLinks.packs = !!el.querySelector("#packs-map");
+    config.setProfile(a, "simple_mode", true);
+    const crawl = [];
+    to = ""; await map.renderMap(el, go); const simpleMap = { to, empty: !el.querySelector(".map-screen") };
+    for (const [name, fn] of [["home", renderHome], ["packs", renderPacks]]) { await fn(el, go); crawl.push(name + ":" + (el.querySelector("#home-map, #packs-map, .map-screen") || /My map|Bản đồ/.test(el.textContent) ? "MAP" : "ok")); }
+    config.setProfile(a, "simple_mode", undefined);
+    S.packs = JSON.parse(keep.packs); S.mapLit = keep.lit; storage.save();
+    check("map: full Home + Situations link to #/map; Simple mode has no link and the map renders nothing (redirects Home) " + JSON.stringify({ fullLinks, homeTo, simpleMap, crawl }),
+      fullLinks.home && fullLinks.packs && homeTo === "#/map" && simpleMap.to === "#/home" && simpleMap.empty && crawl.join() === "home:ok,packs:ok");
+
+    const sfx = await import("../js/ui/sfx.js");
+    const off = { def: config.KEYS.sound_fx.def, scope: config.KEYS.sound_fx.scope, now: config.cfg("sound_fx"), plays: sfx.SOUNDS.map(k => sfx.play(k)) };
+    config.setGlobal("sound_fx", true);
+    const on = Object.fromEntries(sfx.SOUNDS.map(k => [k, sfx.play(k)]));
+    const bad = ["wrong", "error", "fail", "incorrect"].map(k => sfx.play(k));
+    const v = document.createElement("div"); v.id = "view"; v.innerHTML = '<div class="options"></div>'; document.body.appendChild(v);
+    const duringListen = sfx.SOUNDS.map(k => sfx.play(k)); v.remove();
+    config.setGlobal("sound_fx", undefined);
+    check("sound fx: global flag off by default (nothing plays); on plays exactly success/completion/attention; no wrong-answer sound; silent during listening " + JSON.stringify({ off, on, played: sfx.played }),
+      off.def === false && off.scope === "global" && off.now === false && off.plays.every(x => !x) && sfx.SOUNDS.join() === "success,completion,attention" &&
+      Object.values(on).every(Boolean) && bad.every(x => !x) && duringListen.every(x => !x) && sfx.played.join() === "success,completion,attention" && config.cfg("sound_fx") === false);
+  }
+
   const failed = results.filter(r => !r.ok);
   out.innerHTML = results.map(r => '<span class="' + (r.ok ? "pass" : "fail") + '">' + (r.ok ? "PASS " : "FAIL ") + "</span>" + r.name.replace(/</g, "&lt;") + (r.ok ? "" : "\n    " + r.detail.replace(/</g, "&lt;"))).join("\n") +
     "\n\n" + (results.length - failed.length) + "/" + results.length + " passed";
