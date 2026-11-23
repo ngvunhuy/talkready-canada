@@ -1,0 +1,571 @@
+{
+ "schemaVersion": 1,
+ "id": "life-settlement",
+ "version": 1,
+ "status": "complete",
+ "level": "a0a1",
+ "icon": "🏛️",
+ "title": {
+  "en": "Settlement & Service Canada",
+  "vi": "Thủ tục định cư & Service Canada"
+ },
+ "canDo": {
+  "en": "I can say what I am applying for, ask what documents I need and how long it takes, and ask for things in writing.",
+  "vi": "Tôi có thể nói mình đến để làm giấy tờ gì, hỏi cần giấy tờ gì và mất bao lâu, và xin ghi ra giấy."
+ },
+ "taskOutcome": {
+  "en": "You asked for a SIN at the Service Canada counter, asked about documents and time, and asked for the next steps in writing.",
+  "vi": "Bạn đã hỏi xin SIN ở quầy Service Canada, hỏi về giấy tờ và thời gian, và xin ghi các bước tiếp theo ra giấy.",
+  "can": {
+   "en": "Ask for a SIN at a Service Canada counter",
+   "vi": "Hỏi xin SIN ở quầy Service Canada"
+  }
+ },
+ "hero": {
+  "character": "officer",
+  "scene": "store",
+  "phrase": "g2",
+  "hookEn": "Government counters can feel scary. A few clear questions help a lot.",
+  "hookVi": "Quầy giấy tờ của chính phủ có thể làm mình lo. Vài câu hỏi rõ ràng sẽ giúp rất nhiều."
+ },
+ "finishWell": {
+  "roleplay": {
+   "en": "You asked for a SIN at the counter",
+   "vi": "Bạn đã hỏi xin SIN ở quầy"
+  },
+  "dialogue": {
+   "en": "You understood a talk at a service counter",
+   "vi": "Bạn đã nghe hiểu một cuộc nói chuyện ở quầy dịch vụ"
+  }
+ },
+ "roles": {
+  "you": {
+   "en": "Newcomer",
+   "vi": "Người mới đến"
+  },
+  "other": {
+   "en": "Counter staff",
+   "vi": "Nhân viên quầy"
+  }
+ },
+ "canadaNote": {
+  "en": "These lines are speaking practice only, not official advice. Rules, documents, fees and times can change, so always ask the staff. Checked November 2026 — check again at Service Canada / canada.ca.",
+  "vi": "Các câu này chỉ để luyện nói, không phải hướng dẫn chính thức. Quy định, giấy tờ, lệ phí và thời gian có thể thay đổi, nên hãy luôn hỏi nhân viên. Kiểm tra vào tháng 11/2026 — hãy kiểm tra lại tại Service Canada / canada.ca."
+ },
+ "sections": [
+  {
+   "id": "counter",
+   "en": "At any counter",
+   "vi": "Ở quầy nào cũng dùng được",
+   "canadaNote": {
+    "en": "These lines are speaking practice only, not official advice. Rules, documents, fees and times can change, so always ask the staff. Checked November 2026 — check again at Service Canada / canada.ca.",
+    "vi": "Các câu này chỉ để luyện nói, không phải hướng dẫn chính thức. Quy định, giấy tờ, lệ phí và thời gian có thể thay đổi, nên hãy luôn hỏi nhân viên. Kiểm tra vào tháng 11/2026 — hãy kiểm tra lại tại Service Canada / canada.ca."
+   }
+  },
+  {
+   "id": "sin",
+   "en": "SIN at Service Canada",
+   "vi": "Số SIN ở Service Canada",
+   "canadaNote": {
+    "en": "Social Insurance Number (SIN): this lesson does not tell you the steps, documents or times. Ask the officer: “What documents do I need?” and “How long does it take?” Checked November 2026 — check again at Service Canada / canada.ca.",
+    "vi": "Số Bảo hiểm Xã hội (SIN): bài này không nói các bước, giấy tờ hay thời gian. Hãy hỏi nhân viên: “What documents do I need?” và “How long does it take?” Kiểm tra vào tháng 11/2026 — hãy kiểm tra lại tại Service Canada / canada.ca."
+   }
+  },
+  {
+   "id": "health",
+   "en": "Saskatchewan health card",
+   "vi": "Thẻ y tế Saskatchewan",
+   "canadaNote": {
+    "en": "Saskatchewan health card: this lesson does not tell you where to apply, what to bring or who can get one. Ask: “Is this the right office for a health card?” Checked November 2026 — check again at Service Canada / canada.ca. For the health card, also check saskatchewan.ca.",
+    "vi": "Thẻ bảo hiểm y tế Saskatchewan: bài này không nói nộp đơn ở đâu, mang gì hay ai được cấp. Hãy hỏi: “Is this the right office for a health card?” Kiểm tra vào tháng 11/2026 — hãy kiểm tra lại tại Service Canada / canada.ca. Về thẻ y tế, hãy xem thêm trên saskatchewan.ca."
+   }
+  },
+  {
+   "id": "bank",
+   "en": "First bank account",
+   "vi": "Tài khoản ngân hàng đầu tiên",
+   "canadaNote": {
+    "en": "First bank account: each bank has its own rules. This lesson only gives the first counter line; ask the bank what you need. Checked November 2026 — check again at Service Canada / canada.ca.",
+    "vi": "Tài khoản ngân hàng đầu tiên: mỗi ngân hàng có quy định riêng. Bài này chỉ dạy câu đầu tiên ở quầy; hãy hỏi ngân hàng bạn cần gì. Kiểm tra vào tháng 11/2026 — hãy kiểm tra lại tại Service Canada / canada.ca."
+   }
+  },
+  {
+   "id": "licence",
+   "en": "Driver's licence (SGI)",
+   "vi": "Bằng lái xe (SGI)",
+   "canadaNote": {
+    "en": "Driver's licence (SGI): this lesson does not tell you about tests, fees or using a licence from another country. Ask the SGI counter. Checked November 2026 — check again at Service Canada / canada.ca. For the licence, also check SGI (sgi.sk.ca).",
+    "vi": "Bằng lái xe (SGI): bài này không nói về bài thi, lệ phí hay việc dùng bằng lái nước ngoài. Hãy hỏi quầy SGI. Kiểm tra vào tháng 11/2026 — hãy kiểm tra lại tại Service Canada / canada.ca. Về bằng lái, hãy xem thêm trên trang của SGI (sgi.sk.ca)."
+   }
+  }
+ ],
+ "phrases": [
+  {
+   "id": "g1",
+   "section": "sin",
+   "en": "I am here to apply for a Social Insurance Number.",
+   "vi": "Tôi đến đây để nộp đơn xin Số Bảo hiểm Xã hội (SIN).",
+   "keywords": [
+    "apply",
+    [
+     "social insurance",
+     "sin"
+    ]
+   ]
+  },
+  {
+   "id": "g2",
+   "section": "counter",
+   "en": "What documents do I need?",
+   "vi": "Tôi cần những giấy tờ gì?",
+   "keywords": [
+    "documents",
+    "need"
+   ]
+  },
+  {
+   "id": "g3",
+   "section": "counter",
+   "en": "How long does it take?",
+   "vi": "Mất bao lâu ạ?",
+   "keywords": [
+    "how long",
+    "take"
+   ]
+  },
+  {
+   "id": "g4",
+   "section": "counter",
+   "en": "Can I have that in writing, please?",
+   "vi": "Anh/chị ghi ra giấy cho tôi được không?",
+   "keywords": [
+    "writing"
+   ]
+  },
+  {
+   "id": "g5",
+   "section": "counter",
+   "en": "I don't understand this letter. Can you explain it simply?",
+   "vi": "Tôi không hiểu lá thư này. Anh/chị giải thích đơn giản giúp tôi được không?",
+   "keywords": [
+    "understand",
+    "letter",
+    "explain"
+   ]
+  },
+  {
+   "id": "g6",
+   "section": "counter",
+   "en": "Could you speak more slowly, please?",
+   "vi": "Anh/chị nói chậm hơn được không ạ?",
+   "keywords": [
+    "speak",
+    "slowly"
+   ]
+  },
+  {
+   "id": "g7",
+   "section": "counter",
+   "en": "Can I have a Vietnamese interpreter, please?",
+   "vi": "Cho tôi xin thông dịch viên tiếng Việt được không ạ?",
+   "keywords": [
+    "vietnamese",
+    "interpreter"
+   ]
+  },
+  {
+   "id": "g8",
+   "section": "counter",
+   "en": "Do I need an appointment?",
+   "vi": "Tôi có cần đặt lịch hẹn không?",
+   "keywords": [
+    "need",
+    "appointment"
+   ]
+  },
+  {
+   "id": "g9",
+   "section": "counter",
+   "en": "Is there a fee?",
+   "vi": "Có mất phí không ạ?",
+   "keywords": [
+    "fee"
+   ]
+  },
+  {
+   "id": "g10",
+   "section": "counter",
+   "en": "Here are my documents.",
+   "vi": "Đây là giấy tờ của tôi.",
+   "keywords": [
+    "here",
+    "documents"
+   ]
+  },
+  {
+   "id": "g11",
+   "section": "counter",
+   "en": "Where do I sign?",
+   "vi": "Tôi ký ở đâu ạ?",
+   "keywords": [
+    "where",
+    "sign"
+   ]
+  },
+  {
+   "id": "g12",
+   "section": "counter",
+   "en": "Can you write down the website for me, please?",
+   "vi": "Anh/chị viết địa chỉ trang web ra giúp tôi được không?",
+   "keywords": [
+    "write",
+    "website"
+   ]
+  },
+  {
+   "id": "g13",
+   "section": "counter",
+   "en": "Sorry, could you repeat that?",
+   "vi": "Xin lỗi, anh/chị nhắc lại được không?",
+   "keywords": [
+    "repeat"
+   ]
+  },
+  {
+   "id": "g14",
+   "section": "counter",
+   "en": "Thank you for your help.",
+   "vi": "Cảm ơn anh/chị đã giúp.",
+   "keywords": [
+    "thank",
+    "help"
+   ]
+  },
+  {
+   "id": "g15",
+   "section": "sin",
+   "en": "Yes, this is my first time.",
+   "vi": "Vâng, đây là lần đầu của tôi.",
+   "keywords": [
+    "first",
+    "time"
+   ]
+  },
+  {
+   "id": "g16",
+   "section": "sin",
+   "en": "Should I keep this number private?",
+   "vi": "Tôi có nên giữ bí mật số này không?",
+   "keywords": [
+    "keep",
+    "private"
+   ]
+  },
+  {
+   "id": "g17",
+   "section": "health",
+   "en": "I am here to apply for a Saskatchewan health card.",
+   "vi": "Tôi đến đây để nộp đơn xin thẻ bảo hiểm y tế Saskatchewan.",
+   "keywords": [
+    "apply",
+    "health",
+    "card"
+   ]
+  },
+  {
+   "id": "g18",
+   "section": "health",
+   "en": "Is this the right office for a health card?",
+   "vi": "Đây có đúng văn phòng làm thẻ y tế không ạ?",
+   "keywords": [
+    "right",
+    "office",
+    "health"
+   ]
+  },
+  {
+   "id": "g19",
+   "section": "bank",
+   "en": "I would like to open a bank account.",
+   "vi": "Tôi muốn mở tài khoản ngân hàng.",
+   "keywords": [
+    "open",
+    "bank",
+    "account"
+   ]
+  },
+  {
+   "id": "g20",
+   "section": "licence",
+   "en": "I am here about a driver's licence.",
+   "vi": "Tôi đến đây về việc bằng lái xe.",
+   "keywords": [
+    [
+     "driver's",
+     "driver",
+     "drivers"
+    ],
+    [
+     "licence",
+     "license"
+    ]
+   ]
+  },
+  {
+   "id": "g21",
+   "section": "licence",
+   "en": "Do I need to take a test?",
+   "vi": "Tôi có cần thi không ạ?",
+   "keywords": [
+    "need",
+    "test"
+   ]
+  },
+  {
+   "id": "g22",
+   "section": "licence",
+   "en": "Can I use my licence from Vietnam?",
+   "vi": "Tôi có dùng được bằng lái từ Việt Nam không?",
+   "keywords": [
+    [
+     "licence",
+     "license"
+    ],
+    "vietnam"
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "en": "These lines are speaking practice only, not official advice. Rules, documents, fees and times can change, so always ask the staff. Checked November 2026 — check again at Service Canada / canada.ca.",
+   "vi": "Các câu này chỉ để luyện nói, không phải hướng dẫn chính thức. Quy định, giấy tờ, lệ phí và thời gian có thể thay đổi, nên hãy luôn hỏi nhân viên. Kiểm tra vào tháng 11/2026 — hãy kiểm tra lại tại Service Canada / canada.ca."
+  },
+  {
+   "en": "Social Insurance Number (SIN): this lesson does not tell you the steps, documents or times. Ask the officer: “What documents do I need?” and “How long does it take?” Checked November 2026 — check again at Service Canada / canada.ca.",
+   "vi": "Số Bảo hiểm Xã hội (SIN): bài này không nói các bước, giấy tờ hay thời gian. Hãy hỏi nhân viên: “What documents do I need?” và “How long does it take?” Kiểm tra vào tháng 11/2026 — hãy kiểm tra lại tại Service Canada / canada.ca."
+  },
+  {
+   "en": "Saskatchewan health card: this lesson does not tell you where to apply, what to bring or who can get one. Ask: “Is this the right office for a health card?” Checked November 2026 — check again at Service Canada / canada.ca. For the health card, also check saskatchewan.ca.",
+   "vi": "Thẻ bảo hiểm y tế Saskatchewan: bài này không nói nộp đơn ở đâu, mang gì hay ai được cấp. Hãy hỏi: “Is this the right office for a health card?” Kiểm tra vào tháng 11/2026 — hãy kiểm tra lại tại Service Canada / canada.ca. Về thẻ y tế, hãy xem thêm trên saskatchewan.ca."
+  },
+  {
+   "en": "First bank account: each bank has its own rules. This lesson only gives the first counter line; ask the bank what you need. Checked November 2026 — check again at Service Canada / canada.ca.",
+   "vi": "Tài khoản ngân hàng đầu tiên: mỗi ngân hàng có quy định riêng. Bài này chỉ dạy câu đầu tiên ở quầy; hãy hỏi ngân hàng bạn cần gì. Kiểm tra vào tháng 11/2026 — hãy kiểm tra lại tại Service Canada / canada.ca."
+  },
+  {
+   "en": "Driver's licence (SGI): this lesson does not tell you about tests, fees or using a licence from another country. Ask the SGI counter. Checked November 2026 — check again at Service Canada / canada.ca. For the licence, also check SGI (sgi.sk.ca).",
+   "vi": "Bằng lái xe (SGI): bài này không nói về bài thi, lệ phí hay việc dùng bằng lái nước ngoài. Hãy hỏi quầy SGI. Kiểm tra vào tháng 11/2026 — hãy kiểm tra lại tại Service Canada / canada.ca. Về bằng lái, hãy xem thêm trên trang của SGI (sgi.sk.ca)."
+  },
+  {
+   "en": "You can always ask for an interpreter, ask them to speak slowly, or ask for the information in writing.",
+   "vi": "Bạn luôn có thể xin thông dịch viên, nhờ nói chậm, hoặc xin thông tin ghi ra giấy."
+  }
+ ],
+ "dialogue": {
+  "title": {
+   "en": "At the SGI counter",
+   "vi": "Ở quầy SGI"
+  },
+  "character": "officer",
+  "lines": [
+   {
+    "speaker": "other",
+    "en": "Hi, next please! How can I help you?",
+    "vi": "Chào anh/chị, mời người tiếp theo! Tôi giúp gì được ạ?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "g20"
+   },
+   {
+    "speaker": "other",
+    "en": "Okay. Do you have a licence from another country?",
+    "vi": "Vâng. Anh/chị có bằng lái của nước khác không?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "g22"
+   },
+   {
+    "speaker": "other",
+    "en": "Let me check for you. Here is a letter with the next steps.",
+    "vi": "Để tôi kiểm tra giúp anh/chị. Đây là lá thư ghi các bước tiếp theo."
+   },
+   {
+    "speaker": "you",
+    "phrase": "g5"
+   },
+   {
+    "speaker": "other",
+    "en": "Sure. This part says what to bring. This part says where to go next.",
+    "vi": "Được. Phần này ghi cần mang gì. Phần này ghi bước tiếp theo đi đâu."
+   },
+   {
+    "speaker": "you",
+    "phrase": "g2"
+   },
+   {
+    "speaker": "other",
+    "en": "The list is right here, on page one. The website has it too.",
+    "vi": "Danh sách ở ngay đây, trang một. Trên trang web cũng có."
+   },
+   {
+    "speaker": "you",
+    "phrase": "g12"
+   },
+   {
+    "speaker": "other",
+    "en": "Of course. Here you go.",
+    "vi": "Dạ được. Của anh/chị đây."
+   },
+   {
+    "speaker": "you",
+    "phrase": "g14"
+   }
+  ]
+ },
+ "chunks": [
+  "g1",
+  "g2",
+  "g3",
+  "g4",
+  "g5"
+ ],
+ "roleplays": [
+  {
+   "id": "sin-counter",
+   "icon": "🪪",
+   "character": "officer",
+   "mood": "listening",
+   "title": {
+    "en": "At the Service Canada counter",
+    "vi": "Ở quầy Service Canada"
+   },
+   "goal": {
+    "en": "Ask for a SIN, ask about documents and time, and get the next steps in writing.",
+    "vi": "Hỏi xin SIN, hỏi về giấy tờ và thời gian, và xin ghi các bước tiếp theo ra giấy."
+   },
+   "turns": [
+    {
+     "other": {
+      "en": "Good morning. How can I help you today?",
+      "vi": "Chào buổi sáng. Hôm nay tôi giúp gì được cho anh/chị?"
+     },
+     "you": [
+      "g1"
+     ],
+     "hint": {
+      "vi": "Nói bạn đến để xin Số Bảo hiểm Xã hội (SIN)"
+     },
+     "mood": "greeting"
+    },
+    {
+     "other": {
+      "en": "Okay. Is this your first time applying?",
+      "vi": "Vâng. Đây là lần đầu anh/chị nộp đơn phải không?"
+     },
+     "you": [
+      "g15"
+     ],
+     "hint": {
+      "vi": "Nói đây là lần đầu"
+     }
+    },
+    {
+     "other": {
+      "en": "Alright. I need to see some documents.",
+      "vi": "Được. Tôi cần xem một số giấy tờ."
+     },
+     "you": [
+      "g2"
+     ],
+     "hint": {
+      "vi": "Hỏi bạn cần những giấy tờ gì"
+     }
+    },
+    {
+     "other": {
+      "en": "This list shows the documents. Do you have them with you?",
+      "vi": "Danh sách này ghi các giấy tờ. Anh/chị có mang theo không?"
+     },
+     "you": [
+      "g10"
+     ],
+     "hint": {
+      "vi": "Đưa giấy tờ: “Here are my documents.”"
+     }
+    },
+    {
+     "other": {
+      "en": "Thank you. I will check these now.",
+      "vi": "Cảm ơn. Tôi sẽ kiểm tra bây giờ."
+     },
+     "you": [
+      "g3"
+     ],
+     "hint": {
+      "vi": "Hỏi việc này mất bao lâu"
+     }
+    },
+    {
+     "other": {
+      "en": "It can be different for each person. I can explain the next steps.",
+      "vi": "Mỗi người có thể khác nhau. Tôi có thể giải thích các bước tiếp theo."
+     },
+     "you": [
+      "g4"
+     ],
+     "hint": {
+      "vi": "Xin ghi ra giấy"
+     }
+    },
+    {
+     "other": {
+      "en": "Yes. Here is a letter with the next steps.",
+      "vi": "Vâng. Đây là lá thư ghi các bước tiếp theo."
+     },
+     "you": [
+      "g5"
+     ],
+     "hint": {
+      "vi": "Nói bạn không hiểu lá thư, nhờ giải thích đơn giản"
+     }
+    },
+    {
+     "other": {
+      "en": "Sure. This part shows what happens next. Ask me if you have questions.",
+      "vi": "Được. Phần này cho biết việc gì xảy ra tiếp theo. Có gì thắc mắc anh/chị cứ hỏi tôi."
+     },
+     "you": [
+      "g14"
+     ],
+     "hint": {
+      "vi": "Cảm ơn đã giúp"
+     },
+     "mood": "happy"
+    }
+   ]
+  }
+ ],
+ "missions": [
+  {
+   "id": "questions",
+   "rp": "sin-counter",
+   "en": "Before your next office visit, write your three questions on paper: what you are applying for, “What documents do I need?”, “How long does it take?”. Tap Done when you did it.",
+   "vi": "Trước lần đến văn phòng tới, hãy viết ba câu hỏi ra giấy: bạn đến làm giấy tờ gì, “What documents do I need?”, “How long does it take?”. Làm xong thì chạm Xong."
+  }
+ ],
+ "sos": {
+  "title": {
+   "en": "When you're stuck",
+   "vi": "Khi bạn bị bí"
+  },
+  "phrases": [
+   "g6",
+   "g13",
+   "g5",
+   "g4",
+   "g7"
+  ]
+ }
+}
