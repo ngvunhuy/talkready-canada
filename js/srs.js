@@ -193,7 +193,7 @@ export function numbersIn(text) {
     if (t in ORD || t === "first" || t === "second") { if (nearMonth(i)) out.push(t === "first" ? "1" : t === "second" ? "2" : String(ORD[t])); continue; }
     // A month in a date is part of the number ("June 5" is not "May 5"); "May I ..." is not a date.
     if (MONTHS.has(t)) { if ([i - 3, i - 2, i - 1, i + 1, i + 2].some(j => isNum(toks[j]) || toks[j] in ORD || toks[j] === "first" || toks[j] === "second" || /^\d+(st|nd|rd|th)$/.test(toks[j] || ""))) out.push("m" + (MONTH_LIST.indexOf(t) + 1)); continue; }
-    if (t === "one" && PRONOUN_ONE.has(toks[i - 1])) continue;
+    if (t === "one" && (PRONOUN_ONE.has(toks[i - 1]) || /^an?$/.test(toks[i - 2] || ""))) continue; // "a new one", "a good one"
     let v = small(t);
     if (v == null) continue;
     const tail = () => { // a tens word followed by a unit or a unit ordinal: "seventy five", "twenty fourth"
@@ -238,7 +238,8 @@ export function numbersMatch(target, texts) {
     const got = numbersIn(tx);
     if (!covers(wantMonths, got.filter(isMonth))) return false; // months by name, in any order ("the fourth of March")
     const rest = got.filter(n => !isMonth(n));
-    if (!wantRest.length || covers(wantRest.map(strip), rest.map(strip))) return true;
+    const ones = (String(tx).toLowerCase().match(/\ban?\b/g) || []).map(() => "1"); // "a muffin" is "one muffin"
+    if (!wantRest.length || covers(wantRest.map(strip), rest.concat(ones).map(strip))) return true;
     const seq = wantRest.join("");
     for (let i = 0; i < rest.length; i++) for (let j = i, run = ""; j < rest.length && run.length < seq.length; j++) if ((run += rest[j]) === seq) return true;
     return false;

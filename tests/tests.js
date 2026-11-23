@@ -1217,6 +1217,8 @@ async function main() {
           isoWrong: !ok("My date of birth is May fifth, 1990.", "my date of birth is 1990-06-05"), isoBirth: ok(birth, "my date of birth is 1988-03-04"),
           isoHour: !ok("My date of birth is May fifth, 1990.", "my date of birth is 1990-06-05 at 5 am"), usDate: ok(birth, "my date of birth is 03/04/1988"),
           spacedDate: ok("My date of birth is May fifth, 1990.", "my date of birth is 05 / 05 / 1990"), spacedWrong: !ok("My date of birth is May fifth, 1990.", "my date of birth is 05 / 06 / 1990"),
+          newOne: ok("I can make you a new one.", "i can make you a new latte"), aMoment: ok("One moment, please.", "just a moment please"),
+          aMuffin: ok("Two large lattes and one muffin. Is that right?", "two large lattes and a muffin is that right"), twoForOne: !ok("One medium latte with oat milk?", "two medium lattes with oat milk"),
           sixthDayWrong: !ok("My birthday is May 5.", "my birthday is the sixth day of may"),
           ageSix: ok("My son has a cold. He is six.", "my son has a cold he is 6"), theFourthOf: ok(birth, "my date of birth is the 4th of march 1988"),
           doorCode: ok("The door code is four, two, one, seven.", "the door code is 4217 for apartment 4"),
