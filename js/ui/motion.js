@@ -224,7 +224,7 @@ function scan() {
   view.querySelectorAll(".feedback.good, .feedback.try").forEach(el => once(el) && react(el));
   view.querySelectorAll(".finish").forEach(el => once(el) && finishMoment(el));
   view.querySelectorAll(".ring-fg").forEach(el => once(el) && ring(el));
-  view.querySelectorAll("#lesson-body #sc-mic, #lesson-body #sh-rec").forEach(el => once(el) && playWhenQuiet("attention", el)); // gentle "your turn to speak" when the mic/record button appears
+  view.querySelectorAll('#lesson-body .speak[data-state="idle"] #sc-mic, #lesson-body #sh-rec.btn').forEach(el => once(el) && playWhenQuiet("attention", el)); // gentle "your turn to speak" on a new turn, not on Try again / Record again
   pickLead();
 }
 
