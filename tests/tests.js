@@ -433,6 +433,12 @@ async function main() {
       JSON.stringify(capRuns) === "[null,null,null]" && capSet === false && ceil === 2 && ceilB === 3 && l3 && l3.disabled && !!el.querySelector('#pk-level [data-level="2"].on') &&
       why && /^🔒 Locked: this level is Challenge/.test(why.textContent) && /Đã khoá/.test(why.textContent) && /Supported.*\|.*Standard.*\|.*Challenge/.test(named) &&
       capped1 === 1 && lvm.rpLevel(PK, a) === 2);
+    lvm.setRpLevel(PK, 3, a);
+    config.setProfile(a, "roleplay_cap", "a0a1");
+    lvm.recordRun(PK, true); lvm.recordRun(PK, false); lvm.dismissOffer(PK, "up", a);
+    config.setProfile(a, "roleplay_cap", undefined);
+    check("levels: practising under a lower cap keeps the learner's chosen level for when the cap is lifted", lvm.rpLevel(PK, a) === 3);
+    lvm.setRpLevel(PK, 2, a);
     config.setProfile(a, "simple_mode", true);
     await renderPack(el, () => {}, PK);
     const simpleTxt = el.textContent;

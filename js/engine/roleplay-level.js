@@ -32,8 +32,9 @@ export function setRpLevel(packId, level, profileId) {
 export function recordRun(packId, reached, profileId) {
   const level = rpLevel(packId, profileId);
   const rec = rpLevelRec(packId, profileId) || {};
-  const wins = reached ? (rec.level === level ? rec.wins || 0 : 0) + 1 : 0;
-  setRpLevelRec(packId, { level, wins }, profileId);
+  const wins = reached ? (rec.wins || 0) + 1 : 0;
+  // Keep the stored choice: a lowered admin cap clamps it on read but must not overwrite it.
+  setRpLevelRec(packId, { level: rec.level || level, wins }, profileId);
   if (reached) return wins >= WINS_TO_OFFER && !levelLocked(level + 1, profileId) ? "up" : null;
   return level > 1 ? "down" : null;
 }
@@ -46,7 +47,7 @@ export function acceptOffer(packId, kind, profileId) {
 // "Not now" on a level-up offer starts the count again, so it is not asked after every run.
 export function dismissOffer(packId, kind, profileId) {
   if (kind !== "up") return;
-  setRpLevelRec(packId, { level: rpLevel(packId, profileId), wins: 0 }, profileId);
+  setRpLevelRec(packId, { level: (rpLevelRec(packId, profileId) || {}).level || 1, wins: 0 }, profileId);
 }
 
 // Turns played at this level: off-script turns marked "fromLevel" are left out below it.
