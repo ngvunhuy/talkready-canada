@@ -164,9 +164,16 @@
    "en": "I lost my card. Please stop it.",
    "vi": "Tôi bị mất thẻ. Làm ơn khóa thẻ giúp tôi.",
    "keywords": [
-    "lost",
-    "card",
-    "stop"
+    [
+     "lost",
+     "lose"
+    ],
+    [
+     "stop",
+     "block",
+     "freeze",
+     "cancel"
+    ]
    ]
   },
   {
