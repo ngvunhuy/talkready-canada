@@ -1,5 +1,6 @@
 import { esc, bi, button } from "../../ui/dom.js";
 import { speak, stop } from "../../speech/tts.js";
+const lineRef = (pack, i) => ({ pack: pack.id, ref: "d-" + i });
 import { avatar, setMood } from "../../ui/characters.js";
 import { cfg } from "../../admin-config.js";
 
@@ -36,7 +37,7 @@ export default {
         mark(i);
         setMood(body, lines[i].speaker === "other" ? "greeting" : "listening");
         bubbles[i].scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-        await speak(lines[i].en, { rate, who: voiceOf(lines[i]) });
+        await speak(lines[i].en, { rate, who: voiceOf(lines[i]), line: lineRef(pack, i) });
         await new Promise(r => setTimeout(r, 350));
       }
       if (token === playing) mark(-1);
@@ -47,7 +48,7 @@ export default {
       playing++;
       const l = lines[+b.dataset.i];
       mark(+b.dataset.i);
-      speak(l.en, { who: voiceOf(l) });
+      speak(l.en, { who: voiceOf(l), line: lineRef(pack, +b.dataset.i) });
     });
     body.querySelector("#dlg-next").onclick = () => ctx.next();
     if (audioOnly) {

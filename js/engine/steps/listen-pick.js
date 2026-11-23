@@ -1,5 +1,6 @@
 import { esc, bi, button, shuffle } from "../../ui/dom.js";
 import { speak } from "../../speech/tts.js";
+import { phraseLine } from "../../speech/audio.js";
 import { noteEvent } from "../../learning/mistakes.js";
 import { shortCard } from "../../learning/card.js";
 import { cfg } from "../../admin-config.js";
@@ -30,7 +31,7 @@ export default {
         '<div class="options">' + options.map((o, k) =>
           '<button class="option" data-k="' + k + '">' + optHTML(o) + "</button>").join("") + "</div>" +
         '<div id="lp-after"></div>';
-      body.querySelector("#lp-play").onclick = () => { replayed = true; speak(target.en); };
+      body.querySelector("#lp-play").onclick = () => { replayed = true; speak(target.en, { line: phraseLine(ctx.pack, target) }); };
       const btns = body.querySelectorAll(".option");
       btns.forEach(b => b.onclick = () => {
         const chosen = options[+b.dataset.k];
@@ -49,9 +50,9 @@ export default {
           (miss ? shortCard(miss) : '<p class="vi center">' + esc(target.vi) + "</p>") +
           button({ en: "Next", vi: "Tiếp theo", kind: "primary sticky", id: "lp-next" });
         body.querySelector("#lp-next").onclick = () => { i++; i < items.length ? show() : ctx.next(); };
-        if (!ok) speak(target.en);
+        if (!ok) speak(target.en, { line: phraseLine(ctx.pack, target) });
       });
-      setTimeout(() => speak(target.en), 250);
+      setTimeout(() => speak(target.en, { line: phraseLine(ctx.pack, target) }), 250);
     }
     show();
   },

@@ -3,6 +3,7 @@ import { state, save } from "../storage.js";
 import * as srs from "../srs.js";
 import { loadIndex, loadPack, resolve } from "../content-loader.js";
 import { speak } from "../speech/tts.js";
+import { phraseLine } from "../speech/audio.js";
 import { mountSpeakCheck } from "./speak-check.js";
 import { esc, bi, button, listenRow } from "./dom.js";
 import { avatar, setMood, guideId } from "./characters.js";
@@ -20,11 +21,11 @@ export async function renderOnboarding(root, go) {
       avatar(guideId(), "listening", { say: bi("A customer walks in. You say hi first!", "Một vị khách bước vào. Bạn chào trước nhé!") }) +
       '<p class="muted">' + bi("Listen, then say:", "Nghe rồi nói:") + "</p>" +
       '<div class="card phrase hero"><div class="en big-en">' + esc(p.en) + '</div><div class="vi">' + esc(p.vi) + "</div>" +
-        listenRow(p.en) + "</div>" +
+        listenRow(p.en, "you", { line: phraseLine(pack, p) }) + "</div>" +
       '<div id="hook-box"></div>' +
     "</div>";
 
-  widget = mountSpeakCheck(root.querySelector("#hook-box"), { phrases: [p], onDone: () => { widget.destroy(); success(); } });
+  widget = mountSpeakCheck(root.querySelector("#hook-box"), { phrases: [p], line: phraseLine(pack, p), onDone: () => { widget.destroy(); success(); } });
 
   function success() {
     state.onboarded = true;

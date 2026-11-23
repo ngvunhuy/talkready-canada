@@ -6,7 +6,7 @@ import { setMood } from "./characters.js";
 
 const SAY_SECONDS = 3.5;
 
-export function mountHeroDemo(el, phrase, scene) {
+export function mountHeroDemo(el, phrase, scene, line = null) {
   let token = 0;
   el.innerHTML =
     '<div class="label">' + bi("Try it now", "Thử ngay") + "</div>" +
@@ -29,7 +29,7 @@ export function mountHeroDemo(el, phrase, scene) {
     const t = ++token;
     setMood(scene, "greeting");
     show("hearing", '<p class="demo-msg">' + bi("Listen…", "Nghe nhé…") + "</p>" + noSound());
-    await speak(phrase.en, { rate: 1 });
+    await speak(phrase.en, { rate: 1, line });
     if (alive(t)) show("", '<p class="demo-msg">' + bi("Now tap “Tap to shadow” and say it with me.", "Giờ chạm “Chạm để nói theo” và nói cùng mình.") + "</p>");
   };
 
@@ -38,7 +38,7 @@ export function mountHeroDemo(el, phrase, scene) {
     stop();
     setMood(scene, "greeting");
     show("hearing", '<p class="demo-msg">' + bi("Listen first (slow)…", "Nghe trước (chậm)…") + "</p>" + noSound());
-    await speak(phrase.en, { rate: 0.75 });
+    await speak(phrase.en, { rate: 0.75, line });
     if (!alive(t)) return;
     setMood(scene, "listening");
     show("your-turn",

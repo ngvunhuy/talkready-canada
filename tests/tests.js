@@ -569,6 +569,36 @@ async function main() {
       Object.values(on).every(Boolean) && bad.every(x => !x) && duringListen.every(x => !x) && sfx.played.join() === "success,completion,attention" && config.cfg("sound_fx") === false);
   }
 
+  // ---- Pre-recorded neural audio (audio/manifest.json): audio first, system TTS fallback ----
+  {
+    const audio = await import("../js/speech/audio.js");
+    const tts = await import("../js/speech/tts.js");
+    await audio.loadManifest();
+    const cc = await loadPack("cafe-counter");
+    const missing = [];
+    cc.dialogue.lines.forEach((l, i) => { if (!audio.hasLine({ pack: cc.id, ref: "d-" + i })) missing.push("d-" + i); });
+    cc.roleplays.forEach(rp => rp.turns.forEach((t, i) => { if (!audio.hasLine({ pack: cc.id, ref: "rp-" + rp.id + "-" + i })) missing.push("rp-" + rp.id + "-" + i); }));
+    cc.phrases.forEach(p => { if (!audio.hasLine(audio.phraseLine(cc, p))) missing.push("p-" + p.id); });
+    cc.sosPhrases.forEach((p, i) => { if (!audio.hasLine({ pack: cc.id, ref: "sos-" + i })) missing.push("sos-" + i); });
+    const food = await loadPack("cafe-08-food");
+    check("audio: Lesson 1 pack has a file for every dialogue, phrase, role-play partner and SOS line; non-pilot packs have none",
+      !missing.length && !audio.hasLine(audio.phraseLine(food, food.phrases[0])), missing.join(" "));
+    const proto = HTMLMediaElement.prototype, realPlay = proto.play, played = [];
+    const synth = window.speechSynthesis, realSpeak = synth && synth.speak, spoken = [];
+    proto.play = function () { played.push({ src: this.src, rate: this.playbackRate }); setTimeout(() => this.onended && this.onended(), 5); return Promise.resolve(); };
+    if (synth) synth.speak = u => { spoken.push(u.text); setTimeout(() => u.onend && u.onend(), 5); };
+    try {
+      const r1 = await tts.speak(cc.dialogue.lines[0].en, { who: "other", rate: 0.75, line: { pack: cc.id, ref: "d-0" } });
+      const r2 = await tts.speak(food.phrases[0].en, { line: audio.phraseLine(food, food.phrases[0]) });
+      const ok = r1 === true && played.length === 1 && /audio\/cafe-counter\/d-0\.mp3\?h=/.test(played[0].src) && played[0].rate === 0.75 &&
+        (!synth || (spoken.length === 1 && spoken[0] === tts.cleanForSpeech(food.phrases[0].en)));
+      check("audio: speak() plays the file (playbackRate 0.75 for slow) and falls back to speechSynthesis for a line without audio " + JSON.stringify({ played, spoken }), ok);
+    } finally {
+      proto.play = realPlay;
+      if (synth) synth.speak = realSpeak;
+    }
+  }
+
   const failed = results.filter(r => !r.ok);
   out.innerHTML = results.map(r => '<span class="' + (r.ok ? "pass" : "fail") + '">' + (r.ok ? "PASS " : "FAIL ") + "</span>" + r.name.replace(/</g, "&lt;") + (r.ok ? "" : "\n    " + r.detail.replace(/</g, "&lt;"))).join("\n") +
     "\n\n" + (results.length - failed.length) + "/" + results.length + " passed";

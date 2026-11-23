@@ -7,7 +7,7 @@ export default {
     const { pack } = ctx;
     body.innerHTML =
       '<div class="sos-card"><div class="sos-head">🆘 ' + bi(pack.sos.title) + "</div>" +
-      pack.sosPhrases.map(p => phraseCard(p, { num: false })).join("") + "</div>" +
+      pack.sosPhrases.map((p, i) => phraseCard(p, { num: false, line: { pack: pack.id, ref: "sos-" + i } })).join("") + "</div>" +
       '<p class="muted center">' + bi("Find this card any time on the situation page.", "Bạn có thể xem lại thẻ này ở trang tình huống.") + "</p>" +
       button({ en: "Finish lesson", vi: "Hoàn thành bài học", kind: "primary sticky", id: "sos-next" });
     body.querySelector("#sos-next").onclick = () => ctx.next();

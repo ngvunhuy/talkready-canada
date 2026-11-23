@@ -82,7 +82,7 @@ export function mountFallback(el, opts) {
       : '<p class="feedback">' + bi("Say it out loud. Then listen and compare.", "Hãy nói to. Sau đó nghe và so sánh.") + "</p>";
     el.innerHTML = '<div class="speak fallback" data-state="' + (opts.forced ? "self" : code ? "fail" : "self") + '">' +
       notice + msg + (opts.heard ? heardBox(opts.heard) : "") +
-      (listenOK() ? listenRow(modelText, opts.who || "you") : "") +
+      (listenOK() ? listenRow(modelText, opts.who || "you", { line: opts.line }) : "") +
       '<div class="paths">' +
         (opts.retry ? button({ en: "Try again", vi: "Thử lại", icon: "🎤", kind: "path", id: "sc-retry" }) : "") +
         button({ en: "I said it ✓", vi: "Tôi đã nói", kind: "path", id: "sc-done" }) +
@@ -126,7 +126,7 @@ export function mountFallback(el, opts) {
           ? '<p class="feedback good">' + bi("Good try! You have some of the key words. Compare with the model line, then say it aloud.", "Cố gắng tốt! Bạn có một số từ khóa. So sánh với câu mẫu rồi nói to nhé.") + "</p>"
           : '<p class="feedback try">' + bi("Not quite yet. Compare with the model line and say it aloud.", "Chưa đúng lắm. So sánh với câu mẫu rồi nói to nhé.") + "</p>") +
       (r.pass ? "" : '<div class="card model-line"><div class="label">' + bi("Model line", "Câu mẫu") + '</div><div class="en">' + esc(modelText) + "</div>" +
-        listenRow(modelText, opts.who || "you") + "</div>") +
+        listenRow(modelText, opts.who || "you", { line: opts.line }) + "</div>") +
       (r.pass ? "" : '<button class="link" id="sc-type">' + bi("Type it again", "Gõ lại") + "</button>") +
       button({ en: "Continue", vi: "Tiếp tục", kind: "primary", id: "sc-next" }) + "</div>";
     el.querySelector("#sc-next").onclick = () => opts.onDone && opts.onDone(r);
@@ -145,7 +145,7 @@ export function mountSpeakCheck(el, opts) {
   let alive = true;
 
   function finish(result) { rec.abort(); opts.onDone && opts.onDone(result); }
-  const fallback = extra => mountFallback(el, Object.assign({ phrases: opts.phrases, accept: opts.accept, who: opts.who, listen: opts.listen, onStart: opts.onStart, onAttempt: opts.onAttempt, onDone: finish, onFail: opts.onFail }, extra));
+  const fallback = extra => mountFallback(el, Object.assign({ phrases: opts.phrases, line: opts.line, accept: opts.accept, who: opts.who, listen: opts.listen, onStart: opts.onStart, onAttempt: opts.onAttempt, onDone: finish, onFail: opts.onFail }, extra));
 
   function renderIdle() {
     el.innerHTML = '<div class="speak" data-state="idle">' +
@@ -180,7 +180,7 @@ export function mountSpeakCheck(el, opts) {
         ? '<p class="feedback good">' + bi("Nice! You said the key words.", "Tốt lắm! Bạn đã nói đủ từ khóa.") + "</p>"
         : '<p class="feedback good">' + bi("Good try! I heard some of the key words. Listen to the model line and say it once more if you like.", "Cố gắng tốt! Mình nghe được một số từ khóa. Nghe câu mẫu và nói lại nếu bạn muốn.") + "</p>" +
           '<div class="card model-line"><div class="label">' + bi("Model line", "Câu mẫu") + '</div><div class="en">' + esc(modelText) + "</div>" +
-          listenRow(modelText, opts.who || "you") + "</div>" +
+          listenRow(modelText, opts.who || "you", { line: opts.line }) + "</div>" +
           button({ en: "Try again", vi: "Thử lại", icon: "🎤", kind: "secondary", id: "sc-mic" })) +
       button({ en: "Continue", vi: "Tiếp tục", kind: "primary", id: "sc-next" }) + "</div>";
     el.querySelector("#sc-next").onclick = () => finish(r);

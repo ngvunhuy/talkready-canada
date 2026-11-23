@@ -217,6 +217,30 @@ for s in sc.get("sections", []):
         need(r.get("pack") in idx["packs"] and pf.exists() and str(r.get("phrase")) in {str(x["id"]) for x in json.loads(pf.read_text())["phrases"]}, "sos-card", f"bad reference {r}")
 print(f"sos-card: {len(sc.get('sections', []))} sections")
 
+# Pre-recorded audio (tools/generate_audio.py): every line of a voiced pack has a current file (no stale audio after an EN edit).
+mf = ROOT.parent / "audio" / "manifest.json"
+if mf.exists():
+    sys.path.insert(0, str(ROOT.parent / "tools"))
+    import generate_audio as ga
+    man, casting = json.loads(mf.read_text()), json.loads(ga.CASTING.read_text())
+    for apid, ap in man.get("packs", {}).items():
+        need(apid in idx["packs"], "audio", f"manifest pack {apid} is not listed")
+        pk = json.loads((ROOT / f"{apid}.json").read_text())
+        want = {}
+        for ref, who, en in ga.lines_for(pk, casting):
+            c, text = casting["characters"].get(who), ga.clean(en)
+            if not c: errors.append(f"audio {apid}: {ref} speaker {who} has no voice"); continue
+            if not re.search(r"[A-Za-z0-9]", text): continue
+            rate = casting["fastTalk"]["rate"] if ga.is_fast(en, casting) else c.get("rate", "+0%")
+            want[ref] = ga.digest(text, c["voice"], rate, c.get("pitch", "+0Hz"))
+        got = ap.get("lines", {})
+        for ref, h in want.items():
+            e = got.get(ref)
+            need(e and e.get("hash") == h, "audio", f"{apid} {ref}: audio missing or out of date (run tools/generate_audio.py)")
+            if e: need((mf.parent / e["file"]).exists(), "audio", f"{apid} {ref}: file {e['file']} missing")
+        for ref in got: need(ref in want, "audio", f"{apid} {ref}: no such line any more (run tools/generate_audio.py)")
+    print(f"audio: {sum(len(p.get('lines', {})) for p in man.get('packs', {}).values())} lines in {len(man.get('packs', {}))} packs")
+
 hook = idx.get("hook", {})
 need(hook.get("pack") in idx["packs"], "index", "hook.pack must be a listed pack")
 if errors:

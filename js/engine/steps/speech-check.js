@@ -1,5 +1,6 @@
 import { esc, bi, button, phraseCard } from "../../ui/dom.js";
 import { mountSpeakCheck } from "../../ui/speak-check.js";
+import { phraseLine } from "../../speech/audio.js";
 import { cfg } from "../../admin-config.js";
 import { noteEvent } from "../../learning/mistakes.js";
 import { shortCard } from "../../learning/card.js";
@@ -23,11 +24,11 @@ export default {
         '<div id="sc-explain"></div><div id="sc-box"></div>';
       let logged = null;
       const explain = html => { body.querySelector("#sc-explain").innerHTML = html; };
-      const reveal = () => { body.querySelector("#sc-model").innerHTML = phraseCard(p, { vi: false }); };
+      const reveal = () => { body.querySelector("#sc-model").innerHTML = phraseCard(p, { vi: false, line: phraseLine(ctx.pack, p) }); };
       const hb = body.querySelector("#sc-hint");
       if (hb) hb.onclick = reveal;
       widget = mountSpeakCheck(body.querySelector("#sc-box"), {
-        phrases: [p],
+        phrases: [p], line: phraseLine(ctx.pack, p),
         onStart: () => explain(""),
         onAttempt: r => {
           reveal();

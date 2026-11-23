@@ -2,6 +2,7 @@
 // Voices are ranked by quality tier first (A: enhanced/premium/neural, B: plain, C: compact), region second
 // (en-CA, en-US, en-GB, other English). Every character in packs/characters.json gets a cast voice + pitch/rate.
 import { cfg, onConfigChange } from "../admin-config.js";
+import { hasLine, playLine, stopAudio } from "./audio.js";
 const synth = typeof window !== "undefined" ? window.speechSynthesis : null;
 const listeners = new Set();
 const voiceListeners = new Set();
@@ -127,8 +128,20 @@ export function cleanForSpeech(text) {
 export function onSpeak(fn) { listeners.add(fn); }
 
 // who: "you" | "other" | a characters.json id. Returns a promise that resolves when speech ends (or fails).
-export function speak(text, { rate = cfg("tts_rate_default"), who = "you", voiceName = "", fallback = null } = {}) {
-  listeners.forEach(fn => fn());
+// line: { pack, ref } of a pre-recorded file (js/speech/audio.js); played first, system TTS is the fallback.
+export function speak(text, opts = {}) {
+  const { rate = cfg("tts_rate_default"), line = null } = opts;
+  if (line && hasLine(line)) {
+    listeners.forEach(fn => fn());
+    if (supported) synth.cancel();
+    return playLine(line, rate).then(ok => (ok === null ? speakTTS(text, opts, false) : ok));
+  }
+  stopAudio();
+  return speakTTS(text, opts);
+}
+
+function speakTTS(text, { rate = cfg("tts_rate_default"), who = "you", voiceName = "", fallback = null } = {}, notify = true) {
+  if (notify) listeners.forEach(fn => fn());
   if (!supported) return Promise.resolve(false);
   synth.cancel();
   return new Promise(resolve => {
@@ -144,7 +157,7 @@ export function speak(text, { rate = cfg("tts_rate_default"), who = "you", voice
     // A network voice (e.g. Google, offline) can fail: retry once on the best on-device voice, same pitch/rate.
     const local = v && !v.localService && !fallback ? ranked.find(x => x.localService) : null;
     u.onerror = e => {
-      if (local && !done && !/interrupted|canceled/.test((e && e.error) || "")) { done = true; resolve(speak(text, { rate, who, voiceName, fallback: local })); }
+      if (local && !done && !/interrupted|canceled/.test((e && e.error) || "")) { done = true; resolve(speakTTS(text, { rate, who, voiceName, fallback: local }, false)); }
       else finish(false);
     };
     // Safety net: some mobile browsers never fire onend.
@@ -152,4 +165,4 @@ export function speak(text, { rate = cfg("tts_rate_default"), who = "you", voice
     synth.speak(u);
   });
 }
-export function stop() { if (supported) synth.cancel(); }
+export function stop() { stopAudio(); if (supported) synth.cancel(); }
