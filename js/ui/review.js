@@ -3,7 +3,7 @@
 import * as srs from "../srs.js";
 import { loadPack } from "../content-loader.js";
 import { countReview } from "../retention.js";
-import { speak, stop } from "../speech/tts.js";
+import { speak, stop, canHear } from "../speech/tts.js";
 import { phraseLine } from "../speech/audio.js";
 import { esc, bi, button, phraseCard, listenRow, shuffle } from "./dom.js";
 import { mountSpeakCheck, heardBox } from "./speak-check.js";
@@ -186,6 +186,7 @@ export async function renderReview(root, go) {
     const others = wordsOf(pack).filter(x => x !== w && x.vi !== w.vi);
     const pick = wordTurn++ % 2 === 1 && others.length >= 2;
     const attempts = [];
+    let assisted = false;
     const done = r => reveal(k, p, pack, line, inferGrade({ attempts, hint: false, target: "" }), r, w);
     root.innerHTML = '<div class="screen rv-word" data-k="' + esc(k) + '" data-mode="' + (pick ? "pick" : "say") + '">' + head(k, pack) +
       "<h2>" + (pick ? bi("Listen. What does this word mean?", "Nghe. Từ này nghĩa là gì?") : bi("Listen, then say the word", "Nghe rồi nói lại từ này")) + "</h2>" +
@@ -194,6 +195,11 @@ export async function renderReview(root, go) {
     wirePanel();
     speak(w.word, { line });
     const box = root.querySelector("#rv-box");
+    // Nothing on this device can play the word: show it written, so the meaning question is read, never a blind guess.
+    if (pick) canHear([line]).then(ok => {
+      const card = root.querySelector(".rv-word .rv-wcard");
+      if (!ok && card && !card.querySelector(".stress-word")) card.insertAdjacentHTML("afterbegin", '<p class="wf-word">' + stressHTML(w) + "</p>");
+    });
     if (pick) {
       const opts = shuffle([w].concat(shuffle(others).slice(0, 2)));
       box.innerHTML = '<div class="options rv-options">' + opts.map((o, j) => '<button class="option rv-opt" data-j="' + j + '" lang="vi">' + esc(o.vi) + "</button>").join("") + "</div>";
@@ -208,7 +214,11 @@ export async function renderReview(root, go) {
     }
     widget = mountSpeakCheck(box, {
       phrases: [p], line, doneOnPass: true,
-      onAttempt: r => attempts.push(Object.assign({}, r, { assisted: false })), // hearing the word is the prompt itself
+      // Hearing the word is the prompt itself; a typed miss shows the model word, so a retry after it is copying.
+      onAttempt: r => {
+        attempts.push(Object.assign({}, r, { assisted }));
+        if (!r.pass && (r.typed || r.partial)) assisted = true;
+      },
       onDone: r => { if (!attempts.length && r) attempts.push(r); done(r); },
     });
   }
