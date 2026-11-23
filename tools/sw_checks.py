@@ -179,6 +179,7 @@ def main():
                 page.evaluate("ids => Promise.all(ids.map(id => fetch('packs/' + id + '.json')))", base_ids)
                 page.wait_for_timeout(1000)
                 srv.root, srv.delay = target, a.delay
+                srv.reset()
                 # Activation is done once the previous version's cache is deleted (activate handler).
                 ms = page.evaluate("""async () => {
                   const before = (await caches.keys())[0], reg = await navigator.serviceWorker.getRegistration(), t0 = performance.now();
@@ -191,15 +192,16 @@ def main():
                   return -1;
                 }""")
                 n = page.evaluate("async () => (await (await caches.open((await caches.keys())[0])).keys()).filter(r => r.url.includes('/packs/')).length")
-                # No learner is active, so nothing asks for the map: the update must not carry it over (Simple mode).
+                # No learner is active, so nothing asks for the map: the update must neither request nor store it (Simple mode).
+                page.wait_for_timeout(1500)
                 m = page.evaluate("caches.match('js/ui/map.js').then(r => !!r)")
-                timing[label] = {"ms": ms, "packsCached": n, "mapCached": m}
+                timing[label] = {"ms": ms, "packsCached": n, "mapCached": m, "mapRequests": len(srv.fetched("/js/ui/map.js"))}
                 ctx.close()
             srv.root, srv.delay = HERE, 0
             shutil.rmtree(tmp)
             check("update activation on a slow connection (%d ms/request)" % int(a.delay * 1000),
                   0 < timing["this worker"]["ms"] < timing["previous worker"]["ms"] and timing["this worker"]["packsCached"] >= len(base_ids)
-                  and not timing["this worker"]["mapCached"], timing)
+                  and not timing["this worker"]["mapCached"] and timing["this worker"]["mapRequests"] == 0, timing)
         b.close()
     print("\n%d/%d passed" % (sum(results), len(results)))
     sys.exit(0 if all(results) else 1)
