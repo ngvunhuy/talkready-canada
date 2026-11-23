@@ -127,24 +127,24 @@ export function cleanForSpeech(text) {
 export function onSpeak(fn) { listeners.add(fn); }
 
 // who: "you" | "other" | a characters.json id. Returns a promise that resolves when speech ends (or fails).
-export function speak(text, { rate = cfg("tts_rate_default"), who = "you", voiceName = "" } = {}) {
+export function speak(text, { rate = cfg("tts_rate_default"), who = "you", voiceName = "", fallback = null } = {}) {
   listeners.forEach(fn => fn());
   if (!supported) return Promise.resolve(false);
   synth.cancel();
   return new Promise(resolve => {
     const u = new SpeechSynthesisUtterance(cleanForSpeech(text));
     const c = castFor(who);
-    const v = findVoice(ranked, voiceName) || (c && c.voice);
+    const v = fallback || findVoice(ranked, voiceName) || (c && c.voice);
     if (v) { u.voice = v; u.lang = v.lang; } else u.lang = "en-CA";
     u.rate = rate * 0.95 * (voiceName ? 1 : (c ? c.rate : 1));
     u.pitch = voiceName ? 1 : (c ? c.pitch : 1);
     let done = false;
     const finish = ok => { if (!done) { done = true; resolve(ok); } };
     u.onend = () => finish(true);
-    // A network voice (e.g. Google, offline) can fail: retry once on the best on-device voice.
-    const local = v && !v.localService ? ranked.find(x => x.localService) : null;
+    // A network voice (e.g. Google, offline) can fail: retry once on the best on-device voice, same pitch/rate.
+    const local = v && !v.localService && !fallback ? ranked.find(x => x.localService) : null;
     u.onerror = e => {
-      if (local && !done && !/interrupted|canceled/.test((e && e.error) || "")) { done = true; resolve(speak(text, { rate, who, voiceName: local.voiceURI || local.name })); }
+      if (local && !done && !/interrupted|canceled/.test((e && e.error) || "")) { done = true; resolve(speak(text, { rate, who, voiceName, fallback: local })); }
       else finish(false);
     };
     // Safety net: some mobile browsers never fire onend.
