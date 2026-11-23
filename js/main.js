@@ -87,7 +87,8 @@ async function route() {
   }
   paused = picking;
   applyConfig(); // the active profile may have changed
-  if (!mapKept && !picking && hasActive() && state.onboarded && !isSimple()) { mapKept = true; keepOffline("js/ui/map.js"); } // full mode: map offline too; Simple never downloads it
+  // Full mode: keep the map offline as soon as a learner is active (asked again while offline); Simple never downloads it.
+  if (!mapKept && !picking && hasActive() && !isSimple()) { keepOffline("js/ui/map.js"); mapKept = navigator.onLine !== false; }
   updateHeader(picking);
 
   document.body.classList.remove("in-lesson", "no-tabs");
