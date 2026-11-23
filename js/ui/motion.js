@@ -4,7 +4,7 @@
 import { characterSVG, guideId, getCharacter } from "./characters.js";
 import { bi, esc } from "./dom.js";
 import { loadPack, resolve } from "../content-loader.js";
-import { play as sfx } from "./sfx.js";
+import { play as sfx, playWhenQuiet } from "./sfx.js";
 
 const view = document.getElementById("view");
 const root = document.documentElement;
@@ -224,7 +224,7 @@ function scan() {
   view.querySelectorAll(".feedback.good, .feedback.try").forEach(el => once(el) && react(el));
   view.querySelectorAll(".finish").forEach(el => once(el) && finishMoment(el));
   view.querySelectorAll(".ring-fg").forEach(el => once(el) && ring(el));
-  view.querySelectorAll("#lesson-body #sc-mic, #lesson-body #sh-rec").forEach(el => once(el) && sfx("attention")); // gentle "your turn to speak" when the mic/record button appears
+  view.querySelectorAll("#lesson-body #sc-mic, #lesson-body #sh-rec").forEach(el => once(el) && playWhenQuiet("attention", el)); // gentle "your turn to speak" when the mic/record button appears
   pickLead();
 }
 

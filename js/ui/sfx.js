@@ -22,6 +22,13 @@ export function listening() {
   return !!(synth && synth.speaking) || Array.from(document.querySelectorAll("audio")).some(a => !a.paused);
 }
 
+// For a cue tied to an element (the mic appears while the other speaker is still talking): wait until quiet.
+export function playWhenQuiet(kind, el, tries = 25) {
+  if (!cfg("sound_fx") || !el.isConnected) return;
+  if (listening() || document.hidden) { if (tries > 0) setTimeout(() => playWhenQuiet(kind, el, tries - 1), 400); return; }
+  play(kind);
+}
+
 let ctx = null;
 export function play(kind) {
   if (!TONES[kind] || !cfg("sound_fx") || document.hidden || listening()) return false;
