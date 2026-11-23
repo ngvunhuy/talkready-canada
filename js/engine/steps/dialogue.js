@@ -1,7 +1,7 @@
 // Listen-first dialogue: 1) hear the whole scene with the English masked, 2) one meaning question (no score, no fail),
 // 3) read & hear: the lines are revealed one by one as the conversation replays.
 import { esc, bi, biVi, button, shuffle } from "../../ui/dom.js";
-import { speak, stop } from "../../speech/tts.js";
+import { speak, stop, canHear } from "../../speech/tts.js";
 import { characterSVG, getCharacter } from "../../ui/characters.js";
 import { gistFor } from "../gist.js";
 
@@ -54,6 +54,8 @@ export default {
     async function hearAll(r) {
       const t = ++token;
       rate = r;
+      if (!(await canHear(lines.map((_, i) => lineRef(pack, i))))) { if (t === token) noAudio(); return; }
+      if (t !== token) return;
       statusVi("Listening…", "Đang nghe…");
       for (let i = 0; i < lines.length; i++) {
         if (t !== token) return;
@@ -74,6 +76,18 @@ export default {
     }
     replay.onclick = () => hearAll(1);
     body.querySelector("#dlg-slow").onclick = () => hearAll(0.75);
+
+    // Nothing on this device can play the lines: say so once and go straight to reading, never a quiz on silence.
+    function noAudio() {
+      root.dataset.phase = "noaudio";
+      speaking(-1);
+      replay.hidden = true;
+      body.querySelector("#dlg-slow").hidden = true;
+      statusVi("No audio on this device — you can read the conversation instead.", "Không phát được âm thanh trên thiết bị này — bạn có thể đọc lại đoạn hội thoại.");
+      const box = body.querySelector("#dlg-gist");
+      box.innerHTML = button({ en: "Read the conversation", vi: "Đọc đoạn hội thoại", icon: "📖", kind: "primary sticky", id: "dlg-read", viFirst: true });
+      box.querySelector("#dlg-read").onclick = () => reveal(true);
+    }
 
     // ---- 2. ONE GIST QUESTION: a wrong pick replays the mapped line; she picks again ----
     function askGist() {
@@ -114,7 +128,7 @@ export default {
     }
 
     // ---- 3. READ & HEAR: each line appears as it plays; her lines are marked; tap a line to hear it ----
-    function reveal() {
+    function reveal(silent = false) {
       token++; stop();
       ctx.sub(2, 3);
       body.innerHTML =
@@ -135,7 +149,7 @@ export default {
       const done = () => {
         bubbles.forEach(b => { b.hidden = false; });
         mark(-1);
-        body.querySelector("#dlg-all").hidden = false;
+        body.querySelector("#dlg-all").hidden = silent;
         body.querySelector("#dlg-next").hidden = false;
       };
       async function readAll() {
@@ -162,7 +176,7 @@ export default {
       });
       body.querySelector("#dlg-all").onclick = () => { stop(); bubbles.forEach(b => { b.hidden = true; }); readAll(); };
       body.querySelector("#dlg-next").onclick = () => ctx.next();
-      readAll();
+      silent ? done() : readAll();
     }
 
     ctx.sub(0, 3);
