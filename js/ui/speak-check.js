@@ -168,6 +168,7 @@ export function mountSpeakCheck(el, opts) {
       .then(({ transcripts }) => {
         if (!alive) return;
         const r = judge(keywords, transcripts, opts.accept);
+        r.transcripts = transcripts;
         r.partial = !r.pass && r.matched.length > 0;
         if (!r.pass && !r.partial) { opts.onAttempt && opts.onAttempt(r); return fallback({ code: "nomatch", heard: r, retry: startListening }); }
         opts.onAttempt && opts.onAttempt(r);

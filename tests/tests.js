@@ -988,7 +988,7 @@ async function main() {
   // ---- P0-2: Review infers the result from performance (no self-grading); confirmation-return rule; pin; migration ----
   {
     const srs = await import("../js/srs.js");
-    const { inferGrade } = await import("../js/learning/infer.js");
+    const { inferGrade } = await import("../js/srs.js");
     const { renderReview, firstWeekOver } = await import("../js/ui/review.js");
     const config = await import("../js/admin-config.js");
     const { addDays } = await import("../js/date.js");
@@ -1140,6 +1140,85 @@ async function main() {
       check("review pin: shown in full mode after the first week (≥56px), absent in Simple mode; tapping it only brings the line back tomorrow (interval, ease, reps and inferred result unchanged) " +
         JSON.stringify({ fullWeek, pinFull: !!pinFull, pinTap, pinOk, pinSimple, simpleNext }),
         fullWeek && !!pinFull && pinTap >= 56 && pinOk && !pinSimple && simpleNext && !seen.gradeUi.length);
+
+      // Numbers: a keyword pass with the wrong number is a miss in Review ("three days" for "two days").
+      {
+        const { numbersIn, numbersMatch } = await import("../js/srs.js");
+        const { check: kwCheck, keywordsFor } = await import("../js/speech/keywords.js");
+        const doc = await loadPack("doctor");
+        const d5 = doc.phraseMap.d5;
+        const T = (target, heard, extra) => inferGrade({ target, attempts: [S(Object.assign({ pass: true, typed: true, heard }, extra))] });
+        const nums = {
+          words: numbersIn("That's four seventy-five."), digits: numbersIn("$4.75"), which: numbersIn("Sorry, which one?"),
+          threeForTwo: T(d5.en, "It started three days ago").q, twoWord: T(d5.en, "It started two days ago").q, twoDigit: T(d5.en, "It started 2 days ago").q,
+          noNumber: T(d5.en, "It started days ago").q, sixForFive: T("That's five dollars, please.", "That's six dollars, please.").q,
+          fiveDigit: T("That's five dollars, please.", "That's $5, please.").q, price: T("That's four seventy-five.", "That's 4.75").q,
+          priceWrong: T("That's four seventy-five.", "That's four sixty-five").q, whichQ: T("Sorry, which one?", "Sorry, which one?").q,
+          spokenAlt: inferGrade({ target: d5.en, attempts: [S({ pass: true, heard: "it started to days ago", transcripts: ["it started to days ago", "it started two days ago"] })] }).q,
+          why: T(d5.en, "It started three days ago").why, kwPasses: kwCheck(keywordsFor([d5]), ["It started three days ago"]).pass,
+          noTarget: numbersMatch("Hello there", ["Hi"]),
+        };
+        storage.startGuest();
+        state.settings.recognition = false;
+        srs.add("doctor", "d5");
+        Object.assign(state.srs["doctor/d5"], { ef: 2.5, reps: 2, int: 3, due: today() });
+        await renderReview(view, () => {});
+        typeIt("It started three days ago");
+        const wrongMsg = /Check the number/.test(view.textContent);
+        view.querySelector("#rv-next").click();
+        const wrong = state.srs["doctor/d5"];
+        nums.ui = { q: wrong.last.q, int: wrong.int, wrongMsg };
+        storage.startGuest();
+        state.settings.recognition = false;
+        srs.add("doctor", "d5");
+        Object.assign(state.srs["doctor/d5"], { ef: 2.5, reps: 2, int: 3, due: today() });
+        await renderReview(view, () => {});
+        typeIt("It started two days ago");
+        view.querySelector("#rv-next").click();
+        nums.uiRight = { q: state.srs["doctor/d5"].last.q, int: state.srs["doctor/d5"].int };
+        check("review numbers: a keyword pass with the wrong number counts as a miss (two vs three days, five vs six dollars, 4.75 vs 4.65); the same number in words or digits counts " + JSON.stringify(nums),
+          JSON.stringify(nums.words) === "[4,75]" && JSON.stringify(nums.digits) === "[4,75]" && Array.isArray(nums.which) && !nums.which.length && nums.kwPasses &&
+          nums.threeForTwo === G.again && nums.why === "wrong-number" && nums.twoWord === G.good && nums.twoDigit === G.good && nums.noNumber === G.again &&
+          nums.sixForFive === G.again && nums.fiveDigit === G.good && nums.price === G.good && nums.priceWrong === G.again && nums.whichQ === G.good &&
+          nums.spokenAlt === G.easy && nums.noTarget && nums.ui.q === G.again && nums.ui.int < 3 && nums.ui.wrongMsg && nums.uiRight.q === G.good && nums.uiRight.int > 3);
+      }
+
+      // A pinned miss still due today comes round once more, then the session ends; whyDue and the summary tell the truth.
+      {
+        const { whyDue } = await import("../js/learning/weakness.js");
+        const { reviewSummary } = await import("../js/ui/review.js");
+        const pinWhy = whyDue("cafe-counter/" + firstId, pc).en;
+        storage.startGuest();
+        state.settings.recognition = false;
+        state.days[addDays(today(), -10)] = { sec: 60 };
+        srs.add("cafe-counter", "1");
+        await renderReview(view, () => {});
+        const showings = [];
+        for (let n = 0; n < 5 && !view.querySelector("#rv-summary"); n++) {
+          showings.push(view.querySelector(".prompt-vi").textContent);
+          view.querySelector("#rv-hint").click();
+          typeIt(view.querySelector("#rv-box").dataset.model);
+          const pb = view.querySelector("#rv-pin");
+          if (pb) pb.click();
+          view.querySelector("#rv-next").click();
+        }
+        const pinnedMiss = { showings: showings.length, summary: (view.querySelector("#rv-summary") || {}).textContent || "", due: state.srs["cafe-counter/1"].due };
+        storage.startGuest();
+        state.settings.recognition = false;
+        srs.add("cafe-counter", "1");
+        Object.assign(state.srs["cafe-counter/1"], { ef: 2.5, reps: 5, int: 100, prev: 70, due: today() });
+        await renderReview(view, () => {});
+        view.querySelector("#rv-hint").click();
+        typeIt(view.querySelector("#rv-box").dataset.model);
+        view.querySelector("#rv-next").click();
+        const longMiss = { int: state.srs["cafe-counter/1"].int, summary: (view.querySelector("#rv-summary") || {}).textContent || "" };
+        const mixed = reviewSummary(2, 1, 1);
+        check("review: a pinned miss still due today comes round once more and the session ends; a pinned card's reason uses its real 1-day gap; a long-interval miss is 'later', never 'soon' " +
+          JSON.stringify({ pinWhy, pinnedMiss, longMiss, mixed }),
+          pinnedMiss.showings === 2 && pinnedMiss.due === today() && /coming back soon/.test(pinnedMiss.summary) &&
+          /Due again 1 day\(s\)/.test(pinWhy) && longMiss.int === 70 && /come back later/.test(longMiss.summary) && /quay lại sau/.test(longMiss.summary) &&
+          !/soon|sớm/.test(longMiss.summary) && /2 lines well, and 1 line will come back soon, and 1 line will come back later/.test(mixed.en) && !/%/.test(mixed.en + mixed.vi));
+      }
 
       // Migration: cards stored by the previous version keep their schedule until their own next review.
       storage.startGuest();

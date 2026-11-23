@@ -136,3 +136,82 @@ function stepBack(c, day) {
   n.due = n.int ? addDays(day, n.int) : day;
   return n;
 }
+
+// ---- Inferred grade (Review): kept in this module so the app shell carries no extra file. ----
+// Review grade inferred from how the learner answered; she is never asked to grade herself.
+// attempts: the speak-check results for one card, in order ({ pass, partial, typed, self, assisted, heard, transcripts });
+// hint: she opened the English first; target: the English line being reviewed.
+// assisted: the model line had been shown or played before that attempt, so a pass on it is copying, not recall.
+// A verified answer is a keyword pass (not a self-pass) that also has every number in the target line.
+//
+//   signal                                               grade
+//   hint opened before answering                         again
+//   verified on the first try, spoken                    easy
+//   verified on the first try, typed                     good
+//   verified on the 2nd try, unaided                     good
+//   verified on a retry after the model was shown/played again
+//   verified only on the 3rd+ try                        again
+//   self-pass ("I said it") as the only attempt          good (never easy: weaker than verified)
+//   self-pass after a miss                               again
+//   key words right but a number wrong or missing        again
+//   no successful answer                                 again
+
+const UNITS = { zero: 0, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12,
+  thirteen: 13, fourteen: 14, fifteen: 15, sixteen: 16, seventeen: 17, eighteen: 18, nineteen: 19 };
+const TENS = { twenty: 20, thirty: 30, forty: 40, fifty: 50, sixty: 60, seventy: 70, eighty: 80, ninety: 90 };
+const PRONOUN_ONE = new Set(["which", "this", "that", "the", "each", "any", "every", "another", "other", "no", "big", "small", "first", "last"]);
+const word = t => (t in UNITS ? UNITS[t] : t in TENS ? TENS[t] : null);
+
+// The numbers in a line, words and digits alike: "four seventy-five" and "4.75" both give [4, 75]. "which one" is not a number.
+export function numbersIn(text) {
+  const toks = String(text || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim().split(" ").filter(Boolean);
+  const out = [];
+  for (let i = 0; i < toks.length; i++) {
+    const t = toks[i];
+    if (/^\d+$/.test(t)) { out.push(Number(t)); continue; }
+    if (t === "one" && PRONOUN_ONE.has(toks[i - 1])) continue;
+    let v = word(t);
+    if (v == null) continue;
+    if (t in TENS && UNITS[toks[i + 1]] > 0 && UNITS[toks[i + 1]] < 10) v += UNITS[toks[++i]];
+    if (toks[i + 1] === "hundred") {
+      v *= 100; i++;
+      const w = word(toks[i + 1]);
+      if (w != null && w < 100) { v += w; i++; if (toks[i] in TENS && UNITS[toks[i + 1]] > 0 && UNITS[toks[i + 1]] < 10) v += UNITS[toks[++i]]; }
+    }
+    out.push(v);
+  }
+  return out;
+}
+
+// Every number in the target appears in one of the answer texts ("2 days" and "two days" agree; "three days" does not).
+export function numbersMatch(target, texts) {
+  const want = numbersIn(target);
+  if (!want.length) return true;
+  return [].concat(texts).some(tx => {
+    const got = numbersIn(tx), left = got.slice();
+    const all = want.every(n => { const i = left.indexOf(n); if (i < 0) return false; left.splice(i, 1); return true; });
+    return all || (got.length > 0 && got.join("").includes(want.join("")));
+  });
+}
+
+export function inferGrade({ attempts = [], hint = false, target = "" } = {}) {
+  const tries = attempts.length;
+  const texts = r => (r.transcripts && r.transcripts.length ? r.transcripts : [r.heard || ""]);
+  const verified = r => !!(r && r.pass && !r.self && (!target || numbersMatch(target, texts(r))));
+  const at = attempts.findIndex(verified);
+  const wrongNumber = at < 0 && attempts.some(r => r && r.pass && !r.self);
+  const last = attempts[tries - 1] || null;
+  const self = !!(last && last.self);
+  const how = at >= 0 ? (attempts[at].typed ? "typed" : "spoken") : self ? "self" : last && last.typed ? "typed" : last ? "spoken" : null;
+  const out = (q, why) => ({ q, why, how, firstTry: at === 0, tries, hint: !!hint, self });
+  if (hint) return out(GRADES.again, "hint");
+  if (at === 0) return how === "spoken" ? out(GRADES.easy, "first-spoken") : out(GRADES.good, "first-typed");
+  if (at > 0 && attempts[at].assisted) return out(GRADES.again, "assisted");
+  if (at === 1) return out(GRADES.good, "second-try");
+  if (at > 1) return out(GRADES.again, "many-tries");
+  if (self) return tries > 1 ? out(GRADES.again, "self-after-miss") : out(GRADES.good, "self");
+  if (wrongNumber) return out(GRADES.again, "wrong-number");
+  return out(GRADES.again, "not-yet");
+}
+
+export const remembered = inferred => inferred.q >= 3;
