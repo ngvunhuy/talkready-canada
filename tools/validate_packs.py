@@ -32,6 +32,18 @@ for pid in idx["packs"]:
         need(ref_ok(pmap, l), pid, f"bad dialogue line {l}")
         if l.get("en"): need(l.get("vi"), pid, f"dialogue line needs vi: {l['en']}")
     need(p.get("dialogue", {}).get("lines"), pid, "dialogue.lines missing")
+    g = p.get("dialogue", {}).get("gist")  # optional listen-first meaning question
+    if g is not None:
+        opts, n = g.get("options"), len(p.get("dialogue", {}).get("lines", []))
+        need(isinstance(g.get("question"), dict) and g["question"].get("vi"), pid, "dialogue.gist.question.vi missing")
+        need(isinstance(opts, list) and 2 <= len(opts) <= 4 and all(isinstance(o, dict) and o.get("vi") for o in opts), pid, "dialogue.gist.options: 2-4 options with vi")
+        need(isinstance(g.get("answer"), int) and isinstance(opts, list) and 0 <= g["answer"] < len(opts), pid, "dialogue.gist.answer must index options")
+        need(isinstance(g.get("line"), int) and 0 <= g["line"] < n, pid, "dialogue.gist.line must index dialogue.lines")
+        if isinstance(opts, list): need(len({o.get("vi") for o in opts if isinstance(o, dict)}) == len(opts), pid, "dialogue.gist.options must differ")
+    sc = p.get("sceneCard")  # optional step-0 scene card text (Vietnamese)
+    if sc is not None:
+        for k in ("place", "goal"):
+            if k in sc: need(isinstance(sc[k], dict) and sc[k].get("vi"), pid, f"sceneCard.{k}.vi missing")
     need(3 <= len(p.get("chunks", [])) <= 5, pid, "chunks must have 3-5 items")
     for c in p.get("chunks", []): need(ref_ok(pmap, c), pid, f"bad chunk {c}")
     need(p.get("roleplays"), pid, "no roleplays")

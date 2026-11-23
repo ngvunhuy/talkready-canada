@@ -167,7 +167,7 @@ document.addEventListener("click", e => {
 document.addEventListener("click", e => {
   if (!document.documentElement.classList.contains("vi-fade")) return;
   const c = e.target.closest(".phrase, .bubble, .note");
-  if (c && !e.target.closest(".listen-row")) c.classList.toggle("vi-open");
+  if (c && !e.target.closest(".listen-row, .bubble.read")) c.classList.toggle("vi-open"); // read-only lines always show it
 });
 
 // Practice timer: counts active, visible time with recent interaction (no idle counting).

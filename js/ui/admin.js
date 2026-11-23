@@ -221,13 +221,15 @@ async function renderConfig(root, go, pid) {
         "Chế độ đơn giản / Simple mode</span></label>" +
       note("3 tabs (Review opens from Today), Vietnamese-first tab labels, large text, no welcome page. Only changes what " + prof.name + " sees: lessons, progress and review cards stay exactly the same.",
         "3 thẻ (Ôn tập mở từ Hôm nay), nhãn tiếng Việt trước, chữ lớn, bỏ trang giới thiệu. Chỉ đổi giao diện " + prof.name + " nhìn thấy: bài học, tiến độ và thẻ ôn tập giữ nguyên.") +
-      h("Audio only", "Chỉ nghe") +
-      '<label class="toggle"><input type="checkbox" id="ad-audio-only" data-pflag="audio_only"' + (cfg("audio_only", prof.id) ? " checked" : "") + "><span>" +
-        "Audio only / Chỉ nghe</span></label>" +
-      note("The listening steps (the conversation and listen-and-pick) hide the written English until " + prof.name + " answers. The Vietnamese line stays. " +
-        "The Learn key phrases step (listen and repeat) keeps its English on purpose, so " + prof.name + " can read the line to repeat it. " + prof.name + " never sees this switch.",
-        "Các bước nghe hiểu (hội thoại và nghe rồi chọn) ẩn chữ tiếng Anh cho tới khi " + prof.name + " trả lời. Dòng tiếng Việt vẫn hiện. " +
-        "Bước Học cụm từ chính (nghe và nói lại) cố ý giữ chữ tiếng Anh để " + prof.name + " đọc và nói theo. " + prof.name + " không thấy công tắc này.") +
+      h("Listening", "Nghe") +
+      note("Product default for every profile, including Simple mode: each lesson opens with the scene card, then " + prof.name + " hears the whole conversation with the English hidden, " +
+        "answers one meaning question (no score), and only then reads the lines. This has no switch.",
+        "Mặc định của ứng dụng cho mọi hồ sơ, kể cả Chế độ đơn giản: mỗi bài mở bằng thẻ bối cảnh, rồi " + prof.name + " nghe cả đoạn hội thoại khi chữ tiếng Anh bị ẩn, " +
+        "trả lời một câu hỏi về ý nghĩa (không chấm điểm), sau đó mới đọc. Không có công tắc cho phần này.") +
+      h("Override: listen and pick", "Ghi đè: nghe rồi chọn") +
+      seg("audio_only", [["", "Product default: English shown", "Mặc định: hiện chữ tiếng Anh"], ["true", "Override: hide English until answered", "Ghi đè: ẩn chữ tới khi trả lời"]], ovr("audio_only") === true ? "true" : "") +
+      note("Product default: the listen-and-pick step and drills show the English options. The override hides them until " + prof.name + " answers; the Vietnamese stays. " + prof.name + " never sees this setting.",
+        "Mặc định: bước nghe rồi chọn và bài luyện hiện chữ tiếng Anh. Ghi đè sẽ ẩn chữ cho tới khi " + prof.name + " trả lời; tiếng Việt vẫn hiện. " + prof.name + " không thấy cài đặt này.") +
       h("Daily goal", "Mục tiêu mỗi ngày") +
       seg("goal_min", KEYS.goal_min.values.map(m => [m, m + " min", m + " phút"]), cfg("goal_min", prof.id)) +
       h("Role-play level limit", "Giới hạn cấp độ đóng vai") +
@@ -250,7 +252,7 @@ async function renderConfig(root, go, pid) {
     '<p class="tiny muted">' + bi("Changes apply immediately and are saved on this phone only.", "Thay đổi áp dụng ngay và chỉ lưu trên điện thoại này.") + "</p></div>";
   wireHeader(root, go);
   const rerender = () => { const y = window.scrollY; renderConfig(root, go, pid).then(() => window.scrollTo(0, y)); };
-  const typed = (key, raw) => KEYS[key].type === "number" ? +raw : raw;
+  const typed = (key, raw) => KEYS[key].type === "number" ? +raw : KEYS[key].type === "boolean" ? raw === "true" : raw;
   const vs = root.querySelector("#ad-voice");
   if (vs) {
     const fill = () => {

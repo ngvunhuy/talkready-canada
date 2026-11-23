@@ -4,7 +4,8 @@ import { STEPS } from "./steps/index.js";
 import { state, save, isGuest } from "../storage.js";
 import * as srs from "../srs.js";
 import { countLesson } from "../retention.js";
-import { stop as stopSpeech } from "../speech/tts.js";
+import { stop as stopSpeech, unlockAudio } from "../speech/tts.js";
+import { loadManifest } from "../speech/audio.js";
 import { abort as stopRec } from "../speech/recognition.js";
 import { esc, bi, button, confirmBi, phraseCard } from "../ui/dom.js";
 import { cfg } from "../admin-config.js";
@@ -13,7 +14,10 @@ import { avatar, guideId } from "../ui/characters.js";
 import { getRepairCard, repairCardHTML } from "../ui/repair-card.js";
 import { missionFor, missionCardHTML, wireMissions } from "../learning/real-world.js";
 import { nextRoleplay, rpLevel } from "./roleplay-level.js";
+import { sceneCardHTML } from "./scene-card.js";
 
+// Visual register per step (styling only): listening is quiet, speaking is character-forward, building is a table-top.
+const REGISTER = { dialogue: "listen", listenPick: "listen", chunks: "speak", shadow: "speak", speechCheck: "speak", roleplay: "speak", wordOrder: "build", sos: "calm" };
 export const LESSON_LOOP = ["dialogue", "chunks", "listenPick", "wordOrder", "shadow", "speechCheck", "roleplay", "sos"];
 
 export function packProgress(packId) {
@@ -47,6 +51,8 @@ export function runLesson(root, pack, opts = {}) {
   const body = root.querySelector("#lesson-body");
   const bar = root.querySelector("#lesson-bar");
   const stepName = root.querySelector("#lesson-step");
+  const lessonEl = root.querySelector(".lesson");
+  const setRegister = (reg, step) => { lessonEl.dataset.register = reg; lessonEl.dataset.step = step; };
 
   // Header panels (SOS card, repair card): at most one open at a time.
   const panels = [["#lesson-sos", "#lesson-sos-panel"], ["#lesson-repair", "#lesson-repair-panel"]]
@@ -95,8 +101,19 @@ export function runLesson(root, pack, opts = {}) {
     },
   };
 
+  function showScene() {
+    setRegister("scene", "scene");
+    stepName.innerHTML = "";
+    bar.style.width = "0%";
+    body.innerHTML = sceneCardHTML(pack);
+    loadManifest(); // usually loaded at app start; started here at the latest, so it is ready when the dialogue plays
+    // The tap that starts the lesson also unlocks audio (iOS), because the dialogue auto-plays right after it.
+    body.querySelector("#scene-go").onclick = () => { unlockAudio(); show(); };
+  }
+
   function show() {
     const step = STEPS[steps[index]];
+    setRegister(REGISTER[steps[index]] || "", steps[index]);
     stepName.innerHTML = (steps.length > 1 ? (index + 1) + "/" + steps.length + " · " : "") + bi(step.title);
     setSub(0, 1);
     body.scrollTop = 0;
@@ -106,6 +123,7 @@ export function runLesson(root, pack, opts = {}) {
 
   function finish() {
     bar.style.width = "100%";
+    setRegister("", "finish");
     const isLesson = steps.length > 1;
     if (!isLesson) { teardown(); opts.onExit && opts.onExit(); return; }
     if (isLesson) {
@@ -131,6 +149,6 @@ export function runLesson(root, pack, opts = {}) {
     body.querySelector("#lesson-done").onclick = () => { teardown(); opts.onExit && opts.onExit(); };
   }
 
-  show();
+  if (steps.length > 1 && steps[0] === "dialogue" && !opts.noScene) showScene(); else show();
   return { destroy: teardown };
 }
