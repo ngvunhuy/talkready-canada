@@ -254,8 +254,8 @@ async function renderConfig(root, go, pid) {
       if (!vs.isConnected) return;
       const cur = config.getGlobal("tts_voice"), list = englishVoices();
       vs.innerHTML = '<option value="">' + esc("Automatic / Tự động") + "</option>" +
-        list.map(v => '<option value="' + esc(v.name) + '"' + (v.name === cur ? " selected" : "") + ">" + esc(v.name + " (" + v.lang + ")") + "</option>").join("") +
-        (cur && !list.some(v => v.name === cur) ? '<option value="' + esc(cur) + '" selected>' + esc(cur + " (not on this phone / không có trên máy)") + "</option>" : "");
+        list.map(v => '<option value="' + esc(v.id) + '"' + (v.id === cur || v.name === cur ? " selected" : "") + ">" + esc(v.name + " (" + v.lang + ")") + "</option>").join("") +
+        (cur && !list.some(v => v.id === cur || v.name === cur) ? '<option value="' + esc(cur) + '" selected>' + esc(cur + " (not on this phone / không có trên máy)") + "</option>" : "");
     };
     fill();
     onVoices(fill);
