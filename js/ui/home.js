@@ -101,23 +101,27 @@ export async function renderHome(root, go) {
 }
 
 // Simple Home: the same data as the full dashboard, filtered to three big choices (Continue, Review when due, SOS)
+// and the latest finished lesson's Study Script link,
 // under the hero (Mai greets by name, names the next step), plus one streak line. Never writes learning data.
 function renderSimpleHome(root, go, open, packs) {
   const next = nextPack(open);
   const cb = comebackLevel(), fresh = freshPack(open, next), letter = currentRecap(packs, next);
   const due = srs.dueCount() > 0;
   const n = state.streak.count;
+  const script = packs.filter(p => scriptLink(p)).sort((x, y) => String(state.packs[y.id].last || "").localeCompare(String(state.packs[x.id].last || "")))[0]; // the latest finished lesson's script
   root.innerHTML =
     '<div class="screen dash simple-home">' +
       homeHero(next, next ? button({ en: "Continue", vi: "Học tiếp", icon: "▶", kind: "primary big", id: "home-start", viFirst: true }) : emptyNote(),
         { simple: true, extra: recapCard(letter, { simple: true }) + comebackCard(cb, { next, fresh, simple: true }) }) +
       (cb ? "" : '<p class="s-streak' + (n ? "" : " cold") + '"><span aria-hidden="true">🔥</span> <b>' + n + "</b> " + biVi("day streak", "ngày liên tiếp") + "</p>") +
+      (script ? scriptLink(script) : "") +
       (due ? button({ en: "Review", vi: "Ôn tập", icon: "🔁", kind: "secondary big", id: "home-review", viFirst: true }) : "") +
       button({ en: "SOS · show the phone", vi: "Cứu nguy", icon: "🆘", kind: "sos big", id: "home-sos", viFirst: true }) +
     "</div>";
   if (next) root.querySelector("#home-start").onclick = () => go("#/lesson/" + next.id);
   root.querySelector("#home-sos").onclick = () => go("#/sos-show"); // general SOS card, not the lesson's repair phrases
   if (due) root.querySelector("#home-review").onclick = () => go("#/review");
+  root.querySelectorAll("[data-script]").forEach(b => b.onclick = () => go("#/script/" + b.dataset.script));
   wireComeback(root, go, { next, fresh });
   wireRecap(root, letter, () => renderHome(root, go));
 }
