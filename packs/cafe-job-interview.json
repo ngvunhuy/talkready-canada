@@ -1,0 +1,1111 @@
+{
+ "schemaVersion": 1,
+ "id": "cafe-job-interview",
+ "version": 1,
+ "status": "complete",
+ "level": "a1plus",
+ "icon": "🤝",
+ "title": {
+  "en": "Café job interview",
+  "vi": "Phỏng vấn xin việc ở quán cà phê"
+ },
+ "canDo": {
+  "en": "I can answer a café manager's interview questions — about me, my days, my experience and when I can start — and ask about pay day, training and the uniform.",
+  "vi": "Tôi có thể trả lời câu hỏi phỏng vấn của quản lý quán cà phê — về bản thân, ngày làm được, kinh nghiệm và ngày bắt đầu — và hỏi về ngày nhận lương, đào tạo và đồng phục."
+ },
+ "taskOutcome": {
+  "en": "I can answer simple interview questions and ask about the job.",
+  "vi": "Tôi có thể trả lời các câu hỏi phỏng vấn đơn giản và hỏi về công việc.",
+  "can": {
+   "en": "Answer simple interview questions and ask about the job",
+   "vi": "Trả lời câu hỏi phỏng vấn đơn giản và hỏi về công việc"
+  }
+ },
+ "finishWell": {
+  "roleplay": {
+   "en": "You answered a café manager's interview questions",
+   "vi": "Bạn đã trả lời câu hỏi phỏng vấn của quản lý quán"
+  },
+  "dialogue": {
+   "en": "You understood a real job interview",
+   "vi": "Bạn đã nghe hiểu một buổi phỏng vấn xin việc"
+  }
+ },
+ "hero": {
+  "character": "baohoa",
+  "scene": "cafe",
+  "phrase": "13",
+  "hookEn": "Meet Mai Anh, a character in our story. She once had a job interview with Jake, the manager. Watch how she answers — then it's your turn.",
+  "hookVi": "Đây là Mai Anh, một nhân vật trong câu chuyện của chúng ta. Chị từng phỏng vấn xin việc với anh Jake, quản lý quán. Xem chị trả lời thế nào — rồi đến lượt bạn."
+ },
+ "canadaNote": {
+  "en": "These lines are speaking practice only, not legal advice. Only say what is true for you. The employer checks your documents (for example, your work permit). The rules about working in Canada are on canada.ca.",
+  "vi": "Các câu này chỉ để luyện nói, không phải tư vấn pháp lý. Chỉ nói điều đúng với bạn. Chủ quán sẽ kiểm tra giấy tờ của bạn (ví dụ giấy phép lao động). Quy định về làm việc ở Canada có trên canada.ca."
+ },
+ "roles": {
+  "you": {
+   "en": "Job seeker",
+   "vi": "Người xin việc"
+  },
+  "other": {
+   "en": "Interviewer",
+   "vi": "Người phỏng vấn"
+  }
+ },
+ "sections": [
+  {
+   "id": "door",
+   "en": "Hello and small talk",
+   "vi": "Chào hỏi và nói chuyện xã giao"
+  },
+  {
+   "id": "about",
+   "en": "Tell me about yourself",
+   "vi": "Giới thiệu bản thân"
+  },
+  {
+   "id": "time",
+   "en": "Days and times",
+   "vi": "Ngày và giờ làm được"
+  },
+  {
+   "id": "work",
+   "en": "Experience and work status",
+   "vi": "Kinh nghiệm và giấy phép làm việc"
+  },
+  {
+   "id": "why",
+   "en": "Why this café",
+   "vi": "Vì sao chọn quán này"
+  },
+  {
+   "id": "rush",
+   "en": "Busy times",
+   "vi": "Lúc đông khách"
+  },
+  {
+   "id": "start",
+   "en": "When can you start?",
+   "vi": "Khi nào bạn bắt đầu được?"
+  },
+  {
+   "id": "ask",
+   "en": "Questions for the manager",
+   "vi": "Câu hỏi cho quản lý"
+  },
+  {
+   "id": "thanks",
+   "en": "Thank you and follow-up",
+   "vi": "Cảm ơn và liên lạc lại"
+  },
+  {
+   "id": "help",
+   "en": "When you're stuck",
+   "vi": "Khi bạn bị bí"
+  }
+ ],
+ "phrases": [
+  {
+   "id": "1",
+   "n": 1,
+   "section": "door",
+   "en": "Hi, I'm here for the job interview.",
+   "vi": "Chào anh/chị, tôi đến để phỏng vấn xin việc.",
+   "keywords": [
+    "here",
+    "interview"
+   ]
+  },
+  {
+   "id": "2",
+   "n": 2,
+   "section": "door",
+   "en": "Nice to meet you.",
+   "vi": "Rất vui được gặp anh/chị.",
+   "keywords": [
+    "nice",
+    "meet"
+   ]
+  },
+  {
+   "id": "3",
+   "n": 3,
+   "section": "door",
+   "en": "I'm good, thank you. And you?",
+   "vi": "Tôi khỏe, cảm ơn. Còn anh/chị thì sao?",
+   "keywords": [
+    "good",
+    "thank"
+   ]
+  },
+  {
+   "id": "4",
+   "n": 4,
+   "section": "door",
+   "en": "Yes, it was easy to find.",
+   "vi": "Vâng, chỗ này dễ tìm lắm.",
+   "keywords": [
+    "easy",
+    "find"
+   ]
+  },
+  {
+   "id": "5",
+   "n": 5,
+   "section": "door",
+   "en": "Yes, it's cold today!",
+   "vi": "Vâng, hôm nay lạnh quá!",
+   "keywords": [
+    "cold",
+    "today"
+   ]
+  },
+  {
+   "id": "6",
+   "n": 6,
+   "section": "about",
+   "en": "I am from Vietnam, and I live here with my family.",
+   "vi": "Tôi đến từ Việt Nam, và tôi sống ở đây với gia đình.",
+   "keywords": [
+    "vietnam",
+    "live",
+    "family"
+   ]
+  },
+  {
+   "id": "7",
+   "n": 7,
+   "section": "about",
+   "en": "I am friendly, and I learn fast.",
+   "vi": "Tôi thân thiện, và tôi học nhanh.",
+   "keywords": [
+    "friendly",
+    "learn",
+    "fast"
+   ]
+  },
+  {
+   "id": "8",
+   "n": 8,
+   "section": "about",
+   "en": "I would like to work in a café.",
+   "vi": "Tôi muốn làm việc ở quán cà phê.",
+   "keywords": [
+    "like",
+    "work"
+   ]
+  },
+  {
+   "id": "9",
+   "n": 9,
+   "section": "time",
+   "en": "I can work mornings and weekends.",
+   "vi": "Tôi có thể làm buổi sáng và cuối tuần.",
+   "keywords": [
+    [
+     "mornings",
+     "morning"
+    ],
+    [
+     "weekends",
+     "weekend"
+    ]
+   ]
+  },
+  {
+   "id": "10",
+   "n": 10,
+   "section": "time",
+   "en": "I am free from Monday to Friday.",
+   "vi": "Tôi rảnh từ thứ Hai đến thứ Sáu.",
+   "keywords": [
+    "monday",
+    "friday"
+   ]
+  },
+  {
+   "id": "11",
+   "n": 11,
+   "section": "time",
+   "en": "I can work on Saturday and Sunday.",
+   "vi": "Tôi có thể làm thứ Bảy và Chủ nhật.",
+   "keywords": [
+    [
+     "saturday",
+     "saturdays"
+    ],
+    [
+     "sunday",
+     "sundays"
+    ]
+   ]
+  },
+  {
+   "id": "12",
+   "n": 12,
+   "section": "time",
+   "en": "I can't work late in the evening.",
+   "vi": "Tôi không làm được ca tối muộn.",
+   "keywords": [
+    [
+     "can't",
+     "cannot",
+     "can not"
+    ],
+    [
+     "evening",
+     "evenings",
+     "late"
+    ]
+   ]
+  },
+  {
+   "id": "13",
+   "n": 13,
+   "section": "work",
+   "en": "I practise café English every day.",
+   "vi": "Ngày nào tôi cũng luyện tiếng Anh dùng ở quán cà phê.",
+   "keywords": [
+    [
+     "practise",
+     "practice",
+     "practising",
+     "practicing"
+    ],
+    "english",
+    "every"
+   ]
+  },
+  {
+   "id": "14",
+   "n": 14,
+   "section": "work",
+   "en": "I have not worked in a café in Canada yet.",
+   "vi": "Tôi chưa từng làm ở quán cà phê nào ở Canada.",
+   "keywords": [
+    [
+     "not",
+     "haven't",
+     "never"
+    ],
+    "canada",
+    "yet"
+   ]
+  },
+  {
+   "id": "15",
+   "n": 15,
+   "section": "work",
+   "en": "In Vietnam, I worked in a small shop.",
+   "vi": "Ở Việt Nam, tôi đã làm ở một cửa hàng nhỏ.",
+   "keywords": [
+    "vietnam",
+    [
+     "worked",
+     "work"
+    ],
+    "shop"
+   ]
+  },
+  {
+   "id": "16",
+   "n": 16,
+   "section": "work",
+   "en": "I can make Vietnamese coffee.",
+   "vi": "Tôi biết pha cà phê kiểu Việt Nam.",
+   "keywords": [
+    "vietnamese",
+    "coffee"
+   ]
+  },
+  {
+   "id": "17",
+   "n": 17,
+   "section": "work",
+   "en": "I have an open work permit.",
+   "vi": "Tôi có giấy phép lao động mở.",
+   "keywords": [
+    "open",
+    "work",
+    "permit"
+   ]
+  },
+  {
+   "id": "18",
+   "n": 18,
+   "section": "work",
+   "en": "I can bring my documents.",
+   "vi": "Tôi có thể mang giấy tờ của tôi đến.",
+   "keywords": [
+    "bring",
+    [
+     "documents",
+     "document",
+     "papers"
+    ]
+   ]
+  },
+  {
+   "id": "19",
+   "n": 19,
+   "section": "why",
+   "en": "I like this café. It is friendly.",
+   "vi": "Tôi thích quán này. Ở đây thân thiện.",
+   "keywords": [
+    "like",
+    "friendly"
+   ]
+  },
+  {
+   "id": "20",
+   "n": 20,
+   "section": "why",
+   "en": "I want to talk with customers and improve my English.",
+   "vi": "Tôi muốn nói chuyện với khách và giỏi tiếng Anh hơn.",
+   "keywords": [
+    "customers",
+    "improve",
+    "english"
+   ]
+  },
+  {
+   "id": "21",
+   "n": 21,
+   "section": "why",
+   "en": "I like making coffee.",
+   "vi": "Tôi thích pha cà phê.",
+   "keywords": [
+    "like",
+    "coffee"
+   ]
+  },
+  {
+   "id": "22",
+   "n": 22,
+   "section": "rush",
+   "en": "Sorry, let me check — do you mean a busy Saturday with a long line?",
+   "vi": "Xin lỗi, để tôi kiểm tra lại — ý anh là thứ Bảy đông khách, hàng dài phải không ạ?",
+   "keywords": [
+    [
+     "mean",
+     "check"
+    ],
+    [
+     "saturday",
+     "saturdays"
+    ],
+    [
+     "line",
+     "lineup"
+    ]
+   ]
+  },
+  {
+   "id": "23",
+   "n": 23,
+   "section": "rush",
+   "en": "When it is busy, I stay calm.",
+   "vi": "Khi đông khách, tôi giữ bình tĩnh.",
+   "keywords": [
+    "busy",
+    "calm"
+   ]
+  },
+  {
+   "id": "24",
+   "n": 24,
+   "section": "rush",
+   "en": "I work fast, and I smile at the customers.",
+   "vi": "Tôi làm nhanh, và tôi mỉm cười với khách.",
+   "keywords": [
+    "fast",
+    "smile"
+   ]
+  },
+  {
+   "id": "25",
+   "n": 25,
+   "section": "rush",
+   "en": "I say: “Thank you for waiting.”",
+   "vi": "Tôi nói: “Cảm ơn bạn đã chờ.”",
+   "keywords": [
+    "thank",
+    [
+     "waiting",
+     "wait"
+    ]
+   ]
+  },
+  {
+   "id": "26",
+   "n": 26,
+   "section": "rush",
+   "en": "If I don't understand, I ask again.",
+   "vi": "Nếu tôi không hiểu, tôi hỏi lại.",
+   "keywords": [
+    "understand",
+    "ask",
+    "again"
+   ]
+  },
+  {
+   "id": "27",
+   "n": 27,
+   "section": "rush",
+   "en": "I help my team.",
+   "vi": "Tôi giúp đồng nghiệp trong nhóm.",
+   "keywords": [
+    "help",
+    "team"
+   ]
+  },
+  {
+   "id": "28",
+   "n": 28,
+   "section": "start",
+   "en": "I can start next Monday.",
+   "vi": "Tôi có thể bắt đầu từ thứ Hai tới.",
+   "keywords": [
+    "start",
+    "monday"
+   ]
+  },
+  {
+   "id": "29",
+   "n": 29,
+   "section": "start",
+   "en": "I can start this week.",
+   "vi": "Tôi có thể bắt đầu ngay tuần này.",
+   "keywords": [
+    "start",
+    "week"
+   ]
+  },
+  {
+   "id": "30",
+   "n": 30,
+   "section": "ask",
+   "en": "Can I ask some questions?",
+   "vi": "Tôi hỏi vài câu được không ạ?",
+   "keywords": [
+    "ask",
+    "questions"
+   ]
+  },
+  {
+   "id": "31",
+   "n": 31,
+   "section": "ask",
+   "en": "When is pay day?",
+   "vi": "Khi nào là ngày nhận lương ạ?",
+   "keywords": [
+    "pay",
+    "day"
+   ]
+  },
+  {
+   "id": "32",
+   "n": 32,
+   "section": "ask",
+   "en": "Is there training for new staff?",
+   "vi": "Nhân viên mới có được đào tạo không ạ?",
+   "keywords": [
+    "training",
+    "new"
+   ]
+  },
+  {
+   "id": "33",
+   "n": 33,
+   "section": "ask",
+   "en": "Do I need a uniform?",
+   "vi": "Tôi có cần mặc đồng phục không ạ?",
+   "keywords": [
+    "uniform"
+   ]
+  },
+  {
+   "id": "34",
+   "n": 34,
+   "section": "ask",
+   "en": "What time does the shift start?",
+   "vi": "Ca làm bắt đầu lúc mấy giờ ạ?",
+   "keywords": [
+    "time",
+    "shift",
+    "start"
+   ]
+  },
+  {
+   "id": "35",
+   "n": 35,
+   "section": "thanks",
+   "en": "Thank you for your time.",
+   "vi": "Cảm ơn anh/chị đã dành thời gian.",
+   "keywords": [
+    "thank",
+    "time"
+   ]
+  },
+  {
+   "id": "36",
+   "n": 36,
+   "section": "thanks",
+   "en": "I really want this job.",
+   "vi": "Tôi rất muốn có công việc này.",
+   "keywords": [
+    "want",
+    "job"
+   ]
+  },
+  {
+   "id": "37",
+   "n": 37,
+   "section": "thanks",
+   "en": "When will I hear from you?",
+   "vi": "Khi nào tôi sẽ nhận được tin của anh/chị ạ?",
+   "keywords": [
+    "when",
+    "hear"
+   ]
+  },
+  {
+   "id": "38",
+   "n": 38,
+   "section": "thanks",
+   "en": "Thank you again. Have a good day!",
+   "vi": "Cảm ơn anh/chị lần nữa. Chúc một ngày tốt lành!",
+   "keywords": [
+    "thank",
+    "good",
+    "day"
+   ]
+  },
+  {
+   "id": "39",
+   "n": 39,
+   "section": "thanks",
+   "en": "Hi, I'm calling about my job interview last week.",
+   "vi": "Chào anh/chị, tôi gọi về buổi phỏng vấn xin việc tuần trước.",
+   "keywords": [
+    [
+     "calling",
+     "call"
+    ],
+    "interview"
+   ]
+  },
+  {
+   "id": "40",
+   "n": 40,
+   "section": "help",
+   "en": "Sorry, could you say that again?",
+   "vi": "Xin lỗi, anh/chị nói lại được không ạ?",
+   "keywords": [
+    "say",
+    "again"
+   ]
+  },
+  {
+   "id": "41",
+   "n": 41,
+   "section": "help",
+   "en": "Could you speak a little slower, please?",
+   "vi": "Anh/chị nói chậm hơn một chút được không ạ?",
+   "keywords": [
+    "speak",
+    [
+     "slower",
+     "slow",
+     "slowly"
+    ]
+   ]
+  },
+  {
+   "id": "42",
+   "n": 42,
+   "section": "help",
+   "en": "I am still learning English — thank you for your patience.",
+   "vi": "Tôi vẫn đang học tiếng Anh — cảm ơn anh/chị đã kiên nhẫn.",
+   "keywords": [
+    "learning",
+    "english",
+    "patience"
+   ]
+  },
+  {
+   "id": "43",
+   "n": 43,
+   "section": "help",
+   "en": "Sorry, what does that word mean?",
+   "vi": "Xin lỗi, từ đó nghĩa là gì ạ?",
+   "keywords": [
+    "word",
+    "mean"
+   ]
+  },
+  {
+   "id": "44",
+   "n": 44,
+   "section": "help",
+   "en": "Let me think for a moment.",
+   "vi": "Để tôi suy nghĩ một chút.",
+   "keywords": [
+    "think",
+    "moment"
+   ]
+  },
+  {
+   "id": "45",
+   "n": 45,
+   "section": "help",
+   "en": "Can you write it down, please?",
+   "vi": "Anh/chị viết ra giúp tôi được không ạ?",
+   "keywords": [
+    "write",
+    "down"
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "en": "These lines are speaking practice only, not legal advice. Only say what is true for you. The employer checks your documents (for example, your work permit). The rules about working in Canada are on canada.ca.",
+   "vi": "Các câu này chỉ để luyện nói, không phải tư vấn pháp lý. Chỉ nói điều đúng với bạn. Chủ quán sẽ kiểm tra giấy tờ của bạn (ví dụ giấy phép lao động). Quy định về làm việc ở Canada có trên canada.ca."
+  },
+  {
+   "en": "“Tell me about yourself” = 3 short sentences: where you are from, what you are like, what job you want.",
+   "vi": "“Tell me about yourself” = 3 câu ngắn: bạn đến từ đâu, bạn là người thế nào, bạn muốn làm việc gì."
+  },
+  {
+   "en": "No Canadian café job yet? Say it honestly, then say what you can do: “I practise café English every day.”",
+   "vi": "Chưa từng làm quán cà phê ở Canada? Hãy nói thật, rồi nói điều bạn làm được: “I practise café English every day.”"
+  },
+  {
+   "en": "It is normal to ask questions at the end, and to say thank you at the door.",
+   "vi": "Cuối buổi phỏng vấn, hỏi vài câu là chuyện bình thường, và nhớ cảm ơn khi ra về."
+  }
+ ],
+ "dialogue": {
+  "title": {
+   "en": "Watch how Mai Anh answers Jake",
+   "vi": "Xem chị Mai Anh trả lời anh Jake thế nào"
+  },
+  "character": "baohoa",
+  "lines": [
+   {
+    "speaker": "other",
+    "en": "Hi! You must be Mai Anh. I'm Jake, the manager.",
+    "vi": "Chào! Chắc em là Mai Anh. Anh là Jake, quản lý."
+   },
+   {
+    "speaker": "you",
+    "phrase": "2"
+   },
+   {
+    "speaker": "other",
+    "en": "Nice to meet you too. So, tell me about yourself.",
+    "vi": "Anh cũng rất vui được gặp em. Nào, em giới thiệu về mình đi."
+   },
+   {
+    "speaker": "you",
+    "phrase": "6"
+   },
+   {
+    "speaker": "you",
+    "phrase": "7"
+   },
+   {
+    "speaker": "other",
+    "en": "Great. Which days can you work?",
+    "vi": "Tốt lắm. Em làm được những ngày nào?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "9"
+   },
+   {
+    "speaker": "other",
+    "en": "Do you have café experience?",
+    "vi": "Em có kinh nghiệm làm quán cà phê không?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "13"
+   },
+   {
+    "speaker": "other",
+    "en": "Good. When can you start?",
+    "vi": "Tốt. Khi nào em bắt đầu được?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "28"
+   },
+   {
+    "speaker": "other",
+    "en": "Do you have any questions for me?",
+    "vi": "Em có câu hỏi nào cho anh không?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "31"
+   },
+   {
+    "speaker": "other",
+    "en": "Every two weeks, on Friday.",
+    "vi": "Hai tuần một lần, vào thứ Sáu."
+   },
+   {
+    "speaker": "you",
+    "phrase": "35"
+   }
+  ]
+ },
+ "chunks": [
+  "7",
+  "9",
+  "28",
+  "31",
+  "35"
+ ],
+ "roleplays": [
+  {
+   "id": "interview",
+   "icon": "🤝",
+   "character": "jake",
+   "mood": "listening",
+   "title": {
+    "en": "The full interview with Jake",
+    "vi": "Buổi phỏng vấn đầy đủ với anh Jake"
+   },
+   "goal": {
+    "en": "Answer Jake's questions, check his surprise question, and ask about the job.",
+    "vi": "Trả lời câu hỏi của anh Jake, kiểm tra lại câu hỏi bất ngờ, và hỏi về công việc."
+   },
+   "turns": [
+    {
+     "other": {
+      "en": "Hi there! Are you here for the interview?",
+      "vi": "Chào em! Em đến phỏng vấn phải không?"
+     },
+     "you": [
+      "1"
+     ],
+     "hint": {
+      "vi": "Nói bạn đến để phỏng vấn xin việc"
+     },
+     "mood": "greeting"
+    },
+    {
+     "other": {
+      "en": "Great. I'm Jake, the manager. How are you today?",
+      "vi": "Tốt. Anh là Jake, quản lý. Hôm nay em thế nào?"
+     },
+     "you": [
+      "3"
+     ],
+     "hint": {
+      "vi": "Nói bạn khỏe, cảm ơn, và hỏi lại"
+     }
+    },
+    {
+     "other": {
+      "en": "I'm good too, thanks. Did you find us okay?",
+      "vi": "Anh cũng khỏe, cảm ơn em. Em tìm quán có dễ không?"
+     },
+     "you": [
+      "4"
+     ],
+     "hint": {
+      "vi": "Nói chỗ này dễ tìm"
+     }
+    },
+    {
+     "other": {
+      "en": "Good. So, tell me about yourself.",
+      "vi": "Tốt. Nào, em giới thiệu về mình đi."
+     },
+     "you": [
+      "6",
+      "7",
+      "8"
+     ],
+     "hint": {
+      "vi": "Ba câu ngắn: đến từ đâu, bạn là người thế nào, muốn làm gì"
+     }
+    },
+    {
+     "other": {
+      "en": "Nice. Which days can you work?",
+      "vi": "Hay đấy. Em làm được những ngày nào?"
+     },
+     "you": [
+      "9"
+     ],
+     "hint": {
+      "vi": "Nói bạn làm được buổi sáng và cuối tuần"
+     }
+    },
+    {
+     "other": {
+      "en": "Do you have café experience?",
+      "vi": "Em có kinh nghiệm làm quán cà phê không?"
+     },
+     "you": [
+      "14",
+      "13"
+     ],
+     "hint": {
+      "vi": "Nói thật: chưa làm ở Canada, nhưng luyện tiếng Anh mỗi ngày"
+     }
+    },
+    {
+     "other": {
+      "en": "Okay. Are you able to work in Canada?",
+      "vi": "Được. Em có được phép làm việc ở Canada không?"
+     },
+     "you": [
+      "17",
+      "18"
+     ],
+     "hint": {
+      "vi": "Chỉ nói điều đúng với bạn: giấy phép lao động, mang giấy tờ đến"
+     }
+    },
+    {
+     "other": {
+      "en": "Why do you want to work here?",
+      "vi": "Vì sao em muốn làm ở đây?"
+     },
+     "you": [
+      "19",
+      "20"
+     ],
+     "hint": {
+      "vi": "Nói bạn thích quán này, muốn nói chuyện với khách"
+     }
+    },
+    {
+     "other": {
+      "en": "Oh, one more thing — Saturdays. Saturday mornings get crazy here, the line goes out the door. How would you handle that?",
+      "vi": "À, thêm một chuyện — thứ Bảy. Sáng thứ Bảy ở đây đông kinh khủng, hàng dài ra tận cửa. Em sẽ xử lý thế nào?"
+     },
+     "you": [
+      "22"
+     ],
+     "hint": {
+      "vi": "Câu hỏi bất ngờ, nói nhanh: kiểm tra lại — “Sorry, let me check — do you mean…?”"
+     },
+     "reply": {
+      "en": "Yes, exactly. A busy Saturday with a long line.",
+      "vi": "Đúng vậy. Thứ Bảy đông khách, hàng dài."
+     }
+    },
+    {
+     "other": {
+      "en": "So, what do you do when it's that busy?",
+      "vi": "Vậy khi đông như thế, em làm gì?"
+     },
+     "you": [
+      "23",
+      "25"
+     ],
+     "hint": {
+      "vi": "Nói bạn giữ bình tĩnh và cảm ơn khách đã chờ"
+     }
+    },
+    {
+     "other": {
+      "en": "Great answer. When can you start?",
+      "vi": "Trả lời hay lắm. Khi nào em bắt đầu được?"
+     },
+     "you": [
+      "28"
+     ],
+     "hint": {
+      "vi": "Nói bạn bắt đầu được từ thứ Hai tới"
+     }
+    },
+    {
+     "other": {
+      "en": "Do you have any questions for me?",
+      "vi": "Em có câu hỏi nào cho anh không?"
+     },
+     "you": [
+      "31"
+     ],
+     "hint": {
+      "vi": "Hỏi ngày nhận lương"
+     }
+    },
+    {
+     "other": {
+      "en": "Every two weeks, on Friday. Anything else?",
+      "vi": "Hai tuần một lần, vào thứ Sáu. Còn gì nữa không?"
+     },
+     "you": [
+      "32",
+      "33"
+     ],
+     "hint": {
+      "vi": "Hỏi về đào tạo và đồng phục"
+     }
+    },
+    {
+     "other": {
+      "en": "Yes, you train with the team in your first week. And we give you an apron. Okay, that's everything. Thanks for coming in!",
+      "vi": "Có, tuần đầu em sẽ được đào tạo cùng cả nhóm. Và quán phát tạp dề cho em. Được rồi, vậy là xong. Cảm ơn em đã đến!"
+     },
+     "you": [
+      "35",
+      "37"
+     ],
+     "hint": {
+      "vi": "Cảm ơn anh Jake đã dành thời gian; hỏi khi nào có tin"
+     }
+    },
+    {
+     "other": {
+      "en": "I'll call you this week.",
+      "vi": "Trong tuần này anh sẽ gọi cho em."
+     },
+     "you": [
+      "38"
+     ],
+     "hint": {
+      "vi": "Cảm ơn lần nữa và chúc một ngày tốt lành"
+     },
+     "mood": "happy"
+    }
+   ]
+  },
+  {
+   "id": "owner",
+   "icon": "☕",
+   "character": "lily",
+   "mood": "listening",
+   "title": {
+    "en": "A short interview with Lily, the owner",
+    "vi": "Phỏng vấn ngắn với chị Lily, chủ quán"
+   },
+   "goal": {
+    "en": "Tell Lily about yourself, say when you can work and start, and ask about the uniform and the shift.",
+    "vi": "Giới thiệu bản thân với chị Lily, nói khi nào bạn làm được và bắt đầu được, và hỏi về đồng phục và ca làm."
+   },
+   "turns": [
+    {
+     "other": {
+      "en": "Hello! I'm Lily. I own this café. Come in, sit down.",
+      "vi": "Chào em! Chị là Lily. Chị là chủ quán này. Vào đi, ngồi xuống nhé."
+     },
+     "you": [
+      "2"
+     ],
+     "hint": {
+      "vi": "Nói rất vui được gặp chị"
+     },
+     "mood": "greeting"
+    },
+    {
+     "other": {
+      "en": "So, tell me a little about yourself.",
+      "vi": "Nào, kể chị nghe một chút về em đi."
+     },
+     "you": [
+      "6",
+      "7"
+     ],
+     "hint": {
+      "vi": "Hai câu ngắn: đến từ đâu, bạn là người thế nào"
+     }
+    },
+    {
+     "other": {
+      "en": "I need someone for weekends. Can you work Saturday and Sunday?",
+      "vi": "Chị cần người làm cuối tuần. Em làm được thứ Bảy và Chủ nhật không?"
+     },
+     "you": [
+      "11"
+     ],
+     "hint": {
+      "vi": "Nói bạn làm được thứ Bảy và Chủ nhật"
+     }
+    },
+    {
+     "other": {
+      "en": "Have you worked in a café before?",
+      "vi": "Em đã từng làm ở quán cà phê chưa?"
+     },
+     "you": [
+      "14",
+      "16"
+     ],
+     "hint": {
+      "vi": "Nói thật: chưa làm ở Canada; nói điều bạn làm được"
+     }
+    },
+    {
+     "other": {
+      "en": "That's okay, we train everyone. When can you start?",
+      "vi": "Không sao, chị đào tạo mọi người. Khi nào em bắt đầu được?"
+     },
+     "you": [
+      "29"
+     ],
+     "hint": {
+      "vi": "Nói bạn bắt đầu được ngay tuần này"
+     }
+    },
+    {
+     "other": {
+      "en": "Any questions for me?",
+      "vi": "Em có câu hỏi nào cho chị không?"
+     },
+     "you": [
+      "33",
+      "34"
+     ],
+     "hint": {
+      "vi": "Hỏi về đồng phục và giờ bắt đầu ca"
+     }
+    },
+    {
+     "other": {
+      "en": "Wear black pants — we give you an apron. The shift starts at seven. Thanks for coming!",
+      "vi": "Mặc quần đen nhé — quán phát tạp dề. Ca bắt đầu lúc bảy giờ. Cảm ơn em đã đến!"
+     },
+     "you": [
+      "35",
+      "38"
+     ],
+     "hint": {
+      "vi": "Cảm ơn chị đã dành thời gian, chúc một ngày tốt lành"
+     },
+     "mood": "happy"
+    }
+   ]
+  }
+ ],
+ "sos": {
+  "title": {
+   "en": "When you're stuck in the interview",
+   "vi": "Khi bạn bị bí lúc phỏng vấn"
+  },
+  "phrases": [
+   "40",
+   "41",
+   "42",
+   "43",
+   "44",
+   "45"
+  ]
+ },
+ "missions": [
+  {
+   "id": "about-me",
+   "rp": "interview",
+   "en": "This week, say your three “about me” sentences out loud — to a friend or to a mirror. Tap Done when you did it.",
+   "vi": "Tuần này, hãy nói to ba câu “giới thiệu bản thân” — với một người bạn hoặc trước gương. Làm xong thì chạm Xong."
+  }
+ ]
+}
