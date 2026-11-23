@@ -1179,6 +1179,7 @@ async function main() {
         if (wcard) {
           const w = words.find(x => srs.key("cafe-counter", srs.wordCardId(x.word)) === k), rv = view.querySelector(".rv-reveal");
           graded[graded.length - 1].revealPic = !!(rv && rv.querySelector(".wf-pic") && rv.querySelector(".wf-pic").textContent === w.picture && rv.textContent.includes(w.vi));
+          graded[graded.length - 1].fb = rv ? rv.querySelector(".feedback").textContent : "";
         }
         view.querySelector("#rv-next").click();
         if (k) Object.assign(graded[graded.length - 1], { last: state.srs[k] && state.srs[k].last });
@@ -1189,6 +1190,10 @@ async function main() {
         graded.every(g => g.revealPic && g.pic === (g.mode === "say")) &&
         wg.filter(g => g.mode === "say").every(g => g.last.how === "self" && g.last.q === srs.GRADES.good) &&
         wg.filter(g => g.mode === "pick")[0].last.q === srs.GRADES.again && wg.filter(g => g.mode === "pick").slice(1).every(g => g.last.q === srs.GRADES.good));
+
+      const wrongPick = graded.find(g => g.mode === "pick") || {};
+      check("B-1 word cards in Review: the feedback after a wrong pick says what happened and points to no retry (a word card has one pick) " + JSON.stringify(wrongPick.fb),
+        /Not that one/.test(wrongPick.fb || "") && /Chưa đúng/.test(wrongPick.fb || "") && !/retry|once more|try again|again|lần nữa|thử lại/i.test(wrongPick.fb || ""));
 
       // Migration: a lesson finished before word data existed gets its word cards (new, due today, not known); nothing else changes.
       storage.startGuest();
