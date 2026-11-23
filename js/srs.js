@@ -48,12 +48,20 @@ export function lapse(packId, phraseId) {
 
 export function remove(packId, phraseId) { delete state.srs[key(packId, phraseId)]; save(); }
 
+// Word cards never reviewed yet lead the session, newest lesson first, at most WORD_SLOTS of them: they are added at
+// the end of a lesson, after its phrases, so the oldest-first order would leave them behind any phrase backlog.
+export const WORD_SLOTS = 8;
 export function dueKeys(limit = 20) {
   const t = today();
   const due = Object.entries(state.srs)
     .filter(([, c]) => c.due <= t)
     .sort((a, b) => (a[1].due < b[1].due ? -1 : a[1].due > b[1].due ? 1 : a[1].reps - b[1].reps));
-  return sortDue(due) // weakness-weighted: most-failed error type first, then the most recent mistake
+  const ordered = sortDue(due); // weakness-weighted: most-failed error type first, then the most recent mistake
+  const fresh = ordered.filter(([k, c]) => isWordCard(splitKey(k)[1]) && !c.last)
+    .sort((a, b) => String(b[1].added || "").localeCompare(String(a[1].added || "")))
+    .slice(0, Math.min(WORD_SLOTS, limit));
+  const lead = new Set(fresh.map(([k]) => k));
+  return fresh.concat(ordered.filter(([k]) => !lead.has(k)))
     .slice(0, limit)
     .map(([k]) => k);
 }
