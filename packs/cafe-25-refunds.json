@@ -306,10 +306,10 @@
      "vi": "Hoặc tôi có thể đổi cho bạn đồ uống khác."
     },
     {
-     "vi": "Bạn có hóa đơn không?"
+     "vi": "Quản lý của tôi sẽ đến trong một phút."
     },
     {
-     "vi": "Để tôi xem lại quy định."
+     "vi": "Tôi không chắc. Để tôi hỏi quản lý."
     }
    ],
    "answer": 0
@@ -322,10 +322,10 @@
      "vi": "Tôi không được phép hoàn tiền."
     },
     {
-     "vi": "Bạn có hóa đơn không?"
+     "vi": "Xin lỗi vì bạn không thích nó."
     },
     {
-     "vi": "Cảm ơn bạn đã kiên nhẫn."
+     "vi": "Xin chờ một chút."
     }
    ],
    "answer": 0
@@ -341,7 +341,7 @@
      "vi": "Bạn có hóa đơn không?"
     },
     {
-     "vi": "Cảm ơn bạn đã kiên nhẫn."
+     "vi": "Để tôi xem lại quy định."
     }
    ],
    "answer": 0
@@ -354,10 +354,10 @@
      "vi": "Để tôi gọi quản lý giúp bạn."
     },
     {
-     "vi": "Bạn có hóa đơn không?"
+     "vi": "Tôi có thể lấy cho bạn cái mới."
     },
     {
-     "vi": "Để tôi xem lại quy định."
+     "vi": "Cảm ơn bạn đã kiên nhẫn."
     }
    ],
    "answer": 0

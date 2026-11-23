@@ -1483,9 +1483,13 @@ async function main() {
         lp.listenOptions(soc, item, seeded(seed)).forEach(o => lessonVi.add(o.vi));
         const q = buildQuestion({ key: "life-social/s16#x", packId: soc.id, phraseId: "s16", kind: "listenPick", type: "vocabulary", meta: { lpKind: "meaning" } }, soc, seeded(seed));
         listenOptions(q, seeded(seed)).forEach(o => drillVi.add(o.vi));
+        if (q.near || q.label) drillVi.add("near-miss label: " + JSON.stringify(q.label));
       }
+      // No wrong option is shared by two authored items of a pack (it would give the second answer away).
+      const shared = all.flatMap(pk => { const seen = new Map(); return (pk.listenPick || []).flatMap((it, k) => (it.options || []).filter((o, j) => j !== it.answer)
+        .flatMap(o => (seen.has(o.vi) ? [pk.id + ": " + o.vi] : (seen.set(o.vi, k), [])))); });
       check("listen-pick: “Sounds good!” never offers a near-synonym (“Vâng, vậy thì tốt quá!”) as a wrong option, in lessons or drills (" + authored + "/" + total + " items have authored options) " + JSON.stringify([...lessonVi]),
-        authored > 0 && !!item.options && lessonVi.has(sg.vi) && drillVi.has(sg.vi) && lessonVi.size === 3 && drillVi.size === 3 &&
+        authored > 0 && !!item.options && !shared.length && lessonVi.has(sg.vi) && drillVi.has(sg.vi) && lessonVi.size === 3 && drillVi.size === 3 &&
         !syn.some(v => lessonVi.has(v) || drillVi.has(v)));
 
       // 2. Drill intro preview: no listen-pick answer (English or Vietnamese), with and without audio-only.
