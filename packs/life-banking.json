@@ -1,0 +1,657 @@
+{
+ "schemaVersion": 1,
+ "id": "life-banking",
+ "version": 1,
+ "status": "complete",
+ "level": "a2",
+ "icon": "🏦",
+ "title": {
+  "en": "Bank",
+  "vi": "Ngân hàng"
+ },
+ "canDo": {
+  "en": "I can open a bank account, ask about fees and e-Transfer, and report a lost card.",
+  "vi": "Tôi có thể mở tài khoản ngân hàng, hỏi về phí và e-Transfer, và báo mất thẻ."
+ },
+ "taskOutcome": {
+  "en": "You opened a bank account and asked about fees.",
+  "vi": "Bạn đã mở tài khoản ngân hàng và hỏi về phí.",
+  "can": {
+   "en": "Open a bank account and ask about fees",
+   "vi": "Mở tài khoản ngân hàng và hỏi về phí"
+  }
+ },
+ "hero": {
+  "character": "jordan",
+  "scene": "store",
+  "hookEn": "You are new in Canada. Today you open a bank account. Jordan will help you.",
+  "hookVi": "Bạn mới đến Canada. Hôm nay bạn mở tài khoản ngân hàng. Jordan sẽ giúp bạn.",
+  "phrase": "b5"
+ },
+ "finishWell": {
+  "roleplay": {
+   "en": "You practised real bank conversations",
+   "vi": "Bạn đã luyện các cuộc trò chuyện thật ở ngân hàng"
+  },
+  "dialogue": {
+   "en": "You understood a real talk at the bank counter",
+   "vi": "Bạn đã nghe hiểu một cuộc trò chuyện thật ở quầy ngân hàng"
+  }
+ },
+ "canadaNote": {
+  "en": "Fees, accounts and offers are different at each bank, and they change. Always check at your bank.",
+  "vi": "Phí, loại tài khoản và ưu đãi khác nhau ở mỗi ngân hàng, và có thể thay đổi. Luôn hỏi lại ở ngân hàng của bạn."
+ },
+ "roles": {
+  "you": {
+   "en": "Customer",
+   "vi": "Khách hàng"
+  },
+  "other": {
+   "en": "Bank staff",
+   "vi": "Nhân viên ngân hàng"
+  }
+ },
+ "sections": [
+  {
+   "id": "open",
+   "en": "Opening an account",
+   "vi": "Mở tài khoản"
+  },
+  {
+   "id": "money",
+   "en": "Sending money",
+   "vi": "Chuyển tiền"
+  },
+  {
+   "id": "card",
+   "en": "Lost card (by phone)",
+   "vi": "Mất thẻ (gọi điện)"
+  },
+  {
+   "id": "atm",
+   "en": "At the ATM",
+   "vi": "Ở máy ATM"
+  }
+ ],
+ "phrases": [
+  {
+   "id": "b1",
+   "section": "open",
+   "en": "Hi. I am new to Canada. I want to open a bank account.",
+   "vi": "Chào anh/chị. Tôi mới đến Canada. Tôi muốn mở tài khoản ngân hàng.",
+   "keywords": [
+    "new",
+    "canada",
+    "open",
+    "account"
+   ]
+  },
+  {
+   "id": "b2",
+   "section": "open",
+   "en": "Here is my passport.",
+   "vi": "Đây là hộ chiếu của tôi.",
+   "keywords": [
+    "passport"
+   ]
+  },
+  {
+   "id": "b3",
+   "section": "open",
+   "en": "What is the difference between chequing and savings?",
+   "vi": "Tài khoản chequing và savings khác nhau thế nào?",
+   "keywords": [
+    "difference",
+    [
+     "chequing",
+     "checking"
+    ],
+    [
+     "savings",
+     "saving"
+    ]
+   ]
+  },
+  {
+   "id": "b4",
+   "section": "open",
+   "en": "I want a chequing account, please.",
+   "vi": "Tôi muốn mở tài khoản chequing (tài khoản tiêu hằng ngày).",
+   "keywords": [
+    [
+     "chequing",
+     "checking"
+    ],
+    "account"
+   ]
+  },
+  {
+   "id": "b5",
+   "section": "open",
+   "en": "Is there a monthly fee?",
+   "vi": "Có phí hằng tháng không?",
+   "keywords": [
+    "monthly",
+    "fee"
+   ]
+  },
+  {
+   "id": "b6",
+   "section": "money",
+   "en": "How do I send money by email?",
+   "vi": "Làm sao để chuyển tiền qua email?",
+   "keywords": [
+    "send",
+    "money",
+    "email"
+   ]
+  },
+  {
+   "id": "b7",
+   "section": "money",
+   "en": "Can you show me how to send an Interac e-Transfer?",
+   "vi": "Anh/chị chỉ tôi cách gửi Interac e-Transfer được không?",
+   "keywords": [
+    "show",
+    "interac",
+    "transfer"
+   ]
+  },
+  {
+   "id": "b8",
+   "section": "card",
+   "en": "I lost my card. Please stop it.",
+   "vi": "Tôi bị mất thẻ. Làm ơn khóa thẻ giúp tôi.",
+   "keywords": [
+    "lost",
+    "card",
+    "stop"
+   ]
+  },
+  {
+   "id": "b9",
+   "section": "card",
+   "en": "Hello, I'm calling about my debit card.",
+   "vi": "Xin chào, tôi gọi về thẻ ghi nợ (debit) của tôi.",
+   "keywords": [
+    "calling",
+    "debit",
+    "card"
+   ]
+  },
+  {
+   "id": "b10",
+   "section": "card",
+   "en": "My last name is Nguyen, N-G-U-Y-E-N.",
+   "vi": "Họ của tôi là Nguyen, N-G-U-Y-E-N.",
+   "keywords": [
+    "last",
+    "name"
+   ]
+  },
+  {
+   "id": "b11",
+   "section": "card",
+   "en": "Sorry, the line is bad. Can you say that again?",
+   "vi": "Xin lỗi, đường dây không rõ. Bạn nói lại được không?",
+   "keywords": [
+    "line",
+    "again"
+   ]
+  },
+  {
+   "id": "b12",
+   "section": "card",
+   "en": "Sorry, can you speak more slowly?",
+   "vi": "Xin lỗi, bạn nói chậm hơn được không?",
+   "keywords": [
+    "speak",
+    "slowly"
+   ]
+  },
+  {
+   "id": "b13",
+   "section": "card",
+   "en": "Yesterday, at the supermarket.",
+   "vi": "Hôm qua, ở siêu thị.",
+   "keywords": [
+    "yesterday",
+    "supermarket"
+   ]
+  },
+  {
+   "id": "b14",
+   "section": "card",
+   "en": "Yes, please send me a new card.",
+   "vi": "Vâng, làm ơn gửi cho tôi thẻ mới.",
+   "keywords": [
+    "send",
+    "new",
+    "card"
+   ]
+  },
+  {
+   "id": "b15",
+   "section": "card",
+   "en": "Okay, I will stay on the line.",
+   "vi": "Vâng, tôi sẽ giữ máy.",
+   "keywords": [
+    "stay",
+    "line"
+   ]
+  },
+  {
+   "id": "b16",
+   "section": "atm",
+   "en": "Where is the ATM?",
+   "vi": "Máy ATM ở đâu?",
+   "keywords": [
+    "where",
+    "atm"
+   ]
+  },
+  {
+   "id": "b17",
+   "section": "atm",
+   "en": "The ATM kept my card.",
+   "vi": "Máy ATM nuốt thẻ của tôi.",
+   "keywords": [
+    "atm",
+    "kept",
+    "card"
+   ]
+  },
+  {
+   "id": "b18",
+   "section": "atm",
+   "en": "The ATM is not working.",
+   "vi": "Máy ATM bị hỏng.",
+   "keywords": [
+    "atm",
+    "working"
+   ]
+  },
+  {
+   "id": "b19",
+   "section": "open",
+   "en": "Can you write it down, please?",
+   "vi": "Bạn viết ra giúp tôi được không?",
+   "keywords": [
+    "write",
+    "down"
+   ]
+  },
+  {
+   "id": "b20",
+   "section": "open",
+   "en": "Is there someone who speaks Vietnamese?",
+   "vi": "Ở đây có ai nói tiếng Việt không?",
+   "keywords": [
+    "someone",
+    "vietnamese"
+   ]
+  },
+  {
+   "id": "b21",
+   "section": "open",
+   "en": "Thank you for your help.",
+   "vi": "Cảm ơn anh/chị đã giúp.",
+   "keywords": [
+    "thank",
+    "help"
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "en": "Fees, accounts and offers are different at each bank, and they change. Always check at your bank.",
+   "vi": "Phí, loại tài khoản và ưu đãi khác nhau ở mỗi ngân hàng, và có thể thay đổi. Luôn hỏi lại ở ngân hàng của bạn."
+  },
+  {
+   "en": "Chequing = an account for everyday money. Savings = an account for money you want to keep.",
+   "vi": "Chequing = tài khoản cho tiền tiêu hằng ngày. Savings = tài khoản cho tiền bạn muốn để dành."
+  },
+  {
+   "en": "Interac e-Transfer sends money to someone's email or phone number, from your bank app.",
+   "vi": "Interac e-Transfer gửi tiền đến email hoặc số điện thoại của người nhận, từ ứng dụng ngân hàng của bạn."
+  },
+  {
+   "en": "Lost your card? Call your bank right away. The phone number is on your bank's website or app.",
+   "vi": "Mất thẻ? Gọi ngân hàng ngay. Số điện thoại có trên trang web hoặc ứng dụng của ngân hàng bạn."
+  },
+  {
+   "en": "Never tell anyone your PIN, not even bank staff.",
+   "vi": "Không bao giờ nói mã PIN cho ai, kể cả nhân viên ngân hàng."
+  }
+ ],
+ "dialogue": {
+  "title": {
+   "en": "At the bank counter",
+   "vi": "Ở quầy ngân hàng"
+  },
+  "character": "jordan",
+  "lines": [
+   {
+    "speaker": "other",
+    "en": "Hi. How can I help you today?",
+    "vi": "Chào anh/chị. Hôm nay tôi giúp gì được?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "b1"
+   },
+   {
+    "speaker": "other",
+    "en": "Welcome to Canada! Can I see your ID, please?",
+    "vi": "Chào mừng đến Canada! Cho tôi xem giấy tờ tùy thân?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "b2"
+   },
+   {
+    "speaker": "other",
+    "en": "Thank you. Do you want a chequing account or a savings account?",
+    "vi": "Cảm ơn. Anh/chị muốn tài khoản chequing hay savings?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "b3"
+   },
+   {
+    "speaker": "other",
+    "en": "Chequing is for everyday money. Savings is for money you want to keep.",
+    "vi": "Chequing là cho tiền tiêu hằng ngày. Savings là cho tiền anh/chị muốn để dành."
+   },
+   {
+    "speaker": "you",
+    "phrase": "b4"
+   },
+   {
+    "speaker": "other",
+    "en": "Okay. Any questions?",
+    "vi": "Được. Có câu hỏi gì không?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "b5"
+   },
+   {
+    "speaker": "other",
+    "en": "It depends on the account. I will show you the list.",
+    "vi": "Tùy loại tài khoản. Tôi sẽ cho anh/chị xem bảng phí."
+   },
+   {
+    "speaker": "you",
+    "phrase": "b6"
+   },
+   {
+    "speaker": "other",
+    "en": "With Interac e-Transfer. I can show you in the app.",
+    "vi": "Bằng Interac e-Transfer. Tôi có thể chỉ cho anh/chị trong ứng dụng."
+   },
+   {
+    "speaker": "you",
+    "phrase": "b21"
+   }
+  ]
+ },
+ "chunks": [
+  "b2",
+  "b5",
+  "b6",
+  "b8",
+  "b16"
+ ],
+ "roleplays": [
+  {
+   "id": "open-account",
+   "icon": "🏦",
+   "title": {
+    "en": "Opening an account",
+    "vi": "Mở tài khoản"
+   },
+   "goal": {
+    "en": "Say you are new to Canada, open a chequing account and ask about the monthly fee.",
+    "vi": "Nói bạn mới đến Canada, mở tài khoản chequing và hỏi về phí hằng tháng."
+   },
+   "character": "jordan",
+   "mood": "listening",
+   "turns": [
+    {
+     "other": {
+      "en": "Hi. How can I help you today?",
+      "vi": "Chào anh/chị. Hôm nay tôi giúp gì được?"
+     },
+     "you": [
+      "b1"
+     ],
+     "hint": {
+      "vi": "Nói bạn mới đến Canada, muốn mở tài khoản"
+     },
+     "mood": "greeting"
+    },
+    {
+     "other": {
+      "en": "Great. Can I see your ID, please?",
+      "vi": "Tốt quá. Cho tôi xem giấy tờ tùy thân?"
+     },
+     "you": [
+      "b2"
+     ],
+     "hint": {
+      "vi": "Đưa hộ chiếu"
+     }
+    },
+    {
+     "other": {
+      "en": "Thank you. What kind of account do you want?",
+      "vi": "Cảm ơn. Anh/chị muốn loại tài khoản nào?"
+     },
+     "you": [
+      "b3"
+     ],
+     "hint": {
+      "vi": "Hỏi chequing và savings khác nhau thế nào"
+     }
+    },
+    {
+     "other": {
+      "en": "Chequing is for everyday money. Savings is for money you want to keep.",
+      "vi": "Chequing là cho tiền tiêu hằng ngày. Savings là cho tiền anh/chị muốn để dành."
+     },
+     "you": [
+      "b4"
+     ],
+     "hint": {
+      "vi": "Chọn tài khoản chequing"
+     }
+    },
+    {
+     "other": {
+      "en": "Okay. Do you have any questions?",
+      "vi": "Được. Anh/chị có câu hỏi gì không?"
+     },
+     "you": [
+      "b5"
+     ],
+     "hint": {
+      "vi": "Hỏi có phí hằng tháng không"
+     }
+    },
+    {
+     "other": {
+      "en": "It depends on the account. Here is the list of fees.",
+      "vi": "Tùy loại tài khoản. Đây là bảng phí."
+     },
+     "you": [
+      "b6"
+     ],
+     "hint": {
+      "vi": "Hỏi cách chuyển tiền qua email"
+     }
+    },
+    {
+     "other": {
+      "en": "With Interac e-Transfer, in the bank app.",
+      "vi": "Bằng Interac e-Transfer, trong ứng dụng ngân hàng."
+     },
+     "you": [
+      "b7"
+     ],
+     "hint": {
+      "vi": "Nhờ chỉ cách gửi e-Transfer"
+     }
+    },
+    {
+     "other": {
+      "en": "Sure. Let me show you on your phone.",
+      "vi": "Được. Để tôi chỉ trên điện thoại của anh/chị."
+     },
+     "you": [
+      "b21"
+     ],
+     "hint": {
+      "vi": "Cảm ơn đã giúp"
+     },
+     "mood": "happy"
+    }
+   ]
+  },
+  {
+   "id": "lost-card",
+   "icon": "📞",
+   "title": {
+    "en": "Lost card: a phone call",
+    "vi": "Mất thẻ: gọi điện"
+   },
+   "goal": {
+    "en": "Call the bank, say you lost your card, ask them to stop it, and ask for a new card.",
+    "vi": "Gọi ngân hàng, nói bạn mất thẻ, nhờ khóa thẻ và xin thẻ mới."
+   },
+   "character": "fatima",
+   "mood": "listening",
+   "taskOutcome": {
+    "en": "You called the bank, reported a lost card and asked for a new one.",
+    "vi": "Bạn đã gọi ngân hàng, báo mất thẻ và xin thẻ mới.",
+    "can": {
+     "en": "Report a lost bank card by phone",
+     "vi": "Gọi điện báo mất thẻ ngân hàng"
+    }
+   },
+   "turns": [
+    {
+     "other": {
+      "en": "Hello, thank you for calling. How can I help you?",
+      "vi": "Xin chào, cảm ơn anh/chị đã gọi. Tôi giúp gì được?"
+     },
+     "you": [
+      "b9"
+     ],
+     "hint": {
+      "vi": "Nói bạn gọi về thẻ debit"
+     },
+     "mood": "greeting"
+    },
+    {
+     "other": {
+      "en": "Okay. What is the problem with your card?",
+      "vi": "Được. Thẻ của anh/chị có vấn đề gì?"
+     },
+     "you": [
+      "b8"
+     ],
+     "hint": {
+      "vi": "Nói bạn mất thẻ, nhờ khóa thẻ"
+     }
+    },
+    {
+     "other": {
+      "en": "I'm sorry. Can I have your last name, please?",
+      "vi": "Tôi rất tiếc. Cho tôi xin họ của anh/chị?"
+     },
+     "you": [
+      "b10"
+     ],
+     "hint": {
+      "vi": "Nói họ và đánh vần"
+     }
+    },
+    {
+     "other": {
+      "en": "Thank you. When did you... last... the card?",
+      "vi": "(Đường dây bị rè) Lần cuối anh/chị... thẻ... khi nào?"
+     },
+     "you": [
+      "b11"
+     ],
+     "hint": {
+      "vi": "Đường dây không rõ. Nhờ nói lại"
+     }
+    },
+    {
+     "other": {
+      "en": "Sorry! When did you last use the card?",
+      "vi": "Xin lỗi! Lần cuối anh/chị dùng thẻ là khi nào?"
+     },
+     "you": [
+      "b13"
+     ],
+     "hint": {
+      "vi": "Hôm qua, ở siêu thị"
+     }
+    },
+    {
+     "other": {
+      "en": "Thank you. I stopped the card. Do you want a new card?",
+      "vi": "Cảm ơn. Tôi đã khóa thẻ. Anh/chị có muốn thẻ mới không?"
+     },
+     "you": [
+      "b14"
+     ],
+     "hint": {
+      "vi": "Vâng, xin gửi thẻ mới"
+     }
+    },
+    {
+     "other": {
+      "en": "Okay. Please stay on the line. I will check your address.",
+      "vi": "Được. Xin giữ máy. Tôi sẽ kiểm tra địa chỉ của anh/chị."
+     },
+     "you": [
+      "b15"
+     ],
+     "hint": {
+      "vi": "Nói bạn sẽ giữ máy"
+     }
+    },
+    {
+     "other": {
+      "en": "All done. Your new card will come by mail.",
+      "vi": "Xong rồi. Thẻ mới sẽ được gửi qua bưu điện."
+     },
+     "you": [
+      "b21"
+     ],
+     "hint": {
+      "vi": "Cảm ơn đã giúp"
+     },
+     "mood": "happy"
+    }
+   ]
+  }
+ ],
+ "sos": {
+  "title": {
+   "en": "At the bank",
+   "vi": "Ở ngân hàng"
+  },
+  "phrases": [
+   "b8",
+   "b12",
+   "b19",
+   "b20"
+  ]
+ }
+}
