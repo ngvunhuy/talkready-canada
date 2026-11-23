@@ -13,6 +13,7 @@ import { isStartHere, isReviewLater } from "../learning/placement.js";
 import { loadNumbers, withNumbersEntry } from "../learning/numbers-ui.js";
 import { numbersData } from "../learning/numbers.js";
 import { missionCardHTML, wireMissions } from "../learning/real-world.js";
+import { RP_LEVELS, MAX_LEVEL, rpLevel, setRpLevel, levelLocked, nextRoleplay } from "../engine/roleplay-level.js";
 
 export const lockedForMe = p => isLocked(p, cfg("roleplay_cap"));
 
@@ -21,6 +22,29 @@ export function lockReason(p) {
   const lv = LEVELS[packLevel(p)], cap = CAPS[cfg("roleplay_cap")];
   return { en: "Locked: this scenario is " + lv.en + ", above this profile's level limit (" + cap.en + ") set in admin mode.",
     vi: "Đã khoá: tình huống này ở cấp " + lv.vi + ", cao hơn giới hạn của hồ sơ này (" + cap.vi + ") do quản trị đặt." };
+}
+
+// Why a role-play level is locked for this profile: same wording as a locked scenario.
+export function levelLockReason(level) {
+  const lv = RP_LEVELS[level], cap = CAPS[cfg("roleplay_cap")];
+  return { en: "Locked: this level is " + lv.en + ", above this profile's level limit (" + cap.en + ") set in admin mode.",
+    vi: "Đã khoá: mức này là " + lv.vi + ", cao hơn giới hạn của hồ sơ này (" + cap.vi + ") do quản trị đặt." };
+}
+
+// Full mode only: the pack's role-play level, named in words. Simple mode never shows it.
+function levelCard(p) {
+  const cur = rpLevel(p.id), opts = [];
+  for (let l = 1; l <= MAX_LEVEL; l++) {
+    const lk = levelLocked(l);
+    opts.push('<button class="seg-opt' + (l === cur ? " on" : "") + (lk ? " locked" : "") + '" role="radio" aria-checked="' + (l === cur) + '" data-level="' + l + '"' +
+      (lk ? " disabled" : "") + ">" + (lk ? '<span aria-label="Locked / Đã khoá">🔒</span> ' : "") + bi(RP_LEVELS[l].en, RP_LEVELS[l].vi) + "</button>");
+  }
+  const locked = [];
+  for (let l = 1; l <= MAX_LEVEL; l++) if (levelLocked(l)) locked.push(l);
+  return '<div class="card rp-level" id="pk-level"><div class="label">🎚️ ' + bi("Role-play level", "Mức đóng vai") + "</div>" +
+    '<div class="seg" role="radiogroup">' + opts.join("") + "</div>" +
+    '<p class="tiny muted" id="pk-level-about">' + bi(RP_LEVELS[cur].about) + "</p>" +
+    locked.map(l => '<p class="tiny lock-why" data-locked-level="' + l + '">🔒 ' + bi(levelLockReason(l)) + "</p>").join("") + "</div>";
 }
 
 export async function renderPacks(root, go) {
@@ -81,6 +105,7 @@ export async function renderPack(root, go, id) {
     (lk ? lockCard(p)
       : button({ en: pp.lessons ? "Start lesson again" : "Start lesson", vi: "Bắt đầu học (≈10 phút)", icon: "▶", kind: "primary", id: "pk-start" })) +
     '<h3 class="section-h">' + bi("Role-plays", "Đóng vai") + "</h3>" +
+    (lk ? "" : levelCard(p)) +
     rpList(p, pp, lk) +
     ((p.missions || []).length ? '<div class="pack-missions" id="pk-missions">' + p.missions.map(m => missionCardHTML(p, m)).join("") + "</div>" : "") +
     '<h3 class="section-h">' + bi("Tools", "Công cụ") + "</h3>" +
@@ -113,6 +138,12 @@ function wirePack(root, go, p) {
   root.querySelector("#pk-sos").onclick = () => go("#/sos/" + p.id);
   root.querySelector("#pk-repair").onclick = () => go("#/repair/" + p.id);
   root.querySelectorAll("[data-rp]").forEach(b => b.onclick = () => go("#/roleplay/" + p.id + "/" + b.dataset.rp));
+  root.querySelectorAll("#pk-level [data-level]").forEach(b => b.onclick = () => {
+    if (!setRpLevel(p.id, Number(b.dataset.level))) return;
+    const card = root.querySelector("#pk-level");
+    card.outerHTML = levelCard(p);
+    wirePack(root, go, p);
+  });
   wireMissions(root, p);
 }
 
@@ -120,7 +151,7 @@ function wirePack(root, go, p) {
 // repair card, role-play list, missions and Canada tips sit in collapsed sections at the bottom. Reads progress only.
 function renderSimplePack(root, go, p, lk) {
   const pp = state.packs[p.id] || { lessons: 0, roleplays: [] };
-  const next = p.roleplays.find(r => !pp.roleplays.includes(r.id)) || p.roleplays[pp.lessons % p.roleplays.length];
+  const next = nextRoleplay(p, pp, rpLevel(p.id));
   const big = (en, vi, icon, kind, id, attrs = "") => button({ en, vi, icon, kind: kind + " big", id, attrs, viFirst: true });
   root.innerHTML = '<div class="screen simple-pack">' + packHeroHTML(p) +
     (lk ? lockCard(p) : big("Start lesson", "Bắt đầu học", "▶", "primary", "pk-start") +
