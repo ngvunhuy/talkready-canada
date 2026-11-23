@@ -300,19 +300,67 @@
   },
   {
    "phrase": "3",
-   "kind": "meaning"
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Hoặc tôi có thể đổi cho bạn đồ uống khác."
+    },
+    {
+     "vi": "Bạn có hóa đơn không?"
+    },
+    {
+     "vi": "Để tôi xem lại quy định."
+    }
+   ],
+   "answer": 0
   },
   {
    "phrase": "5",
-   "kind": "meaning"
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Tôi không được phép hoàn tiền."
+    },
+    {
+     "vi": "Bạn có hóa đơn không?"
+    },
+    {
+     "vi": "Cảm ơn bạn đã kiên nhẫn."
+    }
+   ],
+   "answer": 0
   },
   {
    "phrase": "6",
-   "kind": "meaning"
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Chỉ quản lý mới được hoàn tiền."
+    },
+    {
+     "vi": "Bạn có hóa đơn không?"
+    },
+    {
+     "vi": "Cảm ơn bạn đã kiên nhẫn."
+    }
+   ],
+   "answer": 0
   },
   {
    "phrase": "7",
-   "kind": "meaning"
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Để tôi gọi quản lý giúp bạn."
+    },
+    {
+     "vi": "Bạn có hóa đơn không?"
+    },
+    {
+     "vi": "Để tôi xem lại quy định."
+    }
+   ],
+   "answer": 0
   }
  ],
  "roleplays": [

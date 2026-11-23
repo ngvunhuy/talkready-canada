@@ -12,7 +12,7 @@ The lesson engine reads only these fields; it has no pack-specific code.
   "icon": "🛒",
   "title": { "en": "Supermarket", "vi": "Siêu thị" },
   "canDo": { "en": "I can …", "vi": "Tôi có thể …" },
-  "finishWell": { "roleplay": { "en": "…", "vi": "…" } },   // optional; replaces a "What went well" line on the finish screen (keys: roleplay, say, dialogue, shadow, phrases)
+  "finishWell": { "roleplay": { "en": "…", "vi": "…" } },   // optional; replaces a "What went well" line on the finish screen (keys: roleplay, say, dialogue, shadow, phrases); "roleplay" is used only in a pack with ONE role-play (a pack with several gets each scene's own taskOutcome line)
   "hero": { "character": "priya", "scene": "store", "hookEn": "…", "hookVi": "…", "phrase": "s1" },   // optional header on the situation page: a characters.json id, scene (cafe, clinic, phone, school, store, bus, home), one-line story hook (hookVi required). phrase = "phrase of the day" replayed on the finish screen (default: first chunk). No hero = plain header
   "roles": {                           // who the learner is, who they talk to
     "you":   { "en": "Shopper", "vi": "Người mua" },
@@ -104,6 +104,10 @@ strictly by `kind`, so the step can only be passed by listening:
 An item with a missing or unknown `kind`, or a discrimination item that breaks its rule, is shown as a meaning item.
 A pack without `listenPick` uses its `chunks` as meaning items. The validator fails a meaning item with English
 options and a discrimination item whose options are not two different lines of the same pack's dialogue.
+When the pack holds another line a Vietnamese speaker could read as the same meaning (e.g. "Sounds good!" next to
+"Vâng, vậy thì tốt quá!"), give the item authored `options` (answer = the phrase's own `vi`, distractors clearly
+different). Drills re-ask such an item with exactly these options. The validator also fails authored options that
+repeat a `vi` or whose answer is not the phrase's `vi`.
 Classification is metadata only: never rewrite a published phrase to make an item fit.
 
 ## Role-play outcome (P0-5)

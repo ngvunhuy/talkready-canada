@@ -299,15 +299,51 @@
  "listenPick": [
   {
    "phrase": "1",
-   "kind": "meaning"
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Cỡ nào ạ?"
+    },
+    {
+     "vi": "Xin lỗi, chúng tôi hết sữa hạnh nhân rồi."
+    },
+    {
+     "vi": "Sữa yến mạch tính thêm 50 xu."
+    }
+   ],
+   "answer": 0
   },
   {
    "phrase": "2",
-   "kind": "meaning"
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Nhỏ, vừa hay lớn ạ?"
+    },
+    {
+     "vi": "Loại sữa nào ạ?"
+    },
+    {
+     "vi": "Tuyệt! Sẽ xong ngay ạ."
+    }
+   ],
+   "answer": 0
   },
   {
    "phrase": "3",
-   "kind": "meaning"
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Loại sữa nào ạ?"
+    },
+    {
+     "vi": "Cỡ nào ạ?"
+    },
+    {
+     "vi": "Bạn chỉ vào giúp tôi được không?"
+    }
+   ],
+   "answer": 0
   },
   {
    "phrase": "5",

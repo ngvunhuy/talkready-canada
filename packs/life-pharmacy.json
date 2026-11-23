@@ -393,7 +393,19 @@
  "listenPick": [
   {
    "phrase": "p1",
-   "kind": "meaning"
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Chào anh/chị, tôi đến lấy thuốc theo toa."
+    },
+    {
+     "vi": "Họ của tôi là Nguyen."
+    },
+    {
+     "vi": "Loại nào dành cho trẻ sáu tuổi?"
+    }
+   ],
+   "answer": 0
   },
   {
    "phrase": "p2",
@@ -409,7 +421,19 @@
   },
   {
    "phrase": "p13",
-   "kind": "meaning"
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Tôi không hiểu nhãn thuốc này."
+    },
+    {
+     "vi": "Họ của tôi là Nguyen."
+    },
+    {
+     "vi": "Loại nào dành cho trẻ sáu tuổi?"
+    }
+   ],
+   "answer": 0
   }
  ],
  "roleplays": [

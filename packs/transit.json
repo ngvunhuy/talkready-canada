@@ -394,15 +394,51 @@
   },
   {
    "phrase": "t3",
-   "kind": "meaning"
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Tôi xuống ở đâu để đến bệnh viện?"
+    },
+    {
+     "vi": "Vé bao nhiêu tiền?"
+    },
+    {
+     "vi": "Tôi cần nạp tiền vào thẻ."
+    }
+   ],
+   "answer": 0
   },
   {
    "phrase": "t4",
-   "kind": "meaning"
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Khi đến nơi bạn báo tôi được không?"
+    },
+    {
+     "vi": "Vé bao nhiêu tiền?"
+    },
+    {
+     "vi": "Tôi cần nạp tiền vào thẻ."
+    }
+   ],
+   "answer": 0
   },
   {
    "phrase": "t6",
-   "kind": "meaning"
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Xin lỗi, tôi xuống trạm này."
+    },
+    {
+     "vi": "Vé bao nhiêu tiền?"
+    },
+    {
+     "vi": "Tôi cần nạp tiền vào thẻ."
+    }
+   ],
+   "answer": 0
   }
  ],
  "roleplays": [

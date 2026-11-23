@@ -470,7 +470,19 @@
  "listenPick": [
   {
    "phrase": "k3",
-   "kind": "meaning"
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Anh/chị chỉ cho tôi được không?"
+    },
+    {
+     "vi": "Ca đó từ chín giờ sáng đến năm giờ chiều."
+    },
+    {
+     "vi": "Hộp sơ cứu ở đâu?"
+    }
+   ],
+   "answer": 0
   },
   {
    "phrase": "k5",
@@ -482,11 +494,35 @@
   },
   {
    "phrase": "k9",
-   "kind": "meaning"
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Mình đổi ca cho nhau được không?"
+    },
+    {
+     "vi": "Tôi để đồ của mình ở đâu?"
+    },
+    {
+     "vi": "Hộp sơ cứu ở đâu?"
+    }
+   ],
+   "answer": 0
   },
   {
    "phrase": "k24",
-   "kind": "meaning"
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Tôi không hiểu. Làm ơn chỉ cho tôi."
+    },
+    {
+     "vi": "Ca đó từ chín giờ sáng đến năm giờ chiều."
+    },
+    {
+     "vi": "Hộp sơ cứu ở đâu?"
+    }
+   ],
+   "answer": 0
   }
  ],
  "roleplays": [

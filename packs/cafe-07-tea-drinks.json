@@ -314,7 +314,19 @@
   },
   {
    "phrase": "3",
-   "kind": "meaning"
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Bạn muốn uống nóng hay đá ạ?"
+    },
+    {
+     "vi": "Bạn có muốn cho sữa vào trà không ạ?"
+    },
+    {
+     "vi": "Đây là thực đơn đồ uống lạnh."
+    }
+   ],
+   "answer": 0
   },
   {
    "phrase": "4",

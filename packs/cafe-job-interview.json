@@ -781,7 +781,19 @@
   },
   {
    "phrase": "9",
-   "kind": "meaning"
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Tôi có thể làm buổi sáng và cuối tuần."
+    },
+    {
+     "vi": "Tôi biết pha cà phê kiểu Việt Nam."
+    },
+    {
+     "vi": "Tôi có cần mặc đồng phục không ạ?"
+    }
+   ],
+   "answer": 0
   },
   {
    "phrase": "28",
@@ -793,7 +805,19 @@
   },
   {
    "phrase": "35",
-   "kind": "meaning"
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Cảm ơn anh/chị đã dành thời gian."
+    },
+    {
+     "vi": "Tôi có giấy phép lao động mở."
+    },
+    {
+     "vi": "Tôi có cần mặc đồng phục không ạ?"
+    }
+   ],
+   "answer": 0
   }
  ],
  "roleplays": [

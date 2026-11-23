@@ -451,7 +451,19 @@
  "listenPick": [
   {
    "phrase": "3",
-   "kind": "meaning"
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Mười phút nữa chúng tôi đóng cửa."
+    },
+    {
+     "vi": "Tôi sẽ lau sàn và đổ rác."
+    },
+    {
+     "vi": "Quán sắp hết sữa yến mạch."
+    }
+   ],
+   "answer": 0
   },
   {
    "phrase": "2",

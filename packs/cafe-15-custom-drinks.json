@@ -318,11 +318,35 @@
  "listenPick": [
   {
    "phrase": "1",
-   "kind": "meaning"
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Bạn có muốn thêm một shot espresso không?"
+    },
+    {
+     "vi": "Bạn có muốn loại không caffeine không?"
+    },
+    {
+     "vi": "Để tôi đọc lại đơn nhé."
+    }
+   ],
+   "answer": 0
   },
   {
    "phrase": "3",
-   "kind": "meaning"
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Bạn có muốn ngọt một nửa không?"
+    },
+    {
+     "vi": "Bạn có muốn loại không caffeine không?"
+    },
+    {
+     "vi": "Xin bạn nói từng thay đổi một nhé."
+    }
+   ],
+   "answer": 0
   },
   {
    "phrase": "5",

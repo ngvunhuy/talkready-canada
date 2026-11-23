@@ -439,7 +439,19 @@
  "listenPick": [
   {
    "phrase": "2",
-   "kind": "meaning"
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Để tôi đọc lại đơn nhé."
+    },
+    {
+     "vi": "Hàng chờ bắt đầu ở đây ạ."
+    },
+    {
+     "vi": "Quán có siro caramel hoặc vani."
+    }
+   ],
+   "answer": 0
   },
   {
    "phrase": "7",
@@ -455,7 +467,19 @@
   },
   {
    "phrase": "18",
-   "kind": "meaning"
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Đồ uống của bạn sắp xong rồi ạ."
+    },
+    {
+     "vi": "Hàng chờ bắt đầu ở đây ạ."
+    },
+    {
+     "vi": "Quán có siro caramel hoặc vani."
+    }
+   ],
+   "answer": 0
   }
  ],
  "roleplays": [

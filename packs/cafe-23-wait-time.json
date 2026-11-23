@@ -327,7 +327,19 @@
  "listenPick": [
   {
    "phrase": "1",
-   "kind": "meaning"
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Xin lỗi vì để bạn phải chờ."
+    },
+    {
+     "vi": "Cho tôi xem hóa đơn được không?"
+    },
+    {
+     "vi": "Hàng chờ bắt đầu ở đây ạ."
+    }
+   ],
+   "answer": 0
   },
   {
    "phrase": "2",

@@ -1377,7 +1377,7 @@ async function main() {
         await until(() => optsOf().length);
         const box = view.querySelector("#lesson-body .options"), en = allEn(pk);
         const shown = optsOf().map(o => o.textContent.trim());
-        if (box.dataset.kind !== "meaning" || view.querySelector("#lesson-body .options .lp-en") || shown.length < 2 || shown.some(t => en.has(t) || [...en].some(e => e.length > 3 && t.includes(e))))
+        if (box.dataset.kind !== "meaning" || view.querySelector("#lesson-body .options .lp-en") || shown.length < 2 || shown.some(t => en.has(t) || [...en].some(e => e.includes(" ") && t.includes(e))))
           leaks.push(pk.id + " " + JSON.stringify(shown));
         run.destroy();
       }
@@ -1450,6 +1450,89 @@ async function main() {
         fbSelf.reached === false && fbZero.reached === false && ![fbSelf, fbZero].some(f => f.well.some(w => /reached the goal/.test(w.en))) && fbSelf.missed.length > 0);
       storage.deleteProfile(pid);
     } finally {
+      proto.play = realPlay; if (synth) synth.speak = realSpeak;
+      view.remove();
+    }
+  }
+
+  // ---- PR #16 review: near-synonym distractors, drill preview, scene-correct recap, drill keeps the item kind ----
+  {
+    const { runLesson } = await import("../js/engine/lesson-engine.js");
+    const lp = await import("../js/engine/steps/listen-pick.js");
+    const { renderDrill, lpItemOf } = await import("../js/learning/drill.js");
+    const { rpWellLine } = await import("../js/engine/roleplay-feedback.js");
+    const config = await import("../js/admin-config.js");
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+    const until = async (fn, ms = 8000) => { const t0 = performance.now(); while (!fn() && performance.now() - t0 < ms) await wait(30); return fn(); };
+    const proto = HTMLMediaElement.prototype, realPlay = proto.play, synth = window.speechSynthesis, realSpeak = synth && synth.speak;
+    proto.play = function () { return Promise.resolve(); };
+    if (synth) synth.speak = () => {};
+    const view = document.createElement("div"); document.body.appendChild(view);
+    const pid = storage.createProfile({ name: "R16", avatar: null }); storage.activate(pid);
+    try {
+      const all = await Promise.all(idx.packs.map(id => loadPack(id)));
+      const authored = all.reduce((n, pk) => n + (pk.listenPick || []).filter(it => it.options).length, 0);
+      const total = all.reduce((n, pk) => n + (pk.listenPick || []).length, 0);
+
+      // 1. "Sounds good!" (life-social s16): agreement lines never show as wrong options, in the lesson or in a drill.
+      const soc = all.find(p => p.id === "life-social"), sg = soc.phraseMap.s16;
+      const syn = ["s23", "s26", "s19", "s4", "s3"].map(id => soc.phraseMap[id].vi);
+      const item = lp.listenItems(soc).find(x => x.target === sg);
+      const lessonVi = new Set(), drillVi = new Set();
+      for (let seed = 1; seed <= 40; seed++) {
+        lp.listenOptions(soc, item, seeded(seed)).forEach(o => lessonVi.add(o.vi));
+        const q = buildQuestion({ key: "life-social/s16#x", packId: soc.id, phraseId: "s16", kind: "listenPick", type: "vocabulary", meta: { lpKind: "meaning" } }, soc, seeded(seed));
+        listenOptions(q, seeded(seed)).forEach(o => drillVi.add(o.vi));
+      }
+      check("listen-pick: “Sounds good!” never offers a near-synonym (“Vâng, vậy thì tốt quá!”) as a wrong option, in lessons or drills (" + authored + "/" + total + " items have authored options) " + JSON.stringify([...lessonVi]),
+        authored > 0 && !!item.options && lessonVi.has(sg.vi) && drillVi.has(sg.vi) && lessonVi.size === 3 && drillVi.size === 3 &&
+        !syn.some(v => lessonVi.has(v) || drillVi.has(v)));
+
+      // 2. Drill intro preview: no listen-pick answer (English or Vietnamese), with and without audio-only.
+      const cc = all.find(p => p.id === "cafe-counter");
+      const lpPicks = [[soc, "s16"], [soc, "s2"], [cc, "4"], [cc, "6"]];
+      lpPicks.forEach(([pk, ph]) => mistakes.noteEvent({ kind: "listenPick", packId: pk.id, phraseId: ph, expected: pk.phraseMap[ph].en, got: "x", meaning: pk.phraseMap[ph].vi, replayed: true, meta: { lpKind: "meaning" } }));
+      const answers = lpPicks.flatMap(([pk, ph]) => [pk.phraseMap[ph].en, pk.phraseMap[ph].vi]);
+      const previews = {};
+      for (const ao of [true, false]) {
+        config.setProfile(pid, "audio_only", ao ? true : undefined);
+        await renderDrill(view, () => {}, "listening");
+        await until(() => view.querySelector(".drill-list"));
+        previews[ao ? "audioOnly" : "normal"] = view.querySelector(".drill-list").textContent;
+      }
+      config.setProfile(pid, "audio_only", undefined);
+      const leaked = Object.entries(previews).flatMap(([k, t]) => answers.filter(a => t.includes(a)).map(a => k + ": " + a));
+      check("drill: the intro preview names no listen-pick answer (audio-only and normal) " + JSON.stringify(previews),
+        !leaked.length && Object.values(previews).every(t => t.includes(soc.title.vi) && t.includes(cc.title.vi)), leaked.join("\n"));
+
+      // 3. Completion recap: a reached Saturday swap credits the swap with Lily, never the pack's call-in-sick line.
+      const wp = all.find(p => p.id === "life-workplace"), swap = wp.roleplays.find(r => r.id === "swap-saturday");
+      const d = reached => ({ rp: swap.id, rpReached: String(reached), rpName: "Lily", rpRoleEn: "Coworker", rpRoleVi: "Đồng nghiệp" });
+      const won = rpWellLine(wp, d(true)), went = rpWellLine(wp, d(false));
+      const single = all.find(p => p.finishWell && p.finishWell.roleplay && p.roleplays.length === 1);
+      const singleLine = single && rpWellLine(single, { rp: single.roleplays[0].id, rpReached: "true", rpName: "X", rpRoleEn: "Y", rpRoleVi: "Y" });
+      check("finish recap: a reached shift swap says she swapped the Saturday shift with Lily (Coworker), not that she called in sick " + JSON.stringify([won, went]),
+        won.en.includes(swap.taskOutcome.en.replace(/\.$/, "")) && won.vi.includes(swap.taskOutcome.vi.replace(/\.$/, "")) && /Lily \(Coworker\)/.test(won.en) && /Lily \(Đồng nghiệp\)/.test(won.vi) &&
+        !/sick|ốm/i.test(won.en + won.vi + went.en + went.vi) && /whole scene with Lily/.test(went.en) && (!single || singleLine === single.finishWell.roleplay));
+
+      // 4. A phrase used by both kinds: the drill re-asks the kind that was missed, and the lesson records that kind.
+      const heard = cc.dialogue.lines.filter(l => l.id && cc.phraseMap[l.id] && l.en === cc.phraseMap[l.id].en).map(l => l.id);
+      const [A, B] = heard;
+      const both = Object.assign({}, cc, { listenPick: [{ phrase: A, kind: "meaning" }, { phrase: A, kind: "discrimination", options: [A, B] }] });
+      const ask = lpKind => { const q = buildQuestion({ key: "cafe-counter/" + A + "#x", packId: cc.id, phraseId: A, kind: "listenPick", type: "listening", meta: lpKind ? { lpKind } : undefined }, both, seeded(3)); return { kind: lpItemOf(q).kind, opts: listenOptions(q, seeded(3)) }; };
+      const dq = ask("discrimination"), mq = ask("meaning"), legacy = ask(null);
+      const dlg = new Set(cc.dialogue.lines.map(l => l.en));
+      const run = runLesson(view, Object.assign({}, both, { listenPick: [both.listenPick[1]] }), { steps: ["listenPick"], onExit() {} });
+      await until(() => view.querySelectorAll("#lesson-body .options .option").length);
+      const wrongBtn = [...view.querySelectorAll("#lesson-body .options .option")].find(b => b.textContent.trim() !== cc.phraseMap[A].en);
+      wrongBtn.click();
+      const logged = Object.values(mistakes.learn().items).find(x => x.packId === cc.id && String(x.phraseId) === String(A) && x.kind === "listenPick");
+      run.destroy();
+      check("drill: a phrase in both kinds is re-asked in the kind that was missed (discrimination → its two dialogue lines; meaning or unknown → Vietnamese) " + JSON.stringify({ d: dq.opts.map(o => o.en), m: mq.opts.length, logged: logged && logged.meta }),
+        heard.length > 1 && dq.kind === "discrimination" && dq.opts.length === 2 && dq.opts.every(o => dlg.has(o.en)) && dq.opts.some(o => o.en === cc.phraseMap[B].en) &&
+        mq.kind === "meaning" && legacy.kind === "meaning" && mq.opts.length === 3 && !!logged && logged.meta && logged.meta.lpKind === "discrimination");
+    } finally {
+      storage.deleteProfile(pid);
       proto.play = realPlay; if (synth) synth.speak = realSpeak;
       view.remove();
     }
