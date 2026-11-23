@@ -122,7 +122,7 @@ export default {
       widget = mountSpeakCheck(body.querySelector("#rp-box"), {
         phrases: tr.youPhrases,
         accept: acceptFor(tr),
-        listen: hintFirst ? () => res.attempts > 0 : true,
+        listen: tapModel ? () => res.hint : true,
         onStart: () => showMiss(""),
         onAttempt: r => {
           res.attempts++;
