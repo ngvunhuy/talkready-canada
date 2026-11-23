@@ -1,0 +1,574 @@
+{
+ "schemaVersion": 1,
+ "id": "cafe-32-equipment-problem",
+ "version": 1,
+ "status": "complete",
+ "level": "a2",
+ "icon": "🛠️",
+ "title": {
+  "en": "Café 32 · Equipment problem: the espresso machine stops",
+  "vi": "Cà phê 32 · Sự cố thiết bị: máy espresso ngừng chạy"
+ },
+ "canDo": {
+  "en": "I can say the espresso machine stopped, tell Jake early, and offer customers a simple workaround.",
+  "vi": "Tôi có thể báo máy espresso ngừng chạy, báo anh Jake sớm, và mời khách một lựa chọn thay thế đơn giản."
+ },
+ "taskOutcome": {
+  "en": "You reported the broken machine early and gave customers another choice.",
+  "vi": "Bạn đã báo sớm máy bị hỏng và mời khách lựa chọn khác.",
+  "can": {
+   "en": "Report a broken machine and offer a workaround",
+   "vi": "Báo máy hỏng và đưa ra cách xử lý tạm"
+  }
+ },
+ "hero": {
+  "character": "baohoa",
+  "scene": "cafe",
+  "hookEn": "The espresso machine just stopped! Tell Bao Hoa and Jake right away.",
+  "hookVi": "Máy espresso vừa ngừng chạy! Báo ngay cho chị Bao Hoa và anh Jake.",
+  "phrase": "1"
+ },
+ "roles": {
+  "you": {
+   "en": "Barista",
+   "vi": "Nhân viên pha chế"
+  },
+  "other": {
+   "en": "Coworker / customer",
+   "vi": "Đồng nghiệp / khách"
+  }
+ },
+ "phrases": [
+  {
+   "id": "1",
+   "n": 1,
+   "en": "The espresso machine stopped working.",
+   "vi": "Máy espresso ngừng chạy rồi.",
+   "keywords": [
+    "espresso",
+    "machine",
+    [
+     "stopped",
+     "stop"
+    ]
+   ]
+  },
+  {
+   "id": "2",
+   "n": 2,
+   "en": "There's a red light on the screen.",
+   "vi": "Có đèn đỏ trên màn hình.",
+   "keywords": [
+    "red",
+    "light"
+   ]
+  },
+  {
+   "id": "3",
+   "n": 3,
+   "en": "Don't touch it. It's very hot.",
+   "vi": "Đừng chạm vào. Nó rất nóng.",
+   "keywords": [
+    "touch",
+    "hot"
+   ]
+  },
+  {
+   "id": "4",
+   "n": 4,
+   "en": "I'll call Jake right now.",
+   "vi": "Tôi sẽ gọi anh Jake ngay bây giờ.",
+   "keywords": [
+    "call",
+    [
+     "jake",
+     "jack"
+    ]
+   ]
+  },
+  {
+   "id": "5",
+   "n": 5,
+   "en": "Jake, the espresso machine stopped. Can you come, please?",
+   "vi": "Anh Jake, máy espresso ngừng chạy rồi. Anh đến được không ạ?",
+   "keywords": [
+    [
+     "jake",
+     "jack"
+    ],
+    "machine",
+    "come"
+   ]
+  },
+  {
+   "id": "6",
+   "n": 6,
+   "en": "I turned it off. I'll put a sign on it now.",
+   "vi": "Em đã tắt máy. Em sẽ dán biển lên máy ngay.",
+   "keywords": [
+    [
+     "turned",
+     "turn"
+    ],
+    "sign"
+   ]
+  },
+  {
+   "id": "7",
+   "n": 7,
+   "en": "Okay, I see it. I'll tell Jake now, and I'll update you in five minutes.",
+   "vi": "Được, em thấy rồi. Em sẽ báo anh Jake ngay, và năm phút nữa em báo lại.",
+   "keywords": [
+    [
+     "jake",
+     "jack"
+    ],
+    [
+     "five",
+     "5"
+    ],
+    "minutes"
+   ]
+  },
+  {
+   "id": "8",
+   "n": 8,
+   "en": "Sorry, the espresso machine is not working right now.",
+   "vi": "Xin lỗi, máy espresso hiện đang không hoạt động.",
+   "keywords": [
+    "machine",
+    [
+     "working",
+     "work"
+    ]
+   ]
+  },
+  {
+   "id": "9",
+   "n": 9,
+   "en": "We can make drip coffee or tea.",
+   "vi": "Quán có thể pha cà phê pha lọc hoặc trà.",
+   "keywords": [
+    "drip",
+    "tea"
+   ]
+  },
+  {
+   "id": "10",
+   "n": 10,
+   "en": "Would you like a drip coffee instead?",
+   "vi": "Bạn có muốn dùng cà phê pha lọc thay thế không?",
+   "keywords": [
+    "drip",
+    "instead"
+   ]
+  },
+  {
+   "id": "11",
+   "n": 11,
+   "en": "Jake is checking it now.",
+   "vi": "Anh Jake đang kiểm tra máy.",
+   "keywords": [
+    [
+     "jake",
+     "jack"
+    ],
+    [
+     "checking",
+     "check"
+    ]
+   ]
+  },
+  {
+   "id": "12",
+   "n": 12,
+   "en": "Sorry, I don't know how to fix it.",
+   "vi": "Xin lỗi, tôi không biết sửa.",
+   "keywords": [
+    "know",
+    "fix"
+   ]
+  },
+  {
+   "id": "13",
+   "n": 13,
+   "en": "Let me get my manager.",
+   "vi": "Để tôi gọi quản lý.",
+   "keywords": [
+    "manager"
+   ]
+  },
+  {
+   "id": "14",
+   "n": 14,
+   "en": "One moment, please.",
+   "vi": "Xin chờ một chút.",
+   "keywords": [
+    "moment"
+   ]
+  },
+  {
+   "id": "15",
+   "n": 15,
+   "en": "Just to confirm, you would like me to turn it off and put a sign on it?",
+   "vi": "Xác nhận lại nhé, chị muốn em tắt máy và dán biển lên máy ạ?",
+   "keywords": [
+    [
+     "confirm",
+     "confirming"
+    ],
+    [
+     "off"
+    ],
+    [
+     "sign"
+    ]
+   ]
+  },
+  {
+   "id": "16",
+   "n": 16,
+   "en": "Sorry, let me check — do you mean a green tea, not a drip coffee?",
+   "vi": "Xin lỗi, để tôi kiểm tra lại — ý bạn là trà xanh, không phải cà phê pha lọc à?",
+   "keywords": [
+    [
+     "mean",
+     "check"
+    ],
+    [
+     "green"
+    ],
+    [
+     "drip"
+    ]
+   ]
+  },
+  {
+   "id": "17",
+   "n": 17,
+   "en": "Thank you for your patience.",
+   "vi": "Cảm ơn bạn đã kiên nhẫn.",
+   "keywords": [
+    "thank",
+    "patience"
+   ]
+  },
+  {
+   "id": "18",
+   "n": 18,
+   "en": "It will be ready in two minutes.",
+   "vi": "Hai phút nữa là xong.",
+   "keywords": [
+    "ready",
+    [
+     "two",
+     "2"
+    ],
+    "minutes"
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "en": "Problem lines have three parts: say what you see, what you will do, and when. “Okay, I see it. I'll tell Jake now, and I'll update you in five minutes.”",
+   "vi": "Câu báo sự cố có ba phần: nói điều bạn thấy, việc bạn sẽ làm, và khi nào. “Okay, I see it. I'll tell Jake now, and I'll update you in five minutes.”"
+  },
+  {
+   "en": "Call Jake early. With machines, hot water and steam, calling the manager is a safety rule — never a failure.",
+   "vi": "Gọi anh Jake sớm. Với máy móc, nước nóng và hơi nước, gọi quản lý là quy tắc an toàn — không bao giờ là thất bại."
+  },
+  {
+   "en": "Don't try to fix the machine yourself. Turn it off if it's safe, put a sign on it, and offer drip coffee or tea.",
+   "vi": "Đừng tự sửa máy. Tắt máy nếu an toàn, dán biển lên máy, và mời khách cà phê pha lọc hoặc trà."
+  }
+ ],
+ "dialogue": {
+  "title": {
+   "en": "The machine stops, with Bao Hoa",
+   "vi": "Máy ngừng chạy, cùng chị Bao Hoa"
+  },
+  "lines": [
+   {
+    "speaker": "other",
+    "en": "Bao Hoa here. Uh-oh, what's that noise?",
+    "vi": "(Chị Bao Hoa nói) Chị Bao Hoa đây. Ôi, tiếng gì vậy?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "1"
+   },
+   {
+    "speaker": "you",
+    "phrase": "2"
+   },
+   {
+    "speaker": "other",
+    "en": "Okay. Don't try to fix it. Is it safe?",
+    "vi": "Được. Đừng cố sửa nhé. Có an toàn không?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "3"
+   },
+   {
+    "speaker": "other",
+    "en": "Right. What's the plan?",
+    "vi": "Đúng. Kế hoạch là gì?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "7"
+   },
+   {
+    "speaker": "other",
+    "en": "Perfect. What you see, what you'll do, and when.",
+    "vi": "Hoàn hảo. Điều em thấy, việc em sẽ làm, và khi nào."
+   },
+   {
+    "speaker": "you",
+    "phrase": "4"
+   },
+   {
+    "speaker": "other",
+    "en": "Hi, Jake speaking.",
+    "vi": "(Anh Jake, quản lý, nghe máy) Chào, Jake nghe."
+   },
+   {
+    "speaker": "you",
+    "phrase": "5"
+   },
+   {
+    "speaker": "other",
+    "en": "Thanks for calling me early. I'm coming now.",
+    "vi": "(Anh Jake nói) Cảm ơn em đã gọi sớm. Anh đến ngay."
+   },
+   {
+    "speaker": "other",
+    "en": "A customer is here. What can we offer?",
+    "vi": "(Chị Bao Hoa nói) Có khách kìa. Mình mời khách món gì được?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "8"
+   },
+   {
+    "speaker": "you",
+    "phrase": "9"
+   }
+  ],
+  "character": "baohoa"
+ },
+ "chunks": [
+  "1",
+  "4",
+  "7",
+  "8",
+  "9"
+ ],
+ "roleplays": [
+  {
+   "id": "report",
+   "icon": "🚨",
+   "character": "baohoa",
+   "mood": "listening",
+   "title": {
+    "en": "Tell Bao Hoa and Jake",
+    "vi": "Báo chị Bao Hoa và anh Jake"
+   },
+   "goal": {
+    "en": "Say what happened, check Bao Hoa's two requests, and call Jake early.",
+    "vi": "Nói chuyện gì xảy ra, kiểm tra hai yêu cầu của chị Bao Hoa, và gọi anh Jake sớm."
+   },
+   "turns": [
+    {
+     "other": {
+      "en": "Hey, the drinks are slow. What's going on?",
+      "vi": "Này, đồ uống ra chậm quá. Có chuyện gì vậy?"
+     },
+     "you": [
+      "1",
+      "2"
+     ],
+     "hint": {
+      "vi": "Máy espresso ngừng chạy; có đèn đỏ trên màn hình"
+     },
+     "mood": "rush"
+    },
+    {
+     "other": {
+      "en": "Oh no. Can you turn it off, and put a sign on it?",
+      "vi": "Ôi không. Em tắt máy, rồi dán biển lên máy nhé?"
+     },
+     "you": [
+      "15"
+     ],
+     "hint": {
+      "vi": "Hai việc trong một câu: nói lại để kiểm tra"
+     },
+     "offScript": {
+      "kind": "twoInOne",
+      "confirm": [
+       "off",
+       "sign"
+      ]
+     },
+     "reply": {
+      "en": "Yes, turn it off and put a sign on it. Thanks!",
+      "vi": "Đúng, tắt máy và dán biển. Cảm ơn em!"
+     }
+    },
+    {
+     "other": {
+      "en": "Good. Should we call someone?",
+      "vi": "Tốt. Mình có nên gọi ai không?"
+     },
+     "you": [
+      "4"
+     ],
+     "hint": {
+      "vi": "Gọi anh Jake ngay bây giờ"
+     }
+    },
+    {
+     "other": {
+      "en": "Hi, it's Jake. What's up?",
+      "vi": "(Anh Jake, quản lý, nghe máy) Chào, Jake đây. Có chuyện gì vậy?"
+     },
+     "you": [
+      "5"
+     ],
+     "hint": {
+      "vi": "Báo anh Jake: máy ngừng chạy; nhờ anh đến"
+     }
+    },
+    {
+     "other": {
+      "en": "Okay. I'll be there in ten minutes. What did you do so far?",
+      "vi": "(Anh Jake nói) Được. Mười phút nữa anh tới. Em đã làm gì rồi?"
+     },
+     "you": [
+      "6"
+     ],
+     "hint": {
+      "vi": "Đã tắt máy; sẽ dán biển ngay"
+     }
+    },
+    {
+     "other": {
+      "en": "You called Jake early. That's the safe thing to do. What do we tell customers?",
+      "vi": "(Chị Bao Hoa nói) Em gọi anh Jake sớm. Vậy là an toàn. Mình nói gì với khách?"
+     },
+     "you": [
+      "8",
+      "9"
+     ],
+     "hint": {
+      "vi": "Xin lỗi, máy không hoạt động; có cà phê pha lọc hoặc trà"
+     },
+     "mood": "happy"
+    }
+   ]
+  },
+  {
+   "id": "customer",
+   "icon": "⏱️",
+   "character": "raj",
+   "mood": "listening",
+   "title": {
+    "en": "A customer in a hurry",
+    "vi": "Khách đang vội"
+   },
+   "goal": {
+    "en": "Tell Raj the machine is down, check his changed order, and offer drip coffee or tea.",
+    "vi": "Báo Raj là máy hỏng, kiểm tra khi anh ấy đổi món, và mời cà phê pha lọc hoặc trà."
+   },
+   "turns": [
+    {
+     "other": {
+      "en": "Hi, can I get a large latte? I'm in a bit of a hurry.",
+      "vi": "(Nói nhanh, tự nhiên) Chào, cho tôi một latte lớn nhé? Tôi hơi vội."
+     },
+     "you": [
+      "8",
+      "9"
+     ],
+     "hint": {
+      "vi": "Câu nói nhanh: xin lỗi, máy không hoạt động; có cà phê pha lọc hoặc trà"
+     },
+     "mood": "rush"
+    },
+    {
+     "other": {
+      "en": "Hmm. A drip coffee, then. Oh, wait — no, a green tea. Coffee is too strong today.",
+      "vi": "Hừm. Vậy cà phê pha lọc. À, khoan — không, trà xanh. Hôm nay cà phê mạnh quá."
+     },
+     "you": [
+      "16"
+     ],
+     "hint": {
+      "vi": "Anh ấy đổi ý: kiểm tra lại món"
+     },
+     "offScript": {
+      "kind": "changeMind",
+      "confirm": [
+       "green",
+       "drip"
+      ]
+     },
+     "reply": {
+      "en": "Yes, a green tea. Thanks.",
+      "vi": "Đúng, trà xanh. Cảm ơn."
+     }
+    },
+    {
+     "other": {
+      "en": "How long will it take?",
+      "vi": "Mất bao lâu?"
+     },
+     "you": [
+      "18"
+     ],
+     "hint": {
+      "vi": "Hai phút nữa là xong"
+     }
+    },
+    {
+     "other": {
+      "en": "When will the machine work again?",
+      "vi": "Khi nào máy chạy lại?"
+     },
+     "you": [
+      "11"
+     ],
+     "hint": {
+      "vi": "Anh Jake đang kiểm tra máy"
+     }
+    },
+    {
+     "other": {
+      "en": "Okay. Thanks for telling me.",
+      "vi": "Được. Cảm ơn đã cho tôi biết."
+     },
+     "you": [
+      "17"
+     ],
+     "hint": {
+      "vi": "Cảm ơn khách đã kiên nhẫn"
+     },
+     "mood": "happy"
+    }
+   ]
+  }
+ ],
+ "sos": {
+  "title": {
+   "en": "When something breaks",
+   "vi": "Khi có thứ gì bị hỏng"
+  },
+  "phrases": [
+   "12",
+   "13",
+   "14"
+  ]
+ }
+}
