@@ -4,12 +4,13 @@
 import { characterSVG, guideId, getCharacter } from "./characters.js";
 import { bi, esc } from "./dom.js";
 import { loadPack, resolve } from "../content-loader.js";
+import { play as sfx } from "./sfx.js";
 
 const view = document.getElementById("view");
 const root = document.documentElement;
 const reduce = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : { matches: false };
 const seen = new WeakSet();
-let lastStep = "";
+let lastStep = "", cuedStep = "";
 let stepsSeen = new Set();
 
 const once = el => (seen.has(el) ? false : (seen.add(el), true));
@@ -79,7 +80,7 @@ function stepKey(body) {
 
 function stepTransition() {
   const body = view.querySelector("#lesson-body");
-  if (!body) { lastStep = ""; stepsSeen = new Set(); return; }
+  if (!body) { lastStep = ""; cuedStep = ""; stepsSeen = new Set(); return; }
   const key = stepKey(body);
   if (key === lastStep) return;
   const first = !lastStep;
@@ -87,6 +88,8 @@ function stepTransition() {
   const name = view.querySelector("#lesson-step");
   if (name && !body.querySelector(".finish")) stepsSeen.add(name.childNodes[0] ? name.childNodes[0].textContent.trim() : name.textContent);
   companionSet("step", first ? "greeting" : "listening");
+  const stepName = name ? name.textContent : "";
+  if (stepName !== cuedStep && view.querySelector("#sc-mic, #sh-rec, #rp-start")) { cuedStep = stepName; sfx("attention"); } // gentle "your turn to speak", once per step
   if (!first) replay(body, "step-in");
 }
 
@@ -105,6 +108,7 @@ function miniGuide(mood) {
 
 function react(fb) {
   const ok = fb.classList.contains("good");
+  if (ok) sfx("success"); // a mistake never makes a sound
   if (view.querySelector("#lesson-body")) {
     companionSet(ok ? "good" : "try", ok ? "happy" : "listening");
     if (ok) litKeywords(fb.closest("#lesson-body"));
@@ -167,6 +171,7 @@ async function finishMoment(finish) {
   const h = finish.querySelector("h2");
   if (h) h.after(card);
   if (pack) finishStar(finish, pack);
+  sfx("completion");
   if (reduce.matches) return;
   const box = document.createElement("div");
   box.className = "confetti";
@@ -213,14 +218,7 @@ function finishStar(finish, pack) {
 
 function ring(fg) {
   if (reduce.matches || fg.getAttribute("stroke-opacity") === "0") return;
-  const target = fg.getAttribute("stroke-dashoffset");
-  const full = fg.getAttribute("stroke-dasharray");
-  fg.style.transition = "none";
-  fg.style.strokeDashoffset = full;
-  fg.getBoundingClientRect();
-  fg.style.transition = "";
-  fg.classList.add("ring-anim");
-  requestAnimationFrame(() => requestAnimationFrame(() => { fg.style.strokeDashoffset = target; }));
+  fg.classList.add("ring-anim"); // opacity fade only: stroke-dashoffset is never animated
 }
 
 function scan() {

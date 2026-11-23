@@ -35,7 +35,7 @@ export default {
         if (token !== playing) return;
         mark(i);
         setMood(body, lines[i].speaker === "other" ? "greeting" : "listening");
-        bubbles[i].scrollIntoView({ block: "nearest", behavior: "smooth" });
+        bubbles[i].scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
         await speak(lines[i].en, { rate, who: voiceOf(lines[i]) });
         await new Promise(r => setTimeout(r, 350));
       }

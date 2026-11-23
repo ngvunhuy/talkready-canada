@@ -38,6 +38,7 @@ const ROUTES = [
   [/^#\/home$/, () => renderHome(view, go), "home"],
   [/^#\/about$/, () => renderLanding(view, go), "me", "#/me"],
   [/^#\/packs$/, () => renderPacks(view, go), "packs"],
+  [/^#\/map$/, async () => (await import("./ui/map.js")).renderMap(view, go), "packs", "#/packs"], // full mode only: loaded on demand, never in Simple mode
   [/^#\/pack\/([\w-]+)$/, id => renderPack(view, go, id), "packs", "#/packs"],
   [/^#\/phrases\/([\w-]+)$/, id => renderPhrasebook(view, go, id), "packs", id => "#/pack/" + id],
   [/^#\/sos\/([\w-]+)$/, id => renderSos(view, go, id), "packs", id => "#/pack/" + id],
@@ -73,6 +74,7 @@ async function route() {
   else if (hasActive() && hash === "#/migrate") hash = "#/home";
   if (hash === "#/profiles/new" && simplePicker()) hash = "#/profiles"; // Simple picker has no Add profile
   if (/^#\/profile\//.test(hash) && isSimple()) hash = "#/me"; // Simple Me has no Edit profile (PIN, delete)
+  if (hash === "#/map" && isSimple()) hash = "#/home"; // the progress map is full mode only
   const picking = /^#\/(profiles(\/.*)?|migrate)$/.test(hash);
   const skipLanding = !!activeProfile() && isSimple(); // Simple mode: a saved profile goes straight to Home, never the landing page
   if (!picking && hasActive()) {
