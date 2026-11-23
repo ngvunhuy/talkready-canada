@@ -58,6 +58,73 @@
    "vi": "Hôm nay: nhận order đồ uống từ Ben."
   }
  },
+ "words": [
+  {
+   "word": "coffee",
+   "vi": "cà phê",
+   "picture": "☕",
+   "stress": "COFFee",
+   "lineRef": "20"
+  },
+  {
+   "word": "milk",
+   "vi": "sữa",
+   "picture": "🥛",
+   "stress": "MILK",
+   "lineRef": "11"
+  },
+  {
+   "word": "size",
+   "vi": "cỡ ly",
+   "picture": "📏",
+   "stress": "SIZE",
+   "lineRef": "4"
+  },
+  {
+   "word": "small",
+   "vi": "nhỏ",
+   "picture": "🤏",
+   "stress": "SMALL",
+   "lineRef": "4"
+  },
+  {
+   "word": "large",
+   "vi": "lớn",
+   "picture": "🙌",
+   "stress": "LARGE",
+   "lineRef": "4"
+  },
+  {
+   "word": "card",
+   "vi": "thẻ",
+   "picture": "💳",
+   "stress": "CARD",
+   "lineRef": "23"
+  },
+  {
+   "word": "cash",
+   "vi": "tiền mặt",
+   "picture": "💵",
+   "stress": "CASH",
+   "lineRef": "23"
+  }
+ ],
+ "soundFocus": {
+  "target": "final-consonants",
+  "titleVi": "Âm cuối",
+  "titleEn": "Final sounds",
+  "tipVi": "Tiếng Anh giữ âm cuối của từ: nói rõ /k/ trong milk, /d/ trong card, /t/ trong get.",
+  "items": [
+   "milk",
+   "card",
+   "get"
+  ],
+  "endings": {
+   "milk": "/k/",
+   "card": "/d/",
+   "get": "/t/"
+  }
+ },
  "roles": {
   "you": {
    "en": "Barista",

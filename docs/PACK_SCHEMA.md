@@ -169,3 +169,27 @@ hear the whole scene with no English in the DOM (only `dialogue.title.vi` as the
 lines are revealed as they replay. Without `dialogue.gist` the engine builds a fallback from pack data only: "Bạn vừa nghe câu nào?"
 with the Vietnamese of the other speaker's longest line as the answer and the Vietnamese of two pack phrases that are not in the
 dialogue as distractors. If a pack has no such line or fewer than two such phrases, it gets no question and goes straight to the reveal.
+
+## Beginner words (`words`, `soundFocus`, B-1, optional)
+
+A pack with `words` runs the beginner track; packs without it keep the listen-first flow above unchanged.
+
+```json
+"words": [ { "word": "coffee", "vi": "cà phê", "picture": "☕", "stress": "COFFee", "lineRef": "20" } ],
+"soundFocus": { "target": "final-consonants", "titleVi": "Âm cuối", "titleEn": "Final sounds", "tipVi": "…",
+  "items": ["milk", "card", "get"], "endings": { "milk": "/k/", "card": "/d/", "get": "/t/" } }
+```
+
+- `words` (1–8): `word`, `vi`, `stress` required. `stress` is the word with the stressed syllable in UPPERCASE ("COFFee",
+  "thirTEEN"). `picture` is an emoji. `lineRef` is a phrase id or `d-<dialogue line index>` whose English contains the word.
+  Every word must appear (whole word) in the pack's dialogue or phrases.
+- `soundFocus`: one per pack. `items` are pack words or words of the dialogue; `endings` (optional) names each item's
+  final sound for the feedback line.
+- Lesson: scene card → Words First (one word per screen: picture, audio, stressed spelling, Vietnamese, "Nói theo";
+  "Đã biết" skips) → the dialogue exchange by exchange (hear with the English hidden, then reveal line by line with the
+  target words tappable) → the whole dialogue once with the English hidden → the gist question → … → Say it + one
+  sound-focus micro-task. Exchanges: consecutive lines up to a speaker-pair boundary (pairs of lines when speakers alternate).
+- Study Script (`#/script/<pack>`): the whole dialogue, EN + VI, words tappable, play-all; from the lesson finish card,
+  the pack page and (after the lesson) the pack's card on Home and the map.
+- Review: each word becomes a word card (`<pack>/w:<word>`) when the lesson is finished (or on the next launch for lessons
+  finished earlier). Audio: `tools/generate_audio.py` writes `w-<word>` clips for words and sound-focus items.

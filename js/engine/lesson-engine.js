@@ -9,15 +9,16 @@ import { loadManifest } from "../speech/audio.js";
 import { abort as stopRec } from "../speech/recognition.js";
 import { esc, bi, button, confirmBi, phraseCard } from "../ui/dom.js";
 import { cfg } from "../admin-config.js";
-import { today } from "../date.js";
+import { today, addDays } from "../date.js";
 import { avatar, guideId, getCharacter } from "../ui/characters.js";
 import { getRepairCard, repairCardHTML } from "../ui/repair-card.js";
 import { missionFor, missionCardHTML, wireMissions, rpEarned } from "../learning/real-world.js";
 import { nextRoleplay, rpLevel } from "./roleplay-level.js";
 import { sceneCardHTML } from "./scene-card.js";
+import { wordsOf, wordId } from "./steps/dialogue.js";
 
 // Visual register per step (styling only): listening is quiet, speaking is character-forward, building is a table-top.
-const REGISTER = { dialogue: "listen", listenPick: "listen", chunks: "speak", shadow: "speak", speechCheck: "speak", roleplay: "speak", wordOrder: "build", sos: "calm" };
+const REGISTER = { words: "listen", dialogue: "listen", listenPick: "listen", chunks: "speak", shadow: "speak", speechCheck: "speak", roleplay: "speak", wordOrder: "build", sos: "calm" };
 export const LESSON_LOOP = ["dialogue", "chunks", "listenPick", "wordOrder", "shadow", "speechCheck", "roleplay", "sos"];
 
 export function packProgress(packId) {
@@ -27,7 +28,9 @@ export function packProgress(packId) {
 
 // opts: { steps?: string[], roleplayId?: string, onExit(), mode?: "lesson"|"roleplay" }
 export function runLesson(root, pack, opts = {}) {
-  const steps = opts.steps || LESSON_LOOP;
+  // A full lesson opens with the scene card; beginner packs (with `words`) then teach the words before the dialogue.
+  const full = !!opts.steps ? opts.steps.length > 1 && opts.steps[0] === "dialogue" : true;
+  const steps = (full && wordsOf(pack).length ? ["words"] : []).concat(opts.steps || LESSON_LOOP);
   const repair = getRepairCard();
   let index = 0;
   let lastRp = null, lastReached = null;
@@ -88,6 +91,12 @@ export function runLesson(root, pack, opts = {}) {
       return nextRoleplay(pack, packProgress(pack.id), rpLevel(pack.id));
     },
     isLesson: steps.length > 1,
+    // "Đã biết" in Words First: the word is known; its review card starts a few days later.
+    markWord(id) {
+      const pp = packProgress(pack.id);
+      pp.known = [...new Set((pp.known || []).concat(id))];
+      save();
+    },
     markRoleplay(id, fb) {
       lastRp = id; lastReached = !!fb.reached;
       const pp = packProgress(pack.id);
@@ -134,6 +143,8 @@ export function runLesson(root, pack, opts = {}) {
       pp.lessons++;
       pp.last = today();
       pack.chunkPhrases.concat(pack.sosPhrases).forEach(p => p.id && srs.add(pack.id, p.id));
+      const known = new Set(pp.known || []);
+      wordsOf(pack).forEach(w => srs.add(pack.id, srs.wordCardId(w.word), known.has(wordId(w)) ? { due: addDays(today(), 3) } : {}));
       countLesson();
       save();
     }
@@ -156,11 +167,14 @@ export function runLesson(root, pack, opts = {}) {
           (isGuest() ? "" : '<p class="muted center" id="lesson-review-line">' + bi("New phrases were added to your review.", "Cụm từ mới đã được thêm vào phần ôn tập.") + "</p>") +
           missionCardHTML(pack, missionFor(pack, lastRp))
         : "") +
+      (wordsOf(pack).length ? button({ en: "Study script", vi: "Đọc lại bài", icon: "📖", kind: "secondary", id: "lesson-script", viFirst: true }) : "") +
       button({ en: "Back to Home", vi: "Về trang chính", kind: "primary", id: "lesson-done" }) + "</div>";
     wireMissions(body, pack);
     body.querySelector("#lesson-done").onclick = () => { teardown(); opts.onExit && opts.onExit(); };
+    const script = body.querySelector("#lesson-script");
+    if (script) script.onclick = () => { teardown(); if (opts.onScript) opts.onScript(pack.id); else location.hash = "#/script/" + pack.id; };
   }
 
-  if (steps.length > 1 && steps[0] === "dialogue" && !opts.noScene) showScene(); else show();
+  if (full && !opts.noScene) showScene(); else show();
   return { destroy: teardown };
 }

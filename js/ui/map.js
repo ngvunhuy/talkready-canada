@@ -8,6 +8,7 @@ import { packVisible, isSimple } from "../admin-config.js";
 import { packLevel } from "../levels.js";
 import { esc, bi } from "./dom.js";
 import { earnedRoleplays } from "../learning/real-world.js";
+import { scriptLink } from "./home.js";
 
 const ZONES = [
   { band: "a0a1", icon: "☕", name: { en: "The counter", vi: "Quầy thu ngân" }, sub: { en: "A0–A1 · orders and payment", vi: "A0–A1 · nhận order và tính tiền" } },
@@ -43,7 +44,7 @@ function node(p, lit) {
       '<span class="mn-txt"><b>' + esc(p.title.en) + '</b><span class="vi">' + esc(p.title.vi) + "</span>" +
         (done ? '<span class="mn-can"><span class="en">' + esc(c.en) + '</span><span class="vi">' + esc(c.vi) + "</span></span>"
           : '<span class="mn-not">' + bi("Not yet", "Chưa") + "</span>") +
-      "</span></button></li>";
+      "</span></button>" + scriptLink(p) + "</li>";
 }
 
 export async function renderMap(root, go) {
@@ -65,6 +66,7 @@ export async function renderMap(root, go) {
       '<ol class="map-path street">' + life.map(n).join("") + "</ol></section>" : "") +
     "</div>";
   root.querySelectorAll(".mn-btn[data-pack]").forEach(b => b.onclick = () => go("#/pack/" + b.dataset.pack));
+  root.querySelectorAll("[data-script]").forEach(b => b.onclick = () => go("#/script/" + b.dataset.script));
   watchLit(root);
 }
 

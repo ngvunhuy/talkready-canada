@@ -34,3 +34,41 @@
 .numbers .mode-list { display: grid; gap: 10px; margin-top: 12px; }
 .numbers-panel { margin: 12px 0; }
 .rules-box summary { cursor: pointer; font-weight: 700; margin: 8px 0; }
+
+/* ---- B-1 beginner track: Words First, tappable target words, Study Script, sound focus, word cards ---- */
+.words-first, .sound-focus, .study-script { text-align: center; }
+.words-first [hidden], .sound-focus [hidden], .study-script [hidden] { display: none !important; }
+.wf-dots { display: flex; justify-content: center; gap: 8px; margin: 8px 0 4px; }
+.wf-dots i { width: 12px; height: 12px; border-radius: 50%; background: var(--line-2); }
+.wf-dots i.done { background: var(--success); }
+.wf-dots i.on { background: var(--primary); transform: scale(1.25); }
+.wf-pic { font-size: 4.5rem; line-height: 1.1; margin: 10px 0 4px; }
+.wf-word { font-size: 2.2rem; font-weight: 600; margin: 4px 0; letter-spacing: .02em; }
+.stress-word .stress { font-weight: 900; color: var(--primary-text); text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
+.wf-vi { font-size: 1.3rem; font-weight: 700; color: var(--ink-2); margin: 0 0 6px; }
+.words-first .listen-row, .sound-focus .listen-row, .rv-wcard .listen-row { justify-content: center; }
+.wf-say { font-size: 1.15rem; margin: 18px 0 4px; }
+.words-first .speak, .sound-focus .speak { text-align: left; }
+.tw { position: relative; display: inline; padding: 0 2px; margin: 0; border: 0; background: none; font: inherit; font-weight: 900; color: inherit; cursor: pointer;
+  text-decoration: underline dotted; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.tw::after { content: ""; position: absolute; inset: -14px -6px; } /* ≥56px tall hit area around an inline word */
+.tw[aria-expanded="true"] { color: var(--primary-text); }
+.tw-pop { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 10px; padding: 10px 14px; border-radius: var(--r); background: var(--honey-soft); border: 2px solid color-mix(in srgb, var(--honey) 45%, transparent); font-size: 1.05rem; }
+.tw-pop .tw-pic { font-size: 1.8rem; }
+.tw-pop .stress-word { font-size: 1.25rem; font-weight: 600; }
+.tw-vi { font-weight: 700; }
+.wline { padding-right: 60px; text-align: left; }
+.wline .vi { display: block; }
+.wl-play { position: absolute; right: 4px; top: 4px; width: 56px; height: 56px; border: 0; border-radius: 50%; background: transparent; font-size: 1.3rem; cursor: pointer; }
+.study-script .chat, .study-script .section-h, .ss-words { text-align: left; }
+.ss-title { color: var(--ink-2); margin: 0 0 4px; }
+.ss-words { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0 24px; }
+.ss-word { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 96px; padding: 10px; border-radius: var(--r); border: 2px solid var(--line); background: var(--surface); box-shadow: 0 3px 0 var(--line); text-decoration: none; font-weight: 600; }
+.ss-word::after { content: none; }
+.ss-word .tw-pic { font-size: 1.8rem; }
+.ss-word .stress-word { font-size: 1.25rem; }
+.script-link { min-height: var(--tap, 56px); margin: -4px 0 6px; text-align: left; padding-left: 16px; }
+.sf-tip { margin: 6px 0; color: var(--ink-2); }
+.sf-end { margin: 0 0 6px; } .sf-end b { font-size: 1.3rem; color: var(--primary-text); }
+.rv-wcard { text-align: center; }
+.rv-options { display: grid; gap: 10px; margin-top: 12px; }

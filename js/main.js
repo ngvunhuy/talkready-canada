@@ -4,6 +4,7 @@ import { practiceClock } from "./practice-clock.js";
 import { reconcileStreak, addPracticeSeconds } from "./retention.js";
 import { loadPack, keepOffline } from "./content-loader.js";
 import { runLesson, LESSON_LOOP } from "./engine/lesson-engine.js";
+import { renderStudyScript } from "./engine/steps/dialogue.js";
 import { speak, stop as stopSpeech } from "./speech/tts.js";
 import { warmPack } from "./speech/audio.js";
 import { abort as stopRec } from "./speech/recognition.js";
@@ -54,6 +55,7 @@ const ROUTES = [
   [/^#\/placement$/, () => renderPlacement(view, go), null],
   [/^#\/drill(?:\/(\w+))?$/, type => renderDrill(view, go, type || null), "review", "#/review"],
   [/^#\/numbers(?:\/(listen|say))?$/, mode => renderNumbers(view, go, mode || null), "review", mode => (mode ? "#/numbers" : "#/review")],
+  [/^#\/script\/([\w-]+)$/, async id => { const p = await loadPack(id); warmPack(p.id); current = renderStudyScript(view, p); }, "packs", id => "#/pack/" + id],
   [/^#\/lesson\/([\w-]+)$/, async id => lesson(id, {}), null],
   [/^#\/roleplay\/([\w-]+)\/([\w-]+)$/, async (id, rp) => lesson(id, { steps: ["roleplay"], roleplayId: rp }, "#/pack/" + id), null],
 ];
@@ -62,7 +64,7 @@ async function lesson(id, opts, exitTo = "#/home") {
   const [pack] = await Promise.all([loadPack(id), loadExplanations(), loadRepairCard().catch(e => console.warn(e))]);
   if (isLocked(pack, cfg("roleplay_cap"))) return go("#/pack/" + id); // the pack page shows why it is locked
   warmPack(pack.id);
-  current = runLesson(view, pack, { steps: LESSON_LOOP, ...opts, onExit: () => go(exitTo) });
+  current = runLesson(view, pack, { steps: LESSON_LOOP, ...opts, onExit: () => go(exitTo), onScript: pid => go("#/script/" + pid) });
 }
 
 let mapKept = false;

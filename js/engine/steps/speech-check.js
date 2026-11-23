@@ -1,5 +1,7 @@
-import { esc, bi, button, phraseCard } from "../../ui/dom.js";
-import { mountSpeakCheck } from "../../ui/speak-check.js";
+import { esc, bi, biVi, button, phraseCard, listenRow } from "../../ui/dom.js";
+import { speak } from "../../speech/tts.js";
+import { wordsOf, wordId, wordLine, stressHTML } from "./dialogue.js";
+import { mountSpeakCheck, heardBox } from "../../ui/speak-check.js";
 import { phraseLine } from "../../speech/audio.js";
 import { cfg } from "../../admin-config.js";
 import { noteEvent } from "../../learning/mistakes.js";
@@ -39,9 +41,49 @@ export default {
           if (logged) explain(shortCard(Object.assign({}, logged, { got: r.heard || "", via: r.typed ? "typed" : r.heard ? "heard" : null })));
         },
         onFail: reveal,
-        onDone: () => { i++; i < items.length ? show() : ctx.next(); },
+        onDone: () => { i++; i < items.length ? show() : soundFocus(body, ctx); },
       });
     }
     show();
   },
 };
+
+// Sound-focus micro-task (pack `soundFocus`, B-1): after the say-it items, each drill word once. The keyword check on the
+// word itself stands in for its final sound ("mill" is not "milk"). Feedback names only the target; no score; never blocks.
+export function soundFocus(body, ctx) {
+  const sf = ctx.pack.soundFocus;
+  const items = sf && Array.isArray(sf.items) ? sf.items.filter(Boolean).map(String) : [];
+  if (!items.length) return ctx.next();
+  let i = 0, widget = null;
+  ctx.setCleanup(() => widget && widget.destroy());
+  const words = wordsOf(ctx.pack), endings = sf.endings || {};
+  function show() {
+    if (widget) { widget.destroy(); widget = null; }
+    if (i >= items.length) return ctx.next();
+    ctx.sub(i, items.length);
+    const word = items[i].trim(), id = wordId(word), line = wordLine(ctx.pack, word);
+    const w = words.find(x => wordId(x) === id) || { word, stress: word.toUpperCase() };
+    const end = endings[word] || endings[id] || "";
+    const tail = word + (end ? " — " + end : "") + ".";
+    body.innerHTML = '<div class="sound-focus" data-target="' + esc(sf.target) + '" data-word="' + esc(id) + '">' +
+      '<p class="counter" lang="vi">' + biVi(sf.titleEn + " · " + (i + 1) + " / " + items.length, sf.titleVi + " · " + (i + 1) + " / " + items.length) + "</p>" +
+      '<p class="sf-tip" lang="vi">' + esc(sf.tipVi) + "</p>" +
+      '<p class="wf-word">' + stressHTML(w) + "</p>" +
+      (end ? '<p class="sf-end" lang="vi">' + biVi("Ending sound", "Âm cuối") + ' <b lang="en">' + esc(end) + "</b></p>" : "") +
+      listenRow(word, "you", { line }) + '<div id="sf-box"></div></div>';
+    speak(word, { line });
+    widget = mountSpeakCheck(body.querySelector("#sf-box"), {
+      phrases: [{ en: word, keywords: [word] }], line, doneOnPass: true,
+      tryMsg: { en: "Hold the ending: " + tail, vi: "Thử giữ âm cuối nhé: " + tail },
+      onDone: r => {
+        if (!(r && r.pass && !r.self && !r.typed)) { i++; return show(); } // self-pass, typed or moved on: done
+        widget.destroy(); widget = null;
+        const box = body.querySelector("#sf-box");
+        box.innerHTML = heardBox(r) + '<p class="feedback good" lang="vi">' + biVi("I can hear the ending.", "Nghe rõ âm cuối rồi!") + "</p>" +
+          button({ en: "Next", vi: "Tiếp theo", kind: "primary", id: "sf-next", viFirst: true });
+        box.querySelector("#sf-next").onclick = () => { i++; show(); };
+      },
+    });
+  }
+  show();
+}
