@@ -1,5 +1,5 @@
 /* On-device learning intelligence: explanation cards, why-due line, drills, starting-point check. */
-.card.explain { border-left: 6px solid var(--try, #b7791f); background: #fffdf7; text-align: left; margin: 10px 0; }
+.card.explain { border-left: 6px solid var(--try, #b7791f); background: var(--note-bg); text-align: left; margin: 10px 0; }
 .card.explain .label { font-weight: 800; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .card.explain .label .vi { display: inline; margin-left: 4px; }
 .card.explain .vi-main { font-size: 1.05rem; line-height: 1.45; margin: 8px 0; }
@@ -8,7 +8,7 @@
 .card.explain[data-type="vocabulary"] { border-left-color: #2b6cb0; }
 .card.explain[data-type="listening"] { border-left-color: #2f855a; }
 .card.explain[data-type="communication"] { border-left-color: #c05621; }
-.why-due { font-size: .9rem; background: #eef4ff; border-radius: 12px; padding: 8px 12px; margin: 4px 0 10px; }
+.why-due { font-size: .9rem; background: var(--info-bg); border-radius: 12px; padding: 8px 12px; margin: 4px 0 10px; }
 .why-due .vi { display: block; }
 .mistakes-panel { margin-top: 18px; display: grid; gap: 10px; }
 .mistake-book summary { min-height: var(--tap, 56px); display: flex; flex-wrap: wrap; align-items: center; column-gap: 6px; font-weight: 700; cursor: pointer; }
@@ -17,7 +17,7 @@
 .screen.placement h1, .screen.drill h1 { margin-top: 6px; }
 .card.start-here { display: flex; gap: 14px; align-items: center; font-size: 1.15rem; }
 .card.start-here .vi { display: block; }
-.tag.start { background: #fff1d6; }
+.tag.start { background: var(--tag-warm); }
 .type-line p { margin: 6px 0 0; }
 
 /* Numbers drill (R-02) */

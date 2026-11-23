@@ -1,5 +1,5 @@
 /* Presentation-only motion: character life, micro-interactions, celebration.
-   transform/opacity only. One "lead" character (.alive, chosen by js/ui/motion.js) runs the idle rig,
+   transform/opacity only (keyframes and transitions). One "lead" character (.alive, chosen by js/ui/motion.js) runs the idle rig,
    so at most three character animations run at once: breathe + blink + one reaction.
    Paused while the tab is hidden (.anim-paused); switched off under prefers-reduced-motion. */
 :root { --ease-out: cubic-bezier(.22, .9, .36, 1); }
@@ -38,7 +38,7 @@
 
 /* ---------- Micro-interactions ---------- */
 .btn, .option, .tile, .pack-item, .goal-opt, .bubble, .icon-btn, .add-srs, .link, .pick-tile, .seg-opt {
-  transition: transform 150ms var(--ease-out), opacity 150ms var(--ease-out), background-color 200ms var(--ease-out), border-color 200ms var(--ease-out), box-shadow 150ms var(--ease-out);
+  transition: transform 150ms var(--ease-out), opacity 150ms var(--ease-out);
 }
 .pack-item:active, .bubble:active, .goal-opt:active, .pick-tile:active { transform: scale(.97); }
 .icon-btn:active { transform: scale(.9); }
@@ -96,7 +96,8 @@
 @keyframes confetti-fade { from { opacity: 1; transform: translate(var(--x), var(--y)) rotate(var(--r)); } to { opacity: 0; transform: translate(var(--x), calc(var(--y) + 26px)) rotate(var(--r)); } }
 
 /* Dashboard: ring fill + streak flame moment. */
-.ring-fg.ring-anim { transition: stroke-dashoffset 700ms var(--ease-out); }
+.ring-fg.ring-anim { animation: ring-in 700ms var(--ease-out) backwards; }
+@keyframes ring-in { from { opacity: 0; } }
 .ring-wrap .ring-label { animation: pop-in 320ms var(--ease-out) 200ms backwards; }
 .streak:not(.cold) .flame svg { transform-origin: 50% 100%; animation: flame-in 600ms var(--ease-out) 300ms backwards, flame 2.6s ease-in-out 900ms 3; }
 @keyframes flame-in { from { opacity: 0; transform: scale(.3); } 60% { opacity: 1; transform: scale(1.2); } }
@@ -119,6 +120,12 @@
 @keyframes timer { to { transform: scaleX(1); } }
 .demo-status.your-turn .demo-mic { display: inline-block; animation: mic-pulse 900ms ease-in-out infinite; }
 .hero-cup .steam path { opacity: .7; }
+
+/* Map: a newly completed node lights up once. */
+.map-node.lit-new .mn-dot { animation: node-lit 640ms var(--ease-out) 250ms backwards; }
+.map-node.lit-new .mn-dot::after { content: ""; position: absolute; inset: -8px; border-radius: 50%; box-shadow: 0 0 18px 6px var(--success-glow); opacity: 0; animation: node-glow 1.2s ease-out 400ms 1; pointer-events: none; }
+@keyframes node-lit { from { opacity: .35; transform: scale(.7); } 60% { opacity: 1; transform: scale(1.12); } }
+@keyframes node-glow { 30% { opacity: 1; } }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }

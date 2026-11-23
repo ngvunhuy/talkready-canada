@@ -189,6 +189,9 @@ async function renderConfig(root, go, pid) {
       h("Features", "Tính năng") +
       toggle("hints_enabled", cfg("hints_enabled"), "Hints in lessons", "Gợi ý trong bài học") +
       toggle("sos_always_visible", cfg("sos_always_visible"), "SOS card always visible in lessons", "Thẻ cứu nguy luôn hiện trong bài học") +
+      toggle("sound_fx", cfg("sound_fx"), "Sound effects", "Hiệu ứng âm thanh") +
+      note("Off by default. Three soft sounds only: a correct answer, a finished lesson, your turn to speak. Never a sound for a mistake, never during listening.",
+        "Mặc định tắt. Chỉ ba âm nhẹ: trả lời đúng, xong bài học, đến lượt bạn nói. Không bao giờ có âm khi sai, không bao giờ khi đang nghe.") +
       toggle("speech_recognition_enabled", cfg("speech_recognition_enabled"), "Speech recognition steps", "Các bước nhận diện giọng nói") +
       note("Off = everyone self-checks; no audio goes to the browser's speech service.", "Tắt = mọi người tự kiểm tra; không gửi âm thanh tới dịch vụ giọng nói của trình duyệt.") +
       h("Voice speed (default)", "Tốc độ giọng đọc (mặc định)") +
