@@ -497,8 +497,6 @@ async function main() {
     check("casting: admin narrator voice override wins; characters avoid it", pick.you.voice.name === "Karen (Enhanced)" && pick.chars.ben.voice.name !== "Karen (Enhanced)");
     const dupA = V("Daniel", "en-GB", "uri.daniel.a"), dupB = V("Daniel", "en-US", "uri.daniel.b");
     check("casting: narrator override by voiceURI picks the right one of two same-named voices", tts.buildCast([dupA, dupB], { narrator: "uri.daniel.b" }).you.voice === dupB);
-    const males = tts.buildCast([enhUS, V("Tom (Enhanced)", "en-US"), V("Daniel (Enhanced)", "en-GB")], { order: ["a", "b"], profiles: { a: { prefer: ["female"] }, b: { prefer: ["female"] } } });
-    check("casting: distinct voices win over the gender hint until the pool is exhausted", males.chars.a.voice !== males.chars.b.voice);
     check("voices: tts_voice adminConfig key is global, default automatic", cfgm.KEYS.tts_voice.scope === "global" && cfgm.cfg("tts_voice") === "");
   }
 

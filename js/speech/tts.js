@@ -62,9 +62,10 @@ export function buildCast(list, { order = [], profiles = {}, narrator = "" } = {
   const pick = prefer => {
     if (!pool.length) return you;
     const want = (prefer || []).find(g => g === "female" || g === "male") || null;
-    // Unused voices first; gender is only a tiebreak among equally used voices (unknown gender counts as neutral).
+    // A voice known to be the other gender is avoided while any other voice is left (a nurse never gets "Daniel");
+    // otherwise unused voices first. Unknown gender counts as neutral.
     const g = v => { const x = want && voiceGender(v); return !x ? 1 : x === want ? 0 : 2; };
-    const best = pool.map((v, i) => ({ v, k: [uses.get(v), g(v), voiceTier(v), i] }))
+    const best = pool.map((v, i) => ({ v, k: [g(v) === 2 ? 1 : 0, uses.get(v), voiceTier(v), g(v), i] }))
       .sort((a, b) => { for (let j = 0; j < a.k.length; j++) if (a.k[j] !== b.k[j]) return a.k[j] - b.k[j]; return 0; })[0].v;
     uses.set(best, uses.get(best) + 1);
     return best;
