@@ -146,6 +146,21 @@ def main():
                 check("full mode: map module cached for offline", kept, {"fetched": got, "cached": kept})
             ctx.close()
 
+        # 4b. The picker keeps the map while a saved profile uses full mode (an update's reload can land there).
+        srv.reset()
+        ctx, page = fresh(b, srv)
+        wait_controlled(page)
+        page.evaluate("""async () => {
+          const s = await import("./js/storage.js"), c = await import("./js/admin-config.js");
+          const a = s.createProfile({ name: "Simple", avatar: "a1" }), f = s.createProfile({ name: "Full", avatar: "a2" });
+          c.setProfile(a, "simple_mode", true);
+        }""")
+        page.reload()
+        page.wait_for_timeout(2000)
+        kept = page.evaluate("caches.match('js/ui/map.js').then(r => !!r)")
+        check("profile picker with a full-mode profile keeps the map offline", "#/profiles" in page.url and kept, {"url": page.url.split("/")[-1], "cached": kept})
+        ctx.close()
+
         # 5. Update activation time on a slow connection, all packs cached: previous worker vs this one.
         if a.base:
             tmp = tempfile.mkdtemp()

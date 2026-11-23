@@ -1,5 +1,5 @@
 // App entry: routing, tab bar, practice timer, global listen buttons, service worker.
-import { state, save, autoStart, needsMigration, hasActive, activeProfile, isGuest, activeId } from "./storage.js";
+import { state, save, autoStart, needsMigration, hasActive, activeProfile, isGuest, activeId, profiles } from "./storage.js";
 import { practiceClock } from "./practice-clock.js";
 import { reconcileStreak, addPracticeSeconds } from "./retention.js";
 import { loadPack, keepOffline } from "./content-loader.js";
@@ -87,8 +87,10 @@ async function route() {
   }
   paused = picking;
   applyConfig(); // the active profile may have changed
-  // Full mode: keep the map offline as soon as a learner is active (asked again while offline); Simple never downloads it.
-  if (!mapKept && !picking && hasActive() && !isSimple()) { keepOffline("js/ui/map.js"); mapKept = navigator.onLine !== false; }
+  // Full mode: keep the map offline as soon as a learner is active, or on the picker (where an update's reload lands)
+  // while any saved profile uses full mode; asked again while offline. Simple mode never downloads it.
+  const wantsMap = !picking && hasActive() ? !isSimple() : profiles().some(p => !isSimple(p.id));
+  if (!mapKept && wantsMap) { keepOffline("js/ui/map.js"); mapKept = navigator.onLine !== false; }
   updateHeader(picking);
 
   document.body.classList.remove("in-lesson", "no-tabs");
