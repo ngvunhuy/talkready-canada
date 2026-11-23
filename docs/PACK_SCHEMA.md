@@ -99,3 +99,21 @@ Self-marked Done, stored per profile, never gates anything. `rp` (optional) ties
   { "id": "size", "rp": "regular", "en": "This week, … Tap Done when you did it.", "vi": "Tuần này, … Làm xong thì chạm Xong." }
 ]
 ```
+
+## Character voices (packs/characters.json)
+
+Each character may carry an optional, additive `voice` profile used by the text-to-speech casting (js/speech/tts.js):
+
+```jsonc
+"ben": { "name": "Ben", "role": { … }, …, "voice": { "pitch": 0.9, "rate": 0.95, "prefer": ["male"], "voiceName": "" } }
+```
+
+- `pitch` 0.8–1.4, `rate` 0.85–1.15 (multiplies the app speed). Keep values natural; children higher pitch, slightly slower.
+- `prefer`: `female`, `male` or `any`; a soft tiebreak only (matched on common device voice names, ignored when unsure).
+- `voiceName`: optional exact device voice name; "" = automatic.
+- Speaking ids that have no avatar (e.g. `jake`, `lily`) go in top-level `extraVoices: { id: { voice: { … } } }`.
+
+Casting: voices are ranked by quality tier first (enhanced/premium/neural/Google, then plain, then compact), region second
+(en-CA, en-US, en-GB, other English). The narrator ("you") gets the best voice (or the admin `tts_voice` pick); characters get
+distinct voices in cast order until the pool runs out, then share one with a different pitch/rate. Dialogue lines with
+`speaker: "other"` use `dialogue.character`; role-plays use the role-play's `character`.
