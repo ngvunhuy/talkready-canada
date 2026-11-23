@@ -45,24 +45,94 @@ export function dueKeys(limit = 20) {
 export function dueCount() { const t = today(); return Object.values(state.srs).filter(c => c.due <= t).length; }
 export function totalCount() { return Object.keys(state.srs).length; }
 
-// q: 1 (again), 4 (good), 5 (easy). Returns true if the card should be shown again today.
+// The card after grade q (1 again, 4 good, 5 easy) on `day`. Pure: the SM-2-lite rules, unchanged.
+export function nextState(c, q, day = today()) {
+  const n = Object.assign({}, c);
+  delete n.later;
+  if (q < 3) {
+    n.reps = 0;
+    n.int = 0;
+    n.due = day;
+  } else {
+    n.reps += 1;
+    if (n.reps === 1) n.int = q === 5 ? 3 : 1;
+    else if (n.reps === 2) n.int = q === 5 ? 6 : 3;
+    else n.int = Math.round(n.int * n.ef * (q === 5 ? 1.3 : 1));
+    n.int = Math.min(n.int, 180);
+    n.due = addDays(day, n.int);
+  }
+  n.ef = Math.max(1.3, n.ef + (0.1 - (5 - q) * (0.08 + (5 - q) * 0.02)));
+  return n;
+}
+
+// Returns true if the card should be shown again today.
 export function grade(k, q) {
   const c = state.srs[k];
   if (!c) return false;
+  const n = nextState(c, q);
   delete c.later;
-  if (q < 3) {
-    c.reps = 0;
-    c.int = 0;
-    c.due = today();
-  } else {
-    c.reps += 1;
-    if (c.reps === 1) c.int = q === 5 ? 3 : 1;
-    else if (c.reps === 2) c.int = q === 5 ? 6 : 3;
-    else c.int = Math.round(c.int * c.ef * (q === 5 ? 1.3 : 1));
-    c.int = Math.min(c.int, 180);
-    c.due = addDays(today(), c.int);
-  }
-  c.ef = Math.max(1.3, c.ef + (0.1 - (5 - q) * (0.08 + (5 - q) * 0.02)));
+  Object.assign(c, n);
   save();
   return q < 3;
+}
+
+// Review result inferred from performance (js/learning/infer.js); the learner never grades herself.
+// Writes the capped schedule plus the evidence record. Returns the inferred result.
+export function gradeInferred(k, inferred, day = today()) {
+  const c = state.srs[k];
+  if (!c) return null;
+  const n = scheduleInferred(c, inferred, day);
+  for (const f of Object.keys(c)) if (!(f in n)) delete c[f];
+  Object.assign(c, n);
+  save();
+  return inferred;
+}
+
+// Pin "practise this line again": the card comes back tomorrow at the latest. Not a grade: interval,
+// ease, reps and the evidence record are untouched.
+export function pinEarly(k, day = today()) {
+  const c = state.srs[k];
+  if (!c) return false;
+  const soon = addDays(day, 1);
+  if (c.due > soon) c.due = soon;
+  save();
+  return true;
+}
+
+// Confirmation-return rule: inferred evidence moves a card at most one rung of its review ladder per review.
+// Up: an "easy" result schedules like "good" and is marked pending; the full easy jump needs a second easy at the
+// next review. Down: a weak result on a card that has climbed steps back one rung (ease kept) and is marked
+// pending; the full reset needs a second weak result at the next review. Any other result clears the mark.
+export function scheduleInferred(c, inferred, day = today()) {
+  const q = inferred.q;
+  let n, pend = null;
+  if (q >= GRADES.easy) {
+    if (c.pend === "up") n = nextState(c, GRADES.easy, day);
+    else { n = nextState(c, GRADES.good, day); pend = "up"; }
+  } else if (q >= 3) {
+    n = nextState(c, GRADES.good, day);
+  } else if (c.pend === "down" || !(c.reps > 0)) {
+    n = nextState(c, GRADES.again, day);
+  } else {
+    n = stepBack(c, day);
+    pend = "down";
+  }
+  n.prev = c.int || 0;
+  if (pend) n.pend = pend; else delete n.pend;
+  n.last = { d: day, q, how: inferred.how, first: !!inferred.firstTry, tries: inferred.tries || 0, hint: !!inferred.hint };
+  return n;
+}
+
+// One rung down: the previous interval when known (cards reviewed before this version use the ladder).
+function stepBack(c, day) {
+  const n = Object.assign({}, c);
+  delete n.later;
+  n.reps = c.reps - 1;
+  if (!n.reps) n.int = 0;
+  else {
+    const ladder = n.reps === 1 ? 1 : n.reps === 2 ? 3 : Math.max(1, Math.round(c.int / c.ef));
+    n.int = c.prev > 0 && c.prev < c.int ? c.prev : Math.min(ladder, Math.max(1, c.int - 1));
+  }
+  n.due = n.int ? addDays(day, n.int) : day;
+  return n;
 }

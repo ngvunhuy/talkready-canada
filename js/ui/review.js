@@ -1,17 +1,22 @@
-// Spaced-repetition review: see Vietnamese, say the English, reveal, grade yourself.
+// Spaced-repetition review: see Vietnamese, say or type the English, reveal, "Next". The learner never grades
+// herself: the result is inferred from how she answered (js/learning/infer.js).
 import * as srs from "../srs.js";
 import { loadPack } from "../content-loader.js";
 import { countReview } from "../retention.js";
-import { speak } from "../speech/tts.js";
+import { speak, stop } from "../speech/tts.js";
+import { phraseLine } from "../speech/audio.js";
 import { esc, bi, button, phraseCard } from "./dom.js";
+import { mountSpeakCheck, heardBox } from "./speak-check.js";
 import { state } from "../storage.js";
+import { today, daysBetween } from "../date.js";
+import { inferGrade, remembered } from "../learning/infer.js";
 import { whyDue, openItems } from "../learning/weakness.js";
 import { learn } from "../learning/mistakes.js";
 import { loadExplanations } from "../learning/explanations.js";
 import { fullCard } from "../learning/card.js";
 import { loadNumbers, numbersEntry } from "../learning/numbers-ui.js";
 import { numbersData } from "../learning/numbers.js";
-import { isSimple } from "../admin-config.js";
+import { isSimple, cfg } from "../admin-config.js";
 
 // "Practise my mistakes" entry + the full explanation cards for recent mistakes (one per item).
 function mistakesPanel() {
@@ -52,6 +57,22 @@ function simpleHub() {
     "</div>";
 }
 
+// The pin is offered only after the learner's first week (from her first practice day or first review card).
+export function firstWeekOver(s = state, day = today()) {
+  const firsts = Object.keys(s.days || {}).concat(Object.values(s.srs || {}).map(c => c && c.added).filter(Boolean)).sort();
+  return !!firsts.length && daysBetween(firsts[0], day) >= 7;
+}
+
+const lines = (n, en) => n + " " + (n === 1 ? en : en + "s");
+// End-of-review summary in words: lines remembered and lines coming back soon. No score.
+export function reviewSummary(good, soon) {
+  if (good && soon) return { en: "Today you remembered " + lines(good, "line") + " well, and " + lines(soon, "line") + " will come back soon.",
+    vi: "Hôm nay bạn nhớ tốt " + good + " câu, " + soon + " câu sẽ quay lại sớm." };
+  if (good) return { en: "Today you remembered " + lines(good, "line") + " well.", vi: "Hôm nay bạn nhớ tốt " + good + " câu." };
+  return { en: lines(soon, "line") + (soon === 1 ? " is" : " are") + " coming back soon, so you can practise " + (soon === 1 ? "it" : "them") + " again.",
+    vi: soon + " câu sẽ quay lại sớm để bạn luyện thêm." };
+}
+
 export async function renderReview(root, go) {
   await Promise.all([loadExplanations(), loadNumbers().catch(e => console.warn(e))]);
   const keys = srs.dueKeys(20);
@@ -65,7 +86,7 @@ export async function renderReview(root, go) {
     } catch (e) { /* pack missing: keep the card for later */ }
   }
   const queue = cards.slice();
-  let done = 0;
+  let done = 0, good = 0, soon = 0, widget = null;
   const simple = isSimple();
   const panel = () => (simple ? "" : mistakesPanel());
 
@@ -79,6 +100,7 @@ export async function renderReview(root, go) {
     const total = srs.totalCount();
     root.innerHTML = '<div class="screen center-screen"><div class="big-emoji" aria-hidden="true">✅</div>' +
       "<h1>" + (done ? bi("Review done!", "Ôn tập xong!") : bi("Nothing to review now", "Chưa có gì cần ôn")) + "</h1>" +
+      (done ? '<p class="rv-summary" id="rv-summary">' + bi(reviewSummary(good, soon)) + "</p>" : "") +
       '<p class="muted">' + (total
         ? bi("Cards come back when it's time to practise them again.", "Thẻ sẽ quay lại khi đến lúc ôn lại.")
         : bi("Finish a lesson to add phrases here.", "Hoàn thành một bài học để thêm cụm từ vào đây.")) + "</p>" +
@@ -89,36 +111,64 @@ export async function renderReview(root, go) {
     wirePanel();
   }
 
+  function head(k, pack) {
+    return '<p class="counter">' + bi(queue.length + " left in this session", "còn " + queue.length + " thẻ trong lượt này") + " · " + esc(pack.icon) + " " + esc(pack.title.en) + "</p>" +
+      '<p class="why-due">🕑 ' + bi(whyDue(k, state.srs[k])) + "</p>";
+  }
+
   function show() {
+    if (widget) { widget.destroy(); widget = null; }
     if (!queue.length) return empty();
     const { k, p, pack } = queue[0];
-    root.innerHTML = '<div class="screen">' +
-      '<p class="counter">' + bi(queue.length + " left in this session", "còn " + queue.length + " thẻ trong lượt này") + " · " + esc(pack.icon) + " " + esc(pack.title.en) + "</p>" +
-      '<p class="why-due">🕑 ' + bi(whyDue(k, state.srs[k])) + "</p>" +
+    const line = phraseLine(pack, p);
+    const attempts = [];
+    let hint = false;
+    root.innerHTML = '<div class="screen">' + head(k, pack) +
       "<h2>" + bi("Say it in English", "Nói bằng tiếng Anh") + "</h2>" +
       '<div class="card prompt-vi">' + esc(p.vi) + "</div>" +
-      '<div id="rv-ans"></div>' +
-      button({ en: "Show answer", vi: "Xem đáp án", kind: "primary sticky", id: "rv-show" }) + "</div>" + panel();
+      '<div id="rv-model">' + (cfg("hints_enabled") ? '<button class="link" id="rv-hint">' + bi("Show the English", "Xem câu tiếng Anh") + "</button>" : "") + "</div>" +
+      '<div id="rv-box"></div></div>' + panel();
     wirePanel();
-    root.querySelector("#rv-show").onclick = () => {
-      root.querySelector("#rv-show").remove();
-      root.querySelector("#rv-ans").innerHTML = phraseCard(p, { vi: false }) +
-        '<p class="muted center">' + bi("How was it?", "Bạn nói thế nào?") + "</p>" +
-        '<div class="grades">' +
-          button({ en: "Again", vi: "Chưa nhớ", kind: "secondary grade-again", id: "g-again" }) +
-          button({ en: "Good", vi: "Nhớ", kind: "primary", id: "g-good" }) +
-          button({ en: "Easy", vi: "Dễ", kind: "secondary grade-easy", id: "g-easy" }) + "</div>";
-      speak(p.en);
-      const g = q => {
-        const again = srs.grade(k, q);
-        countReview();
-        const c = queue.shift();
-        if (again) queue.push(c); else done++;
-        show();
-      };
-      root.querySelector("#g-again").onclick = () => g(srs.GRADES.again);
-      root.querySelector("#g-good").onclick = () => g(srs.GRADES.good);
-      root.querySelector("#g-easy").onclick = () => g(srs.GRADES.easy);
+    const hb = root.querySelector("#rv-hint");
+    if (hb) hb.onclick = () => { hint = true; root.querySelector("#rv-model").innerHTML = phraseCard(p, { vi: false, line }); };
+    widget = mountSpeakCheck(root.querySelector("#rv-box"), {
+      phrases: [p], line, doneOnPass: true,
+      listen: () => attempts.length > 0, // hearing the model before answering would give the answer away
+      onAttempt: r => attempts.push(r),
+      onDone: r => {
+        if (!attempts.length && r) attempts.push(r);
+        reveal(k, p, pack, line, inferGrade({ attempts, hint }), r);
+      },
+    });
+  }
+
+  // The answer: the recorded line plays and the text shows. One tap moves on.
+  function reveal(k, p, pack, line, inferred, r) {
+    if (widget) { widget.destroy(); widget = null; }
+    const pin = !simple && firstWeekOver();
+    let pinned = false;
+    const ok = remembered(inferred);
+    root.innerHTML = '<div class="screen rv-reveal">' + head(k, pack) +
+      '<div class="card prompt-vi">' + esc(p.vi) + "</div>" +
+      (r && r.heard && !r.self ? heardBox(r, r.typed) : "") +
+      '<p class="feedback good">' + (ok && inferred.firstTry ? bi("Nice – you remembered it.", "Tốt lắm – bạn đã nhớ câu này.")
+        : bi("Here it is. Listen, then say it once more.", "Câu đây. Hãy nghe rồi nói lại một lần nữa.")) + "</p>" +
+      phraseCard(p, { vi: false, line }) +
+      (pin ? '<button class="link rv-pin" id="rv-pin" aria-pressed="false">📌 ' + bi("Practise this line again soon", "Luyện lại câu này") + "</button>" : "") +
+      button({ en: "Next", vi: "Tiếp", kind: "primary sticky", id: "rv-next" }) + "</div>" + panel();
+    wirePanel();
+    speak(p.en, { line });
+    const pb = root.querySelector("#rv-pin");
+    if (pb) pb.onclick = () => { pinned = !pinned; pb.setAttribute("aria-pressed", String(pinned)); pb.classList.toggle("on", pinned); };
+    root.querySelector("#rv-next").onclick = () => {
+      stop();
+      srs.gradeInferred(k, inferred);
+      if (pinned) srs.pinEarly(k);
+      if (ok && !pinned) good++; else soon++;
+      countReview();
+      queue.shift();
+      done++;
+      show();
     };
   }
   function wirePanel() {
