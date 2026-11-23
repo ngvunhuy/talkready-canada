@@ -277,8 +277,10 @@
    "en": "Oh, sorry about that. Can I try another card?",
    "vi": "Ồ, xin lỗi nhé. Tôi thử thẻ khác được không?",
    "keywords": [
-    "try",
-    "another",
+    [
+     "another",
+     "again"
+    ],
     "card"
    ]
   },
@@ -564,8 +566,7 @@
       "vi": "Hừm, xin lỗi, thẻ của bạn bị từ chối."
      },
      "you": [
-      "s25",
-      "s26"
+      "s25"
      ],
      "hint": {
       "vi": "Bình tĩnh: xin lỗi và thử thẻ khác hoặc thử lại"
