@@ -905,6 +905,19 @@
      "reply": {
       "en": "Yes, exactly. A busy Saturday with a long line.",
       "vi": "Đúng vậy. Thứ Bảy đông khách, hàng dài."
+     },
+     "offScript": {
+      "kind": "twoInOne",
+      "confirm": [
+       [
+        "saturday",
+        "saturdays"
+       ],
+       [
+        "line",
+        "lineup"
+       ]
+      ]
      }
     },
     {
