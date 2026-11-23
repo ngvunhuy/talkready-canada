@@ -158,7 +158,7 @@ def main():
         page.reload()
         page.wait_for_timeout(2000)
         kept = page.evaluate("caches.match('js/ui/map.js').then(r => !!r)")
-        picker = page.is_visible("#pk-guest")
+        picker = page.is_visible(".screen.picker")
         check("profile picker with a full-mode profile keeps the map offline", picker and kept, {"picker": picker, "cached": kept})
         ctx.close()
 
