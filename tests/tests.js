@@ -390,6 +390,81 @@ async function main() {
       r.improved.type === "grammar" && !/\d/.test(r.improved.en) && hc.buildRecap([counter], { packs: {}, learn: { items: {} } }, t) === null);
   }
 
+  // ---- #23 adaptive role-play levels: per profile per pack, offers only on tap, admin cap is a hard ceiling ----
+  {
+    const lvm = await import("../js/engine/roleplay-level.js");
+    const config = await import("../js/admin-config.js");
+    const { buildFeedback } = await import("../js/engine/roleplay-feedback.js");
+    const { renderPack } = await import("../js/ui/packs.js");
+    const PK = "cafe-counter", counter = await loadPack(PK);
+    const db = () => JSON.parse(localStorage.getItem("talkready.v2")).data;
+    const start = [lvm.rpLevel(PK, a), lvm.rpLevel(PK, b)].join("");
+    storage.activate(a);
+    const runsA = [lvm.recordRun(PK, true), lvm.recordRun(PK, true)];
+    const upA = lvm.acceptOffer(PK, "up");
+    const afterA = [lvm.rpLevel(PK, a), lvm.rpLevel(PK, b), lvm.rpLevel("cafe-09-cash", a)].join("");
+    storage.activate(b);
+    const runsB = [lvm.recordRun(PK, false), lvm.recordRun(PK, true), lvm.recordRun(PK, true)];
+    lvm.dismissOffer(PK, "up");
+    const afterDismiss = lvm.recordRun(PK, true);
+    const upB = [lvm.recordRun(PK, true) === "up" && lvm.acceptOffer(PK, "up"), lvm.recordRun(PK, true), lvm.recordRun(PK, true)];
+    const toThree = lvm.acceptOffer(PK, "up");
+    const downB = [lvm.recordRun(PK, false), lvm.acceptOffer(PK, "down")];
+    storage.save();
+    const saved = db();
+    check("levels: new profiles start at Supported; levels move independently per profile and per pack " + JSON.stringify({ start, runsA, upA, afterA, runsB, toThree, downB }),
+      start === "11" && JSON.stringify(runsA) === '[null,"up"]' && upA === 2 && afterA === "211" && JSON.stringify(runsB) === '[null,null,"up"]' &&
+      toThree === 3 && JSON.stringify(downB) === '["down",2]' && lvm.rpLevel(PK, a) === 2 && lvm.rpLevel(PK, b) === 2 &&
+      saved[a].rpLevels[PK].level === 2 && saved[b].rpLevels[PK].level === 2 && !saved[a].rpLevels["cafe-09-cash"]);
+    check("levels: level up offered after 2 successes in a row (not after a dismiss), level down after an unsuccessful run, never below Supported " + JSON.stringify({ afterDismiss, upB }),
+      afterDismiss === null && JSON.stringify(upB) === '[2,null,"up"]' && lvm.recordRun("cafe-09-cash", false) === null);
+    storage.activate(a);
+    config.setProfile(a, "roleplay_cap", "a1plus");
+    const capRuns = [lvm.recordRun(PK, true), lvm.recordRun(PK, true), lvm.recordRun(PK, true)];
+    const capSet = lvm.setRpLevel(PK, 3, a), ceil = lvm.levelCeiling(a), ceilB = lvm.levelCeiling(b);
+    const el = document.createElement("div");
+    await renderPack(el, () => {}, PK);
+    const l3 = el.querySelector('#pk-level [data-level="3"]'), why = el.querySelector('#pk-level [data-locked-level="3"]');
+    const named = [...el.querySelectorAll("#pk-level .seg-opt")].map(x => x.textContent).join("|");
+    config.setProfile(a, "roleplay_cap", "a0a1");
+    const capped1 = lvm.rpLevel(PK, a);
+    config.setProfile(a, "roleplay_cap", undefined);
+    check("levels: admin cap is a hard ceiling (A1+ cap → Challenge locked with EN+VI reason, no level-up offer) " + JSON.stringify({ capRuns, capSet, ceil, named }),
+      JSON.stringify(capRuns) === "[null,null,null]" && capSet === false && ceil === 2 && ceilB === 3 && l3 && l3.disabled && !!el.querySelector('#pk-level [data-level="2"].on') &&
+      why && /^🔒 Locked: this level is Challenge/.test(why.textContent) && /Đã khoá/.test(why.textContent) && /Supported.*\|.*Standard.*\|.*Challenge/.test(named) &&
+      capped1 === 1 && lvm.rpLevel(PK, a) === 2);
+    config.setProfile(a, "roleplay_cap", "a0a1");
+    lvm.setRpLevel(PK, 2, a);
+    lvm.recordRun(PK, true); lvm.recordRun(PK, true); lvm.dismissOffer(PK, "down", a);
+    config.setProfile(a, "roleplay_cap", undefined);
+    const keptLv = lvm.rpLevel(PK, a), firstAfterCap = lvm.recordRun(PK, true);
+    check("levels: practising under a lower cap keeps the learner's chosen level and does not count towards its level-up " + JSON.stringify({ keptLv, firstAfterCap }),
+      keptLv === 2 && firstAfterCap === null);
+    lvm.setRpLevel(PK, 2, a);
+    config.setProfile(a, "simple_mode", true);
+    await renderPack(el, () => {}, PK);
+    const simpleTxt = el.textContent;
+    config.setProfile(a, "simple_mode", undefined);
+    check("levels: Simple mode pack page has no level UI or level names", !el.querySelector("#pk-level, [data-level]") && !/Supported|Standard|Challenge|Thử thách/.test(simpleTxt));
+    const syn = { turns: [{ other: { en: "A" }, youPhrases: [] }, { other: { en: "B", vi: "b" }, natural: { en: "B fast" }, offScript: { kind: "changeMind", confirm: ["x"], fromLevel: 2 }, youPhrases: [] }] };
+    const lens = [1, 2, 3].map(l => lvm.turnsAt(syn, l).length).join("");
+    const lines = [1, 2, 3].map(l => lvm.otherLine(syn.turns[1], l).en).join("|");
+    const allPacks = (await Promise.all(idx.packs.map(id => loadPack(id))));
+    const sameTurns = allPacks.every(p => p.roleplays.every(r => [1, 2, 3].every(l => lvm.turnsAt(r, l).length === r.turns.length)));
+    const oldPick = (p, pp) => p.roleplays.find(r => !pp.roleplays.includes(r.id)) || p.roleplays[pp.lessons % p.roleplays.length];
+    const pps = [{ lessons: 0, roleplays: [] }, { lessons: 3, roleplays: [counter.roleplays[0].id] }, { lessons: 5, roleplays: counter.roleplays.map(r => r.id) }];
+    const samePick = allPacks.every(p => pps.every(pp => [1, 2].every(l => lvm.nextRoleplay(p, pp, l) === oldPick(p, pp))));
+    const l3pick = pps.map(pp => counter.roleplays.indexOf(lvm.nextRoleplay(counter, pp, 3)));
+    const single = allPacks.find(p => p.roleplays.length === 1);
+    check("levels: off-script turns marked fromLevel skipped below it; natural line only at Challenge; packs without these fields keep every turn; Supported/Standard pick unchanged; Challenge prefers second variants " + JSON.stringify({ lens, lines, l3pick }),
+      lens === "122" && lines === "B|B|B fast" && sameTurns && samePick && l3pick.every(i => i >= 1) && (!single || lvm.nextRoleplay(single, pps[0], 3) === single.roleplays[0]));
+    const rp0 = counter.roleplays[0], ok = { pass: true }, self = { self: true, pass: true }, miss = { pass: false, missing: ["latte"] };
+    const fbs = [[ok, self], [ok, miss]].map(rs => buildFeedback({ ...rp0, turns: rp0.turns.slice(0, 2) }, rs).reached);
+    check("levels: task outcome reached only when every reply ended passed (spoken, typed or I said it) " + JSON.stringify(fbs), JSON.stringify(fbs) === "[true,false]");
+    [a, b].forEach(id => { const st = storage.profileState(id); if (st) st.rpLevels = {}; });
+    storage.save();
+  }
+
   const failed = results.filter(r => !r.ok);
   out.innerHTML = results.map(r => '<span class="' + (r.ok ? "pass" : "fail") + '">' + (r.ok ? "PASS " : "FAIL ") + "</span>" + r.name.replace(/</g, "&lt;") + (r.ok ? "" : "\n    " + r.detail.replace(/</g, "&lt;"))).join("\n") +
     "\n\n" + (results.length - failed.length) + "/" + results.length + " passed";

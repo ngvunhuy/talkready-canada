@@ -25,5 +25,7 @@ export function buildFeedback(rp, results) {
     if (reason) practice.push({ phrase, reason, weight: !r.pass ? 3 : !r.firstPass ? 2 : 1 });
   });
   practice.sort((a, b) => b.weight - a.weight);
-  return { well: well.slice(0, 3), practice: practice.slice(0, MAX_PRACTICE), firstTry, turns: n, hints };
+  // Task outcome reached: every reply ended with the key words (spoken, typed, repair pattern) or "I said it".
+  const reached = results.length === n && results.every(r => r && (r.pass || r.self));
+  return { well: well.slice(0, 3), practice: practice.slice(0, MAX_PRACTICE), firstTry, turns: n, hints, reached };
 }

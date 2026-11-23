@@ -597,3 +597,13 @@ html.vi-minimal .tabs .tab-txt > .vi:not(.en-sub) { display: none; }
 .recap-sign { font-style: italic; }
 .help-list { margin: 6px 0 0; padding-left: 20px; } .help-list li { margin: 8px 0; }
 .help .steps li .vi, .help-list li .vi { display: block; }
+/* Adaptive role-play level (#23): pack-page picker (full mode only) and completion-screen offer */
+.rp-level .seg { margin-bottom: 4px; }
+.seg-opt.locked, .seg-opt:disabled { opacity: .55; cursor: not-allowed; border-style: dashed; }
+.rp-level .lock-why { margin: 4px 0 0; }
+.rp-level-tag { margin: -4px 0 8px; }
+.card.level-offer { border-left: 6px solid var(--sky-ink, #1d5fa8); }
+.level-offer .offer-q { font-weight: 800; margin: 0 0 8px; }
+.level-offer .offer-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.level-offer .offer-acts .btn { flex: 1 1 auto; width: auto; }
+.level-offer .offer-ok { margin: 0; font-weight: 800; }
