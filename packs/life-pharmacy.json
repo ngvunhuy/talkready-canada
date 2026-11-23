@@ -237,8 +237,10 @@
      "mean",
      "check"
     ],
-    "other",
-    "medicine"
+    [
+     "medicine",
+     "medicines"
+    ]
    ]
   },
   {
@@ -249,10 +251,14 @@
    "keywords": [
     [
      "no",
-     "don't"
+     "don't",
+     "not",
+     "none"
     ],
-    "other",
-    "medicine"
+    [
+     "medicine",
+     "medicines"
+    ]
    ]
   },
   {
