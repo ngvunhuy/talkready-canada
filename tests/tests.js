@@ -1177,10 +1177,65 @@ async function main() {
         view.querySelector("#rv-next").click();
         nums.uiRight = { q: state.srs["doctor/d5"].last.q, int: state.srs["doctor/d5"].int };
         check("review numbers: a keyword pass with the wrong number counts as a miss (two vs three days, five vs six dollars, 4.75 vs 4.65); the same number in words or digits counts " + JSON.stringify(nums),
-          JSON.stringify(nums.words) === "[4,75]" && JSON.stringify(nums.digits) === "[4,75]" && Array.isArray(nums.which) && !nums.which.length && nums.kwPasses &&
+          JSON.stringify(nums.words) === '["4","75"]' && JSON.stringify(nums.digits) === '["4","75"]' && Array.isArray(nums.which) && !nums.which.length && nums.kwPasses &&
           nums.threeForTwo === G.again && nums.why === "wrong-number" && nums.twoWord === G.good && nums.twoDigit === G.good && nums.noNumber === G.again &&
           nums.sixForFive === G.again && nums.fiveDigit === G.good && nums.price === G.good && nums.priceWrong === G.again && nums.whichQ === G.good &&
           nums.spokenAlt === G.easy && nums.noTarget && nums.ui.q === G.again && nums.ui.int < 3 && nums.ui.wrongMsg && nums.uiRight.q === G.good && nums.uiRight.int > 3);
+      }
+
+      // Numbers said another way still count: phone digits one by one, times ("half past three"), ordinals ("March fourth"),
+      // "two hundred and ten". Every number-bearing keyword alternative in every pack, put into its line, passes the check.
+      {
+        const { numbersMatch } = await import("../js/srs.js");
+        const { normalize } = await import("../js/speech/keywords.js");
+        const ok = (t, a) => numbersMatch(t, [a]);
+        const phone = "My phone number is 306-555-0142.", birth = "My date of birth is March 4, 1988.";
+        const cases = {
+          phoneDigits: ok(phone, "my phone number is 3065550142"), phoneWords: ok(phone, "my phone number is three zero six five five five zero one four two"),
+          phoneOh: ok(phone, "my phone number is three oh six five five five oh one four two"), phoneGroups: ok(phone, "my phone number is 306 555 0142"),
+          phoneWrong: !ok(phone, "my phone number is 306 555 0143"), phoneWrongWords: !ok(phone, "my phone number is three oh six five five five oh one four three"),
+          halfPast: ok("The meeting is on Thursday at 3:30.", "the meeting is on thursday at half past three"),
+          quarterPast: ok("So, Wednesday at 9:15. Is that right?", "so wednesday at a quarter past nine is that right"),
+          nineFifteen: ok("So, Wednesday at 9:15. Is that right?", "wednesday at nine fifteen"), compact: ok("So, Wednesday at 9:15. Is that right?", "wednesday at 915"),
+          quarterTo: ok("See you at 8:45.", "see you at quarter to nine"), oclock: ok("Come at 3:00.", "come at three o'clock"),
+          halfWrong: !ok("The meeting is on Thursday at 3:30.", "the meeting is on thursday at half past four"),
+          fourth: ok(birth, "my date of birth is march fourth 1988"), fourthOf: ok(birth, "my birthday is the fourth of march nineteen eighty eight"),
+          fourthTh: ok(birth, "my date of birth is march 4th 1988"), fifthWrong: !ok(birth, "my date of birth is march fifth 1988"),
+          firstMonth: ok("It's on May 1.", "it's on may first"), firstNotNumber: ok("Is this your first visit?", "is this your first visit"),
+          cash: ok("I counted the cash. It's two hundred and ten dollars.", "i counted the cash it's 210 dollars"),
+          cashWords: ok("I counted the cash. It's two hundred and ten dollars.", "it's two hundred ten dollars"),
+          cashWrong: !ok("I counted the cash. It's two hundred and ten dollars.", "it's two hundred and twenty dollars"),
+          twelveForTwo: !ok("It started two days ago.", "it started twelve days ago"),
+        };
+        const idx2 = await loadIndex();
+        const fails = [];
+        let tried = 0;
+        const has = (hay, n) => new RegExp("(^| )" + n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "( |$)").test(hay);
+        for (const id of idx2.packs) {
+          const pk = await loadPack(id);
+          for (const p of pk.phrases) {
+            const en = normalize(p.en);
+            for (const g of p.keywords || []) {
+              if (!Array.isArray(g)) continue;
+              const alts = g.map(normalize).filter(x => /\d|zero|one|two|three|four|five|six|seven|eight|nine|ten|twenty|thirty|forty|fifty|hundred|half|quarter|fourth/.test(x));
+              const base = alts.find(x => has(en, x));
+              if (!base) continue;
+              for (const alt of alts) {
+                tried++;
+                const said = en.replace(new RegExp("(^| )" + base.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "( |$)"), "$1" + alt + "$2");
+                if (!ok(p.en, said)) fails.push(id + "/" + p.id + ": " + said);
+              }
+            }
+          }
+        }
+        // Keyword alternatives that are only part of the number (kept so a cut-off recognition still matches the key words)
+        // do not say the number: they stay misses in Review. "nine one one" still counts for 911.
+        const partial = ["cafe-counter/22: that comes to six twenty", "cafe-09-cash/11: that's four seventy", "doctor/d12: it's an emergency please call nine"];
+        cases.nineOneOne = ok("It's an emergency. Please call 911.", "it's an emergency please call nine one one");
+        const unexpected = fails.filter(f => !partial.includes(f));
+        const bad = Object.keys(cases).filter(k => !cases[k]);
+        check("review numbers: the same number said another way counts (phone digits, half/quarter past, ordinals, hundred and ten); every keyword alternative in the packs that says the whole number passes " +
+          JSON.stringify({ bad, tried, partialMisses: fails.length - unexpected.length, unexpected: unexpected.slice(0, 8) }), !bad.length && tried > 200 && !unexpected.length && fails.length === partial.length);
       }
 
       // A pinned miss still due today comes round once more, then the session ends; whyDue and the summary tell the truth.
