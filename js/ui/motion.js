@@ -5,6 +5,7 @@ import { characterSVG, guideId, getCharacter } from "./characters.js";
 import { bi, esc } from "./dom.js";
 import { loadPack, resolve } from "../content-loader.js";
 import { play as sfx, playWhenQuiet } from "./sfx.js";
+import { playing as recordingPlaying } from "../speech/audio.js";
 
 const view = document.getElementById("view");
 const root = document.documentElement;
@@ -232,7 +233,7 @@ function scan() {
 const synth = window.speechSynthesis;
 setInterval(() => {
   if (document.hidden) return;
-  const playing = !!(synth && synth.speaking) || Array.from(document.querySelectorAll("audio")).some(a => !a.paused);
+  const playing = recordingPlaying() || !!(synth && synth.speaking) || Array.from(document.querySelectorAll("audio")).some(a => !a.paused);
   root.classList.toggle("audio-on", playing);
 }, 250);
 

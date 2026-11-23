@@ -35,12 +35,13 @@ self.addEventListener("install", event => {
     for (const u of APP) if (u.startsWith("packs/") && u !== "packs/index.json") walk(await (await cache.match(u)).json());
     await cache.addAll([...want].map(id => new Request("packs/" + id + ".json", { cache: mode })));
     // Carry over packs cached by the previous version (fresh copy if online), so an update keeps them offline.
-    // Audio files are carried over as they are: their URL carries a content hash.
+    // Audio files are carried over as they are (their URL carries a content hash), but only those the current manifest still lists.
+    const audioNow = await currentAudio(cache);
     for (const k of old) {
       const oc = await caches.open(k);
       for (const req of await oc.keys()) {
         const u = new URL(req.url);
-        if (u.pathname.endsWith(".mp3") && u.pathname.includes("/audio/")) { if (!(await cache.match(req))) await cache.put(req.url, await oc.match(req)); continue; }
+        if (isAudioUrl(u)) { if (audioNow.has(req.url) && !(await cache.match(req))) await cache.put(req.url, await oc.match(req)); continue; }
         if (!u.pathname.includes("/packs/") || await cache.match(req)) continue;
         let res = null;
         try { res = await fetch(req.url, { cache: "no-cache" }); } catch (e) { /* offline: keep the old copy */ }
@@ -51,6 +52,15 @@ self.addEventListener("install", event => {
   })());
 });
 
+// Audio file URLs (incl. ?h=<hash>) listed by the cached manifest; superseded recordings are not in it.
+const isAudioUrl = u => u.pathname.includes("/audio/") && u.pathname.endsWith(".mp3");
+async function currentAudio(cache) {
+  const res = await cache.match("audio/manifest.json");
+  const m = res ? await res.json() : { packs: {} };
+  const base = new URL("audio/", self.registration.scope);
+  return new Set(Object.values(m.packs || {}).flatMap(p => Object.values(p.lines || {}).map(e => new URL(e.file + "?h=" + e.hash, base).href)));
+}
+
 // Screens where a reload would interrupt the learner mid-exercise.
 const BUSY = /#\/(lesson|roleplay|review|welcome|placement|drill|numbers)\b/;
 
@@ -58,6 +68,9 @@ self.addEventListener("activate", event => {
   event.waitUntil((async () => {
     const old = (await caches.keys()).filter(k => k !== VERSION);
     for (const k of old) await caches.delete(k);
+    // Drop superseded recordings (regenerated or removed lines) from the current cache.
+    const cache = await caches.open(VERSION), audioNow = await currentAudio(cache);
+    for (const req of await cache.keys()) if (isAudioUrl(new URL(req.url)) && !audioNow.has(req.url)) await cache.delete(req);
     await self.clients.claim();
     // On an update, reload open pages still running the previous cached code, except mid-exercise.
     // The query string forces a full load (same-URL-with-hash navigation would not reload).
@@ -93,7 +106,7 @@ self.addEventListener("fetch", event => {
   if (req.method !== "GET" || new URL(req.url).origin !== self.location.origin) return;
   const url = new URL(req.url);
   const isPack = url.pathname.includes("/packs/") || url.pathname.endsWith("/audio/manifest.json");
-  const isAudio = !isPack && url.pathname.includes("/audio/") && url.pathname.endsWith(".mp3");
+  const isAudio = !isPack && isAudioUrl(url);
   event.respondWith((async () => {
     const cache = await caches.open(VERSION);
     if (isAudio) {
