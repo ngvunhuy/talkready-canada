@@ -1,13 +1,14 @@
 // Offline-first service worker: precaches the app shell plus the packs its data files point to
 // (first lesson `hook`, placement tiers, SOS and repair cards).
 // Other packs are cached when they are first fetched, so packs the learner has opened keep working offline.
+// Pre-recorded audio (audio/*.mp3) is never precached: a pack's files are cached when the pack is opened.
 // Bump VERSION whenever app files or packs change.
-const VERSION = "talkready-v49";
+const VERSION = "talkready-v50";
 const APP = [
   "./", "index.html", "manifest.webmanifest", "css/app.css",
   "css/motion.css", "css/learning.css", "fonts/bvp-Regular.woff2", "fonts/bvp-SemiBold.woff2", "fonts/bvp-ExtraBold.woff2", "icons/icon.svg", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png",
   "js/main.js", "js/practice-clock.js", "js/admin-config.js", "js/levels.js", "js/date.js", "js/storage.js", "js/retention.js", "js/srs.js", "js/content-loader.js",
-  "js/speech/tts.js", "js/speech/recognition.js", "js/speech/keywords.js", "js/speech/recorder.js",
+  "js/speech/tts.js", "js/speech/audio.js", "js/speech/recognition.js", "js/speech/keywords.js", "js/speech/recorder.js",
   "js/ui/dom.js", "js/ui/speak-check.js", "js/ui/onboarding.js", "js/ui/home.js", "js/ui/packs.js", "js/ui/review.js", "js/ui/me.js", "js/ui/help.js", "js/ui/admin.js", "js/ui/profiles.js", "js/ui/backup.js", "js/ui/landing.js", "js/ui/characters.js", "js/ui/motion.js", "js/ui/hero.js", "js/ui/scenes.js", "js/ui/net-status.js", "js/ui/hero-demo.js", "js/ui/repair-card.js", "js/ui/map.js", "js/ui/sfx.js", "js/engine/roleplay-feedback.js",
   "js/engine/lesson-engine.js", "js/engine/steps/index.js", "js/engine/steps/dialogue.js", "js/engine/steps/chunks.js",
   "js/engine/steps/listen-pick.js", "js/engine/steps/word-order.js", "js/engine/steps/shadow.js",
@@ -15,6 +16,7 @@ const APP = [
   "js/learning/explanations.js", "js/learning/mistakes.js", "js/learning/real-world.js", "js/ui/home-cards.js", "js/learning/weakness.js", "js/learning/card.js",
   "js/learning/placement.js", "js/learning/placement-ui.js", "js/learning/variants.js", "js/learning/drill.js", "js/learning/numbers.js", "js/learning/numbers-ui.js",
   "packs/index.json", "packs/characters.json", "packs/explanations.json", "packs/placement.json", "packs/drill-variants.json", "packs/repair-card.json", "packs/numbers-drill.json", "packs/greetings.json", "packs/sos-card.json",
+  "audio/manifest.json", // small index of pre-recorded lines; the MP3s themselves are cached lazily
 ];
 
 self.addEventListener("install", event => {
@@ -33,10 +35,13 @@ self.addEventListener("install", event => {
     for (const u of APP) if (u.startsWith("packs/") && u !== "packs/index.json") walk(await (await cache.match(u)).json());
     await cache.addAll([...want].map(id => new Request("packs/" + id + ".json", { cache: mode })));
     // Carry over packs cached by the previous version (fresh copy if online), so an update keeps them offline.
+    // Audio files are carried over as they are: their URL carries a content hash.
     for (const k of old) {
       const oc = await caches.open(k);
       for (const req of await oc.keys()) {
-        if (!new URL(req.url).pathname.includes("/packs/") || await cache.match(req)) continue;
+        const u = new URL(req.url);
+        if (u.pathname.endsWith(".mp3") && u.pathname.includes("/audio/")) { if (!(await cache.match(req))) await cache.put(req.url, await oc.match(req)); continue; }
+        if (!u.pathname.includes("/packs/") || await cache.match(req)) continue;
         let res = null;
         try { res = await fetch(req.url, { cache: "no-cache" }); } catch (e) { /* offline: keep the old copy */ }
         await cache.put(req.url, res && res.ok ? res : await oc.match(req));
@@ -67,14 +72,42 @@ self.addEventListener("activate", event => {
   })());
 });
 
-// Packs: network first (fresh content) and cached on the way through, fall back to cache. Everything else: cache first.
+// A cached audio file answers <audio> range requests with 206 (Safari needs it to play media from the cache).
+async function ranged(req, res) {
+  const range = req.headers.get("range");
+  const m = range && /bytes=(\d*)-(\d*)/.exec(range);
+  if (!m) return res;
+  const buf = await res.arrayBuffer();
+  const start = m[1] ? +m[1] : Math.max(0, buf.byteLength - +m[2]);
+  const end = m[1] && m[2] ? Math.min(+m[2], buf.byteLength - 1) : buf.byteLength - 1;
+  return new Response(buf.slice(start, end + 1), { status: 206, headers: {
+    "Content-Type": res.headers.get("Content-Type") || "audio/mpeg", "Accept-Ranges": "bytes",
+    "Content-Range": "bytes " + start + "-" + end + "/" + buf.byteLength, "Content-Length": String(end - start + 1) } });
+}
+
+// Packs and the audio manifest: network first (fresh content) and cached on the way through, fall back to cache.
+// Audio files: cached when first fetched (a pack's files are fetched when the pack is opened), keyed by URL incl. ?h=<hash>.
+// Everything else: cache first.
 self.addEventListener("fetch", event => {
   const req = event.request;
   if (req.method !== "GET" || new URL(req.url).origin !== self.location.origin) return;
   const url = new URL(req.url);
-  const isPack = url.pathname.includes("/packs/");
+  const isPack = url.pathname.includes("/packs/") || url.pathname.endsWith("/audio/manifest.json");
+  const isAudio = !isPack && url.pathname.includes("/audio/") && url.pathname.endsWith(".mp3");
   event.respondWith((async () => {
     const cache = await caches.open(VERSION);
+    if (isAudio) {
+      const key = url.origin + url.pathname + url.search; // ?h=<hash>: a regenerated line gets a new cache entry
+      let res = await cache.match(key);
+      if (!res) {
+        try {
+          res = await fetch(key);
+          if (!res.ok) return res;
+          await cache.put(key, res.clone());
+        } catch (e) { return Response.error(); }
+      }
+      return ranged(req, res);
+    }
     if (isPack) {
       try {
         const res = await fetch(req);

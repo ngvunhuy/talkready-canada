@@ -9,6 +9,7 @@ lineRef scheme (stable, derived from pack structure):
   p-<phraseId>            phrase (learner model line, narrator voice)
   d-<index>               dialogue line <index> (speaker "other" = dialogue.character, "you" = narrator)
   rp-<roleplayId>-<turn>  role-play partner line for turn <turn> (role-play character)
+  rp-<roleplayId>-<turn>-natural  Challenge-level natural-speed partner line (if the turn has one)
   rp-<roleplayId>-<turn>-reply  partner reply after the learner's answer (if the turn has one)
   sos-<index>             SOS card phrase <index> (narrator)
 
@@ -52,7 +53,7 @@ def lines_for(pack, casting):
             yield f"d-{i}", learner if l.get("speaker") == "you" else dlg.get("character"), x["en"]
     for rp in pack.get("roleplays", []):
         for t, turn in enumerate(rp.get("turns", [])):
-            for key, suffix in (("other", ""), ("reply", "-reply")):
+            for key, suffix in (("other", ""), ("natural", "-natural"), ("reply", "-reply")):
                 x = resolve(pmap, turn.get(key)) if turn.get(key) is not None else None
                 if x and x.get("en"):
                     yield f"rp-{rp['id']}-{t}{suffix}", rp.get("character"), x["en"]

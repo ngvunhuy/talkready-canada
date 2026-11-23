@@ -1,6 +1,7 @@
 // Situations list, situation page, phrasebook, SOS card and tips — all rendered from pack data.
 import * as srs from "../srs.js";
 import { loadAllPacks, loadPack, resolve } from "../content-loader.js";
+import { warmPack } from "../speech/audio.js";
 import { packProgress } from "../engine/lesson-engine.js";
 import { esc, bi, biVi, button, phraseCard, listenRow } from "./dom.js";
 import { state } from "../storage.js";
@@ -100,6 +101,7 @@ export function emptyNote() {
 
 export async function renderPack(root, go, id) {
   const p = await loadPack(id);
+  warmPack(p.id);
   const lk = lockedForMe(p);
   if (isSimple()) return renderSimplePack(root, go, p, lk);
   const pp = packProgress(p.id);

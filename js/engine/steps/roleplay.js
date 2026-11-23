@@ -1,5 +1,6 @@
 import { esc, bi, button, listenRow } from "../../ui/dom.js";
 import { speak } from "../../speech/tts.js";
+import { phraseLine } from "../../speech/audio.js";
 import { mountSpeakCheck } from "../../ui/speak-check.js";
 import { avatar, setMood, guideId } from "../../ui/characters.js";
 import { buildFeedback } from "../roleplay-feedback.js";
@@ -65,13 +66,15 @@ export default {
       const tapModel = lv >= 2 && hintsOn;
       const hintFirst = lv >= 3 && tapModel;
       const line = otherLine(tr, lv);
+      const ref = { pack: pack.id, ref: "rp-" + rp.id + "-" + turnIndex + (line.natural ? "-natural" : "") };
+      const modelRef = tr.youPhrases.length === 1 ? phraseLine(pack, tr.youPhrases[0]) : null;
       const hintBtn = '<button class="link" id="rp-hint-btn">💡 ' + bi("Hint", "Gợi ý") + "</button>";
       body.innerHTML =
         '<p class="counter">🎯 <span>' + esc(rp.goal.en) + " · " + (t + 1) + "/" + turns.length + '<span class="vi">' + esc(rp.goal.vi || "") + "</span></span></p>" +
         '<div class="scene">' + avatar(who, mood, { cls: "center", role: rp.role }) + "</div>" +
         '<div class="bubble other static"><span class="who">' + esc(pack.roles.other.en) + " · " + esc(pack.roles.other.vi) + "</span>" +
           '<span class="line">' + esc(line.en) + '</span><span class="vi">' + esc(line.vi) + "</span>" +
-          listenRow(line.en, who || "other") + "</div>" +
+          listenRow(line.en, who || "other", { line: ref }) + "</div>" +
         offTag(tr) +
         '<div id="rp-hint">' + ((tapModel ? !hintFirst : hint) ? hintBtn : "") +
           (pack.sosPhrases.length ? '<button class="link" id="rp-sos-btn">🆘 ' + bi("I'm stuck", "Tôi bị bí") + "</button>" : "") +
@@ -117,10 +120,10 @@ export default {
         body.querySelector("#rp-model").innerHTML =
           '<div class="bubble you static"><span class="who">' + bi("Model answer", "Câu mẫu") + "</span>" +
           tr.youPhrases.map(p => '<span class="line">' + esc(p.en) + '</span><span class="vi">' + (p.n ? "#" + p.n + " · " : "") + esc(p.vi) + "</span>").join("") +
-          listenRow(tr.youPhrases.map(p => p.en).join(" ")) + "</div>";
+          listenRow(tr.youPhrases.map(p => p.en).join(" "), "you", { line: modelRef }) + "</div>";
       };
       widget = mountSpeakCheck(body.querySelector("#rp-box"), {
-        phrases: tr.youPhrases,
+        phrases: tr.youPhrases, line: modelRef,
         accept: acceptFor(tr),
         listen: tapModel ? () => res.hint : true,
         onStart: () => showMiss(""),
@@ -137,25 +140,26 @@ export default {
           if (!tapModel) showModel();
         },
         onFail: () => { if (!tapModel) showModel(); },
-        onDone: () => (tr.reply ? reply(tr) : nextTurn()),
+        onDone: () => (tr.reply ? reply(tr, turnIndex) : nextTurn()),
       });
-      speak(line.en, line.natural ? { who: who || "other", rate: 1 } : { who: who || "other" });
+      speak(line.en, line.natural ? { who: who || "other", rate: 1, line: ref } : { who: who || "other", line: ref });
     }
 
     function nextTurn() { t++; t < turns.length ? turn() : done(); }
 
     // The customer answers the learner's check-and-confirm question, then the role-play goes on.
-    function reply(tr) {
+    function reply(tr, turnIndex) {
+      const ref = { pack: pack.id, ref: "rp-" + rp.id + "-" + turnIndex + "-reply" };
       if (widget) { widget.destroy(); widget = null; }
       body.innerHTML =
         '<p class="counter">🎯 <span>' + esc(rp.goal.en) + " · " + (t + 1) + "/" + turns.length + '<span class="vi">' + esc(rp.goal.vi || "") + "</span></span></p>" +
         '<div class="scene">' + avatar(who, "happy", { cls: "center", role: rp.role }) + "</div>" +
         '<div class="bubble other static"><span class="who">' + esc(pack.roles.other.en) + " · " + esc(pack.roles.other.vi) + "</span>" +
           '<span class="line">' + esc(tr.reply.en) + '</span><span class="vi">' + esc(tr.reply.vi || "") + "</span>" +
-          listenRow(tr.reply.en, who || "other") + "</div>" +
+          listenRow(tr.reply.en, who || "other", { line: ref }) + "</div>" +
         button({ en: "Next", vi: "Tiếp theo", kind: "primary sticky", id: "rp-cont" });
       body.querySelector("#rp-cont").onclick = nextTurn;
-      speak(tr.reply.en, { who: who || "other" });
+      speak(tr.reply.en, { who: who || "other", line: ref });
     }
 
     function done() {

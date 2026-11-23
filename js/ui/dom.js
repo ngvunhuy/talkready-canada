@@ -33,20 +33,21 @@ export function button({ en, vi, icon = "", kind = "secondary", id = "", attrs =
 }
 
 // Listen buttons: 1x and 0.75x. Handled by the global [data-say] click handler.
-export function listenRow(text, who = "you", { slow = true } = {}) {
-  const t = esc(text);
+// line: { pack, ref } of a pre-recorded audio file (js/speech/audio.js), if the text has one.
+export function listenRow(text, who = "you", { slow = true, line = null } = {}) {
+  const t = esc(text) + (line ? '" data-pack="' + esc(line.pack) + '" data-ref="' + esc(line.ref) : "");
   return '<div class="listen-row">' +
     '<button class="btn listen" data-say="' + t + '" data-who="' + who + '" data-rate="1" aria-label="Listen / Nghe">🔊 <span>1×</span></button>' +
     (slow ? '<button class="btn listen" data-say="' + t + '" data-who="' + who + '" data-rate="0.75" aria-label="Listen slowly / Nghe chậm">🐢 <span>0.75×</span></button>' : "") +
     "</div>";
 }
 
-export function phraseCard(p, { vi = true, num = true, listen = true, cls = "" } = {}) {
+export function phraseCard(p, { vi = true, num = true, listen = true, cls = "", line = null } = {}) {
   return '<div class="card phrase ' + cls + '">' +
     (num && p.n ? '<div class="num">#' + p.n + "</div>" : "") +
     '<div class="en big-en">' + esc(p.en) + "</div>" +
     (vi && p.vi ? '<div class="vi">' + esc(p.vi) + "</div>" : "") +
-    (listen ? listenRow(p.en) : "") + "</div>";
+    (listen ? listenRow(p.en, "you", { line }) : "") + "</div>";
 }
 
 export function shuffle(a, rnd = Math.random) {

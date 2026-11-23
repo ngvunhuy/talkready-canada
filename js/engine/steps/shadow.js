@@ -1,5 +1,6 @@
 import { bi, button, phraseCard } from "../../ui/dom.js";
 import { speak } from "../../speech/tts.js";
+import { phraseLine } from "../../speech/audio.js";
 import * as recorder from "../../speech/recorder.js";
 import { mountFallback, speechStepsOff } from "../../ui/speak-check.js";
 
@@ -36,7 +37,7 @@ export default {
             '<p class="feedback">' + bi("Listen, then say it aloud 3 times.", "Nghe rồi nói to 3 lần.") + "</p>" + '<div id="sh-box"></div>';
           const forced = speechStepsOff();
           mountFallback(body.querySelector("#sh-box"), {
-            phrases: [p], code: forced ? null : code, forced,
+            phrases: [p], line: phraseLine(ctx.pack, p), code: forced ? null : code, forced,
             retry: forced || !recorder.supported ? null : () => render("ready"), onDone: nextBtn,
           });
           return;
@@ -64,7 +65,7 @@ export default {
 
         const $ = id => body.querySelector(id);
         if ($("#sh-listen")) $("#sh-listen").onclick = async () => {
-          await speak(p.en, { rate: 0.75 });
+          await speak(p.en, { rate: 0.75, line: phraseLine(ctx.pack, p) });
           if (phase === "listen") render("ready");
         };
         if ($("#sh-rec")) $("#sh-rec").onclick = async () => {
