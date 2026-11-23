@@ -792,7 +792,7 @@ async function main() {
   // ---- P0-1 listen-first dialogue + P0-3 scene card ----
   {
     const { gistFor } = await import("../js/engine/gist.js");
-    const { sceneInfo } = await import("../js/engine/scene-card.js");
+    const { sceneInfo, sceneCardHTML } = await import("../js/engine/scene-card.js");
     const { runLesson, LESSON_LOOP } = await import("../js/engine/lesson-engine.js");
     const config = await import("../js/admin-config.js");
     const tts = await import("../js/speech/tts.js");
@@ -826,13 +826,21 @@ async function main() {
     // The scene card is read before she listens: it must not give away the authored gist answer (the answer, or a word
     // that sets it apart from the wrong options, e.g. "latte" in "Một ly latte" vs "Một ly trà").
     const words = t => String(t || "").toLowerCase().replace(/[^\p{L}\p{N}%]+/gu, " ").trim().split(" ").filter(Boolean);
-    const leaks = all.filter(pk => pk.dialogue.gist).map(pk => {
-      const g = pk.dialogue.gist, goal = " " + words(sceneInfo(pk).goal).join(" ") + " ";
+    // Everything she can read before the dialogue: the rendered scene card, the situation title, the pack hook, title and can-do.
+    const leaks = all.filter(pk => pk.dialogue.gist).flatMap(pk => {
+      const g = pk.dialogue.gist, h = pk.hero || {}, card = document.createElement("div");
+      card.innerHTML = sceneCardHTML(pk);
+      const texts = { sceneCard: card.textContent, situation: pk.dialogue.title.vi, situationEn: pk.dialogue.title.en, hook: h.hookVi, hookEn: h.hookEn,
+        title: pk.title.vi, titleEn: pk.title.en, canDo: pk.canDo && pk.canDo.vi, canDoEn: pk.canDo && pk.canDo.en, goal: sceneInfo(pk).goal };
       const right = words(g.options[g.answer].vi), others = new Set(g.options.filter((_, k) => k !== g.answer).flatMap(o => words(o.vi)));
-      const hits = [right.join(" ")].concat(right.filter(w => !others.has(w))).filter(w => goal.includes(" " + w + " "));
-      return hits.length ? pk.id + ": " + hits.join(", ") : "";
-    }).filter(Boolean);
-    check("scene card: no goal gives away its pack's authored gist answer (" + all.filter(pk => pk.dialogue.gist).length + " authored)", !leaks.length, leaks.join("; "));
+      const keys = [right.join(" ")].concat(right.filter(w => !others.has(w)));
+      return Object.entries(texts).map(([field, t]) => {
+        const hay = " " + words(t).join(" ") + " ", hits = keys.filter(w => hay.includes(" " + w + " "));
+        return hits.length ? pk.id + "." + field + ": " + hits.join(", ") : "";
+      }).filter(Boolean);
+    });
+    check("scene card: nothing shown before the dialogue (scene card, situation title, hook, title, can-do) gives away its pack's authored gist answer (" +
+      all.filter(pk => pk.dialogue.gist).length + " authored)", !leaks.length, leaks.join("; "));
     const ji = sceneInfo(all.find(p => p.id === "cafe-job-interview"));
     check("scene card: the person she meets is the dialogue's other speaker, never the modelled job seeker " + JSON.stringify(ji), !/Mai Anh/.test(ji.other) && !ji.charId);
     check("gist: authored for the 3 pilot packs; every fallback answer is a line the other speaker says and every distractor is a pack phrase not in the dialogue (" +
@@ -840,8 +848,10 @@ async function main() {
 
     const proto = HTMLMediaElement.prototype, realPlay = proto.play, played = [];
     const synth = window.speechSynthesis, realSpeak = synth && synth.speak, spoken = [];
-    proto.play = function () { played.push(this.src); setTimeout(() => this.onended && this.onended(), 5); return Promise.resolve(); };
-    if (synth) synth.speak = u => { spoken.push(u.text); setTimeout(() => u.onend && u.onend(), 5); };
+    let inTap = false;
+    const plays = [], utters = [];
+    proto.play = function () { played.push(this.src); plays.push({ el: this, src: this.src, inTap }); setTimeout(() => this.onended && this.onended(), 5); return Promise.resolve(); };
+    if (synth) synth.speak = u => { spoken.push(u.text); utters.push({ text: u.text, inTap }); setTimeout(() => u.onend && u.onend(), 5); };
     const view = Object.assign(document.createElement("div"), { id: "view" });
     document.body.appendChild(view);
     const css = Object.assign(document.createElement("link"), { rel: "stylesheet", href: "css/app.css" });
@@ -860,7 +870,7 @@ async function main() {
         card && view.querySelector("#scene-go") && card.querySelectorAll("button").length === 1 && card.querySelector(".hero-mai") &&
         /Hôm nay: nhận order đồ uống từ Ben/.test(card.textContent) && /Nhân viên pha chế/.test(card.textContent) && /Ben · Khách/.test(card.textContent) &&
         view.querySelector("#scene-go").textContent.trim() === "Bắt đầu" && !enIn(cc, card).length && view.querySelector(".lesson").dataset.register === "scene");
-      view.querySelector("#scene-go").click();
+      inTap = true; view.querySelector("#scene-go").click(); inTap = false; // click() dispatches synchronously: inTap marks the tap
       const lf = () => view.querySelector(".listen-first");
       const peeks = [];
       for (let i = 0; i < 6; i++) { peeks.push(enIn(cc, view.querySelector("#lesson-body")).concat(view.querySelectorAll("#lesson-body .bubble, #lesson-body .line").length ? ["bubble"] : [])); await wait(400); }
@@ -868,6 +878,10 @@ async function main() {
       check("listen-first: phase 1 has no readable English dialogue (no transcript) while it plays; the Vietnamese situation line is on top " + JSON.stringify(peeks.flat()),
         hearPhase === "hear" && peeks.every(p => !p.length) && view.querySelector("#dlg-situation").textContent === cc.dialogue.title.vi &&
         view.querySelector("#dlg-replay") && view.querySelector(".lesson").dataset.register === "listen");
+      const firstLine = plays.find(p => !p.inTap && /audio\/cafe-counter\//.test(p.src));
+      check("listen-first: the scene card's start tap itself calls play() on the shared audio element (and speaks an empty utterance), so the dialogue's later auto-play is allowed on iOS " +
+        JSON.stringify({ inTapPlays: plays.filter(p => p.inTap).length, inTapUtters: utters.filter(u => u.inTap).length, firstLineInTap: firstLine && firstLine.inTap }),
+        plays.length && plays[0].inTap && firstLine && !firstLine.inTap && firstLine.el === plays[0].el && utters.some(u => u.inTap && u.text === ""));
       check("listen-first: a speaking indicator follows the voice, recorded audio plays for the pilot pack",
         played.some(src => /audio\/cafe-counter\/d-\d+\.mp3/.test(src)) && !!view.querySelector("#dlg-stage").dataset.speaking);
       await until(() => lf() && lf().dataset.phase === "gist");
@@ -921,7 +935,7 @@ async function main() {
         await wait(300);
         const leak = enIn(food, view.querySelector("#lesson-body"));
         await until(() => lf() && lf().dataset.phase === "gist");
-        phases[label] = { simple: config.isSimple(), hasCard, leak, phase: lf().dataset.phase, q: (view.querySelector(".gist-q") || {}).textContent, spoke: spoken.length };
+        phases[label] = { simple: config.isSimple(), hasCard, leak, phase: lf().dataset.phase, q: (view.querySelector(".gist-q") || {}).textContent, spoke: spoken.filter(Boolean).length };
         run.destroy();
       }
       config.setProfile(a, "simple_mode", undefined); config.setProfile(a, "audio_only", undefined);
@@ -940,7 +954,13 @@ async function main() {
           notice: /Không phát được âm thanh trên thiết bị này/.test(view.querySelector("#dlg-status").textContent) && /No audio on this device/.test(view.querySelector("#dlg-status").textContent),
           replayShown: getComputedStyle(view.querySelector("#dlg-replay")).display !== "none" };
         if (view.querySelector("#dlg-read")) {
+          document.documentElement.classList.add("vi-fade");
           view.querySelector("#dlg-read").click();
+          const focusable = [...view.querySelectorAll("#lesson-body :is(button, a[href], input, select, textarea, [tabindex])")].filter(el => el.getClientRects().length);
+          r.dead = focusable.filter(el => el.id !== "dlg-next").map(el => el.id || el.className);
+          r.lineTags = [...new Set([...view.querySelectorAll(".bubble")].map(b => b.tagName))];
+          r.viShown = [...view.querySelectorAll(".bubble .vi")].every(v => getComputedStyle(v).display !== "none");
+          document.documentElement.classList.remove("vi-fade");
           const bs = [...view.querySelectorAll(".bubble")];
           r.reveal = lf().dataset.phase === "reveal" && bs.length === food.dialogue.lines.length && bs.every(b => getComputedStyle(b).display !== "none") &&
             getComputedStyle(view.querySelector("#dlg-next")).display !== "none" && getComputedStyle(view.querySelector("#dlg-all")).display === "none" &&
@@ -953,6 +973,7 @@ async function main() {
       }
       check("listen-first: with no voice and no recording the quiz never opens on silence; a bilingual notice leads straight to reading; with a voice the flow is unchanged " + JSON.stringify(noVoice),
         noVoice["no voice"].phase === "noaudio" && !noVoice["no voice"].quiz && !noVoice["no voice"].spoke && noVoice["no voice"].notice && !noVoice["no voice"].replayShown && noVoice["no voice"].reveal === true &&
+        !noVoice["no voice"].dead.length && noVoice["no voice"].lineTags.join() === "DIV" && noVoice["no voice"].viShown &&
         noVoice.voice.phase === "gist" && noVoice.voice.quiz && noVoice.voice.spoke === food.dialogue.lines.length && !noVoice.voice.notice);
     } finally {
       css.remove();
