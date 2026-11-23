@@ -87,6 +87,7 @@ export async function renderReview(root, go) {
   }
   const queue = cards.slice();
   let done = 0, widget = null;
+  const again = new Set();
   const outcome = new Map(); // card -> remembered on its first showing this session
   const simple = isSimple();
   const panel = () => (simple ? "" : mistakesPanel());
@@ -177,7 +178,7 @@ export async function renderReview(root, go) {
       if (!outcome.has(k)) outcome.set(k, ok && !pinned); // a line missed then recalled later in the session still comes back soon
       countReview();
       const c = queue.shift();
-      if (!pinned && state.srs[k] && state.srs[k].due <= today()) queue.push(c); // still due today: it comes round again
+      if (!again.has(k) && state.srs[k] && state.srs[k].due <= today()) { again.add(k); queue.push(c); } // still due today: it comes round once more
       done++;
       show();
     };
