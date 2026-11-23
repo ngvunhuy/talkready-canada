@@ -1,0 +1,754 @@
+{
+ "schemaVersion": 1,
+ "id": "cafe-39-closing",
+ "version": 1,
+ "status": "complete",
+ "level": "a2",
+ "icon": "🌙",
+ "title": {
+  "en": "Café 39 · Shift simulation: closing the café",
+  "vi": "Cà phê 39 · Mô phỏng ca làm: đóng cửa quán"
+ },
+ "canDo": {
+  "en": "I can close the café: call last orders, share the cleaning jobs, count the cash with my manager, Jake, and give a handover.",
+  "vi": "Tôi có thể đóng cửa quán: báo gọi món lần cuối, chia việc dọn dẹp, đếm tiền cùng quản lý, anh Jake, và bàn giao ca."
+ },
+ "taskOutcome": {
+  "en": "I can close the café and count the cash with my manager.",
+  "vi": "Tôi có thể đóng cửa quán và đếm tiền cùng quản lý.",
+  "can": {
+   "en": "I can close the café with my team",
+   "vi": "Tôi có thể đóng cửa quán cùng đồng nghiệp"
+  }
+ },
+ "hero": {
+  "character": "nora",
+  "scene": "cafe",
+  "hookEn": "9:50 p.m. Last orders, then clean up and count the cash with Jake.",
+  "hookVi": "9 giờ 50 tối. Gọi món lần cuối, rồi dọn dẹp và đếm tiền cùng anh Jake."
+ },
+ "roles": {
+  "you": {
+   "en": "Barista",
+   "vi": "Nhân viên pha chế"
+  },
+  "other": {
+   "en": "Customers and team",
+   "vi": "Khách và đồng nghiệp"
+  }
+ },
+ "phrases": [
+  {
+   "id": "1",
+   "n": 1,
+   "en": "We are about to close.",
+   "vi": "Chúng tôi sắp đóng cửa rồi ạ.",
+   "keywords": [
+    "about",
+    "close"
+   ]
+  },
+  {
+   "id": "2",
+   "n": 2,
+   "en": "Last call! Anything else?",
+   "vi": "Gọi món lần cuối! Còn gì nữa không ạ?",
+   "keywords": [
+    "last",
+    "call"
+   ]
+  },
+  {
+   "id": "3",
+   "n": 3,
+   "en": "We close in ten minutes.",
+   "vi": "Mười phút nữa chúng tôi đóng cửa.",
+   "keywords": [
+    "close",
+    [
+     "ten",
+     "10"
+    ],
+    "minutes"
+   ]
+  },
+  {
+   "id": "4",
+   "n": 4,
+   "en": "Sorry, we are closed now.",
+   "vi": "Xin lỗi, giờ chúng tôi đóng cửa rồi.",
+   "keywords": [
+    "closed",
+    "now"
+   ]
+  },
+  {
+   "id": "5",
+   "n": 5,
+   "en": "We open again at seven tomorrow.",
+   "vi": "Ngày mai 7 giờ chúng tôi mở cửa lại.",
+   "keywords": [
+    "open",
+    "tomorrow"
+   ]
+  },
+  {
+   "id": "6",
+   "n": 6,
+   "en": "Have a good night!",
+   "vi": "Chúc bạn buổi tối vui vẻ!",
+   "keywords": [
+    "good",
+    "night"
+   ]
+  },
+  {
+   "id": "7",
+   "n": 7,
+   "en": "Thanks for coming!",
+   "vi": "Cảm ơn bạn đã ghé!",
+   "keywords": [
+    "thanks",
+    "coming"
+   ]
+  },
+  {
+   "id": "8",
+   "n": 8,
+   "en": "Sorry, the coffee machine is off.",
+   "vi": "Xin lỗi, máy pha cà phê đã tắt rồi.",
+   "keywords": [
+    "machine",
+    "off"
+   ]
+  },
+  {
+   "id": "9",
+   "n": 9,
+   "en": "We can make tea or a cold drink.",
+   "vi": "Chúng tôi có thể làm trà hoặc đồ uống lạnh.",
+   "keywords": [
+    "tea",
+    "cold",
+    "drink"
+   ]
+  },
+  {
+   "id": "10",
+   "n": 10,
+   "en": "I'll clean the tables, and you do the dishes.",
+   "vi": "Tôi lau bàn, còn bạn rửa chén.",
+   "keywords": [
+    "tables",
+    "dishes"
+   ]
+  },
+  {
+   "id": "11",
+   "n": 11,
+   "en": "I'll mop the floor and take out the trash.",
+   "vi": "Tôi sẽ lau sàn và đổ rác.",
+   "keywords": [
+    "mop",
+    "floor",
+    [
+     "trash",
+     "garbage"
+    ]
+   ]
+  },
+  {
+   "id": "12",
+   "n": 12,
+   "en": "The espresso machine is clean and off.",
+   "vi": "Máy pha espresso đã sạch và tắt rồi.",
+   "keywords": [
+    "machine",
+    "clean",
+    "off"
+   ]
+  },
+  {
+   "id": "13",
+   "n": 13,
+   "en": "Jake, the register is ready to count.",
+   "vi": "Anh Jake, quầy thu ngân sẵn sàng để đếm tiền rồi.",
+   "keywords": [
+    "jake",
+    "register",
+    "count"
+   ]
+  },
+  {
+   "id": "14",
+   "n": 14,
+   "en": "I counted the cash. It's two hundred and ten dollars.",
+   "vi": "Tôi đã đếm tiền. Có hai trăm mười đô.",
+   "keywords": [
+    [
+     "counted",
+     "count"
+    ],
+    "hundred",
+    [
+     "ten",
+     "210"
+    ]
+   ]
+  },
+  {
+   "id": "15",
+   "n": 15,
+   "en": "The cash is five dollars short.",
+   "vi": "Tiền mặt bị thiếu năm đô.",
+   "keywords": [
+    "cash",
+    [
+     "five",
+     "5"
+    ],
+    "short"
+   ]
+  },
+  {
+   "id": "16",
+   "n": 16,
+   "en": "Let me count it again.",
+   "vi": "Để tôi đếm lại.",
+   "keywords": [
+    "count",
+    "again"
+   ]
+  },
+  {
+   "id": "17",
+   "n": 17,
+   "en": "Here is a quick handover.",
+   "vi": "Đây là phần bàn giao nhanh.",
+   "keywords": [
+    [
+     "handover",
+     "hand over"
+    ]
+   ]
+  },
+  {
+   "id": "18",
+   "n": 18,
+   "en": "We are low on oat milk.",
+   "vi": "Quán sắp hết sữa yến mạch.",
+   "keywords": [
+    "low",
+    [
+     "oat",
+     "oats"
+    ],
+    "milk"
+   ]
+  },
+  {
+   "id": "19",
+   "n": 19,
+   "en": "See you tomorrow!",
+   "vi": "Hẹn gặp lại ngày mai!",
+   "keywords": [
+    "see",
+    "tomorrow"
+   ]
+  },
+  {
+   "id": "20",
+   "n": 20,
+   "en": "Just to confirm, you would like a mint tea, not a hot chocolate?",
+   "vi": "Xác nhận lại nhé, bạn muốn trà bạc hà, không phải sô-cô-la nóng ạ?",
+   "keywords": [
+    [
+     "confirm",
+     "confirming"
+    ],
+    [
+     "mint",
+     "tea"
+    ],
+    "chocolate"
+   ]
+  },
+  {
+   "id": "21",
+   "n": 21,
+   "en": "Sorry, let me check — do you mean the floor first, then the cash?",
+   "vi": "Xin lỗi, để em kiểm tra lại — ý anh là lau sàn trước, rồi mới đếm tiền ạ?",
+   "keywords": [
+    [
+     "mean",
+     "check"
+    ],
+    "floor",
+    "cash"
+   ]
+  },
+  {
+   "id": "22",
+   "n": 22,
+   "en": "So, two cookies to go. Is that right?",
+   "vi": "Vậy là hai bánh quy mang đi. Đúng không ạ?",
+   "keywords": [
+    [
+     "is that right",
+     "that right"
+    ],
+    [
+     "two",
+     "2"
+    ],
+    [
+     "cookies",
+     "cookie"
+    ]
+   ]
+  },
+  {
+   "id": "23",
+   "n": 23,
+   "en": "Let me unlock the door for you.",
+   "vi": "Để tôi mở khóa cửa cho bạn.",
+   "keywords": [
+    "unlock",
+    "door"
+   ]
+  },
+  {
+   "id": "24",
+   "n": 24,
+   "en": "Let me ask my manager.",
+   "vi": "Để tôi hỏi quản lý.",
+   "keywords": [
+    "ask",
+    "manager"
+   ]
+  },
+  {
+   "id": "25",
+   "n": 25,
+   "en": "Can you wait one moment, please?",
+   "vi": "Bạn chờ một chút được không ạ?",
+   "keywords": [
+    "wait",
+    "moment"
+   ]
+  },
+  {
+   "id": "26",
+   "n": 26,
+   "en": "Sorry, I can only make tea now.",
+   "vi": "Xin lỗi, giờ tôi chỉ pha được trà thôi.",
+   "keywords": [
+    "only",
+    "tea"
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "en": "Ten minutes before closing, tell customers kindly: “We close in ten minutes. Last call! Anything else?”",
+   "vi": "Mười phút trước giờ đóng cửa, báo khách thật nhẹ nhàng: “We close in ten minutes. Last call! Anything else?”"
+  },
+  {
+   "en": "Share the cleaning jobs with one sentence: “I'll clean the tables, and you do the dishes.”",
+   "vi": "Chia việc dọn dẹp bằng một câu: “I'll clean the tables, and you do the dishes.”"
+  },
+  {
+   "en": "Cash-out means counting the money in the register with the manager. If the cash is short, say it right away: “The cash is five dollars short.” Telling Jake early is the right thing to do.",
+   "vi": "Cash-out là đếm tiền trong quầy thu ngân cùng quản lý. Nếu thiếu tiền, hãy nói ngay: “The cash is five dollars short.” Báo anh Jake sớm là việc đúng."
+  },
+  {
+   "en": "Safety rule: never walk to the bank or the car alone with the cash. Ask Jake.",
+   "vi": "Quy tắc an toàn: đừng bao giờ một mình mang tiền ra ngân hàng hoặc ra xe. Hãy hỏi anh Jake."
+  }
+ ],
+ "dialogue": {
+  "title": {
+   "en": "Closing time",
+   "vi": "Giờ đóng cửa"
+  },
+  "character": "nora",
+  "lines": [
+   {
+    "speaker": "other",
+    "en": "Hi! Are you still open?",
+    "vi": "Chào! Quán còn mở không?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "1"
+   },
+   {
+    "speaker": "you",
+    "phrase": "3"
+   },
+   {
+    "speaker": "other",
+    "en": "Can I get a latte?",
+    "vi": "Cho tôi một ly latte được không?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "8"
+   },
+   {
+    "speaker": "you",
+    "phrase": "9"
+   },
+   {
+    "speaker": "other",
+    "en": "A tea, then. Thanks.",
+    "vi": "Vậy cho tôi trà. Cảm ơn."
+   },
+   {
+    "speaker": "you",
+    "phrase": "2"
+   },
+   {
+    "speaker": "other",
+    "en": "No, that's all. Good night!",
+    "vi": "Không, vậy thôi. Chúc ngủ ngon!"
+   },
+   {
+    "speaker": "you",
+    "phrase": "7"
+   },
+   {
+    "speaker": "you",
+    "phrase": "6"
+   },
+   {
+    "speaker": "other",
+    "en": "We're closed. Let's clean up!",
+    "vi": "(Chị Mai Anh, đồng nghiệp) Đóng cửa rồi. Mình dọn dẹp thôi!"
+   },
+   {
+    "speaker": "you",
+    "phrase": "10"
+   },
+   {
+    "speaker": "other",
+    "en": "Time to count the cash.",
+    "vi": "(Anh Jake, quản lý) Đến giờ đếm tiền rồi."
+   },
+   {
+    "speaker": "you",
+    "phrase": "14"
+   }
+  ]
+ },
+ "chunks": [
+  "3",
+  "2",
+  "10",
+  "14",
+  "15"
+ ],
+ "roleplays": [
+  {
+   "id": "last-orders",
+   "icon": "🌙",
+   "character": "nora",
+   "mood": "listening",
+   "title": {
+    "en": "Last orders",
+    "vi": "Gọi món lần cuối"
+   },
+   "goal": {
+    "en": "Tell customers you close soon, help the last customers, and say good night.",
+    "vi": "Báo khách quán sắp đóng cửa, phục vụ những vị khách cuối, và chúc ngủ ngon."
+   },
+   "taskOutcome": {
+    "en": "I can call last orders and close kindly.",
+    "vi": "Tôi có thể báo gọi món lần cuối và đóng cửa thật lịch sự.",
+    "can": {
+     "en": "I can call last orders at closing time",
+     "vi": "Tôi có thể báo gọi món lần cuối khi đóng cửa"
+    }
+   },
+   "turns": [
+    {
+     "other": {
+      "en": "Hi! Are you still open?",
+      "vi": "Chào! Quán còn mở không?"
+     },
+     "you": [
+      "1",
+      "3"
+     ],
+     "hint": {
+      "vi": "Quán sắp đóng cửa; mười phút nữa đóng"
+     },
+     "mood": "greeting"
+    },
+    {
+     "other": {
+      "en": "Great. A medium latte, please.",
+      "vi": "Tuyệt. Cho tôi một ly latte cỡ vừa."
+     },
+     "you": [
+      "8",
+      "9"
+     ],
+     "hint": {
+      "vi": "Máy pha cà phê đã tắt; có thể pha trà hoặc đồ uống lạnh"
+     }
+    },
+    {
+     "other": {
+      "en": "Oh. Okay, a hot chocolate — no, wait, a mint tea, please.",
+      "vi": "Ồ. Được, một ly sô-cô-la nóng — à không, khoan, cho tôi trà bạc hà."
+     },
+     "you": [
+      "20"
+     ],
+     "hint": {
+      "vi": "Khách đổi ý: xác nhận lại đồ uống"
+     },
+     "offScript": {
+      "kind": "changeMind",
+      "confirm": [
+       "mint",
+       "tea",
+       "chocolate"
+      ]
+     },
+     "reply": {
+      "en": "Yes, a mint tea. Not a hot chocolate.",
+      "vi": "Đúng, trà bạc hà. Không phải sô-cô-la nóng."
+     }
+    },
+    {
+     "other": {
+      "en": "Hi, sorry! Canigeta two cookies to go?",
+      "vi": "(Giọng thứ hai – Gord, khách khác, giọng Canada, nói nhanh, nối chữ) Chào, xin lỗi! Cho tôi hai bánh quy mang đi?"
+     },
+     "you": [
+      "22"
+     ],
+     "hint": {
+      "vi": "Khách nói nhanh: “Canigeta…” = “Can I get a…”. Nói lại để kiểm tra: “So, … Is that right?”"
+     },
+     "reply": {
+      "en": "Yes! “Can I get two cookies to go?” Thanks, eh!",
+      "vi": "Đúng rồi! “Can I get two cookies to go?” (Cho tôi hai bánh quy mang đi.) Cảm ơn nhé!"
+     }
+    },
+    {
+     "other": {
+      "en": "Mmm, this tea is good.",
+      "vi": "(Nora) Ừm, trà này ngon quá."
+     },
+     "you": [
+      "2"
+     ],
+     "hint": {
+      "vi": "Gọi món lần cuối! Còn gì nữa không?"
+     }
+    },
+    {
+     "other": {
+      "en": "No, thanks. Oh, it's ten o'clock!",
+      "vi": "(Nora) Không, cảm ơn. Ôi, mười giờ rồi!"
+     },
+     "you": [
+      "7",
+      "6"
+     ],
+     "hint": {
+      "vi": "Cảm ơn đã đến; chúc buổi tối vui vẻ"
+     },
+     "mood": "happy"
+    },
+    {
+     "other": {
+      "en": "Hello? Can I get a coffee?",
+      "vi": "(Một người gõ cửa) Xin chào? Cho tôi một ly cà phê được không?"
+     },
+     "you": [
+      "4",
+      "5"
+     ],
+     "hint": {
+      "vi": "Xin lỗi, quán đóng cửa rồi; bảy giờ sáng mai mở lại"
+     }
+    }
+   ]
+  },
+  {
+   "id": "cash-out",
+   "icon": "💵",
+   "character": "baohoa",
+   "mood": "listening",
+   "title": {
+    "en": "Clean up and cash out with Jake",
+    "vi": "Dọn dẹp và đếm tiền với anh Jake"
+   },
+   "goal": {
+    "en": "Share the cleaning with Mai Anh, count the cash with Jake, report a problem early, and give a handover.",
+    "vi": "Chia việc dọn dẹp với chị Mai Anh, đếm tiền với anh Jake, báo vấn đề sớm, và bàn giao ca."
+   },
+   "taskOutcome": {
+    "en": "I can count the cash with my manager and report a problem early.",
+    "vi": "Tôi có thể đếm tiền cùng quản lý và báo vấn đề sớm.",
+    "can": {
+     "en": "I can do the cash-out with my manager",
+     "vi": "Tôi có thể đếm tiền cuối ca cùng quản lý"
+    }
+   },
+   "turns": [
+    {
+     "other": {
+      "en": "Hi, I'm Mai Anh, the senior barista. We're closed. Let's clean up!",
+      "vi": "Chào em, chị là Mai Anh, nhân viên pha chế lâu năm. Đóng cửa rồi. Mình dọn dẹp thôi!"
+     },
+     "you": [
+      "10"
+     ],
+     "hint": {
+      "vi": "Bạn lau bàn, chị ấy rửa chén"
+     },
+     "mood": "greeting"
+    },
+    {
+     "other": {
+      "en": "Okay! What else?",
+      "vi": "Được! Còn gì nữa?"
+     },
+     "you": [
+      "11"
+     ],
+     "hint": {
+      "vi": "Bạn sẽ lau sàn và đổ rác"
+     }
+    },
+    {
+     "other": {
+      "en": "Is the espresso machine done?",
+      "vi": "Máy pha espresso xong chưa em?"
+     },
+     "you": [
+      "12"
+     ],
+     "hint": {
+      "vi": "Máy espresso đã sạch và tắt"
+     }
+    },
+    {
+     "other": {
+      "en": "Hi, it's Jake. Can we count now?",
+      "vi": "(Giọng thứ hai – anh Jake, quản lý) Chào, anh Jake đây. Mình đếm tiền bây giờ được không?"
+     },
+     "you": [
+      "13"
+     ],
+     "hint": {
+      "vi": "Báo anh Jake: quầy thu ngân sẵn sàng để đếm"
+     }
+    },
+    {
+     "other": {
+      "en": "Okay — finish the floor, and then count the cash with me.",
+      "vi": "(Anh Jake) Được — lau sàn xong, rồi đếm tiền với anh nhé."
+     },
+     "you": [
+      "21"
+     ],
+     "hint": {
+      "vi": "Hai việc trong một câu: nói lại thứ tự để kiểm tra"
+     },
+     "offScript": {
+      "kind": "twoInOne",
+      "confirm": [
+       "floor",
+       "cash"
+      ]
+     },
+     "reply": {
+      "en": "Yes, the floor first, then the cash.",
+      "vi": "Đúng, lau sàn trước, rồi đếm tiền."
+     }
+    },
+    {
+     "other": {
+      "en": "How much is in the drawer?",
+      "vi": "(Anh Jake) Trong ngăn kéo có bao nhiêu tiền?"
+     },
+     "you": [
+      "14"
+     ],
+     "hint": {
+      "vi": "Đã đếm: hai trăm mười đô"
+     }
+    },
+    {
+     "other": {
+      "en": "Hmm. The report says two hundred and fifteen.",
+      "vi": "(Anh Jake) Hừm. Báo cáo ghi là hai trăm mười lăm."
+     },
+     "you": [
+      "15",
+      "16"
+     ],
+     "hint": {
+      "vi": "Báo ngay: thiếu năm đô; để tôi đếm lại"
+     }
+    },
+    {
+     "other": {
+      "en": "Thanks for telling me right away. Okay, it's fine now. Anything for the morning team?",
+      "vi": "(Anh Jake) Cảm ơn em đã báo ngay. Được rồi, giờ ổn rồi. Có gì cần bàn giao cho ca sáng không?"
+     },
+     "you": [
+      "17",
+      "18"
+     ],
+     "hint": {
+      "vi": "Bàn giao nhanh; sắp hết sữa yến mạch"
+     }
+    },
+    {
+     "other": {
+      "en": "Got it. I'll order more. Good night!",
+      "vi": "(Anh Jake) Rõ rồi. Anh sẽ đặt thêm. Chúc ngủ ngon!"
+     },
+     "you": [
+      "19",
+      "6"
+     ],
+     "hint": {
+      "vi": "Hẹn mai gặp lại; chúc buổi tối vui vẻ"
+     },
+     "mood": "happy"
+    }
+   ]
+  }
+ ],
+ "sos": {
+  "title": {
+   "en": "When closing gets tricky",
+   "vi": "Khi đóng cửa gặp khó"
+  },
+  "phrases": [
+   {
+    "en": "Never walk to the bank or the car alone with the cash. Ask Jake.",
+    "vi": "Đừng bao giờ một mình mang tiền ra ngân hàng hoặc ra xe. Hãy hỏi anh Jake."
+   },
+   "24",
+   "25",
+   "26",
+   "23"
+  ]
+ },
+ "missions": [
+  {
+   "id": "good-night",
+   "en": "This week, say “Have a good night!” to someone when you leave a shop or work. Tap Done when you did it.",
+   "vi": "Tuần này, hãy nói “Have a good night!” với ai đó khi bạn rời cửa hàng hoặc chỗ làm. Làm xong thì chạm Xong."
+  }
+ ]
+}
