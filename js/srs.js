@@ -232,13 +232,16 @@ export function numbersMatch(target, texts) {
   const isMonth = n => n[0] === "m";
   const want = numbersIn(target);
   if (!want.length) return true;
+  const words = t => String(t || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim().split(" ").filter(Boolean);
+  const tw = words(target), afterOne = new Set(tw.flatMap((w, i) => (w === "one" && tw[i + 1] ? [tw[i + 1]] : [])));
   const wantMonths = want.filter(isMonth), wantRest = want.filter(n => !isMonth(n));
   const covers = (need, have) => { const left = have.slice(); return need.every(n => { const i = left.indexOf(n); if (i < 0) return false; left.splice(i, 1); return true; }); };
   return [].concat(texts).flatMap(dateReadings).some(tx => {
     const got = numbersIn(tx);
     if (!covers(wantMonths, got.filter(isMonth))) return false; // months by name, in any order ("the fourth of March")
     const rest = got.filter(n => !isMonth(n));
-    const ones = rest.length ? [] : (String(tx).toLowerCase().match(/\ban?\b/g) || []).map(() => "1"); // "a moment" is "one moment", unless another number is said
+    const at = words(tx); // "a muffin" is "one muffin" only where the target says "one muffin" (not "a time" for "one step")
+    const ones = at.flatMap((w, i) => (/^an?$/.test(w) && afterOne.has(at[i + 1]) ? ["1"] : []));
     if (!wantRest.length || covers(wantRest.map(strip), rest.concat(ones).map(strip))) return true;
     const seq = wantRest.join("");
     for (let i = 0; i < rest.length; i++) for (let j = i, run = ""; j < rest.length && run.length < seq.length; j++) if ((run += rest[j]) === seq) return true;
