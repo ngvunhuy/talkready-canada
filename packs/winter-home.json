@@ -2,11 +2,11 @@
  "schemaVersion": 1,
  "id": "winter-home",
  "version": 1,
- "status": "starter",
+ "status": "complete",
  "icon": "❄️",
  "title": {
-  "en": "Winter & home",
-  "vi": "Mùa đông & nhà ở"
+  "en": "Housing & winter",
+  "vi": "Nhà ở & mùa đông"
  },
  "canDo": {
   "en": "I can tell my landlord about a problem and ask when it will be fixed.",
@@ -44,7 +44,8 @@
    "keywords": [
     "heat",
     "working"
-   ]
+   ],
+   "section": "call"
   },
   {
    "id": "w2",
@@ -52,7 +53,8 @@
    "vi": "Có ai sửa giúp được không?",
    "keywords": [
     "fix"
-   ]
+   ],
+   "section": "call"
   },
   {
    "id": "w3",
@@ -61,7 +63,8 @@
    "keywords": [
     "when",
     "come"
-   ]
+   ],
+   "section": "call"
   },
   {
    "id": "w4",
@@ -70,7 +73,8 @@
    "keywords": [
     "leak",
     "bathroom"
-   ]
+   ],
+   "section": "call"
   },
   {
    "id": "w5",
@@ -79,7 +83,8 @@
    "keywords": [
     "live",
     "apartment"
-   ]
+   ],
+   "section": "call"
   },
   {
    "id": "w6",
@@ -88,7 +93,8 @@
    "keywords": [
     "since",
     "night"
-   ]
+   ],
+   "section": "call"
   },
   {
    "id": "w7",
@@ -97,7 +103,8 @@
    "keywords": [
     "thanks",
     "good"
-   ]
+   ],
+   "section": "call"
   },
   {
    "id": "w8",
@@ -106,7 +113,8 @@
    "keywords": [
     "shovel",
     "snow"
-   ]
+   ],
+   "section": "winter"
   },
   {
    "id": "w9",
@@ -115,7 +123,8 @@
    "keywords": [
     "garbage",
     "recycling"
-   ]
+   ],
+   "section": "ask"
   },
   {
    "id": "w10",
@@ -123,7 +132,8 @@
    "vi": "Cẩn thận, đường trơn đấy!",
    "keywords": [
     "icy"
-   ]
+   ],
+   "section": "winter"
   },
   {
    "id": "w11",
@@ -132,7 +142,8 @@
    "keywords": [
     "emergency",
     "today"
-   ]
+   ],
+   "section": "urgent"
   },
   {
    "id": "w12",
@@ -141,7 +152,8 @@
    "keywords": [
     "smell",
     "gas"
-   ]
+   ],
+   "section": "urgent"
   },
   {
    "id": "w13",
@@ -150,6 +162,211 @@
    "keywords": [
     "speak",
     "slowly"
+   ],
+   "section": "urgent"
+  },
+  {
+   "id": "w14",
+   "section": "call",
+   "en": "There is water under the sink.",
+   "vi": "Có nước dưới bồn rửa.",
+   "keywords": [
+    "water",
+    "sink"
+   ]
+  },
+  {
+   "id": "w15",
+   "section": "call",
+   "en": "The power is out.",
+   "vi": "Nhà bị mất điện.",
+   "keywords": [
+    "power",
+    "out"
+   ]
+  },
+  {
+   "id": "w16",
+   "section": "call",
+   "en": "The window doesn't close.",
+   "vi": "Cửa sổ không đóng lại được.",
+   "keywords": ["window", ["doesn't close", "does not close", "won't close"]]
+  },
+  {
+   "id": "w17",
+   "section": "night",
+   "en": "Hi, it's Mai, your tenant. Sorry to call so late.",
+   "vi": "Chào anh, tôi là Mai, người thuê nhà. Xin lỗi vì gọi muộn thế này.",
+   "keywords": [
+    "tenant",
+    "late"
+   ]
+  },
+  {
+   "id": "w18",
+   "section": "ask",
+   "en": "Is it okay if I drill a hole for a shelf?",
+   "vi": "Tôi khoan một lỗ để gắn kệ có được không?",
+   "keywords": [
+    "drill",
+    "shelf"
+   ]
+  },
+  {
+   "id": "w19",
+   "section": "ask",
+   "en": "Can I paint my room?",
+   "vi": "Tôi sơn phòng của tôi được không?",
+   "keywords": [
+    "paint",
+    "room"
+   ]
+  },
+  {
+   "id": "w20",
+   "section": "ask",
+   "en": "Can I put a nail in the wall?",
+   "vi": "Tôi đóng đinh lên tường được không?",
+   "keywords": [
+    "nail",
+    "wall"
+   ]
+  },
+  {
+   "id": "w21",
+   "section": "bills",
+   "en": "Here is the rent for this month.",
+   "vi": "Đây là tiền thuê nhà tháng này.",
+   "keywords": [
+    "rent",
+    "month"
+   ]
+  },
+  {
+   "id": "w22",
+   "section": "bills",
+   "en": "Can I have a receipt, please?",
+   "vi": "Cho tôi xin biên nhận được không?",
+   "keywords": [
+    "receipt"
+   ]
+  },
+  {
+   "id": "w23",
+   "section": "bills",
+   "en": "Are utilities included in the rent?",
+   "vi": "Tiền điện nước có tính trong tiền thuê nhà không?",
+   "keywords": [
+    "utilities",
+    "included"
+   ]
+  },
+  {
+   "id": "w24",
+   "section": "bills",
+   "en": "Who pays for the electricity?",
+   "vi": "Ai trả tiền điện?",
+   "keywords": [
+    "pays",
+    "electricity"
+   ]
+  },
+  {
+   "id": "w25",
+   "section": "bills",
+   "en": "Can I pay the rent by e-transfer?",
+   "vi": "Tôi trả tiền thuê nhà bằng e-transfer (chuyển khoản qua email) được không?",
+   "keywords": [
+    "rent",
+    [
+     "e transfer",
+     "etransfer",
+     "transfer"
+    ]
+   ]
+  },
+  {
+   "id": "w26",
+   "section": "winter",
+   "en": "Who clears the snow?",
+   "vi": "Ai dọn tuyết?",
+   "keywords": [
+    "clears",
+    "snow"
+   ]
+  },
+  {
+   "id": "w27",
+   "section": "winter",
+   "en": "Sure, I can do the back steps.",
+   "vi": "Được, tôi sẽ dọn bậc thềm phía sau.",
+   "keywords": [["sure", "yes", "can do"], "steps"]
+  },
+  {
+   "id": "w28",
+   "section": "night",
+   "en": "The heat is not working, and it's very cold inside.",
+   "vi": "Máy sưởi không hoạt động, và trong nhà rất lạnh.",
+   "keywords": ["heat", ["not working", "isn't working", "doesn't work", "does not work"]]
+  },
+  {
+   "id": "w29",
+   "section": "night",
+   "en": "It stopped about two hours ago.",
+   "vi": "Nó ngừng chạy khoảng hai tiếng trước.",
+   "keywords": [
+    "stopped",
+    [
+     "two hours",
+     "2 hours"
+    ]
+   ]
+  },
+  {
+   "id": "w30",
+   "section": "night",
+   "en": "Yes, the thermostat is on. No warm air comes out.",
+   "vi": "Có, máy điều nhiệt đang bật. Nhưng không có hơi ấm thổi ra.",
+   "keywords": ["thermostat", ["no warm", "not warm"]]
+  },
+  {
+   "id": "w31",
+   "section": "night",
+   "en": "I have two young children at home.",
+   "vi": "Nhà tôi có hai con nhỏ.",
+   "keywords": [
+    "children",
+    "home"
+   ]
+  },
+  {
+   "id": "w32",
+   "section": "night",
+   "en": "Can someone come tonight, please?",
+   "vi": "Tối nay có ai đến được không ạ?",
+   "keywords": [
+    "someone",
+    "tonight"
+   ]
+  },
+  {
+   "id": "w33",
+   "section": "night",
+   "en": "What should we do until then?",
+   "vi": "Trong lúc chờ, chúng tôi nên làm gì?",
+   "keywords": [
+    "should",
+    "until"
+   ]
+  },
+  {
+   "id": "w34",
+   "section": "night",
+   "en": "Thank you. Please call me back when you know.",
+   "vi": "Cảm ơn anh. Khi nào biết thì gọi lại cho tôi nhé.",
+   "keywords": [
+    "call",
+    "back"
    ]
   }
  ],
@@ -165,6 +382,26 @@
   {
    "en": "Wear a hat, gloves and boots with good grip.",
    "vi": "Đội mũ, đeo găng tay và đi giày bốt chống trơn."
+  },
+  {
+   "en": "This lesson teaches phrases and questions only. It does not explain renting rules. The rules are on the Saskatchewan rentals page, and they can change.",
+   "vi": "Bài này chỉ dạy câu nói và câu hỏi. Bài không giải thích quy định thuê nhà. Quy định có trên trang thuê nhà của Saskatchewan, và có thể thay đổi."
+  },
+  {
+   "en": "No heat at night in winter? Call your landlord or building manager first, and say clearly that it is cold inside. The 911 pack is only for real emergencies.",
+   "vi": "Mất sưởi vào ban đêm mùa đông? Hãy gọi chủ nhà hoặc quản lý tòa nhà trước, và nói rõ trong nhà đang lạnh. Bài 911 chỉ dành cho trường hợp khẩn cấp thật."
+  },
+  {
+   "en": "Ask your landlord before you drill, paint or put nails in the walls.",
+   "vi": "Hãy hỏi chủ nhà trước khi khoan, sơn hoặc đóng đinh lên tường."
+  },
+  {
+   "en": "Who clears the snow, and who pays for utilities, is different in each home. Ask your landlord.",
+   "vi": "Ai dọn tuyết và ai trả tiền điện nước thì mỗi nhà một khác. Hãy hỏi chủ nhà."
+  },
+  {
+   "en": "When you pay the rent, you can ask for a receipt.",
+   "vi": "Khi trả tiền thuê nhà, bạn có thể xin biên nhận."
   }
  ],
  "dialogue": {
@@ -304,6 +541,250 @@
    ],
    "character": "tremblay",
    "mood": "listening"
+  },
+  {
+   "id": "rent-day",
+   "icon": "🏠",
+   "character": "dubois",
+   "mood": "listening",
+   "title": {
+    "en": "Rent day with your new landlord",
+    "vi": "Ngày trả tiền thuê với chủ nhà mới"
+   },
+   "goal": {
+    "en": "You moved to a new home. Pay the rent to Ms. Dubois, report a leak, and ask first about a shelf, utilities and snow.",
+    "vi": "Bạn đã chuyển đến nhà mới. Trả tiền thuê cho bà Dubois, báo chỗ rò nước, và hỏi trước về việc gắn kệ, tiền điện nước và dọn tuyết."
+   },
+   "taskOutcome": {
+    "en": "You paid the rent, reported a leak, and asked your landlord about a shelf, utilities and snow.",
+    "vi": "Bạn đã trả tiền thuê nhà, báo chỗ rò nước, và hỏi chủ nhà về việc gắn kệ, tiền điện nước và dọn tuyết.",
+    "can": {
+     "en": "Talk to my landlord on rent day",
+     "vi": "Nói chuyện với chủ nhà vào ngày trả tiền thuê"
+    }
+   },
+   "turns": [
+    {
+     "other": {
+      "en": "Hi Mai! Come in. Is that the rent?",
+      "vi": "Chào Mai! Vào đi. Đó là tiền thuê nhà phải không?"
+     },
+     "you": [
+      "w21"
+     ],
+     "hint": {
+      "vi": "Đưa tiền thuê nhà tháng này"
+     },
+     "mood": "greeting"
+    },
+    {
+     "other": {
+      "en": "Thank you!",
+      "vi": "Cảm ơn nhé!"
+     },
+     "you": [
+      "w22"
+     ],
+     "hint": {
+      "vi": "Xin biên nhận"
+     }
+    },
+    {
+     "other": {
+      "en": "Of course. Here you go. Is everything okay in the house?",
+      "vi": "Tất nhiên rồi. Của bạn đây. Trong nhà mọi thứ ổn chứ?"
+     },
+     "you": [
+      "w14"
+     ],
+     "hint": {
+      "vi": "Báo có nước dưới bồn rửa"
+     }
+    },
+    {
+     "other": {
+      "en": "Oh no. I'll come and look at it tomorrow morning.",
+      "vi": "Ôi. Sáng mai tôi sẽ đến xem."
+     },
+     "you": [
+      "w18"
+     ],
+     "hint": {
+      "vi": "Hỏi trước: khoan một lỗ để gắn kệ có được không"
+     }
+    },
+    {
+     "other": {
+      "en": "Thanks for asking first. Yes, a small shelf is fine.",
+      "vi": "Cảm ơn bạn đã hỏi trước. Được, một cái kệ nhỏ thì không sao."
+     },
+     "you": [
+      "w23"
+     ],
+     "hint": {
+      "vi": "Hỏi tiền điện nước có tính trong tiền thuê không"
+     }
+    },
+    {
+     "other": {
+      "en": "Water is included. You pay for the electricity.",
+      "vi": "Tiền nước đã tính trong đó. Bạn trả tiền điện."
+     },
+     "you": [
+      "w26"
+     ],
+     "hint": {
+      "vi": "Hỏi ai dọn tuyết"
+     }
+    },
+    {
+     "other": {
+      "en": "I clear the front walk. Can you do the back steps?",
+      "vi": "Tôi dọn lối đi phía trước. Bạn dọn bậc thềm phía sau được không?"
+     },
+     "you": [
+      "w27"
+     ],
+     "hint": {
+      "vi": "Nói được, bạn sẽ dọn bậc thềm phía sau"
+     }
+    },
+    {
+     "other": {
+      "en": "Great. Thanks, Mai!",
+      "vi": "Tốt quá. Cảm ơn Mai nhé!"
+     },
+     "you": [
+      "w7"
+     ],
+     "hint": {
+      "vi": "Cảm ơn và chào"
+     },
+     "mood": "happy"
+    }
+   ]
+  },
+  {
+   "id": "no-heat-night",
+   "icon": "🌙",
+   "character": "okafor",
+   "mood": "listening",
+   "title": {
+    "en": "No heat at night: call the building manager",
+    "vi": "Mất sưởi ban đêm: gọi quản lý tòa nhà"
+   },
+   "goal": {
+    "en": "It is late on a January night and the heat is off. Call Mr. Okafor, the building manager. Be polite but clear. (911 is only for real emergencies.)",
+    "vi": "Đêm tháng Một đã khuya và máy sưởi bị tắt. Hãy gọi ông Okafor, quản lý tòa nhà. Lịch sự nhưng nói rõ ràng. (911 chỉ dành cho trường hợp khẩn cấp thật.)"
+   },
+   "taskOutcome": {
+    "en": "You called the building manager at night, explained the no-heat problem clearly, and asked for help tonight.",
+    "vi": "Bạn đã gọi quản lý tòa nhà vào ban đêm, nói rõ chuyện mất sưởi, và nhờ giúp ngay trong tối nay.",
+    "can": {
+     "en": "Report no heat at night to the building manager",
+     "vi": "Báo mất sưởi ban đêm cho quản lý tòa nhà"
+    }
+   },
+   "turns": [
+    {
+     "other": {
+      "en": "Hello, this is Mr. Okafor, the building manager.",
+      "vi": "Alô, tôi là Okafor, quản lý tòa nhà."
+     },
+     "you": [
+      "w17"
+     ],
+     "hint": {
+      "vi": "Nói bạn là ai, và xin lỗi vì gọi muộn"
+     },
+     "mood": "greeting"
+    },
+    {
+     "other": {
+      "en": "That's okay, Mai. Is everything all right?",
+      "vi": "Không sao đâu Mai. Mọi thứ ổn chứ?"
+     },
+     "you": [
+      "w28"
+     ],
+     "hint": {
+      "vi": "Nói rõ: máy sưởi không hoạt động, trong nhà rất lạnh"
+     }
+    },
+    {
+     "other": {
+      "en": "Oh no. When did it stop?",
+      "vi": "Ôi. Nó ngừng chạy từ lúc nào?"
+     },
+     "you": [
+      "w29"
+     ],
+     "hint": {
+      "vi": "Nói nó ngừng khoảng hai tiếng trước"
+     }
+    },
+    {
+     "other": {
+      "en": "Okay. Is the thermostat on?",
+      "vi": "Được. Máy điều nhiệt có bật không?"
+     },
+     "you": [
+      "w30"
+     ],
+     "hint": {
+      "vi": "Nói máy điều nhiệt đang bật nhưng không có hơi ấm"
+     }
+    },
+    {
+     "other": {
+      "en": "Hmm. The repair company may not come until the morning.",
+      "vi": "Hừm. Bên sửa chữa có thể đến sáng mới tới được."
+     },
+     "you": [
+      "w31"
+     ],
+     "hint": {
+      "vi": "Nói rõ: nhà bạn có hai con nhỏ"
+     }
+    },
+    {
+     "other": {
+      "en": "I understand. I'll call the repair company right now.",
+      "vi": "Tôi hiểu. Tôi sẽ gọi bên sửa chữa ngay bây giờ."
+     },
+     "you": [
+      "w32"
+     ],
+     "hint": {
+      "vi": "Lịch sự hỏi tối nay có ai đến được không"
+     }
+    },
+    {
+     "other": {
+      "en": "I'll try. I'll call you back in thirty minutes.",
+      "vi": "Tôi sẽ cố. Ba mươi phút nữa tôi gọi lại cho bạn."
+     },
+     "you": [
+      "w33"
+     ],
+     "hint": {
+      "vi": "Hỏi trong lúc chờ nên làm gì"
+     }
+    },
+    {
+     "other": {
+      "en": "I can bring you a space heater. Keep the doors closed and wear warm clothes.",
+      "vi": "Tôi có thể mang cho bạn một máy sưởi nhỏ. Đóng kín cửa và mặc đồ ấm nhé."
+     },
+     "you": [
+      "w34"
+     ],
+     "hint": {
+      "vi": "Cảm ơn và nhờ ông ấy gọi lại khi biết"
+     },
+     "mood": "happy"
+    }
+   ]
   }
  ],
  "sos": {
@@ -316,5 +797,59 @@
    "w12",
    "w13"
   ]
- }
+ },
+ "finishWell": {
+  "roleplay": {
+   "en": "You talked to your landlord about a real home problem",
+   "vi": "Bạn đã nói với chủ nhà về một sự cố thật ở nhà"
+  },
+  "dialogue": {
+   "en": "You understood a real call with your landlord",
+   "vi": "Bạn đã nghe hiểu một cuộc gọi thật với chủ nhà"
+  }
+ },
+ "sections": [
+  {
+   "id": "call",
+   "en": "Reporting a problem",
+   "vi": "Báo sự cố"
+  },
+  {
+   "id": "ask",
+   "en": "Asking first",
+   "vi": "Hỏi trước khi làm"
+  },
+  {
+   "id": "bills",
+   "en": "Rent and utilities",
+   "vi": "Tiền thuê nhà và điện nước"
+  },
+  {
+   "id": "winter",
+   "en": "Snow and winter",
+   "vi": "Tuyết và mùa đông"
+  },
+  {
+   "id": "night",
+   "en": "No heat at night",
+   "vi": "Mất sưởi ban đêm"
+  },
+  {
+   "id": "urgent",
+   "en": "Urgent",
+   "vi": "Khẩn cấp"
+  }
+ ],
+ "canadaNote": {
+  "en": "This lesson teaches phrases and questions only. It does not explain renting rules. The rules are on the Saskatchewan rentals page, and they can change.",
+  "vi": "Bài này chỉ dạy câu nói và câu hỏi. Bài không giải thích quy định thuê nhà. Quy định có trên trang thuê nhà của Saskatchewan, và có thể thay đổi."
+ },
+ "missions": [
+  {
+   "id": "night-contact",
+   "rp": "no-heat-night",
+   "en": "This week, ask your landlord who to call if the heat stops at night. Write it down near your door. Tap Done when you did it.",
+   "vi": "Tuần này, hãy hỏi chủ nhà nếu máy sưởi tắt vào ban đêm thì gọi ai. Ghi lại gần cửa ra vào. Làm xong thì chạm Xong."
+  }
+ ]
 }

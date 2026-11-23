@@ -27,6 +27,11 @@
   "jordan": { "name": "Jordan", "role": { "en": "Bank teller", "vi": "Giao dịch viên ngân hàng" }, "skin": "#a86f4c", "hair": "#1a1412", "hairStyle": "short", "eyes": "#2c1c12", "outfit": "#24476b", "accessory": "tie" },
   "fatima": { "name": "Fatima", "role": { "en": "Bank card services", "vi": "Nhân viên dịch vụ thẻ" }, "skin": "#d9a47e", "hair": "#2b2233", "hairStyle": "ponytail", "eyes": "#4b3322", "outfit": "#5b6ee1", "accessory": "glasses" },
   "receptionist": { "name": "Linda", "role": { "en": "Clinic receptionist", "vi": "Lễ tân phòng khám" }, "skin": "#f2cfb3", "hair": "#7a4a2a", "hairStyle": "bun", "eyes": "#4b3322", "outfit": "#3a8fb7", "accessory": "earrings" },
-  "officer": { "name": "Daniel", "role": { "en": "Service Canada officer", "vi": "Nhân viên Service Canada" }, "skin": "#b98563", "hair": "#2b1d14", "hairStyle": "short", "eyes": "#2c1c12", "outfit": "#34495e", "accessory": "tie" }
+  "officer": { "name": "Daniel", "role": { "en": "Service Canada officer", "vi": "Nhân viên Service Canada" }, "skin": "#b98563", "hair": "#2b1d14", "hairStyle": "short", "eyes": "#2c1c12", "outfit": "#34495e", "accessory": "tie" },
+  "dubois": { "name": "Ms. Dubois", "role": { "en": "Landlord", "vi": "Chủ nhà" }, "skin": "#f3d2bd", "hair": "#8a6a4a", "hairStyle": "bob", "eyes": "#4a6b8a", "outfit": "#7b5e3b", "accessory": "scarf" },
+  "okafor": { "name": "Mr. Okafor", "role": { "en": "Building manager", "vi": "Quản lý tòa nhà" }, "skin": "#7a4b30", "hair": "#141010", "hairStyle": "short", "eyes": "#2c1c12", "outfit": "#455a64", "accessory": "beanie" },
+  "supervisor": { "name": "Alex", "role": { "en": "Supervisor", "vi": "Quản lý ca" }, "skin": "#e6b48c", "hair": "#2b1d14", "hairStyle": "short", "eyes": "#3a2618", "outfit": "#f39c12", "accessory": "cap" },
+  "lily": { "name": "Lily", "role": { "en": "Neighbour", "vi": "Hàng xóm" }, "skin": "#f6d7c3", "hair": "#d9a441", "hairStyle": "ponytail", "eyes": "#3e7a5e", "outfit": "#e05a7a", "accessory": "earrings" },
+  "patel": { "name": "Mrs. Patel", "role": { "en": "Parent", "vi": "Phụ huynh" }, "skin": "#a86f4c", "hair": "#18110f", "hairStyle": "long", "eyes": "#3a2618", "outfit": "#16a085", "accessory": "earrings" }
  }
 }
