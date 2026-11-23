@@ -50,6 +50,14 @@
   "hookEn": "Your first customer walks in. Ben wants a coffee, and you've got this.",
   "hookVi": "Vị khách đầu tiên bước vào. Ben muốn một ly cà phê, và bạn làm được!"
  },
+ "sceneCard": {
+  "place": {
+   "vi": "Quầy cà phê"
+  },
+  "goal": {
+   "vi": "Hôm nay: nhận order latte từ Ben."
+  }
+ },
  "roles": {
   "you": {
    "en": "Barista",
@@ -522,7 +530,28 @@
     "phrase": "33"
    }
   ],
-  "character": "ben"
+  "character": "ben",
+  "gist": {
+   "question": {
+    "vi": "Ben vừa gọi gì?"
+   },
+   "options": [
+    {
+     "vi": "Một ly latte",
+     "icon": "☕"
+    },
+    {
+     "vi": "Một ly trà",
+     "icon": "🍵"
+    },
+    {
+     "vi": "Một ly sô-cô-la nóng",
+     "icon": "🍫"
+    }
+   ],
+   "answer": 0,
+   "line": 2
+  }
  },
  "chunks": [
   "2",

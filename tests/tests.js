@@ -789,6 +789,127 @@ async function main() {
     }
   }
 
+  // ---- P0-1 listen-first dialogue + P0-3 scene card ----
+  {
+    const { gistFor } = await import("../js/engine/gist.js");
+    const { sceneInfo } = await import("../js/engine/scene-card.js");
+    const { runLesson, LESSON_LOOP } = await import("../js/engine/lesson-engine.js");
+    const config = await import("../js/admin-config.js");
+    const tts = await import("../js/speech/tts.js");
+    await import("../js/ui/motion.js");
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+    const until = async (fn, ms = 20000) => { const t0 = performance.now(); while (!fn() && performance.now() - t0 < ms) await wait(40); return fn(); };
+    const low = t => String(t).toLowerCase().replace(/\s+/g, " ");
+
+    // Gist: authored for the 3 pilots; the fallback only uses Vietnamese that exists in the pack; null = reveal-only.
+    const all = await Promise.all(idx.packs.map(id => loadPack(id)));
+    const PILOTS = ["cafe-counter", "cafe-06-sizes-milk", "cafe-07-tea-drinks"];
+    const noGist = [], dishonest = [];
+    for (const pk of all) {
+      const g = gistFor(pk);
+      if (!g) { noGist.push(pk.id); continue; }
+      if (PILOTS.includes(pk.id) ? g.generated : !g.generated) dishonest.push(pk.id + " authored/generated mismatch");
+      if (g.generated) {
+        const heard = pk.dialogue.lines.map(l => l.vi), phraseVi = pk.phrases.map(p => p.vi);
+        const [right, ...wrong] = g.options.map(o => o.vi);
+        if (right !== pk.dialogue.lines[g.line].vi || pk.dialogue.lines[g.line].speaker !== "other") dishonest.push(pk.id + " answer");
+        if (wrong.some(v => !phraseVi.includes(v) || heard.includes(v))) dishonest.push(pk.id + " distractor");
+      }
+    }
+    window.__noGist = noGist;
+    check("gist: authored for the 3 pilot packs; every fallback answer is a line the other speaker says and every distractor is a pack phrase not in the dialogue (" +
+      all.length + " packs, reveal-only: " + (noGist.join(", ") || "none") + ")", !dishonest.length && PILOTS.every(id => !noGist.includes(id)), dishonest.join("; "));
+
+    const proto = HTMLMediaElement.prototype, realPlay = proto.play, played = [];
+    const synth = window.speechSynthesis, realSpeak = synth && synth.speak, spoken = [];
+    proto.play = function () { played.push(this.src); setTimeout(() => this.onended && this.onended(), 5); return Promise.resolve(); };
+    if (synth) synth.speak = u => { spoken.push(u.text); setTimeout(() => u.onend && u.onend(), 5); };
+    const view = Object.assign(document.createElement("div"), { id: "view" });
+    document.body.appendChild(view);
+    const enIn = (pk, el) => pk.dialogue.lines.map(l => l.en).filter(en => low(el.innerHTML).includes(low(en).replace(/[&<>"']/g, "")) || low(el.textContent).includes(low(en)));
+    try {
+      storage.activate(a);
+      const cc = all.find(p => p.id === "cafe-counter");
+      let run = runLesson(view, cc, { steps: LESSON_LOOP, onExit() {} });
+      const card = view.querySelector("#scene-card"), info = sceneInfo(cc);
+      check("scene card: step 0 of a lesson shows place, her role, who she meets and today's goal in Vietnamese with one button; no dialogue English, no menu " + JSON.stringify(info),
+        card && view.querySelector("#scene-go") && card.querySelectorAll("button").length === 1 && card.querySelector(".hero-mai") &&
+        /Hôm nay: nhận order latte từ Ben/.test(card.textContent) && /Nhân viên pha chế/.test(card.textContent) && /Ben · Khách/.test(card.textContent) &&
+        view.querySelector("#scene-go").textContent.trim() === "Bắt đầu" && !enIn(cc, card).length && view.querySelector(".lesson").dataset.register === "scene");
+      view.querySelector("#scene-go").click();
+      const lf = () => view.querySelector(".listen-first");
+      const peeks = [];
+      for (let i = 0; i < 6; i++) { peeks.push(enIn(cc, view.querySelector("#lesson-body")).concat(view.querySelectorAll("#lesson-body .bubble, #lesson-body .line").length ? ["bubble"] : [])); await wait(400); }
+      const hearPhase = lf() && lf().dataset.phase;
+      check("listen-first: phase 1 has no readable English dialogue (no transcript) while it plays; the Vietnamese situation line is on top " + JSON.stringify(peeks.flat()),
+        hearPhase === "hear" && peeks.every(p => !p.length) && view.querySelector("#dlg-situation").textContent === cc.dialogue.title.vi &&
+        view.querySelector("#dlg-replay") && view.querySelector(".lesson").dataset.register === "listen");
+      check("listen-first: a speaking indicator follows the voice, recorded audio plays for the pilot pack",
+        played.some(src => /audio\/cafe-counter\/d-\d+\.mp3/.test(src)) && !!view.querySelector("#dlg-stage").dataset.speaking);
+      await until(() => lf() && lf().dataset.phase === "gist");
+      const g = gistFor(cc);
+      const q = view.querySelector(".gist-q"), opts = [...view.querySelectorAll(".gist-opt")];
+      check("listen-first: the gist question appears after playback, Vietnamese options, still no English, no score",
+        lf().dataset.phase === "gist" && q && q.textContent === g.question.vi && opts.length === g.options.length && !enIn(cc, view.querySelector("#lesson-body")).length &&
+        !/%|điểm|score/i.test(view.querySelector("#lesson-body").textContent));
+      played.length = 0;
+      const wrongBtn = opts.find(b => +b.dataset.k !== g.answer);
+      wrongBtn.click();
+      await until(() => played.length > 0, 3000);
+      await wait(100);
+      check("listen-first: a wrong pick replays the mapped line (d-" + g.line + ") and she picks again " + JSON.stringify(played),
+        played.length === 1 && new RegExp("audio/cafe-counter/d-" + g.line + "\\.mp3").test(played[0]) && lf().dataset.phase === "gist" &&
+        wrongBtn.disabled && opts.filter(b => !b.disabled).length === opts.length - 1 && !view.querySelector("#dlg-reveal"));
+      opts.find(b => +b.dataset.k === g.answer).click();
+      view.querySelector("#dlg-reveal").click();
+      const revealStart = lf().dataset.phase, hiddenAtStart = [...view.querySelectorAll(".bubble")].filter(b => b.hidden).length;
+      await until(() => !view.querySelector("#dlg-next").hidden);
+      const bubbles = [...view.querySelectorAll(".bubble")];
+      check("listen-first: read & hear reveals the lines one by one as they replay; her lines are marked as hers",
+        revealStart === "reveal" && hiddenAtStart >= bubbles.length - 1 && bubbles.every(b => !b.hidden) &&
+        view.querySelectorAll(".bubble.mine").length === cc.dialogue.lines.filter(l => l.speaker === "you").length && view.querySelector(".bubble.mine .mine-tag"));
+      played.length = 0;
+      view.querySelector('#dlg-rate .seg-opt[data-r="0.75"]').click();
+      bubbles[3].click();
+      await until(() => played.length > 0, 3000);
+      check("listen-first: tapping a revealed line replays it " + JSON.stringify(played), new RegExp("audio/cafe-counter/(d-3|p-" + (cc.dialogue.lines[3].id || "x") + ")\\.mp3").test(played[0] || ""));
+      run.destroy();
+
+      // No self-rating gate anywhere: not in the DOM, not in any app script.
+      const sw = await (await fetch("../sw.js")).text();
+      const files = [...sw.matchAll(/"((?:js\/)[^"]+\.js)"/g)].map(m => m[1]).concat(["index.html"]);
+      const hits = [];
+      for (const f of files) { const t = await (await fetch("../" + f)).text(); if (/Did you catch it|nghe kịp không|dlg-notyet|dlg-yes/i.test(t)) hits.push(f); }
+      check("listen-first: the \"Did you catch it?\" self-rating gate exists nowhere (" + files.length + " app files scanned)", files.length > 30 && !hits.length, hits.join(", "));
+
+      // Simple mode and the admin override get the same listen-first dialogue (fallback pack, system TTS).
+      const food = all.find(p => p.id === "cafe-08-food");
+      const phases = {};
+      for (const [label, simple, ovr] of [["full", undefined, undefined], ["simple", true, undefined], ["simple+override", true, true]]) {
+        config.setProfile(a, "simple_mode", simple);
+        config.setProfile(a, "audio_only", ovr);
+        spoken.length = 0;
+        run = runLesson(view, food, { steps: LESSON_LOOP, onExit() {} });
+        const hasCard = !!view.querySelector("#scene-go");
+        view.querySelector("#scene-go").click();
+        await wait(300);
+        const leak = enIn(food, view.querySelector("#lesson-body"));
+        await until(() => lf() && lf().dataset.phase === "gist");
+        phases[label] = { simple: config.isSimple(), hasCard, leak, phase: lf().dataset.phase, q: (view.querySelector(".gist-q") || {}).textContent, spoke: spoken.length };
+        run.destroy();
+      }
+      config.setProfile(a, "simple_mode", undefined); config.setProfile(a, "audio_only", undefined);
+      check("listen-first: Simple mode gets the same default (scene card, masked scene, gist question) as full mode " + JSON.stringify(phases),
+        phases.simple.simple && !phases.full.simple && Object.values(phases).every(p => p.hasCard && !p.leak.length && p.phase === "gist" && p.q === "Bạn vừa nghe câu nào?" && p.spoke === food.dialogue.lines.length));
+      check("listen-first: product default needs no admin setting (audio_only stays off by default and only affects listen-and-pick)", config.KEYS.audio_only.def === false && config.cfg("audio_only") === false);
+    } finally {
+      proto.play = realPlay;
+      if (synth) synth.speak = realSpeak;
+      tts.stop();
+      view.innerHTML = ""; view.remove();
+    }
+  }
+
   const failed = results.filter(r => !r.ok);
   out.innerHTML = results.map(r => '<span class="' + (r.ok ? "pass" : "fail") + '">' + (r.ok ? "PASS " : "FAIL ") + "</span>" + r.name.replace(/</g, "&lt;") + (r.ok ? "" : "\n    " + r.detail.replace(/</g, "&lt;"))).join("\n") +
     "\n\n" + (results.length - failed.length) + "/" + results.length + " passed";

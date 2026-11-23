@@ -33,6 +33,14 @@
   "hookEn": "Chloé doesn't want coffee today. Help her pick a tea.",
   "hookVi": "Hôm nay Chloé không uống cà phê. Hãy giúp cô ấy chọn trà."
  },
+ "sceneCard": {
+  "place": {
+   "vi": "Quầy cà phê"
+  },
+  "goal": {
+   "vi": "Hôm nay: bán trà xanh và sô-cô-la nóng cho Chloe."
+  }
+ },
  "roles": {
   "you": {
    "en": "Barista",
@@ -265,7 +273,28 @@
     "phrase": "6"
    }
   ],
-  "character": "chloe"
+  "character": "chloe",
+  "gist": {
+   "question": {
+    "vi": "Chloe gọi trà gì?"
+   },
+   "options": [
+    {
+     "vi": "Trà xanh nóng",
+     "icon": "🍵"
+    },
+    {
+     "vi": "Trà đen đá",
+     "icon": "🧊"
+    },
+    {
+     "vi": "Trà bạc hà nóng",
+     "icon": "🌿"
+    }
+   ],
+   "answer": 0,
+   "line": 2
+  }
  },
  "chunks": [
   "1",
