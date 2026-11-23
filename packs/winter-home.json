@@ -464,6 +464,72 @@
   "w3",
   "w4"
  ],
+ "listenPick": [
+  {
+   "phrase": "w1",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Máy sưởi không hoạt động."
+    },
+    {
+     "vi": "Rác và đồ tái chế để ở đâu?"
+    },
+    {
+     "vi": "Đây là tiền thuê nhà tháng này."
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "w2",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Có ai sửa giúp được không?"
+    },
+    {
+     "vi": "Cửa sổ không đóng lại được."
+    },
+    {
+     "vi": "Tôi sơn phòng của tôi được không?"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "w3",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Khi nào bạn đến được?"
+    },
+    {
+     "vi": "Tôi có phải xúc tuyết không?"
+    },
+    {
+     "vi": "Cho tôi xin biên nhận được không?"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "w4",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Phòng tắm bị rò nước."
+    },
+    {
+     "vi": "Cẩn thận, đường trơn đấy!"
+    },
+    {
+     "vi": "Ai trả tiền điện?"
+    }
+   ],
+   "answer": 0
+  }
+ ],
  "roleplays": [
   {
    "id": "landlord",

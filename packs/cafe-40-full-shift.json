@@ -460,6 +460,52 @@
   "18",
   "28"
  ],
+ "listenPick": [
+  {
+   "phrase": "4",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Để tôi đọc lại đơn nhé."
+    },
+    {
+     "vi": "Tôi sẽ mở khóa cửa lúc bảy giờ."
+    },
+    {
+     "vi": "Quán sắp hết sữa yến mạch."
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "11",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "13",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Tôi hiểu. Tôi sẽ gọi quản lý đến giúp chúng ta."
+    },
+    {
+     "vi": "Máy pha espresso đã bật và nóng rồi."
+    },
+    {
+     "vi": "Tôi lau bàn, còn bạn rửa chén."
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "18",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "28",
+   "kind": "meaning"
+  }
+ ],
  "roleplays": [
   {
    "id": "full-shift",

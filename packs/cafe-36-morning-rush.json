@@ -436,6 +436,52 @@
   "11",
   "18"
  ],
+ "listenPick": [
+  {
+   "phrase": "2",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Để tôi đọc lại đơn nhé."
+    },
+    {
+     "vi": "Hàng chờ bắt đầu ở đây ạ."
+    },
+    {
+     "vi": "Quán có siro caramel hoặc vani."
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "7",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "9",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "11",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "18",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Đồ uống của bạn sắp xong rồi ạ."
+    },
+    {
+     "vi": "Như mọi khi ạ?"
+    },
+    {
+     "vi": "Xin lỗi, chúng tôi không có loại đó."
+    }
+   ],
+   "answer": 0
+  }
+ ],
  "roleplays": [
   {
    "id": "rush",

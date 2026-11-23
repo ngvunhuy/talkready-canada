@@ -381,6 +381,88 @@
   "9",
   "10"
  ],
+ "listenPick": [
+  {
+   "phrase": "1",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Mình đổi ca thứ Bảy được không?"
+    },
+    {
+     "vi": "Tôi có lịch hẹn bác sĩ."
+    },
+    {
+     "vi": "Bạn viết ra giúp tôi được không?"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "4",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Ca của tôi từ bảy giờ đến ba giờ."
+    },
+    {
+     "vi": "Hôm nay tôi sẽ báo anh Jake."
+    },
+    {
+     "vi": "Xin lỗi, ngày nào ạ?"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "6",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Anh Jake, tụi em đổi ca có được không ạ?"
+    },
+    {
+     "vi": "Tôi có thể làm ca thứ Ba của bạn."
+    },
+    {
+     "vi": "Xin lỗi, để em kiểm tra lại — ý chị là tối thứ Sáu, không phải thứ Năm ạ?"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "9",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Vậy là thứ Tư từ bảy giờ đến ba giờ. Đúng không?"
+    },
+    {
+     "vi": "Xác nhận lại nhé, anh muốn em ghi vào lịch làm việc và nhắn tin cho anh ạ?"
+    },
+    {
+     "vi": "Tôi có thể làm ca thứ Năm của chị."
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "10",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Cảm ơn bạn rất nhiều. Bạn cứu tôi rồi!"
+    },
+    {
+     "vi": "Em làm thứ Tư, còn Leo làm thứ Bảy."
+    },
+    {
+     "vi": "Đúng. Tôi làm thứ Sáu, còn chị làm thứ Bảy."
+    }
+   ],
+   "answer": 0
+  }
+ ],
  "roleplays": [
   {
    "id": "leo",

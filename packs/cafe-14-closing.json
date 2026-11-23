@@ -283,6 +283,64 @@
   "10",
   "11"
  ],
+ "listenPick": [
+  {
+   "phrase": "3",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Chúng tôi sắp đóng cửa rồi ạ."
+    },
+    {
+     "vi": "Chúng tôi có thể làm trà hoặc đồ uống lạnh."
+    },
+    {
+     "vi": "Để tôi mở khóa cửa cho bạn."
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "4",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "5",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Mười phút nữa chúng tôi đóng cửa."
+    },
+    {
+     "vi": "Cảm ơn bạn đã ghé!"
+    },
+    {
+     "vi": "Xin lỗi, giờ tôi chỉ pha được trà thôi."
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "10",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Ngày mai 7 giờ chúng tôi mở cửa lại."
+    },
+    {
+     "vi": "Xin lỗi, máy pha cà phê đã tắt rồi."
+    },
+    {
+     "vi": "Để tôi hỏi quản lý."
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "11",
+   "kind": "meaning"
+  }
+ ],
  "roleplays": [
   {
    "id": "closing",

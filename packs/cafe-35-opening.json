@@ -454,6 +454,40 @@
   "11",
   "12"
  ],
+ "listenPick": [
+  {
+   "phrase": "4",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "6",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "9",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "11",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "12",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Chào buổi sáng! Quán mở cửa rồi ạ."
+    },
+    {
+     "vi": "Máy xay đã đầy hạt cà phê."
+    },
+    {
+     "vi": "Tủ lạnh đủ lạnh. Sữa vẫn ổn."
+    }
+   ],
+   "answer": 0
+  }
+ ],
  "roleplays": [
   {
    "id": "open",

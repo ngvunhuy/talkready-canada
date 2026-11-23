@@ -442,6 +442,52 @@
   "7",
   "12"
  ],
+ "listenPick": [
+  {
+   "phrase": "4",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Xem tôi làm trước. Rồi bạn thử."
+    },
+    {
+     "vi": "Bạn chấm công trên máy tính bảng cạnh cửa."
+    },
+    {
+     "vi": "Máy rửa chén đầy rồi."
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "5",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "6",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "7",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Chưa đúng lắm. Để tôi chỉ lại cho bạn."
+    },
+    {
+     "vi": "Luôn đọc lại order cho khách."
+    },
+    {
+     "vi": "Cảm ơn. Chúc bạn làm ca vui vẻ!"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "12",
+   "kind": "meaning"
+  }
+ ],
  "roleplays": [
   {
    "id": "train-leo",

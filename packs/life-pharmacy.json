@@ -390,6 +390,52 @@
   "p7",
   "p13"
  ],
+ "listenPick": [
+  {
+   "phrase": "p1",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Chào anh/chị, tôi đến lấy thuốc theo toa."
+    },
+    {
+     "vi": "Họ của tôi là Nguyen."
+    },
+    {
+     "vi": "Loại nào dành cho trẻ sáu tuổi?"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "p2",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "p6",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "p7",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "p13",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Tôi không hiểu nhãn thuốc này."
+    },
+    {
+     "vi": "Có thuốc generic (cùng hoạt chất, không mang tên hãng) không? Có rẻ hơn không?"
+    },
+    {
+     "vi": "Không, tôi không dùng thuốc nào khác."
+    }
+   ],
+   "answer": 0
+  }
+ ],
  "roleplays": [
   {
    "id": "pickup",

@@ -315,6 +315,52 @@
   "8",
   "9"
  ],
+ "listenPick": [
+  {
+   "phrase": "1",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Bạn có muốn thêm một shot espresso không?"
+    },
+    {
+     "vi": "Bạn có muốn loại không caffeine không?"
+    },
+    {
+     "vi": "Để tôi đọc lại đơn nhé."
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "3",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Bạn có muốn ngọt một nửa không?"
+    },
+    {
+     "vi": "Dạ, chúng tôi có cà phê không caffeine."
+    },
+    {
+     "vi": "Xin bạn nói từng thay đổi một nhé."
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "5",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "8",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "9",
+   "kind": "meaning"
+  }
+ ],
  "roleplays": [
   {
    "id": "custom",

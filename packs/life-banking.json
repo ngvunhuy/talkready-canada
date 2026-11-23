@@ -412,6 +412,40 @@
   "b8",
   "b16"
  ],
+ "listenPick": [
+  {
+   "phrase": "b2",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "b5",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "b6",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Làm sao để chuyển tiền qua email?"
+    },
+    {
+     "vi": "Hôm qua, ở siêu thị."
+    },
+    {
+     "vi": "Máy ATM bị hỏng."
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "b8",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "b16",
+   "kind": "meaning"
+  }
+ ],
  "roleplays": [
   {
    "id": "open-account",

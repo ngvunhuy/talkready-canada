@@ -14,7 +14,70 @@ def ref_ok(pmap, ref):
     if isinstance(ref, dict): return ("phrase" in ref and str(ref["phrase"]) in pmap) or bool(ref.get("en"))
     return False
 
+def ref_en(pmap, ref):
+    if isinstance(ref, (str, int)): return (pmap.get(str(ref)) or {}).get("en")
+    if isinstance(ref, dict): return ref.get("en") or (pmap.get(str(ref.get("phrase"))) or {}).get("en")
+    return None
+
+# P0-4 listen-and-pick items (mirrors js/engine/steps/listen-pick.js). meaning (default): options are pictures and/or
+# Vietnamese, never English; discrimination: exactly two English lines, both from this pack's dialogue (heard + read in the reveal).
+def listen_pick_errors(p, pmap):
+    out, lp = [], p.get("listenPick")
+    if lp is None: return out
+    if not isinstance(lp, list) or not lp: return ["listenPick must be a non-empty list"]
+    heard = {ref_en(pmap, l) for l in p.get("dialogue", {}).get("lines", [])} - {None}
+    used = {}
+    for k, it in enumerate(lp):
+        where = f"listenPick[{k}]"
+        if not isinstance(it, dict): out.append(f"{where} must be an object"); continue
+        kind = it.get("kind", "meaning")
+        if kind not in ("meaning", "discrimination"): out.append(f"{where}: kind must be meaning or discrimination"); continue
+        if not ref_ok(pmap, it.get("phrase")): out.append(f"{where}: bad phrase {it.get('phrase')!r}")
+        opts = it.get("options")
+        if kind == "meaning":
+            if opts is None: continue
+            if not isinstance(opts, list) or not 2 <= len(opts) <= 4: out.append(f"{where}: meaning options must be a list of 2-4"); continue
+            if any(not isinstance(o, dict) or o.get("en") or "phrase" in o for o in opts): out.append(f"{where}: a meaning item must not have English options (use vi and/or icon)")
+            elif any(not (o.get("vi") or o.get("icon")) for o in opts): out.append(f"{where}: every meaning option needs vi or icon")
+            if not (isinstance(it.get("answer"), int) and 0 <= it["answer"] < len(opts)): out.append(f"{where}: answer must index options"); continue
+            vis = [o.get("vi") for o in opts if isinstance(o, dict) and o.get("vi")]
+            if len(set(vis)) != len(vis): out.append(f"{where}: two meaning options share the same Vietnamese")
+            tvi = (pmap.get(str(it.get("phrase"))) or {}).get("vi")
+            ans = opts[it["answer"]]
+            if tvi and isinstance(ans, dict) and ans.get("vi") and ans["vi"] != tvi: out.append(f"{where}: the answer option's vi must be the heard phrase's vi")
+            # A wrong option shared by two items gives the answer away once the first is revealed.
+            for j, o in enumerate(opts):
+                v = isinstance(o, dict) and o.get("vi")
+                if j == it["answer"] or not v: continue
+                if v in used: out.append(f"{where}: wrong option {v!r} is also a wrong option of listenPick[{used[v]}]")
+                used[v] = k
+        else:
+            ens = [ref_en(pmap, o) for o in opts] if isinstance(opts, list) else []
+            if len(ens) != 2 or None in ens or ens[0] == ens[1]: out.append(f"{where}: a discrimination item needs exactly two different English lines"); continue
+            if ref_en(pmap, it.get("phrase")) not in ens: out.append(f"{where}: the heard phrase must be one of the two options")
+            if not all(e in heard for e in ens): out.append(f"{where}: discrimination options must be lines from this pack's dialogue")
+    return out
+
+def _lp_self_test():
+    pm = {"1": {"en": "A latte, please.", "vi": "Một ly latte"}, "2": {"en": "A large, please."}, "3": {"en": "Not in the dialogue."}}
+    base = {"dialogue": {"lines": [{"phrase": "1"}, {"en": "A large, please."}]}}
+    case = lambda items: listen_pick_errors(dict(base, listenPick=items), pm)
+    good = [{"phrase": "1", "kind": "meaning"}, {"phrase": "1"}, {"phrase": "1", "kind": "meaning", "options": [{"vi": "Một ly latte", "icon": "☕"}, {"vi": "Một ly trà"}], "answer": 0},
+            {"phrase": "1", "kind": "discrimination", "options": ["1", "2"]}]
+    bad = [{"phrase": "1", "kind": "meaning", "options": [{"en": "A latte"}, {"vi": "x"}], "answer": 0}, {"phrase": "1", "kind": "meaning", "options": ["1", "2"], "answer": 0},
+           {"phrase": "1", "kind": "discrimination", "options": ["1", "3"]}, {"phrase": "1", "kind": "discrimination", "options": ["1"]}, {"phrase": "1", "kind": "other"},
+           {"phrase": "1", "kind": "meaning", "options": [{"vi": "Một ly trà"}, {"vi": "Một ly latte"}], "answer": 0},
+           {"phrase": "1", "kind": "meaning", "options": [{"vi": "Một ly latte"}, {"vi": "Một ly latte"}], "answer": 0}]
+    assert not case(good), case(good)
+    assert all(case([b]) for b in bad), [case([b]) for b in bad]
+    pm["2"]["vi"] = "Một ly lớn"
+    shared = lambda d: {"phrase": "1", "kind": "meaning", "options": [{"vi": "Một ly latte"}, {"vi": d}], "answer": 0}
+    assert case([shared("Một ly trà"), dict(shared("Một ly trà"), phrase="2", options=[{"vi": "Một ly lớn"}, {"vi": "Một ly trà"}], answer=0)])
+    assert not case([shared("Một ly trà"), dict(shared("x"), phrase="2", options=[{"vi": "Một ly lớn"}, {"vi": "Bánh"}], answer=0)])
+_lp_self_test()
+
 idx = json.loads((ROOT / "index.json").read_text())
+lp_count = {"meaning": 0, "discrimination": 0, "packs": 0}
 for pid in idx["packs"]:
     f = ROOT / f"{pid}.json"
     if not f.exists(): errors.append(f"{pid}: file missing"); continue
@@ -46,6 +109,9 @@ for pid in idx["packs"]:
             if k in sc: need(isinstance(sc[k], dict) and sc[k].get("vi"), pid, f"sceneCard.{k}.vi missing")
     need(3 <= len(p.get("chunks", [])) <= 5, pid, "chunks must have 3-5 items")
     for c in p.get("chunks", []): need(ref_ok(pmap, c), pid, f"bad chunk {c}")
+    for e in listen_pick_errors(p, pmap): errors.append(f"{pid}: {e}")
+    lp_kinds = [(x.get("kind") or "meaning") if isinstance(x, dict) else "?" for x in (p.get("listenPick") or [])]
+    lp_count["meaning"] += lp_kinds.count("meaning"); lp_count["discrimination"] += lp_kinds.count("discrimination"); lp_count["packs"] += bool(lp_kinds)
     need(p.get("roleplays"), pid, "no roleplays")
     for rp in p.get("roleplays", []):
         need(rp.get("id") and rp.get("goal") and rp.get("turns"), pid, f"roleplay {rp.get('id')} needs id, goal, turns")
@@ -69,6 +135,8 @@ for pid in idx["packs"]:
     need(p.get("sos", {}).get("phrases"), pid, "sos.phrases missing")
     for r in p.get("sos", {}).get("phrases", []): need(ref_ok(pmap, r), pid, f"bad sos ref {r}")
     print(f"{pid}: {len(pmap)} phrases, {len(p.get('chunks', []))} chunks, {len(p.get('roleplays', []))} role-plays")
+
+print(f"listen-pick: {lp_count['meaning']} meaning + {lp_count['discrimination']} discrimination items in {lp_count['packs']} packs (rules self-test passed)")
 
 # Repair card (packs/repair-card.json): every strategy needs en + vi; pack references must resolve.
 rc = json.loads((ROOT / "repair-card.json").read_text())

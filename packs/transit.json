@@ -387,6 +387,60 @@
   "t4",
   "t6"
  ],
+ "listenPick": [
+  {
+   "phrase": "t1",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "t3",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Tôi xuống ở đâu để đến bệnh viện?"
+    },
+    {
+     "vi": "Vé bao nhiêu tiền?"
+    },
+    {
+     "vi": "Tôi cần nạp tiền vào thẻ."
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "t4",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Khi đến nơi bạn báo tôi được không?"
+    },
+    {
+     "vi": "Ghế này có ai ngồi không?"
+    },
+    {
+     "vi": "Vé tháng bao nhiêu tiền?"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "t6",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Xin lỗi, tôi xuống trạm này."
+    },
+    {
+     "vi": "Hôm nay lạnh quá. Giữ ấm nhé!"
+    },
+    {
+     "vi": "Xin lỗi đã làm phiền. Điện thoại tôi sắp hết pin. Tôi mượn sạc của bạn một chút được không?"
+    }
+   ],
+   "answer": 0
+  }
+ ],
  "roleplays": [
   {
    "id": "driver",

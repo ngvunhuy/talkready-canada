@@ -303,6 +303,64 @@
   "6",
   "9"
  ],
+ "listenPick": [
+  {
+   "phrase": "1",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "3",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "4",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Chúng ta đổi việc được không?"
+    },
+    {
+     "vi": "Hàng chờ dài quá."
+    },
+    {
+     "vi": "Tôi có lịch hẹn bác sĩ."
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "6",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Chúng ta đổi ca vào thứ Sáu được không?"
+    },
+    {
+     "vi": "Xin lỗi, tôi không chắc phải làm việc này thế nào."
+    },
+    {
+     "vi": "Bạn chỉ tôi một lần được không?"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "9",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Cảm ơn bạn rất nhiều. Bạn cứu tôi rồi!"
+    },
+    {
+     "vi": "Tôi hỏi anh Jake có được không?"
+    },
+    {
+     "vi": "Xác nhận lại nhé, chị muốn em bổ sung cốc và gọi Jake ạ?"
+    }
+   ],
+   "answer": 0
+  }
+ ],
  "roleplays": [
   {
    "id": "swap",

@@ -392,6 +392,36 @@
   "d4",
   "d5"
  ],
+ "listenPick": [
+  {
+   "phrase": "d2",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "d3",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Tôi bị sốt."
+    },
+    {
+     "vi": "Tôi bị dị ứng penicillin."
+    },
+    {
+     "vi": "Bạn viết ra giúp tôi được không?"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "d4",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "d5",
+   "kind": "meaning"
+  }
+ ],
  "roleplays": [
   {
    "id": "walkin",

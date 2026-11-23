@@ -398,6 +398,36 @@
   "s3",
   "s4"
  ],
+ "listenPick": [
+  {
+   "phrase": "s1",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "s2",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "s3",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Không cần túi, cảm ơn."
+    },
+    {
+     "vi": "Món này có đang giảm giá không?"
+    },
+    {
+     "vi": "Món này bán theo cân phải không?"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "s4",
+   "kind": "meaning"
+  }
+ ],
  "roleplays": [
   {
    "id": "checkout",

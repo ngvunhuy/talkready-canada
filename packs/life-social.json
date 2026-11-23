@@ -470,6 +470,64 @@
   "s17",
   "s22"
  ],
+ "listenPick": [
+  {
+   "phrase": "s1",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "s2",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Ổn, cảm ơn! Còn bạn?"
+    },
+    {
+     "vi": "Xin lỗi làm phiền bạn. Cho tôi mượn cái xẻng xúc tuyết được không?"
+    },
+    {
+     "vi": "Hôm nay tôi sẽ mang trả lại."
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "s16",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Nghe được đó!"
+    },
+    {
+     "vi": "Xin lỗi về tiếng ồn tối qua."
+    },
+    {
+     "vi": "Xin lỗi, “bunny hug” nghĩa là gì?"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "s17",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Cuối tuần vui vẻ nhé!"
+    },
+    {
+     "vi": "Mấy giờ tôi nên đến đón cháu?"
+    },
+    {
+     "vi": "Cho tôi xin số của chị nhé? Tôi sẽ nhắn tin cho chị."
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "s22",
+   "kind": "meaning"
+  }
+ ],
  "roleplays": [
   {
    "id": "meet-neighbour",

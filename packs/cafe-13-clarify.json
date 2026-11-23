@@ -246,6 +246,40 @@
   "4",
   "8"
  ],
+ "listenPick": [
+  {
+   "phrase": "1",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Xin lỗi, bạn nói lại được không ạ?"
+    },
+    {
+     "vi": "Tên bạn đánh vần thế nào ạ?"
+    },
+    {
+     "vi": "Bạn viết ở đây giúp tôi được không?"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "2",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "3",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "4",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "8",
+   "kind": "meaning"
+  }
+ ],
  "roleplays": [
   {
    "id": "clarify",

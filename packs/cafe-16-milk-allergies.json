@@ -297,6 +297,40 @@
   "7",
   "8"
  ],
+ "listenPick": [
+  {
+   "phrase": "1",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "3",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "5",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "7",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "8",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Tôi không muốn đoán. Để tôi gọi quản lý."
+    },
+    {
+     "vi": "Đây là danh sách thành phần."
+    },
+    {
+     "vi": "Tôi sẽ dùng một ca đánh sữa sạch."
+    }
+   ],
+   "answer": 0
+  }
+ ],
  "roleplays": [
   {
    "id": "allergy",
