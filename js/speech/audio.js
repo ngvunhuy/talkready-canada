@@ -102,11 +102,11 @@ export async function warmPack(packId) {
   if (!p) return;
   warmed.add(packId);
   const urls = [...new Set(Object.values(p.lines).map(urlFor))];
-  let failed = 0;
+  let failed = 0, bypass = !controlled(); // requests started before the worker took over never pass through it
   for (let i = 0; i < urls.length; i += 4) {
     await Promise.all(urls.slice(i, i + 4).map(u => fetch(u).then(r => { if (!r.ok) throw r; return r.blob(); }).catch(() => { failed++; })));
   }
-  if (!controlled()) keepOffline(urls);
+  if (bypass) keepOffline(urls);
   // Offline or a failed file: not warmed, so opening the pack again (back online) retries.
   if (failed) warmed.delete(packId);
   return !failed;

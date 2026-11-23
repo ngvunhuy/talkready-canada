@@ -5,9 +5,10 @@ const cache = new Map();
 let indexData = null;
 
 async function fetchJSON(url) {
+  const bypass = !controlled(); // decided when the request starts: a worker taking over mid-download never sees it
   const res = await fetch(url, { cache: "no-cache" });
   if (!res.ok) throw new Error("Could not load " + url + " (" + res.status + ")");
-  if (!controlled()) keepOffline(url);
+  if (bypass) keepOffline(url);
   return res.json();
 }
 
