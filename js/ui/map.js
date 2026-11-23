@@ -32,7 +32,7 @@ export function canDoLine(p, s = state) {
 function node(p, lit) {
   const done = nodeDone(p);
   const c = done ? canDoLine(p) : null;
-  const label = p.title.en + " / " + p.title.vi + " – " + (done ? "Done / Đã xong: " + c.en : "Not yet / Chưa");
+  const label = p.title.en + " / " + p.title.vi + " – " + (done ? "Done / Đã xong: " + c.en + " / " + c.vi : "Not yet / Chưa");
   return '<li class="map-node ' + (done ? "done" : "todo") + (lit ? " lit-new" : "") + '">' +
     '<button class="mn-btn" data-pack="' + esc(p.id) + '" aria-label="' + esc(label) + '">' +
       '<span class="mn-dot" aria-hidden="true"><span class="mn-ico">' + esc(p.icon || "•") + "</span>" + (done ? '<span class="mn-tick">✓</span>' : "") + "</span>" +
