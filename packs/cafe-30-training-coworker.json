@@ -472,6 +472,10 @@
    "id": "steamer",
    "icon": "🥛",
    "character": "nora",
+   "role": {
+    "en": "Trainee",
+    "vi": "Nhân viên đang học việc"
+   },
    "mood": "listening",
    "title": {
     "en": "Show Nora, a new coworker",
