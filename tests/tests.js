@@ -1053,7 +1053,7 @@ async function main() {
       state.settings.recognition = false; // forced self-check / type: no microphone needed
       for (const id of ids) srs.add("cafe-counter", id);
       const ints = ids.map(() => []), summaries = [], retryQ = [];
-      let reshows = 0;
+      let reshows = 0, maxShown = 0;
       for (let round = 0; round < rounds; round++) {
         for (const id of ids) state.srs[srs.key("cafe-counter", id)].due = today(); // the next review date has arrived
         await renderReview(view, () => {});
@@ -1063,8 +1063,9 @@ async function main() {
           const model = view.querySelector("#rv-box").dataset.model;
           const cardId = ids.find(x => state.srs[srs.key("cafe-counter", x)] && view.querySelector(".prompt-vi").textContent === (window.__ccPack.phraseMap[x].vi));
           if (shown[cardId]) reshows++;
-          const how = shown[cardId] ? "typed" : policy(ids.indexOf(cardId), round); // a line that comes round again in the session: she gets it this time
+          const how = shown[cardId] ? (round === 0 ? "hint" : "typed") : policy(ids.indexOf(cardId), round); // round 0: she still needs the hint when it comes round again
           shown[cardId] = (shown[cardId] || 0) + 1;
+          maxShown = Math.max(maxShown, shown[cardId]);
           if (how === "hint") { view.querySelector("#rv-hint").click(); typeIt(model); }
           else if (how === "typed") typeIt(model);
           else if (how === "self") { view.querySelector("#sc-done").click(); }
@@ -1085,7 +1086,7 @@ async function main() {
         summaries.push(sum ? sum.textContent : "");
         ids.forEach((id, j) => ints[j].push(state.srs[srs.key("cafe-counter", id)].int));
       }
-      return { ints, summaries, reshows, retryQ, hows: ids.map(id => state.srs[srs.key("cafe-counter", id)].last.how) };
+      return { ints, summaries, reshows, retryQ, maxShown, hows: ids.map(id => state.srs[srs.key("cafe-counter", id)].last.how) };
     }
     window.__ccPack = await loadPack("cafe-counter");
     try {
@@ -1100,9 +1101,9 @@ async function main() {
         /\d+ câu sẽ quay lại sớm/.test(weakP.summaries[0]) && !/%/.test(strong.summaries.concat(weakP.summaries).join("")));
       check("review: no self-grading UI anywhere in the Review flow; the reveal has one primary action (Next / Tiếp); no pin in the first week " + JSON.stringify({ gradeUi: seen.gradeUi.slice(0, 3), primaries: [...new Set(seen.primaries)], label: seen.nextLabels[0], pins: seen.pins }),
         !seen.gradeUi.length && seen.primaries.every(n => n === 1) && seen.nextLabels.every(l => /Next.*Tiếp/.test(l)) && seen.pins === 0 && seen.primaries.length >= 48);
-      check("review: a line still due today after a miss comes round again in the same session (as before); a retry after the model line was shown counts as a miss " +
-        JSON.stringify({ strongReshows: strong.reshows, strugglingReshows: weakP.reshows, retryQ: weakP.retryQ }),
-        strong.reshows === 0 && weakP.reshows > 0 && weakP.retryQ.length > 0 && weakP.retryQ.every(q => q === G.again));
+      check("review: a line still due today after a miss (pinned or not) comes round once more in the same session, never endlessly; a retry after the model line was shown counts as a miss " +
+        JSON.stringify({ strongReshows: strong.reshows, strugglingReshows: weakP.reshows, maxShown: weakP.maxShown, retryQ: weakP.retryQ }),
+        strong.reshows === 0 && weakP.reshows > 0 && weakP.maxShown <= 2 && weakP.retryQ.length > 0 && weakP.retryQ.every(q => q === G.again));
 
       // Pin: full mode after the first week only; never in Simple mode; it is not a grade.
       storage.startGuest();
