@@ -220,8 +220,8 @@ export function numbersIn(text) {
 // A written date gives its month by name: "1990-05-05" reads "1990 may 05"; "05/04/1990" reads both day-month and month-day.
 function dateReadings(text) {
   const name = n => (+n >= 1 && +n <= 12 ? MONTH_LIST[n - 1] : null);
-  const iso = String(text || "").replace(/\b(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})\b/g, (m, y, mo, d) => (name(mo) ? `${y} ${name(mo)} ${d}` : m));
-  const slash = /\b(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})\b/g;
+  const iso = String(text || "").replace(/\b(\d{4}) ?[-/.] ?(\d{1,2}) ?[-/.] ?(\d{1,2})\b/g, (m, y, mo, d) => (name(mo) ? `${y} ${name(mo)} ${d}` : m));
+  const slash = /\b(\d{1,2}) ?[-/.] ?(\d{1,2}) ?[-/.] ?(\d{4})\b/g;
   const dayFirst = iso.replace(slash, (m, a, b, y) => (name(b) ? `${a} ${name(b)} ${y}` : m));
   const monthFirst = iso.replace(slash, (m, a, b, y) => (name(a) ? `${name(a)} ${b} ${y}` : m));
   return dayFirst === monthFirst ? [dayFirst] : [dayFirst, monthFirst];
