@@ -6,7 +6,6 @@ import { state, save } from "../storage.js";
 import { loadAllPacks } from "../content-loader.js";
 import { packVisible, isSimple } from "../admin-config.js";
 import { packLevel } from "../levels.js";
-import { taskFor } from "../learning/real-world.js";
 import { esc, bi } from "./dom.js";
 
 const ZONES = [
@@ -20,12 +19,14 @@ export function nodeDone(p, s = state) {
   const r = s.packs[p.id];
   return !!r && (r.lessons > 0 || (r.roleplays || []).length > 0);
 }
-// The pack's taskOutcome can-do line (same line as Me → "Things I can do"). Packs that keep their outcomes on
-// the role-plays use the first done role-play's (else the first role-play's); canDo when there is none at all.
+// The pack's own taskOutcome can-do line (same line as Me → "Things I can do"). Only packs without one fall back to a
+// role-play's outcome (first done role-play, else the first role-play), then canDo. Role-play outcomes stay in the lesson summary.
+const canOf = t => (t && t.can && t.can.en ? t.can : t);
 export function canDoLine(p, s = state) {
+  const own = canOf(p.taskOutcome);
+  if (own && own.en) return own;
   const done = (s.packs[p.id] || {}).roleplays || [], rps = p.roleplays || [];
-  const t = taskFor(p, rps.find(r => done.includes(r.id) && r.taskOutcome) || rps.find(r => r.taskOutcome));
-  const c = t && (t.can && t.can.en ? t.can : t);
+  const c = canOf((rps.find(r => done.includes(r.id) && r.taskOutcome) || rps.find(r => r.taskOutcome) || {}).taskOutcome);
   return c && c.en ? c : p.canDo;
 }
 
@@ -33,7 +34,7 @@ function node(p, lit) {
   const done = nodeDone(p);
   const c = done ? canDoLine(p) : null;
   const label = p.title.en + " / " + p.title.vi + " – " + (done ? "Done / Đã xong: " + c.en + " / " + c.vi : "Not yet / Chưa");
-  return '<li class="map-node ' + (done ? "done" : "todo") + (lit ? " lit-new" : "") + '">' +
+  return '<li class="map-node ' + (done ? "done" : "todo") + (lit ? " lit-wait" : "") + '">' +
     '<button class="mn-btn" data-pack="' + esc(p.id) + '" aria-label="' + esc(label) + '">' +
       '<span class="mn-dot" aria-hidden="true"><span class="mn-ico">' + esc(p.icon || "•") + "</span>" + (done ? '<span class="mn-tick">✓</span>' : "") + "</span>" +
       '<span class="mn-txt"><b>' + esc(p.title.en) + '</b><span class="vi">' + esc(p.title.vi) + "</span>" +
@@ -61,5 +62,30 @@ export async function renderMap(root, go) {
       '<ol class="map-path street">' + life.map(n).join("") + "</ol></section>" : "") +
     "</div>";
   root.querySelectorAll(".mn-btn[data-pack]").forEach(b => b.onclick = () => go("#/pack/" + b.dataset.pack));
-  if (fresh.length) { state.mapLit = Array.from(seen).concat(fresh); save(); }
+  watchLit(root);
+}
+
+// A new done node lights up (and is marked seen) only when it enters the viewport, so an offscreen
+// node's one-time light-up is not spent while the learner is still looking at the top of the map.
+let watcher = null;
+function lightUp(li) {
+  li.classList.replace("lit-wait", "lit-new");
+  const id = li.querySelector("[data-pack]").dataset.pack;
+  const lit = Array.isArray(state.mapLit) ? state.mapLit : (state.mapLit = []);
+  if (!lit.includes(id)) { lit.push(id); save(); }
+}
+function watchLit(root) {
+  if (watcher) watcher.disconnect();
+  watcher = null;
+  const wait = root.querySelectorAll(".map-node.lit-wait");
+  if (!wait.length) return;
+  if (typeof IntersectionObserver === "undefined") return wait.forEach(lightUp);
+  // Callbacks also fire below the threshold (first observation, edge contact): only half the node in view counts as seen.
+  const SEEN = 0.5;
+  watcher = new IntersectionObserver(entries => entries.forEach(e => {
+    if (!e.isIntersecting || e.intersectionRatio < SEEN) return;
+    watcher.unobserve(e.target);
+    lightUp(e.target);
+  }), { threshold: SEEN });
+  wait.forEach(li => watcher.observe(li));
 }
