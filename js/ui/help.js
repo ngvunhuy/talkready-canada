@@ -13,6 +13,11 @@ const SECTIONS = [
     ["It never blocks you: after any try you can tap Try again, I said it, or Type it.", "Nó không bao giờ chặn bạn: sau mỗi lần thử, bạn có thể chọn Thử lại, Tôi đã nói, hoặc Gõ chữ."],
     ["It only listens for the key words. There is no pronunciation score.", "Ứng dụng chỉ nghe các từ chính. Không có điểm phát âm."],
   ] },
+  { id: "help-voices", icon: "🔊", title: ["Make the voices sound better", "Làm giọng đọc hay hơn"],
+    intro: ["The app uses the voices built into your phone. Downloading a better system voice improves every line at once.", "Ứng dụng dùng giọng đọc có sẵn trong điện thoại. Tải một giọng đọc tốt hơn của hệ thống sẽ làm mọi câu nghe hay hơn ngay."], list: [
+    ["iPhone: Settings → Accessibility → Spoken Content → Voices → English. Download an Enhanced or Premium voice (a Canadian English one if listed). Then reopen the app: it uses the better voice automatically.", "iPhone: Cài đặt → Trợ năng → Nội dung được đọc → Giọng nói → Tiếng Anh. Tải một giọng Nâng cao hoặc Cao cấp (chọn giọng Anh Canada nếu có). Rồi mở lại ứng dụng: ứng dụng tự dùng giọng tốt hơn."],
+    ["Android: Settings → Accessibility → Text-to-speech → Google Speech Services. Install or choose a high-quality English voice. Then reopen the app.", "Android: Cài đặt → Hỗ trợ tiếp cận → Chuyển văn bản thành giọng nói → Dịch vụ lời nói của Google. Cài hoặc chọn một giọng tiếng Anh chất lượng cao. Rồi mở lại ứng dụng."],
+  ] },
   { id: "help-backup", icon: "💾", title: ["Backup: move to a new phone", "Sao lưu: chuyển sang điện thoại mới"], list: [
     ["Export backup (on Me) saves one file with every profile on this phone. Keep it private.", "Xuất bản sao lưu (ở mục Tôi) lưu một tệp chứa mọi hồ sơ trên điện thoại này. Hãy giữ kín."],
     ["Import backup (on Me, or on “Who is learning?” on a new phone) shows what is in the file first.", "Nhập bản sao lưu (ở mục Tôi, hoặc ở “Ai đang học?” trên điện thoại mới) cho xem trước nội dung tệp."],

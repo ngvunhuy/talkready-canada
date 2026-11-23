@@ -505,6 +505,7 @@ html.vi-minimal .tabs .tab-txt > .vi:not(.en-sub) { display: none; }
 .seg.small .seg-opt { min-width: 0; font-size: .85rem; padding: 6px; }
 .admin-nav .seg-opt { min-width: 0; }
 .scope-pick .seg-opt { flex: 0 1 auto; }
+.voice-pick select { width: 100%; min-height: var(--tap); margin: 10px 0 0; padding: 10px 14px; border: 2px solid var(--line); border-radius: var(--r); font: inherit; font-weight: 700; background: var(--surface); color: var(--ink); }
 .pack-toggles .toggle, .admin .toggle { margin: 8px 0; box-shadow: var(--sh-1); }
 .toggle span { flex: 1; }
 .toggle .tag { flex: none; }
