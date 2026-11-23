@@ -86,9 +86,15 @@ export async function renderReview(root, go) {
     } catch (e) { /* pack missing: keep the card for later */ }
   }
   const queue = cards.slice();
-  let done = 0, good = 0, soon = 0, widget = null;
+  let done = 0, widget = null;
+  const outcome = new Map(); // card -> remembered on its first showing this session
   const simple = isSimple();
   const panel = () => (simple ? "" : mistakesPanel());
+
+  function tally() {
+    const v = [...outcome.values()];
+    return [v.filter(Boolean).length, v.filter(x => !x).length];
+  }
 
   function hub() {
     root.innerHTML = simpleHub();
@@ -100,7 +106,7 @@ export async function renderReview(root, go) {
     const total = srs.totalCount();
     root.innerHTML = '<div class="screen center-screen"><div class="big-emoji" aria-hidden="true">✅</div>' +
       "<h1>" + (done ? bi("Review done!", "Ôn tập xong!") : bi("Nothing to review now", "Chưa có gì cần ôn")) + "</h1>" +
-      (done ? '<p class="rv-summary" id="rv-summary">' + bi(reviewSummary(good, soon)) + "</p>" : "") +
+      (done ? '<p class="rv-summary" id="rv-summary">' + bi(reviewSummary(...tally())) + "</p>" : "") +
       '<p class="muted">' + (total
         ? bi("Cards come back when it's time to practise them again.", "Thẻ sẽ quay lại khi đến lúc ôn lại.")
         : bi("Finish a lesson to add phrases here.", "Hoàn thành một bài học để thêm cụm từ vào đây.")) + "</p>" +
@@ -122,19 +128,23 @@ export async function renderReview(root, go) {
     const { k, p, pack } = queue[0];
     const line = phraseLine(pack, p);
     const attempts = [];
-    let hint = false;
+    let hint = false, assisted = false;
     root.innerHTML = '<div class="screen">' + head(k, pack) +
       "<h2>" + bi("Say it in English", "Nói bằng tiếng Anh") + "</h2>" +
       '<div class="card prompt-vi">' + esc(p.vi) + "</div>" +
       '<div id="rv-model">' + (cfg("hints_enabled") ? '<button class="link" id="rv-hint">' + bi("Show the English", "Xem câu tiếng Anh") + "</button>" : "") + "</div>" +
       '<div id="rv-box"></div></div>' + panel();
     wirePanel();
+    root.querySelector("#rv-box").addEventListener("click", e => { if (e.target.closest(".listen")) assisted = true; });
     const hb = root.querySelector("#rv-hint");
     if (hb) hb.onclick = () => { hint = true; root.querySelector("#rv-model").innerHTML = phraseCard(p, { vi: false, line }); };
     widget = mountSpeakCheck(root.querySelector("#rv-box"), {
       phrases: [p], line, doneOnPass: true,
       listen: () => attempts.length > 0, // hearing the model before answering would give the answer away
-      onAttempt: r => attempts.push(r),
+      onAttempt: r => {
+        attempts.push(Object.assign({}, r, { assisted }));
+        if (!r.pass && (r.typed || r.partial)) assisted = true; // a typed miss or a partial shows the model line
+      },
       onDone: r => {
         if (!attempts.length && r) attempts.push(r);
         reveal(k, p, pack, line, inferGrade({ attempts, hint }), r);
@@ -164,9 +174,10 @@ export async function renderReview(root, go) {
       stop();
       srs.gradeInferred(k, inferred);
       if (pinned) srs.pinEarly(k);
-      if (ok && !pinned) good++; else soon++;
+      if (!outcome.has(k)) outcome.set(k, ok && !pinned); // a line missed then recalled later in the session still comes back soon
       countReview();
-      queue.shift();
+      const c = queue.shift();
+      if (!pinned && state.srs[k] && state.srs[k].due <= today()) queue.push(c); // still due today: it comes round again
       done++;
       show();
     };
