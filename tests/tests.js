@@ -943,7 +943,11 @@ async function main() {
           view.querySelector("#dlg-read").click();
           const bs = [...view.querySelectorAll(".bubble")];
           r.reveal = lf().dataset.phase === "reveal" && bs.length === food.dialogue.lines.length && bs.every(b => getComputedStyle(b).display !== "none") &&
-            getComputedStyle(view.querySelector("#dlg-next")).display !== "none" && getComputedStyle(view.querySelector("#dlg-all")).display === "none";
+            getComputedStyle(view.querySelector("#dlg-next")).display !== "none" && getComputedStyle(view.querySelector("#dlg-all")).display === "none" &&
+            getComputedStyle(view.querySelector("#dlg-rate")).display === "none" && !/Chạm vào một câu/.test(view.querySelector("#lesson-body").textContent);
+          bs[0].click();
+          await wait(100);
+          r.reveal = r.reveal && spoken.length + played.length === 0;
         }
         run.destroy();
       }
