@@ -574,15 +574,18 @@ async function main() {
     const audio = await import("../js/speech/audio.js");
     const tts = await import("../js/speech/tts.js");
     await audio.loadManifest();
-    const cc = await loadPack("cafe-counter");
+    const casting = await (await fetch("audio/casting.json")).json();
     const missing = [];
-    cc.dialogue.lines.forEach((l, i) => { if (!audio.hasLine({ pack: cc.id, ref: "d-" + i })) missing.push("d-" + i); });
-    cc.roleplays.forEach(rp => rp.turns.forEach((t, i) => { if (!audio.hasLine({ pack: cc.id, ref: "rp-" + rp.id + "-" + i })) missing.push("rp-" + rp.id + "-" + i); }));
-    cc.phrases.forEach(p => { if (!audio.hasLine(audio.phraseLine(cc, p))) missing.push("p-" + p.id); });
-    cc.sosPhrases.forEach((p, i) => { if (!audio.hasLine({ pack: cc.id, ref: "sos-" + i })) missing.push("sos-" + i); });
-    const food = await loadPack("cafe-08-food");
-    check("audio: Lesson 1 pack has a file for every dialogue, phrase, role-play partner and SOS line; non-pilot packs have none",
-      !missing.length && !audio.hasLine(audio.phraseLine(food, food.phrases[0])), missing.join(" "));
+    for (const id of casting.packs) {
+      const pk = await loadPack(id), has = ref => audio.hasLine({ pack: id, ref }) || missing.push(id + " " + ref);
+      (pk.dialogue.lines || []).forEach((l, i) => has("d-" + i));
+      pk.roleplays.forEach(rp => rp.turns.forEach((t, i) => { has("rp-" + rp.id + "-" + i); if (t.natural) has("rp-" + rp.id + "-" + i + "-natural"); if (t.reply) has("rp-" + rp.id + "-" + i + "-reply"); }));
+      pk.phrases.forEach(p => has("p-" + p.id));
+      pk.sosPhrases.forEach((p, i) => has("sos-" + i));
+    }
+    const cc = await loadPack("cafe-counter"), food = await loadPack("cafe-08-food");
+    check("audio: every pack in audio/casting.json (" + casting.packs.join(", ") + ") has a file for every dialogue, phrase, role-play and SOS line; non-pilot packs have none",
+      casting.packs.length === 3 && !missing.length && !audio.hasLine(audio.phraseLine(food, food.phrases[0])) && !Object.keys(audio.loadManifest && (await audio.loadManifest()).packs).some(id => !casting.packs.includes(id)), missing.join(" "));
     const proto = HTMLMediaElement.prototype, realPlay = proto.play, played = [];
     const synth = window.speechSynthesis, realSpeak = synth && synth.speak, spoken = [];
     proto.play = function () { played.push({ src: this.src, rate: this.playbackRate }); setTimeout(() => this.onended && this.onended(), 5); return Promise.resolve(); };
@@ -595,6 +598,77 @@ async function main() {
       check("audio: speak() plays the file (playbackRate 0.75 for slow) and falls back to speechSynthesis for a line without audio " + JSON.stringify({ played, spoken }), ok);
     } finally {
       proto.play = realPlay;
+      if (synth) synth.speak = realSpeak;
+    }
+  }
+
+  // ---- Audio: watchdog, warm retry, mic cue after the recorded customer line ----
+  {
+    const audio = await import("../js/speech/audio.js");
+    const tts = await import("../js/speech/tts.js");
+    const config = await import("../js/admin-config.js");
+    const sfx = await import("../js/ui/sfx.js");
+    const cc = await loadPack("cafe-counter");
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+    const proto = HTMLMediaElement.prototype, realPlay = proto.play;
+    const pausedD = Object.getOwnPropertyDescriptor(proto, "paused"), timeD = Object.getOwnPropertyDescriptor(proto, "currentTime");
+    const synth = window.speechSynthesis, realSpeak = synth && synth.speak, spoken = [];
+    if (synth) synth.speak = u => { spoken.push(u.text); setTimeout(() => u.onend && u.onend(), 5); };
+    const keepWd = { ...audio.watchdog };
+    Object.assign(audio.watchdog, { graceMs: 100, pollMs: 100 });
+    try {
+      // Stuck: play() resolves but the file never progresses nor ends -> stopped, system speech instead (not a false "done").
+      proto.play = function () { return Promise.resolve(); };
+      const line = { pack: cc.id, ref: "d-0" }, en = cc.dialogue.lines[0].en;
+      const stuck = await tts.speak(en, { who: "other", rate: 16, line });
+      const stuckSpoken = spoken.slice(); spoken.length = 0;
+      // Slow but progressing past the expected end: not cut off, ends normally, no system speech.
+      const fake = { paused: true, t: 0 };
+      Object.defineProperty(proto, "paused", { configurable: true, get: () => fake.paused });
+      Object.defineProperty(proto, "currentTime", { configurable: true, get: () => (fake.t += 0.1), set() {} });
+      proto.play = function () { fake.paused = false; setTimeout(() => { fake.paused = true; this.onended && this.onended(); }, 900); return Promise.resolve(); };
+      const t0 = performance.now(), slow = await tts.speak(en, { who: "other", rate: 16, line }), took = performance.now() - t0;
+      Object.defineProperty(proto, "paused", pausedD); Object.defineProperty(proto, "currentTime", timeD);
+      check("audio watchdog: a stuck file is stopped and falls back to system speech; a slow but playing file is not cut off " + JSON.stringify({ stuck, stuckSpoken, slow, took: Math.round(took), spoken }),
+        stuck === true && (!synth || stuckSpoken.length === 1) && slow === true && took >= 850 && !spoken.length && !audio.playing());
+
+      // Warm: a failed download leaves the pack un-warmed, so reopening it retries.
+      const realFetch = window.fetch, calls = [];
+      window.fetch = u => { calls.push(String(u)); return Promise.reject(new TypeError("offline")); };
+      const first = await audio.warmPack("cafe-06-sizes-milk"), n1 = calls.length;
+      window.fetch = u => { calls.push(String(u)); return Promise.resolve(new Response(new Blob(["x"]), { status: 200 })); };
+      const second = await audio.warmPack("cafe-06-sizes-milk"), n2 = calls.length - n1;
+      const third = await audio.warmPack("cafe-06-sizes-milk"), n3 = calls.length - n1 - n2;
+      window.fetch = realFetch;
+      check("audio warm: a failed pack download is retried when the pack is opened again; a complete one is not refetched " + JSON.stringify({ first, n1, second, n2, third, n3 }),
+        first === false && n1 > 0 && second === true && n2 === n1 && third === undefined && n3 === 0);
+
+      // Role-play with sound effects on: the "your turn" cue waits for the recorded customer line to end.
+      let ended = 0;
+      const playedSrc = [], cues = [], realPush = sfx.played.push;
+      sfx.played.push = function (k) { cues.push({ k, t: performance.now() }); return realPush.call(this, k); };
+      proto.play = function () { playedSrc.push(this.src); setTimeout(() => { ended = performance.now(); this.onended && this.onended(); }, 1500); return Promise.resolve(); };
+      const view = document.getElementById("view") || Object.assign(document.createElement("div"), { id: "view" });
+      document.body.appendChild(view);
+      await import("../js/ui/motion.js");
+      const { runLesson } = await import("../js/engine/lesson-engine.js");
+      storage.activate(a);
+      config.setGlobal("sound_fx", true);
+      runLesson(view, cc, { steps: ["roleplay"], roleplayId: "regular", onExit() {} });
+      await wait(100);
+      view.querySelector("#rp-start").click();
+      await wait(300);
+      const mic = !!view.querySelector("#sc-mic"), early = cues.filter(c => c.k === "attention").length;
+      await wait(2200);
+      const cue = cues.filter(c => c.k === "attention");
+      config.setGlobal("sound_fx", undefined); tts.stop(); sfx.played.push = realPush;
+      view.innerHTML = ""; view.remove();
+      check("sfx: in role-play the mic cue sounds once, only after the recorded customer line has ended " + JSON.stringify({ mic, playedSrc, early, cue: cue.map(c => Math.round(c.t - ended)) }),
+        mic && playedSrc.length === 1 && /audio\/cafe-counter\/rp-regular-0\.mp3\?h=/.test(playedSrc[0]) && early === 0 && cue.length === 1 && ended > 0 && cue[0].t >= ended);
+    } finally {
+      proto.play = realPlay;
+      Object.defineProperty(proto, "paused", pausedD); Object.defineProperty(proto, "currentTime", timeD);
+      Object.assign(audio.watchdog, keepWd);
       if (synth) synth.speak = realSpeak;
     }
   }

@@ -223,6 +223,10 @@ if mf.exists():
     sys.path.insert(0, str(ROOT.parent / "tools"))
     import generate_audio as ga
     man, casting = json.loads(mf.read_text()), json.loads(ga.CASTING.read_text())
+    for apid in casting.get("packs", []):
+        need(apid in man.get("packs", {}) and man["packs"][apid].get("lines"), "audio", f"{apid} is configured for audio (audio/casting.json) but missing from the manifest (run tools/generate_audio.py)")
+    for apid in man.get("packs", {}):
+        need(apid in casting.get("packs", []), "audio", f"manifest pack {apid} is not configured in audio/casting.json")
     for apid, ap in man.get("packs", {}).items():
         need(apid in idx["packs"], "audio", f"manifest pack {apid} is not listed")
         pk = json.loads((ROOT / f"{apid}.json").read_text())

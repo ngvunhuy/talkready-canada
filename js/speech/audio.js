@@ -1,7 +1,15 @@
 // Pre-recorded neural audio (audio/manifest.json, made by tools/generate_audio.py).
 // speak() in tts.js plays a file first when the line has one; anything else falls back to speechSynthesis.
 const BASE = "audio/";
-let manifest = null, loading = null, el = null, token = 0, stopper = null;
+let manifest = null, loading = null, el = null, token = 0, stopper = null, busy = false;
+const quiet = new Set();
+// Watchdog for a file that never ends or errors: grace after the expected end, then re-checked while it still progresses.
+export const watchdog = { graceMs: 4000, pollMs: 2000 };
+
+// The player is detached from the DOM, so other modules ask here whether a recording is playing.
+export const playing = () => busy;
+// fn runs once when the current recording ends (or is stopped / fails). Runs at once if nothing is playing.
+export function afterLine(fn) { if (busy) quiet.add(fn); else fn(); }
 
 export function loadManifest() {
   if (!loading) loading = fetch(BASE + "manifest.json", { cache: "no-cache" })
@@ -33,22 +41,35 @@ export function playLine(line, rate = 1) {
   el.playbackRate = rate;
   el.defaultPlaybackRate = rate;
   if ("preservesPitch" in el) el.preservesPitch = true;
+  busy = true;
   return new Promise(resolve => {
-    let done = false;
-    const finish = v => { if (done) return; done = true; el.onended = el.onerror = null; resolve(my === token ? v : false); };
+    let done = false, timer = 0, last = -1;
+    const finish = v => {
+      if (done) return;
+      done = true; clearTimeout(timer); el.onended = el.onerror = null;
+      if (my === token) { busy = false; stopper = null; const fns = [...quiet]; quiet.clear(); fns.forEach(fn => fn()); }
+      resolve(my === token ? v : false);
+    };
     el.onended = () => finish(true);
     el.onerror = () => finish(null);
     const p = el.play();
     if (p && p.catch) p.catch(() => finish(null));
-    // Safety net if neither ended nor error ever fires.
-    setTimeout(() => finish(true), ((e.seconds || 6) / rate) * 1000 + 4000);
+    // Neither ended nor error by the expected end: keep waiting while the file still progresses;
+    // if it is stuck (still loading, stalled) stop it and report null, so speak() falls back to system speech.
+    const watch = () => {
+      if (done) return;
+      if (!el.paused && !el.ended && el.currentTime > last) { last = el.currentTime; timer = setTimeout(watch, watchdog.pollMs); return; }
+      el.pause();
+      finish(null);
+    };
+    timer = setTimeout(watch, ((e.seconds || 6) / rate) * 1000 + watchdog.graceMs);
     stopper = () => finish(false);
   });
 }
 
 export function stopAudio() {
-  token++;
   if (stopper) { const s = stopper; stopper = null; s(); }
+  token++;
   if (el && !el.paused) el.pause();
 }
 
@@ -62,7 +83,11 @@ export async function warmPack(packId) {
   if (!p) return;
   warmed.add(packId);
   const urls = [...new Set(Object.values(p.lines).map(urlFor))];
+  let failed = 0;
   for (let i = 0; i < urls.length; i += 4) {
-    await Promise.all(urls.slice(i, i + 4).map(u => fetch(u).then(r => r.blob()).catch(() => null)));
+    await Promise.all(urls.slice(i, i + 4).map(u => fetch(u).then(r => { if (!r.ok) throw r; return r.blob(); }).catch(() => { failed++; })));
   }
+  // Offline or a failed file: not warmed, so opening the pack again (back online) retries.
+  if (failed) warmed.delete(packId);
+  return !failed;
 }
