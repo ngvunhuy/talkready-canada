@@ -1207,6 +1207,8 @@ async function main() {
           cashWrong: !ok("I counted the cash. It's two hundred and ten dollars.", "it's two hundred and twenty dollars"),
           twelveForTwo: !ok("It started two days ago.", "it started twelve days ago"),
           sixthGrade: !ok("My son has a cold. He is six.", "my son has a cold he is in sixth grade"), sixthDigit: !ok("My son has a cold. He is six.", "my son has a cold he's in 6th grade"),
+          fifthDayOf: ok("My birthday is May 5.", "my birthday is the fifth day of may"), fifthDayDigit: ok("My birthday is May 5.", "my birthday is the 5th day of may"),
+          sixthDayWrong: !ok("My birthday is May 5.", "my birthday is the sixth day of may"),
           ageSix: ok("My son has a cold. He is six.", "my son has a cold he is 6"), theFourthOf: ok(birth, "my date of birth is the 4th of march 1988"),
           doorCode: ok("The door code is four, two, one, seven.", "the door code is 4217 for apartment 4"),
           doorWords: ok("The door code is four, two, one, seven.", "the door code is four two one seven"),
