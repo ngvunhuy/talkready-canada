@@ -29,8 +29,15 @@ The lesson engine reads only these fields; it has no pack-specific code.
     "lines": [
       { "speaker": "other", "en": "Hi!", "vi": "Chào!" },                  // inline line
       { "speaker": "you", "phrase": "1" }                                  // or a phrase reference
-    ]
+    ],
+    "gist": {                                                              // optional: the one meaning question after the learner first hears the scene
+      "question": { "vi": "Ben vừa gọi gì?" },
+      "options": [{ "vi": "Một ly latte", "icon": "☕" }, { "vi": "Một ly trà", "icon": "🍵" }],   // 2–4 options, Vietnamese (+ optional picture emoji)
+      "answer": 0,                                                         // index into options
+      "line": 2                                                            // dialogue line replayed after a wrong pick
+    }
   },
+  "sceneCard": { "place": { "vi": "Quầy cà phê" }, "goal": { "vi": "Hôm nay: nhận order latte từ Ben." } },   // optional step-0 text; default place = title.vi, goal = canDo.vi
   "chunks": ["1", "4", "7"],          // 3–5 phrase ids: the key phrases of the lesson
   "roleplays": [
     {
@@ -117,3 +124,11 @@ Casting: voices are ranked by quality tier first (enhanced/premium/neural/Google
 (en-CA, en-US, en-GB, other English). The narrator ("you") gets the best voice (or the admin `tts_voice` pick); characters get
 distinct voices in cast order until the pool runs out, then share one with a different pitch/rate. Dialogue lines with
 `speaker: "other"` use `dialogue.character`; role-plays use the role-play's `character`.
+
+## Listen-first dialogue
+
+Every lesson opens with the scene card (`sceneCard`, or `title.vi` / `roles` / `canDo.vi` when absent), then the dialogue step runs in three phases:
+hear the whole scene with no English in the DOM (only `dialogue.title.vi` as the situation line), one meaning question, then the
+lines are revealed as they replay. Without `dialogue.gist` the engine builds a fallback from pack data only: "Bạn vừa nghe câu nào?"
+with the Vietnamese of the other speaker's longest line as the answer and the Vietnamese of two pack phrases that are not in the
+dialogue as distractors. If a pack has no such line or fewer than two such phrases, it gets no question and goes straight to the reveal.
