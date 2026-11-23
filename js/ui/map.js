@@ -80,10 +80,12 @@ function watchLit(root) {
   const wait = root.querySelectorAll(".map-node.lit-wait");
   if (!wait.length) return;
   if (typeof IntersectionObserver === "undefined") return wait.forEach(lightUp);
+  // Callbacks also fire below the threshold (first observation, edge contact): only half the node in view counts as seen.
+  const SEEN = 0.5;
   watcher = new IntersectionObserver(entries => entries.forEach(e => {
-    if (!e.isIntersecting) return;
+    if (!e.isIntersecting || e.intersectionRatio < SEEN) return;
     watcher.unobserve(e.target);
     lightUp(e.target);
-  }), { threshold: 0.5 });
+  }), { threshold: SEEN });
   wait.forEach(li => watcher.observe(li));
 }
