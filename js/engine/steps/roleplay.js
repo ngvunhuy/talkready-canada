@@ -71,7 +71,7 @@ export default {
         '<div class="scene">' + avatar(who, mood, { cls: "center", role: rp.role }) + "</div>" +
         '<div class="bubble other static"><span class="who">' + esc(pack.roles.other.en) + " · " + esc(pack.roles.other.vi) + "</span>" +
           '<span class="line">' + esc(line.en) + '</span><span class="vi">' + esc(line.vi) + "</span>" +
-          listenRow(line.en, "other") + "</div>" +
+          listenRow(line.en, who || "other") + "</div>" +
         offTag(tr) +
         '<div id="rp-hint">' + ((tapModel ? !hintFirst : hint) ? hintBtn : "") +
           (pack.sosPhrases.length ? '<button class="link" id="rp-sos-btn">🆘 ' + bi("I'm stuck", "Tôi bị bí") + "</button>" : "") +
@@ -139,7 +139,7 @@ export default {
         onFail: () => { if (!tapModel) showModel(); },
         onDone: () => (tr.reply ? reply(tr) : nextTurn()),
       });
-      speak(line.en, line.natural ? { who: "other", rate: 1 } : { who: "other" });
+      speak(line.en, line.natural ? { who: who || "other", rate: 1 } : { who: who || "other" });
     }
 
     function nextTurn() { t++; t < turns.length ? turn() : done(); }
@@ -152,10 +152,10 @@ export default {
         '<div class="scene">' + avatar(who, "happy", { cls: "center", role: rp.role }) + "</div>" +
         '<div class="bubble other static"><span class="who">' + esc(pack.roles.other.en) + " · " + esc(pack.roles.other.vi) + "</span>" +
           '<span class="line">' + esc(tr.reply.en) + '</span><span class="vi">' + esc(tr.reply.vi || "") + "</span>" +
-          listenRow(tr.reply.en, "other") + "</div>" +
+          listenRow(tr.reply.en, who || "other") + "</div>" +
         button({ en: "Next", vi: "Tiếp theo", kind: "primary sticky", id: "rp-cont" });
       body.querySelector("#rp-cont").onclick = nextTurn;
-      speak(tr.reply.en, { who: "other" });
+      speak(tr.reply.en, { who: who || "other" });
     }
 
     function done() {

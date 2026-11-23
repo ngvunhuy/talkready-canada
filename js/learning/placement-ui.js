@@ -168,7 +168,7 @@ export async function renderPlacement(root, go) {
         '<p class="muted">🎯 ' + bi(it.rp.goal) + "</p>" +
         '<div class="scene">' + avatar(who, tr.mood || "listening", { cls: "center", role: it.rp.role }) + "</div>" +
         '<div class="bubble other static"><span class="who">' + esc(it.pack.roles.other.en) + " · " + esc(it.pack.roles.other.vi) + "</span>" +
-          '<span class="line">' + esc(tr.other.en) + '</span><span class="vi">' + esc(tr.other.vi || "") + "</span>" + listenRow(tr.other.en, "other") + "</div>" +
+          '<span class="line">' + esc(tr.other.en) + '</span><span class="vi">' + esc(tr.other.vi || "") + "</span>" + listenRow(tr.other.en, who || "other") + "</div>" +
         (tr.hint && tr.hint.vi ? '<div><button class="link" id="pl-hint">💡 ' + bi("Hint", "Gợi ý") + "</button></div>" : "") +
         '<div id="pl-box"></div><div id="pl-after"></div></div>';
       const log = ev => missed || (missed = noteEvent({ kind: "roleplay", src: "placement", packId: it.pack.id, scenarioId: it.rp.id, phraseId: tr.youPhrases[0].id,
@@ -189,7 +189,7 @@ export async function renderPlacement(root, go) {
           record(it, smoothTurns >= 2);
         },
       });
-      speak(tr.other.en, { who: "other" });
+      speak(tr.other.en, { who: who || "other" });
     }
     turn();
   }
