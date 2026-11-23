@@ -111,7 +111,7 @@ Each character may carry an optional, additive `voice` profile used by the text-
 - `pitch` 0.8–1.4, `rate` 0.85–1.15 (multiplies the app speed). Keep values natural; children higher pitch, slightly slower.
 - `prefer`: `female`, `male` or `any`; a soft tiebreak only (matched on common device voice names, ignored when unsure).
 - `voiceName`: optional exact device voice name; "" = automatic.
-- Speaking ids that have no avatar (e.g. `jake`, `lily`) go in top-level `extraVoices: { id: { voice: { … } } }`.
+- Speaking ids that have no avatar (e.g. `jake`) go in top-level `extraVoices: { id: { voice: { … } } }`.
 
 Casting: voices are ranked by quality tier first (enhanced/premium/neural/Google, then plain, then compact), region second
 (en-CA, en-US, en-GB, other English). The narrator ("you") gets the best voice (or the admin `tts_voice` pick); characters get
