@@ -5,9 +5,10 @@
 Measures first-visit bytes, offline placement on a fresh install, offline caching of a pack fetched before the
 worker controlled the page, Simple mode never downloading the map module, and (with --base, a checkout of the
 previous version) update activation time on a slow connection, previous worker vs this one, and that an update
-does not carry the map module over for a learner nobody asked it for.
+makes no map request for a learner not in full mode. Also: a recording re-rendered with new bytes under the same
+file name reaches the learner after an update.
 """
-import argparse, functools, http.server, json, os, re, shutil, sys, tempfile, threading, time
+import argparse, functools, hashlib, http.server, json, os, re, shutil, subprocess, sys, tempfile, threading, time
 from playwright.sync_api import sync_playwright
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -15,7 +16,7 @@ HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 class Server:
     def __init__(self, root, port):
-        self.root, self.delay, self.log, self.reval, self.lock = root, 0.0, [], [], threading.Lock()
+        self.root, self.delay, self.log, self.reval, self.gets, self.lock = root, 0.0, [], [], [], threading.Lock()
         srv = self
 
         class H(http.server.SimpleHTTPRequestHandler):
@@ -33,6 +34,7 @@ class Server:
                 super().send_header(k, v)
 
             def do_GET(self):
+                with srv.lock: srv.gets.append(self.path.split("?")[0])  # every request reaching the server: 200, 304, 404
                 # Roots are swapped mid-run, so a file's date is not its version: always send the worker script.
                 if self.path.split("?")[0] == "/sw.js": del self.headers["If-Modified-Since"]
                 elif self.headers.get("If-Modified-Since") or self.headers.get("If-None-Match"):
@@ -47,12 +49,48 @@ class Server:
         threading.Thread(target=self.httpd.serve_forever, daemon=True).start()
 
     def reset(self):
-        with self.lock: self.log, self.reval = [], []
+        with self.lock: self.log, self.reval, self.gets = [], [], []
 
-    def fetched(self, frag): return [p for p, _ in self.log if frag in p]
+    def fetched(self, frag): return [p for p, _ in self.log if frag in p]  # full downloads (200) only
+
+    def requested(self, frag): return [p for p in self.gets if frag in p]
 
 
 CONTROLLED = "() => !!navigator.serviceWorker.controller"
+
+# Stand-in for edge_tts used by the re-render check: a "new engine" whose output has the same sound but new bytes.
+REGEN_ENGINE = """
+import os, subprocess
+class Communicate:
+    def __init__(self, text, voice, rate="+0%", pitch="+0Hz"): pass
+    async def save(self, out):
+        tmp = out + ".new.mp3"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", out, "-metadata", "comment=re-rendered", "-c", "copy", tmp], check=True)
+        os.replace(tmp, out)
+"""
+
+# What the player requests for a line (URL from the current manifest, a Range request like <audio>), and what the
+# worker has stored under that URL: sha-256 of each.
+PLAYED = """async ({ pack, ref }) => {
+  const a = await import('./js/speech/audio.js'), m = await a.loadManifest(true);
+  const u = new URL(a.urlFor(m.packs[pack].lines[ref]), location.href).href;
+  const hex = async buf => [...new Uint8Array(await crypto.subtle.digest('SHA-256', buf))].map(x => x.toString(16).padStart(2, '0')).join('');
+  const played = await hex(await (await fetch(u, { headers: { Range: 'bytes=0-' } })).arrayBuffer());
+  const hit = await caches.match(u);
+  return { played, stored: hit ? await hex(await hit.arrayBuffer()) : null };
+}"""
+
+# Starts an update check and resolves once the previous version's cache is gone (activate ran).
+AWAIT_UPDATE = """async () => {
+  const before = (await caches.keys())[0], reg = await navigator.serviceWorker.getRegistration(), t0 = performance.now();
+  reg.update().catch(() => {});
+  while (performance.now() - t0 < 60000) {
+    const k = await caches.keys();
+    if (k.length === 1 && k[0] !== before) return true;
+    await new Promise(r => setTimeout(r, 50));
+  }
+  return false;
+}"""
 
 
 def fresh(browser, srv, hash_=""):
@@ -81,8 +119,9 @@ def main():
     ap.add_argument("--cdp", default="http://localhost:29229")
     ap.add_argument("--base", help="checkout of the previous version, for the activation-time comparison")
     ap.add_argument("--delay", type=float, default=0.15, help="per-request delay (s) for the slow connection")
+    ap.add_argument("--port", type=int, default=8093)
     a = ap.parse_args()
-    srv = Server(HERE, 8093)
+    srv = Server(HERE, a.port)
     results = []
 
     def check(name, ok, info=""):
@@ -219,16 +258,54 @@ def main():
                   return -1;
                 }""")
                 n = page.evaluate("async () => (await (await caches.open((await caches.keys())[0])).keys()).filter(r => r.url.includes('/packs/')).length")
-                # No learner is active, so nothing asks for the map: the update must neither request nor store it (Simple mode).
+                # No learner is active, so nothing asks for the map: the update must neither request it (download or
+                # revalidation, counted from every request the server receives) nor store it (Simple mode).
                 page.wait_for_timeout(1500)
                 m = page.evaluate("caches.match('js/ui/map.js').then(r => !!r)")
-                timing[label] = {"ms": ms, "packsCached": n, "mapCached": m, "mapRequests": len(srv.fetched("/js/ui/map.js"))}
+                timing[label] = {"ms": ms, "packsCached": n, "mapCached": m, "mapRequests": len(srv.requested("/js/ui/map.js")),
+                                 "mapDownloads": len(srv.fetched("/js/ui/map.js"))}
                 ctx.close()
             srv.root, srv.delay = HERE, 0
             shutil.rmtree(tmp)
             check("update activation on a slow connection (%d ms/request)" % int(a.delay * 1000),
                   0 < timing["this worker"]["ms"] < timing["previous worker"]["ms"] and timing["this worker"]["packsCached"] >= len(base_ids)
                   and not timing["this worker"]["mapCached"] and timing["this worker"]["mapRequests"] == 0, timing)
+        # 6. A recording re-rendered with new bytes under the same file name and synthesis inputs (generate_audio.py
+        # --force with another engine): after the update the learner gets the new bytes, not the cached old ones.
+        tmp = tempfile.mkdtemp()
+        old_root, new_root, stub = (os.path.join(tmp, d) for d in ("old", "new", "stub"))
+        for d in (old_root, new_root):
+            shutil.copytree(HERE, d, ignore=shutil.ignore_patterns(".git", "node_modules"))
+        sw = os.path.join(new_root, "sw.js")
+        open(sw, "w").write(re.sub(r'const VERSION = "([^"]+)"', r'const VERSION = "\1-regen"', open(sw).read(), count=1))
+        os.makedirs(os.path.join(stub, "edge_tts"))
+        open(os.path.join(stub, "edge_tts", "__init__.py"), "w").write(REGEN_ENGINE)
+        rp = "cafe-06-sizes-milk"
+        subprocess.run([sys.executable, os.path.join(new_root, "tools", "generate_audio.py"), "--pack", rp, "--force"], check=True,
+                       capture_output=True, env=dict(os.environ, PYTHONPATH=stub))
+        old_m, new_m = (json.load(open(os.path.join(r, "audio/manifest.json"))) for r in (old_root, new_root))
+        ref = sorted(old_m["packs"][rp]["lines"])[0]
+        oe, ne = old_m["packs"][rp]["lines"][ref], new_m["packs"][rp]["lines"][ref]
+        sha = lambda root, e: hashlib.sha256(open(os.path.join(root, "audio", e["file"]), "rb").read()).hexdigest()
+        want_old, want_new = sha(old_root, oe), sha(new_root, ne)
+        srv.root = old_root
+        ctx, page = fresh(b, srv)
+        wait_controlled(page)
+        got = lambda: page.evaluate(PLAYED, {"pack": rp, "ref": ref})
+        before = got()
+        srv.root = new_root
+        page.evaluate(AWAIT_UPDATE)
+        page.wait_for_timeout(2500)  # the activated worker reloads the page
+        after = got()
+        ctx.close()
+        srv.root = HERE
+        shutil.rmtree(tmp)
+        check("re-rendered recording (new bytes, same file and inputs): after the update the learner gets the new bytes",
+              oe["file"] == ne["file"] and oe["hash"] == ne["hash"] and want_old != want_new and before["played"] == before["stored"] == want_old
+              and after["played"] == after["stored"] == want_new,
+              {"line": rp + "/" + ref, "sameFileAndInputs": oe["file"] == ne["file"] and oe["hash"] == ne["hash"], "bytesChanged": want_old != want_new,
+               "before": {k: (v or "")[:8] for k, v in before.items()}, "after": {k: (v or "")[:8] for k, v in after.items()},
+               "old": want_old[:8], "new": want_new[:8]})
         b.close()
     print("\n%d/%d passed" % (sum(results), len(results)))
     sys.exit(0 if all(results) else 1)
