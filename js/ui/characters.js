@@ -1,6 +1,7 @@
 // Original 2D anime-style characters, drawn as inline SVG from data in packs/characters.json.
 // Fully offline. Expressions: greeting, listening, happy, sorry, rush.
 import { esc } from "./dom.js";
+import { setCast } from "../speech/tts.js";
 
 export const MOODS = ["greeting", "listening", "happy", "sorry", "rush"];
 let DATA = { guide: null, characters: {} };
@@ -10,6 +11,7 @@ export async function loadCharacters() {
     const res = await fetch("packs/characters.json", { cache: "no-cache" });
     if (res.ok) DATA = await res.json();
   } catch (e) { console.warn("characters unavailable", e); }
+  setCast(DATA);
   return DATA;
 }
 
