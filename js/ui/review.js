@@ -187,7 +187,7 @@ export async function renderReview(root, go) {
     const pick = wordTurn++ % 2 === 1 && others.length >= 2;
     const attempts = [];
     let assisted = false;
-    const done = r => reveal(k, p, pack, line, inferGrade({ attempts, hint: false, target: "" }), r, w);
+    const done = r => reveal(k, p, pack, line, inferGrade({ attempts, hint: false, target: "" }), r, w, pick);
     root.innerHTML = '<div class="screen rv-word" data-k="' + esc(k) + '" data-mode="' + (pick ? "pick" : "say") + '">' + head(k, pack) +
       "<h2>" + (pick ? bi("Listen. What does this word mean?", "Nghe. Từ này nghĩa là gì?") : bi("Listen, then say the word", "Nghe rồi nói lại từ này")) + "</h2>" +
       '<div class="card rv-wcard">' + (w.picture && !pick ? '<div class="wf-pic" aria-hidden="true">' + esc(w.picture) + "</div>" : "") + listenRow(w.word, "you", { line }) + "</div>" +
@@ -222,7 +222,7 @@ export async function renderReview(root, go) {
   }
 
   // The answer: the recorded line plays and the text shows. One tap moves on.
-  function reveal(k, p, pack, line, inferred, r, w = null) {
+  function reveal(k, p, pack, line, inferred, r, w = null, picked = false) {
     if (widget) { widget.destroy(); widget = null; }
     const pin = !simple && firstWeekOver();
     let pinned = false;
@@ -231,6 +231,7 @@ export async function renderReview(root, go) {
       '<div class="card prompt-vi">' + esc(p.vi) + "</div>" +
       (r && r.heard && !r.self ? heardBox(r, r.typed) : "") +
       '<p class="feedback good">' + (ok && inferred.firstTry ? bi("Nice – you remembered it.", "Tốt lắm – bạn đã nhớ câu này.")
+        : picked ? bi("Not that one. Here is the word and its meaning.", "Chưa đúng. Đây là từ và nghĩa của nó.") // one pick per word card: no retry to point to
         : inferred.why === "wrong-number" ? bi("Check the number, then say it once more.", "Hãy kiểm tra lại con số, rồi nói lại một lần nữa.")
         : bi("Here it is. Listen, then say it once more.", "Câu đây. Hãy nghe rồi nói lại một lần nữa.")) + "</p>" +
       (w ? '<div class="card phrase rv-wcard">' + (w.picture ? '<div class="wf-pic" aria-hidden="true">' + esc(w.picture) + "</div>" : "") +
