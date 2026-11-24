@@ -14,17 +14,17 @@ let active = null;
 
 // Resolves { transcripts: [text], lang }; rejects with { code, lang } on error (no-speech, not-allowed, audio-capture, network, ...).
 // onInterim(text) receives the live partial transcript while the learner speaks.
-export function listen({ langs = LANGS, maxMs = 9000, onInterim } = {}) {
+export function listen({ langs = LANGS, maxMs = 9000, onInterim, onOpen } = {}) {
   if (!Rec) return Promise.reject({ code: "unsupported" });
   abort();
-  const run = i => once(langs[i], maxMs, onInterim).then(v => { if (i > 0) langAt = i; return v; }, err => {
+  const run = i => once(langs[i], maxMs, onInterim, onOpen).then(v => { if (i > 0) langAt = i; return v; }, err => {
     if (err && err.code === "language-not-supported" && i + 1 < langs.length) return run(i + 1);
     throw err;
   });
   return run(Math.min(langAt, langs.length - 1));
 }
 
-function once(lang, maxMs, onInterim) {
+function once(lang, maxMs, onInterim, onOpen) {
   return new Promise((resolve, reject) => {
     let r;
     try { r = new Rec(); } catch (e) { reject({ code: "unsupported", lang }); return; }
@@ -36,6 +36,10 @@ function once(lang, maxMs, onInterim) {
     r.maxAlternatives = 1;
     let finalText = "", interim = "", settled = false, timer = 0, guard = 0;
     const heard = () => finalText || interim;
+    // onOpen: the mic is really listening (start/audiostart, or a first result on a browser that skips both).
+    let opened = false;
+    const open = () => { if (!opened) { opened = true; if (onOpen) onOpen(lang); } };
+    r.onstart = r.onaudiostart = open;
     const settle = (ok, v) => {
       if (settled) return;
       settled = true;
@@ -50,6 +54,7 @@ function once(lang, maxMs, onInterim) {
       heard() ? settle(true, { transcripts: [heard()] }) : settle(false, { code: "no-speech" });
     }, maxMs + 4000);
     r.onresult = e => {
+      open();
       let fin = "", tmp = "";
       for (let i = 0; i < e.results.length; i++) {
         const t = e.results[i][0] ? e.results[i][0].transcript : "";
