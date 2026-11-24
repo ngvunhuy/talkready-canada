@@ -1855,6 +1855,257 @@ async function main() {
     }
   }
 
+  // ---- G-1: Guest runs exactly the same journey as a fresh profile (Full and Simple); only saving differs ----
+  {
+    const srs = await import("../js/srs.js");
+    const config = await import("../js/admin-config.js");
+    const { runLesson, LESSON_LOOP } = await import("../js/engine/lesson-engine.js");
+    const { renderReview } = await import("../js/ui/review.js");
+    const { renderPlacement } = await import("../js/learning/placement-ui.js");
+    const { entryHash } = await import("../js/learning/placement.js");
+    const tts = await import("../js/speech/tts.js");
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+    const until = async (fn, ms = 20000) => { const t0 = performance.now(); while (!fn() && performance.now() - t0 < ms) await wait(40); return fn(); };
+    const shown = el => !!el && !el.hidden && !el.disabled && el.offsetParent !== null;
+    const proto = HTMLMediaElement.prototype, realPlay = proto.play, realRandom = Math.random;
+    const synth = window.speechSynthesis, realSpeak = synth && synth.speak;
+    const voices = synth && Object.getOwnPropertyDescriptor(synth, "getVoices");
+    proto.play = function () { setTimeout(() => this.onended && this.onended(), 5); return Promise.resolve(); };
+    if (synth) { synth.speak = u => setTimeout(() => u.onend && u.onend(), 5); synth.getVoices = () => [{ name: "Test voice", lang: "zz-ZZ", voiceURI: "test-zz", localService: true, default: true }]; }
+    const view = Object.assign(document.createElement("div"), { id: "view" });
+    document.body.appendChild(view);
+    const sheets = ["css/app.css", "css/learning.css"].map(href => Object.assign(document.createElement("link"), { rel: "stylesheet", href }));
+    await Promise.all(sheets.map(l => new Promise(r => { l.onload = l.onerror = r; document.head.appendChild(l); })));
+    const cc = await loadPack("cafe-counter");
+    const state = storage.state;
+    const stored = () => JSON.parse(localStorage.getItem("talkready.v2") || "{}");
+    const made = [];
+    // Enter the way the picker does: a new profile (created + activated) or Guest; Simple mode set the way admin sets it.
+    const enter = (who, simple) => {
+      if (who === "guest") storage.startGuest({ goalMin: config.cfg("goal_default_min") });
+      else { const id = storage.createProfile({ name: "G1 " + made.length, avatar: null, goalMin: config.cfg("goal_default_min") }); made.push(id); storage.activate(id); }
+      if (simple) config.setProfile(storage.activeId(), "simple_mode", true);
+      state.settings.recognition = false; // forced self-check: the never-blocking fallback, no microphone
+      return storage.activeId();
+    };
+    // Lesson 1 from the first screen to the wrap, then the first Review session; every screen and tap recorded in order.
+    const journey = async () => {
+      Math.random = seeded(11);
+      const steps = [], clicks = [];
+      const r = runLesson(view, cc, { steps: LESSON_LOOP, onExit() {} });
+      for (let n = 0; n < 600 && !view.querySelector("#lesson-script"); n++) {
+        const lesson = view.querySelector(".lesson");
+        if (lesson && steps[steps.length - 1] !== lesson.dataset.step) steps.push(lesson.dataset.step);
+        const gist = [...view.querySelectorAll(".gist-opt")].find(b => +b.dataset.k === cc.dialogue.gist.answer);
+        const el = ["#scene-go", "#dx-reveal", "#dx-next", "#dlg-next"].map(q => view.querySelector(q)).find(shown) ||
+          (shown(gist) && !view.querySelector("#dlg-next") ? gist : null) ||
+          ["#ch-next", "#lp-next"].map(q => view.querySelector(q)).find(shown) ||
+          (!view.querySelector("#lp-next") ? [...view.querySelectorAll(".listen-pick .option, .option")].find(shown) : null) ||
+          (!view.querySelector("#wo-next") ? [...view.querySelectorAll("[data-t]")].find(shown) : null) ||
+          ["#wo-next", "#sh-skip", "#sc-done", "#sf-next", "#sh-next", "#rp-start", "#rp-cont", "#rp-next", "#sos-next"].map(q => view.querySelector(q)).find(shown);
+        if (el) { clicks.push((lesson ? lesson.dataset.step : "") + ":" + (el.id || el.className) + ":" + el.textContent.trim().slice(0, 40)); el.click(); }
+        await wait(el ? 15 : 60);
+      }
+      const wrap = !!view.querySelector("#lesson-review-line");
+      const done = !!view.querySelector("#lesson-script");
+      r.destroy();
+      await renderReview(view, () => {});
+      const queue = srs.dueKeys(20), cards = [];
+      for (let n = 0; n < 60 && view.querySelector("#rv-box, .rv-word"); n++) {
+        const wcard = view.querySelector(".rv-word");
+        cards.push(wcard ? wcard.dataset.k : "phrase");
+        if (wcard && wcard.dataset.mode === "pick") view.querySelector(".rv-opt").click();
+        else view.querySelector("#sc-done").click();
+        if (!view.querySelector("#rv-next")) break;
+        view.querySelector("#rv-next").click();
+      }
+      Math.random = realRandom;
+      view.innerHTML = "";
+      return { done, wrap, steps, clicks, queue, cards, lessons: (state.packs["cafe-counter"] || {}).lessons || 0, srsN: Object.keys(state.srs).length };
+    };
+    // Placement with one fixed answer pattern: first option, tiles in order, "I said it", easy/hard alternating.
+    const placementRun = async () => {
+      Math.random = seeded(5);
+      let to = null;
+      await renderPlacement(view, h => { to = h; });
+      await until(() => view.querySelector("#pl-start"));
+      const screens = [], answers = [];
+      for (let n = 0; n < 400 && !view.querySelector("#pl-go"); n++) {
+        const counter = view.querySelector(".placement .counter");
+        if (counter) {
+          const sig = [counter.textContent, (view.querySelector(".placement h2") || {}).textContent, (view.querySelector(".prompt-vi") || {}).textContent,
+            [...view.querySelectorAll(".option")].map(b => b.textContent.trim()).join("|"), [...view.querySelectorAll("[data-t]")].map(b => b.textContent).join(" ")].join(" · ");
+          if (!screens.length || screens[screens.length - 1].split(" · ")[0] !== counter.textContent) screens.push(sig);
+        }
+        const k = screens.length;
+        const el = ["#pl-start", "#pl-next", k % 2 ? "#pl-easy" : "#pl-hard", "#sc-done"].map(q => view.querySelector(q)).find(shown) ||
+          (!view.querySelector("#pl-after #pl-next, .feedback") ? [...view.querySelectorAll(".option, [data-t]")].find(shown) : null);
+        if (el) { answers.push(el.id || el.textContent.trim().slice(0, 30)); el.click(); }
+        await wait(el ? 20 : 60);
+      }
+      await until(() => view.querySelector("#pl-go"));
+      const rec = state.learn && state.learn.placement;
+      const res = { screens, answers, recommended: rec && rec.recommended, reviewLater: rec && rec.reviewLater, start: (view.querySelector(".start-here, .placement h2") || {}).textContent,
+        srs: Object.keys(state.srs).sort(), onboarded: state.onboarded, went: to };
+      Math.random = realRandom;
+      view.innerHTML = "";
+      return res;
+    };
+    try {
+      for (const simple of [false, true]) {
+        const tag = simple ? "Simple" : "Full";
+        const runs = {};
+        for (const who of ["profile", "guest"]) {
+          const id = enter(who, simple);
+          runs[who] = { id, simple: config.isSimple(), entry: entryHash("#/", config.isSimple()), ...(await journey()) };
+        }
+        const P = runs.profile, G = runs.guest;
+        check("G-1 " + tag + ": a fresh profile and Guest get the same mode, entry screen, Lesson 1 steps, screens and taps in the same order, and the same Review queue order " +
+          JSON.stringify({ steps: G.steps, entry: [P.entry, G.entry], simple: [P.simple, G.simple], taps: [P.clicks.length, G.clicks.length], queue: G.queue.length, wrap: [P.wrap, G.wrap],
+            diff: P.clicks.findIndex((c, i) => c !== G.clicks[i]), qdiff: P.queue.findIndex((k, i) => k !== G.queue[i]),
+            done: [P.done, G.done], lessons: [P.lessons, G.lessons], cards: [P.cards.join() === G.cards.join(), P.cards.length, G.cards.length], lead: P.queue.slice(0, cc.words.length) }),
+          P.done && G.done && P.simple === simple && G.simple === simple && P.entry === G.entry && P.entry === (simple ? "#/home" : "#/placement") &&
+          P.steps.join() === G.steps.join() && P.steps.join() === ["scene", "words"].concat(LESSON_LOOP).join() &&
+          P.clicks.join("\n") === G.clicks.join("\n") && P.queue.length === 20 && P.queue.join() === G.queue.join() && P.cards.join() === G.cards.join() &&
+          P.queue.slice(0, cc.words.length).every(k => /\/w:/.test(k)) && P.wrap && G.wrap && P.lessons === 1 && G.lessons === 1);
+
+        // Reload: the page goes away (its pagehide handler is save()) and a new copy of the app starts from storage, as on a phone.
+        storage.activate(P.id);
+        storage.save();
+        const disk = stored();
+        const fresh = await import("../js/storage.js?reload=" + tag + Date.now());
+        fresh.autoStart();
+        const back = { id: fresh.activeId() === P.id, lessons: (fresh.state.packs["cafe-counter"] || {}).lessons, cards: Object.keys(fresh.state.srs).length, want: P.srsN,
+          onDisk: (disk.data[P.id].packs["cafe-counter"] || {}).lessons, simple: fresh.adminConfigData().profiles[P.id]?.simple_mode === true };
+        fresh.signOut(); // retire the reloaded copy so its pagehide never writes again
+        storage.startGuest(); // a fresh guest session (re-entry after reload)
+        const guestDisk = stored(), again = { lessons: Object.keys(storage.state.packs).length, cards: Object.keys(storage.state.srs).length, onboarded: storage.state.onboarded,
+          stored: Object.keys(guestDisk.data || {}).includes("guest") || (guestDisk.profiles || []).some(p => p.id === "guest"), cfg: config.isSimple() };
+        const fresh2 = await import("../js/storage.js?reload=g" + tag + Date.now());
+        fresh2.autoStart();
+        const reloadGuest = { guest: fresh2.isGuest(), active: fresh2.activeId() };
+        fresh2.startGuest();
+        reloadGuest.lessons = Object.keys(fresh2.state.packs).length; reloadGuest.cards = Object.keys(fresh2.state.srs).length;
+        reloadGuest.cfg = JSON.stringify(fresh2.adminConfigData().profiles).includes('"guest"');
+        check("G-1 " + tag + ": after reload the profile keeps its finished lesson and review cards; Guest progress (and its Simple setting) was never stored and Guest starts fresh " +
+          JSON.stringify({ back, again, reloadGuest }),
+          back.id && back.lessons === 1 && back.onDisk === 1 && back.cards === back.want && back.cards > 0 && back.simple === simple &&
+          again.lessons === 0 && again.cards === 0 && !again.onboarded && !again.stored && again.cfg === false &&
+          !reloadGuest.guest && reloadGuest.active !== "guest" && reloadGuest.lessons === 0 && reloadGuest.cards === 0 && !reloadGuest.cfg);
+      }
+
+      const place = {};
+      for (const who of ["profile", "guest"]) { enter(who, false); place[who] = await placementRun(); }
+      const P = place.profile, G = place.guest;
+      check("G-1: Guest placement asks the same questions in the same order and, for the same answers, gives the same starting lesson and review-later cards as a profile " +
+        JSON.stringify({ questions: G.screens.length, recommended: [P.recommended, G.recommended], diff: P.screens.findIndex((s, i) => s !== G.screens[i]), answers: G.answers.length }),
+        P.screens.length >= 8 && P.screens.join("\n") === G.screens.join("\n") && P.answers.join() === G.answers.join() && !!P.recommended && P.recommended === G.recommended &&
+        JSON.stringify(P.reviewLater) === JSON.stringify(G.reviewLater) && P.srs.join() === G.srs.join() && P.start === G.start && P.onboarded && G.onboarded);
+
+      // The practice timer gate (what the app's interval runs): a Simple Guest's time counts before first-run setup, like a Simple profile's.
+      {
+        const { practiceTick } = await import("../js/practice-clock.js");
+        const timed = simple => {
+          enter("guest", simple);
+          let t = 1e6;
+          const clock = practiceClock({ who: storage.activeId, where: () => "#/placement", visible: () => true, add: addPracticeSeconds, now: () => t });
+          clock.touch(); t += 1000;
+          practiceTick(clock, 5);
+          return { onboarded: state.onboarded, simple: config.isSimple(), sec: (state.days[today()] || {}).sec || 0 };
+        };
+        const simpleGuest = timed(true), fullGuest = timed(false);
+        check("G-1: through the practice timer gate, a Simple Guest's practice counts before first-run setup (a Full one's waits, as for a Full profile) " + JSON.stringify({ simpleGuest, fullGuest }),
+          !simpleGuest.onboarded && simpleGuest.simple && simpleGuest.sec === 5 && !fullGuest.onboarded && !fullGuest.simple && fullGuest.sec === 0);
+      }
+
+      // Guest's daily goal stays in memory: no device write while Guest is active; a profile's goal is still saved.
+      {
+        enter("guest", false);
+        const realSet = Storage.prototype.setItem;
+        let writes = 0, g;
+        Storage.prototype.setItem = function (k, v) { if (k === "talkready.v2") writes++; return realSet.call(this, k, v); };
+        try { config.setProfile(config.GUEST, "goal_min", 5); g = { writes, goal: config.cfg("goal_min"), mem: state.settings.goalMin }; }
+        finally { Storage.prototype.setItem = realSet; }
+        const pid = enter("profile", false);
+        config.setProfile(pid, "goal_min", 5);
+        const disk = (JSON.parse(localStorage.getItem("talkready.v2")).data[pid].settings || {}).goalMin;
+        check("G-1: changing Guest's daily goal writes nothing to the device (the goal lives in memory); a profile's goal is still saved " + JSON.stringify({ guest: g, profileOnDisk: disk }),
+          g.writes === 0 && g.goal === 5 && g.mem === 5 && disk === 5);
+        storage.deleteProfile(pid); made.splice(made.indexOf(pid), 1);
+      }
+
+      // Device setting "Guest starts in Simple mode": off by default (a new profile's default); on = every Guest session is Simple from its first screen.
+      const off = { guest: (enter("guest", false), config.isSimple()), entry: entryHash("#/", config.isSimple()) };
+      const disk = () => JSON.parse(localStorage.getItem("talkready.v2") || "{}");
+      config.setGlobal("guest_simple_mode", true); // set while a Guest session is active
+      try {
+        enter("guest", false);
+        const first = { simple: config.isSimple(), entry: entryHash("#/", config.isSimple()) };
+        storage.save(); // a no-op for Guest
+        const whileGuest = disk(); // read while Guest is active, before any profile save could rewrite the store
+        config.setProfile(config.GUEST, "simple_mode", false); // admin switches this Guest session back to Full
+        const backToFull = !config.isSimple() && entryHash("#/", config.isSimple()) === off.entry;
+        storage.save();
+        const afterOverride = disk();
+        enter("guest", false);
+        const nextSession = config.isSimple();
+        const guestFree = d => !!d.admin && !d.admin.profiles[config.GUEST] && !(d.data || {})[config.GUEST];
+        const pid = enter("profile", false);
+        const profileFull = !config.isSimple() && !config.isSimple(pid);
+        storage.deleteProfile(pid); made.splice(made.indexOf(pid), 1);
+        check("G-1: \"Guest starts in Simple mode\" is off by default like a new profile; when on, Guest is Simple from the first screen, admin can switch the session back to Full, profiles are unaffected, and (read while Guest is active) only the device setting is stored " +
+          JSON.stringify({ off, first, backToFull, nextSession, profileFull, stored: whileGuest.admin && whileGuest.admin.values }),
+          off.guest === false && config.KEYS.guest_simple_mode.def === false && off.entry === "#/placement" && first.simple && first.entry === "#/home" &&
+          backToFull && nextSession && profileFull && whileGuest.admin.values.guest_simple_mode === true && guestFree(whileGuest) && guestFree(afterOverride));
+      } finally { config.setGlobal("guest_simple_mode", undefined); }
+
+      // In-app way back to Full for a live Simple Guest session (Simple Me → "Switch to Full mode"), whichever setting made it Simple;
+      // same session, progress intact. A Simple profile's Me has no such control (S-3).
+      {
+        const { renderMe } = await import("../js/ui/me.js");
+        const back = async (how, onboarded) => {
+          if (how === "device") config.setGlobal("guest_simple_mode", true);
+          try {
+            enter("guest", how === "session");
+            const live = state, id = storage.activeId();
+            state.onboarded = onboarded; state.packs["cafe-counter"] = { lessons: 1 }; state.streak.count = 2; addPracticeSeconds(30); // this session's progress
+            const before = JSON.stringify(state);
+            const gone = [];
+            const go = h => { const to = entryHash(h, config.isSimple()); gone.push(to); if (to === "#/me") renderMe(view, go); }; // the app's router rule
+            view.innerHTML = "";
+            renderMe(view, go);
+            const btn = await until(() => view.querySelector(".simple-me #me-full"));
+            const r = { onboarded, simpleBefore: config.isSimple(), button: !!btn, height: btn ? Math.round(btn.getBoundingClientRect().height) : 0 };
+            if (btn) btn.click();
+            if (onboarded) await until(() => !view.querySelector(".simple-me") && view.querySelector(".stats"));
+            return Object.assign(r, { full: !config.isSimple(), routed: gone.join(), fullMe: !view.querySelector(".simple-me") && !!view.querySelector(".stats"),
+              sameSession: storage.isGuest() && storage.activeId() === id && storage.state === live, progress: JSON.stringify(state) === before && state.packs["cafe-counter"].lessons === 1 });
+          } finally { config.setGlobal("guest_simple_mode", undefined); }
+        };
+        // Before first-run setup, Full sends the learner to Full's first screen (placement), as for a Full profile; after it, to Full Me.
+        const viaDevice = await back("device", false), viaSession = await back("session", true);
+        const pid = enter("profile", true);
+        renderMe(view, () => {});
+        await until(() => view.querySelector(".simple-me #me-switch"));
+        const profileMe = { simple: !!view.querySelector(".simple-me"), button: !!view.querySelector("#me-full") };
+        config.setProfile(pid, "simple_mode", undefined); storage.deleteProfile(pid); made.splice(made.indexOf(pid), 1);
+        const ok = r => r.simpleBefore && r.button && r.height >= 56 && r.full && r.sameSession && r.progress &&
+          (r.onboarded ? r.routed === "#/me" && r.fullMe : r.routed === "#/placement");
+        check("G-1: a Simple Guest switches back to Full in the app (Simple Me), from the device setting and from a session setting: same session, progress intact; a Simple profile's Me has no such control " +
+          JSON.stringify({ viaDevice, viaSession, profileMe }), ok(viaDevice) && ok(viaSession) && profileMe.simple && !profileMe.button);
+      }
+    } finally {
+      Math.random = realRandom;
+      sheets.forEach(l => l.remove());
+      proto.play = realPlay;
+      if (synth) { synth.speak = realSpeak; if (voices) Object.defineProperty(synth, "getVoices", voices); else delete synth.getVoices; }
+      tts.stop();
+      view.innerHTML = ""; view.remove();
+      storage.startGuest();
+      made.forEach(id => { config.setProfile(id, "simple_mode", undefined); storage.deleteProfile(id); });
+    }
+  }
+
   const failed = results.filter(r => !r.ok);
   out.innerHTML = results.map(r => '<span class="' + (r.ok ? "pass" : "fail") + '">' + (r.ok ? "PASS " : "FAIL ") + "</span>" + r.name.replace(/</g, "&lt;") + (r.ok ? "" : "\n    " + r.detail.replace(/</g, "&lt;"))).join("\n") +
     "\n\n" + (results.length - failed.length) + "/" + results.length + " passed";

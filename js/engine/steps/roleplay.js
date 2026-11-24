@@ -179,7 +179,7 @@ export default {
       // "practise these lines" card with every reply that was not verified (already queued for review by markRoleplay).
       const task = fb.reached ? (taskFor(pack, rp) || { en: "You reached the goal: " + rp.goal.en, vi: "Bạn đã đạt mục tiêu: " + rp.goal.vi }) : null;
       const lineList = list => "<ul>" + list.map(p => '<li><b>' + esc(p.phrase.en) + "</b>" + bi(p.reason) + listenRow(p.phrase.en) + "</li>").join("") + "</ul>";
-      const queued = isGuest() ? "" : '<p class="tiny muted">' + bi("Added to your review.", "Đã thêm vào phần ôn tập.") + "</p>";
+      const queued = '<p class="tiny muted">' + bi("Added to your review.", "Đã thêm vào phần ôn tập.") + "</p>";
       body.innerHTML = '<div class="rp-intro" data-outcome="' + (fb.reached ? "reached" : "practise") + '">' +
         (fb.reached
           ? avatar(who, "happy", { cls: "lg center", say: bi("Goal reached!", "Đạt mục tiêu!") }) +

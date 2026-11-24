@@ -145,6 +145,7 @@ function renderDashboard(root, go) {
         button({ en: "Settings for " + p.name, vi: "Cài đặt cho " + p.name, icon: "⚙️", kind: "secondary", attrs: 'data-go="#/admin/config/' + esc(p.id) + '"' }) +
         "</section>";
     }).join("") +
+    (store.isGuest() ? button({ en: "Settings for Guest (this session)", vi: "Cài đặt cho khách (phiên này)", icon: "⚙️", kind: "secondary", attrs: 'data-go="#/admin/config/' + config.GUEST + '"' }) : "") +
     button({ en: "Lock admin mode now", vi: "Khoá chế độ quản trị ngay", icon: "🔒", kind: "secondary", id: "ad-lock" }) +
     '<p class="tiny muted">' + bi(...LOCK_NOTE) + "</p></div>";
   wireHeader(root, go);
@@ -165,12 +166,13 @@ const optLabel = (opts, v) => { const o = opts.find(x => String(x[0]) === String
 
 async function renderConfig(root, go, pid) {
   const ps = store.profiles();
-  const prof = pid ? store.getProfile(pid) : null;
+  const guest = store.isGuest() ? { id: config.GUEST, name: "Guest" } : null; // this session only, like its progress
+  const prof = pid ? (guest && pid === guest.id ? guest : store.getProfile(pid)) : null;
   if (pid && !prof) return go("#/admin/config");
   const packs = await loadAllPacks();
   const scopes = '<div class="seg scope-pick">' +
     '<button class="seg-opt' + (prof ? "" : " on") + '" data-go="#/admin/config">' + bi("This phone (all)", "Cả điện thoại") + "</button>" +
-    ps.map(p => '<button class="seg-opt' + (prof && prof.id === p.id ? " on" : "") + '" data-go="#/admin/config/' + esc(p.id) + '">' + esc(p.name) + "</button>").join("") + "</div>";
+    ps.concat(guest ? [guest] : []).map(p => '<button class="seg-opt' + (prof && prof.id === p.id ? " on" : "") + '" data-go="#/admin/config/' + esc(p.id) + '">' + esc(p.name) + "</button>").join("") + "</div>";
   const lvl = p => '<span class="tag soft">' + LEVELS[packLevel(p)].en + "</span>";
   let body;
   if (!prof) {
@@ -209,13 +211,18 @@ async function renderConfig(root, go, pid) {
       '<label class="toggle"><input type="checkbox" id="ad-sguest" data-gflag="simple_picker_guest"' + (cfg("simple_picker_guest") ? " checked" : "") + "><span>" +
         bi("Show Guest on the Simple profile picker", "Hiện Khách ở màn chọn hồ sơ đơn giản") + "</span></label>" +
       note("The picker is simple while any profile uses Simple mode. Guest progress is not kept, so Guest is hidden there unless you turn this on.",
-        "Màn chọn hồ sơ ở dạng đơn giản khi có hồ sơ dùng Chế độ đơn giản. Tiến độ của Khách không được giữ, nên Khách bị ẩn ở đó trừ khi bạn bật mục này.");
+        "Màn chọn hồ sơ ở dạng đơn giản khi có hồ sơ dùng Chế độ đơn giản. Tiến độ của Khách không được giữ, nên Khách bị ẩn ở đó trừ khi bạn bật mục này.") +
+      '<label class="toggle"><input type="checkbox" id="ad-gsimple" data-gflag="guest_simple_mode"' + (config.getGlobal("guest_simple_mode") ? " checked" : "") + "><span>" +
+        bi("Guest starts in Simple mode", "Khách bắt đầu ở Chế độ đơn giản") + "</span></label>" +
+      note("Off by default, like a new profile. Applies from the first screen of every Guest session. Only the view changes; Guest progress is still never saved.",
+        "Mặc định tắt, giống hồ sơ mới. Áp dụng từ màn hình đầu tiên của mỗi phiên khách. Chỉ đổi giao diện; tiến độ của khách vẫn không bao giờ được lưu.");
   } else {
     const ovr = k => config.getOverride(prof.id, k);
     const capDef = optLabel(CAP_OPTS, config.getGlobal("roleplay_cap")), viDef = optLabel(VI_OPTS, config.getGlobal("vi_support"));
     const fontDef = optLabel(FONT_OPTS, config.getGlobal("ui_font_size"));
     body = note("Only for " + prof.name + ". \"Same as phone\" follows the settings for all profiles.",
         "Chỉ cho " + prof.name + ". \"Như cả điện thoại\" theo cài đặt chung.") +
+      (prof === guest ? note("Guest settings last for this guest session only, like Guest progress.", "Cài đặt cho khách chỉ giữ trong phiên khách này, giống tiến độ của khách.") : "") +
       h("Simple mode", "Chế độ đơn giản") +
       '<label class="toggle"><input type="checkbox" id="ad-simple" data-pflag="simple_mode"' + (config.isSimple(prof.id) ? " checked" : "") + "><span>" +
         "Chế độ đơn giản / Simple mode</span></label>" +
@@ -276,7 +283,7 @@ async function renderConfig(root, go, pid) {
   });
   root.querySelectorAll("[data-flag]").forEach(i => i.onchange = () => config.setGlobal(i.dataset.flag, i.checked));
   root.querySelectorAll("[data-gflag]").forEach(i => i.onchange = () => config.setGlobal(i.dataset.gflag, i.checked || undefined)); // off = key removed
-  root.querySelectorAll("[data-pflag]").forEach(i => i.onchange = () => { config.setProfile(prof.id, i.dataset.pflag, i.checked || undefined); rerender(); });
+  root.querySelectorAll("[data-pflag]").forEach(i => i.onchange = () => { config.setProfile(prof.id, i.dataset.pflag, i.checked === config.simpleDefault(prof.id) ? undefined : i.checked); rerender(); });
   root.querySelectorAll("input[data-pack]").forEach(i => i.onchange = () => config.setPackHidden(i.dataset.pack, !i.checked));
   root.querySelectorAll("[data-ovr] .seg-opt").forEach(b => b.onclick = () => {
     config.setPackOverride(prof.id, b.parentElement.dataset.ovr, b.dataset.v || undefined);

@@ -1,6 +1,9 @@
 // Practice minutes. Time counts only while an exercise screen is open (lesson, role-play, drill, numbers drill, review, placement),
 // the page is visible, and the learner acted on an exercise screen in the last IDLE_MS – and only for the profile
 // that acted. Taps on Today, Me, the profile picker, etc. never count, and switching profiles stops the clock.
+import { state } from "./storage.js";
+import { isSimple } from "./admin-config.js";
+
 export const IDLE_MS = 90000;
 export const EXERCISE = /^#\/(lesson|roleplay|drill|numbers|review|placement)\b/;
 
@@ -16,3 +19,8 @@ export function practiceClock({ who, where, visible, add, now = Date.now }) {
     },
   };
 }
+
+// The timer gate: practice counts once first-run setup is done, or from the first screen in Simple mode (a profile or Guest alike).
+export const practiceCounts = () => state.onboarded || isSimple();
+// One timer tick through the gate: what the app's 5-second interval runs.
+export const practiceTick = (clock, sec) => (practiceCounts() ? clock.tick(sec) : null);
