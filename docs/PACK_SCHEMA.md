@@ -199,9 +199,11 @@ A pack with `words` runs the beginner track; packs without it keep the listen-fi
   `s-ed-endings` → `final-clusters` → `initial-clusters` → `sh-ch-j` → `final-l` → `ee-i` → `word-stress`, then again.
   It is a priority order, not a strict sequence: adjacent targets may appear in either order when the lesson's own
   words dictate it (e.g. Lesson 20 `ee-i` before Lesson 21 `final-l`).
-- Recycling (B-2a): `tools/validate_packs.py` fails if any Lesson 1 (`cafe-counter`) word has fewer than 10 practised
-  encounters across the first 14 café packs in `index.json` order (dialogue, role-play lines and answers, chunks,
-  listen-pick; phrasebook-only lines don't count); `tests/fixtures/under-recycled.json` proves the gate fires.
+- Recycling (B-2a, full path B-2b): `tools/validate_packs.py` (`practised()`) fails if any target word of café lessons
+  1–14 has fewer than 10 practised encounters across ALL café packs in `index.json` order. Counted: every dialogue line,
+  every chunk, the 4 lowest-count listen-pick items (the step samples 4), and the role-play the engine plays at the level
+  that meets the word least (Challenge plays the second role-play; off-script turns from their level; natural lines at
+  Challenge). Phrasebook-only lines never count; `tests/fixtures/under-recycled.json` proves the gate fires.
 - Lesson: scene card → Words First (one word per screen: picture, audio, stressed spelling, Vietnamese, "Nói theo";
   "Đã biết" skips) → the dialogue exchange by exchange (hear with the English hidden, then reveal line by line with the
   target words tappable) → the whole dialogue once with the English hidden → the gist question → … → Say it + one
