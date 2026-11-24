@@ -877,5 +877,58 @@
    "en": "This week, say the three steps out loud once at home: sorry, what I will do, when. Tap Done when you did it.",
    "vi": "Tuần này, ở nhà hãy nói to ba bước một lần: xin lỗi, tôi sẽ làm gì, khi nào xong. Làm xong thì chạm Xong."
   }
- ]
+ ],
+ "words": [
+  {
+   "word": "muffin",
+   "vi": "bánh muffin",
+   "picture": "🧁",
+   "stress": "MUFfin",
+   "lineRef": "2"
+  },
+  {
+   "word": "taking",
+   "vi": "mất (thời gian)",
+   "picture": "⏱️",
+   "stress": "TAKing",
+   "lineRef": "d-9"
+  },
+  {
+   "word": "forever",
+   "vi": "mãi mãi, rất lâu",
+   "picture": "♾️",
+   "stress": "forEVer",
+   "lineRef": "d-9"
+  },
+  {
+   "word": "sold",
+   "vi": "đã bán (hết)",
+   "picture": "🏷️",
+   "stress": "SOLD",
+   "lineRef": "22"
+  },
+  {
+   "word": "cheese",
+   "vi": "phô mai",
+   "picture": "🧀",
+   "stress": "CHEESE",
+   "lineRef": "23"
+  }
+ ],
+ "soundFocus": {
+  "target": "final-l",
+  "titleVi": "Âm l cuối",
+  "titleEn": "Final l",
+  "tipVi": "Âm l cuối: đầu lưỡi chạm sau răng trên và giữ lại một chút: still, terrible, will. Đừng bỏ âm l.",
+  "items": [
+   "still",
+   "terrible",
+   "will"
+  ],
+  "endings": {
+   "still": "l",
+   "terrible": "l",
+   "will": "l"
+  }
+ }
 }

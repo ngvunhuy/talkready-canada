@@ -595,5 +595,72 @@
    "14",
    "11"
   ]
+ },
+ "words": [
+  {
+   "word": "behind",
+   "vi": "phía sau",
+   "picture": "🔙",
+   "stress": "beHIND",
+   "lineRef": "1"
+  },
+  {
+   "word": "through",
+   "vi": "đi qua",
+   "picture": "➡️",
+   "stress": "THROUGH",
+   "lineRef": "2"
+  },
+  {
+   "word": "grab",
+   "vi": "lấy nhanh",
+   "picture": "✊",
+   "stress": "GRAB",
+   "lineRef": "4"
+  },
+  {
+   "word": "bar",
+   "vi": "quầy pha chế",
+   "picture": "🍸",
+   "stress": "BAR",
+   "lineRef": "5"
+  },
+  {
+   "word": "corner",
+   "vi": "góc (quầy)",
+   "picture": "📐",
+   "stress": "CORner",
+   "lineRef": "12"
+  },
+  {
+   "word": "team",
+   "vi": "cả nhóm",
+   "picture": "👥",
+   "stress": "TEAM",
+   "lineRef": "17"
+  },
+  {
+   "word": "teamwork",
+   "vi": "làm việc nhóm",
+   "picture": "🤝",
+   "stress": "TEAMwork",
+   "lineRef": "d-11"
+  }
+ ],
+ "soundFocus": {
+  "target": "s-endings",
+  "titleVi": "Âm -s cuối",
+  "titleEn": "Final -s",
+  "tipVi": "Giữ âm cuối s hoặc z, đừng bỏ: lattes có z, cups có s, seconds có z.",
+  "items": [
+   "lattes",
+   "cups",
+   "seconds"
+  ],
+  "endings": {
+   "lattes": "z",
+   "cups": "s",
+   "seconds": "z"
+  }
  }
 }

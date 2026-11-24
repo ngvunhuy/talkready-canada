@@ -748,5 +748,65 @@
    "13",
    "14"
   ]
+ },
+ "words": [
+  {
+   "word": "worried",
+   "vi": "lo lắng",
+   "picture": "😟",
+   "stress": "WORried",
+   "lineRef": "d-0"
+  },
+  {
+   "word": "Saturday",
+   "vi": "thứ Bảy",
+   "picture": "📅",
+   "stress": "SATurday",
+   "lineRef": "1"
+  },
+  {
+   "word": "doctor",
+   "vi": "bác sĩ",
+   "picture": "🩺",
+   "stress": "DOCtor",
+   "lineRef": "2"
+  },
+  {
+   "word": "Tuesday",
+   "vi": "thứ Ba",
+   "picture": "📅",
+   "stress": "TUESday",
+   "lineRef": "3"
+  },
+  {
+   "word": "Wednesday",
+   "vi": "thứ Tư",
+   "picture": "📅",
+   "stress": "WEDnesday",
+   "lineRef": "7"
+  },
+  {
+   "word": "deal",
+   "vi": "đồng ý, chốt",
+   "picture": "🤝",
+   "stress": "DEAL",
+   "lineRef": "d-10"
+  }
+ ],
+ "soundFocus": {
+  "target": "final-consonants",
+  "titleVi": "Âm cuối",
+  "titleEn": "Final sounds",
+  "tipVi": "Tiếng Anh giữ âm cuối của từ: nói rõ k trong work, p trong up, t trong that.",
+  "items": [
+   "work",
+   "up",
+   "that"
+  ],
+  "endings": {
+   "work": "k",
+   "up": "p",
+   "that": "t"
+  }
  }
 }

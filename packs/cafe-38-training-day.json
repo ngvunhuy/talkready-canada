@@ -813,5 +813,71 @@
    "en": "This week, teach someone one small thing in English with “First… Then…”. Tap Done when you did it.",
    "vi": "Tuần này, hãy dạy ai đó một việc nhỏ bằng tiếng Anh với “First… Then…”. Làm xong thì chạm Xong."
   }
- ]
+ ],
+ "words": [
+  {
+   "word": "pretend",
+   "vi": "giả vờ",
+   "picture": "🎭",
+   "stress": "preTEND",
+   "lineRef": "d-1"
+  },
+  {
+   "word": "welcome",
+   "vi": "chào mừng",
+   "picture": "👋",
+   "stress": "WELcome",
+   "lineRef": "2"
+  },
+  {
+   "word": "tablet",
+   "vi": "máy tính bảng",
+   "picture": "📱",
+   "stress": "TABlet",
+   "lineRef": "3"
+  },
+  {
+   "word": "type",
+   "vi": "gõ",
+   "picture": "⌨️",
+   "stress": "TYPE",
+   "lineRef": "5"
+  },
+  {
+   "word": "quite",
+   "vi": "hẳn, hoàn toàn",
+   "picture": "🤏",
+   "stress": "QUITE",
+   "lineRef": "7"
+  },
+  {
+   "word": "nervous",
+   "vi": "hồi hộp, lo",
+   "picture": "😬",
+   "stress": "NERvous",
+   "lineRef": "d-11"
+  },
+  {
+   "word": "unsafe",
+   "vi": "không an toàn",
+   "picture": "⚠️",
+   "stress": "unSAFE",
+   "lineRef": "12"
+  }
+ ],
+ "soundFocus": {
+  "target": "ee-i",
+  "titleVi": "Âm “i” dài và ngắn",
+  "titleEn": "Long ee and short i",
+  "tipVi": "“ee” dài và căng: meet, team. “i” ngắn và thả lỏng: this. Kéo dài âm trong meet hơn trong this.",
+  "items": [
+   "meet",
+   "team",
+   "this"
+  ],
+  "tryEn": "Long or short? {tail}",
+  "tryVi": "Dài hay ngắn? Thử lại nhé: {tail}",
+  "passEn": "I can hear the vowel.",
+  "passVi": "Nghe rõ nguyên âm rồi!"
+ }
 }

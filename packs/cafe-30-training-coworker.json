@@ -632,5 +632,72 @@
    "13",
    "14"
   ]
+ },
+ "words": [
+  {
+   "word": "train",
+   "vi": "hướng dẫn, đào tạo",
+   "picture": "🧑‍🏫",
+   "stress": "TRAIN",
+   "lineRef": "d-0"
+  },
+  {
+   "word": "espresso",
+   "vi": "cà phê espresso",
+   "picture": "☕",
+   "stress": "esPRESso",
+   "lineRef": "1"
+  },
+  {
+   "word": "grind",
+   "vi": "xay",
+   "picture": "⚙️",
+   "stress": "GRIND",
+   "lineRef": "2"
+  },
+  {
+   "word": "handle",
+   "vi": "tay cầm",
+   "picture": "🫖",
+   "stress": "HANDle",
+   "lineRef": "3"
+  },
+  {
+   "word": "press",
+   "vi": "nén, ấn",
+   "picture": "👇",
+   "stress": "PRESS",
+   "lineRef": "3"
+  },
+  {
+   "word": "button",
+   "vi": "nút bấm",
+   "picture": "🔘",
+   "stress": "BUTton",
+   "lineRef": "4"
+  },
+  {
+   "word": "harder",
+   "vi": "mạnh hơn",
+   "picture": "💪",
+   "stress": "HARDer",
+   "lineRef": "9"
+  }
+ ],
+ "soundFocus": {
+  "target": "final-l",
+  "titleVi": "Âm l cuối",
+  "titleEn": "Final l",
+  "tipVi": "Âm l cuối: đầu lưỡi chạm sau răng trên và giữ lại một chút: handle, little, careful. Đừng bỏ âm l.",
+  "items": [
+   "handle",
+   "little",
+   "careful"
+  ],
+  "endings": {
+   "handle": "l",
+   "little": "l",
+   "careful": "l"
+  }
  }
 }
