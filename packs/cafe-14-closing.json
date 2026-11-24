@@ -42,11 +42,11 @@
    "lineRef": "1"
   },
   {
-   "word": "close",
-   "vi": "đóng cửa",
+   "word": "closed",
+   "vi": "đã đóng cửa",
    "picture": "🚫",
-   "stress": "CLOSE",
-   "lineRef": "3"
+   "stress": "CLOSED",
+   "lineRef": "8"
   },
   {
    "word": "last",

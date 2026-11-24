@@ -185,7 +185,7 @@ A pack with `words` runs the beginner track; packs without it keep the listen-fi
 ```json
 "words": [ { "word": "coffee", "vi": "cà phê", "picture": "☕", "stress": "COFFee", "lineRef": "20" } ],
 "soundFocus": { "target": "final-consonants", "titleVi": "Âm cuối", "titleEn": "Final sounds", "tipVi": "…",
-  "items": ["milk", "card", "get"], "endings": { "milk": "/k/", "card": "/d/", "get": "/t/" } }
+  "items": ["milk", "card", "get"], "endings": { "milk": "k", "card": "d", "get": "t" } }
 ```
 
 - `words` (1–8): `word`, `vi`, `stress` required. `stress` is the word with the stressed syllable in UPPERCASE ("COFFee",
@@ -193,7 +193,7 @@ A pack with `words` runs the beginner track; packs without it keep the listen-fi
   Every word must appear (whole word) in the pack's dialogue or phrases.
 - `soundFocus`: one per pack. `items` are pack words or words of the dialogue; `endings` (optional) names each item's
   final sound for the feedback line as plain lowercase letters (`"s"`, `"z"`, `"ft"`), no IPA and no slashes
-  (Lesson 1 `cafe-counter`, from B-1, still shows `/k/`); avoid heteronyms such as `read` as items (word playback has no context). The retry/pass copy defaults to final sounds ("Hold the
+  (every pack, Lesson 1 included). No heteronym (`read`, `close`, `minute`, … — the list is `tools/heteronyms.json`) may be a target word or a soundFocus item unless the pack has recorded word audio `w-<word>` that fixes the pronunciation (word playback has no context); the validator rejects it. The retry/pass copy defaults to final sounds ("Hold the
   ending: …", "I can hear the ending."); a pack with another `target` sets `tryEn`/`tryVi`/`passEn`/`passVi`
   (`{tail}` = the word). Café lessons follow the Vietnamese-L1 order: `final-consonants` → `s-endings`/`ed-endings`/
   `s-ed-endings` → `final-clusters` → `initial-clusters` → `sh-ch-j` → `final-l` → `ee-i` → `word-stress`.

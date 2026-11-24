@@ -1172,5 +1172,71 @@
    "en": "This week, say your three “about me” sentences out loud — to a friend or to a mirror. Tap Done when you did it.",
    "vi": "Tuần này, hãy nói to ba câu “giới thiệu bản thân” — với một người bạn hoặc trước gương. Làm xong thì chạm Xong."
   }
- ]
+ ],
+ "words": [
+  {
+   "word": "interview",
+   "vi": "buổi phỏng vấn",
+   "picture": "💼",
+   "stress": "INterview",
+   "lineRef": "1"
+  },
+  {
+   "word": "family",
+   "vi": "gia đình",
+   "picture": "👨‍👩‍👧",
+   "stress": "FAMily",
+   "lineRef": "6"
+  },
+  {
+   "word": "friendly",
+   "vi": "thân thiện",
+   "picture": "😊",
+   "stress": "FRIENDly",
+   "lineRef": "7"
+  },
+  {
+   "word": "learn",
+   "vi": "học",
+   "picture": "📚",
+   "stress": "LEARN",
+   "lineRef": "7"
+  },
+  {
+   "word": "weekends",
+   "vi": "cuối tuần",
+   "picture": "📅",
+   "stress": "WEEKends",
+   "lineRef": "9"
+  },
+  {
+   "word": "experience",
+   "vi": "kinh nghiệm",
+   "picture": "🧑‍🍳",
+   "stress": "exPERience",
+   "lineRef": "d-7"
+  },
+  {
+   "word": "pay",
+   "vi": "lương, trả lương",
+   "picture": "💵",
+   "stress": "PAY",
+   "lineRef": "31"
+  }
+ ],
+ "soundFocus": {
+  "target": "initial-clusters",
+  "titleVi": "Cụm phụ âm đầu",
+  "titleEn": "Starting clusters",
+  "tipVi": "Hai phụ âm ở đầu từ: đọc liền, không chen âm “ơ” vào giữa. friendly: f + r. practise: p + r. start: s + t.",
+  "items": [
+   "friendly",
+   "practise",
+   "start"
+  ],
+  "tryEn": "Say both sounds together: {tail}",
+  "tryVi": "Đọc liền hai phụ âm nhé: {tail}",
+  "passEn": "I can hear both sounds.",
+  "passVi": "Nghe rõ cả hai âm rồi!"
+ }
 }

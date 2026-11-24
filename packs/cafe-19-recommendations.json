@@ -575,5 +575,70 @@
    "14",
    "15"
   ]
+ },
+ "words": [
+  {
+   "word": "popular",
+   "vi": "được nhiều người thích",
+   "picture": "⭐",
+   "stress": "POPular",
+   "lineRef": "1"
+  },
+  {
+   "word": "bitter",
+   "vi": "đắng",
+   "picture": "😖",
+   "stress": "BITter",
+   "lineRef": "2"
+  },
+  {
+   "word": "creamy",
+   "vi": "béo, nhiều kem",
+   "picture": "🍦",
+   "stress": "CREAMy",
+   "lineRef": "3"
+  },
+  {
+   "word": "dark",
+   "vi": "đậm (rang đậm)",
+   "picture": "🌑",
+   "stress": "DARK",
+   "lineRef": "4"
+  },
+  {
+   "word": "roast",
+   "vi": "rang (cà phê)",
+   "picture": "🫘",
+   "stress": "ROAST",
+   "lineRef": "4"
+  },
+  {
+   "word": "strong",
+   "vi": "đậm, mạnh",
+   "picture": "💪",
+   "stress": "STRONG",
+   "lineRef": "4"
+  },
+  {
+   "word": "recommend",
+   "vi": "gợi ý, giới thiệu",
+   "picture": "👍",
+   "stress": "recomMEND",
+   "lineRef": "6"
+  }
+ ],
+ "soundFocus": {
+  "target": "s-endings",
+  "titleVi": "Âm -s cuối",
+  "titleEn": "Final -s",
+  "tipVi": "Giữ âm cuối s hoặc z, đừng bỏ: drinks, please.",
+  "items": [
+   "drinks",
+   "please"
+  ],
+  "endings": {
+   "drinks": "s",
+   "please": "z"
+  }
  }
 }

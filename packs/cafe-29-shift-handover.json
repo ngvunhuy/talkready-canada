@@ -640,5 +640,71 @@
    "13",
    "14"
   ]
+ },
+ "words": [
+  {
+   "word": "done",
+   "vi": "xong",
+   "picture": "✅",
+   "stress": "DONE",
+   "lineRef": "2"
+  },
+  {
+   "word": "restocked",
+   "vi": "đã bổ sung hàng",
+   "picture": "📦",
+   "stress": "reSTOCKED",
+   "lineRef": "3"
+  },
+  {
+   "word": "lids",
+   "vi": "nắp ly",
+   "picture": "🥤",
+   "stress": "LIDS",
+   "lineRef": "3"
+  },
+  {
+   "word": "watch",
+   "vi": "để ý, theo dõi",
+   "picture": "👀",
+   "stress": "WATCH",
+   "lineRef": "7"
+  },
+  {
+   "word": "fridge",
+   "vi": "tủ lạnh",
+   "picture": "🧊",
+   "stress": "FRIDGE",
+   "lineRef": "7"
+  },
+  {
+   "word": "told",
+   "vi": "đã nói với",
+   "picture": "🗣️",
+   "stress": "TOLD",
+   "lineRef": "8"
+  },
+  {
+   "word": "forgot",
+   "vi": "quên",
+   "picture": "🤦",
+   "stress": "forGOT",
+   "lineRef": "12"
+  }
+ ],
+ "soundFocus": {
+  "target": "sh-ch-j",
+  "titleVi": "Âm sh, ch, j",
+  "titleEn": "sh, ch and j",
+  "tipVi": "Âm “sh” chu môi và thổi hơi: dishes. Âm “ch” bật mạnh: watch. Âm “j” cuối fridge: rung nhẹ, không bỏ.",
+  "items": [
+   "dishes",
+   "watch",
+   "fridge"
+  ],
+  "tryEn": "Round your lips and push the air: {tail}",
+  "tryVi": "Chu môi và thổi hơi nhé: {tail}",
+  "passEn": "I can hear the sound.",
+  "passVi": "Nghe rõ âm rồi!"
  }
 }

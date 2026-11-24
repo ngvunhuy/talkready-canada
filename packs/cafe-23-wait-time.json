@@ -613,5 +613,64 @@
    "14",
    "15"
   ]
+ },
+ "words": [
+  {
+   "word": "wait",
+   "vi": "sự chờ đợi, chờ",
+   "picture": "⏳",
+   "stress": "WAIT",
+   "lineRef": "1"
+  },
+  {
+   "word": "check",
+   "vi": "kiểm tra",
+   "picture": "🔎",
+   "stress": "CHECK",
+   "lineRef": "2"
+  },
+  {
+   "word": "made",
+   "vi": "được làm",
+   "picture": "🛠️",
+   "stress": "MADE",
+   "lineRef": "4"
+  },
+  {
+   "word": "about",
+   "vi": "khoảng",
+   "picture": "≈",
+   "stress": "aBOUT",
+   "lineRef": "5"
+  },
+  {
+   "word": "more",
+   "vi": "thêm",
+   "picture": "➕",
+   "stress": "MORE",
+   "lineRef": "5"
+  },
+  {
+   "word": "busy",
+   "vi": "đông khách, bận",
+   "picture": "🏃",
+   "stress": "BUSy",
+   "lineRef": "6"
+  }
+ ],
+ "soundFocus": {
+  "target": "ee-i",
+  "titleVi": "Âm “i” dài và ngắn",
+  "titleEn": "Long ee and short i",
+  "tipVi": "“ee” dài và căng: see. “i” ngắn và thả lỏng: this, minutes. Kéo dài âm trong see hơn trong this.",
+  "items": [
+   "see",
+   "this",
+   "minutes"
+  ],
+  "tryEn": "Long or short? {tail}",
+  "tryVi": "Dài hay ngắn? Thử lại nhé: {tail}",
+  "passEn": "I can hear the vowel.",
+  "passVi": "Nghe rõ nguyên âm rồi!"
  }
 }

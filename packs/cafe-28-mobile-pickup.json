@@ -588,5 +588,63 @@
    "13",
    "14"
   ]
+ },
+ "words": [
+  {
+   "word": "app",
+   "vi": "ứng dụng",
+   "picture": "📲",
+   "stress": "APP",
+   "lineRef": "d-0"
+  },
+  {
+   "word": "mobile",
+   "vi": "trên điện thoại",
+   "picture": "📱",
+   "stress": "MObile",
+   "lineRef": "1"
+  },
+  {
+   "word": "yet",
+   "vi": "vẫn chưa",
+   "picture": "⏳",
+   "stress": "YET",
+   "lineRef": "7"
+  },
+  {
+   "word": "bag",
+   "vi": "túi",
+   "picture": "🛍️",
+   "stress": "BAG",
+   "lineRef": "d-8"
+  },
+  {
+   "word": "mine",
+   "vi": "của tôi",
+   "picture": "🙋",
+   "stress": "MINE",
+   "lineRef": "d-8"
+  },
+  {
+   "word": "everything",
+   "vi": "mọi thứ",
+   "picture": "📦",
+   "stress": "EVerything",
+   "lineRef": "10"
+  }
+ ],
+ "soundFocus": {
+  "target": "final-clusters",
+  "titleVi": "Cụm phụ âm cuối",
+  "titleEn": "Final clusters",
+  "tipVi": "Nhiều phụ âm ở cuối từ: nói đủ hết. minutes: t + s. thanks: n + k + s.",
+  "items": [
+   "minutes",
+   "thanks"
+  ],
+  "endings": {
+   "minutes": "ts",
+   "thanks": "nks"
+  }
  }
 }

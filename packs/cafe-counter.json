@@ -120,9 +120,9 @@
    "get"
   ],
   "endings": {
-   "milk": "/k/",
-   "card": "/d/",
-   "get": "/t/"
+   "milk": "k",
+   "card": "d",
+   "get": "t"
   }
  },
  "roles": {
