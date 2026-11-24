@@ -26,6 +26,79 @@
   "hookEn": "Ben is hungry. Breakfast sandwich, combo, or soup?",
   "hookVi": "Ben đang đói. Bánh mì kẹp sáng, phần combo hay súp?"
  },
+ "words": [
+  {
+   "word": "breakfast",
+   "vi": "bữa sáng",
+   "picture": "🍳",
+   "stress": "BREAKfast",
+   "lineRef": "1"
+  },
+  {
+   "word": "bacon",
+   "vi": "thịt xông khói",
+   "picture": "🥓",
+   "stress": "BAcon",
+   "lineRef": "2"
+  },
+  {
+   "word": "bagel",
+   "vi": "bánh bagel",
+   "picture": "🥯",
+   "stress": "BAgel",
+   "lineRef": "3"
+  },
+  {
+   "word": "soup",
+   "vi": "súp",
+   "picture": "🍲",
+   "stress": "SOUP",
+   "lineRef": "7"
+  },
+  {
+   "word": "tomato",
+   "vi": "cà chua",
+   "picture": "🍅",
+   "stress": "toMAto",
+   "lineRef": "7"
+  },
+  {
+   "word": "bread",
+   "vi": "bánh mì",
+   "picture": "🍞",
+   "stress": "BREAD",
+   "lineRef": "8"
+  },
+  {
+   "word": "toasted",
+   "vi": "nướng giòn",
+   "picture": "🔥",
+   "stress": "TOASTed",
+   "lineRef": "9"
+  },
+  {
+   "word": "total",
+   "vi": "tổng cộng",
+   "picture": "🧮",
+   "stress": "TOtal",
+   "lineRef": "12"
+  }
+ ],
+ "soundFocus": {
+  "target": "word-stress",
+  "titleVi": "Trọng âm",
+  "titleEn": "Word stress",
+  "tipVi": "Nói mạnh phần in đậm: BREAKfast, toMAto, BAgel. Phần còn lại nói nhẹ và nhanh.",
+  "items": [
+   "breakfast",
+   "tomato",
+   "bagel"
+  ],
+  "tryEn": "Make the strong part strong: {tail}",
+  "tryVi": "Nói mạnh phần in đậm nhé: {tail}",
+  "passEn": "I can hear the word. Listen again: is your strong part the same?",
+  "passVi": "Nghe rõ từ rồi! Nghe lại mẫu: phần nhấn của bạn có giống không?"
+ },
  "roles": {
   "you": {
    "en": "Barista",
@@ -222,6 +295,34 @@
      "vegan"
     ]
    ]
+  },
+  {
+   "id": "18",
+   "en": "Cash or card?",
+   "vi": "Tiền mặt hay thẻ ạ?",
+   "keywords": [
+    "cash",
+    "card"
+   ]
+  },
+  {
+   "id": "19",
+   "en": "Your total is twelve fifty. Cash or card?",
+   "vi": "Tổng cộng là mười hai đô năm mươi. Tiền mặt hay thẻ ạ?",
+   "keywords": [
+    [
+     "twelve",
+     "12",
+     "12.50"
+    ],
+    [
+     "fifty",
+     "50",
+     "12.50"
+    ],
+    "cash",
+    "card"
+   ]
   }
  ],
  "notes": [
@@ -355,6 +456,10 @@
   {
    "phrase": "10",
    "kind": "meaning"
+  },
+  {
+   "phrase": "18",
+   "kind": "meaning"
   }
  ],
  "roleplays": [
@@ -477,6 +582,18 @@
      ],
      "hint": {
       "vi": "Khoảng 5 phút; mang ra bàn"
+     }
+    },
+    {
+     "other": {
+      "en": "Thanks! How much is it?",
+      "vi": "Cảm ơn! Bao nhiêu tiền vậy?"
+     },
+     "you": [
+      "19"
+     ],
+     "hint": {
+      "vi": "Nói tổng tiền, rồi hỏi tiền mặt hay thẻ"
      },
      "mood": "happy"
     }
@@ -566,10 +683,10 @@
       "vi": "Vâng. Bao nhiêu tiền?"
      },
      "you": [
-      "12"
+      "19"
      ],
      "hint": {
-      "vi": "Nói tổng tiền"
+      "vi": "Nói tổng tiền, rồi hỏi tiền mặt hay thẻ"
      }
     },
     {

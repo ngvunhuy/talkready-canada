@@ -30,24 +30,25 @@ export function keywordsFor(phrases) {
   return list;
 }
 
-function matchOne(alts, text, tokens) {
+function matchOne(alts, text, tokens, exact) {
   return [].concat(alts).some(a => {
     const n = normalize(String(a));
     if (!n) return false;
     if (n.includes(" ")) return (" " + text + " ").includes(" " + n + " ");
-    return tokens.some(t => t === n || stem(t) === stem(n));
+    return tokens.some(t => t === n || (!exact && stem(t) === stem(n)));
   });
 }
 
 // keywords: array of strings or arrays of alternatives. transcripts: recognizer alternatives.
-export function check(keywords, transcripts) {
+// exact: no -s/-ed/-ing stemming (sound focus drills those endings).
+export function check(keywords, transcripts, exact) {
   const label = k => [].concat(k)[0];
   let best = null;
   transcripts.forEach((tr, i) => {
     const text = normalize(tr);
     const tokens = text.split(" ");
     const matched = [], missing = [];
-    keywords.forEach(k => (matchOne(k, text, tokens) ? matched : missing).push(label(k)));
+    keywords.forEach(k => (matchOne(k, text, tokens, exact) ? matched : missing).push(label(k)));
     if (!best || matched.length > best.matched.length) best = { heard: tr, matched, missing, alt: i };
   });
   if (!best) best = { heard: "", matched: [], missing: keywords.map(label) };

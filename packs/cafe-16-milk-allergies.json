@@ -26,6 +26,79 @@
   "hookEn": "Nora has a nut allergy. Help her stay safe.",
   "hookVi": "Nora bị dị ứng hạt. Hãy giúp cô ấy được an toàn."
  },
+ "words": [
+  {
+   "word": "soy",
+   "vi": "đậu nành",
+   "picture": "🫘",
+   "stress": "SOY",
+   "lineRef": "1"
+  },
+  {
+   "word": "almond",
+   "vi": "hạnh nhân",
+   "picture": "🌰",
+   "stress": "ALmond",
+   "lineRef": "1"
+  },
+  {
+   "word": "allergy",
+   "vi": "dị ứng",
+   "picture": "🤧",
+   "stress": "ALlergy",
+   "lineRef": "d-4"
+  },
+  {
+   "word": "nuts",
+   "vi": "các loại hạt",
+   "picture": "🥜",
+   "stress": "NUTS",
+   "lineRef": "4"
+  },
+  {
+   "word": "same",
+   "vi": "giống nhau, cùng",
+   "picture": "🟰",
+   "stress": "SAME",
+   "lineRef": "6"
+  },
+  {
+   "word": "promise",
+   "vi": "cam đoan, hứa",
+   "picture": "🤝",
+   "stress": "PROMise",
+   "lineRef": "7"
+  },
+  {
+   "word": "guess",
+   "vi": "đoán",
+   "picture": "🤔",
+   "stress": "GUESS",
+   "lineRef": "8"
+  },
+  {
+   "word": "manager",
+   "vi": "quản lý",
+   "picture": "👔",
+   "stress": "MANager",
+   "lineRef": "8"
+  }
+ ],
+ "soundFocus": {
+  "target": "word-stress",
+  "titleVi": "Trọng âm",
+  "titleEn": "Word stress",
+  "tipVi": "Từ dài có một phần nói mạnh hơn: ALlergy, MANager, ALmond. Nói to và dài phần chữ in đậm.",
+  "items": [
+   "allergy",
+   "manager",
+   "almond"
+  ],
+  "tryEn": "Make the strong part strong: {tail}",
+  "tryVi": "Nói mạnh phần in đậm nhé: {tail}",
+  "passEn": "I can hear the word. Listen again: is your strong part the same?",
+  "passVi": "Nghe rõ từ rồi! Nghe lại mẫu: phần nhấn của bạn có giống không?"
+ },
  "roles": {
   "you": {
    "en": "Barista",

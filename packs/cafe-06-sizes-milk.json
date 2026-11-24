@@ -41,6 +41,71 @@
    "vi": "Hôm nay: hỏi cỡ ly và loại sữa cho ly latte của Nora."
   }
  },
+ "words": [
+  {
+   "word": "medium",
+   "vi": "cỡ vừa",
+   "picture": "🥤",
+   "stress": "MEdium",
+   "lineRef": "2"
+  },
+  {
+   "word": "kind",
+   "vi": "loại",
+   "picture": "🗂️",
+   "stress": "KIND",
+   "lineRef": "3"
+  },
+  {
+   "word": "skim",
+   "vi": "sữa tách béo",
+   "picture": "🫗",
+   "stress": "SKIM",
+   "lineRef": "4"
+  },
+  {
+   "word": "oat",
+   "vi": "yến mạch",
+   "picture": "🌾",
+   "stress": "OAT",
+   "lineRef": "4"
+  },
+  {
+   "word": "else",
+   "vi": "nữa, khác",
+   "picture": "➕",
+   "stress": "ELSE",
+   "lineRef": "6"
+  },
+  {
+   "word": "ready",
+   "vi": "xong, sẵn sàng",
+   "picture": "✅",
+   "stress": "REAdy",
+   "lineRef": "8"
+  },
+  {
+   "word": "soon",
+   "vi": "sớm, ngay",
+   "picture": "⏳",
+   "stress": "SOON",
+   "lineRef": "8"
+  }
+ ],
+ "soundFocus": {
+  "target": "s-endings",
+  "titleVi": "Âm -s cuối",
+  "titleEn": "Final -s",
+  "tipVi": "Giữ âm cuối s hoặc z, đừng bỏ: thanks, please.",
+  "items": [
+   "thanks",
+   "please"
+  ],
+  "endings": {
+   "thanks": "s",
+   "please": "z"
+  }
+ },
  "roles": {
   "you": {
    "en": "Barista",

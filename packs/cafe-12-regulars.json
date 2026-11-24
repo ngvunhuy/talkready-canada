@@ -33,6 +33,72 @@
   "hookEn": "Gord comes in every morning. Today you greet him by name.",
   "hookVi": "Sáng nào Gord cũng ghé. Hôm nay bạn chào ông ấy bằng tên."
  },
+ "words": [
+  {
+   "word": "usual",
+   "vi": "như mọi khi",
+   "picture": "🔁",
+   "stress": "USual",
+   "lineRef": "2"
+  },
+  {
+   "word": "today",
+   "vi": "hôm nay",
+   "picture": "📅",
+   "stress": "toDAY",
+   "lineRef": "3"
+  },
+  {
+   "word": "cold",
+   "vi": "lạnh",
+   "picture": "🥶",
+   "stress": "COLD",
+   "lineRef": "4"
+  },
+  {
+   "word": "snowing",
+   "vi": "đang có tuyết",
+   "picture": "🌨️",
+   "stress": "SNOWing",
+   "lineRef": "6"
+  },
+  {
+   "word": "outside",
+   "vi": "bên ngoài",
+   "picture": "🌳",
+   "stress": "outSIDE",
+   "lineRef": "6"
+  },
+  {
+   "word": "warm",
+   "vi": "ấm",
+   "picture": "🧣",
+   "stress": "WARM",
+   "lineRef": "11"
+  },
+  {
+   "word": "tomorrow",
+   "vi": "ngày mai",
+   "picture": "🌅",
+   "stress": "toMORrow",
+   "lineRef": "10"
+  }
+ ],
+ "soundFocus": {
+  "target": "initial-clusters",
+  "titleVi": "Cụm phụ âm đầu",
+  "titleEn": "Starting clusters",
+  "tipVi": "Hai phụ âm ở đầu từ: đọc liền, không chen âm “ơ” vào giữa. stay: s + t. snowing: s + n. twenty: t + w.",
+  "items": [
+   "stay",
+   "snowing",
+   "twenty"
+  ],
+  "tryEn": "Say both sounds together: {tail}",
+  "tryVi": "Đọc liền hai phụ âm nhé: {tail}",
+  "passEn": "I can hear both sounds.",
+  "passVi": "Nghe rõ cả hai âm rồi!"
+ },
  "roles": {
   "you": {
    "en": "Barista",

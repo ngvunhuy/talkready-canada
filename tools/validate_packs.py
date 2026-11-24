@@ -404,6 +404,46 @@ for pid in idx["packs"]:
     n_words += len(p.get("words") or []); n_sf += 1 if p.get("soundFocus") else 0
 print(f"words: {n_words} target words, {n_sf} sound-focus packs")
 
+# Recycling (B-2a): every Lesson 1 target word comes back at least RECYCLE_MIN times across the first RECYCLE_LESSONS
+# café lessons in Home order (Lesson 1 included), counted as whole words in practised lines only: dialogue, role-plays
+# (partner lines, naturals, replies, model answers) and drills (chunks, listen-pick items). Phrasebook-only lines don't count.
+RECYCLE_LESSONS, RECYCLE_MIN = 14, 10
+def encounters(p, word):
+    pmap = {str(x["id"]): x for x in p.get("phrases", [])}
+    n = lambda t: len(re.findall(r"(?<![A-Za-z])" + re.escape(word) + r"(?![A-Za-z])", t or "", re.I))
+    rps = [t for rp in p.get("roleplays", []) for t in rp.get("turns", [])]
+    you = lambda t: t["you"] if isinstance(t.get("you"), list) else [t.get("you")] if t.get("you") is not None else []
+    return {
+        "dialogue": sum(n(ref_en(pmap, l)) for l in p.get("dialogue", {}).get("lines", [])),
+        "roleplays": sum(n(ref_en(pmap, t[k])) for t in rps for k in ("other", "natural", "reply") if t.get(k) is not None)
+                     + sum(n(ref_en(pmap, y)) for t in rps for y in you(t)),
+        "drills": sum(n(ref_en(pmap, c)) for c in p.get("chunks", [])) + sum(n(ref_en(pmap, x.get("phrase"))) for x in p.get("listenPick", [])),
+    }
+
+def recycling_errors(packs, minimum=RECYCLE_MIN):
+    counts = {}
+    for w in [x["word"] for x in packs[0].get("words") or []]:
+        tot = {}
+        for p in packs:
+            for k, v in encounters(p, w).items(): tot[k] = tot.get(k, 0) + v
+        counts[w] = tot
+    errs = [f"{packs[0]['id']} word {w!r}: {sum(c.values())} encounters in lessons 1-{len(packs)}, needs {minimum} ({c})"
+            for w, c in counts.items() if sum(c.values()) < minimum]
+    return counts, errs
+
+def _recycle_self_test():
+    fx = json.loads((ROOT.parent / "tests" / "fixtures" / "under-recycled.json").read_text())
+    _, errs = recycling_errors(fx["packs"])
+    assert len(errs) == 1 and "'cash': 9 encounters" in errs[0], errs  # a phrasebook-only line would make it 10
+    return len(errs)
+
+cafe = [pid for pid in idx["packs"] if pid.startswith("cafe-")][:RECYCLE_LESSONS]
+rc_counts, rc_errs = recycling_errors([json.loads((ROOT / f"{pid}.json").read_text()) for pid in cafe])
+errors.extend(f"recycling: {e}" for e in rc_errs)
+print(f"recycling: {len(rc_counts)} Lesson 1 words in {len(cafe)} café lessons, min {min(sum(c.values()) for c in rc_counts.values())} "
+      f"practised encounters (need {RECYCLE_MIN}): " + ", ".join(f"{w} {sum(c.values())}" for w, c in rc_counts.items())
+      + f"; fixture: {_recycle_self_test()} under-count caught")
+
 hook = idx.get("hook", {})
 need(hook.get("pack") in idx["packs"], "index", "hook.pack must be a listed pack")
 if errors:
