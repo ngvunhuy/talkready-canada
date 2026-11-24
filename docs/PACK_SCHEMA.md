@@ -192,7 +192,13 @@ A pack with `words` runs the beginner track; packs without it keep the listen-fi
   "thirTEEN"). `picture` is an emoji. `lineRef` is a phrase id or `d-<dialogue line index>` whose English contains the word.
   Every word must appear (whole word) in the pack's dialogue or phrases.
 - `soundFocus`: one per pack. `items` are pack words or words of the dialogue; `endings` (optional) names each item's
-  final sound for the feedback line.
+  final sound for the feedback line (plain letters, no IPA). The retry/pass copy defaults to final sounds ("Hold the
+  ending: …", "I can hear the ending."); a pack with another `target` sets `tryEn`/`tryVi`/`passEn`/`passVi`
+  (`{tail}` = the word). Café lessons follow the Vietnamese-L1 order: `final-consonants` → `s-endings`/`ed-endings`/
+  `s-ed-endings` → `final-clusters` → `initial-clusters` → `sh-ch-j` → `final-l` → `ee-i` → `word-stress`.
+- Recycling (B-2a): `tools/validate_packs.py` fails if any Lesson 1 (`cafe-counter`) word has fewer than 10 encounters
+  across the first 14 café packs in `index.json` order (dialogue, phrases, role-play lines and answers, chunks,
+  listen-pick); `tests/fixtures/under-recycled.json` proves the gate fires.
 - Lesson: scene card → Words First (one word per screen: picture, audio, stressed spelling, Vietnamese, "Nói theo";
   "Đã biết" skips) → the dialogue exchange by exchange (hear with the English hidden, then reveal line by line with the
   target words tappable) → the whole dialogue once with the English hidden → the gist question → … → Say it + one
