@@ -637,14 +637,14 @@
   "target": "final-clusters",
   "titleVi": "Cụm phụ âm cuối",
   "titleEn": "Final clusters",
-  "tipVi": "Nhiều phụ âm ở cuối từ: nói đủ hết. minutes: t + s. thanks: n + k + s.",
+  "tipVi": "Hai phụ âm ở cuối từ: nói đủ cả hai. minutes: t + s. ordered: r + d.",
   "items": [
    "minutes",
-   "thanks"
+   "ordered"
   ],
   "endings": {
    "minutes": "ts",
-   "thanks": "nks"
+   "ordered": "rd"
   }
  }
 }
