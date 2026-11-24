@@ -41,6 +41,71 @@
    "vi": "Hôm nay: giúp Chloe chọn trà."
   }
  },
+ "words": [
+  {
+   "word": "tea",
+   "vi": "trà",
+   "picture": "🍵",
+   "stress": "TEA",
+   "lineRef": "1"
+  },
+  {
+   "word": "green",
+   "vi": "xanh lá",
+   "picture": "🟢",
+   "stress": "GREEN",
+   "lineRef": "1"
+  },
+  {
+   "word": "mint",
+   "vi": "bạc hà",
+   "picture": "🌿",
+   "stress": "MINT",
+   "lineRef": "1"
+  },
+  {
+   "word": "honey",
+   "vi": "mật ong",
+   "picture": "🍯",
+   "stress": "HOney",
+   "lineRef": "2"
+  },
+  {
+   "word": "sugar",
+   "vi": "đường",
+   "picture": "🍬",
+   "stress": "SUgar",
+   "lineRef": "2"
+  },
+  {
+   "word": "iced",
+   "vi": "đá, lạnh",
+   "picture": "🧊",
+   "stress": "ICED",
+   "lineRef": "3"
+  },
+  {
+   "word": "careful",
+   "vi": "cẩn thận",
+   "picture": "⚠️",
+   "stress": "CAREful",
+   "lineRef": "6"
+  }
+ ],
+ "soundFocus": {
+  "target": "ed-endings",
+  "titleVi": "Âm -ed cuối",
+  "titleEn": "Final -ed",
+  "tipVi": "Đuôi -ed sau âm k, p, s đọc thành t rất nhẹ: iced, whipped. Không đọc thành “ét”.",
+  "items": [
+   "iced",
+   "whipped"
+  ],
+  "endings": {
+   "iced": "/t/",
+   "whipped": "/t/"
+  }
+ },
  "roles": {
   "you": {
    "en": "Barista",

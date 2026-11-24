@@ -33,6 +33,78 @@
   "hookEn": "Dana wants to stay and relax. Find her a table.",
   "hookVi": "Dana muốn ngồi lại thư giãn. Hãy tìm bàn cho cô ấy."
  },
+ "words": [
+  {
+   "word": "table",
+   "vi": "bàn",
+   "picture": "🪑",
+   "stress": "TAble",
+   "lineRef": "2"
+  },
+  {
+   "word": "number",
+   "vi": "số",
+   "picture": "🔢",
+   "stress": "NUMber",
+   "lineRef": "2"
+  },
+  {
+   "word": "tray",
+   "vi": "cái khay",
+   "picture": "🟫",
+   "stress": "TRAY",
+   "lineRef": "5"
+  },
+  {
+   "word": "bring",
+   "vi": "mang đến",
+   "picture": "🚶",
+   "stress": "BRING",
+   "lineRef": "4"
+  },
+  {
+   "word": "mug",
+   "vi": "cốc sứ",
+   "picture": "☕",
+   "stress": "MUG",
+   "lineRef": "8"
+  },
+  {
+   "word": "cup",
+   "vi": "cốc, ly",
+   "picture": "🥤",
+   "stress": "CUP",
+   "lineRef": "8"
+  },
+  {
+   "word": "plate",
+   "vi": "cái đĩa",
+   "picture": "🍽️",
+   "stress": "PLATE",
+   "lineRef": "10"
+  },
+  {
+   "word": "enjoy",
+   "vi": "chúc ngon miệng",
+   "picture": "😋",
+   "stress": "enJOY",
+   "lineRef": "7"
+  }
+ ],
+ "soundFocus": {
+  "target": "s-endings",
+  "titleVi": "Ôn âm -s cuối",
+  "titleEn": "Final -s review",
+  "tipVi": "Ôn lại âm cuối: thanks có s, please có z. Đừng bỏ âm cuối.",
+  "items": [
+   "thanks",
+   "please"
+  ],
+  "endings": {
+   "thanks": "/s/",
+   "please": "/z/"
+  }
+ },
  "roles": {
   "you": {
    "en": "Barista",

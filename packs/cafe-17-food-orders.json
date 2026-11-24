@@ -26,6 +26,79 @@
   "hookEn": "Ben is hungry. Breakfast sandwich, combo, or soup?",
   "hookVi": "Ben đang đói. Bánh mì kẹp sáng, phần combo hay súp?"
  },
+ "words": [
+  {
+   "word": "breakfast",
+   "vi": "bữa sáng",
+   "picture": "🍳",
+   "stress": "BREAKfast",
+   "lineRef": "1"
+  },
+  {
+   "word": "bacon",
+   "vi": "thịt xông khói",
+   "picture": "🥓",
+   "stress": "BAcon",
+   "lineRef": "2"
+  },
+  {
+   "word": "bagel",
+   "vi": "bánh bagel",
+   "picture": "🥯",
+   "stress": "BAgel",
+   "lineRef": "3"
+  },
+  {
+   "word": "soup",
+   "vi": "súp",
+   "picture": "🍲",
+   "stress": "SOUP",
+   "lineRef": "7"
+  },
+  {
+   "word": "tomato",
+   "vi": "cà chua",
+   "picture": "🍅",
+   "stress": "toMAto",
+   "lineRef": "7"
+  },
+  {
+   "word": "bread",
+   "vi": "bánh mì",
+   "picture": "🍞",
+   "stress": "BREAD",
+   "lineRef": "8"
+  },
+  {
+   "word": "toasted",
+   "vi": "nướng giòn",
+   "picture": "🔥",
+   "stress": "TOASTed",
+   "lineRef": "9"
+  },
+  {
+   "word": "total",
+   "vi": "tổng cộng",
+   "picture": "🧮",
+   "stress": "TOtal",
+   "lineRef": "12"
+  }
+ ],
+ "soundFocus": {
+  "target": "word-stress",
+  "titleVi": "Trọng âm",
+  "titleEn": "Word stress",
+  "tipVi": "Nói mạnh phần in đậm: BREAKfast, toMAto, BAgel. Phần còn lại nói nhẹ và nhanh.",
+  "items": [
+   "breakfast",
+   "tomato",
+   "bagel"
+  ],
+  "tryEn": "Make the strong part strong: {tail}",
+  "tryVi": "Nói mạnh phần in đậm nhé: {tail}",
+  "passEn": "I can hear the strong part.",
+  "passVi": "Nghe rõ trọng âm rồi!"
+ },
  "roles": {
   "you": {
    "en": "Barista",
@@ -221,6 +294,15 @@
     [
      "vegan"
     ]
+   ]
+  },
+  {
+   "id": "18",
+   "en": "Cash or card?",
+   "vi": "Tiền mặt hay thẻ ạ?",
+   "keywords": [
+    "cash",
+    "card"
    ]
   }
  ],
