@@ -56,8 +56,8 @@ export const heardBox = (r, typed) => '<div class="heard"><div class="heard-labe
 // onStart runs when a new attempt begins (speaking or typing), so callers can clear the previous attempt's feedback.
 // opts.tryMsg: { en, vi } shown instead of the generic message after a recognised answer without the key words.
 // opts.accept: extra keyword sets that also count as a pass (e.g. repair + confirm on off-script turns).
-export function judge(keywords, transcripts, accept) {
-  const r = check(keywords, transcripts);
+export function judge(keywords, transcripts, accept, exact) {
+  const r = check(keywords, transcripts, exact);
   if (r.pass || !accept) return r;
   for (const ks of accept) {
     const a = check(ks, transcripts);
@@ -123,7 +123,7 @@ export function mountFallback(el, opts) {
     const submit = () => {
       const text = input.value.trim();
       if (!text) { $("#sc-type-msg").innerHTML = bi("Type a few words first.", "Hãy gõ vài từ trước."); return; }
-      renderTyped(judge(keywords, [text], opts.accept));
+      renderTyped(judge(keywords, [text], opts.accept, opts.exact));
     };
     $("#sc-check").onclick = submit;
     input.onkeydown = e => { if (e.key === "Enter") submit(); };
@@ -164,7 +164,7 @@ export function mountSpeakCheck(el, opts) {
   let alive = true, run = 0;
 
   function finish(result) { rec.abort(); opts.onDone && opts.onDone(result); }
-  const fallback = extra => mountFallback(el, Object.assign({ phrases: opts.phrases, line: opts.line, accept: opts.accept, tryMsg: opts.tryMsg, doneOnPass: opts.doneOnPass, who: opts.who, listen: opts.listen, bar: opts.bar, onStart: opts.onStart, onAttempt: opts.onAttempt, onDone: finish, onFail: opts.onFail }, extra));
+  const fallback = extra => mountFallback(el, Object.assign({ phrases: opts.phrases, line: opts.line, accept: opts.accept, exact: opts.exact, tryMsg: opts.tryMsg, doneOnPass: opts.doneOnPass, who: opts.who, listen: opts.listen, bar: opts.bar, onStart: opts.onStart, onAttempt: opts.onAttempt, onDone: finish, onFail: opts.onFail }, extra));
 
   function renderIdle() {
     paint("speak", "idle", "",
@@ -202,7 +202,7 @@ export function mountSpeakCheck(el, opts) {
     rec.listen({ onOpen, onInterim: t => { const l = $("#sc-live"); if (l) l.textContent = "“" + t + "”"; } })
       .then(({ transcripts, lang }) => {
         if (!alive || my !== run) return;
-        const r = judge(keywords, transcripts, opts.accept);
+        const r = judge(keywords, transcripts, opts.accept, opts.exact);
         r.transcripts = transcripts; r.lang = lang;
         r.partial = !r.pass && r.matched.length > 0;
         if (!r.pass && !r.partial) { opts.onAttempt && opts.onAttempt(r); return fallback({ code: "nomatch", heard: r, retry: () => startListening() }); }
