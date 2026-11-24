@@ -2052,11 +2052,44 @@ async function main() {
         const guestFree = d => !!d.admin && !d.admin.profiles[config.GUEST] && !(d.data || {})[config.GUEST];
         const pid = enter("profile", false);
         const profileFull = !config.isSimple() && !config.isSimple(pid);
+        storage.deleteProfile(pid); made.splice(made.indexOf(pid), 1);
         check("G-1: \"Guest starts in Simple mode\" is off by default like a new profile; when on, Guest is Simple from the first screen, admin can switch the session back to Full, profiles are unaffected, and (read while Guest is active) only the device setting is stored " +
           JSON.stringify({ off, first, backToFull, nextSession, profileFull, stored: whileGuest.admin && whileGuest.admin.values }),
           off.guest === false && config.KEYS.guest_simple_mode.def === false && off.entry === "#/placement" && first.simple && first.entry === "#/home" &&
           backToFull && nextSession && profileFull && whileGuest.admin.values.guest_simple_mode === true && guestFree(whileGuest) && guestFree(afterOverride));
       } finally { config.setGlobal("guest_simple_mode", undefined); }
+
+      // In-app way back to Full for a live Simple Guest session (Simple Me → "Switch to Full mode"), whichever setting made it Simple;
+      // same session, progress intact. A Simple profile's Me has no such control (S-3).
+      {
+        const { renderMe } = await import("../js/ui/me.js");
+        const back = async how => {
+          if (how === "device") config.setGlobal("guest_simple_mode", true);
+          try {
+            enter("guest", how === "session");
+            const live = state, id = storage.activeId();
+            state.packs["cafe-counter"] = { lessons: 1 }; state.streak.count = 2; addPracticeSeconds(30); // this session's progress
+            const before = JSON.stringify(state);
+            const gone = [];
+            renderMe(view, h => gone.push(h));
+            const btn = await until(() => view.querySelector(".simple-me #me-full"));
+            const r = { simpleBefore: config.isSimple(), button: !!btn, height: btn ? Math.round(btn.getBoundingClientRect().height) : 0 };
+            if (btn) btn.click();
+            await until(() => !view.querySelector(".simple-me") && view.querySelector(".stats"));
+            return Object.assign(r, { full: !config.isSimple() && !view.querySelector(".simple-me") && !!view.querySelector(".stats"), left: gone,
+              sameSession: storage.isGuest() && storage.activeId() === id && storage.state === live, progress: JSON.stringify(state) === before && state.packs["cafe-counter"].lessons === 1 });
+          } finally { config.setGlobal("guest_simple_mode", undefined); }
+        };
+        const viaDevice = await back("device"), viaSession = await back("session");
+        const pid = enter("profile", true);
+        renderMe(view, () => {});
+        await until(() => view.querySelector(".simple-me #me-switch"));
+        const profileMe = { simple: !!view.querySelector(".simple-me"), button: !!view.querySelector("#me-full") };
+        config.setProfile(pid, "simple_mode", undefined); storage.deleteProfile(pid); made.splice(made.indexOf(pid), 1);
+        const ok = r => r.simpleBefore && r.button && r.height >= 56 && r.full && r.sameSession && r.progress && !r.left.length;
+        check("G-1: a Simple Guest switches back to Full in the app (Simple Me), from the device setting and from a session setting: same session, progress intact; a Simple profile's Me has no such control " +
+          JSON.stringify({ viaDevice, viaSession, profileMe }), ok(viaDevice) && ok(viaSession) && profileMe.simple && !profileMe.button);
+      }
     } finally {
       Math.random = realRandom;
       sheets.forEach(l => l.remove());
