@@ -1340,13 +1340,15 @@ async function main() {
       check("B-2a: Café lessons 2–14 (" + cafe.slice(1).join(", ") + ") each carry 5–8 new target words (vi, picture, stress, lineRef) and one sound focus, in the priority order (final sounds → -s/-ed → final clusters → initial clusters → sh/ch/j → final l → ee/i → stress); 06/07 have a recording per word " + JSON.stringify({ shape: shape.map(x => x.id + ":" + x.n + ":" + x.sf), noAudio }),
         cafe.length === 14 && cafe[1] === "cafe-06-sizes-milk" && shape.every(x => x.n >= 5 && x.n <= 8 && x.sf && x.ok) && ranks.every((r, i) => r !== undefined && (!i || r >= ranks[i - 1])) && !noAudio.length);
 
-      // Recycling: each Lesson 1 word ≥ 10 encounters across lessons 1–14 (dialogue, phrases, role-plays, drills), as the validator gate counts.
+      // Recycling: each Lesson 1 word ≥ 10 practised encounters across lessons 1–14 (dialogue, role-plays, drills; not phrasebook-only lines), as the validator gate counts.
+      const ends = packs.slice(1).flatMap(p => Object.entries((p.soundFocus || {}).endings || {}).map(([w, e]) => p.id + ":" + w + "=" + e));
+      check("B-2a sound focus endings are plain letters (no IPA, no slashes) " + JSON.stringify(ends), ends.length >= 14 && ends.every(x => /=[a-z]+$/.test(x)));
       const count = (p, w) => {
         const pm = new Map(p.phrases.map(x => [String(x.id), x]));
         const en = r => r == null ? "" : typeof r === "object" ? (r.en || (pm.get(String(r.phrase)) || {}).en || "") : ((pm.get(String(r)) || {}).en || "");
         const n = t => (String(t).match(new RegExp("(?<![A-Za-z])" + w + "(?![A-Za-z])", "gi")) || []).length;
         const turns = (p.roleplays || []).flatMap(rp => rp.turns || []);
-        return p.dialogue.lines.reduce((a, l) => a + n(en(l)), 0) + p.phrases.reduce((a, x) => a + n(x.en), 0) +
+        return p.dialogue.lines.reduce((a, l) => a + n(en(l)), 0) +
           turns.reduce((a, t) => a + ["other", "natural", "reply"].reduce((b, k) => b + n(en(t[k])), 0) + [].concat(t.you == null ? [] : t.you).reduce((b, y) => b + n(en(y)), 0), 0) +
           (p.chunks || []).reduce((a, c) => a + n(en(c)), 0) + (p.listenPick || []).reduce((a, x) => a + n(en(x.phrase)), 0);
       };
@@ -1475,16 +1477,23 @@ async function main() {
           return { word: box.dataset.word, target: box.dataset.target, noEnd: !box.querySelector(".sf-end"), text: (body.querySelector(done) || {}).textContent || "" };
         };
         sfc.miss = await mount("swit", ".feedback.try");
+        // Every drilled word passes in turn (and none is a heteronym like "read" that word playback can't disambiguate).
         const passBox = document.createElement("div");
-        said = "sweet";
+        sfc.ok = [];
         soundFocus(passBox, { pack: ee, next() {}, sub() {}, setCleanup() {} });
-        passBox.querySelector("#sc-mic").click();
-        await until(() => passBox.querySelector("#sf-next"), 5000);
-        sfc.ok = (passBox.querySelector(".feedback.good") || {}).textContent;
+        for (const item of ee.soundFocus.items) {
+          said = item;
+          const w = (passBox.querySelector(".sound-focus") || {}).dataset.word;
+          passBox.querySelector("#sc-mic").click();
+          await until(() => passBox.querySelector("#sf-next"), 5000);
+          sfc.ok.push({ item, w, text: (passBox.querySelector(".feedback.good") || {}).textContent || "" });
+          passBox.querySelector("#sf-next").click();
+        }
       }
-      check("B-2a sound focus copy: a long-ee / short-i drill (" + ee.id + ") says “Long or short?” on a miss and “I can hear the vowel.” on a pass, never “Hold the ending” " + (sfc.supported ? "" : "(skipped: no native recognition) ") + JSON.stringify(sfc),
+      check("B-2a sound focus copy: a long-ee / short-i drill (" + ee.id + ") says “Long or short?” on a miss and “I can hear the vowel.” on a pass for every drilled word (no heteronyms), never “Hold the ending” " + (sfc.supported ? "" : "(skipped: no native recognition) ") + JSON.stringify(sfc),
         !sfc.supported || sfc.miss.word === "sweet" && sfc.miss.target === "ee-i" && sfc.miss.noEnd && /Long or short\? sweet\./.test(sfc.miss.text) && /Dài hay ngắn\? Thử lại nhé: sweet\./.test(sfc.miss.text) &&
-          !/ending|âm cuối/i.test(sfc.miss.text) && /I can hear the vowel\./.test(sfc.ok || "") && /Nghe rõ nguyên âm rồi!/.test(sfc.ok || ""));
+          !/ending|âm cuối/i.test(sfc.miss.text) && sfc.ok.length === 3 && sfc.ok.every(x => x.w === x.item && /I can hear the vowel\./.test(x.text) && /Nghe rõ nguyên âm rồi!/.test(x.text)) &&
+          !ee.soundFocus.items.some(w => ["read", "lead", "live", "wind", "tear", "close", "use"].includes(w)));
     } finally {
       if (SR) SR.prototype.start = realStart;
       state.settings.recognition = false;

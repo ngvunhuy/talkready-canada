@@ -101,8 +101,8 @@
    "please"
   ],
   "endings": {
-   "thanks": "/s/",
-   "please": "/z/"
+   "thanks": "s",
+   "please": "z"
   }
  },
  "roles": {
