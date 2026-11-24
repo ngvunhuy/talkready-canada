@@ -783,7 +783,7 @@ async function main() {
       if (view.querySelector("#rp-cont")) { view.querySelector("#rp-cont").click(); await wait(100); }
       const counter2 = (view.querySelector("#lesson-body .counter") || {}).textContent || "";
       await wait(2600);
-      const mic2 = !!view.querySelector('.speak[data-state="idle"] #sc-mic'), cue2 = cues.filter(c => c.k === "attention").length;
+      const mic2 = !!view.querySelector('[data-state="idle"] #sc-mic'), cue2 = cues.filter(c => c.k === "attention").length;
       check("sfx: the speaking cue sounds on the first speaking turn of a step only, not on later role-play turns " + JSON.stringify({ counter2, mic2, cue2 }),
         mic2 && /2\//.test(counter2) && cue2 === 1);
       config.setGlobal("sound_fx", undefined); tts.stop(); sfx.played.push = realPush;
@@ -1067,13 +1067,13 @@ async function main() {
         const lf = view.querySelector(".listen-first");
         const r = { k, step: view.querySelector(".lesson").dataset.step, phase: lf && lf.dataset.phase, ex: lf && lf.dataset.ex };
         r.hidden = !!lf && !enShown(view.querySelector("#lesson-body")).length && !view.querySelector("#lesson-body .line, #lesson-body .tw");
-        await until(() => !view.querySelector("#dx-reveal").hidden);
+        r.manual = !!view.querySelector("#dx-reveal");
+        await until(() => view.querySelector(".listen-first").dataset.phase === "chunk-reveal");
         r.heard = heardSince(from);
         r.want0 = ex[k].map(fileOf);
-        view.querySelector("#dx-reveal").click();
         r.revealPhase = view.querySelector(".listen-first").dataset.phase;
         r.hiddenAtStart = [...view.querySelectorAll(".wline")].filter(b => b.hidden).length;
-        await until(() => !view.querySelector("#dx-next").hidden);
+        r.nextShown = !view.querySelector("#dx-next").hidden;
         const bs = [...view.querySelectorAll(".wline")];
         r.lines = bs.map(b => +b.dataset.i);
         r.text = bs.every(b => b.querySelector(".line").textContent === lines[+b.dataset.i].en && b.querySelector(".vi").textContent === lines[+b.dataset.i].vi);
@@ -1096,8 +1096,8 @@ async function main() {
         view.querySelector("#dx-next").click();
       }
       const okChunks = chunks.every((r, k) => r.step === "dialogue" && r.phase === "chunk-hear" && +r.ex === k && r.hidden && r.heard.join() === r.want0.join() &&
-        r.revealPhase === "chunk-reveal" && r.hiddenAtStart >= ex[k].length - 1 && r.lines.join() === ex[k].join() && r.text && r.tw.slice().sort().join() === r.want.slice().sort().join());
-      check("B-1 dialogue v2: " + ex.length + " exchanges (" + ex.map(e => e.join("+")).join(", ") + "); each is heard with the English hidden, then revealed line by line EN + VI with its target words tappable " + JSON.stringify(chunks.map(r => [r.k, r.phase, r.hidden, r.heard.join("+"), r.tw.join("+")])),
+        !r.manual && r.revealPhase === "chunk-reveal" && r.hiddenAtStart === 0 && r.nextShown && r.lines.join() === ex[k].join() && r.text && r.tw.slice().sort().join() === r.want.slice().sort().join());
+      check("B-1 dialogue v2: " + ex.length + " exchanges (" + ex.map(e => e.join("+")).join(", ") + "); each is heard with the English hidden, then its EN + VI script appears by itself when the audio ends (no “Show the words” tap) with its target words tappable " + JSON.stringify(chunks.map(r => [r.k, r.phase, r.hidden, r.heard.join("+"), r.tw.join("+")])),
         ex.length === 8 && ex.every(e => e.length === 2) && okChunks, JSON.stringify(chunks));
       check("B-1 dialogue v2: tapping a target word plays the word (recording) and opens its VI meaning + stress popover; tapping the line replays the line " + JSON.stringify(pop),
         pop && pop.vi && pop.stress && pop.expanded === "true" && pop.audio.length === 1 && new RegExp("audio/cafe-counter/w-" + pop.word + "\\.mp3").test(pop.audio[0]) && pop.line[0] === fileOf(ex.find(e => e.some(i => words.some(w => inText(lines[i].en, w.word))))[0]));
@@ -1235,7 +1235,7 @@ async function main() {
           const lesson = view.querySelector(".lesson");
           if (lesson) seen.add(lesson.dataset.step);
           const gist = [...view.querySelectorAll(".gist-opt")].find(b => +b.dataset.k === cc.dialogue.gist.answer);
-          const el = ["#scene-go", "#dx-reveal", "#dx-next", "#dlg-next"].map(q => view.querySelector(q)).find(shown) ||
+          const el = ["#scene-go", "#dx-next", "#dlg-next"].map(q => view.querySelector(q)).find(shown) ||
             (shown(gist) && !view.querySelector("#dlg-next") ? gist : null) ||
             ["#ch-next", "#lp-next"].map(q => view.querySelector(q)).find(shown) ||
             (!view.querySelector("#lp-next") ? [...view.querySelectorAll(".listen-pick .option, .option")].find(shown) : null) ||
@@ -1897,7 +1897,7 @@ async function main() {
         const lesson = view.querySelector(".lesson");
         if (lesson && steps[steps.length - 1] !== lesson.dataset.step) steps.push(lesson.dataset.step);
         const gist = [...view.querySelectorAll(".gist-opt")].find(b => +b.dataset.k === cc.dialogue.gist.answer);
-        const el = ["#scene-go", "#dx-reveal", "#dx-next", "#dlg-next"].map(q => view.querySelector(q)).find(shown) ||
+        const el = ["#scene-go", "#dx-next", "#dlg-next"].map(q => view.querySelector(q)).find(shown) ||
           (shown(gist) && !view.querySelector("#dlg-next") ? gist : null) ||
           ["#ch-next", "#lp-next"].map(q => view.querySelector(q)).find(shown) ||
           (!view.querySelector("#lp-next") ? [...view.querySelectorAll(".listen-pick .option, .option")].find(shown) : null) ||
@@ -2189,6 +2189,176 @@ async function main() {
       el.remove();
       storage.startGuest();
       if (made) storage.deleteProfile(made);
+    }
+  }
+
+  // ---- Owner findings 2026-11-24 (Café real-phone test): chunk auto-reveal, role-play action bar, recognition ----
+  {
+    const { runLesson } = await import("../js/engine/lesson-engine.js");
+    const { mountSpeakCheck } = await import("../js/ui/speak-check.js");
+    const rec = await import("../js/speech/recognition.js");
+    const tts = await import("../js/speech/tts.js");
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+    const until = async (fn, ms = 15000) => { const t0 = performance.now(); while (!fn() && performance.now() - t0 < ms) await wait(30); return fn(); };
+    const proto = HTMLMediaElement.prototype, realPlay = proto.play;
+    const synth = window.speechSynthesis, realSpeak = synth && synth.speak;
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    const realSR = SR && { start: SR.prototype.start, stop: SR.prototype.stop, abort: SR.prototype.abort };
+    const cc = await loadPack("cafe-counter");
+    const view = Object.assign(document.createElement("div"), { id: "view" });
+    document.body.appendChild(view);
+    const sheets = ["css/app.css", "css/learning.css"].map(href => Object.assign(document.createElement("link"), { rel: "stylesheet", href }));
+    await Promise.all(sheets.map(l => new Promise(r => { l.onload = l.onerror = r; document.head.appendChild(l); })));
+    const state = storage.state, recWas = state.settings.recognition;
+    let audioFails = false;
+    proto.play = function () {
+      if (audioFails) return Promise.reject(new DOMException("blocked", "NotAllowedError"));
+      setTimeout(() => this.onended && this.onended(), 20); return Promise.resolve();
+    };
+    if (synth) synth.speak = u => setTimeout(() => (audioFails ? u.onerror && u.onerror({ error: "synthesis-failed" }) : u.onend && u.onend()), 5);
+    try {
+      storage.startGuest();
+      // (1) A chunk's script (EN + VI) appears by itself when its audio ends; no "Show the words" tap; replay keeps it visible.
+      const chunk = async () => {
+        const run = runLesson(view, cc, { steps: ["dialogue"], onExit() {} });
+        await until(() => view.querySelector('.listen-first[data-phase="chunk-hear"]'));
+        const lf = view.querySelector(".listen-first");
+        const r = { hearHidden: !!lf && !view.querySelector("#lesson-body .wline, #lesson-body .line"), manual: !!view.querySelector("#dx-reveal") };
+        r.revealed = !!(await until(() => view.querySelector('.listen-first[data-phase="chunk-reveal"]'), 8000));
+        const bs = [...view.querySelectorAll(".wline")];
+        r.lines = bs.length;
+        r.allShown = bs.length > 0 && bs.every(b => !b.hidden && b.querySelector(".line").textContent && b.querySelector(".vi").textContent);
+        r.next = !!view.querySelector("#dx-next") && !view.querySelector("#dx-next").hidden;
+        const again = view.querySelector("#dx-again");
+        if (again) { again.click(); await wait(10); r.replayShown = [...view.querySelectorAll(".wline")].every(b => !b.hidden); }
+        run.destroy();
+        return r;
+      };
+      const ok = await chunk();
+      check("owner F4: a chunk's EN + VI script reveals automatically when its audio ends (hidden while it plays, no “Show the words” tap, replay keeps it visible) " + JSON.stringify(ok),
+        ok.hearHidden && !ok.manual && ok.revealed && ok.allShown && ok.next && ok.replayShown);
+      audioFails = true;
+      const bad = await chunk();
+      audioFails = false;
+      check("owner F4: when a chunk's audio fails to play, its script still reveals (the learner is never trapped on a silent chunk) " + JSON.stringify(bad),
+        bad.hearHidden && !bad.manual && bad.revealed && bad.allShown && bad.next);
+
+      // (2) Role-play: the speak button and the ways to go on live in the sticky action bar, a direct child of the lesson body.
+      state.settings.recognition = true;
+      const run = runLesson(view, cc, { steps: ["roleplay"], roleplayId: "regular", onExit() {} });
+      await until(() => view.querySelector("#rp-start"));
+      view.querySelector("#rp-start").click();
+      await until(() => view.querySelector("#rp-bar"));
+      const bar = view.querySelector("#rp-bar"), body = view.querySelector("#lesson-body");
+      const inBar = sel => !!bar.querySelector(sel) && !view.querySelector("#rp-box " + sel);
+      const rp = { parent: bar.parentElement === body, sticky: getComputedStyle(bar).position, first: rec.supported ? inBar("#sc-mic") : inBar("#sc-done") };
+      const self = view.querySelector("#sc-self");
+      if (self) { self.click(); await wait(20); }
+      rp.paths = ["#sc-retry", "#sc-done", "#sc-type"].filter(inBar).length;
+      rp.primaries = body.querySelectorAll(".btn.primary").length;
+      rp.tall = [...bar.querySelectorAll(".btn")].every(b => b.getBoundingClientRect().height >= 56);
+      // A typed miss makes the model answer available (Supported) — closed; at Standard/Challenge the Hint opens it.
+      view.querySelector("#sc-type").click();
+      view.querySelector("#sc-input").value = "banana";
+      view.querySelector("#sc-check").click();
+      await wait(20);
+      rp.typedNext = inBar("#sc-next");
+      const hb = view.querySelector("#rp-hint-btn");
+      if (!view.querySelector("#rp-model-btn") && hb) hb.click();
+      const mb = view.querySelector("#rp-model-btn"), mbody = view.querySelector("#rp-model-body");
+      const open = () => !!mbody && !mbody.hidden && mb.getAttribute("aria-expanded") === "true";
+      rp.model = { toggle: !!mb && /Câu mẫu/.test(mb.textContent) && /Model answer/.test(mb.textContent), viaHint: !!hb && !!hb.isConnected === false, open0: open() };
+      if (mb) { mb.click(); rp.model.flip = open() !== rp.model.open0; mb.click(); rp.model.back = open() === rp.model.open0; }
+      const hc = view.querySelector("#rp-hint-card");
+      rp.hint = hc ? { clamp: getComputedStyle(hc).whiteSpace === "nowrap", tall: hc.getBoundingClientRect().height < 80 } : null;
+      view.querySelector("#sc-next").click();
+      await wait(30);
+      rp.cont = !!(view.querySelector("#rp-cont") || view.querySelector("#rp-bar #sc-mic, #rp-bar #sc-done"));
+      run.destroy();
+      check("owner F2: role-play renders its primary controls (speak + Try again / I said it ✓ / Type it) in the sticky action bar; the model answer sits behind a “Câu mẫu / Model answer” toggle (closed unless the learner asked via Hint), the hint is one line " + JSON.stringify(rp),
+        rp.parent && rp.sticky === "sticky" && rp.first && rp.paths === 3 && rp.primaries <= 1 && rp.tall && rp.typedNext && rp.model.toggle && rp.model.flip && rp.model.back &&
+          (rp.model.viaHint ? rp.model.open0 && (!rp.hint || rp.hint.clamp && rp.hint.tall) : !rp.model.open0) && rp.cont);
+
+      // (3) Recognition: live interim words, one automatic retry on an empty result, the stop tap keeps the words, en-CA → en-US.
+      const sr = { supported: !!SR };
+      if (SR) {
+        const box = document.createElement("div");
+        document.body.appendChild(box);
+        const phrases = [cc.phrases.find(p => p.id === "2")];
+        let starts = [], script = [];
+        SR.prototype.start = function () { const step = script.shift() || (() => this.onend()); starts.push(this.lang); setTimeout(() => step(this), 10); };
+        SR.prototype.stop = function () { setTimeout(() => this.onend && this.onend(), 5); };
+        SR.prototype.abort = function () {};
+        const interim = (r, t, fin = false) => { const res = [{ transcript: t }]; res.isFinal = fin; r.onresult({ results: [res] }); };
+        const mount = () => { box.innerHTML = ""; return mountSpeakCheck(box, { phrases, onDone() {} }); };
+        // interim words appear live, then the final result passes
+        script = [r => { interim(r, "hi what can I"); setTimeout(() => { sr.live = (box.querySelector("#sc-live") || {}).textContent; interim(r, "hi what can I get for you today", true); r.onend(); }, 120); }];
+        let w = mount(); box.querySelector("#sc-mic").click();
+        await until(() => box.querySelector('[data-state="pass"]'), 5000);
+        sr.livePass = !!box.querySelector('[data-state="pass"]'); w.destroy();
+        // empty result → one silent automatic retry → heard
+        // the retry's "say it once more" waits for the open mic too: never next to "Wait a moment"
+        const cue = () => ({ sayIt: /once more|speak now/.test(box.textContent), wait: /Wait a moment/.test(box.textContent) });
+        let retryPrep = null, retryOpen = null;
+        starts = []; script = [r => r.onend(), r => {
+          retryPrep = cue();
+          setTimeout(() => { r.onstart(); setTimeout(() => { retryOpen = cue(); interim(r, "hi what can I get for you today", true); r.onend(); }, 40); }, 40);
+        }];
+        w = mount(); box.querySelector("#sc-mic").click();
+        await until(() => box.querySelector('[data-state="pass"], [data-state="fail"]'), 5000);
+        sr.retry = { starts: starts.length, pass: !!box.querySelector('[data-state="pass"]'), prep: retryPrep, open: retryOpen,
+          noPromptBeforeOpen: !!retryPrep && !retryPrep.sayIt && retryPrep.wait, promptAfterOpen: !!retryOpen && retryOpen.sayIt && !retryOpen.wait }; w.destroy();
+        // empty twice → the "I didn't hear anything" card with the unchanged 3 paths, after exactly one retry
+        starts = []; script = [r => r.onend(), r => r.onend()];
+        w = mount(); box.querySelector("#sc-mic").click();
+        await until(() => box.querySelector('[data-state="fail"]'), 5000);
+        sr.empty = { starts: starts.length, code: (box.querySelector("[data-code]") || {}).dataset?.code, paths: ["#sc-retry", "#sc-done", "#sc-type"].filter(s => box.querySelector(s)).length }; w.destroy();
+        // the learner taps the pulsing button: the words already heard are kept (abort used to throw them away)
+        starts = []; script = [r => interim(r, "hi what can I get for you today")];
+        w = mount(); box.querySelector("#sc-mic").click();
+        await until(() => /today/.test((box.querySelector("#sc-live") || {}).textContent || ""), 5000);
+        box.querySelector("#sc-stop").click();
+        await until(() => box.querySelector('[data-state="pass"], [data-state="fail"]'), 5000);
+        sr.stopKeeps = !!box.querySelector('[data-state="pass"]') && starts.length === 1; w.destroy();
+        // "speak now" only once the mic is open: a "Getting ready…" state (no invitation to speak) covers the audio
+        // release wait; words spoken right after the mic opens are kept.
+        const seen = [], t0 = performance.now();
+        let openAt = 0, startAt = 0;
+        const mo = new MutationObserver(() => {
+          const t = box.textContent;
+          const st = /speak now/.test(t) ? "speak" : /Getting ready/.test(t) ? "prep" : "";
+          if (st && seen[seen.length - 1]?.st !== st) seen.push({ st, at: performance.now(), stop: !!box.querySelector("#sc-stop") });
+        });
+        mo.observe(box, { childList: true, subtree: true, characterData: true });
+        // onstart and the learner's words arrive in separate tasks: the cue must already be up when the words arrive
+        // (a cue that only appears with the transcript fails).
+        let cueAtSpeech = null;
+        starts = []; script = [r => { startAt = performance.now(); setTimeout(() => {
+          openAt = performance.now(); r.onstart();
+          setTimeout(() => { cueAtSpeech = { speak: /speak now/.test(box.textContent), stop: !!box.querySelector("#sc-stop") };
+            interim(r, "hi what can I get for you today", true); r.onend(); }, 40);
+        }, 250); }];
+        w = mount(); box.querySelector("#sc-mic").click();
+        await until(() => box.querySelector('[data-state="pass"], [data-state="fail"]'), 5000);
+        mo.disconnect();
+        const prep = seen.find(x => x.st === "prep"), speak = seen.find(x => x.st === "speak");
+        sr.prep = { order: seen.map(x => x.st).join(">"), prepFirst: !!prep && (!speak || prep.at <= speak.at), prepNoStop: !!prep && !prep.stop,
+          releasedFirst: startAt - t0 >= tts.release.settleMs, labelAfterOpen: !!speak && speak.at >= openAt, cueBeforeSpeech: !!cueAtSpeech && cueAtSpeech.speak && cueAtSpeech.stop, pass: !!box.querySelector('[data-state="pass"]') };
+        w.destroy();
+        // en-CA not available on this device → en-US, and the language used is recorded
+        starts = []; script = [r => r.onerror({ error: "language-not-supported" }), r => { interim(r, "hi what can I get for you today", true); r.onend(); }];
+        w = mount(); box.querySelector("#sc-mic").click();
+        await until(() => box.querySelector('[data-state="pass"], [data-state="fail"]'), 5000);
+        sr.lang = { tried: starts.slice(), used: rec.lastLang, pass: !!box.querySelector('[data-state="pass"]') }; w.destroy();
+        box.remove();
+      }
+      check("owner F1 (mocked recognition): “Getting ready…” until the mic opens, then “speak now” (speech right after is kept); live interim transcript, one auto-retry on an empty result, the stop tap keeps the words, en-CA then en-US recorded " + (sr.supported ? "" : "(skipped: no native recognition) ") + JSON.stringify(sr),
+        !sr.supported || (/hi what can I/.test(sr.live || "") && sr.livePass && sr.retry.starts === 2 && sr.retry.pass && sr.empty.starts === 2 && sr.empty.code === "no-speech" && sr.empty.paths === 3 &&
+          sr.stopKeeps && sr.prep.prepFirst && sr.prep.prepNoStop && sr.prep.releasedFirst && sr.prep.labelAfterOpen && sr.prep.cueBeforeSpeech && sr.prep.pass && sr.retry.noPromptBeforeOpen && sr.retry.promptAfterOpen && sr.lang.tried.join() === "en-CA,en-US" && sr.lang.used === "en-US" && sr.lang.pass));
+    } finally {
+      proto.play = realPlay; if (synth) synth.speak = realSpeak;
+      if (realSR) Object.assign(SR.prototype, realSR);
+      state.settings.recognition = recWas; tts.stop(); view.remove();
     }
   }
 

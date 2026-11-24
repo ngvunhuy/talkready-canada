@@ -1,0 +1,21 @@
+{
+ "id": "broken-model-answer",
+ "_comment": "Deliberately broken: tools/validate_packs.py must report exactly the 2 bad model answers (turns 1 and 2).",
+ "phrases": [
+  { "id": "1", "en": "Hi, what can I get for you today?", "vi": "Chào bạn, hôm nay bạn muốn dùng gì ạ?" },
+  { "id": "2", "en": "Good morning! What can I get started for you?", "vi": "Chào buổi sáng! Bạn muốn gọi món gì ạ?", "modelAnswer": false },
+  { "id": "3", "en": "What size - small, medium, or large?", "vi": "Cỡ nào ạ - nhỏ, vừa hay lớn?" }
+ ],
+ "dialogue": { "lines": [
+  { "speaker": "other", "en": "Hi!", "vi": "Chào!" },
+  { "speaker": "you", "phrase": "1" },
+  { "speaker": "you", "en": "Sure. Anything else?", "vi": "Dạ. Còn gì nữa không ạ?" }
+ ] },
+ "roleplays": [ { "id": "order", "turns": [
+  { "other": { "en": "Good morning!", "vi": "Chào buổi sáng!" }, "you": ["1"] },
+  { "other": { "en": "Hello!", "vi": "Xin chào!" }, "you": ["2"] },
+  { "other": { "en": "Hi there!", "vi": "Chào!" }, "you": [{ "en": "Morning! What can I get you?", "vi": "Chào buổi sáng! Bạn dùng gì?" }] },
+  { "other": { "en": "A latte, please.", "vi": "Cho tôi một ly latte." }, "you": [{ "en": "what size small medium or large", "vi": "Cỡ nào?" }] },
+  { "other": { "en": "Medium.", "vi": "Cỡ vừa." }, "you": [{ "en": "Sure, anything else?", "vi": "Dạ, còn gì nữa không?" }] }
+ ] } ]
+}

@@ -195,7 +195,8 @@
    "id": "14",
    "n": 14,
    "en": "Good morning! What can I get started for you?",
-   "vi": "Chào buổi sáng! Bạn muốn gọi món gì ạ?"
+   "vi": "Chào buổi sáng! Bạn muốn gọi món gì ạ?",
+   "modelAnswer": false
   },
   {
    "id": "15",
@@ -332,6 +333,16 @@
    "keywords": [
     "thanks",
     "help"
+   ]
+  },
+  {
+   "id": "26",
+   "n": 26,
+   "en": "Hi, what can I get for you today?",
+   "vi": "Chào bạn, hôm nay bạn muốn dùng gì ạ?",
+   "keywords": [
+    "get",
+    "today"
    ]
   }
  ],
@@ -710,7 +721,7 @@
       "vi": "Tuyệt. Tôi là Ben. Sáng nào tôi cũng đến đây."
      },
      "you": [
-      "14"
+      "26"
      ],
      "hint": {
       "vi": "Chào buổi sáng; hỏi khách muốn gọi gì"

@@ -60,6 +60,14 @@ customer elsewhere but a new coworker here).
 
 Phrase references can be an id string (`"5"`), `{ "phrase": "5" }`, or an inline `{ "en", "vi" }` object.
 
+**Script = practice (validator rule, owner finding 2026-11-24).** Every role-play model answer (`turns[].you`) must be a
+verbatim line of the same pack — one of its `phrases` or `dialogue.lines` — compared without punctuation or case. A phrase
+may carry `"modelAnswer": false` when QA found its English unnatural: it stays in the pack for the record (published English
+is never rewritten silently) but no role-play may use it as a model answer. Exercised on `tests/fixtures/broken-model-answer.json`.
+
+**Keywords: one dropped filler word must still pass.** `keywords` name the words that carry the meaning. A correct reading
+that drops one filler word (a, the, please, so, just, now, okay, …) must still pass, so fillers are never keywords.
+
 ### Off-script turns and variants (R-06, A1+/A2 only: café 15–40, First week, Job interview, Supermarket, Bus & train, Doctor, Pharmacy)
 
 ```jsonc
