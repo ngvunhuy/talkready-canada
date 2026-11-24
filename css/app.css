@@ -698,3 +698,25 @@ html.vi-minimal .tabs .tab-txt > .vi:not(.en-sub) { display: none; }
 .lesson[data-register="build"] .tiles .tile { box-shadow: 0 4px 0 var(--wood-2); border-color: transparent; }
 .listen-first .bubble.read { cursor: default; }
 .listen-first [hidden] { display: none !important; } /* .bubble/.btn set display, which would beat the UA [hidden] rule */
+
+/* Sticky action bar: the step's primary controls (speak / ways to go on) stay on screen at 375×667 while the cards
+   above scroll under it. Must be a direct child of the scrolling lesson body. */
+.action-bar { position: sticky; bottom: 0; z-index: 6; margin: 14px -4px 0; padding: 10px 4px calc(10px + var(--safe-b));
+  background: var(--bg); box-shadow: 0 -10px 12px -6px var(--bg); }
+.action-bar:empty { display: none; }
+.action-bar .btn, .action-bar .paths { margin-top: 0; }
+.action-bar .btn + .btn, .action-bar .btn + .link, .action-bar .link + .btn { margin-top: 8px; }
+.action-bar .btn.mic { min-height: 72px; }
+.action-bar .paths { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.action-bar .paths .btn + .btn { margin-top: 0; }
+.action-bar .btn.path { min-height: 56px; padding: 8px 6px; justify-content: center; text-align: center; }
+.action-bar .btn.path .btn-ico { display: none; }
+.action-bar .feedback { margin: 0 0 8px; }
+.action-bar .heard.live { margin: 8px 0 0; }
+.action-bar .link { display: block; min-height: var(--tap); margin: 4px auto 0; }
+.btn .mic-done { display: block; opacity: .75; font-weight: 500; }
+.card.hint.clamp { display: block; width: 100%; text-align: left; font: inherit; color: inherit; cursor: pointer; min-height: 56px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.card.hint.clamp[aria-expanded="true"] { white-space: normal; }
+.model-toggle { display: block; min-height: 56px; margin: 6px 0; }
+.model-toggle::after { content: " ▾"; } .model-toggle[aria-expanded="true"]::after { content: " ▴"; }

@@ -79,7 +79,9 @@ export default {
         '<div id="rp-hint">' + ((tapModel ? !hintFirst : hint) ? hintBtn : "") +
           (pack.sosPhrases.length ? '<button class="link" id="rp-sos-btn">🆘 ' + bi("I'm stuck", "Tôi bị bí") + "</button>" : "") +
           (getRepairCard() ? '<button class="link" id="rp-repair-btn" aria-expanded="false">❓ ' + bi("Don't understand?", "Không hiểu?") + "</button>" : "") + "</div>" +
-        '<div id="rp-repair"></div><div id="rp-sos"></div><div id="rp-explain"></div><div id="rp-model"></div><div id="rp-box"></div>';
+        '<div id="rp-repair"></div><div id="rp-sos"></div><div id="rp-explain"></div><div id="rp-model"></div><div id="rp-box"></div>' +
+        // The speak button and the ways to go on stay on screen; the cards above scroll under them.
+        '<div class="action-bar" id="rp-bar"></div>';
       const you = tr.youPhrases;
       // Communication mistake: this turn needed a hint or SOS, or the goal line was not said. One per turn.
       const miss = ev => {
@@ -96,8 +98,11 @@ export default {
         if (!hb) return;
         hb.onclick = () => {
           res.hint = true;
-          hb.outerHTML = hint ? '<div class="card hint">💡 ' + esc(hint) + "</div>" : "";
-          if (tapModel) showModel();
+          // One line until tapped, so the hint never pushes the controls away.
+          hb.outerHTML = hint ? '<button class="card hint clamp" id="rp-hint-card" aria-expanded="false">💡 ' + esc(hint) + "</button>" : "";
+          const hc = body.querySelector("#rp-hint-card");
+          if (hc) hc.onclick = () => hc.setAttribute("aria-expanded", String(hc.getAttribute("aria-expanded") !== "true"));
+          if (tapModel) showModel(true);
           miss({ hint: true });
         };
       };
@@ -116,14 +121,25 @@ export default {
         box.innerHTML = open ? repairCardHTML() : "";
         rb.setAttribute("aria-expanded", String(open));
       };
-      const showModel = () => {
-        body.querySelector("#rp-model").innerHTML =
-          '<div class="bubble you static"><span class="who">' + bi("Model answer", "Câu mẫu") + "</span>" +
+      // The model answer sits behind a "Câu mẫu / Model answer" toggle: open when the learner asked for it (Hint), closed
+      // when it simply becomes available after a try. Its open/closed state survives the next try.
+      const showModel = open => {
+        const box = body.querySelector("#rp-model"), prev = box.querySelector("#rp-model-btn");
+        if (prev) { if (open) setModel(true); return; }
+        box.innerHTML =
+          '<button class="link model-toggle" id="rp-model-btn" aria-expanded="false" aria-controls="rp-model-body">' + bi("Model answer", "Câu mẫu") + "</button>" +
+          '<div class="bubble you static" id="rp-model-body" hidden><span class="who">' + bi("Model answer", "Câu mẫu") + "</span>" +
           tr.youPhrases.map(p => '<span class="line">' + esc(p.en) + '</span><span class="vi">' + (p.n ? "#" + p.n + " · " : "") + esc(p.vi) + "</span>").join("") +
           listenRow(tr.youPhrases.map(p => p.en).join(" "), "you", { line: modelRef }) + "</div>";
+        box.querySelector("#rp-model-btn").onclick = () => setModel(box.querySelector("#rp-model-body").hidden);
+        setModel(!!open);
+      };
+      const setModel = open => {
+        body.querySelector("#rp-model-body").hidden = !open;
+        body.querySelector("#rp-model-btn").setAttribute("aria-expanded", String(open));
       };
       widget = mountSpeakCheck(body.querySelector("#rp-box"), {
-        phrases: tr.youPhrases, line: modelRef,
+        phrases: tr.youPhrases, line: modelRef, bar: body.querySelector("#rp-bar"),
         accept: acceptFor(tr),
         listen: tapModel ? () => res.hint : true,
         onStart: () => showMiss(""),

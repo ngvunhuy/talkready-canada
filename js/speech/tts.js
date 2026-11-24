@@ -2,7 +2,7 @@
 // Voices are ranked by quality tier first (A: enhanced/premium/neural, B: plain, C: compact), region second
 // (en-CA, en-US, en-GB, other English). Every character in packs/characters.json gets a cast voice + pitch/rate.
 import { cfg, onConfigChange } from "../admin-config.js";
-import { hasLine, playLine, stopAudio, loadManifest, primeAudio } from "./audio.js";
+import { hasLine, playLine, stopAudio, loadManifest, primeAudio, playing } from "./audio.js";
 const synth = typeof window !== "undefined" ? window.speechSynthesis : null;
 const listeners = new Set();
 const voiceListeners = new Set();
@@ -187,3 +187,12 @@ export async function canHear(lines = []) {
   return synth.getVoices().length > 0;
 }
 export function stop() { stopAudio(); if (supported) synth.cancel(); }
+// Before the microphone opens: stop every line and wait until the player and speech synthesis have let go of the audio
+// session (iOS hands the microphone a dead or ducked input while playback still holds it), then a short settle.
+export const release = { settleMs: 300, maxMs: 800 };
+export async function releaseAudio() {
+  stop();
+  const busy = () => playing() || (supported && (synth.speaking || synth.pending));
+  for (let t = 0; busy() && t < release.maxMs; t += 50) await new Promise(r => setTimeout(r, 50));
+  if (release.settleMs) await new Promise(r => setTimeout(r, release.settleMs));
+}
