@@ -2002,6 +2002,22 @@ async function main() {
         P.screens.length >= 8 && P.screens.join("\n") === G.screens.join("\n") && P.answers.join() === G.answers.join() && !!P.recommended && P.recommended === G.recommended &&
         JSON.stringify(P.reviewLater) === JSON.stringify(G.reviewLater) && P.srs.join() === G.srs.join() && P.start === G.start && P.onboarded && G.onboarded);
 
+      // The practice timer gate (what the app's interval runs): a Simple Guest's time counts before first-run setup, like a Simple profile's.
+      {
+        const { practiceTick } = await import("../js/practice-clock.js");
+        const timed = simple => {
+          enter("guest", simple);
+          let t = 1e6;
+          const clock = practiceClock({ who: storage.activeId, where: () => "#/placement", visible: () => true, add: addPracticeSeconds, now: () => t });
+          clock.touch(); t += 1000;
+          practiceTick(clock, 5);
+          return { onboarded: state.onboarded, simple: config.isSimple(), sec: (state.days[today()] || {}).sec || 0 };
+        };
+        const simpleGuest = timed(true), fullGuest = timed(false);
+        check("G-1: through the practice timer gate, a Simple Guest's practice counts before first-run setup (a Full one's waits, as for a Full profile) " + JSON.stringify({ simpleGuest, fullGuest }),
+          !simpleGuest.onboarded && simpleGuest.simple && simpleGuest.sec === 5 && !fullGuest.onboarded && !fullGuest.simple && fullGuest.sec === 0);
+      }
+
       // Guest's daily goal stays in memory: no device write while Guest is active; a profile's goal is still saved.
       {
         enter("guest", false);
