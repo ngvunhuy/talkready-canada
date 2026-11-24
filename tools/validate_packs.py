@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Validate every content pack listed in packs/index.json (mirrors js/content-loader.js rules).
 Usage: python3 tools/validate_packs.py"""
-import json, sys, pathlib
+import json, os, subprocess, sys, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent / "packs"
 errors = []
@@ -328,7 +328,9 @@ for s in sc.get("sections", []):
 print(f"sos-card: {len(sc.get('sections', []))} sections")
 
 # Pre-recorded audio (tools/generate_audio.py): every line of a voiced pack has a current file (no stale audio after an EN edit).
-mf = ROOT.parent / "audio" / "manifest.json"
+mf = pathlib.Path(os.environ.get("TALKREADY_MANIFEST") or ROOT.parent / "audio" / "manifest.json")
+man = {}  # without a manifest no word has recorded audio: the heteronym gate below treats every listed word as unproven
+need(mf.exists(), "audio", f"{mf} missing: recorded word audio cannot be checked, so the heteronym gate would be blind")
 if mf.exists():
     sys.path.insert(0, str(ROOT.parent / "tools"))
     import generate_audio as ga
@@ -410,7 +412,14 @@ _het = {"id": "fx", "phrases": [{"id": "1", "en": "Please read the sign. We clos
         "words": [{"word": "read", "vi": "đọc", "stress": "READ", "lineRef": "1"}], "soundFocus": {"target": "final-consonants", "titleVi": "x", "titleEn": "x", "tipVi": "x", "items": ["close"]}}
 _het_errs = [e for e in words_errors(_het, {"1": _het["phrases"][0]}) if "two pronunciations" in e]
 need(len(_het_errs) == 2, "words", f"heteronym self-test: expected 'read' (word) and 'close' (drill) rejected, got {_het_errs}")
-print(f"words: {n_words} target words, {n_sf} sound-focus packs; heteronyms: {len(HETERONYMS)} listed, fixture: {len(_het_errs)} rejected")
+# Self-test: with the audio manifest absent, validation must fail, never pass with the word checks skipped.
+_no_manifest = "skipped (child run)"
+if not os.environ.get("TALKREADY_MANIFEST"):
+    _r = subprocess.run([sys.executable, __file__], capture_output=True, text=True,
+                        env={**os.environ, "TALKREADY_MANIFEST": str(ROOT.parent / "audio" / "no-such-manifest.json")})
+    need(_r.returncode != 0 and "manifest.json missing" in _r.stdout, "words", f"no-manifest self-test: validation must fail without audio/manifest.json (exit {_r.returncode})")
+    _no_manifest = f"fails (exit {_r.returncode})"
+print(f"words: {n_words} target words, {n_sf} sound-focus packs; heteronyms: {len(HETERONYMS)} listed, fixture: {len(_het_errs)} rejected; without audio manifest: {_no_manifest}")
 
 # Recycling (B-2a): every Lesson 1 target word comes back at least RECYCLE_MIN times across the first RECYCLE_LESSONS
 # café lessons in Home order (Lesson 1 included), counted as whole words in practised lines only: dialogue, role-plays
