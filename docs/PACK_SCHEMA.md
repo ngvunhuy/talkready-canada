@@ -207,7 +207,9 @@ A pack with `words` runs the beginner track; packs without it keep the listen-fi
   `natural`) and `reply`; off-script turns from their `fromLevel`. Later visits may play other role-plays; that only adds.
   Model answers (`turns[].you`) never count: on a successful speaking path without Hint they stay behind a closed toggle at
   every level. Phrasebook-only lines never count. A word counts only in the sense its lesson teaches:
-  `tools/recycling-senses.json` lists the other senses removed first (clock "a quarter past eight" is not the coin).
+  `tools/recycling-senses.json` lists the other senses removed first. Example, `quarter` (Lesson 5, the coin): coin uses
+  ("Here is a quarter") and price uses ("two dollars and a quarter" = the coin's 25-cent value) count; clock uses
+  ("a quarter past eight", "a quarter to seven") are the time sense and are removed.
   `tests/fixtures/under-recycled.json` proves the gate fires; `tests.js` plays every café role-play at each level on a
   fresh profile and checks the lines shown equal the counted ones.
 - Lesson: scene card → Words First (one word per screen: picture, audio, stressed spelling, Vietnamese, "Nói theo";
