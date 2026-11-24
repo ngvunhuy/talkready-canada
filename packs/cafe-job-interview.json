@@ -681,7 +681,8 @@
     "slowly",
     "point",
     "menu"
-   ]
+   ],
+   "section": "rush"
   },
   {
    "id": "47",
@@ -691,7 +692,8 @@
    "keywords": [
     "mean",
     "understand"
-   ]
+   ],
+   "section": "rush"
   },
   {
    "id": "48",
@@ -701,7 +703,8 @@
    "keywords": [
     "question",
     "manager"
-   ]
+   ],
+   "section": "rush"
   },
   {
    "id": "49",
@@ -711,7 +714,8 @@
    "keywords": [
     "spell",
     "cup"
-   ]
+   ],
+   "section": "rush"
   }
  ],
  "notes": [
