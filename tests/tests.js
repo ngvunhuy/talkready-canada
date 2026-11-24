@@ -1566,6 +1566,23 @@ async function main() {
       check("B-2b heteronyms: no target word or sound-focus drill item in any Café lesson is a heteronym without recorded audio (" + HET.length + " listed, incl. read/close/minute) " + JSON.stringify(het),
         HET.includes("read") && HET.includes("close") && !het.length && all.filter(p => wordsOf(p).length).length >= 27);
 
+      // A capitalised name keeps its capital in the drill prompt (cafe-28 "Alex"); stress marks keep the word's own case.
+      const { stressHTML } = await import("../js/engine/steps/dialogue.js");
+      const { soundFocus } = await import("../js/engine/steps/speech-check.js");
+      const html = w => { const d = document.createElement("div"); d.innerHTML = stressHTML(w); return [d.textContent, [...d.querySelectorAll("b.stress")].map(b => b.textContent).join()]; };
+      const mp = all.find(p => p.id === "cafe-28-mobile-pickup"), sfBox = document.createElement("div"), shownSf = [];
+      state.settings.recognition = false;
+      soundFocus(sfBox, { pack: mp, next() {}, sub() {}, setCleanup() {} });
+      for (let i = 0; i < mp.soundFocus.items.length; i++) {
+        const wf = sfBox.querySelector(".sound-focus .wf-word");
+        shownSf.push(wf ? wf.textContent : null);
+        if (sfBox.querySelector("#sc-done")) sfBox.querySelector("#sc-done").click();
+      }
+      const caps = { sf: shownSf, alex: html({ word: "Alex", stress: "ALEX" }), sat: html({ word: "Saturday", stress: "SATurday" }), coffee: html({ word: "coffee", stress: "COFFee" }) };
+      check("B-2b drill prompt keeps a name's capital: cafe-28 shows “Alex”, not “alex”; stress marks keep the word's case " + JSON.stringify(caps),
+        mp.soundFocus.items.includes("Alex") && shownSf.includes("Alex") && !shownSf.includes("alex") && caps.alex.join("|") === "Alex|Alex" &&
+        caps.sat.join("|") === "Saturday|Sat" && caps.coffee.join("|") === "coffee|coff");
+
       // Every lesson 15–27 opens on its own Words First, in Simple mode and as Guest in Full mode.
       const opens = mode => packs.map(p => {
         const r = runLesson(view, p, { steps: LESSON_LOOP, onExit() {} });

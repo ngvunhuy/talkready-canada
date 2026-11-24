@@ -19,11 +19,15 @@ const YOU_ART = '<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" c
 export const wordsOf = pack => (pack && Array.isArray(pack.words) ? pack.words : []).filter(w => w && w.word);
 export const wordId = w => String(typeof w === "string" ? w : w.word).trim().toLowerCase();
 export const wordLine = (pack, w) => ({ pack: pack.id, ref: "w-" + wordId(w) });
-// "COFFee": the UPPERCASE run is the stressed syllable, shown in lower case and marked.
+// "COFFee": the UPPERCASE run is the stressed syllable, marked; letters keep the word's own case ("SATurday" → Saturday).
 export function stressHTML(w) {
-  const s = String(w.stress || w.word);
-  return '<span class="stress-word" lang="en">' + s.replace(/[A-Z]+|[^A-Z]+/g, part =>
-    /[A-Z]/.test(part) ? '<b class="stress">' + esc(part.toLowerCase()) + "</b>" : esc(part.toLowerCase())) + "</span>";
+  const s = String(w.stress || w.word), word = String(w.word || "");
+  const shown = word.toLowerCase() === s.toLowerCase() ? word : s.toLowerCase();
+  let at = 0;
+  return '<span class="stress-word" lang="en">' + s.replace(/[A-Z]+|[^A-Z]+/g, part => {
+    const txt = esc(shown.slice(at, at += part.length));
+    return /[A-Z]/.test(part) ? '<b class="stress">' + txt + "</b>" : txt;
+  }) + "</span>";
 }
 const reEsc = t => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 // A line's English with every target word as a tappable button (whole words, any case).
