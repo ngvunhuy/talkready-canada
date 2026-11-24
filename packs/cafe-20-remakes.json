@@ -635,16 +635,14 @@
   "target": "final-clusters",
   "titleVi": "Cụm phụ âm cuối",
   "titleEn": "Final clusters",
-  "tipVi": "Hai, ba phụ âm ở cuối từ: nói đủ hết. drink: n + k. milk: l + k. thanks: n + k + s.",
+  "tipVi": "Hai phụ âm ở cuối từ: nói đủ cả hai. milk: l + k. minutes: t + s.",
   "items": [
-   "drink",
    "milk",
-   "thanks"
+   "minutes"
   ],
   "endings": {
-   "drink": "nk",
    "milk": "lk",
-   "thanks": "nks"
+   "minutes": "ts"
   }
  }
 }
