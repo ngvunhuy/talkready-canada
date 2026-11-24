@@ -14,6 +14,14 @@ export async function loadPlacementConfig() {
   return conf;
 }
 
+// First-run routing, identical for Guest and profiles (only saving differs): until onboarded, offer the optional
+// placement check once, then the start page. Simple mode goes straight to Home, never the landing page.
+export function entryHash(hash, simple) {
+  if (state.onboarded || simple) return hash === "#/" || hash === "#/welcome" || hash === "#/start" ? "#/home" : hash;
+  if (/^#\/(lesson\/|profile\/|welcome$|about$|placement$)/.test(hash)) return hash;
+  return state.learn && state.learn.placementOffered ? "#/start" : "#/placement";
+}
+
 export const placement = () => (state.learn && state.learn.placement) || null;
 export const bandPacks = c => c.tiers.flatMap(t => t.packs);
 
