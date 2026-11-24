@@ -118,6 +118,9 @@ for pid in idx["packs"]:
     pmap = {str(x["id"]): x for x in p.get("phrases", [])}
     need(pmap, pid, "no phrases")
     for x in p.get("phrases", []): need(x.get("en") and x.get("vi"), pid, f"phrase {x.get('id')} needs en + vi")
+    if p.get("sections"):
+        sids = {s_.get("id") for s_ in p["sections"]}
+        for x in p.get("phrases", []): need(x.get("section") in sids, pid, f"phrase {x.get('id')} needs a section (the phrasebook only lists phrases in a section)")
     for l in p.get("dialogue", {}).get("lines", []):
         need(ref_ok(pmap, l), pid, f"bad dialogue line {l}")
         if l.get("en"): need(l.get("vi"), pid, f"dialogue line needs vi: {l['en']}")
@@ -398,6 +401,9 @@ def words_errors(p, pmap, recorded=()):
                 out.append(f"soundFocus item {it!r} must be a pack word or a word of the dialogue")
             elif it.lower() in HETERONYMS and "w-" + it.lower() not in recorded:
                 out.append(f"soundFocus item {it!r} has two pronunciations; not a drill item without recorded audio (w-{it.lower()})")
+        if sf.get("target") == "word-stress":
+            for it in items:
+                if isinstance(it, str) and it.lower() not in ids: out.append(f"soundFocus item {it!r}: word-stress items must be pack words (their stress marks the bold syllable)")
         for k in (sf.get("endings") or {}): 
             if k not in items: out.append(f"soundFocus.endings.{k} is not an item")
     return out

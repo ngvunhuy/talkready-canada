@@ -943,15 +943,21 @@
    "picture": "➖",
    "stress": "SHORT",
    "lineRef": "15"
+  },
+  {
+   "word": "anything",
+   "vi": "gì nữa không, bất cứ gì",
+   "picture": "❔",
+   "stress": "ANything",
+   "lineRef": "2"
   }
  ],
  "soundFocus": {
   "target": "word-stress",
   "titleVi": "Trọng âm",
   "titleEn": "Word stress",
-  "tipVi": "Từ dài có một phần nói mạnh hơn: maCHINE, ANything, HUNdred. Nói to và dài phần chữ in đậm.",
+  "tipVi": "Từ dài có một phần nói mạnh hơn: ANything, HUNdred. Nói to và dài phần chữ in đậm.",
   "items": [
-   "machine",
    "anything",
    "hundred"
   ],

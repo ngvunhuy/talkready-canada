@@ -767,13 +767,6 @@
    "lineRef": "2"
   },
   {
-   "word": "screen",
-   "vi": "màn hình",
-   "picture": "📺",
-   "stress": "SCREEN",
-   "lineRef": "2"
-  },
-  {
    "word": "touch",
    "vi": "chạm vào",
    "picture": "✋",
@@ -800,17 +793,30 @@
    "picture": "☕",
    "stress": "DRIP",
    "lineRef": "9"
+  },
+  {
+   "word": "early",
+   "vi": "sớm",
+   "picture": "🌅",
+   "stress": "EARly",
+   "lineRef": "d-11"
+  },
+  {
+   "word": "offer",
+   "vi": "mời, đưa ra (món thay thế)",
+   "picture": "🤲",
+   "stress": "OFfer",
+   "lineRef": "d-12"
   }
  ],
  "soundFocus": {
   "target": "word-stress",
   "titleVi": "Trọng âm",
   "titleEn": "Word stress",
-  "tipVi": "Từ dài có một phần nói mạnh hơn: esPRESso, maCHINE, CUStomer. Nói to và dài phần chữ in đậm.",
+  "tipVi": "Từ hai âm tiết có một phần nói mạnh hơn: EARly, OFfer. Nói to và dài phần chữ in đậm.",
   "items": [
-   "espresso",
-   "machine",
-   "customer"
+   "early",
+   "offer"
   ],
   "tryEn": "Make the strong part strong: {tail}",
   "tryVi": "Nói mạnh phần in đậm nhé: {tail}",
