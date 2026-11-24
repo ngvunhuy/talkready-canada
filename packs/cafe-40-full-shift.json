@@ -956,11 +956,11 @@
    "lineRef": "d-7"
   },
   {
-   "word": "restock",
-   "vi": "bổ sung hàng",
-   "picture": "📦",
-   "stress": "reSTOCK",
-   "lineRef": "24"
+   "word": "learning",
+   "vi": "đang học",
+   "picture": "📚",
+   "stress": "LEARNing",
+   "lineRef": "26"
   },
   {
    "word": "help",
@@ -974,16 +974,16 @@
   "target": "final-clusters",
   "titleVi": "Cụm phụ âm cuối",
   "titleEn": "Final clusters",
-  "tipVi": "Nhiều phụ âm ở cuối từ: nói đủ hết. help: l + p. thanks: n + k + s. iced: s + t.",
+  "tipVi": "Hai phụ âm ở cuối từ: nói đủ cả hai. help: l + p. iced: s + t. minutes: t + s.",
   "items": [
    "help",
-   "thanks",
-   "iced"
+   "iced",
+   "minutes"
   ],
   "endings": {
    "help": "lp",
-   "thanks": "nks",
-   "iced": "st"
+   "iced": "st",
+   "minutes": "ts"
   }
  }
 }
