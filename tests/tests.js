@@ -1583,9 +1583,6 @@ async function main() {
         mp.soundFocus.items.includes("Alex") && shownSf.includes("Alex") && !shownSf.includes("alex") && caps.alex.join("|") === "Alex|Alex" &&
         caps.sat.join("|") === "Saturday|Sat" && caps.coffee.join("|") === "coffee|coff");
 
-      // Every lesson 15–27 opens on its own Words First, in Simple mode and as Guest in Full mode.
-||||||| parent of c6a9b45 (B-2b (2/2): words + soundFocus for lessons 28–38; full-path recycling audit (lessons 1–14 words ≥10 practised encounters across 38 café lessons); strict validator + tests; SW v62)
-      // Every lesson 15–27 opens on its own Words First, in Simple mode and as Guest in Full mode.
       // Full-path recycling: every target word of lessons 1–14 meets the learner ≥10 times across all café lessons, counting only
       // lines every learner meets (dialogue, chunks, the 4 listen-pick items any learner surely gets, the role-play the engine
       // picks at the level that meets the word least, Challenge included); phrasebook-only lines never count.
