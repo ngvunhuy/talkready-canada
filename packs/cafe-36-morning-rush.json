@@ -412,6 +412,16 @@
     "password",
     "unlock"
    ]
+  },
+  {
+   "id": "36",
+   "n": 36,
+   "en": "Sure. Here is a quarter back, and a toonie.",
+   "vi": "Được ạ. Đây là đồng 25 xu trả lại, và một đồng 2 đô.",
+   "keywords": [
+    "quarter",
+    "toonie"
+   ]
   }
  ],
  "notes": [
@@ -536,6 +546,15 @@
    {
     "speaker": "you",
     "phrase": "34"
+   },
+   {
+    "speaker": "other",
+    "en": "Can I get a quarter in my change? It's for parking.",
+    "vi": "Cho tôi một đồng 25 xu trong tiền thối được không? Để đỗ xe."
+   },
+   {
+    "speaker": "you",
+    "phrase": "36"
    },
    {
     "speaker": "other",

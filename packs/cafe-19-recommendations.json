@@ -291,6 +291,38 @@
     "checked",
     "nuts"
    ]
+  },
+  {
+   "id": "24",
+   "n": 24,
+   "en": "No, it has no sugar. I can add honey or sugar.",
+   "vi": "Không, trà không có đường. Tôi có thể thêm mật ong hoặc đường.",
+   "keywords": [
+    "sugar",
+    "honey"
+   ]
+  },
+  {
+   "id": "25",
+   "n": 25,
+   "en": "Sure. An iced green tea latte with soy milk.",
+   "vi": "Được ạ. Một ly latte trà xanh đá với sữa đậu nành.",
+   "keywords": [
+    "iced",
+    "green",
+    "soy"
+   ]
+  },
+  {
+   "id": "26",
+   "n": 26,
+   "en": "Yes, we have decaf. A half-sweet decaf latte is popular.",
+   "vi": "Có ạ, chúng tôi có decaf. Latte decaf nửa ngọt được nhiều người thích.",
+   "keywords": [
+    "decaf",
+    "half",
+    "popular"
+   ]
   }
  ],
  "notes": [
@@ -411,6 +443,33 @@
    {
     "speaker": "you",
     "phrase": "23"
+   },
+   {
+    "speaker": "other",
+    "en": "Is the green tea sweet?",
+    "vi": "Trà xanh có ngọt không?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "24"
+   },
+   {
+    "speaker": "other",
+    "en": "Can I get it iced, with soy milk?",
+    "vi": "Cho tôi uống lạnh, với sữa đậu nành được không?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "25"
+   },
+   {
+    "speaker": "other",
+    "en": "I can't have caffeine at night. Do you have decaf?",
+    "vi": "Buổi tối tôi không uống caffeine được. Bạn có cà phê decaf không?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "26"
    },
    {
     "speaker": "other",

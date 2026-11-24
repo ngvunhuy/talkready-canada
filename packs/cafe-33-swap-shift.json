@@ -337,6 +337,17 @@
     "same",
     "soon"
    ]
+  },
+  {
+   "id": "25",
+   "n": 25,
+   "en": "Yes, I can work Friday night next week.",
+   "vi": "Được, tôi làm được tối thứ Sáu tuần sau.",
+   "keywords": [
+    "Friday",
+    "night",
+    "week"
+   ]
   }
  ],
  "notes": [
@@ -457,6 +468,15 @@
    {
     "speaker": "you",
     "phrase": "23"
+   },
+   {
+    "speaker": "other",
+    "en": "Can you work Friday night?",
+    "vi": "Bạn làm tối thứ Sáu được không?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "25"
    },
    {
     "speaker": "other",

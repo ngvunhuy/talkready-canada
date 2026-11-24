@@ -408,6 +408,28 @@
     "quarter",
     "clean"
    ]
+  },
+  {
+   "id": "33",
+   "n": 33,
+   "en": "Yes, last call. We are closed in ten minutes.",
+   "vi": "Vâng, lượt gọi món cuối. Mười phút nữa chúng tôi đóng cửa.",
+   "keywords": [
+    "last",
+    "call",
+    "closed"
+   ]
+  },
+  {
+   "id": "34",
+   "n": 34,
+   "en": "There is one quarter missing. Oh, here it is: a quarter under the tray.",
+   "vi": "Thiếu một đồng 25 xu. À, đây rồi: một đồng 25 xu dưới khay.",
+   "keywords": [
+    "quarter",
+    "missing",
+    "tray"
+   ]
   }
  ],
  "notes": [
@@ -545,6 +567,24 @@
    {
     "speaker": "you",
     "phrase": "27"
+   },
+   {
+    "speaker": "other",
+    "en": "Is it last call already?",
+    "vi": "Đã đến lượt gọi món cuối rồi à?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "33"
+   },
+   {
+    "speaker": "other",
+    "en": "How much is in the coin tray?",
+    "vi": "Trong khay tiền xu có bao nhiêu?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "34"
    },
    {
     "speaker": "other",

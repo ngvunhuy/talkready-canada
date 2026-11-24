@@ -421,6 +421,17 @@
     "plate",
     "enjoy"
    ]
+  },
+  {
+   "id": "34",
+   "n": 34,
+   "en": "Okay. I'll clock out after last call.",
+   "vi": "Vâng. Tôi sẽ chấm công ra sau lượt gọi món cuối.",
+   "keywords": [
+    "clock",
+    "last",
+    "call"
+   ]
   }
  ],
  "notes": [
@@ -535,6 +546,15 @@
    {
     "speaker": "you",
     "phrase": "33"
+   },
+   {
+    "speaker": "other",
+    "en": "Remember to clock out before you go.",
+    "vi": "Nhớ chấm công ra trước khi về nhé."
+   },
+   {
+    "speaker": "you",
+    "phrase": "34"
    },
    {
     "speaker": "other",

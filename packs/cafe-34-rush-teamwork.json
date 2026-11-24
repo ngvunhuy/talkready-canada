@@ -296,6 +296,16 @@
     "usual",
     "Gord"
    ]
+  },
+  {
+   "id": "24",
+   "n": 24,
+   "en": "Sure. I'll unlock it now. Here is the key.",
+   "vi": "Được ạ. Tôi mở khóa ngay. Chìa khóa đây.",
+   "keywords": [
+    "unlock",
+    "key"
+   ]
   }
  ],
  "notes": [
@@ -424,6 +434,15 @@
    {
     "speaker": "you",
     "phrase": "23"
+   },
+   {
+    "speaker": "other",
+    "en": "Excuse me, can you unlock the washroom?",
+    "vi": "Xin lỗi, bạn mở khóa nhà vệ sinh giúp tôi được không?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "24"
    },
    {
     "speaker": "other",
@@ -756,7 +775,7 @@
    "vi": "làm việc nhóm",
    "picture": "🤝",
    "stress": "TEAMwork",
-   "lineRef": "d-23"
+   "lineRef": "d-25"
   }
  ],
  "soundFocus": {

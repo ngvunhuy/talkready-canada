@@ -406,6 +406,17 @@
     "last",
     "music"
    ]
+  },
+  {
+   "id": "33",
+   "n": 33,
+   "en": "Not yet. I'll clock in now, then unlock the front door.",
+   "vi": "Chưa. Tôi chấm công bây giờ, rồi mở khóa cửa trước.",
+   "keywords": [
+    "clock",
+    "unlock",
+    "door"
+   ]
   }
  ],
  "notes": [
@@ -562,6 +573,15 @@
    {
     "speaker": "you",
     "phrase": "29"
+   },
+   {
+    "speaker": "other",
+    "en": "Did you clock in?",
+    "vi": "Bạn chấm công vào chưa?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "33"
    },
    {
     "speaker": "other",

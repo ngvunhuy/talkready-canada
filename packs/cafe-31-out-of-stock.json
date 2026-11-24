@@ -312,6 +312,17 @@
     "almond",
     "skim"
    ]
+  },
+  {
+   "id": "25",
+   "n": 25,
+   "en": "Sorry, no tomato soup today. We have bread and chicken soup.",
+   "vi": "Xin lỗi, hôm nay không có súp cà chua. Chúng tôi có bánh mì và súp gà.",
+   "keywords": [
+    "tomato",
+    "bread",
+    "chicken"
+   ]
   }
  ],
  "notes": [
@@ -441,6 +452,15 @@
    {
     "speaker": "you",
     "phrase": "23"
+   },
+   {
+    "speaker": "other",
+    "en": "Do you have tomato soup today?",
+    "vi": "Hôm nay có súp cà chua không?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "25"
    },
    {
     "speaker": "other",
