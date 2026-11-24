@@ -2297,10 +2297,17 @@ async function main() {
         await until(() => box.querySelector('[data-state="pass"]'), 5000);
         sr.livePass = !!box.querySelector('[data-state="pass"]'); w.destroy();
         // empty result → one silent automatic retry → heard
-        starts = []; script = [r => r.onend(), r => { interim(r, "hi what can I get for you today", true); r.onend(); }];
+        // the retry's "say it once more" waits for the open mic too: never next to "Wait a moment"
+        const cue = () => ({ sayIt: /once more|speak now/.test(box.textContent), wait: /Wait a moment/.test(box.textContent) });
+        let retryPrep = null, retryOpen = null;
+        starts = []; script = [r => r.onend(), r => {
+          retryPrep = cue();
+          setTimeout(() => { r.onstart(); setTimeout(() => { retryOpen = cue(); interim(r, "hi what can I get for you today", true); r.onend(); }, 40); }, 40);
+        }];
         w = mount(); box.querySelector("#sc-mic").click();
         await until(() => box.querySelector('[data-state="pass"], [data-state="fail"]'), 5000);
-        sr.retry = { starts: starts.length, pass: !!box.querySelector('[data-state="pass"]') }; w.destroy();
+        sr.retry = { starts: starts.length, pass: !!box.querySelector('[data-state="pass"]'), prep: retryPrep, open: retryOpen,
+          noPromptBeforeOpen: !!retryPrep && !retryPrep.sayIt && retryPrep.wait, promptAfterOpen: !!retryOpen && retryOpen.sayIt && !retryOpen.wait }; w.destroy();
         // empty twice → the "I didn't hear anything" card with the unchanged 3 paths, after exactly one retry
         starts = []; script = [r => r.onend(), r => r.onend()];
         w = mount(); box.querySelector("#sc-mic").click();
@@ -2323,13 +2330,20 @@ async function main() {
           if (st && seen[seen.length - 1]?.st !== st) seen.push({ st, at: performance.now(), stop: !!box.querySelector("#sc-stop") });
         });
         mo.observe(box, { childList: true, subtree: true, characterData: true });
-        starts = []; script = [r => { startAt = performance.now(); setTimeout(() => { openAt = performance.now(); r.onstart(); interim(r, "hi what can I get for you today", true); r.onend(); }, 250); }];
+        // onstart and the learner's words arrive in separate tasks: the cue must already be up when the words arrive
+        // (a cue that only appears with the transcript fails).
+        let cueAtSpeech = null;
+        starts = []; script = [r => { startAt = performance.now(); setTimeout(() => {
+          openAt = performance.now(); r.onstart();
+          setTimeout(() => { cueAtSpeech = { speak: /speak now/.test(box.textContent), stop: !!box.querySelector("#sc-stop") };
+            interim(r, "hi what can I get for you today", true); r.onend(); }, 40);
+        }, 250); }];
         w = mount(); box.querySelector("#sc-mic").click();
         await until(() => box.querySelector('[data-state="pass"], [data-state="fail"]'), 5000);
         mo.disconnect();
         const prep = seen.find(x => x.st === "prep"), speak = seen.find(x => x.st === "speak");
         sr.prep = { order: seen.map(x => x.st).join(">"), prepFirst: !!prep && (!speak || prep.at <= speak.at), prepNoStop: !!prep && !prep.stop,
-          releasedFirst: startAt - t0 >= tts.release.settleMs, labelAfterOpen: !!speak && speak.at >= openAt, pass: !!box.querySelector('[data-state="pass"]') };
+          releasedFirst: startAt - t0 >= tts.release.settleMs, labelAfterOpen: !!speak && speak.at >= openAt, cueBeforeSpeech: !!cueAtSpeech && cueAtSpeech.speak && cueAtSpeech.stop, pass: !!box.querySelector('[data-state="pass"]') };
         w.destroy();
         // en-CA not available on this device → en-US, and the language used is recorded
         starts = []; script = [r => r.onerror({ error: "language-not-supported" }), r => { interim(r, "hi what can I get for you today", true); r.onend(); }];
@@ -2340,7 +2354,7 @@ async function main() {
       }
       check("owner F1 (mocked recognition): “Getting ready…” until the mic opens, then “speak now” (speech right after is kept); live interim transcript, one auto-retry on an empty result, the stop tap keeps the words, en-CA then en-US recorded " + (sr.supported ? "" : "(skipped: no native recognition) ") + JSON.stringify(sr),
         !sr.supported || (/hi what can I/.test(sr.live || "") && sr.livePass && sr.retry.starts === 2 && sr.retry.pass && sr.empty.starts === 2 && sr.empty.code === "no-speech" && sr.empty.paths === 3 &&
-          sr.stopKeeps && sr.prep.prepFirst && sr.prep.prepNoStop && sr.prep.releasedFirst && sr.prep.labelAfterOpen && sr.prep.pass && sr.lang.tried.join() === "en-CA,en-US" && sr.lang.used === "en-US" && sr.lang.pass));
+          sr.stopKeeps && sr.prep.prepFirst && sr.prep.prepNoStop && sr.prep.releasedFirst && sr.prep.labelAfterOpen && sr.prep.cueBeforeSpeech && sr.prep.pass && sr.retry.noPromptBeforeOpen && sr.retry.promptAfterOpen && sr.lang.tried.join() === "en-CA,en-US" && sr.lang.used === "en-US" && sr.lang.pass));
     } finally {
       proto.play = realPlay; if (synth) synth.speak = realSpeak;
       if (realSR) Object.assign(SR.prototype, realSR);
