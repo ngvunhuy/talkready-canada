@@ -1250,7 +1250,7 @@ async function main() {
       };
       const session = async () => {
         await renderReview(view, () => {});
-        const keys = [];
+        const plan = srs.dueKeys(20), keys = []; // the session's queue (word cards seeded on open included)
         for (let n = 0; n < 60 && view.querySelector("#rv-box, .rv-word"); n++) {
           const wcard = view.querySelector(".rv-word");
           keys.push(wcard ? wcard.dataset.k : "phrase");
@@ -1259,7 +1259,7 @@ async function main() {
           if (!view.querySelector("#rv-next")) break;
           view.querySelector("#rv-next").click();
         }
-        return { cards: keys.length, words: [...new Set(keys.filter(k => /\/w:/.test(k)).map(k => k.split(":")[1]))] };
+        return { plan: plan.length, lead: plan.slice(0, words.length).filter(k => /\/w:/.test(k)).length, shown: keys.length, words: [...new Set(keys.filter(k => /\/w:/.test(k)).map(k => k.split(":")[1]))] };
       };
       const live = {};
       storage.startGuest();
@@ -1277,7 +1277,7 @@ async function main() {
       check("B-1 live scenario: fresh profile → whole Lesson 1 → Review shows the lesson's word cards in the first session (within the 20 cap), also behind " + backlog + " overdue phrase cards " + JSON.stringify(live),
         live.fresh.done && LESSON_LOOP.every(st => live.fresh.steps.includes(st)) && live.fresh.steps.includes("words") && live.backlog.done && backlog >= 20 &&
         live.freshReview.words.length === words.length && live.backlogReview.words.length === words.length &&
-        live.freshReview.cards <= 20 + words.length && live.backlogReview.cards <= 20 + words.length);
+        [live.freshReview, live.backlogReview].every(x => x.plan === 20 && x.lead === words.length));
 
       // Migration: a lesson finished before word data existed gets its word cards (new, due today, not known); nothing else changes.
       storage.startGuest();
