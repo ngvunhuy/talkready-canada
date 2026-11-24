@@ -179,12 +179,13 @@ export function mountSpeakCheck(el, opts) {
     const my = ++run;
     if (!auto) opts.onStart && opts.onStart();
     let stopped = false;
-    const again = auto ? '<p class="tiny muted" id="sc-again">' + bi("I didn't catch that. Say it once more.", "Mình chưa nghe rõ. Nói lại một lần nữa nhé.") + "</p>" : "";
     // Until the mic is really open (audio released AND recognition started) nothing invites speech: words said in
-    // that window would be lost.
+    // that window would be lost. On the automatic retry the "say it once more" prompt also waits for the open mic.
+    const missed = auto ? '<p class="tiny muted" id="sc-missed">' + bi("I didn't catch that.", "Mình chưa nghe rõ.") + "</p>" : "";
+    const again = auto ? '<p class="tiny muted" id="sc-again">' + bi("I didn't catch that. Say it once more.", "Mình chưa nghe rõ. Nói lại một lần nữa nhé.") + "</p>" : "";
     paint("speak", "preparing", "",
       '<button class="btn primary mic preparing" id="sc-prep" disabled><span class="btn-ico" aria-hidden="true">⏳</span>' +
-        '<span class="btn-txt">' + bi("Getting ready…", "Đang chuẩn bị…") + '</span><span class="mic-done tiny">' + bi("Wait a moment", "Chờ một chút") + "</span></button>" + again);
+        '<span class="btn-txt">' + bi("Getting ready…", "Đang chuẩn bị…") + '</span><span class="mic-done tiny">' + bi("Wait a moment", "Chờ một chút") + "</span></button>" + missed);
     // The live words sit next to the pulsing button (in the action bar when there is one): never below the fold.
     const onOpen = () => {
       if (!alive || my !== run) return;
