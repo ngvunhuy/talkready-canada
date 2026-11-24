@@ -255,10 +255,10 @@
   {
    "id": "20",
    "n": 20,
-   "en": "Okay. Here is your money back: four dollars and a quarter.",
-   "vi": "Được ạ. Tiền trả lại bạn đây: bốn đô và 25 xu.",
+   "en": "Okay. The manager said yes, so here is your money back: four dollars and a quarter.",
+   "vi": "Vâng. Quản lý đồng ý rồi, nên đây là tiền trả lại bạn: bốn đô và 25 xu.",
    "keywords": [
-    "money",
+    "manager",
     "back",
     "quarter"
    ]
@@ -266,8 +266,8 @@
   {
    "id": "21",
    "n": 21,
-   "en": "Yes. Here is a dollar and a quarter back in cash.",
-   "vi": "Được ạ. Đây là một đô và 25 xu trả lại bằng tiền mặt.",
+   "en": "Yes, the manager said yes. Here is a dollar and a quarter back in cash.",
+   "vi": "Vâng, quản lý đã đồng ý. Đây là một đô và 25 xu trả lại bằng tiền mặt.",
    "keywords": [
     "quarter",
     "back",
@@ -378,8 +378,8 @@
    },
    {
     "speaker": "other",
-    "en": "The tea was four dollars and a quarter.",
-    "vi": "Ly trà giá bốn đô và 25 xu."
+    "en": "The manager says okay. The tea was four dollars and a quarter.",
+    "vi": "Quản lý nói được rồi. Ly trà giá bốn đô và 25 xu."
    },
    {
     "speaker": "you",
@@ -387,8 +387,8 @@
    },
    {
     "speaker": "other",
-    "en": "My cookie was a dollar and a quarter. Can I have the money back in cash?",
-    "vi": "Bánh quy của tôi giá một đô và 25 xu. Trả lại tôi bằng tiền mặt được không?"
+    "en": "My cookie was a dollar and a quarter. The manager said I can get my money back in cash.",
+    "vi": "Bánh quy của tôi giá một đô và 25 xu. Quản lý nói tôi được nhận lại tiền mặt."
    },
    {
     "speaker": "you",
