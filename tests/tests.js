@@ -933,7 +933,7 @@ async function main() {
       check("listen-first: the \"Did you catch it?\" self-rating gate exists nowhere (" + files.length + " app files scanned)", files.length > 30 && !hits.length, hits.join(", "));
 
       // Simple mode and the admin override get the same listen-first dialogue (fallback pack, system TTS).
-      const food = all.find(p => p.id === "cafe-08-food");
+      const food = all.find(p => p.id === "cafe-18-payment-problems"); // a pack without target words
       const phases = {};
       for (const [label, simple, ovr] of [["full", undefined, undefined], ["simple", true, undefined], ["simple+override", true, true]]) {
         config.setProfile(a, "simple_mode", simple);
@@ -1016,7 +1016,7 @@ async function main() {
     document.body.appendChild(view);
     const sheets = ["css/app.css", "css/learning.css"].map(href => Object.assign(document.createElement("link"), { rel: "stylesheet", href }));
     await Promise.all(sheets.map(l => new Promise(r => { l.onload = l.onerror = r; document.head.appendChild(l); })));
-    const cc = await loadPack("cafe-counter"), food = await loadPack("cafe-08-food");
+    const cc = await loadPack("cafe-counter"), food = await loadPack("cafe-08-food"), plain = await loadPack("cafe-18-payment-problems");
     const words = wordsOf(cc), lines = cc.dialogue.lines, ex = exchangesOf(lines);
     const inText = (t, w) => new RegExp("(^|[^a-z])" + w + "(?![a-z])", "i").test(t);
     const enShown = el => lines.map(l => l.en).filter(en => low(el.textContent).includes(low(en)));
@@ -1030,7 +1030,7 @@ async function main() {
       state.settings.recognition = false; // forced self-check / type: the never-blocking fallback, no microphone
 
       // Pack WITHOUT words: the unchanged v53 flow (scene card → listen-first dialogue, no Words First, no exchanges).
-      let run = runLesson(view, food, { steps: LESSON_LOOP, onExit() {} });
+      let run = runLesson(view, plain, { steps: LESSON_LOOP, onExit() {} });
       view.querySelector("#scene-go").click();
       await wait(200);
       const v53 = { step: view.querySelector(".lesson").dataset.step, phase: (view.querySelector(".listen-first") || {}).dataset?.phase,
@@ -1039,7 +1039,7 @@ async function main() {
       v53.gist = view.querySelector(".listen-first").dataset.phase;
       run.destroy();
       check("B-1: a pack without words keeps the v53 flow (scene card → listen-first hear → gist; no Words First, no exchanges) " + JSON.stringify(v53),
-        v53.step === "dialogue" && v53.phase === "hear" && !v53.chunked && v53.name === "1/8 " && v53.gist === "gist" && !food.words);
+        v53.step === "dialogue" && v53.phase === "hear" && !v53.chunked && v53.name === "1/8 " && v53.gist === "gist" && !plain.words);
 
       // Pack WITH words: scene card → Words First (one word per screen) → exchanges → whole dialogue → gist.
       run = runLesson(view, cc, { steps: LESSON_LOOP, onExit() {} });
@@ -1290,6 +1290,196 @@ async function main() {
         added === words.length && again === 0 && wc.every(c => c && c.due === today() && c.reps === 0) && !state.packs["cafe-counter"].known &&
         JSON.stringify(state.srs[srs.key("cafe-counter", "2")]) === before && state.packs["cafe-counter"].lessons === 2);
     } finally {
+      sheets.forEach(l => l.remove());
+      proto.play = realPlay;
+      if (synth) { synth.speak = realSpeak; if (voices) Object.defineProperty(synth, "getVoices", voices); else delete synth.getVoices; }
+      tts.stop();
+      view.innerHTML = ""; view.remove();
+    }
+  }
+
+  // ---- B-2a: Café lessons 2–14 run the beginner track from their own words/soundFocus data; Lesson 1 words recycle ----
+  {
+    const srs = await import("../js/srs.js");
+    const config = await import("../js/admin-config.js");
+    const { runLesson, LESSON_LOOP } = await import("../js/engine/lesson-engine.js");
+    const { renderStudyScript, exchangesOf, wordsOf } = await import("../js/engine/steps/dialogue.js");
+    const { soundFocus } = await import("../js/engine/steps/speech-check.js");
+    const { renderReview } = await import("../js/ui/review.js");
+    const tts = await import("../js/speech/tts.js");
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+    const until = async (fn, ms = 20000) => { const t0 = performance.now(); while (!fn() && performance.now() - t0 < ms) await wait(40); return fn(); };
+    const inText = (t, w) => new RegExp("(^|[^a-z])" + w + "(?![a-z])", "i").test(t);
+    const proto = HTMLMediaElement.prototype, realPlay = proto.play, played = [];
+    const synth = window.speechSynthesis, realSpeak = synth && synth.speak;
+    const voices = synth && Object.getOwnPropertyDescriptor(synth, "getVoices");
+    proto.play = function () { played.push(this.src); setTimeout(() => this.onended && this.onended(), 5); return Promise.resolve(); };
+    if (synth) { synth.speak = u => { setTimeout(() => u.onend && u.onend(), 5); }; synth.getVoices = () => [{ name: "Test voice", lang: "zz-ZZ", voiceURI: "test-zz", localService: true, default: true }]; }
+    const view = Object.assign(document.createElement("div"), { id: "view" });
+    document.body.appendChild(view);
+    const sheets = ["css/app.css", "css/learning.css"].map(href => Object.assign(document.createElement("link"), { rel: "stylesheet", href }));
+    await Promise.all(sheets.map(l => new Promise(r => { l.onload = l.onerror = r; document.head.appendChild(l); })));
+    const idx = await (await fetch("packs/index.json")).json();
+    const cafe = idx.packs.filter(id => id.startsWith("cafe-")).slice(0, 14);
+    const packs = await Promise.all(cafe.map(id => loadPack(id)));
+    const raw = await Promise.all(cafe.map(async id => (await fetch("packs/" + id + ".json")).json()));
+    const man = await (await fetch("audio/manifest.json")).json();
+    const L1 = wordsOf(packs[0]).map(w => w.word);
+    const state = storage.state;
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition, realStart = SR && SR.prototype.start;
+    try {
+      // Data: 5–8 new words + one sound focus per lesson, in the Vietnamese-L1 priority order; word audio for the pilots.
+      const shape = packs.slice(1).map(p => ({ id: p.id, n: wordsOf(p).length, sf: p.soundFocus && p.soundFocus.target,
+        ok: wordsOf(p).every(w => w.vi && w.picture && /[A-Z]/.test(w.stress) && w.lineRef) && !wordsOf(p).some(w => L1.includes(w.word)) }));
+      const RANK = { "final-consonants": 0, "s-endings": 1, "ed-endings": 1, "s-ed-endings": 1, "final-clusters": 2, "initial-clusters": 3, "sh-ch-j": 4, "final-l": 5, "ee-i": 6, "word-stress": 7 };
+      const ranks = packs.map(p => RANK[p.soundFocus && p.soundFocus.target]);
+      const noAudio = ["cafe-06-sizes-milk", "cafe-07-tea-drinks"].flatMap(id => {
+        const p = packs[cafe.indexOf(id)];
+        return wordsOf(p).map(w => w.word).concat(p.soundFocus.items).filter(w => !man.packs[id].lines["w-" + w.toLowerCase()]).map(w => id + ":" + w);
+      });
+      check("B-2a: Café lessons 2–14 (" + cafe.slice(1).join(", ") + ") each carry 5–8 new target words (vi, picture, stress, lineRef) and one sound focus, in the priority order (final sounds → -s/-ed → final clusters → initial clusters → sh/ch/j → final l → ee/i → stress); 06/07 have a recording per word " + JSON.stringify({ shape: shape.map(x => x.id + ":" + x.n + ":" + x.sf), noAudio }),
+        cafe.length === 14 && cafe[1] === "cafe-06-sizes-milk" && shape.every(x => x.n >= 5 && x.n <= 8 && x.sf && x.ok) && ranks.every((r, i) => r !== undefined && (!i || r >= ranks[i - 1])) && !noAudio.length);
+
+      // Recycling: each Lesson 1 word ≥ 10 encounters across lessons 1–14 (dialogue, phrases, role-plays, drills), as the validator gate counts.
+      const count = (p, w) => {
+        const pm = new Map(p.phrases.map(x => [String(x.id), x]));
+        const en = r => r == null ? "" : typeof r === "object" ? (r.en || (pm.get(String(r.phrase)) || {}).en || "") : ((pm.get(String(r)) || {}).en || "");
+        const n = t => (String(t).match(new RegExp("(?<![A-Za-z])" + w + "(?![A-Za-z])", "gi")) || []).length;
+        const turns = (p.roleplays || []).flatMap(rp => rp.turns || []);
+        return p.dialogue.lines.reduce((a, l) => a + n(en(l)), 0) + p.phrases.reduce((a, x) => a + n(x.en), 0) +
+          turns.reduce((a, t) => a + ["other", "natural", "reply"].reduce((b, k) => b + n(en(t[k])), 0) + [].concat(t.you == null ? [] : t.you).reduce((b, y) => b + n(en(y)), 0), 0) +
+          (p.chunks || []).reduce((a, c) => a + n(en(c)), 0) + (p.listenPick || []).reduce((a, x) => a + n(en(x.phrase)), 0);
+      };
+      const rc = Object.fromEntries(L1.map(w => [w, raw.reduce((a, p) => a + count(p, w), 0)]));
+      check("B-2a recycling: every Lesson 1 word comes back at least 10 times across Café lessons 1–14 " + JSON.stringify(rc),
+        L1.length === 7 && L1.every(w => rc[w] >= 10));
+
+      // Every lesson 2–14 opens on Words First after the scene card, in Full mode and in Simple mode.
+      const opens = mode => packs.slice(1).map(p => {
+        const r = runLesson(view, p, { steps: LESSON_LOOP, onExit() {} });
+        const go = view.querySelector("#scene-go"); if (go) go.click();
+        const wf = view.querySelector(".words-first"), res = view.querySelector(".lesson").dataset.step === "words" && !!wf && wf.dataset.word === wordsOf(p)[0].word;
+        r.destroy();
+        return res ? null : mode + ":" + p.id;
+      }).filter(Boolean);
+      storage.activate(a); config.setProfile(a, "simple_mode", true);
+      const simpleOn = config.isSimple();
+      const badSimple = opens("simple");
+      config.setProfile(a, "simple_mode", undefined);
+      storage.startGuest();
+      state.settings.recognition = false;
+      const badFull = opens("full");
+      check("B-2a: every lesson 2–14 opens on its own Words First (first target word) after the scene card, in Simple mode and as Guest in Full mode " + JSON.stringify({ simpleOn, badSimple, badFull }),
+        simpleOn && !badSimple.length && !badFull.length && !config.isSimple());
+
+      // Lesson 3 (cafe-07, tea): Words First → exchanges heard with the English hidden, auto-revealed → whole dialogue → gist.
+      const P = packs[2], pw = wordsOf(P), pl = P.dialogue.lines, pex = exchangesOf(pl);
+      let run = runLesson(view, P, { steps: LESSON_LOOP, onExit() {} });
+      view.querySelector("#scene-go").click();
+      const flow = { first: view.querySelector(".lesson").dataset.step, screens: [] };
+      for (let i = 0; i < pw.length; i++) {
+        const wf = view.querySelector(".words-first");
+        if (!wf) break;
+        flow.screens.push(wf.dataset.word);
+        (i === 0 ? view.querySelector("#wf-known") : view.querySelector("#sc-done")).click();
+      }
+      await wait(50);
+      flow.wordAudio = played.some(src => /audio\/cafe-07-tea-drinks\/w-tea\.mp3/.test(src));
+      const exs = [];
+      for (let k = 0; k < pex.length; k++) {
+        const lf = view.querySelector(".listen-first");
+        const r = { phase: lf && lf.dataset.phase, hidden: !view.querySelector("#lesson-body .line, #lesson-body .tw"), manual: !!view.querySelector("#dx-reveal") };
+        r.revealed = await until(() => view.querySelector(".listen-first").dataset.phase === "chunk-reveal");
+        r.lines = [...view.querySelectorAll(".wline")].map(b => +b.dataset.i).join() === pex[k].join();
+        r.tw = [...view.querySelectorAll(".wline .tw")].map(b => b.dataset.w);
+        exs.push(r);
+        view.querySelector("#dx-next").click();
+      }
+      const whole = { phase: view.querySelector(".listen-first").dataset.phase, hidden: !view.querySelector("#lesson-body .line") };
+      whole.gist = await until(() => view.querySelector(".listen-first").dataset.phase === "gist");
+      whole.q = (view.querySelector(".gist-q") || {}).textContent === P.dialogue.gist.question.vi;
+      [...view.querySelectorAll(".gist-opt")].find(b => +b.dataset.k === P.dialogue.gist.answer).click();
+      view.querySelector("#dlg-next").click();
+      whole.after = view.querySelector(".lesson").dataset.step;
+      run.destroy();
+      const tw = new Set(exs.flatMap(r => r.tw)), inDlg = pw.filter(w => pl.some(l => inText(l.en, w.word))).map(w => w.word);
+      check("B-2a lesson 3 (" + P.id + "): Words First (" + flow.screens.join(", ") + ") → " + pex.length + " exchanges heard with the English hidden, auto-revealed with the target words tappable → whole dialogue with the English hidden → gist → next step " + JSON.stringify({ flow, exs: exs.map(r => [r.phase, r.hidden, r.manual, r.revealed, r.lines, r.tw.join("+")]), whole, inDlg }),
+        flow.first === "words" && flow.screens.join() === pw.map(w => w.word).join() && flow.wordAudio && pex.length > 1 &&
+        exs.every(r => r.phase === "chunk-hear" && r.hidden && !r.manual && r.revealed && r.lines) && inDlg.length && inDlg.every(w => tw.has(w)) &&
+        whole.phase === "hear" && whole.hidden && whole.gist && whole.q && whole.after === "chunks");
+
+      // Say It: the pack's sound focus (-ed endings); finishing adds a word card per word; finish card → Study Script.
+      let toScript = null;
+      run = runLesson(view, P, { steps: ["speechCheck", "sos"], onExit() {}, onScript: id => { toScript = id; } });
+      for (let i = 0; i < P.chunkPhrases.length; i++) view.querySelector("#sc-done").click();
+      const sf = [];
+      for (let i = 0; i < P.soundFocus.items.length; i++) {
+        const box = view.querySelector(".sound-focus");
+        sf.push(box ? [box.dataset.word, box.dataset.target, (box.querySelector(".sf-end b") || {}).textContent, box.querySelector(".sf-tip").textContent === P.soundFocus.tipVi] : null);
+        view.querySelector("#sc-done").click();
+      }
+      const afterSf = view.querySelector(".lesson").dataset.step;
+      view.querySelector("#sos-next").click();
+      await wait(50);
+      const known = new Set(state.packs[P.id].known || []);
+      const cards = pw.map(w => ({ w: w.word, c: state.srs[srs.key(P.id, srs.wordCardId(w.word))] }));
+      view.querySelector("#lesson-script").click();
+      run.destroy();
+      check("B-2a lesson 3 Say It: sound focus over " + P.soundFocus.items.join(", ") + " (ed-endings, each ending shown) then SOS; finishing adds a word card per target word (“Đã biết” in 3 days); the finish card opens the Study Script " + JSON.stringify({ sf, afterSf, known: [...known], due: cards.map(x => x.w + ":" + (x.c && x.c.due)), toScript }),
+        sf.every((x, i) => x && x[0] === P.soundFocus.items[i] && x[1] === "ed-endings" && x[2] === P.soundFocus.endings[x[0]] && x[3]) && afterSf === "sos" &&
+        known.has(pw[0].word) && cards.every(x => x.c && (known.has(x.w) ? x.c.due > today() : x.c.due === today())) && toScript === P.id);
+
+      const page = renderStudyScript(view, P);
+      const ss = { lines: view.querySelectorAll(".study-script .wline").length, list: [...view.querySelectorAll(".study-script .ss-word")].map(b => b.dataset.w).join(), play: !!view.querySelector("#ss-play"),
+        lineTw: new Set([...view.querySelectorAll(".study-script .wline .tw")].map(b => b.dataset.w)) };
+      page.destroy();
+      check("B-2a lesson 3 Study Script: every dialogue line, all target words in the word list, dialogue words tappable, play-all",
+        ss.lines === pl.length && ss.list === pw.map(w => w.word).join() && ss.play && inDlg.every(w => ss.lineTw.has(w)), JSON.stringify(ss));
+
+      // Review: the lesson's word cards lead the session; pick-the-meaning cards hide the picture until answered.
+      await renderReview(view, () => {});
+      const plan = srs.dueKeys(20), rv = [];
+      for (let n = 0; n < 40 && view.querySelector("#rv-box, .rv-word"); n++) {
+        const wcard = view.querySelector(".rv-word");
+        if (wcard) rv.push({ k: wcard.dataset.k, mode: wcard.dataset.mode, pic: !!wcard.querySelector(".wf-pic") });
+        if (wcard && wcard.dataset.mode === "pick") view.querySelector(".rv-opt").click(); else view.querySelector("#sc-done").click();
+        if (!view.querySelector("#rv-next")) break;
+        view.querySelector("#rv-next").click();
+      }
+      const due = pw.length - known.size;
+      check("B-2a lesson 3 word cards in Review: the " + due + " due word cards lead the session; picture shown on say cards, hidden on pick cards before the answer " + JSON.stringify({ plan: plan.slice(0, due + 1), rv: rv.map(x => [x.k.split("/")[1], x.mode, x.pic]) }),
+        due > 0 && plan.slice(0, due).every(k => k.startsWith(P.id + "/w:")) && new Set(rv.map(x => x.k)).size === due &&
+        rv.some(x => x.mode === "pick") && rv.every(x => x.pic === (x.mode === "say")));
+
+      // A non-final sound focus (cafe-15, long ee / short i) uses its own retry and pass copy, not "Hold the ending".
+      const ee = packs[11], sfc = { supported: !!SR, pack: ee.id };
+      if (SR) {
+        let said = "";
+        SR.prototype.start = function () { setTimeout(() => { const res = [{ transcript: said }]; res.isFinal = true; this.onresult({ results: [res] }); this.onend(); }, 10); };
+        state.settings.recognition = true;
+        const mount = async (word, done) => {
+          said = word;
+          const body = document.createElement("div");
+          soundFocus(body, { pack: ee, next() {}, sub() {}, setCleanup() {} });
+          const box = body.querySelector(".sound-focus");
+          body.querySelector("#sc-mic").click();
+          await until(() => body.querySelector(done), 5000);
+          return { word: box.dataset.word, target: box.dataset.target, noEnd: !box.querySelector(".sf-end"), text: (body.querySelector(done) || {}).textContent || "" };
+        };
+        sfc.miss = await mount("swit", ".feedback.try");
+        const passBox = document.createElement("div");
+        said = "sweet";
+        soundFocus(passBox, { pack: ee, next() {}, sub() {}, setCleanup() {} });
+        passBox.querySelector("#sc-mic").click();
+        await until(() => passBox.querySelector("#sf-next"), 5000);
+        sfc.ok = (passBox.querySelector(".feedback.good") || {}).textContent;
+      }
+      check("B-2a sound focus copy: a long-ee / short-i drill (" + ee.id + ") says “Long or short?” on a miss and “I can hear the vowel.” on a pass, never “Hold the ending” " + (sfc.supported ? "" : "(skipped: no native recognition) ") + JSON.stringify(sfc),
+        !sfc.supported || sfc.miss.word === "sweet" && sfc.miss.target === "ee-i" && sfc.miss.noEnd && /Long or short\? sweet\./.test(sfc.miss.text) && /Dài hay ngắn\? Thử lại nhé: sweet\./.test(sfc.miss.text) &&
+          !/ending|âm cuối/i.test(sfc.miss.text) && /I can hear the vowel\./.test(sfc.ok || "") && /Nghe rõ nguyên âm rồi!/.test(sfc.ok || ""));
+    } finally {
+      if (SR) SR.prototype.start = realStart;
+      state.settings.recognition = false;
       sheets.forEach(l => l.remove());
       proto.play = realPlay;
       if (synth) { synth.speak = realSpeak; if (voices) Object.defineProperty(synth, "getVoices", voices); else delete synth.getVoices; }
