@@ -351,21 +351,22 @@
   {
    "id": "28",
    "n": 28,
-   "en": "Yes, one question. How do I find the order number?",
-   "vi": "Có, một câu hỏi. Em tìm số đơn ở đâu?",
+   "en": "Good question. Tap here. The number is on the left. Let me show you.",
+   "vi": "Câu hỏi hay. Chạm vào đây. Số đơn ở bên trái. Để chị chỉ cho.",
    "keywords": [
     "question",
-    "number"
+    "number",
+    "left"
    ]
   },
   {
    "id": "29",
    "n": 29,
-   "en": "Thanks. I promise I'll learn fast.",
-   "vi": "Cảm ơn chị. Em hứa sẽ học nhanh.",
+   "en": "I know you will. You're doing great!",
+   "vi": "Chị biết mà. Em làm tốt lắm!",
    "keywords": [
-    "promise",
-    "learn"
+    "know",
+    "great"
    ]
   },
   {
@@ -486,11 +487,6 @@
    },
    {
     "speaker": "other",
-    "en": "You're a great trainer!",
-    "vi": "(Chị Bao Hoa) Em hướng dẫn giỏi lắm!"
-   },
-   {
-    "speaker": "other",
     "en": "What do I do if I don't understand an order?",
     "vi": "Nếu em không hiểu món khách gọi thì em làm gì?"
    },
@@ -504,9 +500,13 @@
     "vi": "Còn nếu khách hỏi về các loại hạt?"
    },
    {
+    "speaker": "you",
+    "phrase": "27"
+   },
+   {
     "speaker": "other",
-    "en": "Do you have a question about the register?",
-    "vi": "Em có câu hỏi gì về máy tính tiền không?"
+    "en": "I have a question about the register. How do I find the order number?",
+    "vi": "Em có một câu hỏi về máy tính tiền. Tìm số đơn ở đâu ạ?"
    },
    {
     "speaker": "you",
@@ -514,8 +514,8 @@
    },
    {
     "speaker": "other",
-    "en": "Tap here. The number is on the left. Let me show you.",
-    "vi": "Chạm vào đây. Số đơn ở bên trái. Để chị chỉ cho."
+    "en": "Thanks. I promise I'll learn fast.",
+    "vi": "Cảm ơn chị. Em hứa sẽ học nhanh."
    },
    {
     "speaker": "you",
@@ -531,8 +531,9 @@
     "phrase": "30"
    },
    {
-    "speaker": "you",
-    "phrase": "27"
+    "speaker": "other",
+    "en": "You're a great trainer!",
+    "vi": "(Chị Bao Hoa) Em hướng dẫn giỏi lắm!"
    },
    {
     "speaker": "you",
