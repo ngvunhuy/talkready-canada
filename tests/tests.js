@@ -2106,6 +2106,92 @@ async function main() {
     }
   }
 
+  // ---- FIX-guest-backup-access: Guest never sees or triggers the device-wide backup; a profile keeps it ----
+  {
+    const config = await import("../js/admin-config.js");
+    const { renderMe } = await import("../js/ui/me.js");
+    const backup = await import("../js/ui/backup.js");
+    const raw = () => localStorage.getItem("talkready.v2");
+    const SEL = ["#me-export", "#me-import", "#me-file", "#me-import-box", "input[type=file]"];
+    const found = el => SEL.filter(q => el.querySelector(q));
+    const el = document.createElement("div"), go = () => {};
+    el.hidden = true; document.body.appendChild(el);
+    const until = async (f, ms = 3000) => { for (const t0 = Date.now(); Date.now() - t0 < ms; await new Promise(r => setTimeout(r, 20))) { const v = f(); if (v) return v; } return null; };
+    const realURL = URL.createObjectURL, realA = HTMLAnchorElement.prototype.click, realI = HTMLInputElement.prototype.click, realText = Blob.prototype.text;
+    const calls = { url: 0, download: 0, picker: 0, read: 0 }, blobs = [];
+    const zero = () => Object.keys(calls).forEach(k => calls[k] = 0);
+    URL.createObjectURL = function (b) { calls.url++; blobs.push(b); return realURL.call(URL, b); };
+    HTMLAnchorElement.prototype.click = function () { if (this.download) { calls.download++; return; } return realA.call(this); };
+    HTMLInputElement.prototype.click = function () { if (this.type === "file") { calls.picker++; return; } return realI.call(this); };
+    Blob.prototype.text = function () { calls.read++; return realText.call(this); };
+    const pick = (input, text) => { const dt = new DataTransfer(); dt.items.add(new File([text], "b.json", { type: "application/json" })); input.files = dt.files; input.dispatchEvent(new Event("change")); };
+    let made = null;
+    try {
+      const pid = (storage.profiles()[0] || {}).id || (made = storage.createProfile({ name: "Backup QA", avatar: null }));
+      // (a) Full Guest Me (and Simple Guest Me): no backup export or import control, no file picker
+      storage.startGuest();
+      await renderMe(el, go);
+      const fullGuest = { simple: config.isSimple(), fullMe: !!el.querySelector(".stats"), found: found(el), controls: backup.backupControls() + backup.backupControls({ exportBtn: false }) };
+      config.setGlobal("guest_simple_mode", true);
+      storage.startGuest();
+      await renderMe(el, go);
+      const simpleGuest = { simple: config.isSimple(), found: found(el) };
+      config.setGlobal("guest_simple_mode", undefined);
+      storage.startGuest();
+      check("guest backup: a Full Guest's Me has no backup export/import control or file picker (Simple Guest Me neither) " + JSON.stringify({ fullGuest, simpleGuest }),
+        !fullGuest.simple && fullGuest.fullMe && !fullGuest.found.length && fullGuest.controls === "" && simpleGuest.simple && !simpleGuest.found.length);
+
+      // (b) A stale profile Me (wired, import preview open) left on screen when Guest starts: every path refuses
+      storage.activate(pid);
+      await renderMe(el, go);
+      const validFile = JSON.stringify(storage.exportBackup());
+      const file = el.querySelector("#me-file"), box = el.querySelector("#me-import-box");
+      pick(file, validFile);
+      const preview = !!(await until(() => box.querySelector("#imp-yes")));
+      const fresh = document.createElement("div");
+      fresh.innerHTML = backup.backupControls(); // rendered for the profile, wired only once Guest is active
+      storage.startGuest();
+      const before = raw(), profilesBefore = JSON.stringify(storage.profiles());
+      zero(); blobs.length = 0;
+      el.querySelector("#me-export").click();
+      el.querySelector("#me-import").click();
+      box.querySelector("#imp-yes").click();
+      pick(file, validFile);
+      await new Promise(r => setTimeout(r, 100));
+      const direct = { download: backup.downloadBackup(), exported: storage.exportBackup() };
+      let importThrew = false;
+      try { storage.importBackup(JSON.parse(validFile)); } catch (e) { importThrew = true; }
+      backup.wireBackup(fresh, go);
+      const unwired = !fresh.querySelector("#me-export").onclick && !fresh.querySelector("#me-import").onclick && !fresh.querySelector("#me-file").onchange;
+      storage.save();
+      const guard = { preview, calls: { ...calls }, direct, importThrew, unwired, guest: storage.isGuest(), noWrite: raw() === before, sameProfiles: JSON.stringify(storage.profiles()) === profilesBefore };
+      check("guest backup: as Guest, export/import handlers refuse (stale screen, direct calls): no download, no file picker, no file read, no write " + JSON.stringify(guard),
+        preview && !calls.url && !calls.download && !calls.picker && !calls.read && direct.download === false && direct.exported === null && importThrew && unwired &&
+        guard.guest && guard.noWrite && guard.sameProfiles);
+
+      // (c) A profile's Me still shows both controls; export downloads a valid backup of every profile; import opens the picker and previews
+      storage.activate(pid);
+      await renderMe(el, go);
+      const both = !!el.querySelector("#me-export") && !!el.querySelector("#me-import") && !!el.querySelector("#me-file");
+      zero(); blobs.length = 0;
+      el.querySelector("#me-export").click();
+      const parsed = blobs.length ? storage.parseBackup(await realText.call(blobs[0])) : { ok: false };
+      const exp = { url: calls.url, download: calls.download, ok: parsed.ok, n: parsed.ok ? parsed.backup.profiles.length : -1, want: storage.profiles().length };
+      el.querySelector("#me-import").click();
+      pick(el.querySelector("#me-file"), validFile);
+      const prof = { picker: calls.picker, preview: !!(await until(() => el.querySelector("#imp-sum"))) };
+      el.querySelector("#imp-no").click();
+      check("guest backup: a profile's Me still shows Export and Import; export downloads a valid backup of every profile; import opens the picker and previews " + JSON.stringify({ both, exp, prof }),
+        both && exp.url === 1 && exp.download === 1 && exp.ok && exp.n === exp.want && prof.picker === 1 && prof.preview);
+    } finally {
+      URL.createObjectURL = realURL; HTMLAnchorElement.prototype.click = realA; HTMLInputElement.prototype.click = realI; Blob.prototype.text = realText;
+      config.setGlobal("guest_simple_mode", undefined);
+      el.remove();
+      storage.startGuest();
+      if (made) storage.deleteProfile(made);
+    }
+  }
+
   const failed = results.filter(r => !r.ok);
   out.innerHTML = results.map(r => '<span class="' + (r.ok ? "pass" : "fail") + '">' + (r.ok ? "PASS " : "FAIL ") + "</span>" + r.name.replace(/</g, "&lt;") + (r.ok ? "" : "\n    " + r.detail.replace(/</g, "&lt;"))).join("\n") +
     "\n\n" + (results.length - failed.length) + "/" + results.length + " passed";
