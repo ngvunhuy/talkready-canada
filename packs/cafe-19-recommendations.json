@@ -263,11 +263,11 @@
   {
    "id": "21",
    "n": 21,
-   "en": "No nuts. But let me check the label. I never guess with an allergy.",
-   "vi": "Không có hạt. Nhưng để tôi kiểm tra nhãn. Với dị ứng tôi không bao giờ đoán.",
+   "en": "Let me check the label first. I never guess with an allergy.",
+   "vi": "Để tôi kiểm tra nhãn trước. Với dị ứng tôi không bao giờ đoán.",
    "keywords": [
-    "nuts",
-    "guess",
+    "check",
+    "label",
     "allergy"
    ]
   },
@@ -280,6 +280,16 @@
     "kind",
     "bread",
     "toasted"
+   ]
+  },
+  {
+   "id": "23",
+   "n": 23,
+   "en": "I checked: this bagel has no nuts.",
+   "vi": "Tôi kiểm tra rồi: bánh bagel này không có hạt.",
+   "keywords": [
+    "checked",
+    "nuts"
    ]
   }
  ],
@@ -392,6 +402,15 @@
    {
     "speaker": "you",
     "phrase": "21"
+   },
+   {
+    "speaker": "other",
+    "en": "Okay, thank you.",
+    "vi": "Vâng, cảm ơn bạn."
+   },
+   {
+    "speaker": "you",
+    "phrase": "23"
    },
    {
     "speaker": "other",
