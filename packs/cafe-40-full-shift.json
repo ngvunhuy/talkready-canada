@@ -932,5 +932,58 @@
    "en": "This week, say one line from each part of the shift out loud: opening, rush, problem, closing. Tap Done when you did it.",
    "vi": "Tuần này, hãy nói to một câu cho mỗi phần của ca làm: mở cửa, giờ cao điểm, vấn đề, đóng cửa. Làm xong thì chạm Xong."
   }
- ]
+ ],
+ "words": [
+  {
+   "word": "morning",
+   "vi": "buổi sáng",
+   "picture": "🌅",
+   "stress": "MORNing",
+   "lineRef": "d-0"
+  },
+  {
+   "word": "seven",
+   "vi": "bảy (giờ)",
+   "picture": "7️⃣",
+   "stress": "SEVen",
+   "lineRef": "3"
+  },
+  {
+   "word": "ten",
+   "vi": "mười",
+   "picture": "🔟",
+   "stress": "TEN",
+   "lineRef": "d-7"
+  },
+  {
+   "word": "restock",
+   "vi": "bổ sung hàng",
+   "picture": "📦",
+   "stress": "reSTOCK",
+   "lineRef": "24"
+  },
+  {
+   "word": "help",
+   "vi": "giúp đỡ",
+   "picture": "🆘",
+   "stress": "HELP",
+   "lineRef": "28"
+  }
+ ],
+ "soundFocus": {
+  "target": "final-clusters",
+  "titleVi": "Cụm phụ âm cuối",
+  "titleEn": "Final clusters",
+  "tipVi": "Nhiều phụ âm ở cuối từ: nói đủ hết. help: l + p. thanks: n + k + s. iced: s + t.",
+  "items": [
+   "help",
+   "thanks",
+   "iced"
+  ],
+  "endings": {
+   "help": "lp",
+   "thanks": "nks",
+   "iced": "st"
+  }
+ }
 }

@@ -638,5 +638,64 @@
    "13",
    "14"
   ]
+ },
+ "words": [
+  {
+   "word": "out",
+   "vi": "hết (hàng)",
+   "picture": "🚫",
+   "stress": "OUT",
+   "lineRef": "1"
+  },
+  {
+   "word": "board",
+   "vi": "bảng",
+   "picture": "📋",
+   "stress": "BOARD",
+   "lineRef": "4"
+  },
+  {
+   "word": "need",
+   "vi": "cần",
+   "picture": "❗",
+   "stress": "NEED",
+   "lineRef": "5"
+  },
+  {
+   "word": "instead",
+   "vi": "thay vào đó",
+   "picture": "🔄",
+   "stress": "inSTEAD",
+   "lineRef": "8"
+  },
+  {
+   "word": "everyone",
+   "vi": "mọi người",
+   "picture": "👥",
+   "stress": "EVeryone",
+   "lineRef": "d-5"
+  },
+  {
+   "word": "fine",
+   "vi": "được, ổn",
+   "picture": "👌",
+   "stress": "FINE",
+   "lineRef": "d-14"
+  }
+ ],
+ "soundFocus": {
+  "target": "ee-i",
+  "titleVi": "Âm “i” dài và ngắn",
+  "titleEn": "Long ee and short i",
+  "tipVi": "“ee” dài và căng: need. “i” ngắn và thả lỏng: milk, give. Kéo dài âm trong need hơn trong milk.",
+  "items": [
+   "need",
+   "milk",
+   "give"
+  ],
+  "tryEn": "Long or short? {tail}",
+  "tryVi": "Dài hay ngắn? Thử lại nhé: {tail}",
+  "passEn": "I can hear the vowel.",
+  "passVi": "Nghe rõ nguyên âm rồi!"
  }
 }

@@ -847,5 +847,63 @@
    "en": "This week, when you order a drink, listen for the read-back, or read your own order back in English. Tap Done when you did it.",
    "vi": "Tuần này, khi gọi đồ uống, hãy nghe nhân viên đọc lại order, hoặc tự đọc lại order của bạn bằng tiếng Anh. Làm xong thì chạm Xong."
   }
- ]
+ ],
+ "words": [
+  {
+   "word": "quick",
+   "vi": "nhanh lên",
+   "picture": "⚡",
+   "stress": "QUICK",
+   "lineRef": "d-0"
+  },
+  {
+   "word": "chocolate",
+   "vi": "sô-cô-la",
+   "picture": "🍫",
+   "stress": "CHOColate",
+   "lineRef": "17"
+  },
+  {
+   "word": "almost",
+   "vi": "gần như, sắp",
+   "picture": "🔜",
+   "stress": "ALmost",
+   "lineRef": "18"
+  },
+  {
+   "word": "syrup",
+   "vi": "si-rô",
+   "picture": "🍯",
+   "stress": "SYRup",
+   "lineRef": "22"
+  },
+  {
+   "word": "vanilla",
+   "vi": "va-ni",
+   "picture": "🌼",
+   "stress": "vaNILla",
+   "lineRef": "22"
+  },
+  {
+   "word": "black",
+   "vi": "đen (không sữa)",
+   "picture": "⚫",
+   "stress": "BLACK",
+   "lineRef": "23"
+  }
+ ],
+ "soundFocus": {
+  "target": "sh-ch-j",
+  "titleVi": "Âm sh, ch, j",
+  "titleEn": "sh, ch and j",
+  "tipVi": "Âm “sh” chu môi và thổi hơi: shot. Âm “ch” bật mạnh ở đầu: chocolate. Không đọc thành “s”.",
+  "items": [
+   "shot",
+   "chocolate"
+  ],
+  "tryEn": "Round your lips and push the air: {tail}",
+  "tryVi": "Chu môi và thổi hơi nhé: {tail}",
+  "passEn": "I can hear the sound.",
+  "passVi": "Nghe rõ âm rồi!"
+ }
 }

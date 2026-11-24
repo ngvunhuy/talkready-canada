@@ -783,5 +783,64 @@
    "en": "This week, say “Have a good night!” to someone when you leave a shop or work. Tap Done when you did it.",
    "vi": "Tuần này, hãy nói “Have a good night!” với ai đó khi bạn rời cửa hàng hoặc chỗ làm. Làm xong thì chạm Xong."
   }
- ]
+ ],
+ "words": [
+  {
+   "word": "off",
+   "vi": "tắt",
+   "picture": "📴",
+   "stress": "OFF",
+   "lineRef": "8"
+  },
+  {
+   "word": "mop",
+   "vi": "lau (sàn)",
+   "picture": "🧹",
+   "stress": "MOP",
+   "lineRef": "11"
+  },
+  {
+   "word": "floor",
+   "vi": "sàn nhà",
+   "picture": "🟫",
+   "stress": "FLOOR",
+   "lineRef": "11"
+  },
+  {
+   "word": "trash",
+   "vi": "rác",
+   "picture": "🗑️",
+   "stress": "TRASH",
+   "lineRef": "11"
+  },
+  {
+   "word": "hundred",
+   "vi": "trăm",
+   "picture": "💯",
+   "stress": "HUNdred",
+   "lineRef": "14"
+  },
+  {
+   "word": "short",
+   "vi": "thiếu",
+   "picture": "➖",
+   "stress": "SHORT",
+   "lineRef": "15"
+  }
+ ],
+ "soundFocus": {
+  "target": "word-stress",
+  "titleVi": "Trọng âm",
+  "titleEn": "Word stress",
+  "tipVi": "Từ dài có một phần nói mạnh hơn: maCHINE, ANything, HUNdred. Nói to và dài phần chữ in đậm.",
+  "items": [
+   "machine",
+   "anything",
+   "hundred"
+  ],
+  "tryEn": "Make the strong part strong: {tail}",
+  "tryVi": "Nói mạnh phần in đậm nhé: {tail}",
+  "passEn": "I can hear the word. Listen again: is your strong part the same?",
+  "passVi": "Nghe rõ từ rồi! Nghe lại mẫu: phần nhấn của bạn có giống không?"
+ }
 }
