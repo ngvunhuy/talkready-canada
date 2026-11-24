@@ -88,10 +88,10 @@
   "target": "ee-i",
   "titleVi": "Âm “i” dài và ngắn",
   "titleEn": "Long ee and short i",
-  "tipVi": "“ee” dài và căng: sweet, read. “i” ngắn và thả lỏng: drink. Kéo dài âm trong sweet hơn trong drink.",
+  "tipVi": "“ee” dài và căng: sweet, please. “i” ngắn và thả lỏng: drink. Kéo dài âm trong sweet hơn trong drink.",
   "items": [
    "sweet",
-   "read",
+   "please",
    "drink"
   ],
   "tryEn": "Long or short? {tail}",
