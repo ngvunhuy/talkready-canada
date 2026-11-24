@@ -267,6 +267,17 @@
     "drink",
     "ready"
    ]
+  },
+  {
+   "id": "21",
+   "n": 21,
+   "en": "I mean your order is next. Thank you for your patience.",
+   "vi": "Ý tôi là đơn của bạn là đơn tiếp theo. Cảm ơn bạn đã kiên nhẫn.",
+   "keywords": [
+    "mean",
+    "next",
+    "patience"
+   ]
   }
  ],
  "notes": [
@@ -373,6 +384,15 @@
    {
     "speaker": "you",
     "phrase": "19"
+   },
+   {
+    "speaker": "other",
+    "en": "What do you mean, five more minutes?",
+    "vi": "Ý bạn là sao, năm phút nữa à?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "21"
    },
    {
     "speaker": "other",

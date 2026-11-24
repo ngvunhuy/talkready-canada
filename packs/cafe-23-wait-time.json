@@ -273,6 +273,16 @@
     "usual",
     "half"
    ]
+  },
+  {
+   "id": "23",
+   "n": 23,
+   "en": "Yes, very soon. Thank you for your patience.",
+   "vi": "Vâng, rất sớm thôi. Cảm ơn bạn đã kiên nhẫn.",
+   "keywords": [
+    "soon",
+    "patience"
+   ]
   }
  ],
  "notes": [
@@ -402,6 +412,15 @@
    {
     "speaker": "you",
     "phrase": "21"
+   },
+   {
+    "speaker": "other",
+    "en": "Is my latte coming soon?",
+    "vi": "Ly latte của tôi sắp có chưa?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "23"
    },
    {
     "speaker": "other",

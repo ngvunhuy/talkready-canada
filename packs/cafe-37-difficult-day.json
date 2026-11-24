@@ -432,6 +432,28 @@
     "promise",
     "minutes"
    ]
+  },
+  {
+   "id": "36",
+   "n": 36,
+   "en": "I mean we have no blueberry muffins today. Sorry!",
+   "vi": "Ý tôi là hôm nay hết bánh muffin việt quất. Xin lỗi!",
+   "keywords": [
+    "mean",
+    "blueberry",
+    "muffins"
+   ]
+  },
+  {
+   "id": "37",
+   "n": 37,
+   "en": "Thank you for your patience. Your muffin is next.",
+   "vi": "Cảm ơn bạn đã kiên nhẫn. Bánh muffin của bạn là phần tiếp theo.",
+   "keywords": [
+    "patience",
+    "muffin",
+    "next"
+   ]
   }
  ],
  "notes": [
@@ -564,6 +586,24 @@
    {
     "speaker": "you",
     "phrase": "34"
+   },
+   {
+    "speaker": "other",
+    "en": "Sorry, I didn't understand. What do you mean?",
+    "vi": "Xin lỗi, tôi không hiểu. Ý bạn là sao?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "36"
+   },
+   {
+    "speaker": "other",
+    "en": "It's okay. I can wait.",
+    "vi": "Không sao. Tôi đợi được."
+   },
+   {
+    "speaker": "you",
+    "phrase": "37"
    },
    {
     "speaker": "other",

@@ -279,6 +279,16 @@
    "keywords": [
     "network"
    ]
+  },
+  {
+   "id": "22",
+   "n": 22,
+   "en": "Yes. The password is on your receipt.",
+   "vi": "Có ạ. Mật khẩu ở trên hóa đơn của bạn.",
+   "keywords": [
+    "password",
+    "receipt"
+   ]
   }
  ],
  "notes": [
@@ -390,6 +400,15 @@
    {
     "speaker": "you",
     "phrase": "20"
+   },
+   {
+    "speaker": "other",
+    "en": "Do you have wifi? What's the password?",
+    "vi": "Ở đây có wifi không? Mật khẩu là gì?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "22"
    },
    {
     "speaker": "other",

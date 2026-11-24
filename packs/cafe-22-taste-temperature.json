@@ -266,6 +266,26 @@
     "mean",
     "point"
    ]
+  },
+  {
+   "id": "22",
+   "n": 22,
+   "en": "Sorry! I'll add more ice. It will be cold in a minute.",
+   "vi": "Xin lỗi! Tôi sẽ thêm đá. Một phút nữa là lạnh.",
+   "keywords": [
+    "ice",
+    "cold"
+   ]
+  },
+  {
+   "id": "23",
+   "n": 23,
+   "en": "Yes, I promise. It will be hot.",
+   "vi": "Vâng, tôi hứa. Nó sẽ nóng.",
+   "keywords": [
+    "promise",
+    "hot"
+   ]
   }
  ],
  "notes": [
@@ -386,6 +406,24 @@
    {
     "speaker": "you",
     "phrase": "20"
+   },
+   {
+    "speaker": "other",
+    "en": "My iced tea is not cold.",
+    "vi": "Trà đá của tôi không lạnh."
+   },
+   {
+    "speaker": "you",
+    "phrase": "22"
+   },
+   {
+    "speaker": "other",
+    "en": "Will the new latte be hot?",
+    "vi": "Ly latte mới có nóng không?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "23"
    },
    {
     "speaker": "other",

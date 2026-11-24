@@ -289,6 +289,17 @@
     "snowing",
     "outside"
    ]
+  },
+  {
+   "id": "21",
+   "n": 21,
+   "en": "Last call is at eight. Then the café is closed.",
+   "vi": "Lượt gọi món cuối là tám giờ. Sau đó quán đóng cửa.",
+   "keywords": [
+    "last",
+    "call",
+    "closed"
+   ]
   }
  ],
  "notes": [
@@ -399,6 +410,15 @@
    {
     "speaker": "you",
     "phrase": "20"
+   },
+   {
+    "speaker": "other",
+    "en": "When is last call tonight?",
+    "vi": "Tối nay mấy giờ là lượt gọi món cuối?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "21"
    },
    {
     "speaker": "other",

@@ -274,6 +274,48 @@
     "snowing",
     "outside"
    ]
+  },
+  {
+   "id": "22",
+   "n": 22,
+   "en": "Sure. What size, and what kind of milk?",
+   "vi": "Được ạ. Cỡ nào, và loại sữa nào ạ?",
+   "keywords": [
+    "size",
+    "kind",
+    "milk"
+   ]
+  },
+  {
+   "id": "23",
+   "n": 23,
+   "en": "Sorry, can you spell that slowly, please?",
+   "vi": "Xin lỗi, bạn đánh vần chậm giúp tôi được không?",
+   "keywords": [
+    "spell",
+    "slowly"
+   ]
+  },
+  {
+   "id": "24",
+   "n": 24,
+   "en": "Thank you for your patience. I will spell it again: S, I, O, B, H, A, N.",
+   "vi": "Cảm ơn bạn đã kiên nhẫn. Tôi đánh vần lại nhé: S, I, O, B, H, A, N.",
+   "keywords": [
+    "patience",
+    "spell"
+   ]
+  },
+  {
+   "id": "25",
+   "n": 25,
+   "en": "Yes, it will be ready at twelve. See you soon!",
+   "vi": "Vâng, mười hai giờ sẽ xong. Hẹn gặp bạn sớm!",
+   "keywords": [
+    "ready",
+    "twelve",
+    "soon"
+   ]
   }
  ],
  "notes": [
@@ -421,6 +463,42 @@
    {
     "speaker": "you",
     "phrase": "20"
+   },
+   {
+    "speaker": "other",
+    "en": "Hi, can I order a latte for pickup?",
+    "vi": "Chào, tôi đặt một ly latte để đến lấy được không?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "22"
+   },
+   {
+    "speaker": "other",
+    "en": "A medium with oat milk. My name is Siobhan.",
+    "vi": "Cỡ vừa với sữa yến mạch. Tên tôi là Siobhan."
+   },
+   {
+    "speaker": "you",
+    "phrase": "23"
+   },
+   {
+    "speaker": "other",
+    "en": "Sure. S, I, O, B, H, A, N.",
+    "vi": "Được. S, I, O, B, H, A, N."
+   },
+   {
+    "speaker": "you",
+    "phrase": "24"
+   },
+   {
+    "speaker": "other",
+    "en": "Is it ready at noon? I mean twelve.",
+    "vi": "Đến trưa có xong không? Ý tôi là mười hai giờ."
+   },
+   {
+    "speaker": "you",
+    "phrase": "25"
    },
    {
     "speaker": "other",

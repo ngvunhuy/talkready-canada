@@ -288,6 +288,16 @@
     "loonie",
     "bill"
    ]
+  },
+  {
+   "id": "23",
+   "n": 23,
+   "en": "Okay. I'll clock in now and clock out at three.",
+   "vi": "Vâng. Tôi sẽ chấm công vào bây giờ và chấm công ra lúc ba giờ.",
+   "keywords": [
+    "clock",
+    "three"
+   ]
   }
  ],
  "notes": [
@@ -427,6 +437,15 @@
    {
     "speaker": "you",
     "phrase": "19"
+   },
+   {
+    "speaker": "other",
+    "en": "Clock in on the tablet by the door.",
+    "vi": "Chấm công vào trên máy tính bảng cạnh cửa nhé."
+   },
+   {
+    "speaker": "you",
+    "phrase": "23"
    },
    {
     "speaker": "other",

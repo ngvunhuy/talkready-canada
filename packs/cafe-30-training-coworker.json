@@ -284,6 +284,16 @@
     "label",
     "guess"
    ]
+  },
+  {
+   "id": "24",
+   "n": 24,
+   "en": "Sure. Let me point to it. It's on the left.",
+   "vi": "Được. Để tôi chỉ cho. Nó ở bên trái.",
+   "keywords": [
+    "point",
+    "left"
+   ]
   }
  ],
  "notes": [
@@ -425,6 +435,15 @@
    {
     "speaker": "you",
     "phrase": "7"
+   },
+   {
+    "speaker": "other",
+    "en": "Can you show me the milk fridge?",
+    "vi": "Bạn chỉ cho tôi tủ lạnh để sữa được không?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "24"
    },
    {
     "speaker": "other",

@@ -251,6 +251,28 @@
     "napkin",
     "enjoy"
    ]
+  },
+  {
+   "id": "20",
+   "n": 20,
+   "en": "Okay. Here is your money back: four dollars and a quarter.",
+   "vi": "Được ạ. Tiền trả lại bạn đây: bốn đô và 25 xu.",
+   "keywords": [
+    "money",
+    "back",
+    "quarter"
+   ]
+  },
+  {
+   "id": "21",
+   "n": 21,
+   "en": "Yes. Here is a dollar and a quarter back in cash.",
+   "vi": "Được ạ. Đây là một đô và 25 xu trả lại bằng tiền mặt.",
+   "keywords": [
+    "quarter",
+    "back",
+    "cash"
+   ]
   }
  ],
  "notes": [
@@ -353,6 +375,24 @@
    {
     "speaker": "you",
     "phrase": "18"
+   },
+   {
+    "speaker": "other",
+    "en": "The tea was four dollars and a quarter.",
+    "vi": "Ly trà giá bốn đô và 25 xu."
+   },
+   {
+    "speaker": "you",
+    "phrase": "20"
+   },
+   {
+    "speaker": "other",
+    "en": "My cookie was a dollar and a quarter. Can I have the money back in cash?",
+    "vi": "Bánh quy của tôi giá một đô và 25 xu. Trả lại tôi bằng tiền mặt được không?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "21"
    },
    {
     "speaker": "other",

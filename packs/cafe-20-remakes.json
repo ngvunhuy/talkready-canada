@@ -256,6 +256,27 @@
     "cup",
     "soon"
    ]
+  },
+  {
+   "id": "21",
+   "n": 21,
+   "en": "Oh no! I'll bring you a new croissant on a plate.",
+   "vi": "Ôi không! Tôi sẽ mang cho bạn một bánh sừng bò mới trên đĩa.",
+   "keywords": [
+    "bring",
+    "croissant",
+    "plate"
+   ]
+  },
+  {
+   "id": "22",
+   "n": 22,
+   "en": "Of course. You can eat at any table.",
+   "vi": "Tất nhiên. Bạn có thể ăn ở bàn nào cũng được.",
+   "keywords": [
+    "eat",
+    "table"
+   ]
   }
  ],
  "notes": [
@@ -358,6 +379,24 @@
    {
     "speaker": "you",
     "phrase": "19"
+   },
+   {
+    "speaker": "other",
+    "en": "Sorry, my croissant fell on the floor.",
+    "vi": "Xin lỗi, bánh sừng bò của tôi rơi xuống sàn rồi."
+   },
+   {
+    "speaker": "you",
+    "phrase": "21"
+   },
+   {
+    "speaker": "other",
+    "en": "Thanks. Can I eat it here?",
+    "vi": "Cảm ơn. Tôi ăn ở đây được không?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "22"
    },
    {
     "speaker": "other",

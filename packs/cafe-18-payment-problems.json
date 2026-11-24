@@ -258,6 +258,27 @@
     "toonie",
     "loonie"
    ]
+  },
+  {
+   "id": "21",
+   "n": 21,
+   "en": "Thanks. Your total was two dollars and a quarter. Here is your receipt.",
+   "vi": "Cảm ơn. Tổng cộng là hai đô và 25 xu. Hóa đơn của bạn đây.",
+   "keywords": [
+    "total",
+    "quarter",
+    "receipt"
+   ]
+  },
+  {
+   "id": "22",
+   "n": 22,
+   "en": "Of course. Here is a quarter back.",
+   "vi": "Tất nhiên. Đây là đồng 25 xu trả lại bạn.",
+   "keywords": [
+    "quarter",
+    "back"
+   ]
   }
  ],
  "notes": [
@@ -360,6 +381,24 @@
    {
     "speaker": "you",
     "phrase": "19"
+   },
+   {
+    "speaker": "other",
+    "en": "Here is a toonie and a quarter.",
+    "vi": "Đây là một đồng 2 đô và một đồng 25 xu."
+   },
+   {
+    "speaker": "you",
+    "phrase": "21"
+   },
+   {
+    "speaker": "other",
+    "en": "Oops, I gave you too much. Can I get a quarter back?",
+    "vi": "Ôi, tôi đưa dư rồi. Bạn trả lại tôi đồng 25 xu được không?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "22"
    },
    {
     "speaker": "other",
