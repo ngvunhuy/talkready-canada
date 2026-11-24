@@ -586,5 +586,56 @@
    "13",
    "14"
   ]
+ },
+ "words": [
+  {
+   "word": "order",
+   "vi": "gọi món",
+   "picture": "📝",
+   "stress": "ORder",
+   "lineRef": "4"
+  },
+  {
+   "word": "wrong",
+   "vi": "sai, nhầm",
+   "picture": "❌",
+   "stress": "WRONG",
+   "lineRef": "5"
+  },
+  {
+   "word": "missing",
+   "vi": "bị thiếu",
+   "picture": "❓",
+   "stress": "MISSing",
+   "lineRef": "d-6"
+  },
+  {
+   "word": "long",
+   "vi": "lâu",
+   "picture": "⏱️",
+   "stress": "LONG",
+   "lineRef": "d-8"
+  },
+  {
+   "word": "moment",
+   "vi": "một lát",
+   "picture": "⏳",
+   "stress": "MOment",
+   "lineRef": "14"
+  }
+ ],
+ "soundFocus": {
+  "target": "final-clusters",
+  "titleVi": "Cụm phụ âm cuối",
+  "titleEn": "Final clusters",
+  "tipVi": "Hai phụ âm ở cuối từ: nói đủ cả hai. milk: l + k. minutes: t + s.",
+  "items": [
+   "milk",
+   "minutes"
+  ],
+  "endings": {
+   "milk": "lk",
+   "minutes": "ts"
+  }
  }
 }

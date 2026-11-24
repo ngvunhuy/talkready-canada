@@ -615,5 +615,72 @@
    "13",
    "14"
   ]
+ },
+ "words": [
+  {
+   "word": "shift",
+   "vi": "ca làm",
+   "picture": "🕐",
+   "stress": "SHIFT",
+   "lineRef": "d-0"
+  },
+  {
+   "word": "register",
+   "vi": "máy tính tiền",
+   "picture": "🧾",
+   "stress": "REGister",
+   "lineRef": "d-2"
+  },
+  {
+   "word": "start",
+   "vi": "bắt đầu",
+   "picture": "▶️",
+   "stress": "START",
+   "lineRef": "3"
+  },
+  {
+   "word": "count",
+   "vi": "đếm",
+   "picture": "🔢",
+   "stress": "COUNT",
+   "lineRef": "d-4"
+  },
+  {
+   "word": "cover",
+   "vi": "làm thay",
+   "picture": "🙋",
+   "stress": "COVer",
+   "lineRef": "4"
+  },
+  {
+   "word": "handover",
+   "vi": "bàn giao",
+   "picture": "🤝",
+   "stress": "HANDover",
+   "lineRef": "7"
+  },
+  {
+   "word": "low",
+   "vi": "sắp hết",
+   "picture": "📉",
+   "stress": "LOW",
+   "lineRef": "8"
+  }
+ ],
+ "soundFocus": {
+  "target": "final-consonants",
+  "titleVi": "Âm cuối",
+  "titleEn": "Final sounds",
+  "tipVi": "Tiếng Anh giữ âm cuối của từ: nói rõ k trong back, d trong good, t trong got.",
+  "items": [
+   "back",
+   "good",
+   "got"
+  ],
+  "endings": {
+   "back": "k",
+   "good": "d",
+   "got": "t"
+  }
  }
 }

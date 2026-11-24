@@ -581,5 +581,79 @@
    "13",
    "14"
   ]
+ },
+ "words": [
+  {
+   "word": "tap",
+   "vi": "chạm (thẻ vào máy)",
+   "picture": "👆",
+   "stress": "TAP",
+   "lineRef": "1"
+  },
+  {
+   "word": "declined",
+   "vi": "bị từ chối",
+   "picture": "❌",
+   "stress": "deCLINED",
+   "lineRef": "2"
+  },
+  {
+   "word": "another",
+   "vi": "một cái khác",
+   "picture": "🔁",
+   "stress": "aNOTHer",
+   "lineRef": "5"
+  },
+  {
+   "word": "split",
+   "vi": "chia ra",
+   "picture": "✂️",
+   "stress": "SPLIT",
+   "lineRef": "6"
+  },
+  {
+   "word": "rest",
+   "vi": "phần còn lại",
+   "picture": "🔢",
+   "stress": "REST",
+   "lineRef": "7"
+  },
+  {
+   "word": "gift",
+   "vi": "quà tặng",
+   "picture": "🎁",
+   "stress": "GIFT",
+   "lineRef": "8"
+  },
+  {
+   "word": "balance",
+   "vi": "số dư",
+   "picture": "⚖️",
+   "stress": "BALance",
+   "lineRef": "8"
+  },
+  {
+   "word": "debit",
+   "vi": "thẻ ghi nợ",
+   "picture": "🏧",
+   "stress": "DEbit",
+   "lineRef": "13"
+  }
+ ],
+ "soundFocus": {
+  "target": "final-consonants",
+  "titleVi": "Âm cuối",
+  "titleEn": "Final sounds",
+  "tipVi": "Tiếng Anh giữ âm cuối của từ: nói rõ p trong tap, d trong card, t trong what.",
+  "items": [
+   "tap",
+   "card",
+   "what"
+  ],
+  "endings": {
+   "tap": "p",
+   "card": "d",
+   "what": "t"
+  }
  }
 }
