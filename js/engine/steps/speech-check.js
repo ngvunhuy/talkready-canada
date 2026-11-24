@@ -50,6 +50,7 @@ export default {
 
 // Sound-focus micro-task (pack `soundFocus`, B-1): after the say-it items, each drill word once. The keyword check on the
 // word itself stands in for its final sound ("mill" is not "milk"). Feedback names only the target; no score; never blocks.
+// Retry/pass copy defaults to final sounds; packs with another target set tryEn/tryVi/passEn/passVi ("{tail}" = word).
 export function soundFocus(body, ctx) {
   const sf = ctx.pack.soundFocus;
   const items = sf && Array.isArray(sf.items) ? sf.items.filter(Boolean).map(String) : [];
@@ -65,6 +66,7 @@ export function soundFocus(body, ctx) {
     const w = words.find(x => wordId(x) === id) || { word, stress: word.toUpperCase() };
     const end = endings[word] || endings[id] || "";
     const tail = word + (end ? " — " + end : "") + ".";
+    const copy = (k, d) => (typeof sf[k] === "string" && sf[k].trim() ? sf[k] : d).replace("{tail}", tail);
     body.innerHTML = '<div class="sound-focus" data-target="' + esc(sf.target) + '" data-word="' + esc(id) + '">' +
       '<p class="counter" lang="vi">' + biVi(sf.titleEn + " · " + (i + 1) + " / " + items.length, sf.titleVi + " · " + (i + 1) + " / " + items.length) + "</p>" +
       '<p class="sf-tip" lang="vi">' + esc(sf.tipVi) + "</p>" +
@@ -73,13 +75,13 @@ export function soundFocus(body, ctx) {
       listenRow(word, "you", { line }) + '<div id="sf-box"></div></div>';
     speak(word, { line });
     widget = mountSpeakCheck(body.querySelector("#sf-box"), {
-      phrases: [{ en: word, keywords: [word] }], line, doneOnPass: true,
-      tryMsg: { en: "Hold the ending: " + tail, vi: "Thử giữ âm cuối nhé: " + tail },
+      phrases: [{ en: word, keywords: [word] }], line, doneOnPass: true, exact: true,
+      tryMsg: { en: copy("tryEn", "Hold the ending: {tail}"), vi: copy("tryVi", "Thử giữ âm cuối nhé: {tail}") },
       onDone: r => {
         if (!(r && r.pass && !r.self && !r.typed)) { i++; return show(); } // self-pass, typed or moved on: done
         widget.destroy(); widget = null;
         const box = body.querySelector("#sf-box");
-        box.innerHTML = heardBox(r) + '<p class="feedback good" lang="vi">' + biVi("I can hear the ending.", "Nghe rõ âm cuối rồi!") + "</p>" +
+        box.innerHTML = heardBox(r) + '<p class="feedback good" lang="vi">' + biVi(copy("passEn", "I can hear the ending."), copy("passVi", "Nghe rõ âm cuối rồi!")) + "</p>" +
           button({ en: "Next", vi: "Tiếp theo", kind: "primary", id: "sf-next", viFirst: true });
         box.querySelector("#sf-next").onclick = () => { i++; show(); };
       },

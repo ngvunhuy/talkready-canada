@@ -39,6 +39,79 @@
    "vi": "Bạn đã hoàn thành một bài đóng vai thật."
   }
  },
+ "words": [
+  {
+   "word": "new",
+   "vi": "mới",
+   "picture": "🆕",
+   "stress": "NEW",
+   "lineRef": "1"
+  },
+  {
+   "word": "week",
+   "vi": "tuần",
+   "picture": "🗓️",
+   "stress": "WEEK",
+   "lineRef": "1"
+  },
+  {
+   "word": "show",
+   "vi": "chỉ cho xem",
+   "picture": "👀",
+   "stress": "SHOW",
+   "lineRef": "2"
+  },
+  {
+   "word": "next",
+   "vi": "tiếp theo",
+   "picture": "➡️",
+   "stress": "NEXT",
+   "lineRef": "5"
+  },
+  {
+   "word": "clock",
+   "vi": "chấm công",
+   "picture": "⏰",
+   "stress": "CLOCK",
+   "lineRef": "7"
+  },
+  {
+   "word": "break",
+   "vi": "giờ nghỉ",
+   "picture": "⏸️",
+   "stress": "BREAK",
+   "lineRef": "8"
+  },
+  {
+   "word": "question",
+   "vi": "câu hỏi",
+   "picture": "❓",
+   "stress": "QUEStion",
+   "lineRef": "11"
+  },
+  {
+   "word": "shelf",
+   "vi": "cái kệ",
+   "picture": "🗄️",
+   "stress": "SHELF",
+   "lineRef": "d-10"
+  }
+ ],
+ "soundFocus": {
+  "target": "sh-ch-j",
+  "titleVi": "Âm sh, ch, j",
+  "titleEn": "sh, ch and j",
+  "tipVi": "Âm “sh” chu môi ra trước và thổi hơi: show, shelf. Không đọc thành “s”. Trong question có âm “ch”.",
+  "items": [
+   "show",
+   "shelf",
+   "question"
+  ],
+  "tryEn": "Round your lips and push the air: {tail}",
+  "tryVi": "Chu môi và thổi hơi nhé: {tail}",
+  "passEn": "I can hear the sound.",
+  "passVi": "Nghe rõ âm rồi!"
+ },
  "roles": {
   "you": {
    "en": "New barista",

@@ -33,6 +33,78 @@
   "hookEn": "Omar pays with a ten-dollar bill. Count his change with care.",
   "hookVi": "Omar trả bằng tờ mười đô. Hãy đếm tiền thối thật cẩn thận."
  },
+ "words": [
+  {
+   "word": "change",
+   "vi": "tiền thối lại",
+   "picture": "💰",
+   "stress": "CHANGE",
+   "lineRef": "3"
+  },
+  {
+   "word": "dollars",
+   "vi": "đô la",
+   "picture": "💲",
+   "stress": "DOLlars",
+   "lineRef": "1"
+  },
+  {
+   "word": "back",
+   "vi": "lại (trả lại)",
+   "picture": "↩️",
+   "stress": "BACK",
+   "lineRef": "4"
+  },
+  {
+   "word": "loonie",
+   "vi": "đồng 1 đô",
+   "picture": "🐦",
+   "stress": "LOOnie",
+   "lineRef": "5"
+  },
+  {
+   "word": "toonie",
+   "vi": "đồng 2 đô",
+   "picture": "🐻‍❄️",
+   "stress": "TOOnie",
+   "lineRef": "6"
+  },
+  {
+   "word": "quarter",
+   "vi": "đồng 25 xu",
+   "picture": "🦌",
+   "stress": "QUARter",
+   "lineRef": "7"
+  },
+  {
+   "word": "bill",
+   "vi": "tờ tiền",
+   "picture": "💵",
+   "stress": "BILL",
+   "lineRef": "8"
+  },
+  {
+   "word": "receipt",
+   "vi": "hóa đơn",
+   "picture": "🧾",
+   "stress": "reCEIPT",
+   "lineRef": "10"
+  }
+ ],
+ "soundFocus": {
+  "target": "s-endings",
+  "titleVi": "Âm -s cuối",
+  "titleEn": "Final -s",
+  "tipVi": "Số nhiều có âm cuối: dollars có z. Giữ cả âm s cuối trong thanks.",
+  "items": [
+   "dollars",
+   "thanks"
+  ],
+  "endings": {
+   "dollars": "z",
+   "thanks": "s"
+  }
+ },
  "roles": {
   "you": {
    "en": "Barista",
@@ -223,6 +295,34 @@
     "moment",
     "manager"
    ]
+  },
+  {
+   "id": "16",
+   "en": "Cash or card?",
+   "vi": "Tiền mặt hay thẻ ạ?",
+   "keywords": [
+    "cash",
+    "card"
+   ]
+  },
+  {
+   "id": "17",
+   "en": "We take cash and card.",
+   "vi": "Chúng tôi nhận tiền mặt và thẻ.",
+   "keywords": [
+    [
+     "we take",
+     "we accept",
+     "yes we"
+    ],
+    [
+     "cash and card",
+     "card and cash",
+     "cash or card",
+     "card or cash",
+     "both"
+    ]
+   ]
   }
  ],
  "notes": [
@@ -337,6 +437,14 @@
   {
    "phrase": "6",
    "kind": "meaning"
+  },
+  {
+   "phrase": "16",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "17",
+   "kind": "meaning"
   }
  ],
  "roleplays": [
@@ -416,8 +524,20 @@
     },
     {
      "other": {
-      "en": "Cool! Can I have my receipt?",
-      "vi": "Hay quá! Cho tôi xin hóa đơn được không?"
+      "en": "Cool! Do you take card too, or just cash?",
+      "vi": "Hay quá! Quán có nhận thẻ không, hay chỉ tiền mặt?"
+     },
+     "you": [
+      "17"
+     ],
+     "hint": {
+      "vi": "Nói quán nhận cả tiền mặt và thẻ"
+     }
+    },
+    {
+     "other": {
+      "en": "Great. Can I have my receipt?",
+      "vi": "Tuyệt. Cho tôi xin hóa đơn được không?"
      },
      "you": [
       "10"

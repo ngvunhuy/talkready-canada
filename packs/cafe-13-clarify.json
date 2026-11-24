@@ -33,6 +33,79 @@
   "hookEn": "Lucie talks fast. It's okay to ask her again.",
   "hookVi": "Lucie nói nhanh. Hỏi lại cô ấy cũng không sao cả."
  },
+ "words": [
+  {
+   "word": "again",
+   "vi": "lại, lần nữa",
+   "picture": "🔁",
+   "stress": "aGAIN",
+   "lineRef": "1"
+  },
+  {
+   "word": "slowly",
+   "vi": "chậm",
+   "picture": "🐢",
+   "stress": "SLOWly",
+   "lineRef": "2"
+  },
+  {
+   "word": "point",
+   "vi": "chỉ vào",
+   "picture": "👉",
+   "stress": "POINT",
+   "lineRef": "3"
+  },
+  {
+   "word": "spell",
+   "vi": "đánh vần",
+   "picture": "🔤",
+   "stress": "SPELL",
+   "lineRef": "4"
+  },
+  {
+   "word": "mean",
+   "vi": "ý là",
+   "picture": "💭",
+   "stress": "MEAN",
+   "lineRef": "6"
+  },
+  {
+   "word": "right",
+   "vi": "đúng",
+   "picture": "✔️",
+   "stress": "RIGHT",
+   "lineRef": "8"
+  },
+  {
+   "word": "patience",
+   "vi": "sự kiên nhẫn",
+   "picture": "🧘",
+   "stress": "PAtience",
+   "lineRef": "10"
+  },
+  {
+   "word": "understand",
+   "vi": "hiểu",
+   "picture": "💡",
+   "stress": "underSTAND",
+   "lineRef": "12"
+  }
+ ],
+ "soundFocus": {
+  "target": "initial-clusters",
+  "titleVi": "Cụm phụ âm đầu",
+  "titleEn": "Starting clusters",
+  "tipVi": "Đọc liền hai phụ âm đầu: spell (s + p), slowly (s + l), cream (c + r). Không chen “ơ”: không phải “sơ-pell”.",
+  "items": [
+   "spell",
+   "slowly",
+   "cream"
+  ],
+  "tryEn": "Say both sounds together: {tail}",
+  "tryVi": "Đọc liền hai phụ âm nhé: {tail}",
+  "passEn": "I can hear both sounds.",
+  "passVi": "Nghe rõ cả hai âm rồi!"
+ },
  "roles": {
   "you": {
    "en": "Barista",

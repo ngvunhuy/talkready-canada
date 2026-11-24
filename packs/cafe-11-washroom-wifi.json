@@ -33,6 +33,78 @@
   "hookEn": "Raj needs the washroom and the Wi-Fi, fast.",
   "hookVi": "Raj cần nhà vệ sinh và Wi-Fi, gấp lắm."
  },
+ "words": [
+  {
+   "word": "washroom",
+   "vi": "nhà vệ sinh",
+   "picture": "🚻",
+   "stress": "WASHroom",
+   "lineRef": "1"
+  },
+  {
+   "word": "left",
+   "vi": "bên trái",
+   "picture": "⬅️",
+   "stress": "LEFT",
+   "lineRef": "1"
+  },
+  {
+   "word": "door",
+   "vi": "cửa",
+   "picture": "🚪",
+   "stress": "DOOR",
+   "lineRef": "3"
+  },
+  {
+   "word": "code",
+   "vi": "mã số",
+   "picture": "#️⃣",
+   "stress": "CODE",
+   "lineRef": "3"
+  },
+  {
+   "word": "password",
+   "vi": "mật khẩu",
+   "picture": "🔐",
+   "stress": "PASSword",
+   "lineRef": "2"
+  },
+  {
+   "word": "network",
+   "vi": "mạng",
+   "picture": "📶",
+   "stress": "NETwork",
+   "lineRef": "8"
+  },
+  {
+   "word": "locked",
+   "vi": "bị khóa",
+   "picture": "🔒",
+   "stress": "LOCKED",
+   "lineRef": "d-2"
+  },
+  {
+   "word": "key",
+   "vi": "chìa khóa",
+   "picture": "🗝️",
+   "stress": "KEY",
+   "lineRef": "7"
+  }
+ ],
+ "soundFocus": {
+  "target": "final-clusters",
+  "titleVi": "Cụm phụ âm cuối",
+  "titleEn": "Final clusters",
+  "tipVi": "Hai phụ âm ở cuối từ: nói đủ cả hai. left: f + t. locked: k + t.",
+  "items": [
+   "left",
+   "locked"
+  ],
+  "endings": {
+   "left": "ft",
+   "locked": "kt"
+  }
+ },
  "roles": {
   "you": {
    "en": "Barista",
