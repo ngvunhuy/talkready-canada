@@ -26,6 +26,79 @@
   "hookEn": "Chloé likes her drink just right: extra shot, less ice.",
   "hookVi": "Chloé thích đồ uống thật đúng ý: thêm một shot, ít đá."
  },
+ "words": [
+  {
+   "word": "extra",
+   "vi": "thêm",
+   "picture": "➕",
+   "stress": "EXtra",
+   "lineRef": "1"
+  },
+  {
+   "word": "shot",
+   "vi": "một shot espresso",
+   "picture": "🥃",
+   "stress": "SHOT",
+   "lineRef": "1"
+  },
+  {
+   "word": "half",
+   "vi": "một nửa",
+   "picture": "🌗",
+   "stress": "HALF",
+   "lineRef": "3"
+  },
+  {
+   "word": "sweet",
+   "vi": "ngọt",
+   "picture": "🍭",
+   "stress": "SWEET",
+   "lineRef": "3"
+  },
+  {
+   "word": "less",
+   "vi": "ít hơn",
+   "picture": "➖",
+   "stress": "LESS",
+   "lineRef": "5"
+  },
+  {
+   "word": "ice",
+   "vi": "đá",
+   "picture": "🧊",
+   "stress": "ICE",
+   "lineRef": "5"
+  },
+  {
+   "word": "decaf",
+   "vi": "không caffeine",
+   "picture": "😴",
+   "stress": "DEcaf",
+   "lineRef": "6"
+  },
+  {
+   "word": "read",
+   "vi": "đọc",
+   "picture": "📖",
+   "stress": "READ",
+   "lineRef": "10"
+  }
+ ],
+ "soundFocus": {
+  "target": "ee-i",
+  "titleVi": "Âm “i” dài và ngắn",
+  "titleEn": "Long ee and short i",
+  "tipVi": "“ee” dài và căng: sweet, read. “i” ngắn và thả lỏng: drink. Kéo dài âm trong sweet hơn trong drink.",
+  "items": [
+   "sweet",
+   "read",
+   "drink"
+  ],
+  "tryEn": "Long or short? {tail}",
+  "tryVi": "Dài hay ngắn? Thử lại nhé: {tail}",
+  "passEn": "I can hear the vowel.",
+  "passVi": "Nghe rõ nguyên âm rồi!"
+ },
  "roles": {
   "you": {
    "en": "Barista",

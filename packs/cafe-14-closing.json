@@ -33,6 +33,78 @@
   "hookEn": "Ten minutes to closing. Nora wants one last coffee.",
   "hookVi": "Còn mười phút nữa là đóng cửa. Nora muốn một ly cà phê cuối."
  },
+ "words": [
+  {
+   "word": "open",
+   "vi": "mở cửa",
+   "picture": "🏪",
+   "stress": "Open",
+   "lineRef": "1"
+  },
+  {
+   "word": "close",
+   "vi": "đóng cửa",
+   "picture": "🚫",
+   "stress": "CLOSE",
+   "lineRef": "3"
+  },
+  {
+   "word": "last",
+   "vi": "cuối cùng",
+   "picture": "🔚",
+   "stress": "LAST",
+   "lineRef": "4"
+  },
+  {
+   "word": "call",
+   "vi": "gọi (món)",
+   "picture": "📣",
+   "stress": "CALL",
+   "lineRef": "4"
+  },
+  {
+   "word": "machine",
+   "vi": "cái máy",
+   "picture": "⚙️",
+   "stress": "maCHINE",
+   "lineRef": "6"
+  },
+  {
+   "word": "unlock",
+   "vi": "mở khóa",
+   "picture": "🔓",
+   "stress": "unLOCK",
+   "lineRef": "9"
+  },
+  {
+   "word": "night",
+   "vi": "buổi tối",
+   "picture": "🌙",
+   "stress": "NIGHT",
+   "lineRef": "11"
+  },
+  {
+   "word": "still",
+   "vi": "vẫn còn",
+   "picture": "⏳",
+   "stress": "STILL",
+   "lineRef": "d-0"
+  }
+ ],
+ "soundFocus": {
+  "target": "final-l",
+  "titleVi": "Âm l cuối",
+  "titleEn": "Final l",
+  "tipVi": "Âm l cuối: đầu lưỡi chạm sau răng trên và giữ lại một chút: call, still. Đừng bỏ âm l.",
+  "items": [
+   "call",
+   "still"
+  ],
+  "endings": {
+   "call": "/l/",
+   "still": "/l/"
+  }
+ },
  "roles": {
   "you": {
    "en": "Barista",

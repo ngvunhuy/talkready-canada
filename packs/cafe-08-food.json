@@ -33,6 +33,73 @@
   "hookEn": "Ben's coffee is ready. Will he want a warm muffin too?",
   "hookVi": "Cà phê của Ben đã xong. Anh ấy có muốn thêm bánh muffin nóng không?"
  },
+ "words": [
+  {
+   "word": "eat",
+   "vi": "ăn",
+   "picture": "🍽️",
+   "stress": "EAT",
+   "lineRef": "1"
+  },
+  {
+   "word": "croissant",
+   "vi": "bánh sừng bò",
+   "picture": "🥐",
+   "stress": "croisSANT",
+   "lineRef": "7"
+  },
+  {
+   "word": "sandwich",
+   "vi": "bánh mì kẹp",
+   "picture": "🥪",
+   "stress": "SANDwich",
+   "lineRef": "9"
+  },
+  {
+   "word": "blueberry",
+   "vi": "việt quất",
+   "picture": "🫐",
+   "stress": "BLUEberry",
+   "lineRef": "4"
+  },
+  {
+   "word": "warmed",
+   "vi": "hâm nóng",
+   "picture": "♨️",
+   "stress": "WARMED",
+   "lineRef": "3"
+  },
+  {
+   "word": "minutes",
+   "vi": "phút",
+   "picture": "⏱️",
+   "stress": "MINutes",
+   "lineRef": "6"
+  },
+  {
+   "word": "napkin",
+   "vi": "khăn giấy",
+   "picture": "🧻",
+   "stress": "NAPkin",
+   "lineRef": "10"
+  }
+ ],
+ "soundFocus": {
+  "target": "s-ed-endings",
+  "titleVi": "Âm -s và -ed cuối",
+  "titleEn": "Final -s and -ed",
+  "tipVi": "Nghe rõ đuôi của từ: muffins có z, croissants có s, warmed có d.",
+  "items": [
+   "muffins",
+   "croissants",
+   "warmed"
+  ],
+  "endings": {
+   "muffins": "/z/",
+   "croissants": "/s/",
+   "warmed": "/d/"
+  }
+ },
  "roles": {
   "you": {
    "en": "Barista",
