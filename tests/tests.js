@@ -2036,23 +2036,26 @@ async function main() {
 
       // Device setting "Guest starts in Simple mode": off by default (a new profile's default); on = every Guest session is Simple from its first screen.
       const off = { guest: (enter("guest", false), config.isSimple()), entry: entryHash("#/", config.isSimple()) };
-      config.setGlobal("guest_simple_mode", true);
+      const disk = () => JSON.parse(localStorage.getItem("talkready.v2") || "{}");
+      config.setGlobal("guest_simple_mode", true); // set while a Guest session is active
       try {
         enter("guest", false);
         const first = { simple: config.isSimple(), entry: entryHash("#/", config.isSimple()) };
+        storage.save(); // a no-op for Guest
+        const whileGuest = disk(); // read while Guest is active, before any profile save could rewrite the store
         config.setProfile(config.GUEST, "simple_mode", false); // admin switches this Guest session back to Full
         const backToFull = !config.isSimple() && entryHash("#/", config.isSimple()) === off.entry;
+        storage.save();
+        const afterOverride = disk();
         enter("guest", false);
         const nextSession = config.isSimple();
+        const guestFree = d => !!d.admin && !d.admin.profiles[config.GUEST] && !(d.data || {})[config.GUEST];
         const pid = enter("profile", false);
         const profileFull = !config.isSimple() && !config.isSimple(pid);
-        storage.save();
-        const raw = localStorage.getItem("talkready.v2") || "";
-        const stored = JSON.parse(raw);
-        check("G-1: \"Guest starts in Simple mode\" is off by default like a new profile; when on, Guest is Simple from the first screen, admin can switch the session back to Full, profiles are unaffected, and only the device setting is stored " +
-          JSON.stringify({ off, first, backToFull, nextSession, profileFull }),
+        check("G-1: \"Guest starts in Simple mode\" is off by default like a new profile; when on, Guest is Simple from the first screen, admin can switch the session back to Full, profiles are unaffected, and (read while Guest is active) only the device setting is stored " +
+          JSON.stringify({ off, first, backToFull, nextSession, profileFull, stored: whileGuest.admin && whileGuest.admin.values }),
           off.guest === false && config.KEYS.guest_simple_mode.def === false && off.entry === "#/placement" && first.simple && first.entry === "#/home" &&
-          backToFull && nextSession && profileFull && stored.admin.values.guest_simple_mode === true && !stored.admin.profiles[config.GUEST] && !stored.data[config.GUEST]);
+          backToFull && nextSession && profileFull && whileGuest.admin.values.guest_simple_mode === true && guestFree(whileGuest) && guestFree(afterOverride));
       } finally { config.setGlobal("guest_simple_mode", undefined); }
     } finally {
       Math.random = realRandom;
