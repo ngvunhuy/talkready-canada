@@ -96,8 +96,8 @@
   ],
   "tryEn": "Make the strong part strong: {tail}",
   "tryVi": "Nói mạnh phần in đậm nhé: {tail}",
-  "passEn": "I can hear the strong part.",
-  "passVi": "Nghe rõ trọng âm rồi!"
+  "passEn": "I can hear the word. Listen again: is your strong part the same?",
+  "passVi": "Nghe rõ từ rồi! Nghe lại mẫu: phần nhấn của bạn có giống không?"
  },
  "roles": {
   "you": {
