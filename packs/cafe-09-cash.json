@@ -475,18 +475,6 @@
     },
     {
      "other": {
-      "en": "Okay. Do you take cash or card?",
-      "vi": "Được. Quán nhận tiền mặt hay thẻ?"
-     },
-     "you": [
-      "17"
-     ],
-     "hint": {
-      "vi": "Nói quán nhận cả tiền mặt và thẻ"
-     }
-    },
-    {
-     "other": {
       "en": "I'll pay cash. Here is a ten.",
       "vi": "Tôi trả tiền mặt. Đây là tờ 10 đô."
      },
@@ -536,8 +524,20 @@
     },
     {
      "other": {
-      "en": "Cool! Can I have my receipt?",
-      "vi": "Hay quá! Cho tôi xin hóa đơn được không?"
+      "en": "Cool! Do you take card too, or just cash?",
+      "vi": "Hay quá! Quán có nhận thẻ không, hay chỉ tiền mặt?"
+     },
+     "you": [
+      "17"
+     ],
+     "hint": {
+      "vi": "Nói quán nhận cả tiền mặt và thẻ"
+     }
+    },
+    {
+     "other": {
+      "en": "Great. Can I have my receipt?",
+      "vi": "Tuyệt. Cho tôi xin hóa đơn được không?"
      },
      "you": [
       "10"
