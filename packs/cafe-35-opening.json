@@ -344,6 +344,68 @@
     "get",
     "today"
    ]
+  },
+  {
+   "id": "27",
+   "n": 27,
+   "en": "Yes. The washroom is open, and the network and password are on the board.",
+   "vi": "Rồi. Nhà vệ sinh đã mở, tên mạng và mật khẩu ở trên bảng.",
+   "keywords": [
+    "washroom",
+    "network",
+    "password"
+   ]
+  },
+  {
+   "id": "28",
+   "n": 28,
+   "en": "Okay. It's very cold outside today.",
+   "vi": "Vâng. Hôm nay bên ngoài lạnh lắm.",
+   "keywords": [
+    "cold",
+    "outside"
+   ]
+  },
+  {
+   "id": "29",
+   "n": 29,
+   "en": "Yes! A toasted bagel with cream cheese or bacon.",
+   "vi": "Có ạ! Bánh bagel nướng với phô mai kem hoặc thịt xông khói.",
+   "keywords": [
+    "bagel",
+    "bacon"
+   ]
+  },
+  {
+   "id": "30",
+   "n": 30,
+   "en": "One bagel with bacon and a decaf with skim milk. Enjoy!",
+   "vi": "Một bánh bagel thịt xông khói và một ly không caffeine với sữa tách béo. Chúc ngon miệng!",
+   "keywords": [
+    "bacon",
+    "decaf",
+    "skim"
+   ]
+  },
+  {
+   "id": "31",
+   "n": 31,
+   "en": "Okay. It's a quarter to seven, and the coffee is on.",
+   "vi": "Vâng. Bảy giờ kém mười lăm, và cà phê đã sẵn sàng.",
+   "keywords": [
+    "quarter",
+    "coffee"
+   ]
+  },
+  {
+   "id": "32",
+   "n": 32,
+   "en": "Okay. One last thing: is the music on?",
+   "vi": "Vâng. Một việc cuối: nhạc bật chưa?",
+   "keywords": [
+    "last",
+    "music"
+   ]
   }
  ],
  "notes": [
@@ -440,6 +502,24 @@
    },
    {
     "speaker": "other",
+    "en": "It's a quarter to seven. Careful, the floor by the door is wet.",
+    "vi": "Bảy giờ kém mười lăm rồi. Cẩn thận, sàn cạnh cửa bị ướt."
+   },
+   {
+    "speaker": "you",
+    "phrase": "31"
+   },
+   {
+    "speaker": "other",
+    "en": "Good. Check the nut labels on the muffins. Don't guess.",
+    "vi": "Tốt. Kiểm tra nhãn hạt trên bánh muffin. Đừng đoán."
+   },
+   {
+    "speaker": "you",
+    "phrase": "32"
+   },
+   {
+    "speaker": "other",
     "en": "Great. It's seven o'clock!",
     "vi": "Tuyệt. Bảy giờ rồi!"
    },
@@ -449,12 +529,48 @@
    },
    {
     "speaker": "other",
+    "en": "Is the washroom open? And is the wifi password on the board?",
+    "vi": "Nhà vệ sinh mở chưa? Và mật khẩu wifi có trên bảng chưa?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "27"
+   },
+   {
+    "speaker": "other",
+    "en": "Good. It's snowing outside. Put a mat by the door.",
+    "vi": "Tốt. Bên ngoài đang có tuyết. Đặt một tấm thảm cạnh cửa nhé."
+   },
+   {
+    "speaker": "you",
+    "phrase": "28"
+   },
+   {
+    "speaker": "other",
     "en": "Morning! Are you open?",
     "vi": "(Khách đầu tiên) Chào buổi sáng! Quán mở cửa chưa?"
    },
    {
     "speaker": "you",
     "phrase": "12"
+   },
+   {
+    "speaker": "other",
+    "en": "Morning! Is the toasted bagel on the menu today?",
+    "vi": "Chào buổi sáng! Hôm nay thực đơn có bánh bagel nướng không?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "29"
+   },
+   {
+    "speaker": "other",
+    "en": "Bacon, please. And a decaf coffee with skim milk.",
+    "vi": "Thịt xông khói nhé. Và một cà phê không caffeine với sữa tách béo."
+   },
+   {
+    "speaker": "you",
+    "phrase": "30"
    }
   ]
  },

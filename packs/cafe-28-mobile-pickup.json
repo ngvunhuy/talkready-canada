@@ -227,6 +227,58 @@
      "bag"
     ]
    ]
+  },
+  {
+   "id": "17",
+   "n": 17,
+   "en": "Sure. Here is a tray and a napkin. Please be careful, the latte is hot.",
+   "vi": "Được ạ. Khay và khăn giấy đây. Cẩn thận nhé, latte nóng đấy.",
+   "keywords": [
+    "tray",
+    "napkin",
+    "careful"
+   ]
+  },
+  {
+   "id": "18",
+   "n": 18,
+   "en": "Yes, your croissant is warmed. Enjoy!",
+   "vi": "Rồi ạ, bánh sừng bò đã được hâm nóng. Chúc ngon miệng!",
+   "keywords": [
+    "croissant",
+    "warmed",
+    "enjoy"
+   ]
+  },
+  {
+   "id": "19",
+   "n": 19,
+   "en": "Sure. I'll spell it on the cup: S-A-M.",
+   "vi": "Dạ. Tôi sẽ viết tên lên cốc: S-A-M.",
+   "keywords": [
+    "spell",
+    "cup"
+   ]
+  },
+  {
+   "id": "20",
+   "n": 20,
+   "en": "Yes, your bagel is toasted. Here is a tray.",
+   "vi": "Rồi ạ, bánh bagel đã nướng. Khay của bạn đây.",
+   "keywords": [
+    "bagel",
+    "toasted",
+    "tray"
+   ]
+  },
+  {
+   "id": "21",
+   "n": 21,
+   "en": "Yes. The network is CafeGuest.",
+   "vi": "Có ạ. Mạng tên là CafeGuest.",
+   "keywords": [
+    "network"
+   ]
   }
  ],
  "notes": [
@@ -296,12 +348,57 @@
    },
    {
     "speaker": "other",
+    "en": "Can I get a napkin? And I think I need a tray.",
+    "vi": "Cho tôi một tờ khăn giấy nhé? Và chắc tôi cần một cái khay."
+   },
+   {
+    "speaker": "you",
+    "phrase": "17"
+   },
+   {
+    "speaker": "other",
+    "en": "Thanks. Is my croissant warmed?",
+    "vi": "Cảm ơn. Bánh sừng bò của tôi đã được hâm nóng chưa?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "18"
+   },
+   {
+    "speaker": "other",
     "en": "Thanks!",
     "vi": "Cảm ơn!"
    },
    {
     "speaker": "you",
     "phrase": "11"
+   },
+   {
+    "speaker": "other",
+    "en": "Hi! Mobile order for Sam. Can you spell it on the cup? S-A-M.",
+    "vi": "Chào! Đơn đặt qua app tên Sam. Bạn viết tên lên cốc được không? S-A-M."
+   },
+   {
+    "speaker": "you",
+    "phrase": "19"
+   },
+   {
+    "speaker": "other",
+    "en": "Is my bagel toasted? And can I get a tray?",
+    "vi": "Bánh bagel của tôi nướng chưa? Và cho tôi một cái khay nhé?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "20"
+   },
+   {
+    "speaker": "other",
+    "en": "Is there wifi here? What's the network?",
+    "vi": "Ở đây có wifi không? Tên mạng là gì?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "21"
    }
   ],
   "character": "alex"

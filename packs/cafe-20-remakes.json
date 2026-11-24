@@ -214,6 +214,48 @@
      "lemonade"
     ]
    ]
+  },
+  {
+   "id": "17",
+   "n": 17,
+   "en": "Sure. One blueberry muffin, warmed. Here is a napkin and a plate.",
+   "vi": "Được ạ. Một bánh muffin việt quất hâm nóng. Khăn giấy và đĩa của bạn đây.",
+   "keywords": [
+    "blueberry",
+    "warmed",
+    "napkin"
+   ]
+  },
+  {
+   "id": "18",
+   "n": 18,
+   "en": "I understand. I will be careful. This latte has no nuts.",
+   "vi": "Tôi hiểu rồi. Tôi sẽ cẩn thận. Ly latte này không có hạt.",
+   "keywords": [
+    "careful",
+    "nuts"
+   ]
+  },
+  {
+   "id": "19",
+   "n": 19,
+   "en": "I'm so sorry. Let me make it again with no ice. Same size?",
+   "vi": "Tôi rất xin lỗi. Để tôi làm lại không đá. Vẫn cỡ đó chứ?",
+   "keywords": [
+    "ice",
+    "same",
+    "size"
+   ]
+  },
+  {
+   "id": "20",
+   "n": 20,
+   "en": "Of course. Here is a cup. Your drink will be ready soon.",
+   "vi": "Dạ được. Cốc của bạn đây. Đồ uống sẽ có ngay.",
+   "keywords": [
+    "cup",
+    "soon"
+   ]
   }
  ],
  "notes": [
@@ -283,12 +325,48 @@
    },
    {
     "speaker": "other",
+    "en": "Can I also get a blueberry muffin, warmed? And a napkin, please.",
+    "vi": "Cho tôi thêm một bánh muffin việt quất hâm nóng nhé? Và một tờ khăn giấy."
+   },
+   {
+    "speaker": "you",
+    "phrase": "17"
+   },
+   {
+    "speaker": "other",
+    "en": "Thanks. Please be careful. The oat latte is for my son, and he has a nut allergy.",
+    "vi": "Cảm ơn. Cẩn thận giúp tôi nhé. Ly latte yến mạch là của con trai tôi, cháu bị dị ứng hạt."
+   },
+   {
+    "speaker": "you",
+    "phrase": "18"
+   },
+   {
+    "speaker": "other",
     "en": "Okay. Thanks.",
     "vi": "Được. Cảm ơn."
    },
    {
     "speaker": "you",
     "phrase": "10"
+   },
+   {
+    "speaker": "other",
+    "en": "Hi. Sorry, I asked for no ice, but there is ice in my drink.",
+    "vi": "Chào. Xin lỗi, tôi đã nói không đá, nhưng đồ uống của tôi có đá."
+   },
+   {
+    "speaker": "you",
+    "phrase": "19"
+   },
+   {
+    "speaker": "other",
+    "en": "Yes, same size. And can I get a cup for my water?",
+    "vi": "Vâng, cỡ đó. Và cho tôi một cái cốc để uống nước nhé?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "20"
    }
   ],
   "character": "dana"

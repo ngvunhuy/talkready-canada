@@ -224,6 +224,56 @@
      "cookie"
     ]
    ]
+  },
+  {
+   "id": "17",
+   "n": 17,
+   "en": "Sure. The lattes will be on a tray, and the muffin will be warmed.",
+   "vi": "Được ạ. Latte sẽ để trên khay, và bánh muffin sẽ được hâm nóng.",
+   "keywords": [
+    "tray",
+    "warmed"
+   ]
+  },
+  {
+   "id": "18",
+   "n": 18,
+   "en": "Sure. Eight fifteen. That's a quarter past eight.",
+   "vi": "Được ạ. Tám giờ mười lăm. Tức là tám giờ mười lăm phút.",
+   "keywords": [
+    "quarter",
+    "eight"
+   ]
+  },
+  {
+   "id": "19",
+   "n": 19,
+   "en": "Sure. One breakfast sandwich, no bacon. Your new total is fourteen fifty.",
+   "vi": "Dạ. Một bánh mì kẹp bữa sáng, không thịt xông khói. Tổng mới là mười bốn đô năm mươi.",
+   "keywords": [
+    "breakfast",
+    "total"
+   ]
+  },
+  {
+   "id": "20",
+   "n": 20,
+   "en": "Yes, no problem. See you at a quarter past eight.",
+   "vi": "Dạ được. Hẹn gặp bạn lúc tám giờ mười lăm.",
+   "keywords": [
+    "quarter",
+    "eight"
+   ]
+  },
+  {
+   "id": "21",
+   "n": 21,
+   "en": "No problem. It's snowing outside, so take your time.",
+   "vi": "Không sao ạ. Bên ngoài có tuyết, bạn cứ thong thả.",
+   "keywords": [
+    "snowing",
+    "outside"
+   ]
   }
  ],
  "notes": [
@@ -329,12 +379,57 @@
    },
    {
     "speaker": "other",
+    "en": "Can you warm the muffin, please? And can I get a tray for the lattes?",
+    "vi": "Bạn hâm nóng bánh muffin giúp tôi nhé? Và cho tôi một khay để đựng latte được không?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "17"
+   },
+   {
+    "speaker": "other",
+    "en": "Great. Sorry, can you say the time again, slowly?",
+    "vi": "Tuyệt. Xin lỗi, bạn nói lại giờ chậm thôi được không?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "18"
+   },
+   {
+    "speaker": "other",
     "en": "Thanks!",
     "vi": "Cảm ơn!"
    },
    {
     "speaker": "you",
     "phrase": "11"
+   },
+   {
+    "speaker": "other",
+    "en": "Hi, it's Raj again. Can I add a breakfast sandwich? No bacon, please.",
+    "vi": "Chào, lại là Raj đây. Tôi gọi thêm một bánh mì kẹp bữa sáng được không? Không thịt xông khói nhé."
+   },
+   {
+    "speaker": "you",
+    "phrase": "19"
+   },
+   {
+    "speaker": "other",
+    "en": "Great. Can I pay with a fifty-dollar bill when I pick it up?",
+    "vi": "Tuyệt. Khi đến lấy tôi trả bằng tờ năm mươi đô được không?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "20"
+   },
+   {
+    "speaker": "other",
+    "en": "Oh, it's snowing outside, so I'll be a little late.",
+    "vi": "À, bên ngoài đang có tuyết nên tôi sẽ đến trễ một chút."
+   },
+   {
+    "speaker": "you",
+    "phrase": "21"
    }
   ],
   "character": "raj"
