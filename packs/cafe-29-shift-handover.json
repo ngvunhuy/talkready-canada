@@ -247,6 +247,59 @@
      "trash"
     ]
    ]
+  },
+  {
+   "id": "17",
+   "n": 17,
+   "en": "Yes. The washroom is clean, and the back door is locked. The key is on the shelf.",
+   "vi": "Rồi. Nhà vệ sinh sạch, và cửa sau đã khóa. Chìa khóa ở trên kệ.",
+   "keywords": [
+    "washroom",
+    "locked",
+    "key"
+   ]
+  },
+  {
+   "id": "18",
+   "n": 18,
+   "en": "Yes, the tomato soup is on, and the bread is on the left shelf.",
+   "vi": "Rồi, súp cà chua đang hâm, và bánh mì ở kệ bên trái.",
+   "keywords": [
+    "soup",
+    "bread",
+    "shelf"
+   ]
+  },
+  {
+   "id": "19",
+   "n": 19,
+   "en": "Yes, the cookies have nuts. Tell people with an allergy. Don't guess.",
+   "vi": "Có, bánh quy có hạt. Hãy báo cho người bị dị ứng. Đừng đoán.",
+   "keywords": [
+    "nuts",
+    "allergy"
+   ]
+  },
+  {
+   "id": "20",
+   "n": 20,
+   "en": "Yes, it's still snowing outside. The door mat is wet.",
+   "vi": "Vâng, bên ngoài vẫn có tuyết. Thảm ở cửa bị ướt.",
+   "keywords": [
+    "snowing",
+    "outside"
+   ]
+  },
+  {
+   "id": "21",
+   "n": 21,
+   "en": "Last call is at eight. Then the café is closed.",
+   "vi": "Lượt gọi món cuối là tám giờ. Sau đó quán đóng cửa.",
+   "keywords": [
+    "last",
+    "call",
+    "closed"
+   ]
   }
  ],
  "notes": [
@@ -321,6 +374,51 @@
    {
     "speaker": "you",
     "phrase": "8"
+   },
+   {
+    "speaker": "other",
+    "en": "Thanks. Is the washroom clean? And is the back door locked?",
+    "vi": "Cảm ơn. Nhà vệ sinh sạch chưa? Và cửa sau khóa chưa?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "17"
+   },
+   {
+    "speaker": "other",
+    "en": "Great. Did you put the soup on? We have tomato soup this week.",
+    "vi": "Tốt. Bạn đã hâm súp chưa? Tuần này mình có súp cà chua."
+   },
+   {
+    "speaker": "you",
+    "phrase": "18"
+   },
+   {
+    "speaker": "other",
+    "en": "Oh, and a customer asked about nuts in the cookies. Do they have nuts?",
+    "vi": "À, có khách hỏi bánh quy có hạt không. Bánh có hạt không?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "19"
+   },
+   {
+    "speaker": "other",
+    "en": "Okay. Is it still snowing outside?",
+    "vi": "Được. Bên ngoài vẫn đang có tuyết à?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "20"
+   },
+   {
+    "speaker": "other",
+    "en": "When is last call tonight?",
+    "vi": "Tối nay mấy giờ là lượt gọi món cuối?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "21"
    },
    {
     "speaker": "other",

@@ -368,6 +368,92 @@
     "need",
     "manager"
    ]
+  },
+  {
+   "id": "30",
+   "n": 30,
+   "en": "Sure. An almond milk latte with an extra shot. Your total is six fifty.",
+   "vi": "Dạ. Một latte sữa hạnh nhân thêm một shot. Tổng cộng là sáu đô năm mươi.",
+   "keywords": [
+    "almond",
+    "shot",
+    "total"
+   ]
+  },
+  {
+   "id": "31",
+   "n": 31,
+   "en": "Thank you. Here is your change and your receipt.",
+   "vi": "Cảm ơn. Tiền thối và hóa đơn của bạn đây.",
+   "keywords": [
+    "change",
+    "receipt"
+   ]
+  },
+  {
+   "id": "32",
+   "n": 32,
+   "en": "Let me check. I don't want to guess. Yes, it has nuts. Sorry!",
+   "vi": "Để tôi kiểm tra. Tôi không muốn đoán. Có, bánh có hạt. Xin lỗi!",
+   "keywords": [
+    "check",
+    "guess",
+    "nuts"
+   ]
+  },
+  {
+   "id": "33",
+   "n": 33,
+   "en": "Sure. A toasted bagel and a cup of water. Thank you for your patience.",
+   "vi": "Dạ. Một bánh bagel nướng và một cốc nước. Cảm ơn bạn đã kiên nhẫn.",
+   "keywords": [
+    "toasted",
+    "bagel",
+    "cup"
+   ]
+  },
+  {
+   "id": "34",
+   "n": 34,
+   "en": "Sure, you can eat here. Here is a plate. Enjoy!",
+   "vi": "Dạ được, bạn ăn ở đây nhé. Đĩa của bạn đây. Chúc ngon miệng!",
+   "keywords": [
+    "eat",
+    "plate",
+    "enjoy"
+   ]
+  },
+  {
+   "id": "35",
+   "n": 35,
+   "en": "Yes, I promise. Two more minutes.",
+   "vi": "Dạ, tôi hứa. Hai phút nữa thôi.",
+   "keywords": [
+    "promise",
+    "minutes"
+   ]
+  },
+  {
+   "id": "36",
+   "n": 36,
+   "en": "I mean we have no blueberry muffins today. Sorry!",
+   "vi": "Ý tôi là hôm nay hết bánh muffin việt quất. Xin lỗi!",
+   "keywords": [
+    "mean",
+    "blueberry",
+    "muffins"
+   ]
+  },
+  {
+   "id": "37",
+   "n": 37,
+   "en": "Thank you for your patience. Your muffin is next.",
+   "vi": "Cảm ơn bạn đã kiên nhẫn. Bánh muffin của bạn là phần tiếp theo.",
+   "keywords": [
+    "patience",
+    "muffin",
+    "next"
+   ]
   }
  ],
  "notes": [
@@ -455,6 +541,78 @@
    {
     "speaker": "you",
     "phrase": "18"
+   },
+   {
+    "speaker": "other",
+    "en": "Okay. Can I have the latte with almond milk and an extra shot?",
+    "vi": "Được rồi. Cho tôi ly latte với sữa hạnh nhân và thêm một shot nhé?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "30"
+   },
+   {
+    "speaker": "other",
+    "en": "Fine. Here is a twenty-dollar bill.",
+    "vi": "Được. Đây là tờ hai mươi đô."
+   },
+   {
+    "speaker": "you",
+    "phrase": "31"
+   },
+   {
+    "speaker": "other",
+    "en": "Excuse me, does this muffin have nuts? My son has an allergy.",
+    "vi": "Xin lỗi, bánh muffin này có hạt không? Con trai tôi bị dị ứng."
+   },
+   {
+    "speaker": "you",
+    "phrase": "32"
+   },
+   {
+    "speaker": "other",
+    "en": "Okay. Then a bagel, toasted, please. And a cup of water.",
+    "vi": "Được. Vậy cho một bánh bagel nướng nhé. Và một cốc nước."
+   },
+   {
+    "speaker": "you",
+    "phrase": "33"
+   },
+   {
+    "speaker": "other",
+    "en": "Can I eat here?",
+    "vi": "Tôi ăn ở đây được không?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "34"
+   },
+   {
+    "speaker": "other",
+    "en": "Sorry, I didn't understand. What do you mean?",
+    "vi": "Xin lỗi, tôi không hiểu. Ý bạn là sao?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "36"
+   },
+   {
+    "speaker": "other",
+    "en": "It's okay. I can wait.",
+    "vi": "Không sao. Tôi đợi được."
+   },
+   {
+    "speaker": "you",
+    "phrase": "37"
+   },
+   {
+    "speaker": "other",
+    "en": "Will my drink be ready soon?",
+    "vi": "Đồ uống của tôi sắp có chưa?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "35"
    }
   ]
  },
@@ -877,5 +1035,58 @@
    "en": "This week, say the three steps out loud once at home: sorry, what I will do, when. Tap Done when you did it.",
    "vi": "Tuần này, ở nhà hãy nói to ba bước một lần: xin lỗi, tôi sẽ làm gì, khi nào xong. Làm xong thì chạm Xong."
   }
- ]
+ ],
+ "words": [
+  {
+   "word": "muffin",
+   "vi": "bánh muffin",
+   "picture": "🧁",
+   "stress": "MUFfin",
+   "lineRef": "2"
+  },
+  {
+   "word": "taking",
+   "vi": "mất (thời gian)",
+   "picture": "⏱️",
+   "stress": "TAKing",
+   "lineRef": "d-9"
+  },
+  {
+   "word": "forever",
+   "vi": "mãi mãi, rất lâu",
+   "picture": "♾️",
+   "stress": "forEVer",
+   "lineRef": "d-9"
+  },
+  {
+   "word": "sold",
+   "vi": "đã bán (hết)",
+   "picture": "🏷️",
+   "stress": "SOLD",
+   "lineRef": "22"
+  },
+  {
+   "word": "cheese",
+   "vi": "phô mai",
+   "picture": "🧀",
+   "stress": "CHEESE",
+   "lineRef": "23"
+  }
+ ],
+ "soundFocus": {
+  "target": "final-l",
+  "titleVi": "Âm l cuối",
+  "titleEn": "Final l",
+  "tipVi": "Âm l cuối: đầu lưỡi chạm sau răng trên và giữ lại một chút: still, terrible, will. Đừng bỏ âm l.",
+  "items": [
+   "still",
+   "terrible",
+   "will"
+  ],
+  "endings": {
+   "still": "l",
+   "terrible": "l",
+   "will": "l"
+  }
+ }
 }

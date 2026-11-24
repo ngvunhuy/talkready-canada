@@ -345,6 +345,91 @@
     "only",
     "tea"
    ]
+  },
+  {
+   "id": "27",
+   "n": 27,
+   "en": "The door is locked. The key is on the shelf, and the lights are off.",
+   "vi": "Cửa đã khóa. Chìa khóa ở trên kệ, và đèn đã tắt.",
+   "keywords": [
+    "locked",
+    "key",
+    "shelf"
+   ]
+  },
+  {
+   "id": "28",
+   "n": 28,
+   "en": "Good night! See you next week.",
+   "vi": "Chúc ngủ ngon! Hẹn gặp tuần sau.",
+   "keywords": [
+    "night",
+    "week"
+   ]
+  },
+  {
+   "id": "29",
+   "n": 29,
+   "en": "Sorry, we are closed now. We open again tomorrow at seven.",
+   "vi": "Xin lỗi, giờ chúng tôi đã đóng cửa. Mai mở lại lúc bảy giờ.",
+   "keywords": [
+    "closed",
+    "tomorrow"
+   ]
+  },
+  {
+   "id": "30",
+   "n": 30,
+   "en": "Yes, it's snowing outside. Be careful. Have a good night!",
+   "vi": "Có, bên ngoài đang có tuyết. Cẩn thận nhé. Chúc buổi tối vui vẻ!",
+   "keywords": [
+    "snowing",
+    "careful",
+    "night"
+   ]
+  },
+  {
+   "id": "31",
+   "n": 31,
+   "en": "Yes. The loonie coins are counted, and there is one hundred-dollar bill.",
+   "vi": "Rồi. Đồng một đô đã đếm xong, và có một tờ một trăm đô.",
+   "keywords": [
+    "loonie",
+    "bill"
+   ]
+  },
+  {
+   "id": "32",
+   "n": 32,
+   "en": "Okay, last coffee. At a quarter to nine I'll clean the machine.",
+   "vi": "Vâng, ly cuối. Tám giờ bốn mươi lăm tôi sẽ lau máy.",
+   "keywords": [
+    "last",
+    "quarter",
+    "clean"
+   ]
+  },
+  {
+   "id": "33",
+   "n": 33,
+   "en": "Yes, last call. We are closed at nine.",
+   "vi": "Vâng, lượt gọi món cuối. Chín giờ chúng tôi đóng cửa.",
+   "keywords": [
+    "last",
+    "call",
+    "closed"
+   ]
+  },
+  {
+   "id": "34",
+   "n": 34,
+   "en": "There is one quarter missing. Oh, here it is: a quarter under the tray.",
+   "vi": "Thiếu một đồng 25 xu. À, đây rồi: một đồng 25 xu dưới khay.",
+   "keywords": [
+    "quarter",
+    "missing",
+    "tray"
+   ]
   }
  ],
  "notes": [
@@ -374,6 +459,15 @@
   "lines": [
    {
     "speaker": "other",
+    "en": "It's a quarter to nine. This is the last coffee of the day.",
+    "vi": "Tám giờ bốn mươi lăm rồi. Đây là ly cà phê cuối cùng trong ngày."
+   },
+   {
+    "speaker": "you",
+    "phrase": "32"
+   },
+   {
+    "speaker": "other",
     "en": "Hi! Are you still open?",
     "vi": "Chào! Quán còn mở không?"
    },
@@ -384,6 +478,15 @@
    {
     "speaker": "you",
     "phrase": "3"
+   },
+   {
+    "speaker": "other",
+    "en": "Is it last call already?",
+    "vi": "Đã đến lượt gọi món cuối rồi à?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "33"
    },
    {
     "speaker": "other",
@@ -422,6 +525,24 @@
    },
    {
     "speaker": "other",
+    "en": "Excuse me, are you closed? Can I still get a tea?",
+    "vi": "Xin lỗi, quán đóng cửa rồi à? Tôi vẫn mua trà được chứ?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "29"
+   },
+   {
+    "speaker": "other",
+    "en": "Okay. Is it snowing outside? I can't see.",
+    "vi": "Được. Bên ngoài có tuyết không? Tôi không nhìn thấy."
+   },
+   {
+    "speaker": "you",
+    "phrase": "30"
+   },
+   {
+    "speaker": "other",
     "en": "We're closed. Let's clean up!",
     "vi": "(Chị Mai Anh, đồng nghiệp) Đóng cửa rồi. Mình dọn dẹp thôi!"
    },
@@ -437,6 +558,42 @@
    {
     "speaker": "you",
     "phrase": "14"
+   },
+   {
+    "speaker": "other",
+    "en": "How much is in the coin tray?",
+    "vi": "Trong khay tiền xu có bao nhiêu?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "34"
+   },
+   {
+    "speaker": "other",
+    "en": "Did you count the loonie coins too? And is there a hundred-dollar bill?",
+    "vi": "Bạn đếm cả đồng một đô chưa? Có tờ một trăm đô nào không?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "31"
+   },
+   {
+    "speaker": "other",
+    "en": "Good. Is the back door locked? And where is the key?",
+    "vi": "Tốt. Cửa sau khóa chưa? Và chìa khóa ở đâu?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "27"
+   },
+   {
+    "speaker": "other",
+    "en": "Thanks. Good night, see you next week!",
+    "vi": "Cảm ơn. Chúc ngủ ngon, hẹn gặp tuần sau!"
+   },
+   {
+    "speaker": "you",
+    "phrase": "28"
    }
   ]
  },
@@ -783,5 +940,70 @@
    "en": "This week, say “Have a good night!” to someone when you leave a shop or work. Tap Done when you did it.",
    "vi": "Tuần này, hãy nói “Have a good night!” với ai đó khi bạn rời cửa hàng hoặc chỗ làm. Làm xong thì chạm Xong."
   }
- ]
+ ],
+ "words": [
+  {
+   "word": "off",
+   "vi": "tắt",
+   "picture": "📴",
+   "stress": "OFF",
+   "lineRef": "8"
+  },
+  {
+   "word": "mop",
+   "vi": "lau (sàn)",
+   "picture": "🧹",
+   "stress": "MOP",
+   "lineRef": "11"
+  },
+  {
+   "word": "floor",
+   "vi": "sàn nhà",
+   "picture": "🟫",
+   "stress": "FLOOR",
+   "lineRef": "11"
+  },
+  {
+   "word": "trash",
+   "vi": "rác",
+   "picture": "🗑️",
+   "stress": "TRASH",
+   "lineRef": "11"
+  },
+  {
+   "word": "hundred",
+   "vi": "trăm",
+   "picture": "💯",
+   "stress": "HUNdred",
+   "lineRef": "14"
+  },
+  {
+   "word": "short",
+   "vi": "thiếu",
+   "picture": "➖",
+   "stress": "SHORT",
+   "lineRef": "15"
+  },
+  {
+   "word": "anything",
+   "vi": "gì nữa không, bất cứ gì",
+   "picture": "❔",
+   "stress": "ANything",
+   "lineRef": "2"
+  }
+ ],
+ "soundFocus": {
+  "target": "word-stress",
+  "titleVi": "Trọng âm",
+  "titleEn": "Word stress",
+  "tipVi": "Từ dài có một phần nói mạnh hơn: ANything, HUNdred. Nói to và dài phần chữ in đậm.",
+  "items": [
+   "anything",
+   "hundred"
+  ],
+  "tryEn": "Make the strong part strong: {tail}",
+  "tryVi": "Nói mạnh phần in đậm nhé: {tail}",
+  "passEn": "I can hear the word. Listen again: is your strong part the same?",
+  "passVi": "Nghe rõ từ rồi! Nghe lại mẫu: phần nhấn của bạn có giống không?"
+ }
 }

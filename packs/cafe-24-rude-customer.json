@@ -226,6 +226,58 @@
      "manager"
     ]
    ]
+  },
+  {
+   "id": "17",
+   "n": 17,
+   "en": "Sure. One breakfast sandwich with bacon, no tomato. I'll bring it to you.",
+   "vi": "Được ạ. Một bánh mì kẹp bữa sáng có thịt xông khói, không cà chua. Tôi sẽ mang ra cho bạn.",
+   "keywords": [
+    "breakfast",
+    "bacon",
+    "bring"
+   ]
+  },
+  {
+   "id": "18",
+   "n": 18,
+   "en": "No problem. Your drink and your sandwich will be ready soon.",
+   "vi": "Không sao ạ. Đồ uống và bánh của bạn sẽ có ngay.",
+   "keywords": [
+    "ready",
+    "soon"
+   ]
+  },
+  {
+   "id": "19",
+   "n": 19,
+   "en": "Sorry, here is the key. The washroom is on the left.",
+   "vi": "Xin lỗi, chìa khóa đây ạ. Nhà vệ sinh ở bên trái.",
+   "keywords": [
+    "key",
+    "left"
+   ]
+  },
+  {
+   "id": "20",
+   "n": 20,
+   "en": "I'm sorry. Your drink is still on the bar. It will be ready soon.",
+   "vi": "Xin lỗi bạn. Đồ uống của bạn vẫn ở quầy pha chế. Sẽ có ngay ạ.",
+   "keywords": [
+    "drink",
+    "ready"
+   ]
+  },
+  {
+   "id": "21",
+   "n": 21,
+   "en": "I mean your order is next. Thank you for your patience.",
+   "vi": "Ý tôi là đơn của bạn là đơn tiếp theo. Cảm ơn bạn đã kiên nhẫn.",
+   "keywords": [
+    "mean",
+    "next",
+    "patience"
+   ]
   }
  ],
  "notes": [
@@ -305,6 +357,51 @@
    {
     "speaker": "you",
     "phrase": "2"
+   },
+   {
+    "speaker": "other",
+    "en": "Thanks. Can I get a breakfast sandwich while I wait? Bacon, no tomato.",
+    "vi": "Cảm ơn. Trong lúc chờ cho tôi một bánh mì kẹp bữa sáng nhé? Thịt xông khói, không cà chua."
+   },
+   {
+    "speaker": "you",
+    "phrase": "17"
+   },
+   {
+    "speaker": "other",
+    "en": "Thank you for your patience with me. I'm sorry.",
+    "vi": "Cảm ơn bạn đã kiên nhẫn với tôi. Tôi xin lỗi."
+   },
+   {
+    "speaker": "you",
+    "phrase": "18"
+   },
+   {
+    "speaker": "other",
+    "en": "Excuse me, I need a key for the washroom. It's locked.",
+    "vi": "Xin lỗi, tôi cần chìa khóa nhà vệ sinh. Cửa bị khóa."
+   },
+   {
+    "speaker": "you",
+    "phrase": "19"
+   },
+   {
+    "speaker": "other",
+    "en": "What do you mean, five more minutes?",
+    "vi": "Ý bạn là sao, năm phút nữa à?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "21"
+   },
+   {
+    "speaker": "other",
+    "en": "Thanks. And I still need my order. I'm still waiting!",
+    "vi": "Cảm ơn. Và tôi vẫn chưa có đồ. Tôi vẫn đang chờ đây!"
+   },
+   {
+    "speaker": "you",
+    "phrase": "20"
    }
   ],
   "character": "raj"

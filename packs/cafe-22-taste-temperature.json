@@ -213,6 +213,79 @@
      "hot"
     ]
    ]
+  },
+  {
+   "id": "17",
+   "n": 17,
+   "en": "Sure. I can make it toasted. Same sandwich, toasted and warm.",
+   "vi": "Được ạ. Tôi nướng nóng nó nhé. Vẫn bánh đó, nướng giòn và ấm.",
+   "keywords": [
+    "toasted",
+    "warm"
+   ]
+  },
+  {
+   "id": "18",
+   "n": 18,
+   "en": "No problem. Less ice. I promise it will be good this time.",
+   "vi": "Không sao ạ. Ít đá. Tôi hứa lần này sẽ ngon.",
+   "keywords": [
+    "less",
+    "ice",
+    "promise"
+   ]
+  },
+  {
+   "id": "19",
+   "n": 19,
+   "en": "I'm sorry. I can make a new one with less honey. Green or mint?",
+   "vi": "Xin lỗi bạn. Tôi làm ly mới với ít mật ong hơn nhé. Trà xanh hay bạc hà?",
+   "keywords": [
+    "honey",
+    "green",
+    "mint"
+   ]
+  },
+  {
+   "id": "20",
+   "n": 20,
+   "en": "Here is a napkin. Your mint tea will be ready soon.",
+   "vi": "Khăn giấy đây ạ. Trà bạc hà của bạn sẽ có ngay.",
+   "keywords": [
+    "napkin",
+    "mint",
+    "soon"
+   ]
+  },
+  {
+   "id": "21",
+   "n": 21,
+   "en": "Sorry! I mean very hot. Let me point to it on the menu.",
+   "vi": "Xin lỗi! Ý tôi là rất nóng. Để tôi chỉ trên thực đơn.",
+   "keywords": [
+    "mean",
+    "point"
+   ]
+  },
+  {
+   "id": "22",
+   "n": 22,
+   "en": "Sorry! I'll add more ice. It will be cold in a minute.",
+   "vi": "Xin lỗi! Tôi sẽ thêm đá. Một phút nữa là lạnh.",
+   "keywords": [
+    "ice",
+    "cold"
+   ]
+  },
+  {
+   "id": "23",
+   "n": 23,
+   "en": "Yes, I promise. It will be hot.",
+   "vi": "Vâng, tôi hứa. Nó sẽ nóng.",
+   "keywords": [
+    "promise",
+    "hot"
+   ]
   }
  ],
  "notes": [
@@ -297,6 +370,69 @@
    {
     "speaker": "you",
     "phrase": "11"
+   },
+   {
+    "speaker": "other",
+    "en": "Also, my sandwich is cold. Can you make it warm?",
+    "vi": "Ngoài ra, bánh mì kẹp của tôi bị nguội. Bạn làm ấm nó được không?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "17"
+   },
+   {
+    "speaker": "other",
+    "en": "Thanks. And less ice in my water, please. Not the same as last time.",
+    "vi": "Cảm ơn. Và ít đá trong nước của tôi nhé. Đừng như lần trước."
+   },
+   {
+    "speaker": "you",
+    "phrase": "18"
+   },
+   {
+    "speaker": "other",
+    "en": "Hi. My tea is not hot, and it has too much honey.",
+    "vi": "Chào. Trà của tôi không nóng, và có quá nhiều mật ong."
+   },
+   {
+    "speaker": "you",
+    "phrase": "19"
+   },
+   {
+    "speaker": "other",
+    "en": "Mint, please. And can I have a napkin?",
+    "vi": "Bạc hà nhé. Và cho tôi một tờ khăn giấy được không?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "20"
+   },
+   {
+    "speaker": "other",
+    "en": "My iced tea is not cold.",
+    "vi": "Trà đá của tôi không lạnh."
+   },
+   {
+    "speaker": "you",
+    "phrase": "22"
+   },
+   {
+    "speaker": "other",
+    "en": "Will the new latte be hot?",
+    "vi": "Ly latte mới có nóng không?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "23"
+   },
+   {
+    "speaker": "other",
+    "en": "Sorry, can you speak slowly? What do you mean by extra hot?",
+    "vi": "Xin lỗi, bạn nói chậm được không? “Extra hot” nghĩa là gì?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "21"
    }
   ],
   "character": "dana"

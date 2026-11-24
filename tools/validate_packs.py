@@ -118,6 +118,9 @@ for pid in idx["packs"]:
     pmap = {str(x["id"]): x for x in p.get("phrases", [])}
     need(pmap, pid, "no phrases")
     for x in p.get("phrases", []): need(x.get("en") and x.get("vi"), pid, f"phrase {x.get('id')} needs en + vi")
+    if p.get("sections"):
+        sids = {s_.get("id") for s_ in p["sections"]}
+        for x in p.get("phrases", []): need(x.get("section") in sids, pid, f"phrase {x.get('id')} needs a section (the phrasebook only lists phrases in a section)")
     for l in p.get("dialogue", {}).get("lines", []):
         need(ref_ok(pmap, l), pid, f"bad dialogue line {l}")
         if l.get("en"): need(l.get("vi"), pid, f"dialogue line needs vi: {l['en']}")
@@ -398,6 +401,9 @@ def words_errors(p, pmap, recorded=()):
                 out.append(f"soundFocus item {it!r} must be a pack word or a word of the dialogue")
             elif it.lower() in HETERONYMS and "w-" + it.lower() not in recorded:
                 out.append(f"soundFocus item {it!r} has two pronunciations; not a drill item without recorded audio (w-{it.lower()})")
+        if sf.get("target") == "word-stress":
+            for it in items:
+                if isinstance(it, str) and it.lower() not in ids: out.append(f"soundFocus item {it!r}: word-stress items must be pack words (their stress marks the bold syllable)")
         for k in (sf.get("endings") or {}): 
             if k not in items: out.append(f"soundFocus.endings.{k} is not an item")
     return out
@@ -421,45 +427,84 @@ if not os.environ.get("TALKREADY_MANIFEST"):
     _no_manifest = f"fails (exit {_r.returncode})"
 print(f"words: {n_words} target words, {n_sf} sound-focus packs; heteronyms: {len(HETERONYMS)} listed, fixture: {len(_het_errs)} rejected; without audio manifest: {_no_manifest}")
 
-# Recycling (B-2a): every Lesson 1 target word comes back at least RECYCLE_MIN times across the first RECYCLE_LESSONS
-# café lessons in Home order (Lesson 1 included), counted as whole words in practised lines only: dialogue, role-plays
-# (partner lines, naturals, replies, model answers) and drills (chunks, listen-pick items). Phrasebook-only lines don't count.
-RECYCLE_LESSONS, RECYCLE_MIN = 14, 10
-def encounters(p, word):
-    pmap = {str(x["id"]): x for x in p.get("phrases", [])}
-    n = lambda t: len(re.findall(r"(?<![A-Za-z])" + re.escape(word) + r"(?![A-Za-z])", t or "", re.I))
-    rps = [t for rp in p.get("roleplays", []) for t in rp.get("turns", [])]
-    you = lambda t: t["you"] if isinstance(t.get("you"), list) else [t.get("you")] if t.get("you") is not None else []
-    return {
-        "dialogue": sum(n(ref_en(pmap, l)) for l in p.get("dialogue", {}).get("lines", [])),
-        "roleplays": sum(n(ref_en(pmap, t[k])) for t in rps for k in ("other", "natural", "reply") if t.get(k) is not None)
-                     + sum(n(ref_en(pmap, y)) for t in rps for y in you(t)),
-        "drills": sum(n(ref_en(pmap, c)) for c in p.get("chunks", [])) + sum(n(ref_en(pmap, x.get("phrase"))) for x in p.get("listenPick", [])),
-    }
+# Recycling (B-2a, full path B-2b): every target word of café lessons 1-RECYCLE_FROM comes back at least RECYCLE_MIN times
+# across the whole café path in Home order, counted as whole words in lines EVERY learner meets in a full lesson on a
+# fresh profile's first pass: all dialogue lines; all chunks; the listen-pick items a learner is sure to get (the step
+# samples LP_SAMPLE, so the LP_SAMPLE lowest-count items); and, in the role-play the engine picks on that first pass
+# (first_roleplay = nextRoleplay with no progress) at the level that meets the word least, the partner's line (Challenge:
+# the natural line) and the partner's reply. Off-script turns count only from their level. Model answers (turns[].you)
+# never count: on a successful speaking path without Hint they stay behind a closed toggle at every level. Phrasebook-only
+# lines never count. A word counts only in the sense its lesson teaches: tools/recycling-senses.json removes other senses
+# ("a quarter past eight" is not the 25-cent coin) before counting.
+RECYCLE_FROM, RECYCLE_MIN, LP_SAMPLE = 14, 10, 4
+SENSES = json.loads((ROOT.parent / "tools" / "recycling-senses.json").read_text())["words"]
 
-def recycling_errors(packs, minimum=RECYCLE_MIN):
-    counts = {}
-    for w in [x["word"] for x in packs[0].get("words") or []]:
+def first_roleplay(p, lv):
+    """nextRoleplay(pack, {roleplays: [], lessons: 0}, lv) in js/engine/roleplay-level.js."""
+    rps = p.get("roleplays", [])
+    pool = rps[1:] if lv >= 3 and len(rps) > 1 else rps
+    return pool[0] if pool else None
+
+def roleplay_lines(p, lv):
+    """What a learner meets in that role-play at level lv on a successful speaking path without Hint."""
+    pmap = {str(x["id"]): x for x in p.get("phrases", [])}
+    rp, out = first_roleplay(p, lv), []
+    for t in (rp or {}).get("turns", []):
+        if (t.get("offScript") or {}).get("fromLevel", 0) > lv: continue
+        nat = t.get("natural") if lv >= 3 and isinstance(t.get("natural"), dict) and t["natural"].get("en") else None
+        out += [x for x in (ref_en(pmap, nat or t.get("other")), ref_en(pmap, t.get("reply"))) if x]
+    return out
+
+def practised(p, word):
+    pmap = {str(x["id"]): x for x in p.get("phrases", [])}
+    rx = re.compile(r"(?<![A-Za-z])" + re.escape(word) + r"(?![A-Za-z])", re.I)
+    def n_text(t):
+        for e in SENSES.get(word, {}).get("exclude", []): t = re.sub(e, " ", t, flags=re.I)
+        return len(rx.findall(t))
+    n = lambda r: n_text(ref_en(pmap, r) or "")
+    lp = sorted(n(x.get("phrase")) for x in p.get("listenPick", []))
+    return {"dialogue": sum(n(l) for l in p.get("dialogue", {}).get("lines", [])),
+            "roleplays": min(sum(n_text(t) for t in roleplay_lines(p, lv)) for lv in (1, 2, 3)),
+            "drills": sum(n(c) for c in p.get("chunks", [])) + sum(lp[:LP_SAMPLE])}
+
+def recycling_errors(packs, words=None, minimum=RECYCLE_MIN):
+    words = words if words is not None else [(1, x["word"]) for x in packs[0].get("words") or []]
+    counts, errs = {}, []
+    for lesson, w in words:
         tot = {}
         for p in packs:
-            for k, v in encounters(p, w).items(): tot[k] = tot.get(k, 0) + v
+            for k, v in practised(p, w).items(): tot[k] = tot.get(k, 0) + v
         counts[w] = tot
-    errs = [f"{packs[0]['id']} word {w!r}: {sum(c.values())} encounters in lessons 1-{len(packs)}, needs {minimum} ({c})"
-            for w, c in counts.items() if sum(c.values()) < minimum]
+        if sum(tot.values()) < minimum:
+            errs.append(f"lesson {lesson} word {w!r}: {sum(tot.values())} encounters in lessons 1-{len(packs)}, needs {minimum} ({tot})")
     return counts, errs
 
 def _recycle_self_test():
     fx = json.loads((ROOT.parent / "tests" / "fixtures" / "under-recycled.json").read_text())
     _, errs = recycling_errors(fx["packs"])
     assert len(errs) == 1 and "'cash': 9 encounters" in errs[0], errs  # a phrasebook-only line would make it 10
+    # A turn only in the first role-play never reaches Challenge (it plays the second): not counted.
+    two = {"phrases": [{"id": "1", "en": "Here is your receipt."}, {"id": "2", "en": "Thanks."}],
+           "roleplays": [{"id": "a", "turns": [{"other": "2", "you": ["1"]}]}, {"id": "b", "turns": [{"other": "2", "you": ["2"]}]}]}
+    assert practised(two, "receipt")["roleplays"] == 0
+    # A model answer is behind Hint / a closed toggle: never counted. The partner's line and reply are.
+    hid = {"phrases": [{"id": "1", "en": "Here is your receipt."}, {"id": "2", "en": "Thanks, receipt please."}],
+           "roleplays": [{"id": "a", "turns": [{"other": "2", "you": ["1"], "reply": {"en": "No receipt, thanks."}}]}]}
+    assert practised(hid, "receipt")["roleplays"] == 2
+    # Another sense of the word does not count: clock-time "quarter" is not the coin.
+    tm = {"dialogue": {"lines": [{"speaker": "other", "en": "See you at a quarter past eight."}, {"speaker": "other", "en": "Here is a quarter."}]}}
+    assert practised(tm, "quarter")["dialogue"] == 1
     return len(errs)
 
-cafe = [pid for pid in idx["packs"] if pid.startswith("cafe-")][:RECYCLE_LESSONS]
-rc_counts, rc_errs = recycling_errors([json.loads((ROOT / f"{pid}.json").read_text()) for pid in cafe])
+cafe = [pid for pid in idx["packs"] if pid.startswith("cafe-")]
+cafe_packs = [json.loads((ROOT / f"{pid}.json").read_text()) for pid in cafe]
+rc_words = [(i + 1, w["word"]) for i, p in enumerate(cafe_packs[:RECYCLE_FROM]) for w in p.get("words") or []]
+rc_counts, rc_errs = recycling_errors(cafe_packs, rc_words)
 errors.extend(f"recycling: {e}" for e in rc_errs)
-print(f"recycling: {len(rc_counts)} Lesson 1 words in {len(cafe)} café lessons, min {min(sum(c.values()) for c in rc_counts.values())} "
-      f"practised encounters (need {RECYCLE_MIN}): " + ", ".join(f"{w} {sum(c.values())}" for w, c in rc_counts.items())
-      + f"; fixture: {_recycle_self_test()} under-count caught")
+_tot = {w: sum(c.values()) for w, c in rc_counts.items()}
+print(f"recycling: {len(_tot)} words of café lessons 1-{RECYCLE_FROM} across {len(cafe)} café lessons (practised encounters only), "
+      f"min {min(_tot.values())} (need {RECYCLE_MIN}), lowest: " + ", ".join(f"{w} {n}" for w, n in sorted(_tot.items(), key=lambda x: x[1])[:6])
+      + f"; fixture: {_recycle_self_test()} under-count caught, Challenge-unreachable turn, model answers and other senses not counted")
 
 hook = idx.get("hook", {})
 need(hook.get("pack") in idx["packs"], "index", "hook.pack must be a listed pack")

@@ -368,6 +368,70 @@
     ],
     "shift"
    ]
+  },
+  {
+   "id": "29",
+   "n": 29,
+   "en": "Sure. Tomato soup and half a sandwich. Your total is eight fifty.",
+   "vi": "Dạ. Súp cà chua và nửa bánh mì kẹp. Tổng cộng là tám đô năm mươi.",
+   "keywords": [
+    "soup",
+    "half",
+    "total"
+   ]
+  },
+  {
+   "id": "30",
+   "n": 30,
+   "en": "Yes. Here is your change: a loonie and two quarters.",
+   "vi": "Có ạ. Tiền thối của bạn đây: một đồng một đô và hai đồng 25 xu.",
+   "keywords": [
+    "change",
+    "loonie"
+   ]
+  },
+  {
+   "id": "31",
+   "n": 31,
+   "en": "Sure. A mint tea with honey. Your total is three dollars.",
+   "vi": "Dạ. Một trà bạc hà với mật ong. Tổng cộng ba đô.",
+   "keywords": [
+    "mint",
+    "honey",
+    "total"
+   ]
+  },
+  {
+   "id": "32",
+   "n": 32,
+   "en": "Here is a toonie. Have a good night!",
+   "vi": "Đồng hai đô của bạn đây. Chúc buổi tối vui vẻ!",
+   "keywords": [
+    "toonie",
+    "night"
+   ]
+  },
+  {
+   "id": "33",
+   "n": 33,
+   "en": "Yes, you can eat here. Here is a plate. Enjoy your soup!",
+   "vi": "Dạ được, bạn ăn ở đây nhé. Đĩa của bạn đây. Chúc ngon miệng!",
+   "keywords": [
+    "eat",
+    "plate",
+    "enjoy"
+   ]
+  },
+  {
+   "id": "34",
+   "n": 34,
+   "en": "Okay. I'll clock out after last call.",
+   "vi": "Vâng. Tôi sẽ chấm công ra sau lượt gọi món cuối.",
+   "keywords": [
+    "clock",
+    "last",
+    "call"
+   ]
   }
  ],
  "notes": [
@@ -437,6 +501,60 @@
    {
     "speaker": "you",
     "phrase": "12"
+   },
+   {
+    "speaker": "other",
+    "en": "Excuse me, can I get a soup and half a sandwich?",
+    "vi": "Xin lỗi, cho tôi một súp và nửa cái bánh mì kẹp được không?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "29"
+   },
+   {
+    "speaker": "other",
+    "en": "Do you have change for a ten-dollar bill?",
+    "vi": "Bạn có tiền thối cho tờ mười đô không?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "30"
+   },
+   {
+    "speaker": "other",
+    "en": "Can I eat my soup here?",
+    "vi": "Tôi ăn súp ở đây được không?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "33"
+   },
+   {
+    "speaker": "other",
+    "en": "Excuse me, can I get a mint tea with honey before you close?",
+    "vi": "Xin lỗi, tôi mua một trà bạc hà với mật ong trước khi quán đóng được không?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "31"
+   },
+   {
+    "speaker": "other",
+    "en": "Here is a five-dollar bill. Can I have a toonie back?",
+    "vi": "Đây là tờ năm đô. Thối cho tôi một đồng hai đô nhé?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "32"
+   },
+   {
+    "speaker": "other",
+    "en": "Remember to clock out before you go.",
+    "vi": "Nhớ chấm công ra trước khi về nhé."
+   },
+   {
+    "speaker": "you",
+    "phrase": "34"
    },
    {
     "speaker": "other",
@@ -932,5 +1050,58 @@
    "en": "This week, say one line from each part of the shift out loud: opening, rush, problem, closing. Tap Done when you did it.",
    "vi": "Tuần này, hãy nói to một câu cho mỗi phần của ca làm: mở cửa, giờ cao điểm, vấn đề, đóng cửa. Làm xong thì chạm Xong."
   }
- ]
+ ],
+ "words": [
+  {
+   "word": "morning",
+   "vi": "buổi sáng",
+   "picture": "🌅",
+   "stress": "MORNing",
+   "lineRef": "d-0"
+  },
+  {
+   "word": "seven",
+   "vi": "bảy (giờ)",
+   "picture": "7️⃣",
+   "stress": "SEVen",
+   "lineRef": "3"
+  },
+  {
+   "word": "ten",
+   "vi": "mười",
+   "picture": "🔟",
+   "stress": "TEN",
+   "lineRef": "d-7"
+  },
+  {
+   "word": "learning",
+   "vi": "đang học",
+   "picture": "📚",
+   "stress": "LEARNing",
+   "lineRef": "26"
+  },
+  {
+   "word": "help",
+   "vi": "giúp đỡ",
+   "picture": "🆘",
+   "stress": "HELP",
+   "lineRef": "28"
+  }
+ ],
+ "soundFocus": {
+  "target": "final-clusters",
+  "titleVi": "Cụm phụ âm cuối",
+  "titleEn": "Final clusters",
+  "tipVi": "Hai phụ âm ở cuối từ: nói đủ cả hai. help: l + p. iced: s + t. minutes: t + s.",
+  "items": [
+   "help",
+   "iced",
+   "minutes"
+  ],
+  "endings": {
+   "help": "lp",
+   "iced": "st",
+   "minutes": "ts"
+  }
+ }
 }

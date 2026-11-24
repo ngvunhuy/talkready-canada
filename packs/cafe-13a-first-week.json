@@ -144,7 +144,8 @@
     "new",
     "first",
     "week"
-   ]
+   ],
+   "section": "help"
   },
   {
    "id": "2",
@@ -154,7 +155,8 @@
    "keywords": [
     "show",
     "how"
-   ]
+   ],
+   "section": "help"
   },
   {
    "id": "3",
@@ -164,7 +166,8 @@
    "keywords": [
     "where",
     "put"
-   ]
+   ],
+   "section": "help"
   },
   {
    "id": "4",
@@ -173,7 +176,8 @@
    "vi": "Như thế này đúng chưa?",
    "keywords": [
     "right"
-   ]
+   ],
+   "section": "help"
   },
   {
    "id": "5",
@@ -182,7 +186,8 @@
    "vi": "Tiếp theo tôi làm gì?",
    "keywords": [
     "next"
-   ]
+   ],
+   "section": "help"
   },
   {
    "id": "6",
@@ -192,7 +197,8 @@
    "keywords": [
     "say",
     "again"
-   ]
+   ],
+   "section": "help"
   },
   {
    "id": "7",
@@ -201,7 +207,8 @@
    "vi": "Tôi chấm công vào ở đâu?",
    "keywords": [
     "clock"
-   ]
+   ],
+   "section": "shift"
   },
   {
    "id": "8",
@@ -211,7 +218,8 @@
    "keywords": [
     "time",
     "break"
-   ]
+   ],
+   "section": "shift"
   },
   {
    "id": "9",
@@ -221,7 +229,8 @@
    "keywords": [
     "long",
     "break"
-   ]
+   ],
+   "section": "shift"
   },
   {
    "id": "10",
@@ -231,7 +240,8 @@
    "keywords": [
     "clock",
     "break"
-   ]
+   ],
+   "section": "shift"
   },
   {
    "id": "11",
@@ -242,7 +252,8 @@
     "who",
     "ask",
     "question"
-   ]
+   ],
+   "section": "help"
   },
   {
    "id": "12",
@@ -252,7 +263,8 @@
    "keywords": [
     "thanks",
     "help"
-   ]
+   ],
+   "section": "help"
   },
   {
    "id": "13",
@@ -262,7 +274,8 @@
    "keywords": [
     "forgot",
     "again"
-   ]
+   ],
+   "section": "help"
   },
   {
    "id": "14",
@@ -272,7 +285,8 @@
    "keywords": [
     "forgot",
     "clock"
-   ]
+   ],
+   "section": "shift"
   },
   {
    "id": "15",
@@ -282,7 +296,8 @@
    "keywords": [
     "write",
     "down"
-   ]
+   ],
+   "section": "help"
   },
   {
    "id": "16",
@@ -302,7 +317,8 @@
      "napkins",
      "napkin"
     ]
-   ]
+   ],
+   "section": "help"
   }
  ],
  "notes": [

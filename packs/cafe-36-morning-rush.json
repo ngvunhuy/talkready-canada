@@ -347,6 +347,82 @@
     "still",
     "learning"
    ]
+  },
+  {
+   "id": "30",
+   "n": 30,
+   "en": "Sure! Your usual: a medium decaf with oat milk, half-sweet.",
+   "vi": "Dạ! Món như mọi khi của bạn: một ly không caffeine cỡ vừa với sữa yến mạch, nửa ngọt.",
+   "keywords": [
+    "usual",
+    "decaf",
+    "half"
+   ]
+  },
+  {
+   "id": "31",
+   "n": 31,
+   "en": "One blueberry muffin, warmed. Enjoy your breakfast!",
+   "vi": "Một bánh muffin việt quất hâm nóng. Chúc bạn ăn sáng ngon miệng!",
+   "keywords": [
+    "blueberry",
+    "warmed",
+    "breakfast"
+   ]
+  },
+  {
+   "id": "32",
+   "n": 32,
+   "en": "Sure. A small iced latte, extra shot, less ice. Your total is seven dollars.",
+   "vi": "Dạ. Một latte đá nhỏ, thêm shot, ít đá. Tổng cộng bảy đô.",
+   "keywords": [
+    "shot",
+    "ice",
+    "total"
+   ]
+  },
+  {
+   "id": "33",
+   "n": 33,
+   "en": "Sure. Here is your change: a toonie, a loonie, and your receipt.",
+   "vi": "Dạ. Tiền thối của bạn: một đồng hai đô, một đồng một đô và hóa đơn.",
+   "keywords": [
+    "change",
+    "toonie",
+    "loonie"
+   ]
+  },
+  {
+   "id": "34",
+   "n": 34,
+   "en": "Let me check. With an allergy, I never guess.",
+   "vi": "Để tôi kiểm tra. Với dị ứng, tôi không bao giờ đoán.",
+   "keywords": [
+    "allergy",
+    "guess"
+   ]
+  },
+  {
+   "id": "35",
+   "n": 35,
+   "en": "The network is CafeGuest, and the password is on the board. I'll unlock the washroom now.",
+   "vi": "Mạng tên CafeGuest, mật khẩu ở trên bảng. Tôi sẽ mở khóa nhà vệ sinh ngay.",
+   "keywords": [
+    "network",
+    "password",
+    "unlock"
+   ]
+  },
+  {
+   "id": "36",
+   "n": 36,
+   "en": "Thanks. A small coffee is two dollars, so here is your quarter back.",
+   "vi": "Cảm ơn. Cà phê nhỏ giá hai đô, nên đây là đồng 25 xu trả lại bạn.",
+   "keywords": [
+    "two",
+    "quarter",
+    "back"
+   ]
   }
  ],
  "notes": [
@@ -426,6 +502,69 @@
    {
     "speaker": "you",
     "phrase": "18"
+   },
+   {
+    "speaker": "other",
+    "en": "Hi, it's me again. Can I have my usual?",
+    "vi": "Chào, lại là tôi đây. Cho tôi món như mọi khi nhé?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "30"
+   },
+   {
+    "speaker": "other",
+    "en": "Perfect. And a blueberry muffin, warmed, please. I need breakfast!",
+    "vi": "Tuyệt. Và một bánh muffin việt quất hâm nóng nhé. Tôi cần ăn sáng!"
+   },
+   {
+    "speaker": "you",
+    "phrase": "31"
+   },
+   {
+    "speaker": "other",
+    "en": "Hi! Can I get a small latte with an extra shot and less ice?",
+    "vi": "Chào! Cho tôi một latte nhỏ thêm một shot và ít đá nhé?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "32"
+   },
+   {
+    "speaker": "other",
+    "en": "Here is a ten-dollar bill. Can I get a loonie in my change?",
+    "vi": "Đây là tờ mười đô. Bạn thối cho tôi một đồng một đô nhé?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "33"
+   },
+   {
+    "speaker": "other",
+    "en": "Does the muffin have nuts? I have an allergy.",
+    "vi": "Bánh muffin có hạt không? Tôi bị dị ứng."
+   },
+   {
+    "speaker": "you",
+    "phrase": "34"
+   },
+   {
+    "speaker": "other",
+    "en": "Hi! A small coffee, please. Here is a toonie and a quarter.",
+    "vi": "Chào! Cho tôi một ly cà phê nhỏ. Đây là một đồng 2 đô và một đồng 25 xu."
+   },
+   {
+    "speaker": "you",
+    "phrase": "36"
+   },
+   {
+    "speaker": "other",
+    "en": "Thanks. Also, what's the wifi network? And the washroom door is locked.",
+    "vi": "Cảm ơn. Còn mạng wifi tên gì? Và cửa nhà vệ sinh bị khóa."
+   },
+   {
+    "speaker": "you",
+    "phrase": "35"
    }
   ]
  },
@@ -847,5 +986,63 @@
    "en": "This week, when you order a drink, listen for the read-back, or read your own order back in English. Tap Done when you did it.",
    "vi": "Tuần này, khi gọi đồ uống, hãy nghe nhân viên đọc lại order, hoặc tự đọc lại order của bạn bằng tiếng Anh. Làm xong thì chạm Xong."
   }
- ]
+ ],
+ "words": [
+  {
+   "word": "quick",
+   "vi": "nhanh lên",
+   "picture": "⚡",
+   "stress": "QUICK",
+   "lineRef": "d-0"
+  },
+  {
+   "word": "chocolate",
+   "vi": "sô-cô-la",
+   "picture": "🍫",
+   "stress": "CHOColate",
+   "lineRef": "17"
+  },
+  {
+   "word": "almost",
+   "vi": "gần như, sắp",
+   "picture": "🔜",
+   "stress": "ALmost",
+   "lineRef": "18"
+  },
+  {
+   "word": "syrup",
+   "vi": "si-rô",
+   "picture": "🍯",
+   "stress": "SYRup",
+   "lineRef": "22"
+  },
+  {
+   "word": "vanilla",
+   "vi": "va-ni",
+   "picture": "🌼",
+   "stress": "vaNILla",
+   "lineRef": "22"
+  },
+  {
+   "word": "black",
+   "vi": "đen (không sữa)",
+   "picture": "⚫",
+   "stress": "BLACK",
+   "lineRef": "23"
+  }
+ ],
+ "soundFocus": {
+  "target": "sh-ch-j",
+  "titleVi": "Âm sh, ch, j",
+  "titleEn": "sh, ch and j",
+  "tipVi": "Âm “sh” chu môi và thổi hơi: shot. Âm “ch” bật mạnh ở đầu: chocolate. Không đọc thành “s”.",
+  "items": [
+   "shot",
+   "chocolate"
+  ],
+  "tryEn": "Round your lips and push the air: {tail}",
+  "tryVi": "Chu môi và thổi hơi nhé: {tail}",
+  "passEn": "I can hear the sound.",
+  "passVi": "Nghe rõ âm rồi!"
+ }
 }

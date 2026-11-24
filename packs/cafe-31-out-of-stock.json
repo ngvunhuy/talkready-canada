@@ -260,6 +260,69 @@
     ],
     "minutes"
    ]
+  },
+  {
+   "id": "20",
+   "n": 20,
+   "en": "Sorry, no blueberry muffins today. Would you like a bagel instead? I can make it toasted.",
+   "vi": "Xin lỗi, hôm nay hết muffin việt quất. Bạn có muốn bánh bagel thay thế không? Tôi có thể nướng giòn.",
+   "keywords": [
+    "blueberry",
+    "bagel",
+    "toasted"
+   ]
+  },
+  {
+   "id": "21",
+   "n": 21,
+   "en": "Yes, we have skim milk. It's on the counter.",
+   "vi": "Có ạ, chúng tôi có sữa tách béo. Ở trên quầy ạ.",
+   "keywords": [
+    "skim"
+   ]
+  },
+  {
+   "id": "22",
+   "n": 22,
+   "en": "Sorry, we are out of bread today. I can make a toasted bagel with tomato.",
+   "vi": "Xin lỗi, hôm nay hết bánh mì. Tôi có thể làm bánh bagel nướng với cà chua.",
+   "keywords": [
+    "bread",
+    "bagel",
+    "tomato"
+   ]
+  },
+  {
+   "id": "23",
+   "n": 23,
+   "en": "Yes, the soup is still on. It's warm and good.",
+   "vi": "Vâng, súp vẫn còn. Súp ấm và ngon.",
+   "keywords": [
+    "soup",
+    "warm"
+   ]
+  },
+  {
+   "id": "24",
+   "n": 24,
+   "en": "We have soy, almond and skim milk.",
+   "vi": "Chúng tôi có sữa đậu nành, sữa hạnh nhân và sữa tách béo.",
+   "keywords": [
+    "soy",
+    "almond",
+    "skim"
+   ]
+  },
+  {
+   "id": "25",
+   "n": 25,
+   "en": "Sorry, no tomato soup today, and no bread. We have chicken soup.",
+   "vi": "Xin lỗi, hôm nay không có súp cà chua, và cũng hết bánh mì. Chúng tôi có súp gà.",
+   "keywords": [
+    "tomato",
+    "bread",
+    "chicken"
+   ]
   }
  ],
  "notes": [
@@ -353,6 +416,60 @@
    {
     "speaker": "you",
     "phrase": "11"
+   },
+   {
+    "speaker": "other",
+    "en": "Can I also get a blueberry muffin, warmed?",
+    "vi": "Cho tôi thêm một bánh muffin việt quất hâm nóng được không?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "20"
+   },
+   {
+    "speaker": "other",
+    "en": "Okay, a toasted bagel. Do you have skim milk for my coffee?",
+    "vi": "Được, một bánh bagel nướng. Có sữa tách béo cho cà phê của tôi không?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "21"
+   },
+   {
+    "speaker": "other",
+    "en": "Hi! Do you have bread for a tomato sandwich?",
+    "vi": "Chào! Có bánh mì để làm bánh kẹp cà chua không?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "22"
+   },
+   {
+    "speaker": "other",
+    "en": "Okay. Is the soup still on?",
+    "vi": "Được. Súp vẫn còn chứ?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "23"
+   },
+   {
+    "speaker": "other",
+    "en": "Do you have tomato soup today?",
+    "vi": "Hôm nay có súp cà chua không?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "25"
+   },
+   {
+    "speaker": "other",
+    "en": "What kind of milk do you have, then?",
+    "vi": "Vậy quán có những loại sữa nào?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "24"
    }
   ],
   "character": "baohoa"
@@ -638,5 +755,64 @@
    "13",
    "14"
   ]
+ },
+ "words": [
+  {
+   "word": "out",
+   "vi": "hết (hàng)",
+   "picture": "🚫",
+   "stress": "OUT",
+   "lineRef": "1"
+  },
+  {
+   "word": "board",
+   "vi": "bảng",
+   "picture": "📋",
+   "stress": "BOARD",
+   "lineRef": "4"
+  },
+  {
+   "word": "need",
+   "vi": "cần",
+   "picture": "❗",
+   "stress": "NEED",
+   "lineRef": "5"
+  },
+  {
+   "word": "instead",
+   "vi": "thay vào đó",
+   "picture": "🔄",
+   "stress": "inSTEAD",
+   "lineRef": "8"
+  },
+  {
+   "word": "everyone",
+   "vi": "mọi người",
+   "picture": "👥",
+   "stress": "EVeryone",
+   "lineRef": "d-5"
+  },
+  {
+   "word": "fine",
+   "vi": "được, ổn",
+   "picture": "👌",
+   "stress": "FINE",
+   "lineRef": "d-14"
+  }
+ ],
+ "soundFocus": {
+  "target": "ee-i",
+  "titleVi": "Âm “i” dài và ngắn",
+  "titleEn": "Long ee and short i",
+  "tipVi": "“ee” dài và căng: need. “i” ngắn và thả lỏng: milk, give. Kéo dài âm trong need hơn trong milk.",
+  "items": [
+   "need",
+   "milk",
+   "give"
+  ],
+  "tryEn": "Long or short? {tail}",
+  "tryVi": "Dài hay ngắn? Thử lại nhé: {tail}",
+  "passEn": "I can hear the vowel.",
+  "passVi": "Nghe rõ nguyên âm rồi!"
  }
 }
