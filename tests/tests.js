@@ -2063,30 +2063,34 @@ async function main() {
       // same session, progress intact. A Simple profile's Me has no such control (S-3).
       {
         const { renderMe } = await import("../js/ui/me.js");
-        const back = async how => {
+        const back = async (how, onboarded) => {
           if (how === "device") config.setGlobal("guest_simple_mode", true);
           try {
             enter("guest", how === "session");
             const live = state, id = storage.activeId();
-            state.packs["cafe-counter"] = { lessons: 1 }; state.streak.count = 2; addPracticeSeconds(30); // this session's progress
+            state.onboarded = onboarded; state.packs["cafe-counter"] = { lessons: 1 }; state.streak.count = 2; addPracticeSeconds(30); // this session's progress
             const before = JSON.stringify(state);
             const gone = [];
-            renderMe(view, h => gone.push(h));
+            const go = h => { const to = entryHash(h, config.isSimple()); gone.push(to); if (to === "#/me") renderMe(view, go); }; // the app's router rule
+            view.innerHTML = "";
+            renderMe(view, go);
             const btn = await until(() => view.querySelector(".simple-me #me-full"));
-            const r = { simpleBefore: config.isSimple(), button: !!btn, height: btn ? Math.round(btn.getBoundingClientRect().height) : 0 };
+            const r = { onboarded, simpleBefore: config.isSimple(), button: !!btn, height: btn ? Math.round(btn.getBoundingClientRect().height) : 0 };
             if (btn) btn.click();
-            await until(() => !view.querySelector(".simple-me") && view.querySelector(".stats"));
-            return Object.assign(r, { full: !config.isSimple() && !view.querySelector(".simple-me") && !!view.querySelector(".stats"), left: gone,
+            if (onboarded) await until(() => !view.querySelector(".simple-me") && view.querySelector(".stats"));
+            return Object.assign(r, { full: !config.isSimple(), routed: gone.join(), fullMe: !view.querySelector(".simple-me") && !!view.querySelector(".stats"),
               sameSession: storage.isGuest() && storage.activeId() === id && storage.state === live, progress: JSON.stringify(state) === before && state.packs["cafe-counter"].lessons === 1 });
           } finally { config.setGlobal("guest_simple_mode", undefined); }
         };
-        const viaDevice = await back("device"), viaSession = await back("session");
+        // Before first-run setup, Full sends the learner to Full's first screen (placement), as for a Full profile; after it, to Full Me.
+        const viaDevice = await back("device", false), viaSession = await back("session", true);
         const pid = enter("profile", true);
         renderMe(view, () => {});
         await until(() => view.querySelector(".simple-me #me-switch"));
         const profileMe = { simple: !!view.querySelector(".simple-me"), button: !!view.querySelector("#me-full") };
         config.setProfile(pid, "simple_mode", undefined); storage.deleteProfile(pid); made.splice(made.indexOf(pid), 1);
-        const ok = r => r.simpleBefore && r.button && r.height >= 56 && r.full && r.sameSession && r.progress && !r.left.length;
+        const ok = r => r.simpleBefore && r.button && r.height >= 56 && r.full && r.sameSession && r.progress &&
+          (r.onboarded ? r.routed === "#/me" && r.fullMe : r.routed === "#/placement");
         check("G-1: a Simple Guest switches back to Full in the app (Simple Me), from the device setting and from a session setting: same session, progress intact; a Simple profile's Me has no such control " +
           JSON.stringify({ viaDevice, viaSession, profileMe }), ok(viaDevice) && ok(viaSession) && profileMe.simple && !profileMe.button);
       }
