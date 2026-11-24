@@ -75,7 +75,7 @@ export function soundFocus(body, ctx) {
       listenRow(word, "you", { line }) + '<div id="sf-box"></div></div>';
     speak(word, { line });
     widget = mountSpeakCheck(body.querySelector("#sf-box"), {
-      phrases: [{ en: word, keywords: [word] }], line, doneOnPass: true,
+      phrases: [{ en: word, keywords: [word] }], line, doneOnPass: true, exact: true,
       tryMsg: { en: copy("tryEn", "Hold the ending: {tail}"), vi: copy("tryVi", "Thử giữ âm cuối nhé: {tail}") },
       onDone: r => {
         if (!(r && r.pass && !r.self && !r.typed)) { i++; return show(); } // self-pass, typed or moved on: done

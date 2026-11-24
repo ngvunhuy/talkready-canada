@@ -1451,6 +1451,14 @@ async function main() {
         due > 0 && plan.slice(0, due).every(k => k.startsWith(P.id + "/w:")) && new Set(rv.map(x => x.k)).size === due &&
         rv.some(x => x.mode === "pick") && rv.every(x => x.pic === (x.mode === "say")));
 
+      {
+        // Sound focus matches exactly: "warm" must not pass a drill on the -ed of "warmed" (normal checks still stem).
+        const { check: kc } = await import("../js/speech/keywords.js");
+        const ex = { warmExact: kc(["warmed"], ["warm"], true).pass, warmedExact: kc(["warmed"], ["warmed"], true).pass,
+          thankExact: kc(["thanks"], ["thank you"], true).pass, warmStem: kc(["warmed"], ["warm"]).pass };
+        check("B-2a sound focus: exact match, “warm” / “thank” fail the -ed / -s drill, “warmed” passes; normal keyword checks still stem",
+          !ex.warmExact && ex.warmedExact && !ex.thankExact && ex.warmStem, JSON.stringify(ex));
+      }
       // A non-final sound focus (cafe-15, long ee / short i) uses its own retry and pass copy, not "Hold the ending".
       const ee = packs[11], sfc = { supported: !!SR, pack: ee.id };
       if (SR) {
