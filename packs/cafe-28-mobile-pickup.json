@@ -637,14 +637,14 @@
   "target": "final-clusters",
   "titleVi": "Cụm phụ âm cuối",
   "titleEn": "Final clusters",
-  "tipVi": "Hai phụ âm ở cuối từ: nói đủ cả hai. minutes: t + s. ordered: r + d.",
+  "tipVi": "Hai phụ âm ở cuối từ: nói đủ cả hai. minutes: t + s. Alex: k + s.",
   "items": [
    "minutes",
-   "ordered"
+   "Alex"
   ],
   "endings": {
    "minutes": "ts",
-   "ordered": "rd"
+   "Alex": "ks"
   }
  }
 }
