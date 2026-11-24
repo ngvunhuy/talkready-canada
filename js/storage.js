@@ -239,12 +239,13 @@ export const adminConfigData = () => db.admin;
 export const guestOverrides = () => (active && active.guest ? guestConfig : null);
 export function writeAdminConfig(next) { db.admin = cleanAdmin(next); persist(); }
 
-// Sets a saved profile's daily goal (the same value the learner picks on the Me page).
+// Sets a saved profile's (or the live Guest session's) daily goal (the same value the learner picks on the Me page).
 export function setProfileGoal(id, min) {
   const s = profileState(id);
   if (!s || !(getProfile(id) || (active && active.guest && active.id === id))) return;
   s.settings = s.settings || {};
   s.settings.goalMin = min;
+  if (active && active.guest && active.id === id) return; // Guest's goal stays in memory, like the rest of Guest's state
   persist();
 }
 

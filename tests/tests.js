@@ -2002,6 +2002,22 @@ async function main() {
         P.screens.length >= 8 && P.screens.join("\n") === G.screens.join("\n") && P.answers.join() === G.answers.join() && !!P.recommended && P.recommended === G.recommended &&
         JSON.stringify(P.reviewLater) === JSON.stringify(G.reviewLater) && P.srs.join() === G.srs.join() && P.start === G.start && P.onboarded && G.onboarded);
 
+      // Guest's daily goal stays in memory: no device write while Guest is active; a profile's goal is still saved.
+      {
+        enter("guest", false);
+        const realSet = Storage.prototype.setItem;
+        let writes = 0, g;
+        Storage.prototype.setItem = function (k, v) { if (k === "talkready.v2") writes++; return realSet.call(this, k, v); };
+        try { config.setProfile(config.GUEST, "goal_min", 5); g = { writes, goal: config.cfg("goal_min"), mem: state.settings.goalMin }; }
+        finally { Storage.prototype.setItem = realSet; }
+        const pid = enter("profile", false);
+        config.setProfile(pid, "goal_min", 5);
+        const disk = (JSON.parse(localStorage.getItem("talkready.v2")).data[pid].settings || {}).goalMin;
+        check("G-1: changing Guest's daily goal writes nothing to the device (the goal lives in memory); a profile's goal is still saved " + JSON.stringify({ guest: g, profileOnDisk: disk }),
+          g.writes === 0 && g.goal === 5 && g.mem === 5 && disk === 5);
+        storage.deleteProfile(pid); made.splice(made.indexOf(pid), 1);
+      }
+
       // Device setting "Guest starts in Simple mode": off by default (a new profile's default); on = every Guest session is Simple from its first screen.
       const off = { guest: (enter("guest", false), config.isSimple()), entry: entryHash("#/", config.isSimple()) };
       config.setGlobal("guest_simple_mode", true);
