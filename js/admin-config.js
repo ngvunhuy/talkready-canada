@@ -28,6 +28,7 @@ export const KEYS = {
   simple_mode:                { type: "boolean", def: false, scope: "profile" },
   audio_only:                 { type: "boolean", def: false, scope: "profile" }, // admin override (product default off): hide English in listen-and-pick + drills until answered. The dialogue step is always listen-first.
   simple_picker_guest:        { type: "boolean", def: false, scope: "global" }, // show Guest on the Simple picker
+  guest_simple_mode:          { type: "boolean", def: false, scope: "global" }, // every Guest session starts in Simple mode (a device setting, not progress); off = same default as a new profile
 };
 
 function valid(key, v) {
@@ -83,12 +84,15 @@ export function cfg(key, profileId = activeId()) {
   if (k.scope !== "global" && profileId) {
     const o = getOverride(profileId, key);
     if (o !== undefined) return o;
+    if (key === "simple_mode" && profileId === GUEST) return getGlobal("guest_simple_mode");
     if (k.simpleDef !== undefined && isSimple(profileId)) return copy(k.simpleDef);
   }
   return k.scope === "profile" ? copy(k.def) : getGlobal(key);
 }
 
 export const isSimple = (profileId = activeId()) => cfg("simple_mode", profileId) === true;
+// What simple_mode is with no override: Guest follows the device's "Guest starts in Simple mode"; a profile starts in Full.
+export const simpleDefault = profileId => profileId === GUEST && getGlobal("guest_simple_mode") === true;
 // The profile picker is device-wide: it is Simple while any saved profile is in Simple mode.
 export const simplePicker = () => profiles().some(p => isSimple(p.id));
 

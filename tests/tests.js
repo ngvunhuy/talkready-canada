@@ -2001,6 +2001,27 @@ async function main() {
         JSON.stringify({ questions: G.screens.length, recommended: [P.recommended, G.recommended], diff: P.screens.findIndex((s, i) => s !== G.screens[i]), answers: G.answers.length }),
         P.screens.length >= 8 && P.screens.join("\n") === G.screens.join("\n") && P.answers.join() === G.answers.join() && !!P.recommended && P.recommended === G.recommended &&
         JSON.stringify(P.reviewLater) === JSON.stringify(G.reviewLater) && P.srs.join() === G.srs.join() && P.start === G.start && P.onboarded && G.onboarded);
+
+      // Device setting "Guest starts in Simple mode": off by default (a new profile's default); on = every Guest session is Simple from its first screen.
+      const off = { guest: (enter("guest", false), config.isSimple()), entry: entryHash("#/", config.isSimple()) };
+      config.setGlobal("guest_simple_mode", true);
+      try {
+        enter("guest", false);
+        const first = { simple: config.isSimple(), entry: entryHash("#/", config.isSimple()) };
+        config.setProfile(config.GUEST, "simple_mode", false); // admin switches this Guest session back to Full
+        const backToFull = !config.isSimple() && entryHash("#/", config.isSimple()) === off.entry;
+        enter("guest", false);
+        const nextSession = config.isSimple();
+        const pid = enter("profile", false);
+        const profileFull = !config.isSimple() && !config.isSimple(pid);
+        storage.save();
+        const raw = localStorage.getItem("talkready.v2") || "";
+        const stored = JSON.parse(raw);
+        check("G-1: \"Guest starts in Simple mode\" is off by default like a new profile; when on, Guest is Simple from the first screen, admin can switch the session back to Full, profiles are unaffected, and only the device setting is stored " +
+          JSON.stringify({ off, first, backToFull, nextSession, profileFull }),
+          off.guest === false && config.KEYS.guest_simple_mode.def === false && off.entry === "#/placement" && first.simple && first.entry === "#/home" &&
+          backToFull && nextSession && profileFull && stored.admin.values.guest_simple_mode === true && !stored.admin.profiles[config.GUEST] && !stored.data[config.GUEST]);
+      } finally { config.setGlobal("guest_simple_mode", undefined); }
     } finally {
       Math.random = realRandom;
       sheets.forEach(l => l.remove());
