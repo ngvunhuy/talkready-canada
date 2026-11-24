@@ -310,8 +310,16 @@
    "en": "We take cash and card.",
    "vi": "Chúng tôi nhận tiền mặt và thẻ.",
    "keywords": [
-    "cash",
-    "card"
+    [
+     "we take",
+     "we accept",
+     "yes we"
+    ],
+    [
+     "cash and card",
+     "card and cash",
+     "both"
+    ]
    ]
   }
  ],
