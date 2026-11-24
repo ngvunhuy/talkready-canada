@@ -318,6 +318,8 @@
     [
      "cash and card",
      "card and cash",
+     "cash or card",
+     "card or cash",
      "both"
     ]
    ]

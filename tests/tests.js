@@ -1346,11 +1346,11 @@ async function main() {
       const { check: rk, keywordsFor: rkf } = await import("../js/speech/keywords.js");
       const youKw = (p, t) => rkf(t.you.map(id => p.phrases.find(x => String(x.id) === String(id))));
       const c09 = packs[4], c17 = packs[13], t09 = c09.roleplays[0].turns[1], t17 = c17.roleplays[0].turns.at(-1);
-      const pay = { echo09: rk(youKw(c09, t09), ["Do you take cash or card?"]).pass, model09: rk(youKw(c09, t09), ["We take cash and card."]).pass,
+      const pay = { echo09: rk(youKw(c09, t09), ["Do you take cash or card?"]).pass, model09: rk(youKw(c09, t09), ["We take cash and card."]).pass, or09: rk(youKw(c09, t09), ["We take cash or card."]).pass,
         wrong17: rk(youKw(c17, t17), ["Your total is ten dollars. Cash or card?"]).pass, model17: rk(youKw(c17, t17), ["Your total is twelve fifty. Cash or card?"]).pass,
         digits17: rk(youKw(c17, t17), ["Your total is $12.50. Cash or card?"]).pass };
       check("B-2a card/cash role-play turns: echoing the customer's question or a wrong total doesn't pass, the model answer does " + JSON.stringify(pay),
-        c09.id === "cafe-09-cash" && c17.id === "cafe-17-food-orders" && !pay.echo09 && pay.model09 && !pay.wrong17 && pay.model17 && pay.digits17);
+        c09.id === "cafe-09-cash" && c17.id === "cafe-17-food-orders" && !pay.echo09 && pay.model09 && pay.or09 && !pay.wrong17 && pay.model17 && pay.digits17);
       const count = (p, w) => {
         const pm = new Map(p.phrases.map(x => [String(x.id), x]));
         const en = r => r == null ? "" : typeof r === "object" ? (r.en || (pm.get(String(r.phrase)) || {}).en || "") : ((pm.get(String(r)) || {}).en || "");
