@@ -103,6 +103,7 @@ body.in-lesson .view { padding-top: 0; }
 .btn.mic { min-height: 96px; font-size: 1.25rem; border-radius: var(--r-lg); }
 .btn.mic.listening, .btn.recording { background: var(--ink); color: var(--bg); box-shadow: var(--sh-2); }
 .btn.mic.listening .vi, .btn.recording .vi { color: inherit; opacity: .8; }
+.btn.mic.preparing { opacity: .7; cursor: progress; }
 .btn.mic.listening::before, .btn.recording::before { content: ""; position: absolute; inset: -8px; border-radius: 30px; border: 4px solid var(--primary); opacity: 0; pointer-events: none; }
 .pulse { display: inline-block; }
 .link { display: block; width: 100%; min-height: var(--tap); background: none; border: 0; color: var(--sky-ink); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; padding: 8px; }

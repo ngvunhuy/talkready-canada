@@ -2313,6 +2313,24 @@ async function main() {
         box.querySelector("#sc-stop").click();
         await until(() => box.querySelector('[data-state="pass"], [data-state="fail"]'), 5000);
         sr.stopKeeps = !!box.querySelector('[data-state="pass"]') && starts.length === 1; w.destroy();
+        // "speak now" only once the mic is open: a "Getting ready…" state (no invitation to speak) covers the audio
+        // release wait; words spoken right after the mic opens are kept.
+        const seen = [], t0 = performance.now();
+        let openAt = 0, startAt = 0;
+        const mo = new MutationObserver(() => {
+          const t = box.textContent;
+          const st = /speak now/.test(t) ? "speak" : /Getting ready/.test(t) ? "prep" : "";
+          if (st && seen[seen.length - 1]?.st !== st) seen.push({ st, at: performance.now(), stop: !!box.querySelector("#sc-stop") });
+        });
+        mo.observe(box, { childList: true, subtree: true, characterData: true });
+        starts = []; script = [r => { startAt = performance.now(); setTimeout(() => { openAt = performance.now(); r.onstart(); interim(r, "hi what can I get for you today", true); r.onend(); }, 250); }];
+        w = mount(); box.querySelector("#sc-mic").click();
+        await until(() => box.querySelector('[data-state="pass"], [data-state="fail"]'), 5000);
+        mo.disconnect();
+        const prep = seen.find(x => x.st === "prep"), speak = seen.find(x => x.st === "speak");
+        sr.prep = { order: seen.map(x => x.st).join(">"), prepFirst: !!prep && (!speak || prep.at <= speak.at), prepNoStop: !!prep && !prep.stop,
+          releasedFirst: startAt - t0 >= tts.release.settleMs, labelAfterOpen: !!speak && speak.at >= openAt, pass: !!box.querySelector('[data-state="pass"]') };
+        w.destroy();
         // en-CA not available on this device → en-US, and the language used is recorded
         starts = []; script = [r => r.onerror({ error: "language-not-supported" }), r => { interim(r, "hi what can I get for you today", true); r.onend(); }];
         w = mount(); box.querySelector("#sc-mic").click();
@@ -2320,9 +2338,9 @@ async function main() {
         sr.lang = { tried: starts.slice(), used: rec.lastLang, pass: !!box.querySelector('[data-state="pass"]') }; w.destroy();
         box.remove();
       }
-      check("owner F1 (mocked recognition): live interim transcript, one auto-retry on an empty result, the stop tap keeps the words, en-CA then en-US recorded " + (sr.supported ? "" : "(skipped: no native recognition) ") + JSON.stringify(sr),
+      check("owner F1 (mocked recognition): “Getting ready…” until the mic opens, then “speak now” (speech right after is kept); live interim transcript, one auto-retry on an empty result, the stop tap keeps the words, en-CA then en-US recorded " + (sr.supported ? "" : "(skipped: no native recognition) ") + JSON.stringify(sr),
         !sr.supported || (/hi what can I/.test(sr.live || "") && sr.livePass && sr.retry.starts === 2 && sr.retry.pass && sr.empty.starts === 2 && sr.empty.code === "no-speech" && sr.empty.paths === 3 &&
-          sr.stopKeeps && sr.lang.tried.join() === "en-CA,en-US" && sr.lang.used === "en-US" && sr.lang.pass));
+          sr.stopKeeps && sr.prep.prepFirst && sr.prep.prepNoStop && sr.prep.releasedFirst && sr.prep.labelAfterOpen && sr.prep.pass && sr.lang.tried.join() === "en-CA,en-US" && sr.lang.used === "en-US" && sr.lang.pass));
     } finally {
       proto.play = realPlay; if (synth) synth.speak = realSpeak;
       if (realSR) Object.assign(SR.prototype, realSR);
