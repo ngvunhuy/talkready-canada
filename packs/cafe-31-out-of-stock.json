@@ -316,8 +316,8 @@
   {
    "id": "25",
    "n": 25,
-   "en": "Sorry, no tomato soup today. We have bread and chicken soup.",
-   "vi": "Xin lỗi, hôm nay không có súp cà chua. Chúng tôi có bánh mì và súp gà.",
+   "en": "Sorry, no tomato soup today, and no bread. We have chicken soup.",
+   "vi": "Xin lỗi, hôm nay không có súp cà chua, và cũng hết bánh mì. Chúng tôi có súp gà.",
    "keywords": [
     "tomato",
     "bread",
