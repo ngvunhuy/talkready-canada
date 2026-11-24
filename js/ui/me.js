@@ -10,7 +10,7 @@ import { goalRing, weekStrip } from "./home.js";
 import { goalProgress } from "../retention.js";
 import { esc, bi, biVi, button, confirmBi } from "./dom.js";
 import { canDoList, canDoHTML } from "../learning/real-world.js";
-import { cfg, isSimple, packVisible } from "../admin-config.js";
+import { cfg, isSimple, packVisible, setProfile, GUEST } from "../admin-config.js";
 import { lockedForMe } from "./packs.js";
 import { suggestedStart } from "../learning/placement.js";
 import { loadAllPacks } from "../content-loader.js";
@@ -96,6 +96,7 @@ export function renderMe(root, go) {
 
 // Simple Me: who I am, switch user, Review, two achievement lines, Help. Read-only: no settings,
 // no backup, no edit, no admin, no reset; nothing here can change or delete learning data.
+// Guest only: a way back to Full mode for this session (a profile is switched back by admin, without losing anything).
 async function renderSimpleMe(root, go) {
   const packs = await loadAllPacks();
   const done = packs.filter(p => {
@@ -110,10 +111,13 @@ async function renderSimpleMe(root, go) {
       '<p id="me-done"><span aria-hidden="true">🏆</span> <b>' + done + "</b> " + biVi(done === 1 ? "situation completed" : "situations completed", "tình huống đã hoàn thành") + "</p>" +
     "</section>" + canDoHTML(canDoList(packs)) +
     button({ en: "Help", vi: "Trợ giúp", icon: "❓", kind: "secondary", id: "me-help", viFirst: true }) +
+    (isGuest() ? button({ en: "Switch to Full mode", vi: "Chuyển sang chế độ đầy đủ", icon: "↩️", kind: "secondary", id: "me-full", viFirst: true }) : "") +
     "</div>";
   root.querySelector("#me-switch").onclick = () => go("#/profiles");
   root.querySelector("#me-review").onclick = () => go("#/review");
   root.querySelector("#me-help").onclick = () => go("#/help");
+  const full = root.querySelector("#me-full");
+  if (full) full.onclick = () => { setProfile(GUEST, "simple_mode", false); go("#/me"); }; // this session only; its progress stays. Re-routed, so Full's first-run rules apply
 }
 
 function profileCard(p, { simple = false } = {}) {
