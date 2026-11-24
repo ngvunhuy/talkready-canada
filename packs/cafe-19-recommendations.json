@@ -226,6 +226,61 @@
      "milk"
     ]
    ]
+  },
+  {
+   "id": "18",
+   "n": 18,
+   "en": "We have green tea and mint tea. Both are good with honey.",
+   "vi": "Chúng tôi có trà xanh và trà bạc hà. Cả hai đều ngon với mật ong.",
+   "keywords": [
+    "green",
+    "mint",
+    "honey"
+   ]
+  },
+  {
+   "id": "19",
+   "n": 19,
+   "en": "Good choice! A small green tea with honey. Stay warm!",
+   "vi": "Lựa chọn hay! Một trà xanh nhỏ với mật ong. Giữ ấm nhé!",
+   "keywords": [
+    "green",
+    "honey",
+    "warm"
+   ]
+  },
+  {
+   "id": "20",
+   "n": 20,
+   "en": "Our bagel with bacon is very popular. It's toasted and warm.",
+   "vi": "Bánh bagel với thịt xông khói rất được ưa chuộng. Bánh được nướng giòn và ấm.",
+   "keywords": [
+    "bagel",
+    "bacon",
+    "toasted"
+   ]
+  },
+  {
+   "id": "21",
+   "n": 21,
+   "en": "No nuts. But let me check the label. I never guess with an allergy.",
+   "vi": "Không có hạt. Nhưng để tôi kiểm tra nhãn. Với dị ứng tôi không bao giờ đoán.",
+   "keywords": [
+    "nuts",
+    "guess",
+    "allergy"
+   ]
+  },
+  {
+   "id": "22",
+   "n": 22,
+   "en": "This kind is whole wheat bread. It's great toasted. Enjoy!",
+   "vi": "Loại này là bánh mì nguyên cám. Nướng lên rất ngon. Chúc ngon miệng!",
+   "keywords": [
+    "kind",
+    "bread",
+    "toasted"
+   ]
   }
  ],
  "notes": [
@@ -301,6 +356,51 @@
    {
     "speaker": "you",
     "phrase": "12"
+   },
+   {
+    "speaker": "other",
+    "en": "Oh, one more question. What kind of tea do you have? My friend likes green tea with honey.",
+    "vi": "À, thêm một câu hỏi. Bạn có những loại trà nào? Bạn tôi thích trà xanh với mật ong."
+   },
+   {
+    "speaker": "you",
+    "phrase": "18"
+   },
+   {
+    "speaker": "other",
+    "en": "Great. One small green tea with honey, please. It's cold and snowing outside!",
+    "vi": "Tuyệt. Cho một trà xanh cỡ nhỏ với mật ong nhé. Ngoài trời lạnh và đang có tuyết!"
+   },
+   {
+    "speaker": "you",
+    "phrase": "19"
+   },
+   {
+    "speaker": "other",
+    "en": "Hi! What's good for breakfast? I want something to eat with my coffee.",
+    "vi": "Chào! Bữa sáng có món gì ngon? Tôi muốn ăn gì đó với cà phê."
+   },
+   {
+    "speaker": "you",
+    "phrase": "20"
+   },
+   {
+    "speaker": "other",
+    "en": "Does it have nuts? I have a nut allergy.",
+    "vi": "Bánh có hạt không? Tôi bị dị ứng hạt."
+   },
+   {
+    "speaker": "you",
+    "phrase": "21"
+   },
+   {
+    "speaker": "other",
+    "en": "What kind of bread do you have? Is it good for breakfast?",
+    "vi": "Bạn có loại bánh mì nào? Ăn sáng có ngon không?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "22"
    }
   ],
   "character": "lucie"

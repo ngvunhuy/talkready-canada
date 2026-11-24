@@ -266,6 +266,59 @@
     ],
     "minutes"
    ]
+  },
+  {
+   "id": "19",
+   "n": 19,
+   "en": "One small drip coffee with skim milk and sugar. Sorry about the machine!",
+   "vi": "Một cà phê nhỏ giọt cỡ nhỏ với sữa tách béo và đường. Xin lỗi vì cái máy nhé!",
+   "keywords": [
+    "small",
+    "skim",
+    "sugar"
+   ]
+  },
+  {
+   "id": "20",
+   "n": 20,
+   "en": "I think so. Come back tomorrow for your usual latte.",
+   "vi": "Tôi nghĩ là được. Mai bạn quay lại uống ly latte như mọi khi nhé.",
+   "keywords": [
+    "tomorrow",
+    "usual"
+   ]
+  },
+  {
+   "id": "21",
+   "n": 21,
+   "en": "No, we're not closed. The espresso machine is off, but we have drip coffee.",
+   "vi": "Không, chúng tôi không đóng cửa. Máy espresso tắt, nhưng có cà phê nhỏ giọt.",
+   "keywords": [
+    "closed",
+    "drip"
+   ]
+  },
+  {
+   "id": "22",
+   "n": 22,
+   "en": "Sure. A drip coffee and a toasted bagel. Your total is five fifty.",
+   "vi": "Dạ. Một cà phê nhỏ giọt và một bánh bagel nướng. Tổng cộng năm đô năm mươi.",
+   "keywords": [
+    "toasted",
+    "bagel",
+    "total"
+   ]
+  },
+  {
+   "id": "23",
+   "n": 23,
+   "en": "Yes, it's locked. Let me unlock it for you. I promise it will be quick.",
+   "vi": "Có, đang khóa. Để tôi mở cho bạn. Tôi hứa sẽ nhanh thôi.",
+   "keywords": [
+    "locked",
+    "unlock",
+    "promise"
+   ]
   }
  ],
  "notes": [
@@ -354,6 +407,51 @@
    {
     "speaker": "you",
     "phrase": "9"
+   },
+   {
+    "speaker": "other",
+    "en": "Okay, a drip coffee, then. Small, with skim milk and sugar.",
+    "vi": "Vậy cho một cà phê pha nhỏ giọt. Cỡ nhỏ, với sữa tách béo và đường."
+   },
+   {
+    "speaker": "you",
+    "phrase": "19"
+   },
+   {
+    "speaker": "other",
+    "en": "No problem. Will the machine work tomorrow?",
+    "vi": "Không sao. Ngày mai máy chạy được không?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "20"
+   },
+   {
+    "speaker": "other",
+    "en": "Hi. Is the café closed? I see a sign on the machine.",
+    "vi": "Chào. Quán đóng cửa à? Tôi thấy có biển trên máy."
+   },
+   {
+    "speaker": "you",
+    "phrase": "21"
+   },
+   {
+    "speaker": "other",
+    "en": "Okay. Can I get a drip coffee and a bagel? Toasted, please.",
+    "vi": "Được. Cho tôi một cà phê nhỏ giọt và một bánh bagel nhé? Nướng giòn."
+   },
+   {
+    "speaker": "you",
+    "phrase": "22"
+   },
+   {
+    "speaker": "other",
+    "en": "Is the washroom locked?",
+    "vi": "Nhà vệ sinh có khóa không?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "23"
    }
   ],
   "character": "baohoa"

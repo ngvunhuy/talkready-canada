@@ -286,6 +286,57 @@
     "thursday",
     "shift"
    ]
+  },
+  {
+   "id": "20",
+   "n": 20,
+   "en": "Maybe. I'll check my week and tell you tomorrow.",
+   "vi": "Có thể. Tôi sẽ xem lịch tuần của tôi và báo bạn ngày mai.",
+   "keywords": [
+    "week",
+    "tomorrow"
+   ]
+  },
+  {
+   "id": "21",
+   "n": 21,
+   "en": "Yes, my break is at ten. I promise I'll be on time.",
+   "vi": "Đúng, tôi nghỉ lúc mười giờ. Tôi hứa sẽ đến đúng giờ.",
+   "keywords": [
+    "break",
+    "promise"
+   ]
+  },
+  {
+   "id": "22",
+   "n": 22,
+   "en": "Yes, it's closed on Monday. I'll work Tuesday and Wednesday next week.",
+   "vi": "Biết rồi, thứ Hai đóng cửa. Tuần sau tôi làm thứ Ba và thứ Tư.",
+   "keywords": [
+    "closed",
+    "week"
+   ]
+  },
+  {
+   "id": "23",
+   "n": 23,
+   "en": "Sure. Let me point to it. Saturday is Leo, and Wednesday is me.",
+   "vi": "Được. Để tôi chỉ cho. Thứ Bảy là Leo, thứ Tư là tôi.",
+   "keywords": [
+    "point",
+    "Saturday"
+   ]
+  },
+  {
+   "id": "24",
+   "n": 24,
+   "en": "Yes, a quarter to seven, same time. See you soon!",
+   "vi": "Đúng, bảy giờ kém mười lăm, cùng giờ. Hẹn sớm gặp lại!",
+   "keywords": [
+    "quarter",
+    "same",
+    "soon"
+   ]
   }
  ],
  "notes": [
@@ -368,8 +419,53 @@
     "vi": "(Chị Mai Anh nói) Giờ báo anh Jake nhé?"
    },
    {
+    "speaker": "other",
+    "en": "Do you want to swap again next week?",
+    "vi": "Tuần sau bạn có muốn đổi ca nữa không?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "20"
+   },
+   {
+    "speaker": "other",
+    "en": "Okay. Is your break at ten on Wednesday?",
+    "vi": "Được. Giờ nghỉ của bạn thứ Tư là lúc mười giờ à?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "21"
+   },
+   {
     "speaker": "you",
     "phrase": "5"
+   },
+   {
+    "speaker": "other",
+    "en": "Hey, the café is closed on Monday. Did you know?",
+    "vi": "Này, thứ Hai quán đóng cửa đấy. Bạn biết chưa?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "22"
+   },
+   {
+    "speaker": "other",
+    "en": "Can you show me the new schedule?",
+    "vi": "Bạn cho tôi xem lịch mới được không?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "23"
+   },
+   {
+    "speaker": "other",
+    "en": "My new shift starts at a quarter to seven. Same time next week?",
+    "vi": "Ca mới của tôi bắt đầu lúc bảy giờ kém mười lăm. Tuần sau cũng giờ đó chứ?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "24"
    }
   ],
   "character": "baohoa"

@@ -327,6 +327,66 @@
     "read",
     "back"
    ]
+  },
+  {
+   "id": "26",
+   "n": 26,
+   "en": "Ask the customer to say it again slowly, or to point to the menu.",
+   "vi": "Nhờ khách nói lại chậm hơn, hoặc chỉ vào thực đơn.",
+   "keywords": [
+    "slowly",
+    "point"
+   ]
+  },
+  {
+   "id": "27",
+   "n": 27,
+   "en": "Always check. Some customers have an allergy. If you're not sure, ask Jake. Never guess.",
+   "vi": "Luôn kiểm tra. Có khách bị dị ứng. Nếu không chắc, hỏi Jake. Đừng bao giờ đoán.",
+   "keywords": [
+    "allergy",
+    "guess"
+   ]
+  },
+  {
+   "id": "28",
+   "n": 28,
+   "en": "Yes, one question. How do I find the order number?",
+   "vi": "Có, một câu hỏi. Em tìm số đơn ở đâu?",
+   "keywords": [
+    "question",
+    "number"
+   ]
+  },
+  {
+   "id": "29",
+   "n": 29,
+   "en": "Thanks. I promise I'll learn fast.",
+   "vi": "Cảm ơn chị. Em hứa sẽ học nhanh.",
+   "keywords": [
+    "promise",
+    "learn"
+   ]
+  },
+  {
+   "id": "30",
+   "n": 30,
+   "en": "Ask: “What do you mean?” Ask them to point to it, or to speak slowly.",
+   "vi": "Hỏi: “Ý bạn là gì?” Nhờ khách chỉ vào món đó, hoặc nói chậm lại.",
+   "keywords": [
+    "mean",
+    "point",
+    "slowly"
+   ]
+  },
+  {
+   "id": "31",
+   "n": 31,
+   "en": "Thanks. See you next week!",
+   "vi": "Cảm ơn chị. Hẹn gặp tuần sau!",
+   "keywords": [
+    "week"
+   ]
   }
  ],
  "notes": [
@@ -430,8 +490,62 @@
     "vi": "(Chị Mai Anh) Em hướng dẫn giỏi lắm!"
    },
    {
+    "speaker": "other",
+    "en": "What do I do if I don't understand an order?",
+    "vi": "Nếu em không hiểu món khách gọi thì em làm gì?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "26"
+   },
+   {
+    "speaker": "other",
+    "en": "And if a customer asks about nuts?",
+    "vi": "Còn nếu khách hỏi về các loại hạt?"
+   },
+   {
+    "speaker": "other",
+    "en": "Do you have a question about the register?",
+    "vi": "Em có câu hỏi gì về máy tính tiền không?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "28"
+   },
+   {
+    "speaker": "other",
+    "en": "Tap here. The number is on the left. Let me show you.",
+    "vi": "Chạm vào đây. Số đơn ở bên trái. Để chị chỉ cho."
+   },
+   {
+    "speaker": "you",
+    "phrase": "29"
+   },
+   {
+    "speaker": "other",
+    "en": "And what if I don't know what a customer wants to say?",
+    "vi": "Còn nếu em không hiểu khách muốn nói gì?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "30"
+   },
+   {
+    "speaker": "you",
+    "phrase": "27"
+   },
+   {
     "speaker": "you",
     "phrase": "20"
+   },
+   {
+    "speaker": "other",
+    "en": "Great. Remember, the café is closed on Monday. Oh, it's snowing outside. Drive safe!",
+    "vi": "Tốt. Nhớ là thứ Hai quán đóng cửa nhé. Ôi, bên ngoài có tuyết. Lái xe cẩn thận!"
+   },
+   {
+    "speaker": "you",
+    "phrase": "31"
    }
   ]
  },

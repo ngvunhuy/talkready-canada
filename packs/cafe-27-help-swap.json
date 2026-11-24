@@ -221,6 +221,46 @@
      "jake"
     ]
    ]
+  },
+  {
+   "id": "17",
+   "n": 17,
+   "en": "Sure. Here is a mug and a napkin. Green tea or mint tea?",
+   "vi": "Được. Cốc sứ và khăn giấy đây. Trà xanh hay trà bạc hà?",
+   "keywords": [
+    "mug",
+    "napkin"
+   ]
+  },
+  {
+   "id": "18",
+   "n": 18,
+   "en": "Sure. Ask your question. I promise I'll watch the register.",
+   "vi": "Được. Bạn cứ đi hỏi. Tôi hứa sẽ trông máy tính tiền.",
+   "keywords": [
+    "question",
+    "promise"
+   ]
+  },
+  {
+   "id": "19",
+   "n": 19,
+   "en": "No problem. I'll bring a clean tray.",
+   "vi": "Không sao. Tôi sẽ mang một khay sạch.",
+   "keywords": [
+    "bring",
+    "tray"
+   ]
+  },
+  {
+   "id": "20",
+   "n": 20,
+   "en": "It's in the fridge, on the left.",
+   "vi": "Ở trong tủ lạnh, bên trái.",
+   "keywords": [
+    "fridge",
+    "left"
+   ]
   }
  ],
  "notes": [
@@ -277,6 +317,20 @@
    },
    {
     "speaker": "other",
+    "en": "Can you bring me a mug and a napkin? A customer wants a hot tea for here.",
+    "vi": "Bạn mang cho tôi một cái cốc sứ và một tờ khăn giấy được không? Khách muốn một ly trà nóng uống tại chỗ."
+   },
+   {
+    "speaker": "you",
+    "phrase": "17"
+   },
+   {
+    "speaker": "other",
+    "en": "Mint tea, with honey. Thanks!",
+    "vi": "Trà bạc hà, với mật ong. Cảm ơn!"
+   },
+   {
+    "speaker": "other",
     "en": "The rush is over. Good job!",
     "vi": "Hết lúc đông khách rồi. Làm tốt lắm!"
    },
@@ -292,6 +346,33 @@
    {
     "speaker": "you",
     "phrase": "11"
+   },
+   {
+    "speaker": "other",
+    "en": "Can you cover my break at two? I have a question for Jake.",
+    "vi": "Bạn trực thay giờ nghỉ của tôi lúc hai giờ được không? Tôi có câu hỏi cho Jake."
+   },
+   {
+    "speaker": "you",
+    "phrase": "18"
+   },
+   {
+    "speaker": "other",
+    "en": "Thanks! Can you also bring a clean tray for table five?",
+    "vi": "Cảm ơn! Bạn mang thêm một cái khay sạch cho bàn năm được không?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "19"
+   },
+   {
+    "speaker": "other",
+    "en": "Can you point to the oat milk? I can't find it.",
+    "vi": "Bạn chỉ giúp tôi sữa yến mạch ở đâu được không? Tôi không tìm thấy."
+   },
+   {
+    "speaker": "you",
+    "phrase": "20"
    }
   ],
   "character": "baohoa"
@@ -627,7 +708,7 @@
    "vi": "giờ cao điểm",
    "picture": "🏃",
    "stress": "RUSH",
-   "lineRef": "d-7"
+   "lineRef": "d-10"
   },
   {
    "word": "saved",

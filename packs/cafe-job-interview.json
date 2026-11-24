@@ -671,6 +671,47 @@
     "write",
     "down"
    ]
+  },
+  {
+   "id": "46",
+   "n": 46,
+   "en": "I ask them to say it again slowly, or I point to the menu.",
+   "vi": "Tôi nhờ họ nói lại chậm hơn, hoặc tôi chỉ vào thực đơn.",
+   "keywords": [
+    "slowly",
+    "point",
+    "menu"
+   ]
+  },
+  {
+   "id": "47",
+   "n": 47,
+   "en": "I ask: “Sorry, what do you mean?” I want to understand the customer.",
+   "vi": "Tôi hỏi: “Xin lỗi, ý bạn là gì?” Tôi muốn hiểu khách.",
+   "keywords": [
+    "mean",
+    "understand"
+   ]
+  },
+  {
+   "id": "48",
+   "n": 48,
+   "en": "I say, “Good question. Let me ask my manager.” I never guess.",
+   "vi": "Tôi nói: “Câu hỏi hay. Để tôi hỏi quản lý.” Tôi không bao giờ đoán.",
+   "keywords": [
+    "question",
+    "manager"
+   ]
+  },
+  {
+   "id": "49",
+   "n": 49,
+   "en": "I ask: “How do you spell that?” Then I write it on the cup.",
+   "vi": "Tôi hỏi: “Tên bạn đánh vần thế nào?” Rồi tôi viết lên cốc.",
+   "keywords": [
+    "spell",
+    "cup"
+   ]
   }
  ],
  "notes": [
@@ -737,6 +778,42 @@
    {
     "speaker": "you",
     "phrase": "13"
+   },
+   {
+    "speaker": "other",
+    "en": "What do you do when a customer speaks very fast?",
+    "vi": "Bạn làm gì khi khách nói rất nhanh?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "46"
+   },
+   {
+    "speaker": "other",
+    "en": "What do you do if a customer asks a question and you don't know the answer?",
+    "vi": "Bạn làm gì nếu khách hỏi một câu mà bạn không biết câu trả lời?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "48"
+   },
+   {
+    "speaker": "other",
+    "en": "And if you don't know how to spell a name?",
+    "vi": "Còn nếu bạn không biết đánh vần một cái tên?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "49"
+   },
+   {
+    "speaker": "other",
+    "en": "Good. And what if you don't understand a question?",
+    "vi": "Tốt. Còn nếu bạn không hiểu một câu hỏi thì sao?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "47"
    },
    {
     "speaker": "other",

@@ -368,6 +368,70 @@
     "need",
     "manager"
    ]
+  },
+  {
+   "id": "30",
+   "n": 30,
+   "en": "Sure. An almond milk latte with an extra shot. Your total is six fifty.",
+   "vi": "Dạ. Một latte sữa hạnh nhân thêm một shot. Tổng cộng là sáu đô năm mươi.",
+   "keywords": [
+    "almond",
+    "shot",
+    "total"
+   ]
+  },
+  {
+   "id": "31",
+   "n": 31,
+   "en": "Thank you. Here is your change and your receipt.",
+   "vi": "Cảm ơn. Tiền thối và hóa đơn của bạn đây.",
+   "keywords": [
+    "change",
+    "receipt"
+   ]
+  },
+  {
+   "id": "32",
+   "n": 32,
+   "en": "Let me check. I don't want to guess. Yes, it has nuts. Sorry!",
+   "vi": "Để tôi kiểm tra. Tôi không muốn đoán. Có, bánh có hạt. Xin lỗi!",
+   "keywords": [
+    "check",
+    "guess",
+    "nuts"
+   ]
+  },
+  {
+   "id": "33",
+   "n": 33,
+   "en": "Sure. A toasted bagel and a cup of water. Thank you for your patience.",
+   "vi": "Dạ. Một bánh bagel nướng và một cốc nước. Cảm ơn bạn đã kiên nhẫn.",
+   "keywords": [
+    "toasted",
+    "bagel",
+    "cup"
+   ]
+  },
+  {
+   "id": "34",
+   "n": 34,
+   "en": "Sure, you can eat here. Here is a plate. Enjoy!",
+   "vi": "Dạ được, bạn ăn ở đây nhé. Đĩa của bạn đây. Chúc ngon miệng!",
+   "keywords": [
+    "eat",
+    "plate",
+    "enjoy"
+   ]
+  },
+  {
+   "id": "35",
+   "n": 35,
+   "en": "Yes, I promise. Two more minutes.",
+   "vi": "Dạ, tôi hứa. Hai phút nữa thôi.",
+   "keywords": [
+    "promise",
+    "minutes"
+   ]
   }
  ],
  "notes": [
@@ -455,6 +519,60 @@
    {
     "speaker": "you",
     "phrase": "18"
+   },
+   {
+    "speaker": "other",
+    "en": "Okay. Can I have the latte with almond milk and an extra shot?",
+    "vi": "Được rồi. Cho tôi ly latte với sữa hạnh nhân và thêm một shot nhé?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "30"
+   },
+   {
+    "speaker": "other",
+    "en": "Fine. Here is a twenty-dollar bill.",
+    "vi": "Được. Đây là tờ hai mươi đô."
+   },
+   {
+    "speaker": "you",
+    "phrase": "31"
+   },
+   {
+    "speaker": "other",
+    "en": "Excuse me, does this muffin have nuts? My son has an allergy.",
+    "vi": "Xin lỗi, bánh muffin này có hạt không? Con trai tôi bị dị ứng."
+   },
+   {
+    "speaker": "you",
+    "phrase": "32"
+   },
+   {
+    "speaker": "other",
+    "en": "Okay. Then a bagel, toasted, please. And a cup of water.",
+    "vi": "Được. Vậy cho một bánh bagel nướng nhé. Và một cốc nước."
+   },
+   {
+    "speaker": "you",
+    "phrase": "33"
+   },
+   {
+    "speaker": "other",
+    "en": "Can I eat here?",
+    "vi": "Tôi ăn ở đây được không?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "34"
+   },
+   {
+    "speaker": "other",
+    "en": "Will my drink be ready soon?",
+    "vi": "Đồ uống của tôi sắp có chưa?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "35"
    }
   ]
  },

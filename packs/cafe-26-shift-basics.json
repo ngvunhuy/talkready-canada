@@ -226,6 +226,68 @@
      "register"
     ]
    ]
+  },
+  {
+   "id": "17",
+   "n": 17,
+   "en": "Okay. The croissant tray is on the shelf.",
+   "vi": "Vâng. Khay bánh sừng bò đã ở trên kệ.",
+   "keywords": [
+    "croissant",
+    "tray",
+    "shelf"
+   ]
+  },
+  {
+   "id": "18",
+   "n": 18,
+   "en": "Thanks. I'll keep the key and unlock it at nine.",
+   "vi": "Cảm ơn. Tôi sẽ giữ chìa khóa và mở khóa lúc chín giờ.",
+   "keywords": [
+    "key",
+    "unlock"
+   ]
+  },
+  {
+   "id": "19",
+   "n": 19,
+   "en": "Sure. I'll unlock the back door at four for the bread.",
+   "vi": "Được. Tôi sẽ mở khóa cửa sau lúc bốn giờ để nhận bánh mì.",
+   "keywords": [
+    "unlock",
+    "door",
+    "bread"
+   ]
+  },
+  {
+   "id": "20",
+   "n": 20,
+   "en": "Got it. The key is on the shelf.",
+   "vi": "Rõ rồi. Chìa khóa ở trên kệ.",
+   "keywords": [
+    "key",
+    "shelf"
+   ]
+  },
+  {
+   "id": "21",
+   "n": 21,
+   "en": "A quarter past twelve. Got it.",
+   "vi": "Mười hai giờ mười lăm. Rõ rồi.",
+   "keywords": [
+    "quarter",
+    "twelve"
+   ]
+  },
+  {
+   "id": "22",
+   "n": 22,
+   "en": "Yes, there is a loonie roll and a twenty-dollar bill in the register.",
+   "vi": "Có, trong máy tính tiền có một cuộn đồng một đô và một tờ hai mươi đô.",
+   "keywords": [
+    "loonie",
+    "bill"
+   ]
   }
  ],
  "notes": [
@@ -270,6 +332,42 @@
     "speaker": "other",
     "en": "Count the cash first, then open the register.",
     "vi": "Đếm tiền trước, rồi mở quầy thu ngân."
+   },
+   {
+    "speaker": "other",
+    "en": "Do we have a loonie roll for change?",
+    "vi": "Mình có cuộn đồng một đô để thối tiền không?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "22"
+   },
+   {
+    "speaker": "other",
+    "en": "And put the croissant tray on the top shelf, please.",
+    "vi": "Và đặt khay bánh sừng bò lên kệ trên cùng nhé."
+   },
+   {
+    "speaker": "you",
+    "phrase": "17"
+   },
+   {
+    "speaker": "other",
+    "en": "Good. The back door is locked. Here is the key.",
+    "vi": "Tốt. Cửa sau đang khóa. Chìa khóa đây."
+   },
+   {
+    "speaker": "you",
+    "phrase": "18"
+   },
+   {
+    "speaker": "other",
+    "en": "Your lunch break is at a quarter past twelve.",
+    "vi": "Giờ nghỉ trưa của bạn là mười hai giờ mười lăm."
+   },
+   {
+    "speaker": "you",
+    "phrase": "21"
    },
    {
     "speaker": "other",
@@ -320,6 +418,24 @@
     "speaker": "other",
     "en": "Got it. Thanks!",
     "vi": "Rõ rồi. Cảm ơn!"
+   },
+   {
+    "speaker": "other",
+    "en": "One more thing. Can you unlock the back door at four? The bread comes then.",
+    "vi": "Thêm một việc. Bạn mở khóa cửa sau lúc bốn giờ được không? Lúc đó bánh mì sẽ được giao."
+   },
+   {
+    "speaker": "you",
+    "phrase": "19"
+   },
+   {
+    "speaker": "other",
+    "en": "Thanks. The key is on the shelf by the register.",
+    "vi": "Cảm ơn. Chìa khóa ở trên kệ cạnh máy tính tiền."
+   },
+   {
+    "speaker": "you",
+    "phrase": "20"
    },
    {
     "speaker": "you",
