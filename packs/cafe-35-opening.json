@@ -410,12 +410,12 @@
   {
    "id": "33",
    "n": 33,
-   "en": "Not yet. I'll clock in now, then unlock the front door.",
-   "vi": "Chưa. Tôi chấm công bây giờ, rồi mở khóa cửa trước.",
+   "en": "Not yet. I'll clock in now. I'll unlock the front door at seven.",
+   "vi": "Chưa. Tôi chấm công bây giờ. Bảy giờ tôi sẽ mở khóa cửa trước.",
    "keywords": [
     "clock",
     "unlock",
-    "door"
+    "seven"
    ]
   }
  ],
@@ -461,6 +461,15 @@
    {
     "speaker": "you",
     "phrase": "3"
+   },
+   {
+    "speaker": "other",
+    "en": "Did you clock in?",
+    "vi": "Bạn chấm công vào chưa?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "33"
    },
    {
     "speaker": "other",
@@ -573,15 +582,6 @@
    {
     "speaker": "you",
     "phrase": "29"
-   },
-   {
-    "speaker": "other",
-    "en": "Did you clock in?",
-    "vi": "Bạn chấm công vào chưa?"
-   },
-   {
-    "speaker": "you",
-    "phrase": "33"
    },
    {
     "speaker": "other",
@@ -1004,7 +1004,7 @@
    "vi": "bánh ngọt",
    "picture": "🥐",
    "stress": "PAStries",
-   "lineRef": "d-11"
+   "lineRef": "d-13"
   }
  ],
  "soundFocus": {

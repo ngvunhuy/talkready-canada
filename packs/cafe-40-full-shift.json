@@ -522,6 +522,15 @@
    },
    {
     "speaker": "other",
+    "en": "Can I eat my soup here?",
+    "vi": "Tôi ăn súp ở đây được không?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "33"
+   },
+   {
+    "speaker": "other",
     "en": "Excuse me, can I get a mint tea with honey before you close?",
     "vi": "Xin lỗi, tôi mua một trà bạc hà với mật ong trước khi quán đóng được không?"
    },
@@ -537,15 +546,6 @@
    {
     "speaker": "you",
     "phrase": "32"
-   },
-   {
-    "speaker": "other",
-    "en": "Can I eat my soup here?",
-    "vi": "Tôi ăn súp ở đây được không?"
-   },
-   {
-    "speaker": "you",
-    "phrase": "33"
    },
    {
     "speaker": "other",
