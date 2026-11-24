@@ -304,6 +304,25 @@
     "cash",
     "card"
    ]
+  },
+  {
+   "id": "19",
+   "en": "Your total is twelve fifty. Cash or card?",
+   "vi": "Tổng cộng là mười hai đô năm mươi. Tiền mặt hay thẻ ạ?",
+   "keywords": [
+    [
+     "twelve",
+     "12",
+     "12.50"
+    ],
+    [
+     "fifty",
+     "50",
+     "12.50"
+    ],
+    "cash",
+    "card"
+   ]
   }
  ],
  "notes": [
@@ -571,8 +590,7 @@
       "vi": "Cảm ơn! Bao nhiêu tiền vậy?"
      },
      "you": [
-      "12",
-      "18"
+      "19"
      ],
      "hint": {
       "vi": "Nói tổng tiền, rồi hỏi tiền mặt hay thẻ"
