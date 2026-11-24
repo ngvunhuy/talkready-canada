@@ -101,8 +101,8 @@
    "thanks"
   ],
   "endings": {
-   "dollars": "/z/",
-   "thanks": "/s/"
+   "dollars": "z",
+   "thanks": "s"
   }
  },
  "roles": {
@@ -427,6 +427,14 @@
   {
    "phrase": "6",
    "kind": "meaning"
+  },
+  {
+   "phrase": "16",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "17",
+   "kind": "meaning"
   }
  ],
  "roleplays": [
@@ -454,6 +462,18 @@
       "vi": "Nói giá: 5 đô"
      },
      "mood": "greeting"
+    },
+    {
+     "other": {
+      "en": "Okay. Do you take cash or card?",
+      "vi": "Được. Quán nhận tiền mặt hay thẻ?"
+     },
+     "you": [
+      "17"
+     ],
+     "hint": {
+      "vi": "Nói quán nhận cả tiền mặt và thẻ"
+     }
     },
     {
      "other": {

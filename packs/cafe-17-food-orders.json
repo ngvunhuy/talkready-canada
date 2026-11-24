@@ -437,6 +437,10 @@
   {
    "phrase": "10",
    "kind": "meaning"
+  },
+  {
+   "phrase": "18",
+   "kind": "meaning"
   }
  ],
  "roleplays": [
@@ -559,6 +563,19 @@
      ],
      "hint": {
       "vi": "Khoảng 5 phút; mang ra bàn"
+     }
+    },
+    {
+     "other": {
+      "en": "Thanks! How much is it?",
+      "vi": "Cảm ơn! Bao nhiêu tiền vậy?"
+     },
+     "you": [
+      "12",
+      "18"
+     ],
+     "hint": {
+      "vi": "Nói tổng tiền, rồi hỏi tiền mặt hay thẻ"
      },
      "mood": "happy"
     }
