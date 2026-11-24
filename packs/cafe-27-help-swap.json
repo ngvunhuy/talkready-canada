@@ -592,5 +592,72 @@
    "13",
    "14"
   ]
+ },
+ "words": [
+  {
+   "word": "swap",
+   "vi": "đổi (việc, ca)",
+   "picture": "🔄",
+   "stress": "SWAP",
+   "lineRef": "4"
+  },
+  {
+   "word": "clean",
+   "vi": "lau dọn",
+   "picture": "🧽",
+   "stress": "CLEAN",
+   "lineRef": "5"
+  },
+  {
+   "word": "dishes",
+   "vi": "chén đĩa",
+   "picture": "🍽️",
+   "stress": "DISHes",
+   "lineRef": "5"
+  },
+  {
+   "word": "appointment",
+   "vi": "cuộc hẹn",
+   "picture": "📅",
+   "stress": "apPOINTment",
+   "lineRef": "7"
+  },
+  {
+   "word": "rush",
+   "vi": "giờ cao điểm",
+   "picture": "🏃",
+   "stress": "RUSH",
+   "lineRef": "d-7"
+  },
+  {
+   "word": "saved",
+   "vi": "đã cứu (giúp)",
+   "picture": "🦸",
+   "stress": "SAVED",
+   "lineRef": "9"
+  },
+  {
+   "word": "appreciate",
+   "vi": "cảm kích, biết ơn",
+   "picture": "🙏",
+   "stress": "apPREciate",
+   "lineRef": "10"
+  }
+ ],
+ "soundFocus": {
+  "target": "s-ed-endings",
+  "titleVi": "Âm -s và -ed cuối",
+  "titleEn": "Final -s and -ed",
+  "tipVi": "Nghe rõ đuôi của từ: drinks có s, orders có z, saved có d.",
+  "items": [
+   "drinks",
+   "orders",
+   "saved"
+  ],
+  "endings": {
+   "drinks": "s",
+   "orders": "z",
+   "saved": "d"
+  }
  }
 }

@@ -933,7 +933,7 @@ async function main() {
       check("listen-first: the \"Did you catch it?\" self-rating gate exists nowhere (" + files.length + " app files scanned)", files.length > 30 && !hits.length, hits.join(", "));
 
       // Simple mode and the admin override get the same listen-first dialogue (fallback pack, system TTS).
-      const food = all.find(p => p.id === "cafe-18-payment-problems"); // a pack without target words
+      const food = Object.assign({}, all.find(p => p.id === "cafe-18-payment-problems"), { words: undefined, soundFocus: undefined }); // a pack without target words
       const phases = {};
       for (const [label, simple, ovr] of [["full", undefined, undefined], ["simple", true, undefined], ["simple+override", true, true]]) {
         config.setProfile(a, "simple_mode", simple);
@@ -1016,7 +1016,7 @@ async function main() {
     document.body.appendChild(view);
     const sheets = ["css/app.css", "css/learning.css"].map(href => Object.assign(document.createElement("link"), { rel: "stylesheet", href }));
     await Promise.all(sheets.map(l => new Promise(r => { l.onload = l.onerror = r; document.head.appendChild(l); })));
-    const cc = await loadPack("cafe-counter"), food = await loadPack("cafe-08-food"), plain = await loadPack("cafe-18-payment-problems");
+    const cc = await loadPack("cafe-counter"), food = await loadPack("cafe-08-food"), plain = Object.assign({}, await loadPack("cafe-18-payment-problems"), { words: undefined, soundFocus: undefined }); // without target words: the v53 flow
     const words = wordsOf(cc), lines = cc.dialogue.lines, ex = exchangesOf(lines);
     const inText = (t, w) => new RegExp("(^|[^a-z])" + w + "(?![a-z])", "i").test(t);
     const enShown = el => lines.map(l => l.en).filter(en => low(el.textContent).includes(low(en)));
@@ -1127,11 +1127,11 @@ async function main() {
       }
       const afterSf = view.querySelector(".lesson").dataset.step;
       const probe = document.createElement("div");
-      mountFallback(probe, { phrases: [{ en: "milk", keywords: ["milk"] }], code: "nomatch", heard: { heard: "mill", matched: [], missing: ["milk"] }, retry() {}, tryMsg: { en: "Hold the ending: milk — /k/.", vi: "Thử giữ âm cuối nhé: milk — /k/." } });
+      mountFallback(probe, { phrases: [{ en: "milk", keywords: ["milk"] }], code: "nomatch", heard: { heard: "mill", matched: [], missing: ["milk"] }, retry() {}, tryMsg: { en: "Hold the ending: milk — k.", vi: "Thử giữ âm cuối nhé: milk — k." } });
       const retryCopy = probe.querySelector(".feedback.try").textContent;
       check("B-1 sound focus: after the say-it items, one micro-task over the pack's items (milk, card, get) with the Vietnamese tip and each ending; self-pass finishes each, no score; a recognised miss names only the target " + JSON.stringify({ sf, afterSf, retryCopy }),
         sf.map(x => x.word).join() === cc.soundFocus.items.join() && sf.every(x => x.target === "final-consonants" && x.tip && x.done && x.noScore && x.end === cc.soundFocus.endings[x.word]) &&
-        afterSf === "sos" && /Thử giữ âm cuối nhé: milk — \/k\/\./.test(retryCopy) && /Hold the ending/.test(retryCopy) && !!probe.querySelector("#sc-done"));
+        afterSf === "sos" && /Thử giữ âm cuối nhé: milk — k\./.test(retryCopy) && /Hold the ending/.test(retryCopy) && !!probe.querySelector("#sc-done"));
       view.querySelector("#sos-next").click();
 
       // Sound focus, spoken pass: the standard "I heard" readout shows the transcript beside the ending confirmation.
@@ -1516,6 +1516,153 @@ async function main() {
       if (SR) SR.prototype.start = realStart;
       state.settings.recognition = false;
       sheets.forEach(l => l.remove());
+      proto.play = realPlay;
+      if (synth) { synth.speak = realSpeak; if (voices) Object.defineProperty(synth, "getVoices", voices); else delete synth.getVoices; }
+      tts.stop();
+      view.innerHTML = ""; view.remove();
+    }
+  }
+
+  // ---- B-2b: Café lessons 15+ carry their own words/soundFocus data and run the same beginner track; no heteronyms anywhere ----
+  {
+    const srs = await import("../js/srs.js");
+    const config = await import("../js/admin-config.js");
+    const { runLesson, LESSON_LOOP } = await import("../js/engine/lesson-engine.js");
+    const { renderStudyScript, exchangesOf, wordsOf } = await import("../js/engine/steps/dialogue.js");
+    const { gistFor } = await import("../js/engine/gist.js");
+    const { renderReview } = await import("../js/ui/review.js");
+    const tts = await import("../js/speech/tts.js");
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+    const until = async (fn, ms = 20000) => { const t0 = performance.now(); while (!fn() && performance.now() - t0 < ms) await wait(40); return fn(); };
+    const inText = (t, w) => new RegExp("(^|[^a-z])" + w + "(?![a-z])", "i").test(t);
+    const proto = HTMLMediaElement.prototype, realPlay = proto.play;
+    const synth = window.speechSynthesis, realSpeak = synth && synth.speak, spoken = [];
+    const voices = synth && Object.getOwnPropertyDescriptor(synth, "getVoices");
+    proto.play = function () { setTimeout(() => this.onended && this.onended(), 5); return Promise.resolve(); };
+    if (synth) { synth.speak = u => { spoken.push(u.text); setTimeout(() => u.onend && u.onend(), 5); }; synth.getVoices = () => [{ name: "Test voice", lang: "zz-ZZ", voiceURI: "test-zz", localService: true, default: true }]; }
+    const view = Object.assign(document.createElement("div"), { id: "view" });
+    document.body.appendChild(view);
+    const idx = await (await fetch("packs/index.json")).json();
+    const cafe = idx.packs.filter(id => id.startsWith("cafe-"));
+    const all = await Promise.all(cafe.map(id => loadPack(id)));
+    const B2B = cafe.slice(14, 27), packs = all.slice(14, 27);
+    const man = await (await fetch("audio/manifest.json")).json();
+    const HET = (await (await fetch("tools/heteronyms.json")).json()).words;
+    const state = storage.state;
+    try {
+      const RANK = ["final-consonants", "s-endings", "ed-endings", "s-ed-endings", "final-clusters", "initial-clusters", "sh-ch-j", "final-l", "ee-i", "word-stress"];
+      const shape = packs.map(p => ({ id: p.id, n: wordsOf(p).length, sf: p.soundFocus && p.soundFocus.target,
+        ok: wordsOf(p).every(w => w.vi && w.picture && /[A-Z]/.test(w.stress) && w.stress.toLowerCase() === w.word.toLowerCase() && w.lineRef) }));
+      const seen = new Map();
+      all.forEach((p, i) => wordsOf(p).forEach(w => seen.set(w.word, (seen.get(w.word) || []).concat(i + 1))));
+      const dup = [...seen].filter(([, v]) => v.length > 1);
+      const ends = packs.flatMap(p => Object.entries(p.soundFocus.endings || {}).map(([w, e]) => p.id + ":" + w + "=" + e));
+      check("B-2b: Café lessons 15–27 (" + B2B[0] + " … " + B2B.at(-1) + ") each carry 5–8 target words (vi, picture, stress, lineRef) and one sound focus; no word repeats an earlier lesson's; endings are plain letters " + JSON.stringify({ shape: shape.map(x => x.id + ":" + x.n + ":" + x.sf), dup, ends }),
+        B2B.length === 13 && B2B[0] === "cafe-18-payment-problems" && shape.every(x => x.n >= 5 && x.n <= 8 && RANK.includes(x.sf) && x.ok) && !dup.length && ends.every(x => /=[a-z]+$/.test(x)));
+
+      // No heteronym (read, close, minute, …) is a target word or a sound-focus drill item unless the pack has recorded word audio for it.
+      const het = all.flatMap(p => wordsOf(p).map(w => w.word).concat((p.soundFocus || {}).items || []).map(w => w.toLowerCase())
+        .filter(w => HET.includes(w) && !((man.packs[p.id] || {}).lines || {})["w-" + w]).map(w => p.id + ":" + w));
+      check("B-2b heteronyms: no target word or sound-focus drill item in any Café lesson is a heteronym without recorded audio (" + HET.length + " listed, incl. read/close/minute) " + JSON.stringify(het),
+        HET.includes("read") && HET.includes("close") && !het.length && all.filter(p => wordsOf(p).length).length >= 27);
+
+      // A capitalised name keeps its capital in the drill prompt (cafe-28 "Alex"); stress marks keep the word's own case.
+      const { stressHTML } = await import("../js/engine/steps/dialogue.js");
+      const { soundFocus } = await import("../js/engine/steps/speech-check.js");
+      const html = w => { const d = document.createElement("div"); d.innerHTML = stressHTML(w); return [d.textContent, [...d.querySelectorAll("b.stress")].map(b => b.textContent).join()]; };
+      const mp = all.find(p => p.id === "cafe-28-mobile-pickup"), sfBox = document.createElement("div"), shownSf = [];
+      state.settings.recognition = false;
+      soundFocus(sfBox, { pack: mp, next() {}, sub() {}, setCleanup() {} });
+      for (let i = 0; i < mp.soundFocus.items.length; i++) {
+        const wf = sfBox.querySelector(".sound-focus .wf-word");
+        shownSf.push(wf ? wf.textContent : null);
+        if (sfBox.querySelector("#sc-done")) sfBox.querySelector("#sc-done").click();
+      }
+      const caps = { sf: shownSf, alex: html({ word: "Alex", stress: "ALEX" }), sat: html({ word: "Saturday", stress: "SATurday" }), coffee: html({ word: "coffee", stress: "COFFee" }) };
+      check("B-2b drill prompt keeps a name's capital: cafe-28 shows “Alex”, not “alex”; stress marks keep the word's case " + JSON.stringify(caps),
+        mp.soundFocus.items.includes("Alex") && shownSf.includes("Alex") && !shownSf.includes("alex") && caps.alex.join("|") === "Alex|Alex" &&
+        caps.sat.join("|") === "Saturday|Sat" && caps.coffee.join("|") === "coffee|coff");
+
+      // Every lesson 15–27 opens on its own Words First, in Simple mode and as Guest in Full mode.
+      const opens = mode => packs.map(p => {
+        const r = runLesson(view, p, { steps: LESSON_LOOP, onExit() {} });
+        const go = view.querySelector("#scene-go"); if (go) go.click();
+        const wf = view.querySelector(".words-first"), res = view.querySelector(".lesson").dataset.step === "words" && !!wf && wf.dataset.word === wordsOf(p)[0].word;
+        r.destroy();
+        return res ? null : mode + ":" + p.id;
+      }).filter(Boolean);
+      storage.activate(a); config.setProfile(a, "simple_mode", true);
+      const simpleOn = config.isSimple(), badSimple = opens("simple");
+      config.setProfile(a, "simple_mode", undefined);
+      storage.startGuest();
+      state.settings.recognition = false;
+      const badFull = opens("full");
+      check("B-2b: every lesson 15–27 opens on its own Words First after the scene card, in Simple mode and as Guest in Full mode " + JSON.stringify({ badSimple, badFull }),
+        simpleOn && !badSimple.length && !badFull.length && !config.isSimple());
+
+      // Lesson 15 (cafe-18): Words First (system TTS) → exchanges heard with the English hidden, auto-revealed → whole dialogue → gist → chunks.
+      const P = packs[0], pw = wordsOf(P), pl = P.dialogue.lines, pex = exchangesOf(pl), g = gistFor(P);
+      let run = runLesson(view, P, { steps: LESSON_LOOP, onExit() {} });
+      view.querySelector("#scene-go").click();
+      const flow = { first: view.querySelector(".lesson").dataset.step, screens: [] };
+      for (let i = 0; i < pw.length; i++) {
+        const wf = view.querySelector(".words-first");
+        if (!wf) break;
+        flow.screens.push(wf.dataset.word);
+        (i === 0 ? view.querySelector("#wf-known") : view.querySelector("#sc-done")).click();
+      }
+      await wait(50);
+      flow.tts = !synth || spoken.includes(pw[0].word);
+      const exs = [];
+      for (let k = 0; k < pex.length; k++) {
+        const lf = view.querySelector(".listen-first");
+        const r = { phase: lf && lf.dataset.phase, hidden: !view.querySelector("#lesson-body .line, #lesson-body .tw"), manual: !!view.querySelector("#dx-reveal") };
+        r.revealed = await until(() => view.querySelector(".listen-first").dataset.phase === "chunk-reveal");
+        r.lines = [...view.querySelectorAll(".wline")].map(b => +b.dataset.i).join() === pex[k].join();
+        r.tw = [...view.querySelectorAll(".wline .tw")].map(b => b.dataset.w);
+        exs.push(r);
+        view.querySelector("#dx-next").click();
+      }
+      const whole = { phase: view.querySelector(".listen-first").dataset.phase, hidden: !view.querySelector("#lesson-body .line") };
+      whole.gist = await until(() => view.querySelector(".listen-first").dataset.phase === "gist");
+      whole.q = !!g && (view.querySelector(".gist-q") || {}).textContent === g.question.vi;
+      [...view.querySelectorAll(".gist-opt")].find(b => +b.dataset.k === g.answer).click();
+      view.querySelector("#dlg-next").click();
+      whole.after = view.querySelector(".lesson").dataset.step;
+      run.destroy();
+      const tw = new Set(exs.flatMap(r => r.tw)), inDlg = pw.filter(w => pl.some(l => inText(l.en, w.word))).map(w => w.word);
+      check("B-2b lesson 15 (" + P.id + "): Words First (" + flow.screens.join(", ") + ", system voice) → " + pex.length + " exchanges heard with the English hidden, auto-revealed with target words tappable → whole dialogue → gist → chunks " + JSON.stringify({ flow, exs: exs.map(r => [r.phase, r.hidden, r.revealed, r.lines]), whole }),
+        flow.first === "words" && flow.screens.join() === pw.map(w => w.word).join() && flow.tts && pex.length > 1 &&
+        exs.every(r => r.phase === "chunk-hear" && r.hidden && !r.manual && r.revealed && r.lines) && inDlg.length && inDlg.every(w => tw.has(w)) &&
+        whole.phase === "hear" && whole.hidden && whole.gist && whole.q && whole.after === "chunks");
+
+      // Say It ends on the pack's sound focus; finishing adds a word card per target word; Review leads with them.
+      run = runLesson(view, P, { steps: ["speechCheck", "sos"], onExit() {}, onScript() {} });
+      for (let i = 0; i < P.chunkPhrases.length; i++) view.querySelector("#sc-done").click();
+      const sf = [];
+      for (let i = 0; i < P.soundFocus.items.length; i++) {
+        const box = view.querySelector(".sound-focus");
+        sf.push(box ? [box.dataset.word, box.dataset.target, (box.querySelector(".sf-end b") || {}).textContent] : null);
+        view.querySelector("#sc-done").click();
+      }
+      const afterSf = view.querySelector(".lesson").dataset.step;
+      view.querySelector("#sos-next").click();
+      await wait(50);
+      run.destroy();
+      const known = new Set(state.packs[P.id].known || []);
+      const cards = pw.map(w => ({ w: w.word, c: state.srs[srs.key(P.id, srs.wordCardId(w.word))] }));
+      const page = renderStudyScript(view, P);
+      const ss = { lines: view.querySelectorAll(".study-script .wline").length, list: [...view.querySelectorAll(".study-script .ss-word")].map(b => b.dataset.w).join() };
+      page.destroy();
+      await renderReview(view, () => {});
+      const plan = srs.dueKeys(20), due = pw.filter(w => !known.has(w.word)).length;
+      view.innerHTML = "";
+      check("B-2b lesson 15 Say It → sound focus (" + P.soundFocus.items.join(", ") + ") → SOS; finishing adds a card per target word and the " + due + " due word cards lead Review; Study Script lists every line and word " + JSON.stringify({ sf, afterSf, ss, plan: plan.slice(0, due + 1) }),
+        sf.every((x, i) => x && x[0] === P.soundFocus.items[i] && x[1] === P.soundFocus.target && x[2] === P.soundFocus.endings[x[0]]) && afterSf === "sos" &&
+        cards.every(x => x.c && (known.has(x.w) ? x.c.due > today() : x.c.due === today())) && due > 0 &&
+        plan.slice(0, due).every(k => k.startsWith(P.id + "/w:")) && ss.lines === pl.length && ss.list === pw.map(w => w.word).join());
+    } finally {
+      state.settings.recognition = false;
       proto.play = realPlay;
       if (synth) { synth.speak = realSpeak; if (voices) Object.defineProperty(synth, "getVoices", voices); else delete synth.getVoices; }
       tts.stop();

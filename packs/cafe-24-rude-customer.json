@@ -629,5 +629,70 @@
    "14",
    "13"
   ]
+ },
+ "words": [
+  {
+   "word": "hurry",
+   "vi": "vội",
+   "picture": "🏃",
+   "stress": "HURry",
+   "lineRef": "d-0"
+  },
+  {
+   "word": "late",
+   "vi": "trễ",
+   "picture": "⏰",
+   "stress": "LATE",
+   "lineRef": "d-2"
+  },
+  {
+   "word": "fix",
+   "vi": "sửa",
+   "picture": "🔧",
+   "stress": "FIX",
+   "lineRef": "d-4"
+  },
+  {
+   "word": "fast",
+   "vi": "nhanh",
+   "picture": "⚡",
+   "stress": "FAST",
+   "lineRef": "d-4"
+  },
+  {
+   "word": "terrible",
+   "vi": "rất tệ",
+   "picture": "😠",
+   "stress": "TERrible",
+   "lineRef": "d-6"
+  },
+  {
+   "word": "service",
+   "vi": "sự phục vụ",
+   "picture": "🛎️",
+   "stress": "SERvice",
+   "lineRef": "d-6"
+  },
+  {
+   "word": "stressed",
+   "vi": "căng thẳng",
+   "picture": "😣",
+   "stress": "STRESSED",
+   "lineRef": "d-10"
+  }
+ ],
+ "soundFocus": {
+  "target": "final-l",
+  "titleVi": "Âm l cuối",
+  "titleEn": "Final l",
+  "tipVi": "Âm l cuối: đầu lưỡi chạm sau răng trên và giữ lại một chút: terrible, will. Đừng bỏ âm l.",
+  "items": [
+   "terrible",
+   "will"
+  ],
+  "endings": {
+   "terrible": "l",
+   "will": "l"
+  }
  }
 }

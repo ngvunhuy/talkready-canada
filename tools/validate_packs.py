@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Validate every content pack listed in packs/index.json (mirrors js/content-loader.js rules).
 Usage: python3 tools/validate_packs.py"""
-import json, sys, pathlib
+import json, os, subprocess, sys, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent / "packs"
 errors = []
@@ -328,7 +328,9 @@ for s in sc.get("sections", []):
 print(f"sos-card: {len(sc.get('sections', []))} sections")
 
 # Pre-recorded audio (tools/generate_audio.py): every line of a voiced pack has a current file (no stale audio after an EN edit).
-mf = ROOT.parent / "audio" / "manifest.json"
+mf = pathlib.Path(os.environ.get("TALKREADY_MANIFEST") or ROOT.parent / "audio" / "manifest.json")
+man = {}  # without a manifest no word has recorded audio: the heteronym gate below treats every listed word as unproven
+need(mf.exists(), "audio", f"{mf} missing: recorded word audio cannot be checked, so the heteronym gate would be blind")
 if mf.exists():
     sys.path.insert(0, str(ROOT.parent / "tools"))
     import generate_audio as ga
@@ -356,7 +358,8 @@ if mf.exists():
     print(f"audio: {sum(len(p.get('lines', {})) for p in man.get('packs', {}).values())} lines in {len(man.get('packs', {}))} packs")
 
 # B-1 beginner words (`words`, `soundFocus`): optional; when present every word is taught by a line of this pack.
-def words_errors(p, pmap):
+HETERONYMS = set(json.loads((ROOT.parent / "tools" / "heteronyms.json").read_text())["words"])
+def words_errors(p, pmap, recorded=()):
     out = []
     ws, sf = p.get("words"), p.get("soundFocus")
     if ws is None and sf is None: return out
@@ -376,6 +379,7 @@ def words_errors(p, pmap):
             ids.add(wid)
             if w["stress"].lower() != w["word"].lower() or not re.search(r"[A-Z]", w["stress"]):
                 out.append(f"{where}: stress must be the word with the stressed syllable in UPPERCASE ({w['stress']!r})")
+            if wid in HETERONYMS and "w-" + wid not in recorded: out.append(f"{where}: {wid!r} has two pronunciations; not a target word without recorded audio (w-{wid})")
             if not any(has(t, w["word"]) for t in texts): out.append(f"{where}: {w['word']!r} is not in this pack's dialogue or phrases")
             if "picture" in w: need(isinstance(w["picture"], str) and w["picture"].strip(), p["id"], f"{where}: picture must be an emoji or icon string")
             ref = str(w.get("lineRef", ""))
@@ -392,6 +396,8 @@ def words_errors(p, pmap):
         for it in items:
             if not isinstance(it, str) or not (it.lower() in ids or any(has(t, it) for t in dlg)):
                 out.append(f"soundFocus item {it!r} must be a pack word or a word of the dialogue")
+            elif it.lower() in HETERONYMS and "w-" + it.lower() not in recorded:
+                out.append(f"soundFocus item {it!r} has two pronunciations; not a drill item without recorded audio (w-{it.lower()})")
         for k in (sf.get("endings") or {}): 
             if k not in items: out.append(f"soundFocus.endings.{k} is not an item")
     return out
@@ -400,9 +406,20 @@ for pid in idx["packs"]:
     f = ROOT / f"{pid}.json"
     if not f.exists(): continue
     p = json.loads(f.read_text()); pmap = {str(x["id"]): x for x in p.get("phrases", [])}
-    for e in words_errors(p, pmap): errors.append(f"{pid}: {e}")
+    for e in words_errors(p, pmap, man.get("packs", {}).get(pid, {}).get("lines", {})): errors.append(f"{pid}: {e}")
     n_words += len(p.get("words") or []); n_sf += 1 if p.get("soundFocus") else 0
-print(f"words: {n_words} target words, {n_sf} sound-focus packs")
+_het = {"id": "fx", "phrases": [{"id": "1", "en": "Please read the sign. We close at nine."}], "dialogue": {"lines": [{"speaker": "you", "phrase": "1"}]},
+        "words": [{"word": "read", "vi": "đọc", "stress": "READ", "lineRef": "1"}], "soundFocus": {"target": "final-consonants", "titleVi": "x", "titleEn": "x", "tipVi": "x", "items": ["close"]}}
+_het_errs = [e for e in words_errors(_het, {"1": _het["phrases"][0]}) if "two pronunciations" in e]
+need(len(_het_errs) == 2, "words", f"heteronym self-test: expected 'read' (word) and 'close' (drill) rejected, got {_het_errs}")
+# Self-test: with the audio manifest absent, validation must fail, never pass with the word checks skipped.
+_no_manifest = "skipped (child run)"
+if not os.environ.get("TALKREADY_MANIFEST"):
+    _r = subprocess.run([sys.executable, __file__], capture_output=True, text=True,
+                        env={**os.environ, "TALKREADY_MANIFEST": str(ROOT.parent / "audio" / "no-such-manifest.json")})
+    need(_r.returncode != 0 and "manifest.json missing" in _r.stdout, "words", f"no-manifest self-test: validation must fail without audio/manifest.json (exit {_r.returncode})")
+    _no_manifest = f"fails (exit {_r.returncode})"
+print(f"words: {n_words} target words, {n_sf} sound-focus packs; heteronyms: {len(HETERONYMS)} listed, fixture: {len(_het_errs)} rejected; without audio manifest: {_no_manifest}")
 
 # Recycling (B-2a): every Lesson 1 target word comes back at least RECYCLE_MIN times across the first RECYCLE_LESSONS
 # café lessons in Home order (Lesson 1 included), counted as whole words in practised lines only: dialogue, role-plays

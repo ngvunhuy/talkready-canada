@@ -605,5 +605,64 @@
    "12",
    "13"
   ]
+ },
+ "words": [
+  {
+   "word": "money",
+   "vi": "tiền",
+   "picture": "💰",
+   "stress": "MONey",
+   "lineRef": "d-0"
+  },
+  {
+   "word": "different",
+   "vi": "khác",
+   "picture": "🔀",
+   "stress": "DIFferent",
+   "lineRef": "3"
+  },
+  {
+   "word": "only",
+   "vi": "chỉ",
+   "picture": "☝️",
+   "stress": "ONly",
+   "lineRef": "6"
+  },
+  {
+   "word": "customer",
+   "vi": "khách hàng",
+   "picture": "🧑",
+   "stress": "CUStomer",
+   "lineRef": "8"
+  },
+  {
+   "word": "policy",
+   "vi": "quy định",
+   "picture": "📜",
+   "stress": "POLicy",
+   "lineRef": "11"
+  },
+  {
+   "word": "sure",
+   "vi": "chắc chắn",
+   "picture": "🤔",
+   "stress": "SURE",
+   "lineRef": "12"
+  }
+ ],
+ "soundFocus": {
+  "target": "word-stress",
+  "titleVi": "Trọng âm",
+  "titleEn": "Word stress",
+  "tipVi": "Từ dài có một phần nói mạnh hơn: DIFferent, POLicy, CUStomer. Nói to và dài phần chữ in đậm.",
+  "items": [
+   "different",
+   "policy",
+   "customer"
+  ],
+  "tryEn": "Make the strong part strong: {tail}",
+  "tryVi": "Nói mạnh phần in đậm nhé: {tail}",
+  "passEn": "I can hear the word. Listen again: is your strong part the same?",
+  "passVi": "Nghe rõ từ rồi! Nghe lại mẫu: phần nhấn của bạn có giống không?"
  }
 }
