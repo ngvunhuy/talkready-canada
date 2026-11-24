@@ -223,6 +223,77 @@
     "step",
     "time"
    ]
+  },
+  {
+   "id": "18",
+   "n": 18,
+   "en": "No, this is whole milk. Skim, soy and almond milk are in the fridge. Same steps for every milk.",
+   "vi": "Không, đây là sữa nguyên kem. Sữa tách béo, sữa đậu nành và sữa hạnh nhân ở trong tủ lạnh. Loại sữa nào cũng làm các bước như nhau.",
+   "keywords": [
+    "skim",
+    "soy",
+    "almond"
+   ]
+  },
+  {
+   "id": "19",
+   "n": 19,
+   "en": "Yes, the same steps. The decaf is on the left shelf.",
+   "vi": "Có, các bước giống nhau. Cà phê không caffeine ở kệ bên trái.",
+   "keywords": [
+    "decaf",
+    "same"
+   ]
+  },
+  {
+   "id": "20",
+   "n": 20,
+   "en": "Say: “Sorry, can you say that slowly?” Or ask them to point to the menu.",
+   "vi": "Nói: “Xin lỗi, bạn nói chậm lại được không?” Hoặc nhờ khách chỉ vào thực đơn.",
+   "keywords": [
+    "slowly",
+    "point"
+   ]
+  },
+  {
+   "id": "21",
+   "n": 21,
+   "en": "Ask: “Sorry, what do you mean?” Then repeat the order.",
+   "vi": "Hỏi: “Xin lỗi, ý bạn là gì?” Rồi nhắc lại món khách gọi.",
+   "keywords": [
+    "mean",
+    "repeat"
+   ]
+  },
+  {
+   "id": "22",
+   "n": 22,
+   "en": "Any kind is fine. Whole milk makes the best foam.",
+   "vi": "Loại nào cũng được. Sữa nguyên kem tạo bọt đẹp nhất.",
+   "keywords": [
+    "kind",
+    "foam"
+   ]
+  },
+  {
+   "id": "23",
+   "n": 23,
+   "en": "Check the label, or ask me. Never guess.",
+   "vi": "Kiểm tra nhãn, hoặc hỏi chị. Đừng bao giờ đoán.",
+   "keywords": [
+    "label",
+    "guess"
+   ]
+  },
+  {
+   "id": "24",
+   "n": 24,
+   "en": "Sure. Let me point to it. It's on the left.",
+   "vi": "Được. Để tôi chỉ cho. Nó ở bên trái.",
+   "keywords": [
+    "point",
+    "left"
+   ]
   }
  ],
  "notes": [
@@ -308,8 +379,71 @@
     "vi": "Ồ, trông ngon quá!"
    },
    {
+    "speaker": "other",
+    "en": "What about the milk? Is this skim milk?",
+    "vi": "Còn sữa thì sao? Đây là sữa tách béo à?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "18"
+   },
+   {
+    "speaker": "other",
+    "en": "Okay. And for a decaf? Is it the same?",
+    "vi": "Vâng. Còn cà phê không caffeine thì sao? Có giống vậy không?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "19"
+   },
+   {
+    "speaker": "other",
+    "en": "What do I say if a customer speaks fast?",
+    "vi": "Nếu khách nói nhanh thì em nói gì?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "20"
+   },
+   {
+    "speaker": "other",
+    "en": "And what do I do if I don't know what they mean?",
+    "vi": "Còn nếu em không hiểu ý khách thì sao?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "21"
+   },
+   {
+    "speaker": "other",
+    "en": "What kind of milk is best for a latte?",
+    "vi": "Loại sữa nào làm latte ngon nhất?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "22"
+   },
+   {
+    "speaker": "other",
+    "en": "And if a customer asks about an allergy?",
+    "vi": "Còn nếu khách hỏi về dị ứng?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "23"
+   },
+   {
     "speaker": "you",
     "phrase": "7"
+   },
+   {
+    "speaker": "other",
+    "en": "Can you show me the milk fridge?",
+    "vi": "Bạn chỉ cho tôi tủ lạnh để sữa được không?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "24"
    },
    {
     "speaker": "other",
@@ -632,5 +766,72 @@
    "13",
    "14"
   ]
+ },
+ "words": [
+  {
+   "word": "train",
+   "vi": "hướng dẫn, đào tạo",
+   "picture": "🧑‍🏫",
+   "stress": "TRAIN",
+   "lineRef": "d-0"
+  },
+  {
+   "word": "espresso",
+   "vi": "cà phê espresso",
+   "picture": "☕",
+   "stress": "esPRESso",
+   "lineRef": "1"
+  },
+  {
+   "word": "grind",
+   "vi": "xay",
+   "picture": "⚙️",
+   "stress": "GRIND",
+   "lineRef": "2"
+  },
+  {
+   "word": "handle",
+   "vi": "tay cầm",
+   "picture": "🫖",
+   "stress": "HANDle",
+   "lineRef": "3"
+  },
+  {
+   "word": "press",
+   "vi": "nén, ấn",
+   "picture": "👇",
+   "stress": "PRESS",
+   "lineRef": "3"
+  },
+  {
+   "word": "button",
+   "vi": "nút bấm",
+   "picture": "🔘",
+   "stress": "BUTton",
+   "lineRef": "4"
+  },
+  {
+   "word": "harder",
+   "vi": "mạnh hơn",
+   "picture": "💪",
+   "stress": "HARDer",
+   "lineRef": "9"
+  }
+ ],
+ "soundFocus": {
+  "target": "final-l",
+  "titleVi": "Âm l cuối",
+  "titleEn": "Final l",
+  "tipVi": "Âm l cuối: đầu lưỡi chạm sau răng trên và giữ lại một chút: handle, little, careful. Đừng bỏ âm l.",
+  "items": [
+   "handle",
+   "little",
+   "careful"
+  ],
+  "endings": {
+   "handle": "l",
+   "little": "l",
+   "careful": "l"
+  }
  }
 }

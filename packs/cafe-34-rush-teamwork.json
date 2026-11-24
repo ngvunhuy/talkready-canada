@@ -238,6 +238,74 @@
     "thanks",
     "job"
    ]
+  },
+  {
+   "id": "18",
+   "n": 18,
+   "en": "Got it! A mug and a plate for table two.",
+   "vi": "Rõ! Một cốc sứ và một cái đĩa cho bàn số hai.",
+   "keywords": [
+    "mug",
+    "plate"
+   ]
+  },
+  {
+   "id": "19",
+   "n": 19,
+   "en": "Okay, I'll be careful.",
+   "vi": "Vâng, tôi sẽ cẩn thận.",
+   "keywords": [
+    "careful"
+   ]
+  },
+  {
+   "id": "20",
+   "n": 20,
+   "en": "Here! Number twelve is a medium latte with an extra shot.",
+   "vi": "Đây! Số mười hai là một latte cỡ vừa thêm một shot.",
+   "keywords": [
+    "number",
+    "shot"
+   ]
+  },
+  {
+   "id": "21",
+   "n": 21,
+   "en": "Got it! Almond milk and a cup.",
+   "vi": "Rõ! Sữa hạnh nhân và một cái cốc.",
+   "keywords": [
+    "almond",
+    "cup"
+   ]
+  },
+  {
+   "id": "22",
+   "n": 22,
+   "en": "This one. Let me point to it.",
+   "vi": "Cái này. Để tôi chỉ cho.",
+   "keywords": [
+    "point"
+   ]
+  },
+  {
+   "id": "23",
+   "n": 23,
+   "en": "Got it. One usual for Gord!",
+   "vi": "Rõ. Một món như mọi khi cho Gord!",
+   "keywords": [
+    "usual",
+    "Gord"
+   ]
+  },
+  {
+   "id": "24",
+   "n": 24,
+   "en": "Sure. I'll unlock it now. Here is the key.",
+   "vi": "Được ạ. Tôi mở khóa ngay. Chìa khóa đây.",
+   "keywords": [
+    "unlock",
+    "key"
+   ]
   }
  ],
  "notes": [
@@ -312,6 +380,69 @@
    {
     "speaker": "you",
     "phrase": "8"
+   },
+   {
+    "speaker": "other",
+    "en": "Can you get a mug for table two? And a plate for the croissant.",
+    "vi": "Bạn lấy một cốc sứ cho bàn số hai nhé? Và một cái đĩa cho bánh sừng bò."
+   },
+   {
+    "speaker": "you",
+    "phrase": "18"
+   },
+   {
+    "speaker": "other",
+    "en": "Thanks! Careful, the floor is wet near the door.",
+    "vi": "Cảm ơn! Cẩn thận, sàn gần cửa bị ướt."
+   },
+   {
+    "speaker": "you",
+    "phrase": "19"
+   },
+   {
+    "speaker": "other",
+    "en": "Number twelve! Who has number twelve?",
+    "vi": "Số mười hai! Ai số mười hai?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "20"
+   },
+   {
+    "speaker": "other",
+    "en": "Great. Can you grab the almond milk and a cup?",
+    "vi": "Tốt. Bạn lấy sữa hạnh nhân và một cái cốc nhé?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "21"
+   },
+   {
+    "speaker": "other",
+    "en": "Sorry, slowly, please! Which cup do you mean?",
+    "vi": "Xin lỗi, nói chậm thôi! Bạn nói cái cốc nào?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "22"
+   },
+   {
+    "speaker": "other",
+    "en": "Gord is here. He wants his usual.",
+    "vi": "Gord đến rồi. Ông ấy muốn món như mọi khi."
+   },
+   {
+    "speaker": "you",
+    "phrase": "23"
+   },
+   {
+    "speaker": "other",
+    "en": "Excuse me, can you unlock the washroom?",
+    "vi": "Xin lỗi, bạn mở khóa nhà vệ sinh giúp tôi được không?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "24"
    },
    {
     "speaker": "other",
@@ -595,5 +726,72 @@
    "14",
    "11"
   ]
+ },
+ "words": [
+  {
+   "word": "behind",
+   "vi": "phía sau",
+   "picture": "🔙",
+   "stress": "beHIND",
+   "lineRef": "1"
+  },
+  {
+   "word": "through",
+   "vi": "đi qua",
+   "picture": "➡️",
+   "stress": "THROUGH",
+   "lineRef": "2"
+  },
+  {
+   "word": "grab",
+   "vi": "lấy nhanh",
+   "picture": "✊",
+   "stress": "GRAB",
+   "lineRef": "4"
+  },
+  {
+   "word": "bar",
+   "vi": "quầy pha chế",
+   "picture": "🍸",
+   "stress": "BAR",
+   "lineRef": "5"
+  },
+  {
+   "word": "corner",
+   "vi": "góc (quầy)",
+   "picture": "📐",
+   "stress": "CORner",
+   "lineRef": "12"
+  },
+  {
+   "word": "team",
+   "vi": "cả nhóm",
+   "picture": "👥",
+   "stress": "TEAM",
+   "lineRef": "17"
+  },
+  {
+   "word": "teamwork",
+   "vi": "làm việc nhóm",
+   "picture": "🤝",
+   "stress": "TEAMwork",
+   "lineRef": "d-25"
+  }
+ ],
+ "soundFocus": {
+  "target": "s-endings",
+  "titleVi": "Âm -s cuối",
+  "titleEn": "Final -s",
+  "tipVi": "Giữ âm cuối s hoặc z, đừng bỏ: lattes có z, cups có s, seconds có z.",
+  "items": [
+   "lattes",
+   "cups",
+   "seconds"
+  ],
+  "endings": {
+   "lattes": "z",
+   "cups": "s",
+   "seconds": "z"
+  }
  }
 }

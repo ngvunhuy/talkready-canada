@@ -207,6 +207,72 @@
      "refund"
     ]
    ]
+  },
+  {
+   "id": "16",
+   "n": 16,
+   "en": "Sure. One bagel, toasted. Do you want it on a plate or to go?",
+   "vi": "Được ạ. Một bánh bagel nướng. Bạn muốn để trên đĩa hay mang đi?",
+   "keywords": [
+    "bagel",
+    "toasted",
+    "plate"
+   ]
+  },
+  {
+   "id": "17",
+   "n": 17,
+   "en": "Okay. I'll bring it to your table. Enjoy!",
+   "vi": "Vâng. Tôi sẽ mang ra bàn cho bạn. Chúc ngon miệng!",
+   "keywords": [
+    "bring",
+    "table",
+    "enjoy"
+   ]
+  },
+  {
+   "id": "18",
+   "n": 18,
+   "en": "I'm sorry. I can make you a new bagel, toasted. I promise it will be warm.",
+   "vi": "Xin lỗi bạn. Tôi làm cho bạn bánh bagel mới, nướng giòn. Tôi hứa sẽ ấm.",
+   "keywords": [
+    "bagel",
+    "toasted",
+    "promise"
+   ]
+  },
+  {
+   "id": "19",
+   "n": 19,
+   "en": "Sure. Here is a plate and a napkin. Enjoy!",
+   "vi": "Dạ. Đĩa và khăn giấy đây. Chúc ngon miệng!",
+   "keywords": [
+    "plate",
+    "napkin",
+    "enjoy"
+   ]
+  },
+  {
+   "id": "20",
+   "n": 20,
+   "en": "Okay. The manager said yes, so here is your money back: four dollars and a quarter.",
+   "vi": "Vâng. Quản lý đồng ý rồi, nên đây là tiền trả lại bạn: bốn đô và 25 xu.",
+   "keywords": [
+    "manager",
+    "back",
+    "quarter"
+   ]
+  },
+  {
+   "id": "21",
+   "n": 21,
+   "en": "Yes, the manager said yes. Here is a dollar and a quarter back in cash.",
+   "vi": "Vâng, quản lý đã đồng ý. Đây là một đô và 25 xu trả lại bằng tiền mặt.",
+   "keywords": [
+    "quarter",
+    "back",
+    "cash"
+   ]
   }
  ],
  "notes": [
@@ -282,6 +348,60 @@
    {
     "speaker": "you",
     "phrase": "9"
+   },
+   {
+    "speaker": "other",
+    "en": "While I wait, can I get a bagel? Toasted, please.",
+    "vi": "Trong lúc chờ, cho tôi một bánh bagel nhé? Nướng giòn nhé."
+   },
+   {
+    "speaker": "you",
+    "phrase": "16"
+   },
+   {
+    "speaker": "other",
+    "en": "On a plate, please. I can eat here.",
+    "vi": "Để trên đĩa nhé. Tôi ăn ở đây."
+   },
+   {
+    "speaker": "you",
+    "phrase": "17"
+   },
+   {
+    "speaker": "other",
+    "en": "Hi. My bagel was not toasted, and the bread was cold.",
+    "vi": "Chào. Bánh bagel của tôi chưa được nướng, và bánh mì thì nguội."
+   },
+   {
+    "speaker": "you",
+    "phrase": "18"
+   },
+   {
+    "speaker": "other",
+    "en": "The manager says okay. The tea was four dollars and a quarter.",
+    "vi": "Quản lý nói được rồi. Ly trà giá bốn đô và 25 xu."
+   },
+   {
+    "speaker": "you",
+    "phrase": "20"
+   },
+   {
+    "speaker": "other",
+    "en": "My cookie was a dollar and a quarter. The manager said I can get my money back in cash.",
+    "vi": "Bánh quy của tôi giá một đô và 25 xu. Quản lý nói tôi được nhận lại tiền mặt."
+   },
+   {
+    "speaker": "you",
+    "phrase": "21"
+   },
+   {
+    "speaker": "other",
+    "en": "Okay. And can I get a plate and a napkin?",
+    "vi": "Được. Và cho tôi một cái đĩa và một tờ khăn giấy nhé?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "19"
    }
   ],
   "character": "dana"

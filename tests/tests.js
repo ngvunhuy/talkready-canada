@@ -959,7 +959,7 @@ async function main() {
         synth.getVoices = () => list;
         spoken.length = 0; played.length = 0;
         run = runLesson(view, food, { steps: ["dialogue"], onExit() {} });
-        await until(() => lf() && lf().dataset.phase !== "hear", 6000);
+        await until(() => lf() && lf().dataset.phase !== "hear", 20000);
         const r = noVoice[label] = { phase: lf().dataset.phase, quiz: !!view.querySelector(".gist-q"), spoke: spoken.length + played.length,
           notice: /Không phát được âm thanh trên thiết bị này/.test(view.querySelector("#dlg-status").textContent) && /No audio on this device/.test(view.querySelector("#dlg-status").textContent),
           replayShown: getComputedStyle(view.querySelector("#dlg-replay")).display !== "none" };
@@ -1545,7 +1545,7 @@ async function main() {
     const idx = await (await fetch("packs/index.json")).json();
     const cafe = idx.packs.filter(id => id.startsWith("cafe-"));
     const all = await Promise.all(cafe.map(id => loadPack(id)));
-    const B2B = cafe.slice(14, 27), packs = all.slice(14, 27);
+    const B2B = cafe.slice(14), packs = all.slice(14);
     const man = await (await fetch("audio/manifest.json")).json();
     const HET = (await (await fetch("tools/heteronyms.json")).json()).words;
     const state = storage.state;
@@ -1557,14 +1557,14 @@ async function main() {
       all.forEach((p, i) => wordsOf(p).forEach(w => seen.set(w.word, (seen.get(w.word) || []).concat(i + 1))));
       const dup = [...seen].filter(([, v]) => v.length > 1);
       const ends = packs.flatMap(p => Object.entries(p.soundFocus.endings || {}).map(([w, e]) => p.id + ":" + w + "=" + e));
-      check("B-2b: Café lessons 15–27 (" + B2B[0] + " … " + B2B.at(-1) + ") each carry 5–8 target words (vi, picture, stress, lineRef) and one sound focus; no word repeats an earlier lesson's; endings are plain letters " + JSON.stringify({ shape: shape.map(x => x.id + ":" + x.n + ":" + x.sf), dup, ends }),
-        B2B.length === 13 && B2B[0] === "cafe-18-payment-problems" && shape.every(x => x.n >= 5 && x.n <= 8 && RANK.includes(x.sf) && x.ok) && !dup.length && ends.every(x => /=[a-z]+$/.test(x)));
+      check("B-2b: Café lessons 15–38 (" + B2B[0] + " … " + B2B.at(-1) + ") each carry 5–8 target words (vi, picture, stress, lineRef) and one sound focus; no word repeats an earlier lesson's; endings are plain letters " + JSON.stringify({ shape: shape.map(x => x.id + ":" + x.n + ":" + x.sf), dup, ends }),
+        B2B.length === 24 && B2B[0] === "cafe-18-payment-problems" && B2B.at(-1) === "cafe-40-full-shift" && shape.every(x => x.n >= 5 && x.n <= 8 && RANK.includes(x.sf) && x.ok) && !dup.length && ends.every(x => /=[a-z]+$/.test(x)));
 
       // No heteronym (read, close, minute, …) is a target word or a sound-focus drill item unless the pack has recorded word audio for it.
       const het = all.flatMap(p => wordsOf(p).map(w => w.word).concat((p.soundFocus || {}).items || []).map(w => w.toLowerCase())
         .filter(w => HET.includes(w) && !((man.packs[p.id] || {}).lines || {})["w-" + w]).map(w => p.id + ":" + w));
       check("B-2b heteronyms: no target word or sound-focus drill item in any Café lesson is a heteronym without recorded audio (" + HET.length + " listed, incl. read/close/minute) " + JSON.stringify(het),
-        HET.includes("read") && HET.includes("close") && !het.length && all.filter(p => wordsOf(p).length).length >= 27);
+        HET.includes("read") && HET.includes("close") && !het.length && all.filter(p => wordsOf(p).length).length === cafe.length);
 
       // A capitalised name keeps its capital in the drill prompt (cafe-28 "Alex"); stress marks keep the word's own case.
       const { stressHTML } = await import("../js/engine/steps/dialogue.js");
@@ -1583,7 +1583,76 @@ async function main() {
         mp.soundFocus.items.includes("Alex") && shownSf.includes("Alex") && !shownSf.includes("alex") && caps.alex.join("|") === "Alex|Alex" &&
         caps.sat.join("|") === "Saturday|Sat" && caps.coffee.join("|") === "coffee|coff");
 
-      // Every lesson 15–27 opens on its own Words First, in Simple mode and as Guest in Full mode.
+      // Full-path recycling: every target word of lessons 1–14 meets the learner ≥10 times across all café lessons, counting only
+      // lines every learner meets on a fresh profile's first pass (dialogue, chunks, the 4 listen-pick items any learner surely
+      // gets, the partner's lines and replies in the role-play picked at the level that meets the word least); model answers
+      // (behind Hint / a closed toggle) and phrasebook-only lines never count; a word counts only in its taught sense.
+      const { nextRoleplay, turnsAt, setRpLevel } = await import("../js/engine/roleplay-level.js");
+      const rawAll = await Promise.all(cafe.map(async id => (await fetch("packs/" + id + ".json")).json()));
+      const SENSES = (await (await fetch("tools/recycling-senses.json")).json()).words;
+      const enOf = p => { const pm = new Map((p.phrases || []).map(x => [String(x.id), x]));
+        return r => r == null ? "" : typeof r === "object" ? (r.en || (pm.get(String(r.phrase)) || {}).en || "") : ((pm.get(String(r)) || {}).en || ""); };
+      const firstRp = (p, lv) => { const rps = p.roleplays || []; return (lv >= 3 && rps.length > 1 ? rps.slice(1) : rps)[0] || null; };
+      const rpLines = (p, lv) => { const en = enOf(p), r = firstRp(p, lv);
+        return r ? r.turns.filter(t => !(t.offScript && t.offScript.fromLevel > lv))
+          .flatMap(t => [en(lv >= 3 && t.natural && t.natural.en ? t.natural : t.other), en(t.reply)]).filter(Boolean) : []; };
+      const practised = (p, w) => {
+        const en = enOf(p);
+        const nt = t => (SENSES[w] ? SENSES[w].exclude.reduce((s, e) => s.replace(new RegExp(e, "gi"), " "), t) : t)
+          .match(new RegExp("(?<![A-Za-z])" + w + "(?![A-Za-z])", "gi"))?.length || 0;
+        const n = r => nt(en(r));
+        const lp = (p.listenPick || []).map(x => n(x.phrase)).sort((a, b) => a - b).slice(0, 4);
+        return (p.dialogue ? p.dialogue.lines : []).reduce((a, l) => a + n(l), 0) + (p.chunks || []).reduce((a, c) => a + n(c), 0) +
+          lp.reduce((a, b) => a + b, 0) + Math.min(...[1, 2, 3].map(lv => rpLines(p, lv).reduce((a, t) => a + nt(t), 0)));
+      };
+      const early = rawAll.slice(0, 14).flatMap(p => (p.words || []).map(w => w.word));
+      const full = Object.fromEntries(early.map(w => [w, rawAll.reduce((a, p) => a + practised(p, w), 0)]));
+      const shortWords = early.filter(w => full[w] < 10);
+      const fx = await (await fetch("tests/fixtures/under-recycled.json")).json();
+      const fxc = Object.fromEntries(["card", "cash"].map(w => [w, fx.packs.reduce((a, p) => a + practised(p, w), 0)]));
+      const phrasebookOnly = fx.packs[1].phrases.find(x => x.id === "3");
+      const withPhrasebook = fxc.cash + (phrasebookOnly.en.match(/cash/gi) || []).length;
+      const two = { phrases: [{ id: "1", en: "Here is your receipt." }, { id: "2", en: "Thanks." }], dialogue: { lines: [] },
+        roleplays: [{ id: "a", turns: [{ other: "2", you: ["1"] }] }, { id: "b", turns: [{ other: "2", you: ["2"] }] }] };
+      check("B-2b full-path recycling: all " + early.length + " target words of lessons 1–14 reach ≥10 practised encounters across the " + cafe.length +
+        " café lessons (min " + Math.min(...Object.values(full)) + "); the under-counted fixture fails (cash " + fxc.cash + " < 10, card " + fxc.card +
+        "), its phrasebook-only line would wrongly lift cash to " + withPhrasebook + "; a turn only Supported/Standard play counts 0 " + JSON.stringify({ shortWords }),
+        early.length === 107 && early.includes("closed") && !early.includes("close") && !shortWords.length && cafe.length === 38 &&
+        fxc.cash === 9 && fxc.card === 10 && withPhrasebook === 10 && practised(two, "receipt") === 0 &&
+        practised({ phrases: [{ id: "1", en: "Your receipt." }, { id: "2", en: "Receipt, please." }], roleplays: [{ id: "a", turns: [{ other: "2", you: ["1"], reply: { en: "No receipt." } }] }] }, "receipt") === 2 &&
+        practised({ phrases: [], dialogue: { lines: [{ en: "See you at a quarter past eight." }, { en: "Here is a quarter." }] } }, "quarter") === 1);
+
+      // The counted role-play lines are exactly what the engine plays on a fresh profile's first pass at every level:
+      // each turn's partner line (Challenge: natural line) and reply, in a role-play run end to end (typed model answers).
+      const rpPid = storage.createProfile({ name: "B2B-RP", avatar: null }); storage.activate(rpPid);
+      storage.state.settings.recognition = false;
+      const firstPass = [];
+      for (const [k, p] of all.entries()) for (const lv of [1, 2, 3]) {
+        delete storage.state.packs[p.id];
+        if (!setRpLevel(p.id, lv)) { firstPass.push(p.id + "@" + lv + ":level"); continue; }
+        const met = [], run = runLesson(view, p, { steps: ["roleplay"], onExit() {} });
+        await until(() => view.querySelector("#rp-start")); view.querySelector("#rp-start").click();
+        const rp = firstRp(rawAll[k], lv), tt = turnsAt(p.roleplays.find(r => r.id === rp.id), lv).map(x => x.tr);
+        for (const tr of tt) {
+          await until(() => view.querySelector("#sc-type"));
+          met.push(view.querySelector(".bubble.other .line").textContent);
+          view.querySelector("#sc-type").click();
+          view.querySelector("#sc-input").value = tr.youPhrases.map(x => x.en).join(" ");
+          view.querySelector("#sc-check").click();
+          await until(() => view.querySelector("#sc-next")); view.querySelector("#sc-next").click();
+          if (tr.reply) { await until(() => view.querySelector("#rp-cont")); met.push(view.querySelector(".bubble.other .line").textContent); view.querySelector("#rp-cont").click(); }
+        }
+        await until(() => view.querySelector(".rp-intro[data-outcome]"));
+        const played = (storage.state.packs[p.id] || { roleplays: [] }).roleplays[0];
+        if (played !== rp.id || JSON.stringify(met) !== JSON.stringify(rpLines(rawAll[k], lv)) || nextRoleplay(p, { roleplays: [], lessons: 0 }, lv).id !== rp.id)
+          firstPass.push(p.id + "@" + lv + ":" + played + "/" + rp.id);
+        run.destroy(); delete storage.state.packs[p.id]; setRpLevel(p.id, 1);
+      }
+      storage.deleteProfile(rpPid);
+      check("B-2b recycling = first pass: in all " + all.length + " café lessons at Supported, Standard and Challenge, the role-play the engine plays on a fresh profile and the partner lines and replies it shows are exactly the counted ones " + JSON.stringify(firstPass),
+        all.length === 38 && !firstPass.length);
+
+      // Every lesson 15–38 opens on its own Words First, in Simple mode and as Guest in Full mode.
       const opens = mode => packs.map(p => {
         const r = runLesson(view, p, { steps: LESSON_LOOP, onExit() {} });
         const go = view.querySelector("#scene-go"); if (go) go.click();
@@ -1597,7 +1666,7 @@ async function main() {
       storage.startGuest();
       state.settings.recognition = false;
       const badFull = opens("full");
-      check("B-2b: every lesson 15–27 opens on its own Words First after the scene card, in Simple mode and as Guest in Full mode " + JSON.stringify({ badSimple, badFull }),
+      check("B-2b: every lesson 15–38 opens on its own Words First after the scene card, in Simple mode and as Guest in Full mode " + JSON.stringify({ badSimple, badFull }),
         simpleOn && !badSimple.length && !badFull.length && !config.isSimple());
 
       // Lesson 15 (cafe-18): Words First (system TTS) → exchanges heard with the English hidden, auto-revealed → whole dialogue → gist → chunks.

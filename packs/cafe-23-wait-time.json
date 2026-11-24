@@ -220,6 +220,69 @@
      "go"
     ]
    ]
+  },
+  {
+   "id": "18",
+   "n": 18,
+   "en": "Sure, here is a cup of water. The washroom is on the left, next to the door.",
+   "vi": "Dạ, cốc nước của bạn đây. Nhà vệ sinh ở bên trái, cạnh cửa.",
+   "keywords": [
+    "cup",
+    "washroom",
+    "left"
+   ]
+  },
+  {
+   "id": "19",
+   "n": 19,
+   "en": "The network is CafeGuest, and the password is on your receipt.",
+   "vi": "Mạng tên là CafeGuest, mật khẩu có trên hóa đơn của bạn.",
+   "keywords": [
+    "network",
+    "password",
+    "receipt"
+   ]
+  },
+  {
+   "id": "20",
+   "n": 20,
+   "en": "Yes, number forty-two is next. Thank you for waiting.",
+   "vi": "Dạ, số bốn mươi hai là tiếp theo. Cảm ơn bạn đã chờ.",
+   "keywords": [
+    "number",
+    "next"
+   ]
+  },
+  {
+   "id": "21",
+   "n": 21,
+   "en": "Yes. There is a table on the left. I'll bring your drink to you.",
+   "vi": "Có ạ. Có một bàn bên trái. Tôi sẽ mang đồ uống ra cho bạn.",
+   "keywords": [
+    "table",
+    "left",
+    "bring"
+   ]
+  },
+  {
+   "id": "22",
+   "n": 22,
+   "en": "Sure, your usual. A medium mocha, half-sweet, right?",
+   "vi": "Dạ, món như mọi khi. Một mocha cỡ vừa, nửa ngọt, đúng không?",
+   "keywords": [
+    "usual",
+    "half"
+   ]
+  },
+  {
+   "id": "23",
+   "n": 23,
+   "en": "Yes, very soon. Thank you for your patience.",
+   "vi": "Vâng, rất sớm thôi. Cảm ơn bạn đã kiên nhẫn.",
+   "keywords": [
+    "soon",
+    "patience"
+   ]
   }
  ],
  "notes": [
@@ -307,12 +370,66 @@
    },
    {
     "speaker": "other",
+    "en": "Can I get a cup of water while I wait? And where is the washroom?",
+    "vi": "Cho tôi xin một cốc nước trong lúc chờ nhé? Và nhà vệ sinh ở đâu?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "18"
+   },
+   {
+    "speaker": "other",
+    "en": "Thanks. And what's the wifi network?",
+    "vi": "Cảm ơn. Còn mạng wifi tên là gì?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "19"
+   },
+   {
+    "speaker": "other",
     "en": "Okay, I'll wait.",
     "vi": "Được, tôi sẽ chờ."
    },
    {
     "speaker": "you",
     "phrase": "11"
+   },
+   {
+    "speaker": "other",
+    "en": "Hi. Is my number next? My receipt says number forty-two.",
+    "vi": "Chào. Đến số của tôi chưa? Hóa đơn của tôi ghi số bốn mươi hai."
+   },
+   {
+    "speaker": "you",
+    "phrase": "20"
+   },
+   {
+    "speaker": "other",
+    "en": "Can I eat here? Is there a table near the window?",
+    "vi": "Tôi ăn ở đây được không? Có bàn nào gần cửa sổ không?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "21"
+   },
+   {
+    "speaker": "other",
+    "en": "Is my latte coming soon?",
+    "vi": "Ly latte của tôi sắp có chưa?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "23"
+   },
+   {
+    "speaker": "other",
+    "en": "Hi! Can I get my usual?",
+    "vi": "Chào! Cho tôi món như mọi khi nhé?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "22"
    }
   ],
   "character": "ben"

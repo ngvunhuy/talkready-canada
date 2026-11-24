@@ -344,6 +344,79 @@
     "get",
     "today"
    ]
+  },
+  {
+   "id": "27",
+   "n": 27,
+   "en": "Yes. The washroom is open, and the network and password are on the board.",
+   "vi": "Rồi. Nhà vệ sinh đã mở, tên mạng và mật khẩu ở trên bảng.",
+   "keywords": [
+    "washroom",
+    "network",
+    "password"
+   ]
+  },
+  {
+   "id": "28",
+   "n": 28,
+   "en": "Okay. It's very cold outside today.",
+   "vi": "Vâng. Hôm nay bên ngoài lạnh lắm.",
+   "keywords": [
+    "cold",
+    "outside"
+   ]
+  },
+  {
+   "id": "29",
+   "n": 29,
+   "en": "Yes! A toasted bagel with cream cheese or bacon.",
+   "vi": "Có ạ! Bánh bagel nướng với phô mai kem hoặc thịt xông khói.",
+   "keywords": [
+    "bagel",
+    "bacon"
+   ]
+  },
+  {
+   "id": "30",
+   "n": 30,
+   "en": "One bagel with bacon and a decaf with skim milk. Enjoy!",
+   "vi": "Một bánh bagel thịt xông khói và một ly không caffeine với sữa tách béo. Chúc ngon miệng!",
+   "keywords": [
+    "bacon",
+    "decaf",
+    "skim"
+   ]
+  },
+  {
+   "id": "31",
+   "n": 31,
+   "en": "Okay. It's a quarter to seven, and the coffee is on.",
+   "vi": "Vâng. Bảy giờ kém mười lăm, và cà phê đã sẵn sàng.",
+   "keywords": [
+    "quarter",
+    "coffee"
+   ]
+  },
+  {
+   "id": "32",
+   "n": 32,
+   "en": "Okay. One last thing: is the music on?",
+   "vi": "Vâng. Một việc cuối: nhạc bật chưa?",
+   "keywords": [
+    "last",
+    "music"
+   ]
+  },
+  {
+   "id": "33",
+   "n": 33,
+   "en": "Not yet. I'll clock in now. I'll unlock the front door at seven.",
+   "vi": "Chưa. Tôi chấm công bây giờ. Bảy giờ tôi sẽ mở khóa cửa trước.",
+   "keywords": [
+    "clock",
+    "unlock",
+    "seven"
+   ]
   }
  ],
  "notes": [
@@ -388,6 +461,15 @@
    {
     "speaker": "you",
     "phrase": "3"
+   },
+   {
+    "speaker": "other",
+    "en": "Did you clock in?",
+    "vi": "Bạn chấm công vào chưa?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "33"
    },
    {
     "speaker": "other",
@@ -440,6 +522,24 @@
    },
    {
     "speaker": "other",
+    "en": "It's a quarter to seven. Careful, the floor by the door is wet.",
+    "vi": "Bảy giờ kém mười lăm rồi. Cẩn thận, sàn cạnh cửa bị ướt."
+   },
+   {
+    "speaker": "you",
+    "phrase": "31"
+   },
+   {
+    "speaker": "other",
+    "en": "Good. Check the nut labels on the muffins. Don't guess.",
+    "vi": "Tốt. Kiểm tra nhãn hạt trên bánh muffin. Đừng đoán."
+   },
+   {
+    "speaker": "you",
+    "phrase": "32"
+   },
+   {
+    "speaker": "other",
     "en": "Great. It's seven o'clock!",
     "vi": "Tuyệt. Bảy giờ rồi!"
    },
@@ -449,12 +549,48 @@
    },
    {
     "speaker": "other",
+    "en": "Is the washroom open? And is the wifi password on the board?",
+    "vi": "Nhà vệ sinh mở chưa? Và mật khẩu wifi có trên bảng chưa?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "27"
+   },
+   {
+    "speaker": "other",
+    "en": "Good. It's snowing outside. Put a mat by the door.",
+    "vi": "Tốt. Bên ngoài đang có tuyết. Đặt một tấm thảm cạnh cửa nhé."
+   },
+   {
+    "speaker": "you",
+    "phrase": "28"
+   },
+   {
+    "speaker": "other",
     "en": "Morning! Are you open?",
     "vi": "(Khách đầu tiên) Chào buổi sáng! Quán mở cửa chưa?"
    },
    {
     "speaker": "you",
     "phrase": "12"
+   },
+   {
+    "speaker": "other",
+    "en": "Morning! Is the toasted bagel on the menu today?",
+    "vi": "Chào buổi sáng! Hôm nay thực đơn có bánh bagel nướng không?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "29"
+   },
+   {
+    "speaker": "other",
+    "en": "Bacon, please. And a decaf coffee with skim milk.",
+    "vi": "Thịt xông khói nhé. Và một cà phê không caffeine với sữa tách béo."
+   },
+   {
+    "speaker": "you",
+    "phrase": "30"
    }
   ]
  },
@@ -826,5 +962,64 @@
    "en": "This week, when you arrive at work, say “Hi, everyone! Good morning.” Tap Done when you did it.",
    "vi": "Tuần này, khi đến chỗ làm, hãy nói “Hi, everyone! Good morning.” Làm xong thì chạm Xong."
   }
- ]
+ ],
+ "words": [
+  {
+   "word": "senior",
+   "vi": "lâu năm, phụ trách",
+   "picture": "🧑‍🍳",
+   "stress": "SEnior",
+   "lineRef": "d-0"
+  },
+  {
+   "word": "front",
+   "vi": "phía trước",
+   "picture": "🚪",
+   "stress": "FRONT",
+   "lineRef": "4"
+  },
+  {
+   "word": "turn",
+   "vi": "bật (đèn, máy)",
+   "picture": "🔛",
+   "stress": "TURN",
+   "lineRef": "5"
+  },
+  {
+   "word": "full",
+   "vi": "đầy",
+   "picture": "🫙",
+   "stress": "FULL",
+   "lineRef": "7"
+  },
+  {
+   "word": "beans",
+   "vi": "hạt cà phê",
+   "picture": "🫘",
+   "stress": "BEANS",
+   "lineRef": "7"
+  },
+  {
+   "word": "pastries",
+   "vi": "bánh ngọt",
+   "picture": "🥐",
+   "stress": "PAStries",
+   "lineRef": "d-13"
+  }
+ ],
+ "soundFocus": {
+  "target": "initial-clusters",
+  "titleVi": "Cụm phụ âm đầu",
+  "titleEn": "Starting clusters",
+  "tipVi": "Hai phụ âm ở đầu từ: đọc liền, không chen âm “ơ” vào giữa. start: s + t. front: f + r. croissants: k + r.",
+  "items": [
+   "start",
+   "front",
+   "croissants"
+  ],
+  "tryEn": "Say both sounds together: {tail}",
+  "tryVi": "Đọc liền hai phụ âm nhé: {tail}",
+  "passEn": "I can hear both sounds.",
+  "passVi": "Nghe rõ cả hai âm rồi!"
+ }
 }

@@ -327,6 +327,67 @@
     "read",
     "back"
    ]
+  },
+  {
+   "id": "26",
+   "n": 26,
+   "en": "Ask the customer to say it again slowly, or to point to the menu.",
+   "vi": "Nhờ khách nói lại chậm hơn, hoặc chỉ vào thực đơn.",
+   "keywords": [
+    "slowly",
+    "point"
+   ]
+  },
+  {
+   "id": "27",
+   "n": 27,
+   "en": "Always check. Some customers have an allergy. If you're not sure, ask Jake. Never guess.",
+   "vi": "Luôn kiểm tra. Có khách bị dị ứng. Nếu không chắc, hỏi Jake. Đừng bao giờ đoán.",
+   "keywords": [
+    "allergy",
+    "guess"
+   ]
+  },
+  {
+   "id": "28",
+   "n": 28,
+   "en": "Good question. Tap here. The number is on the left. Let me show you.",
+   "vi": "Câu hỏi hay. Chạm vào đây. Số đơn ở bên trái. Để chị chỉ cho.",
+   "keywords": [
+    "question",
+    "number",
+    "left"
+   ]
+  },
+  {
+   "id": "29",
+   "n": 29,
+   "en": "I know you will. You're doing great!",
+   "vi": "Chị biết mà. Em làm tốt lắm!",
+   "keywords": [
+    "know",
+    "great"
+   ]
+  },
+  {
+   "id": "30",
+   "n": 30,
+   "en": "Ask: “What do you mean?” Ask them to point to it, or to speak slowly.",
+   "vi": "Hỏi: “Ý bạn là gì?” Nhờ khách chỉ vào món đó, hoặc nói chậm lại.",
+   "keywords": [
+    "mean",
+    "point",
+    "slowly"
+   ]
+  },
+  {
+   "id": "31",
+   "n": 31,
+   "en": "Thanks. See you next week!",
+   "vi": "Cảm ơn chị. Hẹn gặp tuần sau!",
+   "keywords": [
+    "week"
+   ]
   }
  ],
  "notes": [
@@ -426,12 +487,66 @@
    },
    {
     "speaker": "other",
+    "en": "What do I do if I don't understand an order?",
+    "vi": "Nếu em không hiểu món khách gọi thì em làm gì?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "26"
+   },
+   {
+    "speaker": "other",
+    "en": "And if a customer asks about nuts?",
+    "vi": "Còn nếu khách hỏi về các loại hạt?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "27"
+   },
+   {
+    "speaker": "other",
+    "en": "I have a question about the register. How do I find the order number?",
+    "vi": "Em có một câu hỏi về máy tính tiền. Tìm số đơn ở đâu ạ?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "28"
+   },
+   {
+    "speaker": "other",
+    "en": "Thanks. I promise I'll learn fast.",
+    "vi": "Cảm ơn chị. Em hứa sẽ học nhanh."
+   },
+   {
+    "speaker": "you",
+    "phrase": "29"
+   },
+   {
+    "speaker": "other",
+    "en": "And what if I don't know what a customer wants to say?",
+    "vi": "Còn nếu em không hiểu khách muốn nói gì?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "30"
+   },
+   {
+    "speaker": "other",
     "en": "You're a great trainer!",
     "vi": "(Chị Bao Hoa) Em hướng dẫn giỏi lắm!"
    },
    {
     "speaker": "you",
     "phrase": "20"
+   },
+   {
+    "speaker": "other",
+    "en": "Great. Remember, the café is closed on Monday. Oh, it's snowing outside. Drive safe!",
+    "vi": "Tốt. Nhớ là thứ Hai quán đóng cửa nhé. Ôi, bên ngoài có tuyết. Lái xe cẩn thận!"
+   },
+   {
+    "speaker": "you",
+    "phrase": "31"
    }
   ]
  },
@@ -813,5 +928,71 @@
    "en": "This week, teach someone one small thing in English with “First… Then…”. Tap Done when you did it.",
    "vi": "Tuần này, hãy dạy ai đó một việc nhỏ bằng tiếng Anh với “First… Then…”. Làm xong thì chạm Xong."
   }
- ]
+ ],
+ "words": [
+  {
+   "word": "pretend",
+   "vi": "giả vờ",
+   "picture": "🎭",
+   "stress": "preTEND",
+   "lineRef": "d-1"
+  },
+  {
+   "word": "welcome",
+   "vi": "chào mừng",
+   "picture": "👋",
+   "stress": "WELcome",
+   "lineRef": "2"
+  },
+  {
+   "word": "tablet",
+   "vi": "máy tính bảng",
+   "picture": "📱",
+   "stress": "TABlet",
+   "lineRef": "3"
+  },
+  {
+   "word": "type",
+   "vi": "gõ",
+   "picture": "⌨️",
+   "stress": "TYPE",
+   "lineRef": "5"
+  },
+  {
+   "word": "quite",
+   "vi": "hẳn, hoàn toàn",
+   "picture": "🤏",
+   "stress": "QUITE",
+   "lineRef": "7"
+  },
+  {
+   "word": "nervous",
+   "vi": "hồi hộp, lo",
+   "picture": "😬",
+   "stress": "NERvous",
+   "lineRef": "d-11"
+  },
+  {
+   "word": "unsafe",
+   "vi": "không an toàn",
+   "picture": "⚠️",
+   "stress": "unSAFE",
+   "lineRef": "12"
+  }
+ ],
+ "soundFocus": {
+  "target": "ee-i",
+  "titleVi": "Âm “i” dài và ngắn",
+  "titleEn": "Long ee and short i",
+  "tipVi": "“ee” dài và căng: meet, team. “i” ngắn và thả lỏng: this. Kéo dài âm trong meet hơn trong this.",
+  "items": [
+   "meet",
+   "team",
+   "this"
+  ],
+  "tryEn": "Long or short? {tail}",
+  "tryVi": "Dài hay ngắn? Thử lại nhé: {tail}",
+  "passEn": "I can hear the vowel.",
+  "passVi": "Nghe rõ nguyên âm rồi!"
+ }
 }

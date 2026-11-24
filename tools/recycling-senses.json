@@ -1,0 +1,16 @@
+{
+  "about": "Recycling audit (tools/validate_packs.py practised(), tests.js): a lesson 1-14 target word counts only in the sense its lesson teaches. Each pattern (case-insensitive regex) removes a different-sense use before the word is counted.",
+  "words": {
+    "quarter": { "sense": "the 25-cent coin (Lesson 5) or its value in a price (\"two dollars and a quarter\" counts); clock times (\"a quarter past eight\") are the time sense and are removed", "exclude": ["quarter (past|to|after) "] },
+    "back": { "sense": "given back: money or change returned (Lesson 5)", "exclude": ["(at|to|in|from) the back\\b", "back door", "read (that|it) back", "(be|come|came|go) (right )?back"] },
+    "left": { "sense": "the direction, on the left (Lesson 7)", "exclude": ["what's left", "(is|are) left\\b"] },
+    "right": { "sense": "correct (Lesson 9)", "exclude": ["right (now|away|back|here|there)"] },
+    "last": { "sense": "final, the last one (Lesson 11)", "exclude": ["last (time|week|night|year|month)"] },
+    "call": { "sense": "last call for orders (Lesson 11)", "exclude": ["call (Jake|the manager|me|him|her|them|my manager)"] },
+    "clock": { "sense": "clock in / clock out (Lesson 10)", "exclude": ["o'clock"] },
+    "kind": { "sense": "type: what kind of (Lesson 2)", "exclude": ["(very|so|that's) kind\\b"] },
+    "open": { "sense": "the café is open (Lesson 11)", "exclude": ["open the register", "register is open"] },
+    "next": { "sense": "the next one, coming after (Lesson 10)", "exclude": ["next to"] },
+    "warm": { "sense": "warm, not cold (Lesson 8)", "exclude": ["warm (the|it|up)\\b"] }
+  }
+}

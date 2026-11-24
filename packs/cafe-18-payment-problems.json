@@ -217,6 +217,69 @@
      "credit"
     ]
    ]
+  },
+  {
+   "id": "17",
+   "n": 17,
+   "en": "The total is nine fifty. Here is your receipt.",
+   "vi": "Tổng cộng là chín đô năm mươi. Hóa đơn của bạn đây.",
+   "keywords": [
+    "total",
+    "receipt"
+   ]
+  },
+  {
+   "id": "18",
+   "n": 18,
+   "en": "Sure. Here is your change: a toonie, a loonie, and eight quarters.",
+   "vi": "Được ạ. Tiền lẻ của bạn đây: một đồng hai đô, một đồng một đô và tám đồng 25 xu.",
+   "keywords": [
+    "toonie",
+    "loonie",
+    "quarters"
+   ]
+  },
+  {
+   "id": "19",
+   "n": 19,
+   "en": "No problem. Your total is four seventy-five. Here is your change.",
+   "vi": "Không sao ạ. Tổng cộng là bốn đô bảy mươi lăm. Tiền thối của bạn đây.",
+   "keywords": [
+    "total",
+    "change"
+   ]
+  },
+  {
+   "id": "20",
+   "n": 20,
+   "en": "Sure. Here is a toonie, a loonie, and your receipt.",
+   "vi": "Dạ. Đây là một đồng hai đô, một đồng một đô và hóa đơn của bạn.",
+   "keywords": [
+    "toonie",
+    "loonie"
+   ]
+  },
+  {
+   "id": "21",
+   "n": 21,
+   "en": "Sure. Tap your card here. Your total is a dollar and a quarter.",
+   "vi": "Được ạ. Chạm thẻ vào đây. Tổng cộng là một đô và 25 xu.",
+   "keywords": [
+    "tap",
+    "total",
+    "quarter"
+   ]
+  },
+  {
+   "id": "22",
+   "n": 22,
+   "en": "You're right. Here is your quarter back. Thank you!",
+   "vi": "Bạn nói đúng. Đây là đồng 25 xu trả lại bạn. Cảm ơn bạn!",
+   "keywords": [
+    "right",
+    "quarter",
+    "back"
+   ]
   }
  ],
  "notes": [
@@ -286,12 +349,66 @@
    },
    {
     "speaker": "other",
+    "en": "Can I have a receipt, please? What was the total?",
+    "vi": "Cho tôi xin hóa đơn được không? Tổng cộng là bao nhiêu?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "17"
+   },
+   {
+    "speaker": "other",
+    "en": "Thanks. Do you have change for a five-dollar bill? I need coins for parking.",
+    "vi": "Cảm ơn. Bạn có tiền lẻ đổi tờ năm đô không? Tôi cần tiền xu để đỗ xe."
+   },
+   {
+    "speaker": "you",
+    "phrase": "18"
+   },
+   {
+    "speaker": "other",
     "en": "Phew! Thank you.",
     "vi": "Phù! Cảm ơn bạn."
    },
    {
     "speaker": "you",
     "phrase": "11"
+   },
+   {
+    "speaker": "other",
+    "en": "Hi! Can I pay with a fifty-dollar bill? Sorry, I don't have a smaller bill.",
+    "vi": "Chào! Tôi trả bằng tờ năm mươi đô được không? Xin lỗi, tôi không có tờ nhỏ hơn."
+   },
+   {
+    "speaker": "you",
+    "phrase": "19"
+   },
+   {
+    "speaker": "other",
+    "en": "Can I pay a dollar and a quarter with my card?",
+    "vi": "Tôi trả một đô và 25 xu bằng thẻ được không?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "21"
+   },
+   {
+    "speaker": "other",
+    "en": "Hi. My total is two dollars, but I gave you a toonie and a quarter.",
+    "vi": "Chào. Tổng của tôi là hai đô, nhưng tôi đã đưa bạn một đồng 2 đô và một đồng 25 xu."
+   },
+   {
+    "speaker": "you",
+    "phrase": "22"
+   },
+   {
+    "speaker": "other",
+    "en": "Could I get a toonie and a loonie in my change? It's for parking.",
+    "vi": "Bạn thối cho tôi một đồng hai đô và một đồng một đô được không? Để đỗ xe."
+   },
+   {
+    "speaker": "you",
+    "phrase": "20"
    }
   ],
   "character": "omar"
