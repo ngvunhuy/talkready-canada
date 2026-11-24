@@ -200,10 +200,16 @@ A pack with `words` runs the beginner track; packs without it keep the listen-fi
   It is a priority order, not a strict sequence: adjacent targets may appear in either order when the lesson's own
   words dictate it (e.g. Lesson 20 `ee-i` before Lesson 21 `final-l`).
 - Recycling (B-2a, full path B-2b): `tools/validate_packs.py` (`practised()`) fails if any target word of café lessons
-  1–14 has fewer than 10 practised encounters across ALL café packs in `index.json` order. Counted: every dialogue line,
-  every chunk, the 4 lowest-count listen-pick items (the step samples 4), and the role-play the engine plays at the level
-  that meets the word least (Challenge plays the second role-play; off-script turns from their level; natural lines at
-  Challenge). Phrasebook-only lines never count; `tests/fixtures/under-recycled.json` proves the gate fires.
+  1–14 has fewer than 10 practised encounters across ALL café packs in `index.json` order, counting only what every
+  learner meets on a fresh profile's FIRST pass: every dialogue line, every chunk, the 4 lowest-count listen-pick items
+  (the step samples 4), and in the role-play the engine picks first (`nextRoleplay` with no progress: Supported/Standard
+  the first role-play, Challenge the second) at the level that meets the word least, each turn's partner line (Challenge:
+  `natural`) and `reply`; off-script turns from their `fromLevel`. Later visits may play other role-plays; that only adds.
+  Model answers (`turns[].you`) never count: on a successful speaking path without Hint they stay behind a closed toggle at
+  every level. Phrasebook-only lines never count. A word counts only in the sense its lesson teaches:
+  `tools/recycling-senses.json` lists the other senses removed first (clock "a quarter past eight" is not the coin).
+  `tests/fixtures/under-recycled.json` proves the gate fires; `tests.js` plays every café role-play at each level on a
+  fresh profile and checks the lines shown equal the counted ones.
 - Lesson: scene card → Words First (one word per screen: picture, audio, stressed spelling, Vietnamese, "Nói theo";
   "Đã biết" skips) → the dialogue exchange by exchange (hear with the English hidden, then reveal line by line with the
   target words tappable) → the whole dialogue once with the English hidden → the gist question → … → Say it + one

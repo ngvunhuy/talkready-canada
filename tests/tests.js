@@ -1584,22 +1584,26 @@ async function main() {
         caps.sat.join("|") === "Saturday|Sat" && caps.coffee.join("|") === "coffee|coff");
 
       // Full-path recycling: every target word of lessons 1–14 meets the learner ≥10 times across all café lessons, counting only
-      // lines every learner meets (dialogue, chunks, the 4 listen-pick items any learner surely gets, the role-play the engine
-      // picks at the level that meets the word least, Challenge included); phrasebook-only lines never count.
-      const { nextRoleplay, turnsAt } = await import("../js/engine/roleplay-level.js");
+      // lines every learner meets on a fresh profile's first pass (dialogue, chunks, the 4 listen-pick items any learner surely
+      // gets, the partner's lines and replies in the role-play picked at the level that meets the word least); model answers
+      // (behind Hint / a closed toggle) and phrasebook-only lines never count; a word counts only in its taught sense.
+      const { nextRoleplay, turnsAt, setRpLevel } = await import("../js/engine/roleplay-level.js");
       const rawAll = await Promise.all(cafe.map(async id => (await fetch("packs/" + id + ".json")).json()));
+      const SENSES = (await (await fetch("tools/recycling-senses.json")).json()).words;
+      const enOf = p => { const pm = new Map((p.phrases || []).map(x => [String(x.id), x]));
+        return r => r == null ? "" : typeof r === "object" ? (r.en || (pm.get(String(r.phrase)) || {}).en || "") : ((pm.get(String(r)) || {}).en || ""); };
+      const firstRp = (p, lv) => { const rps = p.roleplays || []; return (lv >= 3 && rps.length > 1 ? rps.slice(1) : rps)[0] || null; };
+      const rpLines = (p, lv) => { const en = enOf(p), r = firstRp(p, lv);
+        return r ? r.turns.filter(t => !(t.offScript && t.offScript.fromLevel > lv))
+          .flatMap(t => [en(lv >= 3 && t.natural && t.natural.en ? t.natural : t.other), en(t.reply)]).filter(Boolean) : []; };
       const practised = (p, w) => {
-        const pm = new Map((p.phrases || []).map(x => [String(x.id), x]));
-        const en = r => r == null ? "" : typeof r === "object" ? (r.en || (pm.get(String(r.phrase)) || {}).en || "") : ((pm.get(String(r)) || {}).en || "");
-        const n = r => (en(r).match(new RegExp("(?<![A-Za-z])" + w + "(?![A-Za-z])", "gi")) || []).length;
-        const rp = lv => {
-          const r = (p.roleplays || []).length ? nextRoleplay(p, { roleplays: [], lessons: 0 }, lv) : null;
-          return r ? turnsAt(r, lv).reduce((a, { tr }) => a + n(lv >= 3 && tr.natural && tr.natural.en ? tr.natural : tr.other) + n(tr.reply) +
-            [].concat(tr.you == null ? [] : tr.you).reduce((b, y) => b + n(y), 0), 0) : 0;
-        };
+        const en = enOf(p);
+        const nt = t => (SENSES[w] ? SENSES[w].exclude.reduce((s, e) => s.replace(new RegExp(e, "gi"), " "), t) : t)
+          .match(new RegExp("(?<![A-Za-z])" + w + "(?![A-Za-z])", "gi"))?.length || 0;
+        const n = r => nt(en(r));
         const lp = (p.listenPick || []).map(x => n(x.phrase)).sort((a, b) => a - b).slice(0, 4);
         return (p.dialogue ? p.dialogue.lines : []).reduce((a, l) => a + n(l), 0) + (p.chunks || []).reduce((a, c) => a + n(c), 0) +
-          lp.reduce((a, b) => a + b, 0) + Math.min(...[1, 2, 3].map(rp));
+          lp.reduce((a, b) => a + b, 0) + Math.min(...[1, 2, 3].map(lv => rpLines(p, lv).reduce((a, t) => a + nt(t), 0)));
       };
       const early = rawAll.slice(0, 14).flatMap(p => (p.words || []).map(w => w.word));
       const full = Object.fromEntries(early.map(w => [w, rawAll.reduce((a, p) => a + practised(p, w), 0)]));
@@ -1614,7 +1618,39 @@ async function main() {
         " café lessons (min " + Math.min(...Object.values(full)) + "); the under-counted fixture fails (cash " + fxc.cash + " < 10, card " + fxc.card +
         "), its phrasebook-only line would wrongly lift cash to " + withPhrasebook + "; a turn only Supported/Standard play counts 0 " + JSON.stringify({ shortWords }),
         early.length === 107 && early.includes("closed") && !early.includes("close") && !shortWords.length && cafe.length === 38 &&
-        fxc.cash === 9 && fxc.card === 10 && withPhrasebook === 10 && practised(two, "receipt") === 0);
+        fxc.cash === 9 && fxc.card === 10 && withPhrasebook === 10 && practised(two, "receipt") === 0 &&
+        practised({ phrases: [{ id: "1", en: "Your receipt." }, { id: "2", en: "Receipt, please." }], roleplays: [{ id: "a", turns: [{ other: "2", you: ["1"], reply: { en: "No receipt." } }] }] }, "receipt") === 2 &&
+        practised({ phrases: [], dialogue: { lines: [{ en: "See you at a quarter past eight." }, { en: "Here is a quarter." }] } }, "quarter") === 1);
+
+      // The counted role-play lines are exactly what the engine plays on a fresh profile's first pass at every level:
+      // each turn's partner line (Challenge: natural line) and reply, in a role-play run end to end (typed model answers).
+      const rpPid = storage.createProfile({ name: "B2B-RP", avatar: null }); storage.activate(rpPid);
+      storage.state.settings.recognition = false;
+      const firstPass = [];
+      for (const [k, p] of all.entries()) for (const lv of [1, 2, 3]) {
+        delete storage.state.packs[p.id];
+        if (!setRpLevel(p.id, lv)) { firstPass.push(p.id + "@" + lv + ":level"); continue; }
+        const met = [], run = runLesson(view, p, { steps: ["roleplay"], onExit() {} });
+        await until(() => view.querySelector("#rp-start")); view.querySelector("#rp-start").click();
+        const rp = firstRp(rawAll[k], lv), tt = turnsAt(p.roleplays.find(r => r.id === rp.id), lv).map(x => x.tr);
+        for (const tr of tt) {
+          await until(() => view.querySelector("#sc-type"));
+          met.push(view.querySelector(".bubble.other .line").textContent);
+          view.querySelector("#sc-type").click();
+          view.querySelector("#sc-input").value = tr.youPhrases.map(x => x.en).join(" ");
+          view.querySelector("#sc-check").click();
+          await until(() => view.querySelector("#sc-next")); view.querySelector("#sc-next").click();
+          if (tr.reply) { await until(() => view.querySelector("#rp-cont")); met.push(view.querySelector(".bubble.other .line").textContent); view.querySelector("#rp-cont").click(); }
+        }
+        await until(() => view.querySelector(".rp-intro[data-outcome]"));
+        const played = (storage.state.packs[p.id] || { roleplays: [] }).roleplays[0];
+        if (played !== rp.id || JSON.stringify(met) !== JSON.stringify(rpLines(rawAll[k], lv)) || nextRoleplay(p, { roleplays: [], lessons: 0 }, lv).id !== rp.id)
+          firstPass.push(p.id + "@" + lv + ":" + played + "/" + rp.id);
+        run.destroy(); delete storage.state.packs[p.id]; setRpLevel(p.id, 1);
+      }
+      storage.deleteProfile(rpPid);
+      check("B-2b recycling = first pass: in all " + all.length + " café lessons at Supported, Standard and Challenge, the role-play the engine plays on a fresh profile and the partner lines and replies it shows are exactly the counted ones " + JSON.stringify(firstPass),
+        all.length === 38 && !firstPass.length);
 
       // Every lesson 15–38 opens on its own Words First, in Simple mode and as Guest in Full mode.
       const opens = mode => packs.map(p => {
