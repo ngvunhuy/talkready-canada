@@ -95,9 +95,9 @@
    "warmed"
   ],
   "endings": {
-   "muffins": "/z/",
-   "croissants": "/s/",
-   "warmed": "/d/"
+   "muffins": "z",
+   "croissants": "s",
+   "warmed": "d"
   }
  },
  "roles": {
