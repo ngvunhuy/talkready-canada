@@ -583,5 +583,63 @@
    "13",
    "14"
   ]
+ },
+ "words": [
+  {
+   "word": "problem",
+   "vi": "vấn đề",
+   "picture": "⚠️",
+   "stress": "PROBlem",
+   "lineRef": "d-0"
+  },
+  {
+   "word": "too",
+   "vi": "quá",
+   "picture": "‼️",
+   "stress": "TOO",
+   "lineRef": "2"
+  },
+  {
+   "word": "enough",
+   "vi": "đủ",
+   "picture": "✅",
+   "stress": "eNOUGH",
+   "lineRef": "3"
+  },
+  {
+   "word": "better",
+   "vi": "tốt hơn",
+   "picture": "👍",
+   "stress": "BETter",
+   "lineRef": "10"
+  },
+  {
+   "word": "telling",
+   "vi": "nói cho biết",
+   "picture": "💬",
+   "stress": "TELLing",
+   "lineRef": "11"
+  },
+  {
+   "word": "good",
+   "vi": "ngon, tốt",
+   "picture": "😋",
+   "stress": "GOOD",
+   "lineRef": "d-12"
+  }
+ ],
+ "soundFocus": {
+  "target": "sh-ch-j",
+  "titleVi": "Âm sh, ch, j",
+  "titleEn": "sh, ch and j",
+  "tipVi": "Âm “sh” chu môi ra trước và thổi hơi: sugar. Không đọc thành “s”. Cuối từ large là âm “j” nhẹ, không bỏ.",
+  "items": [
+   "sugar",
+   "large"
+  ],
+  "tryEn": "Round your lips and push the air: {tail}",
+  "tryVi": "Chu môi và thổi hơi nhé: {tail}",
+  "passEn": "I can hear the sound.",
+  "passVi": "Nghe rõ âm rồi!"
  }
 }

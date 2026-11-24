@@ -621,5 +621,71 @@
    "13",
    "14"
   ]
+ },
+ "words": [
+  {
+   "word": "pickup",
+   "vi": "đến lấy",
+   "picture": "🛍️",
+   "stress": "PICKup",
+   "lineRef": "2"
+  },
+  {
+   "word": "repeat",
+   "vi": "nhắc lại",
+   "picture": "🔁",
+   "stress": "rePEAT",
+   "lineRef": "4"
+  },
+  {
+   "word": "name",
+   "vi": "tên",
+   "picture": "🪪",
+   "stress": "NAME",
+   "lineRef": "6"
+  },
+  {
+   "word": "time",
+   "vi": "giờ",
+   "picture": "🕐",
+   "stress": "TIME",
+   "lineRef": "9"
+  },
+  {
+   "word": "speak",
+   "vi": "nói",
+   "picture": "🗣️",
+   "stress": "SPEAK",
+   "lineRef": "12"
+  },
+  {
+   "word": "line",
+   "vi": "đường dây (điện thoại)",
+   "picture": "📶",
+   "stress": "LINE",
+   "lineRef": "13"
+  },
+  {
+   "word": "hold",
+   "vi": "giữ máy, chờ máy",
+   "picture": "⏸️",
+   "stress": "HOLD",
+   "lineRef": "14"
+  }
+ ],
+ "soundFocus": {
+  "target": "initial-clusters",
+  "titleVi": "Cụm phụ âm đầu",
+  "titleEn": "Starting clusters",
+  "tipVi": "Hai phụ âm ở đầu từ: đọc liền, không chen âm “ơ” vào giữa. spell: s + p. please: p + l. blueberry: b + l.",
+  "items": [
+   "spell",
+   "please",
+   "blueberry"
+  ],
+  "tryEn": "Say both sounds together: {tail}",
+  "tryVi": "Đọc liền hai phụ âm nhé: {tail}",
+  "passEn": "I can hear both sounds.",
+  "passVi": "Nghe rõ cả hai âm rồi!"
  }
 }
