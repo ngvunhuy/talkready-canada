@@ -416,11 +416,12 @@
   {
    "id": "36",
    "n": 36,
-   "en": "Sure. Here is a quarter back, and a toonie.",
-   "vi": "Được ạ. Đây là đồng 25 xu trả lại, và một đồng 2 đô.",
+   "en": "Thanks. A small coffee is two dollars, so here is your quarter back.",
+   "vi": "Cảm ơn. Cà phê nhỏ giá hai đô, nên đây là đồng 25 xu trả lại bạn.",
    "keywords": [
+    "two",
     "quarter",
-    "toonie"
+    "back"
    ]
   }
  ],
@@ -549,8 +550,8 @@
    },
    {
     "speaker": "other",
-    "en": "Can I get a quarter in my change? It's for parking.",
-    "vi": "Cho tôi một đồng 25 xu trong tiền thối được không? Để đỗ xe."
+    "en": "Hi! A small coffee, please. Here is a toonie and a quarter.",
+    "vi": "Chào! Cho tôi một ly cà phê nhỏ. Đây là một đồng 2 đô và một đồng 25 xu."
    },
    {
     "speaker": "you",

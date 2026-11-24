@@ -262,20 +262,21 @@
   {
    "id": "21",
    "n": 21,
-   "en": "Thanks. Your total was two dollars and a quarter. Here is your receipt.",
-   "vi": "Cảm ơn. Tổng cộng là hai đô và 25 xu. Hóa đơn của bạn đây.",
+   "en": "Sure. Tap your card here. Your total is a dollar and a quarter.",
+   "vi": "Được ạ. Chạm thẻ vào đây. Tổng cộng là một đô và 25 xu.",
    "keywords": [
+    "tap",
     "total",
-    "quarter",
-    "receipt"
+    "quarter"
    ]
   },
   {
    "id": "22",
    "n": 22,
-   "en": "Of course. Here is a quarter back.",
-   "vi": "Tất nhiên. Đây là đồng 25 xu trả lại bạn.",
+   "en": "You're right. Here is your quarter back. Thank you!",
+   "vi": "Bạn nói đúng. Đây là đồng 25 xu trả lại bạn. Cảm ơn bạn!",
    "keywords": [
+    "right",
     "quarter",
     "back"
    ]
@@ -384,8 +385,8 @@
    },
    {
     "speaker": "other",
-    "en": "Here is a toonie and a quarter.",
-    "vi": "Đây là một đồng 2 đô và một đồng 25 xu."
+    "en": "Can I pay a dollar and a quarter with my card?",
+    "vi": "Tôi trả một đô và 25 xu bằng thẻ được không?"
    },
    {
     "speaker": "you",
@@ -393,8 +394,8 @@
    },
    {
     "speaker": "other",
-    "en": "Oops, I gave you too much. Can I get a quarter back?",
-    "vi": "Ôi, tôi đưa dư rồi. Bạn trả lại tôi đồng 25 xu được không?"
+    "en": "Oops, I gave you a toonie and a quarter, but my total is two dollars.",
+    "vi": "Ôi, tôi đưa bạn một đồng 2 đô và một đồng 25 xu, nhưng tổng của tôi là hai đô."
    },
    {
     "speaker": "you",
