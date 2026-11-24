@@ -118,7 +118,7 @@ for pid in idx["packs"]:
     pmap = {str(x["id"]): x for x in p.get("phrases", [])}
     need(pmap, pid, "no phrases")
     for x in p.get("phrases", []): need(x.get("en") and x.get("vi"), pid, f"phrase {x.get('id')} needs en + vi")
-    if p.get("sections") and any(x.get("section") for x in p.get("phrases", [])):
+    if p.get("sections"):
         sids = {s_.get("id") for s_ in p["sections"]}
         for x in p.get("phrases", []): need(x.get("section") in sids, pid, f"phrase {x.get('id')} needs a section (the phrasebook only lists phrases in a section)")
     for l in p.get("dialogue", {}).get("lines", []):
