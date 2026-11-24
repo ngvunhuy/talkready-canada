@@ -211,7 +211,11 @@ async function renderConfig(root, go, pid) {
       '<label class="toggle"><input type="checkbox" id="ad-sguest" data-gflag="simple_picker_guest"' + (cfg("simple_picker_guest") ? " checked" : "") + "><span>" +
         bi("Show Guest on the Simple profile picker", "Hiện Khách ở màn chọn hồ sơ đơn giản") + "</span></label>" +
       note("The picker is simple while any profile uses Simple mode. Guest progress is not kept, so Guest is hidden there unless you turn this on.",
-        "Màn chọn hồ sơ ở dạng đơn giản khi có hồ sơ dùng Chế độ đơn giản. Tiến độ của Khách không được giữ, nên Khách bị ẩn ở đó trừ khi bạn bật mục này.");
+        "Màn chọn hồ sơ ở dạng đơn giản khi có hồ sơ dùng Chế độ đơn giản. Tiến độ của Khách không được giữ, nên Khách bị ẩn ở đó trừ khi bạn bật mục này.") +
+      '<label class="toggle"><input type="checkbox" id="ad-gsimple" data-gflag="guest_simple_mode"' + (config.getGlobal("guest_simple_mode") ? " checked" : "") + "><span>" +
+        bi("Guest starts in Simple mode", "Khách bắt đầu ở Chế độ đơn giản") + "</span></label>" +
+      note("Off by default, like a new profile. Applies from the first screen of every Guest session. Only the view changes; Guest progress is still never saved.",
+        "Mặc định tắt, giống hồ sơ mới. Áp dụng từ màn hình đầu tiên của mỗi phiên khách. Chỉ đổi giao diện; tiến độ của khách vẫn không bao giờ được lưu.");
   } else {
     const ovr = k => config.getOverride(prof.id, k);
     const capDef = optLabel(CAP_OPTS, config.getGlobal("roleplay_cap")), viDef = optLabel(VI_OPTS, config.getGlobal("vi_support"));
@@ -279,7 +283,7 @@ async function renderConfig(root, go, pid) {
   });
   root.querySelectorAll("[data-flag]").forEach(i => i.onchange = () => config.setGlobal(i.dataset.flag, i.checked));
   root.querySelectorAll("[data-gflag]").forEach(i => i.onchange = () => config.setGlobal(i.dataset.gflag, i.checked || undefined)); // off = key removed
-  root.querySelectorAll("[data-pflag]").forEach(i => i.onchange = () => { config.setProfile(prof.id, i.dataset.pflag, i.checked || undefined); rerender(); });
+  root.querySelectorAll("[data-pflag]").forEach(i => i.onchange = () => { config.setProfile(prof.id, i.dataset.pflag, i.checked === config.simpleDefault(prof.id) ? undefined : i.checked); rerender(); });
   root.querySelectorAll("input[data-pack]").forEach(i => i.onchange = () => config.setPackHidden(i.dataset.pack, !i.checked));
   root.querySelectorAll("[data-ovr] .seg-opt").forEach(b => b.onclick = () => {
     config.setPackOverride(prof.id, b.parentElement.dataset.ovr, b.dataset.v || undefined);
