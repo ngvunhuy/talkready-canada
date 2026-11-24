@@ -76,6 +76,33 @@ def _lp_self_test():
     assert not case([shared("Một ly trà"), dict(shared("x"), phrase="2", options=[{"vi": "Một ly lớn"}, {"vi": "Bánh"}], answer=0)])
 _lp_self_test()
 
+# Script = practice (owner finding 2026-11-24): a role-play model answer is a VERBATIM line of the same pack (phrase or
+# dialogue line, punctuation-insensitive) and never a phrase marked "modelAnswer": false (kept for the record, flagged in QA).
+def canon(t): return " ".join("".join(c if c.isalnum() or c == "'" else " " for c in (t or "").lower().replace("\u2019", "'")).split())
+
+def model_answer_errors(p, pmap):
+    lines = {canon(ref_en(pmap, l)) for l in p.get("dialogue", {}).get("lines", [])} | {canon(x.get("en")) for x in p.get("phrases", [])}
+    out = []
+    for rp in p.get("roleplays", []):
+        for ti, t in enumerate(rp.get("turns", [])):
+            for r in ([t.get("you")] if not isinstance(t.get("you"), list) else t["you"]):
+                where = f"roleplay {rp.get('id')} turn {ti}"
+                en = ref_en(pmap, r)
+                if en and canon(en) not in lines: out.append(f"{where}: model answer “{en}” is not a verbatim line of this pack's dialogue or phrases")
+                ph = pmap.get(str(r if not isinstance(r, dict) else r.get("phrase")))
+                if ph and ph.get("modelAnswer") is False: out.append(f"{where}: phrase {ph['id']} “{ph['en']}” is marked modelAnswer: false")
+    return out
+
+def _model_self_test():
+    fx = json.loads((ROOT.parent / "tests" / "fixtures" / "broken-model-answer.json").read_text())
+    errs = model_answer_errors(fx, {str(x["id"]): x for x in fx["phrases"]})
+    assert any("“Good morning! What can I get started for you?” is marked modelAnswer: false" in e for e in errs), errs
+    assert any("“Morning! What can I get you?” is not a verbatim line" in e for e in errs), errs
+    assert len(errs) == 2, errs  # the verbatim answers (phrase ref, dialogue line, other punctuation) pass
+    return len(errs)
+
+model_count = {"answers": 0, "fixture": _model_self_test()}
+
 idx = json.loads((ROOT / "index.json").read_text())
 lp_count = {"meaning": 0, "discrimination": 0, "packs": 0}
 for pid in idx["packs"]:
@@ -120,6 +147,8 @@ for pid in idx["packs"]:
             need(t.get("other", {}).get("en"), pid, f"roleplay {rp.get('id')}: turn needs other.en")
             need(t.get("other", {}).get("vi"), pid, f"roleplay {rp.get('id')}: turn needs other.vi")
             for r in ([t.get("you")] if not isinstance(t.get("you"), list) else t["you"]): need(ref_ok(pmap, r), pid, f"roleplay {rp.get('id')}: bad answer {r}")
+            model_count["answers"] += len([t.get("you")] if not isinstance(t.get("you"), list) else t["you"])
+    for e in model_answer_errors(p, pmap): errors.append(f"{pid}: {e}")
     # P1-04 task outcome (pack level or per role-play) and D-07 real-world missions: full EN + VI.
     def task_ok(t): return isinstance(t, dict) and t.get("en") and t.get("vi") and (t.get("can") is None or (t["can"].get("en") and t["can"].get("vi")))
     if p.get("taskOutcome") is not None: need(task_ok(p["taskOutcome"]), pid, "taskOutcome needs en + vi (and can.en + can.vi)")
@@ -136,6 +165,7 @@ for pid in idx["packs"]:
     for r in p.get("sos", {}).get("phrases", []): need(ref_ok(pmap, r), pid, f"bad sos ref {r}")
     print(f"{pid}: {len(pmap)} phrases, {len(p.get('chunks', []))} chunks, {len(p.get('roleplays', []))} role-plays")
 
+print(f"model answers: {model_count['answers']} role-play answers are verbatim pack lines (rule self-test: broken fixture caught {model_count['fixture']} errors)")
 print(f"listen-pick: {lp_count['meaning']} meaning + {lp_count['discrimination']} discrimination items in {lp_count['packs']} packs (rules self-test passed)")
 
 # Repair card (packs/repair-card.json): every strategy needs en + vi; pack references must resolve.

@@ -118,7 +118,8 @@ export default {
       for (const i of exchanges[k]) {
         if (t !== token) return false;
         onLine(i);
-        await say(i, r);
+        // A line that fails to play never traps the learner: the chunk carries on and its words still appear.
+        try { await say(i, r); } catch (e) { /* reveal anyway */ }
         await pause(300);
       }
       return t === token;
@@ -129,21 +130,21 @@ export default {
       body.innerHTML =
         '<div class="listen-first dx" data-phase="chunk-hear" data-ex="' + k + '">' + exHead() +
           '<p class="gist-line" lang="vi">' + esc(d.title.vi) + "</p>" + stageHTML() +
-          '<p class="ls-status" id="dlg-status" aria-live="polite">' + biVi("Listen first. Then see the words.", "Nghe trước. Sau đó xem chữ.") + "</p>" +
+          '<p class="ls-status" id="dlg-status" aria-live="polite">' + biVi("Listen first. The words appear when it ends.", "Nghe trước. Chữ sẽ hiện ra khi nghe xong.") + "</p>" +
           button({ en: "Play again", vi: "Nghe lại", icon: "🔁", kind: "secondary", id: "dx-replay", viFirst: true }) +
           '<button class="link ls-slow" id="dx-slow">🐢 ' + biVi("Slower (0.75×)", "Nghe chậm (0.75×)") + "</button>" +
-          button({ en: "Show the words", vi: "Xem chữ", icon: "📖", kind: "primary sticky", id: "dx-reveal", viFirst: true, attrs: "hidden" }) +
         "</div>";
-      const stage = body.querySelector("#dlg-stage"), show = body.querySelector("#dx-reveal");
+      const stage = body.querySelector("#dlg-stage");
+      // Ears only while it plays; when the chunk ends (played or failed) its script appears by itself — no extra tap.
       const play = async r => {
         const ok = await playEx(r, i => { stage.dataset.speaking = lines[i].speaker; });
-        if (ok) { stage.dataset.speaking = ""; show.hidden = false; }
+        if (ok) { stage.dataset.speaking = ""; exReveal(); }
       };
-      body.querySelector("#dx-replay").onclick = () => play(1);
-      body.querySelector("#dx-slow").onclick = () => play(0.75);
-      show.onclick = () => { token++; stop(); exReveal(); };
+      body.querySelector("#dx-replay").onclick = () => { stop(); play(1); };
+      body.querySelector("#dx-slow").onclick = () => { stop(); play(0.75); };
       play(1);
     }
+    // The chunk's script (EN + VI) after its first listen: everything visible, replays keep it visible.
     function exReveal() {
       ctx.sub(k + 0.5, exchanges.length + 1);
       body.innerHTML =
@@ -180,7 +181,7 @@ export default {
         k++;
         if (k < exchanges.length) exHear(); else listenFirst();
       };
-      read();
+      done();
     }
 
     // ---- 1. HEAR THE SCENE: no English text anywhere in the DOM ----

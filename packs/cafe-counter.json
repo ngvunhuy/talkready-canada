@@ -201,7 +201,8 @@
    "n": 3,
    "section": "greeting",
    "en": "Good morning! What can I get started for you?",
-   "vi": "Chào buổi sáng! Bạn muốn gọi món gì ạ?"
+   "vi": "Chào buổi sáng! Bạn muốn gọi món gì ạ?",
+   "modelAnswer": false
   },
   {
    "id": "4",
@@ -704,7 +705,7 @@
       "vi": "Chào buổi sáng!"
      },
      "you": [
-      "3"
+      "2"
      ],
      "hint": {
       "vi": "Chào khách, hỏi họ muốn gọi gì"
