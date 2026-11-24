@@ -1,6 +1,6 @@
 // App entry: routing, tab bar, practice timer, global listen buttons, service worker.
 import { state, save, autoStart, needsMigration, hasActive, activeProfile, isGuest, activeId, profiles } from "./storage.js";
-import { practiceClock } from "./practice-clock.js";
+import { practiceClock, practiceTick } from "./practice-clock.js";
 import { reconcileStreak, addPracticeSeconds } from "./retention.js";
 import { loadPack, keepOffline } from "./content-loader.js";
 import { runLesson, LESSON_LOOP } from "./engine/lesson-engine.js";
@@ -173,8 +173,8 @@ let paused = false;
 const clock = practiceClock({ who: activeId, where: () => location.hash, visible: () => document.visibilityState === "visible", add: addPracticeSeconds });
 ["pointerdown", "keydown", "touchstart"].forEach(ev => document.addEventListener(ev, clock.touch, { passive: true }));
 setInterval(() => {
-  if (document.visibilityState !== "visible" || !(state.onboarded || isSimple()) || paused) return;
-  if (clock.tick(5)) toast(bi("Daily goal done! 🎉", "Đã xong mục tiêu hôm nay!"));
+  if (document.visibilityState !== "visible" || paused) return;
+  if (practiceTick(clock, 5)) toast(bi("Daily goal done! 🎉", "Đã xong mục tiêu hôm nay!"));
 }, 5000);
 
 function toast(markup) {
