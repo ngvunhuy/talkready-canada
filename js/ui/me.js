@@ -117,7 +117,7 @@ async function renderSimpleMe(root, go) {
   root.querySelector("#me-review").onclick = () => go("#/review");
   root.querySelector("#me-help").onclick = () => go("#/help");
   const full = root.querySelector("#me-full");
-  if (full) full.onclick = () => { setProfile(GUEST, "simple_mode", false); renderMe(root, go); }; // this session only; its progress stays
+  if (full) full.onclick = () => { setProfile(GUEST, "simple_mode", false); go("#/me"); }; // this session only; its progress stays. Re-routed, so Full's first-run rules apply
 }
 
 function profileCard(p, { simple = false } = {}) {
