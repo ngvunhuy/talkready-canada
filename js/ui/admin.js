@@ -145,6 +145,7 @@ function renderDashboard(root, go) {
         button({ en: "Settings for " + p.name, vi: "Cài đặt cho " + p.name, icon: "⚙️", kind: "secondary", attrs: 'data-go="#/admin/config/' + esc(p.id) + '"' }) +
         "</section>";
     }).join("") +
+    (store.isGuest() ? button({ en: "Settings for Guest (this session)", vi: "Cài đặt cho khách (phiên này)", icon: "⚙️", kind: "secondary", attrs: 'data-go="#/admin/config/' + config.GUEST + '"' }) : "") +
     button({ en: "Lock admin mode now", vi: "Khoá chế độ quản trị ngay", icon: "🔒", kind: "secondary", id: "ad-lock" }) +
     '<p class="tiny muted">' + bi(...LOCK_NOTE) + "</p></div>";
   wireHeader(root, go);
@@ -165,12 +166,13 @@ const optLabel = (opts, v) => { const o = opts.find(x => String(x[0]) === String
 
 async function renderConfig(root, go, pid) {
   const ps = store.profiles();
-  const prof = pid ? store.getProfile(pid) : null;
+  const guest = store.isGuest() ? { id: config.GUEST, name: "Guest" } : null; // this session only, like its progress
+  const prof = pid ? (guest && pid === guest.id ? guest : store.getProfile(pid)) : null;
   if (pid && !prof) return go("#/admin/config");
   const packs = await loadAllPacks();
   const scopes = '<div class="seg scope-pick">' +
     '<button class="seg-opt' + (prof ? "" : " on") + '" data-go="#/admin/config">' + bi("This phone (all)", "Cả điện thoại") + "</button>" +
-    ps.map(p => '<button class="seg-opt' + (prof && prof.id === p.id ? " on" : "") + '" data-go="#/admin/config/' + esc(p.id) + '">' + esc(p.name) + "</button>").join("") + "</div>";
+    ps.concat(guest ? [guest] : []).map(p => '<button class="seg-opt' + (prof && prof.id === p.id ? " on" : "") + '" data-go="#/admin/config/' + esc(p.id) + '">' + esc(p.name) + "</button>").join("") + "</div>";
   const lvl = p => '<span class="tag soft">' + LEVELS[packLevel(p)].en + "</span>";
   let body;
   if (!prof) {
@@ -216,6 +218,7 @@ async function renderConfig(root, go, pid) {
     const fontDef = optLabel(FONT_OPTS, config.getGlobal("ui_font_size"));
     body = note("Only for " + prof.name + ". \"Same as phone\" follows the settings for all profiles.",
         "Chỉ cho " + prof.name + ". \"Như cả điện thoại\" theo cài đặt chung.") +
+      (prof === guest ? note("Guest settings last for this guest session only, like Guest progress.", "Cài đặt cho khách chỉ giữ trong phiên khách này, giống tiến độ của khách.") : "") +
       h("Simple mode", "Chế độ đơn giản") +
       '<label class="toggle"><input type="checkbox" id="ad-simple" data-pflag="simple_mode"' + (config.isSimple(prof.id) ? " checked" : "") + "><span>" +
         "Chế độ đơn giản / Simple mode</span></label>" +

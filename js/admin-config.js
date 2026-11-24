@@ -2,7 +2,7 @@
 // The engine and screens read it only through cfg(); admin controls write it only through setGlobal()/setProfile().
 // Keys are flat snake_case with typed values and defaults in code, so they can map 1:1 onto a server remote-config.
 // Stored inside talkready.v2 (so backups include it); per-profile overrides only where a key allows it.
-import { adminConfigData, writeAdminConfig, activeProfile, profileState, setProfileGoal, profiles } from "./storage.js";
+import { adminConfigData, writeAdminConfig, activeProfile, activeId as sessionId, guestOverrides, profileState, setProfileGoal, profiles } from "./storage.js";
 
 export const CONFIG_VERSION = 1;
 
@@ -43,7 +43,22 @@ export const onConfigChange = fn => listeners.add(fn);
 const data = () => adminConfigData();
 function commit(next) { next.version = CONFIG_VERSION; writeAdminConfig(next); listeners.forEach(fn => fn()); }
 const copy = o => JSON.parse(JSON.stringify(o));
-const activeId = () => { const p = activeProfile(); return p ? p.id : null; };
+// The guest session is configured like a profile under this id; its overrides live in memory only (never stored).
+export const GUEST = "guest";
+const activeId = () => { const p = activeProfile(); return p ? p.id : sessionId() === GUEST && guestOverrides() ? GUEST : null; };
+const overridesOf = id => (id === GUEST ? guestOverrides() : data().profiles[id]);
+function writeOverrides(profileId, change) {
+  if (profileId === GUEST) {
+    const o = guestOverrides();
+    if (o) { change(o); listeners.forEach(fn => fn()); }
+    return;
+  }
+  const next = copy(data());
+  const o = next.profiles[profileId] || (next.profiles[profileId] = {});
+  change(o);
+  if (!Object.keys(o).length) delete next.profiles[profileId]; // removing the last override restores the exact previous config
+  commit(next);
+}
 
 export function getGlobal(key) {
   const v = data().values[key];
@@ -56,7 +71,7 @@ export function getOverride(profileId, key) {
     const v = s && s.settings && s.settings.goalMin;
     return valid(key, v) ? v : undefined;
   }
-  const o = data().profiles[profileId];
+  const o = overridesOf(profileId);
   return o && valid(key, o[key]) ? o[key] : undefined;
 }
 
@@ -90,11 +105,7 @@ export function setProfile(profileId, key, value) {
   const k = KEYS[key];
   if (!k || k.scope === "global" || (value !== undefined && !valid(key, value))) throw new Error("Bad config value for " + key);
   if (k.profileSetting) { setProfileGoal(profileId, value); listeners.forEach(fn => fn()); return; }
-  const next = copy(data());
-  const o = next.profiles[profileId] || (next.profiles[profileId] = {});
-  if (value === undefined) delete o[key]; else o[key] = value;
-  if (!Object.keys(o).length) delete next.profiles[profileId]; // removing the last override restores the exact previous config
-  commit(next);
+  writeOverrides(profileId, o => { if (value === undefined) delete o[key]; else o[key] = value; });
 }
 
 // ---- pack visibility ----
@@ -116,10 +127,7 @@ export function setPackOverride(profileId, packId, mode) {
   const hide = cfg("packs_hide", profileId).filter(id => id !== packId);
   if (mode === "show") show.push(packId);
   if (mode === "hide") hide.push(packId);
-  const next = copy(data());
-  const o = next.profiles[profileId] || (next.profiles[profileId] = {});
-  o.packs_show = show; o.packs_hide = hide;
-  commit(next);
+  writeOverrides(profileId, o => { o.packs_show = show; o.packs_hide = hide; });
 }
 
 export function setPackHidden(packId, hidden) {

@@ -22,6 +22,7 @@ import { loadCharacters } from "./ui/characters.js";
 import { applyConfig, cfg, isSimple, simplePicker, onConfigChange } from "./admin-config.js";
 import { isLocked } from "./levels.js";
 import { renderPlacement } from "./learning/placement-ui.js";
+import { entryHash } from "./learning/placement.js";
 import { renderDrill } from "./learning/drill.js";
 import { renderNumbers } from "./learning/numbers-ui.js";
 import { loadExplanations } from "./learning/explanations.js";
@@ -81,12 +82,7 @@ async function route() {
   if (/^#\/profile\//.test(hash) && isSimple()) hash = "#/me"; // Simple Me has no Edit profile (PIN, delete)
   if (hash === "#/map" && isSimple()) hash = "#/home"; // the progress map is full mode only
   const picking = /^#\/(profiles(\/.*)?|migrate)$/.test(hash);
-  const skipLanding = !!activeProfile() && isSimple(); // Simple mode: a saved profile goes straight to Home, never the landing page
-  if (!picking && hasActive()) {
-    if (!state.onboarded && !skipLanding && !/^#\/(lesson\/|profile\/|welcome$|about$|placement$)/.test(hash))
-      hash = state.learn && state.learn.placementOffered ? "#/start" : "#/placement"; // offer the optional check once
-    else if ((state.onboarded || skipLanding) && (hash === "#/" || hash === "#/welcome" || hash === "#/start")) hash = "#/home";
-  }
+  if (!picking && hasActive()) hash = entryHash(hash, isSimple());
   paused = picking;
   applyConfig(); // the active profile may have changed
   // Full mode: keep the map offline as soon as a learner is active, or on the picker (where an update's reload lands)
@@ -177,7 +173,7 @@ let paused = false;
 const clock = practiceClock({ who: activeId, where: () => location.hash, visible: () => document.visibilityState === "visible", add: addPracticeSeconds });
 ["pointerdown", "keydown", "touchstart"].forEach(ev => document.addEventListener(ev, clock.touch, { passive: true }));
 setInterval(() => {
-  if (document.visibilityState !== "visible" || !(state.onboarded || (activeProfile() && isSimple())) || paused) return;
+  if (document.visibilityState !== "visible" || !(state.onboarded || isSimple()) || paused) return;
   if (clock.tick(5)) toast(bi("Daily goal done! 🎉", "Đã xong mục tiêu hôm nay!"));
 }, 5000);
 
