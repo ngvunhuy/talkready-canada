@@ -1224,6 +1224,61 @@ async function main() {
       check("B-1 word cards in Review: the feedback after a wrong pick says what happened and points to no retry (a word card has one pick) " + JSON.stringify(wrongPick.fb),
         /Not that one/.test(wrongPick.fb || "") && /Chưa đúng/.test(wrongPick.fb || "") && !/retry|once more|try again|again|lần nữa|thử lại/i.test(wrongPick.fb || ""));
 
+      // Live QA (v55): fresh profile → the whole Lesson 1 (every step, "I said it" on every word) → Review. The lesson's
+      // word cards must reach the very first session inside the 20 cap, also behind a backlog of overdue phrase cards.
+      const { addDays } = await import("../js/date.js");
+      const shown = el => el && !el.hidden && !el.closest("[hidden]") && !el.disabled;
+      const lesson1 = async () => {
+        const seen = new Set(), clicks = [];
+        const r = runLesson(view, cc, { steps: LESSON_LOOP, onExit() {} });
+        for (let n = 0; n < 600 && !view.querySelector("#lesson-script"); n++) {
+          const lesson = view.querySelector(".lesson");
+          if (lesson) seen.add(lesson.dataset.step);
+          const gist = [...view.querySelectorAll(".gist-opt")].find(b => +b.dataset.k === cc.dialogue.gist.answer);
+          const el = ["#scene-go", "#dx-reveal", "#dx-next", "#dlg-next"].map(q => view.querySelector(q)).find(shown) ||
+            (shown(gist) && !view.querySelector("#dlg-next") ? gist : null) ||
+            ["#ch-next", "#lp-next"].map(q => view.querySelector(q)).find(shown) ||
+            (!view.querySelector("#lp-next") ? [...view.querySelectorAll(".listen-pick .option, .option")].find(shown) : null) ||
+            (!view.querySelector("#wo-next") ? [...view.querySelectorAll("[data-t]")].find(shown) : null) ||
+            ["#wo-next", "#sh-skip", "#sc-done", "#sf-next", "#sh-next", "#rp-start", "#rp-cont", "#rp-next", "#sos-next"].map(q => view.querySelector(q)).find(shown);
+          if (el) { clicks.push(el.id || el.className); el.click(); }
+          await wait(el ? 15 : 60);
+        }
+        const done = !!view.querySelector("#lesson-script");
+        r.destroy();
+        return { done, steps: [...seen], wfKnown: clicks.filter(c => c === "wf-known").length, last: clicks.slice(-4) };
+      };
+      const session = async () => {
+        await renderReview(view, () => {});
+        const plan = srs.dueKeys(20), keys = []; // the session's queue (word cards seeded on open included)
+        for (let n = 0; n < 60 && view.querySelector("#rv-box, .rv-word"); n++) {
+          const wcard = view.querySelector(".rv-word");
+          keys.push(wcard ? wcard.dataset.k : "phrase");
+          if (wcard && wcard.dataset.mode === "pick") view.querySelector(".rv-opt").click();
+          else view.querySelector("#sc-done").click();
+          if (!view.querySelector("#rv-next")) break;
+          view.querySelector("#rv-next").click();
+        }
+        return { plan: plan.length, lead: plan.slice(0, words.length).filter(k => /\/w:/.test(k)).length, shown: keys.length, words: [...new Set(keys.filter(k => /\/w:/.test(k)).map(k => k.split(":")[1]))] };
+      };
+      const live = {};
+      storage.startGuest();
+      state.settings.recognition = false;
+      srs.add("cafe-counter", cc.chunkPhrases[0].id); // the first-run hook's card
+      live.fresh = await lesson1();
+      live.freshReview = await session();
+      storage.startGuest(); // the second profile: weeks of phrase cards waiting (overdue, older than today's word cards)
+      state.settings.recognition = false;
+      food.phrases.map(p => [food.id, p.id]).concat(cc.phrases.map(p => [cc.id, p.id])).slice(0, 30).forEach(([pk, id], i) => srs.add(pk, id, { due: addDays(today(), -1 - (i % 5)) }));
+      const backlog = srs.dueCount();
+      live.backlog = await lesson1();
+      live.backlogReview = await session();
+      live.backlogN = backlog;
+      check("B-1 live scenario: fresh profile → whole Lesson 1 → Review shows the lesson's word cards in the first session (within the 20 cap), also behind " + backlog + " overdue phrase cards " + JSON.stringify(live),
+        live.fresh.done && LESSON_LOOP.every(st => live.fresh.steps.includes(st)) && live.fresh.steps.includes("words") && live.backlog.done && backlog >= 20 &&
+        live.freshReview.words.length === words.length && live.backlogReview.words.length === words.length &&
+        [live.freshReview, live.backlogReview].every(x => x.plan === 20 && x.lead === words.length));
+
       // Migration: a lesson finished before word data existed gets its word cards (new, due today, not known); nothing else changes.
       storage.startGuest();
       state.packs["cafe-counter"] = { lessons: 2, roleplays: ["regular"], last: "2026-11-01" };
