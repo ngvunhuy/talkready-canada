@@ -87,7 +87,7 @@ export function renderPicker(root, go) {
     "</div>" +
     (full ? '<p class="tiny muted">' + bi("This phone has the maximum of 6 profiles.", "Điện thoại này đã có tối đa 6 hồ sơ.") + "</p>" : "") +
     '<p class="tiny muted">' + bi("Profiles are saved only on this phone.", "Hồ sơ chỉ được lưu trên điện thoại này.") + "</p>" +
-    (ps.length ? "" : '<h3 class="section-h">' + bi("New phone?", "Điện thoại mới?") + "</h3>" + backupControls({ exportBtn: false })) +
+    (ps.length || store.isGuest() ? "" : '<h3 class="section-h">' + bi("New phone?", "Điện thoại mới?") + "</h3>" + backupControls({ exportBtn: false })) +
     "</div>";
   root.querySelectorAll(".pick-tile[data-id]").forEach(b => b.onclick = () => {
     const p = store.getProfile(b.dataset.id);
@@ -95,7 +95,7 @@ export function renderPicker(root, go) {
     if (p.pin) return go("#/profiles/pin/" + p.id);
     enterProfile(p.id, go);
   });
-  if (!ps.length) wireBackup(root, go);
+  if (!ps.length && !store.isGuest()) wireBackup(root, go);
   const add = root.querySelector("#pk-add");
   if (add) add.onclick = () => go("#/profiles/new");
   root.querySelector("#pk-guest").onclick = () => {
