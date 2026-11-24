@@ -52,11 +52,11 @@ export function renderMe(root, go) {
     '<h3 class="section-h">' + bi("Privacy", "Quyền riêng tư") + "</h3>" +
     '<p class="muted">' + (isGuest() ? bi("No account. No tracking. Guest mode: progress is not saved.", "Không cần tài khoản. Không theo dõi. Chế độ khách: tiến độ không được lưu.")
       : bi("No account. No tracking. Your progress is saved only on this phone.", "Không cần tài khoản. Không theo dõi. Tiến độ chỉ lưu trên điện thoại này.")) + "</p>" +
-    '<h3 class="section-h">' + bi("Backup", "Sao lưu") + "</h3>" +
-    '<p class="tiny muted">' + bi("One file with every profile on this phone. Keep it private. Use it to move to a new phone.",
-      "Một tệp chứa mọi hồ sơ trên điện thoại này. Hãy giữ kín. Dùng để chuyển sang điện thoại mới.") + "</p>" +
-    backupControls() +
-    (isGuest() ? "" : button({ en: "Reset this profile's progress", vi: "Xoá tiến độ của hồ sơ này", kind: "danger", id: "me-reset" })) +
+    (isGuest() ? "" : '<h3 class="section-h">' + bi("Backup", "Sao lưu") + "</h3>" +
+      '<p class="tiny muted">' + bi("One file with every profile on this phone. Keep it private. Use it to move to a new phone.",
+        "Một tệp chứa mọi hồ sơ trên điện thoại này. Hãy giữ kín. Dùng để chuyển sang điện thoại mới.") + "</p>" +
+      backupControls() +
+      button({ en: "Reset this profile's progress", vi: "Xoá tiến độ của hồ sơ này", kind: "danger", id: "me-reset" })) +
     '<h3 class="section-h">' + bi("Admin mode", "Chế độ quản trị") + "</h3>" +
     button({ en: "Admin mode", vi: "Chế độ quản trị", icon: "🛠️", kind: "secondary", id: "me-admin" }) +
     '<p class="tiny muted center">TalkReady Canada · v2</p></div>';
@@ -91,7 +91,7 @@ export function renderMe(root, go) {
   if (reset) reset.onclick = () => {
     if (confirmBi("Delete all progress for " + me.name + "?", "Xoá toàn bộ tiến độ của " + me.name + "?")) { resetAll(); location.hash = "#/"; location.reload(); }
   };
-  wireBackup(root, go);
+  if (!isGuest()) wireBackup(root, go);
 }
 
 // Simple Me: who I am, switch user, Review, two achievement lines, Help. Read-only: no settings,

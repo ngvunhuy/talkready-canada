@@ -290,7 +290,9 @@ export function completeMigration({ name, avatar }) {
 }
 
 // ---- backup ----
+// Device-wide (every profile, PIN-protected ones too): refused for Guest.
 export function exportBackup() {
+  if (active && active.guest) return null;
   save();
   return {
     app: BACKUP_APP, schemaVersion: SCHEMA, exportedAt: now(),
@@ -318,6 +320,7 @@ export function parseBackup(text) {
 
 // Replaces all profiles atomically. If the write fails, the current data stays untouched.
 export function importBackup(b) {
+  if (active && active.guest) throw new Error("guest");
   const next = emptyDb();
   for (const p of b.profiles) {
     next.profiles.push({ id: p.id, name: cleanName(p.name), avatar: p.avatar || null, pin: /^\d{4}$/.test(p.pin || "") ? p.pin : null,
