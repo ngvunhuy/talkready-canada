@@ -292,11 +292,11 @@
   {
    "id": "23",
    "n": 23,
-   "en": "Okay. I'll clock in now and clock out at three.",
-   "vi": "Vâng. Tôi sẽ chấm công vào bây giờ và chấm công ra lúc ba giờ.",
+   "en": "Okay. I'll clock in now and clock out at five.",
+   "vi": "Vâng. Tôi sẽ chấm công vào bây giờ và chấm công ra lúc năm giờ.",
    "keywords": [
     "clock",
-    "three"
+    "five"
    ]
   }
  ],
@@ -340,6 +340,15 @@
    },
    {
     "speaker": "other",
+    "en": "Clock in on the tablet by the door.",
+    "vi": "Chấm công vào trên máy tính bảng cạnh cửa nhé."
+   },
+   {
+    "speaker": "you",
+    "phrase": "23"
+   },
+   {
+    "speaker": "other",
     "en": "Count the cash first, then open the register.",
     "vi": "Đếm tiền trước, rồi mở quầy thu ngân."
    },
@@ -378,6 +387,24 @@
    {
     "speaker": "you",
     "phrase": "21"
+   },
+   {
+    "speaker": "other",
+    "en": "One more thing. Can you unlock the back door at four? The bread comes then.",
+    "vi": "Thêm một việc. Bạn mở khóa cửa sau lúc bốn giờ được không? Lúc đó bánh mì sẽ được giao."
+   },
+   {
+    "speaker": "you",
+    "phrase": "19"
+   },
+   {
+    "speaker": "other",
+    "en": "Thanks. The key is on the shelf by the register.",
+    "vi": "Cảm ơn. Chìa khóa ở trên kệ cạnh máy tính tiền."
+   },
+   {
+    "speaker": "you",
+    "phrase": "20"
    },
    {
     "speaker": "other",
@@ -428,33 +455,6 @@
     "speaker": "other",
     "en": "Got it. Thanks!",
     "vi": "Rõ rồi. Cảm ơn!"
-   },
-   {
-    "speaker": "other",
-    "en": "One more thing. Can you unlock the back door at four? The bread comes then.",
-    "vi": "Thêm một việc. Bạn mở khóa cửa sau lúc bốn giờ được không? Lúc đó bánh mì sẽ được giao."
-   },
-   {
-    "speaker": "you",
-    "phrase": "19"
-   },
-   {
-    "speaker": "other",
-    "en": "Clock in on the tablet by the door.",
-    "vi": "Chấm công vào trên máy tính bảng cạnh cửa nhé."
-   },
-   {
-    "speaker": "you",
-    "phrase": "23"
-   },
-   {
-    "speaker": "other",
-    "en": "Thanks. The key is on the shelf by the register.",
-    "vi": "Cảm ơn. Chìa khóa ở trên kệ cạnh máy tính tiền."
-   },
-   {
-    "speaker": "you",
-    "phrase": "20"
    },
    {
     "speaker": "you",
@@ -778,7 +778,7 @@
    "vi": "đếm",
    "picture": "🔢",
    "stress": "COUNT",
-   "lineRef": "d-4"
+   "lineRef": "d-6"
   },
   {
    "word": "cover",

@@ -412,8 +412,8 @@
   {
    "id": "33",
    "n": 33,
-   "en": "Yes, last call. We are closed in ten minutes.",
-   "vi": "Vâng, lượt gọi món cuối. Mười phút nữa chúng tôi đóng cửa.",
+   "en": "Yes, last call. We are closed at nine.",
+   "vi": "Vâng, lượt gọi món cuối. Chín giờ chúng tôi đóng cửa.",
    "keywords": [
     "last",
     "call",
@@ -459,6 +459,15 @@
   "lines": [
    {
     "speaker": "other",
+    "en": "It's a quarter to nine. This is the last coffee of the day.",
+    "vi": "Tám giờ bốn mươi lăm rồi. Đây là ly cà phê cuối cùng trong ngày."
+   },
+   {
+    "speaker": "you",
+    "phrase": "32"
+   },
+   {
+    "speaker": "other",
     "en": "Hi! Are you still open?",
     "vi": "Chào! Quán còn mở không?"
    },
@@ -469,6 +478,15 @@
    {
     "speaker": "you",
     "phrase": "3"
+   },
+   {
+    "speaker": "other",
+    "en": "Is it last call already?",
+    "vi": "Đã đến lượt gọi món cuối rồi à?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "33"
    },
    {
     "speaker": "other",
@@ -504,15 +522,6 @@
    {
     "speaker": "you",
     "phrase": "6"
-   },
-   {
-    "speaker": "other",
-    "en": "It's a quarter to nine. This is the last coffee of the day.",
-    "vi": "Tám giờ bốn mươi lăm rồi. Đây là ly cà phê cuối cùng trong ngày."
-   },
-   {
-    "speaker": "you",
-    "phrase": "32"
    },
    {
     "speaker": "other",
@@ -552,6 +561,15 @@
    },
    {
     "speaker": "other",
+    "en": "How much is in the coin tray?",
+    "vi": "Trong khay tiền xu có bao nhiêu?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "34"
+   },
+   {
+    "speaker": "other",
     "en": "Did you count the loonie coins too? And is there a hundred-dollar bill?",
     "vi": "Bạn đếm cả đồng một đô chưa? Có tờ một trăm đô nào không?"
    },
@@ -567,24 +585,6 @@
    {
     "speaker": "you",
     "phrase": "27"
-   },
-   {
-    "speaker": "other",
-    "en": "Is it last call already?",
-    "vi": "Đã đến lượt gọi món cuối rồi à?"
-   },
-   {
-    "speaker": "you",
-    "phrase": "33"
-   },
-   {
-    "speaker": "other",
-    "en": "How much is in the coin tray?",
-    "vi": "Trong khay tiền xu có bao nhiêu?"
-   },
-   {
-    "speaker": "you",
-    "phrase": "34"
    },
    {
     "speaker": "other",
