@@ -192,8 +192,8 @@ async function main() {
     config.setProfile(a, "simple_mode", undefined);
     await renderHome(el, go);
     const full = !!el.querySelector(".today-card") && !!el.querySelector("#home-review") && !el.querySelector("#home-sos");
-    check("simple home: Continue + SOS only, Review appears when due with no count, full-only parts hidden " + JSON.stringify({ idle, dueIds, reviewTxt, hidden }),
-      idle === "home-start,home-sos" && dueIds === "home-start,home-review,home-sos" && !/\d/.test(reviewTxt) && !hidden.length);
+    check("simple home: Continue + SOS (then the tracks card's My map link), Review appears when due with no count, full-only parts hidden " + JSON.stringify({ idle, dueIds, reviewTxt, hidden }),
+      idle === "home-start,home-sos,home-map" && dueIds === "home-start,home-review,home-sos,home-map" && !/\d/.test(reviewTxt) && !hidden.length);
     check("simple home: SOS opens the general SOS card (#/sos-show), not a lesson's phrases", sosTo === "#/sos-show", sosTo);
     check("simple home: streak line shows the real streak, rendering writes no data, full Home back when off",
       line === String(storage.state.streak.count) && untouched && full, JSON.stringify({ line, streak: storage.state.streak.count, untouched, full }));
@@ -554,7 +554,157 @@ async function main() {
       !rerr && offline && recovered && /^1 \/ /.test(firstItem) && !r.querySelector("#pl-not-ready") && asked >= 4, rerr || "");
   }
 
-  // ---- D-05 progress map (full mode only) + D-09 sound effects (admin flag, default off) ----
+  // ---- B-3 level-track surfaces: words known (Review recalls), café tasks performed, tasks done without help ----
+  {
+    const srs = await import("../js/srs.js");
+    const T = await import("../js/learning/tracks.js");
+    const { taskFor } = await import("../js/learning/real-world.js");
+    const { loadAllPacks } = await import("../js/content-loader.js");
+    const config = await import("../js/admin-config.js");
+    const map = await import("../js/ui/map.js");
+    const { renderHome } = await import("../js/ui/home.js");
+    const all = await loadAllPacks(), cafe = all.filter(p => /^cafe-/.test(p.id));
+    const ok = { attempts: [{ pass: true, typed: true, heard: "x" }] }, miss = { attempts: [{ pass: false, typed: true, heard: "zzz" }] };
+    const recall = (k, r) => srs.gradeInferred(k, srs.inferGrade(r));
+    const kw = (p, w) => srs.key(p.id, srs.wordCardId(w));
+    const pid = storage.createProfile({ name: "B3 words", avatar: null }); storage.activate(pid);
+    const S = storage.state;
+    // Backlog profile: two older lessons finished before word cards existed; Home seeds their cards (srs.seedWords).
+    const [P1, P2] = cafe, w1 = P1.words.map(w => w.word);
+    S.packs[P1.id] = { lessons: 1, roleplays: [], last: "2026-01-02" }; S.packs[P2.id] = { lessons: 1, roleplays: [], last: "2026-01-03" };
+    const seededN = srs.seedWords(all);
+    const zero = T.wordsKnown(all);
+    recall(kw(P1, w1[1]), ok);                                   // 1 recall
+    recall(kw(P1, w1[2]), ok); recall(kw(P1, w1[2]), ok);        // 2 recalls → known
+    recall(kw(P1, w1[3]), ok); recall(kw(P1, w1[3]), ok); recall(kw(P1, w1[3]), miss); // 2 recalls then a miss
+    // "Đã biết" only: what the lesson does (pp.known + the card deferred 3 days), never recalled in Review.
+    S.packs[P1.id].known = [w1[4]]; srs.add(P1.id, srs.wordCardId(w1[4]), { due: "2099-01-01" });
+    // A lesson finished but its words never reviewed: lesson completion alone counts nothing (w1[0], w1[5..]).
+    const mid = T.wordsKnown(all);
+    const missed = { reps: S.srs[kw(P1, w1[3])].reps };
+    recall(kw(P1, w1[3]), ok); const back = T.wordsKnown(all);
+    // The same word in two lessons: known in one lesson, then in the other too → still one word.
+    // The café path has no shared target today (263 entries, 263 distinct words), so a second lesson that also targets
+    // one of P2's words (case and spaces differ) stands in for the future case.
+    const P2w = P2.words[5].word, twin = Object.assign({}, P2, { id: "cafe-zz-twin", words: [{ word: " " + P2w.toUpperCase() + " " }] });
+    const withTwin = [...all, twin], dup = { w: P2w, a: P2.id, b: twin.id };
+    S.packs[twin.id] = { lessons: 1, roleplays: [] }; srs.seedWords(withTwin);
+    const before = T.wordsKnown(withTwin).known;
+    recall(kw(P2, P2w), ok); recall(kw(P2, P2w), ok); const dupA = T.wordsKnown(withTwin).known;
+    recall(kw(twin, P2w), ok); recall(kw(twin, P2w), ok); const dupB = T.wordsKnown(withTwin).known;
+    delete S.packs[twin.id];
+    const known = mid.words;
+    check("words known: 0 and 1 recall do not count, 2 recalls count, \"Đã biết\" only and lesson-finished-only words do not count " + JSON.stringify({ seededN, zero: zero.known, mid: mid.known, known }),
+      seededN >= w1.length && zero.known === 0 && known.includes(w1[2].trim().toLowerCase()) && !known.includes(w1[1].trim().toLowerCase()) &&
+      !known.includes(w1[4].trim().toLowerCase()) && !known.includes(w1[0].trim().toLowerCase()) && S.srs[kw(P1, w1[4])].reps === 0 && mid.known === 1);
+    check("words known: 2 recalls then a miss steps back to 1 recall and leaves the count; the next recall brings it back " + JSON.stringify({ missed, back: back.known }),
+      missed.reps === 1 && !known.includes(w1[3].trim().toLowerCase()) && back.known === 2 && back.words.includes(w1[3].trim().toLowerCase()));
+    check("words known: a word that is a target in two lessons counts once; total = distinct café target words " + JSON.stringify({ dup, before, dupA, dupB, total: T.wordsKnown(cafe).total, twinTotal: T.wordsKnown(withTwin).total, allTotal: T.wordsKnown(all).total }),
+      before === back.known && dupA === before + 1 && dupB === dupA && T.wordsKnown(withTwin).total === T.wordsKnown(all).total && !!S.srs[kw(twin, P2w)] && S.srs[kw(twin, P2w)].reps === 2 &&
+      T.wordsKnown(cafe).total === 263 && T.wordsKnown(cafe).total === new Set(cafe.flatMap(p => (p.words || []).map(w => srs.wordCardId(w.word)))).size);
+    // Pure counting from hand-built SRS state (a seeded older lesson with mixed histories, no profile).
+    const fake = { srs: { [kw(P2, P2.words[0].word)]: { reps: 2 }, [kw(P2, P2.words[1].word)]: { reps: 5 }, [kw(P2, P2.words[2].word)]: { reps: 1, pend: "down" }, [kw(P2, P2.words[3].word)]: { reps: 0, known: 1 } } };
+    const fk = T.wordsKnown([P2], fake);
+    check("words known: seeded cards of an older lesson are counted from their SRS state (reps 2 and 5 count; 1 and 0 do not) " + JSON.stringify(fk),
+      fk.known === new Set([P2.words[0].word, P2.words[1].word].map(w => w.trim().toLowerCase())).size && fk.total === new Set(P2.words.map(w => srs.wordCardId(w.word))).size);
+
+    // Survival: only role-plays whose task was reached. Lessons finished, opened, or a role-play played without reaching
+    // its goal list nothing; the level line never counts lessons.
+    const withRp = cafe.filter(p => (p.roleplays || []).length);
+    const [R1, R2, R3] = withRp;
+    const s2 = { srs: {}, packs: {} };
+    for (const p of cafe) s2.packs[p.id] = { lessons: 4, roleplays: [], last: "2026-02-01" };
+    const none = T.tracks(all, s2);
+    s2.packs[R1.id] = { lessons: 1, roleplays: [R1.roleplays[0].id], last: "2026-02-02", rp: { [R1.roleplays[0].id]: { times: 1, last: "2026-02-02", reached: true, earned: true } } };
+    s2.packs[R2.id] = { lessons: 1, roleplays: [R2.roleplays[0].id], last: "2026-02-03", rp: { [R2.roleplays[0].id]: { times: 3, last: "2026-02-03", reached: false, earned: false } } };
+    s2.packs[R3.id] = { lessons: 1, roleplays: [R3.roleplays[0].id], last: "2026-02-04", rp: { [R3.roleplays[0].id]: { times: 2, last: "2026-02-04", reached: false, earned: true, free: true } } };
+    const t2 = T.tracks(all, s2), want = [R3, R1].map(p => taskFor(p, p.roleplays[0]).en);
+    const host = document.createElement("div"); host.innerHTML = T.tracksHTML(t2, { all: true });
+    const lines = [...host.querySelectorAll(".tr-tasks li")].map(li => { const c = li.cloneNode(true); c.querySelectorAll(".vi, .tr-free").forEach(v => v.remove()); return c.textContent.replace(/^✓\s*/, "").trim(); });
+    check("survival: lists only café tasks reached in a role-play (newest first); finished lessons and unreached role-plays list nothing " + JSON.stringify({ none: none.tasks.length, lines, free: t2.free }),
+      none.tasks.length === 0 && none.free === 0 && JSON.stringify(lines) === JSON.stringify(want) && t2.free === 1 && host.querySelectorAll(".tr-tasks li.free").length === 1 &&
+      !lines.includes(taskFor(R2, R2.roleplays[0]).en));
+    check("level: done-without-help needs the task reached at Standard/Challenge with no Hint and no SOS",
+      !T.unaided({ reached: true, hints: 0, sos: 0 }, 1) && T.unaided({ reached: true, hints: 0, sos: 0 }, 2) && T.unaided({ reached: true, hints: 0, sos: 0 }, 3) &&
+      !T.unaided({ reached: true, hints: 1, sos: 0 }, 2) && !T.unaided({ reached: true, hints: 0, sos: 1 }, 3) && !T.unaided({ reached: false, hints: 0, sos: 0 }, 3));
+
+    // Real path: the café counter role-play played through the screen with typed answers. Supported (level 1) earns the
+    // task but not "without help"; Standard (level 2) earns both; a later run that misses never takes either back.
+    {
+      const { runLesson } = await import("../js/engine/lesson-engine.js");
+      const { setRpLevel, turnsAt } = await import("../js/engine/roleplay-level.js");
+      const { buildFeedback } = await import("../js/engine/roleplay-feedback.js");
+      const wait = ms => new Promise(r => setTimeout(r, ms));
+      const until = async (fn, ms = 20000) => { const t0 = performance.now(); while (!fn() && performance.now() - t0 < ms) await wait(40); return fn(); };
+      const rid = storage.createProfile({ name: "B3 rp", avatar: null }); storage.activate(rid);
+      storage.state.settings.recognition = false; storage.state.onboarded = true;
+      const cc = all.find(p => p.id === "cafe-counter"), rp = cc.roleplays.find(r => r.id === "regular");
+      const view = document.createElement("div"); document.body.append(view);
+      const q = sel => view.querySelector(sel);
+      async function play(level, answer) {
+        setRpLevel(cc.id, level);
+        const turns = turnsAt(rp, level).map(x => x.tr);
+        const run = runLesson(view, cc, { steps: ["roleplay"], roleplayId: rp.id, onExit() {} });
+        await until(() => q("#rp-start")); q("#rp-start").click();
+        for (let t = 0; t < turns.length; t++) {
+          await until(() => q("#sc-type"));
+          q("#sc-type").click(); q("#sc-input").value = answer(turns[t]); q("#sc-check").click();
+          await until(() => q("#sc-next")); q("#sc-next").click();
+          if (turns[t].reply) { await until(() => q("#rp-cont")); q("#rp-cont").click(); }
+        }
+        await until(() => q(".rp-intro[data-outcome]"));
+        const out = q(".rp-intro[data-outcome]") && q(".rp-intro[data-outcome]").dataset.outcome;
+        run.destroy();
+        return { out, rec: JSON.parse(JSON.stringify(storage.state.packs[cc.id].rp[rp.id])) };
+      }
+      const right = tr => tr.youPhrases.map(p => p.en).join(" ");
+      const sup = await play(1, right), std = await play(2, right), bad = await play(2, () => "banana banana");
+      const tr = T.tracks(all);
+      const fbSos = buildFeedback({ ...rp, turns: rp.turns.slice(0, 2) }, [{ pass: true, attempts: 1, firstPass: true }, { pass: true, attempts: 2, sos: true }]);
+      view.remove(); storage.deleteProfile(rid); storage.activate(pid);
+      check("level (real path): Supported run earns the café task, not \"without help\"; a Standard run with no Hint/SOS earns it; a later miss keeps both " +
+        JSON.stringify({ sup, std, bad: { out: bad.out, earned: bad.rec.earned, free: bad.rec.free }, tasks: tr.tasks.length, free: tr.free, sos: fbSos.sos }),
+        sup.rec.earned && !sup.rec.free && std.rec.earned && std.rec.free === true && bad.rec.reached === false && bad.rec.earned && bad.rec.free === true &&
+        tr.tasks.length === 1 && tr.free === 1 && fbSos.sos === 1 && !T.unaided(fbSos, 3));
+    }
+
+    // Copy rules on every surface (Home Full + Simple, Map Full + Simple): no level claimed from lessons, no date promise,
+    // no percentage, and CLB only ever as "khoảng CLB" (EN: "about CLB").
+    Object.assign(S.packs, JSON.parse(JSON.stringify(s2.packs)));
+    const el = document.createElement("div"), go = () => {}, texts = {}, cards = {};
+    for (const simple of [false, true]) {
+      config.setProfile(pid, "simple_mode", simple || undefined);
+      await renderHome(el, go); texts[(simple ? "simple" : "full") + "Home"] = el.textContent; cards[(simple ? "simple" : "full") + "Home"] = !!el.querySelector("#home-tracks .tr-words") && !!el.querySelector("#home-tracks-survival") && !!el.querySelector("#home-tracks-level");
+      await map.renderMap(el, go); texts[(simple ? "simple" : "full") + "Map"] = el.textContent; cards[(simple ? "simple" : "full") + "Map"] = el.querySelectorAll("#map-tracks .tr-tasks li").length;
+    }
+    config.setProfile(pid, "simple_mode", undefined);
+    const bad = {};
+    const lessonLevel = /\b\d+\s*(lessons?|bài)\b[^.]*\b(level|A1|A2|CLB|trình độ)|(level|A1|A2|trình độ)[^.]*\b\d+\s*(lessons?|bài)\b/i;
+    const datePromise = /\b(will|you'll)\s+(reach|be|get)\b|\bby\s+(next|the end|\d)|\bin\s+\d+\s*(days?|weeks?|months?)|\bsẽ\s+(đạt|lên)|trong\s+\d+\s*(ngày|tuần|tháng)|\bvào\s+(tháng|tuần)\s+\d/i;
+    for (const [k, t] of Object.entries(texts)) {
+      const clb = [...t.matchAll(/(\S+)\s+CLB/g)].map(x => x[1]).filter(w => !/^(khoảng|about|\(khoảng|\(about)$/i.test(w));
+      if (lessonLevel.test(t) || datePromise.test(t) || /%/.test(t) || clb.length || /CLB/.test(t.replace(/(khoảng|about)\s+CLB/gi, ""))) bad[k] = { lessonLevel: (t.match(lessonLevel) || [])[0], date: (t.match(datePromise) || [])[0], clb };
+    }
+    check("copy: the tracks card on Home + Map, Full + Simple: no level from lesson counts, no date promise, no %, CLB only as \"khoảng CLB\" " + JSON.stringify({ cards, bad }),
+      !Object.keys(bad).length && cards.fullHome && cards.simpleHome && cards.fullMap === 2 && cards.simpleMap === 2 && /khoảng CLB/.test(texts.fullMap) && /khoảng CLB/.test(texts.simpleMap) &&
+      /Bạn đã biết \d+ từ/.test(texts.simpleHome) && /Bạn đã biết \d+ từ/.test(texts.fullHome));
+
+    // Guest: the same card with the same content; only saving differs.
+    storage.save(); const same = JSON.stringify({ srs: S.srs, packs: S.packs });
+    storage.startGuest();
+    Object.assign(S, JSON.parse(same));
+    await renderHome(el, go); const gHome = el.querySelector("#home-tracks").textContent;
+    await map.renderMap(el, go); const gMap = el.querySelector("#map-tracks").textContent;
+    storage.activate(pid);
+    await renderHome(el, go); const pHome = el.querySelector("#home-tracks").textContent;
+    await map.renderMap(el, go); const pMap = el.querySelector("#map-tracks").textContent;
+    check("guest: Home and Map show the same tracks card with the same content as a profile with the same progress",
+      gMap === pMap && gHome === pHome, JSON.stringify({ gHome: gHome.slice(0, 80), pHome: pHome.slice(0, 80) }));
+    storage.deleteProfile(pid);
+    storage.activate(a);
+  }
+
+  // ---- D-05 progress map (Full + Simple mode) + D-09 sound effects (admin flag, default off) ----
   {
     const config = await import("../js/admin-config.js");
     const map = await import("../js/ui/map.js");
@@ -610,12 +760,12 @@ async function main() {
     await renderPacks(el, go); fullLinks.packs = !!el.querySelector("#packs-map");
     config.setProfile(a, "simple_mode", true);
     const crawl = [];
-    to = ""; await map.renderMap(el, go); const simpleMap = { to, empty: !el.querySelector(".map-screen") };
-    for (const [name, fn] of [["home", renderHome], ["packs", renderPacks]]) { await fn(el, go); crawl.push(name + ":" + (el.querySelector("#home-map, #packs-map, .map-screen") || /My map|Bản đồ/.test(el.textContent) ? "MAP" : "ok")); }
+    to = ""; await map.renderMap(el, go); const simpleMap = { to, shown: !!el.querySelector(".map-screen"), tracks: !!el.querySelector("#map-tracks"), nodes: el.querySelectorAll(".map-node").length };
+    await renderHome(el, go); const simpleLink = !!el.querySelector("#home-map"); to = ""; if (simpleLink) el.querySelector("#home-map").click(); crawl.push("home:" + to);
     config.setProfile(a, "simple_mode", undefined);
     S.packs = JSON.parse(keep.packs); S.mapLit = keep.lit; storage.save(); el.remove();
-    check("map: full Home + Situations link to #/map; Simple mode has no link and the map renders nothing (redirects Home) " + JSON.stringify({ fullLinks, homeTo, simpleMap, crawl }),
-      fullLinks.home && fullLinks.packs && homeTo === "#/map" && simpleMap.to === "#/home" && simpleMap.empty && crawl.join() === "home:ok,packs:ok");
+    check("map: full Home + Situations link to #/map; Simple Home links to the same map, which renders in Simple mode (B-3) " + JSON.stringify({ fullLinks, homeTo, simpleMap, crawl }),
+      fullLinks.home && fullLinks.packs && homeTo === "#/map" && simpleMap.to === "" && simpleMap.shown && simpleMap.tracks && simpleMap.nodes === m.nodes && crawl.join() === "home:#/map");
 
     const sfx = await import("../js/ui/sfx.js");
     const off = { def: config.KEYS.sound_fx.def, scope: config.KEYS.sound_fx.scope, now: config.cfg("sound_fx"), plays: sfx.SOUNDS.map(k => sfx.play(k)) };

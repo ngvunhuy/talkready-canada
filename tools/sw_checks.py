@@ -3,9 +3,9 @@
   python3 tools/sw_checks.py --cdp http://localhost:29229 [--base DIR]
 
 Measures first-visit bytes, offline placement on a fresh install, offline caching of a pack fetched before the
-worker controlled the page, Simple mode never downloading the map module, and (with --base, a checkout of the
+worker controlled the page, the map module kept offline (Full and Simple mode), and (with --base, a checkout of the
 previous version) update activation time on a slow connection, previous worker vs this one, and that an update
-makes no map request for a learner not in full mode. Also: a recording re-rendered with new bytes under the same
+makes no map request when no learner is active. Also: a recording re-rendered with new bytes under the same
 file name reaches the learner after an update.
 """
 import argparse, functools, hashlib, http.server, json, os, re, shutil, subprocess, sys, tempfile, threading, time
@@ -186,46 +186,44 @@ def main():
               {"files": len(aud["urls"]), "beforeControl": aud["early"], "cached": sum(stored), "refetched": len(again)})
         ctx.close()
 
-        # 4. Simple mode never downloads the map module (not even when #/map is typed in). Full mode keeps it offline in
-        # the background: the page never opens the map online, so only the "keep" request can have cached it.
+        # 4. The map module (Full and Simple mode, B-3) is kept offline in the background: the page never opens the map
+        # online, so only the "keep" request can have cached it.
         for simple in (True, False):
             srv.reset()
             ctx, page = fresh(b, srv)
             wait_controlled(page)
             seed(page, simple)
             page.reload()
-            for h in ("#/home", "#/packs", "#/map", "#/me") if simple else ("#/home", "#/packs", "#/me"):
+            for h in ("#/home", "#/packs", "#/me"):
                 page.evaluate("h => location.hash = h", h)
                 page.wait_for_timeout(500)
             page.wait_for_timeout(1000)
             got = bool(srv.fetched("/js/ui/map.js"))
             kept = page.evaluate("caches.match('js/ui/map.js').then(r => !!r)")
-            if simple:
-                check("Simple mode: map module never downloaded or cached", not got and not kept, {"fetched": got, "cached": kept})
-            else:
-                imported = page.evaluate("performance.getEntriesByType('resource').some(e => e.name.includes('/js/ui/map.js'))")
-                ctx.set_offline(True)
-                page.evaluate("location.hash = '#/map'")
-                page.wait_for_timeout(1500)
-                shown = page.is_visible(".map-screen")
-                check("full mode: map module cached in the background, opens offline", got and kept and not imported and shown,
-                      {"fetchedByWorker": got, "importedByPage": imported, "cached": kept, "offlineMap": shown})
+            imported = page.evaluate("performance.getEntriesByType('resource').some(e => e.name.includes('/js/ui/map.js'))")
+            ctx.set_offline(True)
+            page.evaluate("location.hash = '#/map'")
+            page.wait_for_timeout(1500)
+            shown = page.is_visible(".map-screen") and page.is_visible("#map-tracks")
+            check("%s mode: map module cached in the background, opens offline with the tracks card" % ("Simple" if simple else "full"),
+                  got and kept and not imported and shown,
+                  {"fetchedByWorker": got, "importedByPage": imported, "cached": kept, "offlineMap": shown})
             ctx.close()
 
-        # 4b. The picker keeps the map while a saved profile uses full mode (an update's reload can land there).
+        # 4b. The picker keeps the map while a saved profile exists (an update's reload can land there), Simple-mode ones included.
         srv.reset()
         ctx, page = fresh(b, srv)
         wait_controlled(page)
         page.evaluate("""async () => {
           const s = await import("./js/storage.js"), c = await import("./js/admin-config.js");
-          const a = s.createProfile({ name: "Simple", avatar: "a1" }), f = s.createProfile({ name: "Full", avatar: "a2" });
-          c.setProfile(a, "simple_mode", true);
+          const a = s.createProfile({ name: "Simple", avatar: "a1" }), f = s.createProfile({ name: "Simple 2", avatar: "a2" });
+          c.setProfile(a, "simple_mode", true); c.setProfile(f, "simple_mode", true);
         }""")
         page.reload()
         page.wait_for_timeout(2000)
         kept = page.evaluate("caches.match('js/ui/map.js').then(r => !!r)")
         picker = page.is_visible(".screen.picker")
-        check("profile picker with a full-mode profile keeps the map offline", picker and kept, {"picker": picker, "cached": kept})
+        check("profile picker with only Simple-mode profiles keeps the map offline", picker and kept, {"picker": picker, "cached": kept})
         ctx.close()
 
         # 5. Update activation time on a slow connection, all packs cached: previous worker vs this one.

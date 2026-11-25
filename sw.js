@@ -3,9 +3,9 @@
 // on the wire, measured by tools/sw_checks.py (budget 1.5 MB). Other packs are cached when they are first fetched, so packs the learner has opened keep working offline;
 // a pack the page fetched before this worker controlled it is cached on the page's request (message "keep").
 // Pre-recorded audio (audio/*.mp3) is never precached: a pack's files are cached when the pack is opened.
-// The progress map (js/ui/map.js, full mode only) is not precached: full-mode pages ask for it, Simple mode never downloads it.
+// The progress map (js/ui/map.js) is not precached: a page with an active learner asks for it in the background.
 // Bump VERSION whenever app files or packs change.
-const VERSION = "talkready-v63";
+const VERSION = "talkready-v64";
 const APP = [
   "./", "index.html", "manifest.webmanifest", "css/app.css",
   "css/motion.css", "css/learning.css", "fonts/bvp-Regular.woff2", "fonts/bvp-SemiBold.woff2", "fonts/bvp-ExtraBold.woff2", "icons/icon.svg", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png",
@@ -15,7 +15,7 @@ const APP = [
   "js/engine/lesson-engine.js", "js/engine/gist.js", "js/engine/scene-card.js", "js/engine/steps/index.js", "js/engine/steps/dialogue.js", "js/engine/steps/chunks.js",
   "js/engine/steps/listen-pick.js", "js/engine/steps/word-order.js", "js/engine/steps/shadow.js",
   "js/engine/steps/speech-check.js", "js/engine/steps/roleplay.js", "js/engine/off-script.js", "js/engine/roleplay-level.js", "js/engine/steps/sos.js",
-  "js/learning/explanations.js", "js/learning/mistakes.js", "js/learning/real-world.js", "js/ui/home-cards.js", "js/learning/weakness.js", "js/learning/card.js",
+  "js/learning/explanations.js", "js/learning/mistakes.js", "js/learning/real-world.js", "js/learning/tracks.js", "js/ui/home-cards.js", "js/learning/weakness.js", "js/learning/card.js",
   "js/learning/placement.js", "js/learning/placement-ui.js", "js/learning/variants.js", "js/learning/drill.js", "js/learning/numbers.js", "js/learning/numbers-ui.js",
   "packs/index.json", "packs/characters.json", "packs/explanations.json", "packs/placement.json", "packs/drill-variants.json", "packs/repair-card.json", "packs/numbers-drill.json", "packs/greetings.json", "packs/sos-card.json",
   "audio/manifest.json", // small index of pre-recorded lines; the MP3s themselves are cached lazily
@@ -164,7 +164,7 @@ self.addEventListener("fetch", event => {
     const hit = await cache.match(req, { ignoreSearch: true });
     if (hit) return hit;
     try {
-      // The map module is not precached (Simple mode never downloads it) nor carried over on update: revalidate it, so a
+      // The map module is not precached nor carried over on update: revalidate it, so a
       // full-mode page never caches an older copy left in the HTTP cache by the previous version.
       const res = await (url.pathname.endsWith("/js/ui/map.js") ? fetch(url.href, { cache: "no-cache" }) : fetch(req));
       if (res.ok) cache.put(req, res.clone());

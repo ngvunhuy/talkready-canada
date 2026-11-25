@@ -15,6 +15,7 @@ import { getRepairCard, repairCardHTML } from "../ui/repair-card.js";
 import { missionFor, missionCardHTML, wireMissions, rpEarned } from "../learning/real-world.js";
 import { nextRoleplay, rpLevel } from "./roleplay-level.js";
 import { sceneCardHTML } from "./scene-card.js";
+import { unaided } from "../learning/tracks.js";
 import { wordsOf, wordId } from "./steps/dialogue.js";
 
 // Visual register per step (styling only): listening is quiet, speaking is character-forward, building is a table-top.
@@ -106,9 +107,11 @@ export function runLesson(root, pack, opts = {}) {
       if (!pp.roleplays.includes(id)) pp.roleplays.push(id);
       pp.rp = pp.rp || {};
       const prev = pp.rp[id] || { times: 0 };
-      // earned: the task was reached at least once (never taken back); reached: this run's outcome.
+      // earned: the task was reached at least once (never taken back); reached: this run's outcome;
+      // free: reached at least once without help (Level track, js/learning/tracks.js), never taken back either.
       pp.rp[id] = { times: prev.times + 1, last: today(), firstTry: fb.firstTry, turns: fb.turns, hints: fb.hints,
         practice: fb.practice.map(p => p.phrase.id).filter(Boolean), reached: !!fb.reached, earned: !!fb.reached || was };
+      if (unaided(fb, fb.level) || (was && prev.free)) pp.rp[id].free = true;
       fb.practice.forEach(p => p.phrase.id && srs.add(pack.id, p.phrase.id));
       if (!fb.reached) (fb.missed || []).forEach(p => p.phrase.id && srs.lapse(pack.id, p.phrase.id));
       save();
