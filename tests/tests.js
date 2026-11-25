@@ -1730,6 +1730,81 @@ async function main() {
         sf.every((x, i) => x && x[0] === P.soundFocus.items[i] && x[1] === P.soundFocus.target && x[2] === P.soundFocus.endings[x[0]]) && afterSf === "sos" &&
         cards.every(x => x.c && (known.has(x.w) ? x.c.due > today() : x.c.due === today())) && due > 0 &&
         plan.slice(0, due).every(k => k.startsWith(P.id + "/w:")) && ss.lines === pl.length && ss.list === pw.map(w => w.word).join());
+
+      // Real path, Lesson 16 (cafe-19): the whole lesson through the engine, then the Review screen. "I said it" on every word
+      // → its never-reviewed word cards open the very next session inside the 20 cap, also behind overdue phrase cards;
+      // "Đã biết" on every word → the words are marked known, their cards wait 3 days and today's session has none of them.
+      const { addDays } = await import("../js/date.js");
+      const L16 = packs[1], l16w = wordsOf(L16), l16g = gistFor(L16);
+      const shown = el => el && !el.hidden && !el.closest("[hidden]") && !el.disabled;
+      const fullLesson = async (pack, tapKnown) => {
+        const steps = new Set(), wf = [];
+        const r = runLesson(view, pack, { steps: LESSON_LOOP, onExit() {}, onScript() {} });
+        for (let n = 0; n < 900 && !view.querySelector("#lesson-script"); n++) {
+          const lesson = view.querySelector(".lesson");
+          if (lesson) steps.add(lesson.dataset.step);
+          const words = view.querySelector(".words-first");
+          const pick = words && view.querySelector(tapKnown ? "#wf-known" : "#sc-done");
+          if (pick) { if (wf.at(-1) !== words.dataset.word) wf.push(words.dataset.word); pick.click(); await wait(15); continue; }
+          if (words) { await wait(40); continue; }
+          const gist = [...view.querySelectorAll(".gist-opt")].find(b => +b.dataset.k === l16g.answer);
+          const el = ["#scene-go", "#dx-next", "#dlg-next"].map(q => view.querySelector(q)).find(shown) ||
+            (shown(gist) && !view.querySelector("#dlg-next") ? gist : null) ||
+            ["#ch-next", "#lp-next"].map(q => view.querySelector(q)).find(shown) ||
+            (!view.querySelector("#lp-next") ? [...view.querySelectorAll(".listen-pick .option, .option")].find(shown) : null) ||
+            (!view.querySelector("#wo-next") ? [...view.querySelectorAll("[data-t]")].find(shown) : null) ||
+            ["#wo-next", "#sh-skip", "#sc-done", "#sf-next", "#sh-next", "#rp-start", "#rp-cont", "#rp-next", "#sos-next"].map(q => view.querySelector(q)).find(shown);
+          if (el) el.click();
+          await wait(el ? 15 : 60);
+        }
+        const done = !!view.querySelector("#lesson-script");
+        r.destroy();
+        return { done, all: LESSON_LOOP.every(st => steps.has(st)) && steps.has("words"), wf: wf.join() };
+      };
+      const firstSession = async () => {
+        await renderReview(view, () => {});
+        const plan = srs.dueKeys(20), keys = [];
+        for (let n = 0; n < 60 && view.querySelector("#rv-box, .rv-word"); n++) {
+          const wcard = view.querySelector(".rv-word");
+          keys.push(wcard ? wcard.dataset.k : "phrase");
+          if (wcard && wcard.dataset.mode === "pick") view.querySelector(".rv-opt").click();
+          else view.querySelector("#sc-done").click();
+          if (!view.querySelector("#rv-next")) break;
+          view.querySelector("#rv-next").click();
+        }
+        view.innerHTML = "";
+        return { plan, keys };
+      };
+      const l16Keys = l16w.map(w => srs.key(L16.id, srs.wordCardId(w.word)));
+      const isL16Word = k => l16Keys.includes(k);
+
+      storage.startGuest();
+      state.settings.recognition = false;
+      all.slice(0, 14).flatMap(p => p.phrases.map(ph => [p.id, ph.id])).slice(0, 30)
+        .forEach(([pk, id], i) => srs.add(pk, id, { due: addDays(today(), -1 - (i % 5)) }));
+      const said = { backlog: srs.dueCount(), lesson: await fullLesson(L16, false) };
+      said.known = state.packs[L16.id].known || [];
+      said.cards = l16Keys.map(k => state.srs[k] && { ...state.srs[k] });
+      const s1 = await firstSession();
+      said.plan = s1.plan.length; said.first = s1.keys.slice(0, l16w.length).map(k => k.split("/w:")[1] || k);
+      check("B-2b real path, Lesson 16 (" + L16.id + ") with “I said it” on every word: fresh Guest with " + said.backlog + " overdue phrase cards → whole lesson through the engine → the very next Review session opens with the lesson's " + l16w.length + " never-reviewed word cards inside the 20 cap " + JSON.stringify(Object.assign({}, said, { cards: undefined })),
+        said.lesson.done && said.lesson.all && said.lesson.wf === l16w.map(w => w.word.toLowerCase()).join() && said.backlog >= 20 && !said.known.length &&
+        said.cards.every(c => c && c.due === today() && !c.last && !c.reps) && said.plan === 20 &&
+        s1.plan.slice(0, l16w.length).every(isL16Word) && s1.keys.slice(0, l16w.length).every(isL16Word) &&
+        new Set(s1.keys.slice(0, l16w.length)).size === l16w.length);
+
+      storage.startGuest();
+      state.settings.recognition = false;
+      const knew = { lesson: await fullLesson(L16, true) };
+      knew.known = state.packs[L16.id].known || [];
+      knew.cards = l16Keys.map(k => state.srs[k] && { ...state.srs[k] });
+      const s2 = await firstSession();
+      knew.plan = s2.plan.length; knew.shown = s2.keys.length; knew.wordsShown = s2.keys.filter(isL16Word);
+      check("B-2b real path, Lesson 16 (" + L16.id + ") with “Đã biết” on every word: whole lesson through the engine → every word is marked known, its card is never reviewed and due in 3 days (" + addDays(today(), 3) + "), and the next Review session shows none of them " + JSON.stringify(Object.assign({}, knew, { cards: knew.cards.map(c => c && c.due) })),
+        knew.lesson.done && knew.lesson.all && knew.lesson.wf === l16w.map(w => w.word.toLowerCase()).join() &&
+        knew.known.slice().sort().join() === l16w.map(w => w.word.toLowerCase()).sort().join() &&
+        knew.cards.every(c => c && c.due === addDays(today(), 3) && !c.last && !c.reps) &&
+        knew.plan > 0 && knew.shown > 0 && !s2.plan.some(isL16Word) && !knew.wordsShown.length);
     } finally {
       state.settings.recognition = false;
       proto.play = realPlay;
