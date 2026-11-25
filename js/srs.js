@@ -46,19 +46,45 @@ export function lapse(packId, phraseId) {
   return true;
 }
 
+// Push an existing card back to `due` (never brings it forward).
+export function deferTo(packId, phraseId, due) {
+  const c = state.srs[key(packId, phraseId)];
+  if (!c || c.due >= due) return false;
+  c.due = due;
+  saveSoon();
+  return true;
+}
+
 export function remove(packId, phraseId) { delete state.srs[key(packId, phraseId)]; save(); }
 
 // Word cards never reviewed yet lead the session, newest lesson first, at most WORD_SLOTS of them: they are added at
 // the end of a lesson, after its phrases, so the oldest-first order would leave them behind any phrase backlog.
+// "Newest lesson" is read from the pack's progress, not the card's day-granular `added` (cards created or seeded on
+// one day all tie on it): the lesson completion sequence `seq`, then the completion day `last`, then the later
+// position in the curriculum (`order`, packs/index.json), then `added`.
 export const WORD_SLOTS = 8;
-export function dueKeys(limit = 20) {
+export function nextLessonSeq(s = state) {
+  return 1 + Object.values(s.packs || {}).reduce((m, pp) => Math.max(m, (pp && +pp.seq) || 0), 0);
+}
+function lessonRecency(order, s = state) {
+  const at = new Map(order.map((id, i) => [id, i]));
+  return (a, b) => {
+    const pa = splitKey(a[0])[0], pb = splitKey(b[0])[0];
+    const ra = (s.packs && s.packs[pa]) || {}, rb = (s.packs && s.packs[pb]) || {};
+    return ((+rb.seq || 0) - (+ra.seq || 0)) ||
+      String(rb.last || "").localeCompare(String(ra.last || "")) ||
+      ((at.has(pb) ? at.get(pb) : -1) - (at.has(pa) ? at.get(pa) : -1)) ||
+      String(b[1].added || "").localeCompare(String(a[1].added || ""));
+  };
+}
+export function dueKeys(limit = 20, order = []) {
   const t = today();
   const due = Object.entries(state.srs)
     .filter(([, c]) => c.due <= t)
     .sort((a, b) => (a[1].due < b[1].due ? -1 : a[1].due > b[1].due ? 1 : a[1].reps - b[1].reps));
   const ordered = sortDue(due); // weakness-weighted: most-failed error type first, then the most recent mistake
   const fresh = ordered.filter(([k, c]) => isWordCard(splitKey(k)[1]) && !c.last)
-    .sort((a, b) => String(b[1].added || "").localeCompare(String(a[1].added || "")))
+    .sort(lessonRecency(order))
     .slice(0, Math.min(WORD_SLOTS, limit));
   const lead = new Set(fresh.map(([k]) => k));
   return fresh.concat(ordered.filter(([k]) => !lead.has(k)))

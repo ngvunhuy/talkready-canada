@@ -1735,10 +1735,10 @@ async function main() {
       // → its never-reviewed word cards open the very next session inside the 20 cap, also behind overdue phrase cards;
       // "Đã biết" on every word → the words are marked known, their cards wait 3 days and today's session has none of them.
       const { addDays } = await import("../js/date.js");
-      const L16 = packs[1], l16w = wordsOf(L16), l16g = gistFor(L16);
+      const L16 = packs[1], l16w = wordsOf(L16);
       const shown = el => el && !el.hidden && !el.closest("[hidden]") && !el.disabled;
       const fullLesson = async (pack, tapKnown) => {
-        const steps = new Set(), wf = [];
+        const steps = new Set(), wf = [], gst = gistFor(pack);
         const r = runLesson(view, pack, { steps: LESSON_LOOP, onExit() {}, onScript() {} });
         for (let n = 0; n < 900 && !view.querySelector("#lesson-script"); n++) {
           const lesson = view.querySelector(".lesson");
@@ -1747,7 +1747,7 @@ async function main() {
           const pick = words && view.querySelector(tapKnown ? "#wf-known" : "#sc-done");
           if (pick) { if (wf.at(-1) !== words.dataset.word) wf.push(words.dataset.word); pick.click(); await wait(15); continue; }
           if (words) { await wait(40); continue; }
-          const gist = [...view.querySelectorAll(".gist-opt")].find(b => +b.dataset.k === l16g.answer);
+          const gist = [...view.querySelectorAll(".gist-opt")].find(b => +b.dataset.k === gst.answer);
           const el = ["#scene-go", "#dx-next", "#dlg-next"].map(q => view.querySelector(q)).find(shown) ||
             (shown(gist) && !view.querySelector("#dlg-next") ? gist : null) ||
             ["#ch-next", "#lp-next"].map(q => view.querySelector(q)).find(shown) ||
@@ -1821,6 +1821,80 @@ async function main() {
         knew.plan > 0 && knew.shown > 0 && !s2.plan.some(isL16Word) && !knew.wordsShown.length &&
         s2.summary && s2.first === knew.plan && s2.served.length === knew.plan && s2.summaryCount === knew.plan && !s2.served.some(isL16Word) &&
         !knew.screen.wordsInSummary.length && knew.cards.every((c, i) => !state.srs[l16Keys[i]].last));
+
+      // QA v63 ordering defect: on a backlog profile the lesson just finished must lead Review, newest LESSON first. Word
+      // cards created or seeded on one day all share `added`; sorting on it let older lessons' new words take the 8 slots.
+      // Older lessons (Café 7, 8, 13a) were finished earlier the same day before lesson order was stored; Café 7 and 8 got
+      // their word cards seeded already, Café 13a gets them when Review opens (after the lesson). Lesson 16 (later in the
+      // curriculum) was finished earlier today too. Then Lesson 14 (cafe-17-food-orders), "I said it" on every word.
+      const L17 = all.find(p => p.id === "cafe-17-food-orders"), l17w = wordsOf(L17);
+      const l17Keys = l17w.map(w => srs.key(L17.id, srs.wordCardId(w.word))), isL17Word = k => l17Keys.includes(k);
+      const older = ["cafe-07-tea-drinks", "cafe-08-food", "cafe-13a-first-week"].map(id => all.find(p => p.id === id));
+      storage.startGuest();
+      state.settings.recognition = false;
+      all.slice(0, 14).flatMap(p => p.phrases.map(ph => [p.id, ph.id])).slice(0, 30)
+        .forEach(([pk, id], i) => srs.add(pk, id, { due: addDays(today(), -1 - (i % 5)) }));
+      older.forEach(p => { state.packs[p.id] = { lessons: 1, roleplays: [], last: today() }; });
+      state.packs[L16.id] = { lessons: 1, roleplays: [], last: today(), seq: 1 };
+      const seededBefore = srs.seedWords([older[0], older[1], L16]);
+      const bl = { backlog: srs.dueCount(), seededBefore, lesson: await fullLesson(L17, false) };
+      bl.known = state.packs[L17.id].known || [];
+      bl.seq = state.packs[L17.id].seq;
+      bl.cards = l17Keys.map(k => state.srs[k] && { ...state.srs[k] });
+      const s3 = await firstSession();
+      const freshOld = Object.entries(state.srs).filter(([k, c]) => srs.isWordCard(srs.splitKey(k)[1]) && !isL17Word(k) && !l16Keys.includes(k) && c.added === today());
+      bl.seededOnOpen = wordsOf(older[2]).filter(w => state.srs[srs.key(older[2].id, srs.wordCardId(w.word))]).length;
+      bl.sameDay = freshOld.length;
+      bl.first = s3.keys.slice(0, l17w.length).map(k => k.split("/w:")[1] || k);
+      bl.screen = { counter: s3.first, served: s3.served.length, summary: s3.summary, summaryCount: s3.summaryCount };
+      check("Word-card order (QA v63): a backlog profile with older lessons' never-reviewed word cards added the same day (Café 7 and 8 seeded before, Café 13a seeded when Review opens, Lesson 16 finished earlier today) → whole Lesson 14 (" + L17.id + ") with “I said it” on every word → the very next Review session, through the Review screen, opens with its " + l17w.length + " word cards (newest lesson first, inside the 20 cap) " + JSON.stringify(Object.assign({}, bl, { cards: undefined })),
+        bl.lesson.done && bl.lesson.all && bl.lesson.wf === l17w.map(w => w.word.toLowerCase()).join() && !bl.known.length && bl.seq === 2 &&
+        bl.backlog >= 20 && bl.seededBefore > 0 && bl.seededOnOpen > 0 && bl.sameDay >= 8 &&
+        bl.cards.every(c => c && c.due === today() && c.added === today() && !c.reps) &&
+        s3.plan.length === 20 && s3.plan.slice(0, l17w.length).every(isL17Word) && s3.keys.slice(0, l17w.length).every(isL17Word) &&
+        new Set(s3.keys.slice(0, l17w.length)).size === l17w.length &&
+        s3.summary && s3.first === 20 && s3.served.length === 20 && s3.summaryCount === 20 && l17Keys.every(k => s3.served.includes(k)));
+
+      // Ties: lessons finished the same day with no stored order lead by curriculum position (later lesson first), whatever
+      // order their cards were seeded in; a stored completion order beats the curriculum position.
+      storage.startGuest();
+      state.settings.recognition = false;
+      older.forEach(p => { state.packs[p.id] = { lessons: 1, roleplays: [], last: today() }; });
+      srs.seedWords(older.slice(0, 2)); // Café 13a's cards are seeded by the Review screen itself, last
+      const s4 = await firstSession(), tieScreen = s4.keys.slice(0, srs.WORD_SLOTS).map(k => k.split("/w:")[0]);
+      check("Word-card order ties through the Review screen: same-day lessons without a stored order (Café 7, 8 seeded first, Café 13a seeded when Review opens) → the screen opens with the later lesson's (" + older[2].id + ") word cards " + JSON.stringify(tieScreen),
+        wordsOf(older[2]).length >= srs.WORD_SLOTS && tieScreen.length === srs.WORD_SLOTS && tieScreen.every(id => id === older[2].id) && s4.served.length === 20);
+      storage.startGuest();
+      older.forEach(p => { state.packs[p.id] = { lessons: 1, roleplays: [], last: today() }; });
+      srs.seedWords(older);
+      const pos = k => cafe.indexOf(srs.splitKey(k)[0]);
+      const tie = srs.dueKeys(20, cafe).filter(k => srs.isWordCard(srs.splitKey(k)[1])).slice(0, srs.WORD_SLOTS);
+      state.packs[older[0].id].seq = srs.nextLessonSeq ? srs.nextLessonSeq() : 1; // guarded: the same test runs on main for the mutation check
+      const redo = srs.dueKeys(20, cafe).slice(0, Math.min(srs.WORD_SLOTS, wordsOf(older[0]).length));
+      check("Word-card order ties: same-day lessons without a stored order lead later-curriculum first (" + tie.map(k => cafe.indexOf(srs.splitKey(k)[0]) + 1).join() + "); a lesson finished later in the order (" + older[0].id + ") leads " + JSON.stringify(redo),
+        tie.length === srs.WORD_SLOTS && srs.splitKey(tie[0])[0] === older[2].id && tie.every((k, i) => !i || pos(tie[i - 1]) >= pos(k)) &&
+        redo.length > 0 && redo.every(k => srs.splitKey(k)[0] === older[0].id));
+      // Replay: Lesson 14 finished with "I said it" (word cards due today, never reviewed), then replayed with "Đã biết" on
+      // every word. The replay makes it the newest lesson, but its cards already exist: they must move to 3 days out, not
+      // lead today's Review. Café 8 and 13a were finished earlier the same day, their word cards seeded.
+      storage.startGuest();
+      state.settings.recognition = false;
+      older.slice(1).forEach(p => { state.packs[p.id] = { lessons: 1, roleplays: [], last: today() }; });
+      srs.seedWords(older.slice(1));
+      const rp = { first: await fullLesson(L17, false) };
+      rp.afterFirst = l17Keys.map(k => state.srs[k] && state.srs[k].due);
+      rp.replay = await fullLesson(L17, true);
+      rp.known = state.packs[L17.id].known || [];
+      rp.lessons = state.packs[L17.id].lessons;
+      rp.cards = l17Keys.map(k => state.srs[k] && { due: state.srs[k].due, last: state.srs[k].last, reps: state.srs[k].reps });
+      const plan5 = srs.dueKeys(20, cafe), s5 = await firstSession();
+      rp.firstWords = s5.keys.slice(0, srs.WORD_SLOTS).map(k => k === "phrase" ? k : srs.splitKey(k)[0]);
+      check("Word-card order on a replay (real path): Lesson 14 (" + L17.id + ") with “I said it” (word cards due today) → the same lesson replayed with “Đã biết” on every word → its word cards are marked known and due in 3 days (" + addDays(today(), 3) + "), absent from the next Review session, and do not lead it (Café 8 / 13a words do) " + JSON.stringify(Object.assign({}, rp, { cards: rp.cards.map(c => c && c.due) })),
+        rp.first.done && rp.replay.done && rp.lessons === 2 && rp.afterFirst.every(d => d === today()) &&
+        rp.replay.wf === l17w.map(w => w.word.toLowerCase()).join() && rp.known.slice().sort().join() === l17w.map(w => w.word.toLowerCase()).sort().join() &&
+        rp.cards.every(c => c && c.due === addDays(today(), 3) && !c.last && !c.reps) &&
+        !plan5.some(isL17Word) && !s5.plan.some(isL17Word) && !s5.keys.some(isL17Word) && !s5.served.some(isL17Word) && s5.summary &&
+        rp.firstWords.length === srs.WORD_SLOTS && rp.firstWords.every(id => id === older[1].id || id === older[2].id));
     } finally {
       state.settings.recognition = false;
       proto.play = realPlay;
