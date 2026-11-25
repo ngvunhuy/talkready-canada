@@ -180,6 +180,7 @@ export default {
 
     function done() {
       const fb = buildFeedback(played, results);
+      fb.level = lv;
       ctx.markRoleplay(rp.id, fb);
       const offer = recordRun(pack.id, fb.reached);
       ctx.sub(1, 1);
