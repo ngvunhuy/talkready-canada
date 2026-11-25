@@ -1778,8 +1778,11 @@ async function main() {
           view.querySelector("#rv-next").click();
         }
         const end = view.querySelector("#rv-summary") && view.querySelector(".center-screen");
+        const sum = end && view.querySelector("#rv-summary").cloneNode(true);
+        if (sum) sum.querySelectorAll(".vi").forEach(x => x.remove());
+        const summaryCount = sum ? (sum.textContent.match(/\d+/g) || []).reduce((a, x) => a + +x, 0) : -1; // remembered + back soon + back later
         const served = Object.keys(state.srs).filter(k => gradedToday(k) && !before.has(k));
-        const res = { plan, keys, first, served, summary: !!end, endText: end ? end.textContent : "" };
+        const res = { plan, keys, first, served, summary: !!end, summaryCount, endText: end ? end.textContent : "" };
         view.innerHTML = "";
         return res;
       };
@@ -1795,13 +1798,13 @@ async function main() {
       said.cards = l16Keys.map(k => state.srs[k] && { ...state.srs[k] });
       const s1 = await firstSession();
       said.plan = s1.plan.length; said.first = s1.keys.slice(0, l16w.length).map(k => k.split("/w:")[1] || k);
-      said.screen = { counter: s1.first, served: s1.served.length, showings: s1.keys.length, summary: s1.summary };
-      check("B-2b real path, Lesson 16 (" + L16.id + ") with “I said it” on every word: fresh Guest with " + said.backlog + " overdue phrase cards → whole lesson through the engine → the very next Review session opens with the lesson's " + l16w.length + " never-reviewed word cards inside the 20 cap; the Review screen serves exactly 20 cards and reaches its summary " + JSON.stringify(Object.assign({}, said, { cards: undefined })),
+      said.screen = { counter: s1.first, served: s1.served.length, showings: s1.keys.length, summary: s1.summary, summaryCount: s1.summaryCount };
+      check("B-2b real path, Lesson 16 (" + L16.id + ") with “I said it” on every word: fresh Guest with " + said.backlog + " overdue phrase cards → whole lesson through the engine → the very next Review session opens with the lesson's " + l16w.length + " never-reviewed word cards inside the 20 cap; the Review screen serves exactly 20 cards and reaches its summary, which counts those 20 " + JSON.stringify(Object.assign({}, said, { cards: undefined })),
         said.lesson.done && said.lesson.all && said.lesson.wf === l16w.map(w => w.word.toLowerCase()).join() && said.backlog >= 20 && !said.known.length &&
         said.cards.every(c => c && c.due === today() && !c.last && !c.reps) && said.plan === 20 &&
         s1.plan.slice(0, l16w.length).every(isL16Word) && s1.keys.slice(0, l16w.length).every(isL16Word) &&
         new Set(s1.keys.slice(0, l16w.length)).size === l16w.length &&
-        s1.summary && s1.first === 20 && s1.served.length === 20 && s1.served.every(k => s1.plan.includes(k)) && l16Keys.every(k => s1.served.includes(k)));
+        s1.summary && s1.first === 20 && s1.served.length === 20 && s1.summaryCount === 20 && s1.served.every(k => s1.plan.includes(k)) && l16Keys.every(k => s1.served.includes(k)));
 
       storage.startGuest();
       state.settings.recognition = false;
@@ -1810,13 +1813,13 @@ async function main() {
       knew.cards = l16Keys.map(k => state.srs[k] && { ...state.srs[k] });
       const s2 = await firstSession();
       knew.plan = s2.plan.length; knew.shown = s2.keys.length; knew.wordsShown = s2.keys.filter(isL16Word);
-      knew.screen = { counter: s2.first, served: s2.served.length, summary: s2.summary, wordsInSummary: l16w.filter(w => inText(s2.endText, w.word)).map(w => w.word) };
-      check("B-2b real path, Lesson 16 (" + L16.id + ") with “Đã biết” on every word: whole lesson through the engine → every word is marked known, its card is never reviewed and due in 3 days (" + addDays(today(), 3) + "), and the next Review session, walked to its summary, serves none of them and its summary names none " + JSON.stringify(Object.assign({}, knew, { cards: knew.cards.map(c => c && c.due) })),
+      knew.screen = { counter: s2.first, served: s2.served.length, summary: s2.summary, summaryCount: s2.summaryCount, wordsInSummary: l16w.filter(w => inText(s2.endText, w.word)).map(w => w.word) };
+      check("B-2b real path, Lesson 16 (" + L16.id + ") with “Đã biết” on every word: whole lesson through the engine → every word is marked known, its card is never reviewed and due in 3 days (" + addDays(today(), 3) + "), and the next Review session, walked to its summary, serves none of them, and its summary counts only the cards it served and names none of the words " + JSON.stringify(Object.assign({}, knew, { cards: knew.cards.map(c => c && c.due) })),
         knew.lesson.done && knew.lesson.all && knew.lesson.wf === l16w.map(w => w.word.toLowerCase()).join() &&
         knew.known.slice().sort().join() === l16w.map(w => w.word.toLowerCase()).sort().join() &&
         knew.cards.every(c => c && c.due === addDays(today(), 3) && !c.last && !c.reps) &&
         knew.plan > 0 && knew.shown > 0 && !s2.plan.some(isL16Word) && !knew.wordsShown.length &&
-        s2.summary && s2.first === knew.plan && s2.served.length === knew.plan && !s2.served.some(isL16Word) &&
+        s2.summary && s2.first === knew.plan && s2.served.length === knew.plan && s2.summaryCount === knew.plan && !s2.served.some(isL16Word) &&
         !knew.screen.wordsInSummary.length && knew.cards.every((c, i) => !state.srs[l16Keys[i]].last));
     } finally {
       state.settings.recognition = false;
