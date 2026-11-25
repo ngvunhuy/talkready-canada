@@ -16,7 +16,7 @@ function defaults() {
     days: {},        // "YYYY-MM-DD" -> { sec, goalMet, active, lessons, reviews }
     streak: { count: 0, best: 0, last: null, freezes: 1, frozen: [] },
     srs: {},         // "packId/phraseId" -> { ef, reps, int, due, added }
-    packs: {},       // packId -> { lessons, roleplays: [ids], last }
+    packs: {},       // packId -> { lessons, roleplays: [ids], last, seq (lesson completion order) }
     missions: {}, // D-07: "packId/missionId" -> day marked Done in real life
     recap: null, // D-08: { week, day } of the last weekly letter shown
     mapLit: [], // D-05: pack ids whose map node already played its light-up (full-mode map only)
