@@ -607,6 +607,14 @@ async function main() {
     const fk = T.wordsKnown([P2], fake);
     check("words known: seeded cards of an older lesson are counted from their SRS state (reps 2 and 5 count; 1 and 0 do not) " + JSON.stringify(fk),
       fk.known === new Set([P2.words[0].word, P2.words[1].word].map(w => w.trim().toLowerCase())).size && fk.total === new Set(P2.words.map(w => srs.wordCardId(w.word))).size);
+    // First offline open: a pack that did not load still has its known cards counted; the total is not shown then.
+    const P3 = cafe.find(p => p.id !== P2.id && (p.words || []).length && !P2.words.some(w => p.words.some(x => srs.wordCardId(x.word) === srs.wordCardId(w.word))));
+    const off = T.wordsKnown([P2], { srs: Object.assign({ [kw(P3, P3.words[0].word)]: { reps: 3 } }, fake.srs) });
+    const offHost = document.createElement("div"); offHost.innerHTML = T.tracksHTML({ words: off, tasks: [], free: 0 });
+    const fullHost = document.createElement("div"); fullHost.innerHTML = T.tracksHTML(T.tracks(all));
+    check("words known: packs that did not load (offline) keep their known words; the café total is hidden instead of shrinking " + JSON.stringify({ known: off.known, partial: off.partial, allPartial: T.wordsKnown(all).partial }),
+      off.known === fk.known + 1 && off.partial === true && T.wordsKnown(all).partial === false &&
+      !/\b(of|trong) \d+ (words|từ)/.test(offHost.textContent) && /of 263 words/.test(fullHost.textContent));
 
     // Survival: only role-plays whose task was reached. Lessons finished, opened, or a role-play played without reaching
     // its goal list nothing; the level line never counts lessons.

@@ -44,6 +44,8 @@ export async function loadPack(id) {
   return pack;
 }
 
+export const indexedPackIds = () => (indexData && indexData.packs) || [];
+
 export async function loadAllPacks() {
   const idx = await loadIndex();
   const results = await Promise.allSettled(idx.packs.map(loadPack));
