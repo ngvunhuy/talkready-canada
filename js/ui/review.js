@@ -1,7 +1,7 @@
 // Spaced-repetition review: see Vietnamese, say or type the English, reveal, "Next". The learner never grades
 // herself: the result is inferred from how she answered (js/learning/infer.js).
 import * as srs from "../srs.js";
-import { loadPack } from "../content-loader.js";
+import { loadPack, loadIndex } from "../content-loader.js";
 import { countReview } from "../retention.js";
 import { speak, stop, canHear } from "../speech/tts.js";
 import { phraseLine } from "../speech/audio.js";
@@ -88,7 +88,8 @@ export async function renderReview(root, go) {
   // Word cards for every finished lesson with target words (lessons finished before word data existed included).
   const doneIds = Object.keys(state.packs || {}).filter(id => state.packs[id] && state.packs[id].lessons > 0);
   srs.seedWords((await Promise.all(doneIds.map(id => loadPack(id).catch(() => null)))).filter(Boolean));
-  const keys = srs.dueKeys(20); // phrase and word cards share the session cap
+  const order = await loadIndex().then(i => i.packs, () => []);
+  const keys = srs.dueKeys(20, order); // phrase and word cards share the session cap
   const cards = [];
   for (const k of keys) {
     const [packId, phraseId] = srs.splitKey(k);
