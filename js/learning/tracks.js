@@ -36,9 +36,10 @@ export function survivalTasks(packs, s = state) {
     const rec = s.packs && s.packs[p.id];
     for (const id of earnedRoleplays(rec)) {
       const t = taskFor(p, (p.roleplays || []).find(r => r.id === id));
-      if (!t || !t.en || seen.has(t.en)) continue;
-      seen.add(t.en);
+      if (!t || !t.en) continue;
       const r = (rec.rp && rec.rp[id]) || {};
+      if (seen.has(t.en)) { const o = out.find(x => x.en === t.en); if (r.free) o.free = true; continue; }
+      seen.add(t.en);
       out.push({ packId: p.id, rp: id, en: t.en, vi: t.vi, last: r.last || rec.last || "", free: !!r.free });
     }
   }
