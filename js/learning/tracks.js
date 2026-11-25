@@ -46,8 +46,8 @@ export function survivalTasks(packs, s = state) {
 }
 
 // A run that counts towards the Level track: the task reached with the model answers hidden (Standard or Challenge)
-// and no Hint (the Vietnamese hint + model answer) or SOS card opened on any reply.
-export const unaided = (fb, level) => !!(fb && fb.reached && level >= 2 && !fb.hints && !fb.sos);
+// and no Hint (the Vietnamese hint + model answer) or SOS card opened, and no reply passed after the model line was shown.
+export const unaided = (fb, level) => !!(fb && fb.reached && level >= 2 && !fb.hints && !fb.sos && !fb.assisted);
 export const freeEarned = (rec, id) => rpEarned(rec, id) && !!(rec.rp && rec.rp[id] && rec.rp[id].free);
 
 export function tracks(packs, s = state) {
