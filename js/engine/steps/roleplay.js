@@ -57,7 +57,8 @@ export default {
       ctx.sub(t, turns.length);
       const { tr, i: turnIndex } = turns[t];
       const mood = tr.mood || baseMood;
-      const res = { attempts: 0, firstPass: false, pass: false, self: false, hint: false, sos: false, missing: [], miss: null };
+      // shown: the model line was on screen or played on this turn; a pass after that is copying (assisted), not unaided.
+      const res = { attempts: 0, firstPass: false, pass: false, self: false, hint: false, sos: false, missing: [], miss: null, shown: false, assisted: false };
       results[t] = res;
       const hintsOn = cfg("hints_enabled");
       const hint = hintsOn && tr.hint && tr.hint.vi;
@@ -135,9 +136,11 @@ export default {
         setModel(!!open);
       };
       const setModel = open => {
+        if (open) res.shown = true;
         body.querySelector("#rp-model-body").hidden = !open;
         body.querySelector("#rp-model-btn").setAttribute("aria-expanded", String(open));
       };
+      for (const el of body.querySelectorAll("#rp-box, #rp-model")) el.addEventListener("click", e => { if (e.target.closest(".listen")) res.shown = true; });
       widget = mountSpeakCheck(body.querySelector("#rp-box"), {
         phrases: tr.youPhrases, line: modelRef, bar: body.querySelector("#rp-bar"),
         accept: acceptFor(tr),
@@ -145,6 +148,8 @@ export default {
         onStart: () => showMiss(""),
         onAttempt: r => {
           res.attempts++;
+          if (r.pass && res.shown) res.assisted = true;
+          if (!r.pass && !r.self) res.shown = true; // a miss or near miss shows the model line
           if (res.attempts === 1) res.firstPass = !!r.pass && !r.self;
           res.pass = !!r.pass; res.self = !!r.self; res.typed = !!r.typed; res.partial = !r.pass && !!r.partial; res.missing = r.missing || [];
           if (!r.self && !r.pass) miss({ pass: false, got: r.heard, typed: !!r.typed });
@@ -180,6 +185,7 @@ export default {
 
     function done() {
       const fb = buildFeedback(played, results);
+      fb.level = lv;
       ctx.markRoleplay(rp.id, fb);
       const offer = recordRun(pack.id, fb.reached);
       ctx.sub(1, 1);

@@ -72,3 +72,16 @@
 .sf-end { margin: 0 0 6px; } .sf-end b { font-size: 1.3rem; color: var(--primary-text); }
 .rv-wcard { text-align: center; }
 .rv-options { display: grid; gap: 10px; margin-top: 12px; }
+
+/* B-3 level-track card (Home Full + Simple, Map): plain counts and task lines, no bars or percentages. */
+.tracks .tr-words { display: flex; align-items: center; gap: 14px; }
+.tracks .tr-big { font-size: 2.4rem; font-weight: 800; line-height: 1; color: var(--success); min-width: 2ch; text-align: center; }
+.tracks .tr-words > div { display: flex; flex-direction: column; gap: 4px; }
+.tracks .tr-sec { border-top: 1px solid var(--line); margin-top: 12px; padding-top: 10px; }
+.tracks .tr-sec p { margin: 4px 0 0; }
+.tr-tasks { list-style: none; padding: 0; margin: 6px 0 0; }
+.tr-tasks li { padding: 6px 0; border-top: 1px solid var(--line); }
+.tr-tasks li:first-child { border-top: 0; }
+.tr-free { display: inline-block; margin-top: 4px; padding: 2px 10px; border-radius: 999px; background: var(--success-soft); color: var(--success-ink); font-size: .8rem; font-weight: 700; }
+.tr-free .vi { display: inline; margin-left: 4px; font-weight: 400; }
+.map-link { min-height: var(--tap, 56px); text-align: left; padding-left: 16px; }

@@ -10,6 +10,7 @@ import { packVisible, isSimple } from "../admin-config.js";
 import { lockedForMe, lockReason, emptyNote } from "./packs.js";
 import { startIndex } from "../learning/placement.js";
 import { loadNumbers, withNumbersEntry } from "../learning/numbers-ui.js";
+import { tracks, tracksHTML } from "../learning/tracks.js";
 import { comebackLevel, comebackCard, wireComeback, freshPack, currentRecap, recapCard, wireRecap } from "./home-cards.js";
 
 export function goalRing(progress, label) {
@@ -58,7 +59,7 @@ export async function renderHome(root, go) {
   const packs = all.filter(p => packVisible(p.id));
   await Promise.all([loadNumbers().catch(e => console.warn(e)), loadGreetings()]);
   const open = packs.filter(p => !lockedForMe(p));
-  if (isSimple()) return renderSimpleHome(root, go, open, packs);
+  if (isSimple()) return renderSimpleHome(root, go, open, packs, all);
   const rec = todayRecord();
   const mins = toMinutes(rec.sec);
   const goal = state.settings.goalMin;
@@ -78,6 +79,7 @@ export async function renderHome(root, go) {
           '<div class="freeze">❄️ ' + state.streak.freezes + " " + bi("freeze days", "ngày được nghỉ") + "</div>" +
         "</div>" + weekStrip() +
       "</section>" +
+      tracksHTML(tracks(all), { id: "home-tracks" }) +
       '<h3 class="section-h">' + bi("Your situations", "Các tình huống của bạn") + "</h3>" +
       button({ en: "My map", vi: "Bản đồ của tôi", icon: "🗺️", kind: "secondary", id: "home-map" }) +
       '<div class="pack-list">' + withNumbersEntry(packs, packs.map(p => {
@@ -100,10 +102,10 @@ export async function renderHome(root, go) {
   wireRecap(root, letter, () => renderHome(root, go));
 }
 
-// Simple Home: the same data as the full dashboard, filtered to three big choices (Continue, Review when due, SOS)
-// and the latest finished lesson's Study Script link,
+// Simple Home: the same data as the full dashboard, filtered to three big choices (Continue, Review when due, SOS),
+// the latest finished lesson's Study Script link, the same words-known / tasks card as full Home and its My map link,
 // under the hero (Mai greets by name, names the next step), plus one streak line. Never writes learning data.
-function renderSimpleHome(root, go, open, packs) {
+function renderSimpleHome(root, go, open, packs, all) {
   const next = nextPack(open);
   const cb = comebackLevel(), fresh = freshPack(open, next), letter = currentRecap(packs, next);
   const due = srs.dueCount() > 0;
@@ -117,8 +119,11 @@ function renderSimpleHome(root, go, open, packs) {
       (script ? scriptLink(script) : "") +
       (due ? button({ en: "Review", vi: "Ôn tập", icon: "🔁", kind: "secondary big", id: "home-review", viFirst: true }) : "") +
       button({ en: "SOS · show the phone", vi: "Cứu nguy", icon: "🆘", kind: "sos big", id: "home-sos", viFirst: true }) +
+      tracksHTML(tracks(all), { id: "home-tracks", simple: true }) +
+      '<button class="link map-link" id="home-map"><span aria-hidden="true">🗺️</span> ' + biVi("My map", "Bản đồ của tôi") + "</button>" +
     "</div>";
   if (next) root.querySelector("#home-start").onclick = () => go("#/lesson/" + next.id);
+  root.querySelector("#home-map").onclick = () => go("#/map");
   root.querySelector("#home-sos").onclick = () => go("#/sos-show"); // general SOS card, not the lesson's repair phrases
   if (due) root.querySelector("#home-review").onclick = () => go("#/review");
   root.querySelectorAll("[data-script]").forEach(b => b.onclick = () => go("#/script/" + b.dataset.script));

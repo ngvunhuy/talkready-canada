@@ -1,10 +1,11 @@
-// D-05 progress map — FULL MODE ONLY (Simple mode never imports, links or routes here).
-// The café as three zones by band and the life packs as a Regina street line. Each scenario is a node
+// D-05 progress map, Full and Simple mode (B-3: the same surfaces in both; Simple reads Vietnamese first).
+// The words-known / café tasks card (js/learning/tracks.js) on top, then the café as three zones by band and the life packs as a Regina street line. Each scenario is a node
 // with exactly two states: not yet / can-do done (no stars, points or percentages). Reads progress only;
 // the one write is the list of done nodes that already lit up, so the light-up plays once per node.
 import { state, save } from "../storage.js";
 import { loadAllPacks } from "../content-loader.js";
 import { packVisible, isSimple } from "../admin-config.js";
+import { tracks, tracksHTML } from "../learning/tracks.js";
 import { packLevel } from "../levels.js";
 import { esc, bi } from "./dom.js";
 import { earnedRoleplays } from "../learning/real-world.js";
@@ -48,8 +49,7 @@ function node(p, lit) {
 }
 
 export async function renderMap(root, go) {
-  if (isSimple()) return go("#/home");
-  const packs = (await loadAllPacks()).filter(p => packVisible(p.id));
+  const all = await loadAllPacks(), packs = all.filter(p => packVisible(p.id));
   const seen = new Set(Array.isArray(state.mapLit) ? state.mapLit : []);
   const fresh = packs.filter(p => nodeDone(p) && !seen.has(p.id)).map(p => p.id);
   const n = p => node(p, fresh.includes(p.id));
@@ -58,6 +58,7 @@ export async function renderMap(root, go) {
   root.innerHTML = '<div class="screen map-screen">' +
     "<h1>" + bi("My map", "Bản đồ của tôi") + "</h1>" +
     '<p class="muted">' + bi("Every place you can handle lights up. Tap a place to open it.", "Mỗi nơi bạn làm được sẽ sáng lên. Chạm vào một nơi để mở.") + "</p>" +
+    tracksHTML(tracks(all), { id: "map-tracks", all: true, simple: isSimple() }) +
     (cafe.length ? '<section class="map-cafe" id="map-cafe"><h3 class="section-h">☕ ' + bi("The café", "Quán cà phê") + "</h3>" +
       zones.map(z => '<section class="map-zone" data-zone="' + z.band + '"><header class="mz-head"><span class="mz-ico" aria-hidden="true">' + z.icon + "</span>" +
         '<span class="mz-txt"><b>' + esc(z.name.en) + '</b><span class="vi">' + esc(z.name.vi) + '</span><span class="mz-sub">' + bi(z.sub) + "</span></span></header>" +
@@ -65,7 +66,7 @@ export async function renderMap(root, go) {
     (life.length ? '<section class="map-street" id="map-street"><h3 class="section-h">🍁 ' + bi("Around Regina", "Quanh thành phố Regina") + "</h3>" +
       '<ol class="map-path street">' + life.map(n).join("") + "</ol></section>" : "") +
     "</div>";
-  root.querySelectorAll(".mn-btn[data-pack]").forEach(b => b.onclick = () => go("#/pack/" + b.dataset.pack));
+  root.querySelectorAll(".mn-btn[data-pack], .tr-tasks [data-pack]").forEach(b => b.onclick = () => go("#/pack/" + b.dataset.pack));
   root.querySelectorAll("[data-script]").forEach(b => b.onclick = () => go("#/script/" + b.dataset.script));
   watchLit(root);
 }
