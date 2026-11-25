@@ -223,6 +223,6 @@ A pack with `words` runs the beginner track; packs without it keep the listen-fi
   (newest lesson first, at most 8; "newest" = the lesson completion order `packs[<pack>].seq`, then the completion day
   `packs[<pack>].last`, then the later position in `packs/index.json`, never the card's day-level `added`, so cards
   seeded for older lessons sort behind the lesson just finished) inside the shared 20-card cap, so a phrase backlog cannot hide them, EXCEPT words the
-  learner tapped "Đã biết": those are marked known (`packs[<pack>].known`), their cards are due in 3 days, and they are
-  absent from today's session (only cards due on or before today are planned; overdue cards are included). "Nói theo / I said it" does not mark a word known.
+  learner tapped "Đã biết": those are marked known (`packs[<pack>].known`), their cards are due in 3 days (also on a replay: a card that already
+  exists is pushed to 3 days out, never brought forward), and they are absent from today's session (only cards due on or before today are planned; overdue cards are included). "Nói theo / I said it" does not mark a word known.
   A brief restating this rule must keep the exception; `tests.js` drives Lesson 16 both ways through the engine. Audio: `tools/generate_audio.py` writes `w-<word>` clips for words and sound-focus items.

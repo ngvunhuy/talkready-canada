@@ -46,6 +46,15 @@ export function lapse(packId, phraseId) {
   return true;
 }
 
+// Push an existing card back to `due` (never brings it forward).
+export function deferTo(packId, phraseId, due) {
+  const c = state.srs[key(packId, phraseId)];
+  if (!c || c.due >= due) return false;
+  c.due = due;
+  saveSoon();
+  return true;
+}
+
 export function remove(packId, phraseId) { delete state.srs[key(packId, phraseId)]; save(); }
 
 // Word cards never reviewed yet lead the session, newest lesson first, at most WORD_SLOTS of them: they are added at
