@@ -34,6 +34,7 @@ export function runLesson(root, pack, opts = {}) {
   const repair = getRepairCard();
   let index = 0;
   let lastRp = null, lastReached = null;
+  const knownNow = new Set(); // words tapped "Đã biết" in this run
   let cleanup = null;
 
   root.innerHTML =
@@ -95,6 +96,7 @@ export function runLesson(root, pack, opts = {}) {
     markWord(id) {
       const pp = packProgress(pack.id);
       pp.known = [...new Set((pp.known || []).concat(id))];
+      knownNow.add(id);
       save();
     },
     markRoleplay(id, fb) {
@@ -146,6 +148,8 @@ export function runLesson(root, pack, opts = {}) {
       pack.chunkPhrases.concat(pack.sosPhrases).forEach(p => p.id && srs.add(pack.id, p.id));
       const known = new Set(pp.known || []);
       wordsOf(pack).forEach(w => srs.add(pack.id, srs.wordCardId(w.word), known.has(wordId(w)) ? { due: addDays(today(), 3) } : {}));
+      // A replay: cards that already exist are not re-created, so a word tapped "Đã biết" this time is deferred here.
+      wordsOf(pack).forEach(w => knownNow.has(wordId(w)) && srs.deferTo(pack.id, srs.wordCardId(w.word), addDays(today(), 3)));
       countLesson();
       save();
     }
