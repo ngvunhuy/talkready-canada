@@ -142,6 +142,7 @@ export function runLesson(root, pack, opts = {}) {
       const pp = packProgress(pack.id);
       pp.lessons++;
       pp.last = today();
+      pp.seq = srs.nextLessonSeq();
       pack.chunkPhrases.concat(pack.sosPhrases).forEach(p => p.id && srs.add(pack.id, p.id));
       const known = new Set(pp.known || []);
       wordsOf(pack).forEach(w => srs.add(pack.id, srs.wordCardId(w.word), known.has(wordId(w)) ? { due: addDays(today(), 3) } : {}));
