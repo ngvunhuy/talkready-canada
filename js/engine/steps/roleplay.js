@@ -140,7 +140,7 @@ export default {
         body.querySelector("#rp-model-body").hidden = !open;
         body.querySelector("#rp-model-btn").setAttribute("aria-expanded", String(open));
       };
-      body.addEventListener("click", e => { if (e.target.closest("#rp-box .listen, #rp-model .listen")) res.shown = true; });
+      for (const el of body.querySelectorAll("#rp-box, #rp-model")) el.addEventListener("click", e => { if (e.target.closest(".listen")) res.shown = true; });
       widget = mountSpeakCheck(body.querySelector("#rp-box"), {
         phrases: tr.youPhrases, line: modelRef, bar: body.querySelector("#rp-bar"),
         accept: acceptFor(tr),
