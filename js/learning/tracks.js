@@ -1,13 +1,15 @@
 // B-3 level-track surfaces (Home + progress Map). Read-only: everything is computed from state that already exists.
-//  - Words known: a pack target word counts once it has KNOWN_RECALLS successful recalls in a row in Review (the word
-//    card's `reps`, written only by the inferred-grade engine). A miss steps the card back one rung (reps 2 → 1), so
-//    the word leaves the count until the next successful recall. "Đã biết" alone never counts (it only defers the card).
+//  - Words known: a pack target word counts once its card's `reps` (successful Review recalls, written only by the
+//    inferred-grade engine) reaches KNOWN_RECALLS. A miss steps the card back one rung (reps 2 → 1), so a word at 2
+//    leaves the count until the next successful recall; a word higher up stays. Cards of packs not loaded (first
+//    offline open) still count; the total is then not shown, since it would be the downloaded lessons only. "Đã biết" alone never counts (it only defers the card).
 //    A word that is a target in several lessons is one word: known when any of its cards is.
 //  - Survival track: café tasks performed = role-plays whose task was reached (rpEarned), one line per task.
 //  - Level track: words known + café tasks done without help (`free`: reached at Standard/Challenge with no Hint, no SOS).
 //    A level is never read from lessons finished, and no level is ever promised by a date.
 import { state } from "../storage.js";
-import { key, wordCardId } from "../srs.js";
+import { key, splitKey, wordCardId, isWordCard } from "../srs.js";
+import { indexedPackIds } from "../content-loader.js";
 import { taskFor, rpEarned, earnedRoleplays } from "./real-world.js";
 import { esc, bi, biVi } from "../ui/dom.js";
 
@@ -16,7 +18,7 @@ const isCafe = p => /^cafe-/.test(p.id);
 
 export const cardKnown = c => !!c && (+c.reps || 0) >= KNOWN_RECALLS;
 
-export function wordsKnown(packs, s = state) {
+export function wordsKnown(packs, s = state, ids = indexedPackIds()) {
   const cards = new Map(); // word -> its card keys, one per lesson that targets it
   for (const p of packs || []) for (const w of (p && p.words) || []) {
     if (!w || !w.word) continue;
@@ -25,8 +27,14 @@ export function wordsKnown(packs, s = state) {
     cards.get(id).push(key(p.id, id));
   }
   const srs = (s && s.srs) || {};
-  const known = [...cards].filter(([, ks]) => ks.some(k => cardKnown(srs[k]))).map(([id]) => id.slice(2));
-  return { known: known.length, total: cards.size, words: known };
+  const loaded = new Set((packs || []).filter(Boolean).map(p => p.id));
+  const known = new Set([...cards].filter(([, ks]) => ks.some(k => cardKnown(srs[k]))).map(([id]) => id));
+  for (const k in srs) {
+    const [pid, id] = splitKey(k);
+    if (!loaded.has(pid) && ids.includes(pid) && isWordCard(id) && cardKnown(srs[k])) known.add(id);
+  }
+  const words = [...known].map(id => id.slice(2));
+  return { known: words.length, total: cards.size, partial: ids.some(id => !loaded.has(id)), words };
 }
 
 // One line per performed café task (the pack's or role-play's taskOutcome, as said on the completion screen), newest first.
@@ -62,8 +70,10 @@ export function tracksHTML(t, opts = {}) {
   return '<section class="card tracks" id="' + (opts.id || "tracks") + '">' +
     '<div class="tr-words"><span class="tr-big" aria-hidden="true">' + n + "</span><div>" +
       "<b>" + b("You know " + n + (n === 1 ? " word" : " words"), "Bạn đã biết " + n + " từ") + "</b>" +
-      '<span class="tiny muted">' + b("of " + t.words.total + " words in the café lessons. A word counts after you remember it " + KNOWN_RECALLS + " times in a row in Review.",
-        "trong " + t.words.total + " từ của các bài ở quán cà phê. Một từ được tính khi bạn nhớ được nó " + KNOWN_RECALLS + " lần liên tiếp trong phần Ôn tập.") + "</span>" +
+      '<span class="tiny muted">' + b((t.words.partial ? "" : "of " + t.words.total + " words in the café lessons. ") +
+          "A word counts once you have remembered it " + KNOWN_RECALLS + " times in Review; forgetting it can take it off again.",
+        (t.words.partial ? "" : "trong " + t.words.total + " từ của các bài ở quán cà phê. ") +
+          "Một từ được tính khi bạn đã nhớ được nó " + KNOWN_RECALLS + " lần trong phần Ôn tập; nếu quên, từ đó có thể bị trừ ra.") + "</span>" +
     "</div></div>" +
     '<div class="tr-sec" id="' + (opts.id || "tracks") + '-survival"><div class="label">☕ ' + b("Café tasks you have done: " + t.tasks.length, "Việc ở quán bạn đã làm được: " + t.tasks.length) + "</div>" +
       (opts.all ? '<p class="tiny muted">' + b("Survival English at work (about CLB 1–2). A task counts when you finish its role-play and reach the goal.",
