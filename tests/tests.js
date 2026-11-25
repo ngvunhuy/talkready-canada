@@ -641,14 +641,16 @@ async function main() {
       const cc = all.find(p => p.id === "cafe-counter"), rp = cc.roleplays.find(r => r.id === "regular");
       const view = document.createElement("div"); document.body.append(view);
       const q = sel => view.querySelector(sel);
-      async function play(level, answer) {
+      async function play(level, answer, copy) {
         setRpLevel(cc.id, level);
         const turns = turnsAt(rp, level).map(x => x.tr);
         const run = runLesson(view, cc, { steps: ["roleplay"], roleplayId: rp.id, onExit() {} });
         await until(() => q("#rp-start")); q("#rp-start").click();
         for (let t = 0; t < turns.length; t++) {
           await until(() => q("#sc-type"));
-          q("#sc-type").click(); q("#sc-input").value = answer(turns[t]); q("#sc-check").click();
+          q("#sc-type").click();
+          if (copy) { q("#sc-input").value = "banana banana"; q("#sc-check").click(); await until(() => q("#sc-type") && q(".model-line")); q("#sc-type").click(); }
+          q("#sc-input").value = answer(turns[t]); q("#sc-check").click();
           await until(() => q("#sc-next")); q("#sc-next").click();
           if (turns[t].reply) { await until(() => q("#rp-cont")); q("#rp-cont").click(); }
         }
@@ -658,13 +660,13 @@ async function main() {
         return { out, rec: JSON.parse(JSON.stringify(storage.state.packs[cc.id].rp[rp.id])) };
       }
       const right = tr => tr.youPhrases.map(p => p.en).join(" ");
-      const sup = await play(1, right), std = await play(2, right), bad = await play(2, () => "banana banana");
+      const sup = await play(1, right), cp = await play(2, right, true), std = await play(2, right), bad = await play(2, () => "banana banana");
       const tr = T.tracks(all);
       const fbSos = buildFeedback({ ...rp, turns: rp.turns.slice(0, 2) }, [{ pass: true, attempts: 1, firstPass: true }, { pass: true, attempts: 2, sos: true }]);
       view.remove(); storage.deleteProfile(rid); storage.activate(pid);
-      check("level (real path): Supported run earns the café task, not \"without help\"; a Standard run with no Hint/SOS earns it; a later miss keeps both " +
-        JSON.stringify({ sup, std, bad: { out: bad.out, earned: bad.rec.earned, free: bad.rec.free }, tasks: tr.tasks.length, free: tr.free, sos: fbSos.sos }),
-        sup.rec.earned && !sup.rec.free && std.rec.earned && std.rec.free === true && bad.rec.reached === false && bad.rec.earned && bad.rec.free === true &&
+      check("level (real path): Supported run earns the café task, not \"without help\"; a Standard run that retypes the shown model line after a miss earns the task, not \"without help\"; a Standard run with no Hint/SOS earns it; a later miss keeps both " +
+        JSON.stringify({ sup, cp, std, bad: { out: bad.out, earned: bad.rec.earned, free: bad.rec.free }, tasks: tr.tasks.length, free: tr.free, sos: fbSos.sos }),
+        sup.rec.earned && !sup.rec.free && cp.rec.earned && !cp.rec.free && std.rec.earned && std.rec.free === true && bad.rec.reached === false && bad.rec.earned && bad.rec.free === true &&
         tr.tasks.length === 1 && tr.free === 1 && fbSos.sos === 1 && !T.unaided(fbSos, 3));
     }
 
