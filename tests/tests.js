@@ -688,6 +688,56 @@ async function main() {
         tr.tasks.length === 1 && tr.free === 1 && fbSos.sos === 1 && !T.unaided(fbSos, 3));
     }
 
+    // Survival order (real path): four café tasks reached on the same day, in catalog order. Home's newest three are the
+    // last three completed, newest first; a failed replay of the oldest task does not move it ahead of them.
+    {
+      const { runLesson } = await import("../js/engine/lesson-engine.js");
+      const { setRpLevel, turnsAt } = await import("../js/engine/roleplay-level.js");
+      const wait = ms => new Promise(r => setTimeout(r, ms));
+      const until = async (fn, ms = 20000) => { const t0 = performance.now(); while (!fn() && performance.now() - t0 < ms) await wait(40); return fn(); };
+      const rid = storage.createProfile({ name: "B3 order", avatar: null }); storage.activate(rid);
+      storage.state.settings.recognition = false; storage.state.onboarded = true;
+      const view = document.createElement("div"); document.body.append(view);
+      const q = sel => view.querySelector(sel);
+      async function play(pk, rp, answer) {
+        setRpLevel(pk.id, 1);
+        const turns = turnsAt(rp, 1).map(x => x.tr);
+        const run = runLesson(view, pk, { steps: ["roleplay"], roleplayId: rp.id, onExit() {} });
+        await until(() => q("#rp-start")); q("#rp-start").click();
+        for (let t = 0; t < turns.length; t++) {
+          await until(() => q("#sc-type"));
+          q("#sc-type").click(); q("#sc-input").value = answer(turns[t]); q("#sc-check").click();
+          await until(() => q("#sc-next")); q("#sc-next").click();
+          if (turns[t].reply) { await until(() => q("#rp-cont")); q("#rp-cont").click(); }
+        }
+        await until(() => q(".rp-intro[data-outcome]"));
+        const out = q(".rp-intro[data-outcome]") && q(".rp-intro[data-outcome]").dataset.outcome;
+        run.destroy();
+        return out;
+      }
+      const right = tr => tr.youPhrases.map(p => p.en).join(" ");
+      const homeLines = () => {
+        const h = document.createElement("div"); h.innerHTML = T.tracksHTML(T.tracks(all));
+        return [...h.querySelectorAll(".tr-tasks li")].map(li => { const c = li.cloneNode(true); c.querySelectorAll(".vi, .tr-free").forEach(v => v.remove()); return c.textContent.replace(/^✓\s*/, "").trim(); });
+      };
+      const picks = [], lines = new Set();
+      for (const p of cafe) {
+        const rp = (p.roleplays || [])[0], t = rp && taskFor(p, rp);
+        if (t && t.en && !lines.has(t.en)) { lines.add(t.en); picks.push({ p, rp, en: t.en }); }
+        if (picks.length === 4) break;
+      }
+      const outs = [];
+      for (const k of picks) outs.push(await play(k.p, k.rp, right));
+      const four = homeLines(), want = picks.slice(1).reverse().map(k => k.en);
+      const missOut = await play(picks[0].p, picks[0].rp, () => "banana banana");
+      const afterMiss = homeLines(), all4 = T.tracks(all).tasks.map(x => x.en);
+      view.remove(); storage.deleteProfile(rid); storage.activate(pid);
+      check("survival order (real path): four tasks reached the same day → Home shows the last three completed, newest first " + JSON.stringify({ outs, four, want }),
+        picks.length === 4 && four.length === 3 && JSON.stringify(four) === JSON.stringify(want));
+      check("survival order (real path): a failed replay of an older task does not move it ahead of newer successes " + JSON.stringify({ missOut, afterMiss, all4 }),
+        JSON.stringify(afterMiss) === JSON.stringify(want) && all4.length === 4 && all4[3] === picks[0].en);
+    }
+
     // Copy rules on every surface (Home Full + Simple, Map Full + Simple): no level claimed from lessons, no date promise,
     // no percentage, and CLB only ever as "khoảng CLB" (EN: "about CLB").
     Object.assign(S.packs, JSON.parse(JSON.stringify(s2.packs)));

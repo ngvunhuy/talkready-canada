@@ -37,21 +37,27 @@ export function wordsKnown(packs, s = state, ids = indexedPackIds()) {
   return { known: words.length, total: cards.size, partial: ids.some(id => !loaded.has(id)), words };
 }
 
+// App-wide order of role-play task completions (Survival "newest first" needs more than the day).
+export const nextTaskSeq = (s = state) => 1 + Object.values(s.packs || {}).reduce((m, pp) =>
+  Object.values((pp && pp.rp) || {}).reduce((n, r) => Math.max(n, (r && +r.doneSeq) || 0), m), 0);
+
 // One line per performed café task (the pack's or role-play's taskOutcome, as said on the completion screen), newest first.
 export function survivalTasks(packs, s = state) {
-  const out = [], seen = new Set();
+  const out = [];
   for (const p of (packs || []).filter(isCafe)) {
     const rec = s.packs && s.packs[p.id];
     for (const id of earnedRoleplays(rec)) {
       const t = taskFor(p, (p.roleplays || []).find(r => r.id === id));
       if (!t || !t.en) continue;
       const r = (rec.rp && rec.rp[id]) || {};
-      if (seen.has(t.en)) { const o = out.find(x => x.en === t.en); if (r.free) o.free = true; continue; }
-      seen.add(t.en);
-      out.push({ packId: p.id, rp: id, en: t.en, vi: t.vi, last: r.last || rec.last || "", free: !!r.free });
+      const last = r.done || r.last || rec.last || "", seq = +r.doneSeq || 0;
+      const o = out.find(x => x.en === t.en);
+      if (o) { if (r.free) o.free = true; if (seq > o.seq || (seq === o.seq && last > o.last)) Object.assign(o, { packId: p.id, rp: id, last, seq }); continue; }
+      out.push({ packId: p.id, rp: id, en: t.en, vi: t.vi, last, seq, free: !!r.free });
     }
   }
-  return out.sort((a, b) => (b.last > a.last ? 1 : b.last < a.last ? -1 : 0));
+  // Newest completion first; records from before doneSeq (seq 0) follow, by day.
+  return out.sort((a, b) => (b.seq - a.seq) || (b.last > a.last ? 1 : b.last < a.last ? -1 : 0));
 }
 
 // A run that counts towards the Level track: the task reached with the model answers hidden (Standard or Challenge)

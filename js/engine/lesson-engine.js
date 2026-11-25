@@ -15,7 +15,7 @@ import { getRepairCard, repairCardHTML } from "../ui/repair-card.js";
 import { missionFor, missionCardHTML, wireMissions, rpEarned } from "../learning/real-world.js";
 import { nextRoleplay, rpLevel } from "./roleplay-level.js";
 import { sceneCardHTML } from "./scene-card.js";
-import { unaided } from "../learning/tracks.js";
+import { unaided, nextTaskSeq } from "../learning/tracks.js";
 import { wordsOf, wordId } from "./steps/dialogue.js";
 
 // Visual register per step (styling only): listening is quiet, speaking is character-forward, building is a table-top.
@@ -112,6 +112,12 @@ export function runLesson(root, pack, opts = {}) {
       pp.rp[id] = { times: prev.times + 1, last: today(), firstTry: fb.firstTry, turns: fb.turns, hints: fb.hints,
         practice: fb.practice.map(p => p.phrase.id).filter(Boolean), reached: !!fb.reached, earned: !!fb.reached || was };
       if (unaided(fb, fb.level) || (was && prev.free)) pp.rp[id].free = true;
+      // done/doneSeq: when the task was last reached (day + app-wide completion order). A run that misses keeps them, so
+      // a failed replay never moves a task ahead of newer successes (records from before doneSeq keep their old day).
+      const done = fb.reached ? today() : prev.done || (was ? prev.last : null);
+      const doneSeq = fb.reached ? nextTaskSeq() : prev.doneSeq;
+      if (done) pp.rp[id].done = done;
+      if (doneSeq) pp.rp[id].doneSeq = doneSeq;
       fb.practice.forEach(p => p.phrase.id && srs.add(pack.id, p.phrase.id));
       if (!fb.reached) (fb.missed || []).forEach(p => p.phrase.id && srs.lapse(pack.id, p.phrase.id));
       save();
