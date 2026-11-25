@@ -41,7 +41,7 @@ const ROUTES = [
   [/^#\/home$/, () => renderHome(view, go), "home"],
   [/^#\/about$/, () => renderLanding(view, go), "me", "#/me"],
   [/^#\/packs$/, () => renderPacks(view, go), "packs"],
-  [/^#\/map$/, async () => (await import("./ui/map.js")).renderMap(view, go), "packs", "#/packs"], // full mode only: loaded on demand, never in Simple mode
+  [/^#\/map$/, async () => (await import("./ui/map.js")).renderMap(view, go), "packs", "#/packs"], // loaded on demand (kept offline in the background), Full and Simple mode
   [/^#\/pack\/([\w-]+)$/, id => renderPack(view, go, id), "packs", "#/packs"],
   [/^#\/phrases\/([\w-]+)$/, id => renderPhrasebook(view, go, id), "packs", id => "#/pack/" + id],
   [/^#\/sos\/([\w-]+)$/, id => renderSos(view, go, id), "packs", id => "#/pack/" + id],
@@ -80,14 +80,13 @@ async function route() {
   else if (hasActive() && hash === "#/migrate") hash = "#/home";
   if (hash === "#/profiles/new" && simplePicker()) hash = "#/profiles"; // Simple picker has no Add profile
   if (/^#\/profile\//.test(hash) && isSimple()) hash = "#/me"; // Simple Me has no Edit profile (PIN, delete)
-  if (hash === "#/map" && isSimple()) hash = "#/home"; // the progress map is full mode only
   const picking = /^#\/(profiles(\/.*)?|migrate)$/.test(hash);
   if (!picking && hasActive()) hash = entryHash(hash, isSimple());
   paused = picking;
   applyConfig(); // the active profile may have changed
-  // Full mode: keep the map offline as soon as a learner is active, or on the picker (where an update's reload lands)
-  // while any saved profile uses full mode; asked again while offline. Simple mode never downloads it.
-  const wantsMap = !picking && hasActive() ? !isSimple() : profiles().some(p => !isSimple(p.id));
+  // Keep the map offline as soon as a learner is active (Full or Simple), or on the picker (where an update's reload
+  // lands) while any saved profile exists; asked again while offline.
+  const wantsMap = !picking && hasActive() ? true : profiles().length > 0;
   if (!mapKept && wantsMap) { keepOffline("js/ui/map.js"); mapKept = navigator.onLine !== false; }
   updateHeader(picking);
 

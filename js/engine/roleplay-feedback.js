@@ -23,6 +23,8 @@ export function buildFeedback(rp, results) {
   const recTurns = results.filter(spoken);
   const firstTry = recTurns.filter(r => r.firstPass).length;
   const hints = results.filter(r => r && r.hint).length;
+  const sos = results.filter(r => r && r.sos).length;
+  const assisted = results.filter(r => r && r.assisted).length;
   // Task outcome. Verified = the key words were checked (spoken or typed, repair pattern included); "I said it" is a
   // self-pass and a near miss is a partial: neither is a failure, neither is verified. Reached = no reply ended
   // missed and at least half the replies were verified. The scene always finishes either way.
@@ -57,5 +59,5 @@ export function buildFeedback(rp, results) {
       : { en: "Key words to say: " + ((r && r.missing) || []).join(", "), vi: "Từ khóa cần nói: " + ((r && r.missing) || []).join(", ") };
     rp.turns[i].youPhrases.forEach(phrase => missed.push({ phrase, reason }));
   });
-  return { well: well.slice(0, 3), practice: practice.slice(0, MAX_PRACTICE), missed, firstTry, turns: n, hints, verified: verifiedN, reached };
+  return { well: well.slice(0, 3), practice: practice.slice(0, MAX_PRACTICE), missed, firstTry, turns: n, hints, sos, assisted, verified: verifiedN, reached };
 }
