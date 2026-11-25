@@ -676,7 +676,7 @@ async function main() {
       view.remove(); storage.deleteProfile(rid); storage.activate(pid);
       check("level (real path): Supported run earns the café task, not \"without help\"; a Standard run that retypes the shown model line after a miss earns the task, not \"without help\"; a Standard run with no Hint/SOS earns it; a later miss keeps both " +
         JSON.stringify({ sup, cp, std, bad: { out: bad.out, earned: bad.rec.earned, free: bad.rec.free }, tasks: tr.tasks.length, free: tr.free, sos: fbSos.sos }),
-        sup.rec.earned && !sup.rec.free && cp.rec.earned && !cp.rec.free && std.rec.earned && std.rec.free === true && bad.rec.reached === false && bad.rec.earned && bad.rec.free === true &&
+        sup.rec.earned && !sup.rec.free && cp.rec.reached === true && cp.rec.earned && !cp.rec.free && std.rec.earned && std.rec.free === true && bad.rec.reached === false && bad.rec.earned && bad.rec.free === true &&
         tr.tasks.length === 1 && tr.free === 1 && fbSos.sos === 1 && !T.unaided(fbSos, 3));
     }
 
