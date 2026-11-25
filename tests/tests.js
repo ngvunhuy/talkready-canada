@@ -626,7 +626,17 @@ async function main() {
       !lines.includes(taskFor(R2, R2.roleplays[0]).en));
     check("level: done-without-help needs the task reached at Standard/Challenge with no Hint and no SOS",
       !T.unaided({ reached: true, hints: 0, sos: 0 }, 1) && T.unaided({ reached: true, hints: 0, sos: 0 }, 2) && T.unaided({ reached: true, hints: 0, sos: 0 }, 3) &&
-      !T.unaided({ reached: true, hints: 1, sos: 0 }, 2) && !T.unaided({ reached: true, hints: 0, sos: 1 }, 3) && !T.unaided({ reached: false, hints: 0, sos: 0 }, 3));
+      !T.unaided({ reached: true, hints: 1, sos: 0 }, 2) && !T.unaided({ reached: true, hints: 0, sos: 1 }, 3) && !T.unaided({ reached: false, hints: 0, sos: 0 }, 3) && !T.unaided({ reached: true, hints: 0, sos: 0, assisted: 1 }, 2));
+    // Two role-plays that share one café task: one line, done without help when either variant was.
+    {
+      const task = { en: "B3 shared task", vi: "Việc chung" };
+      const sp = { id: "cafe-b3-shared", roleplays: [{ id: "a", taskOutcome: task }, { id: "b", taskOutcome: task }] };
+      const ss = { srs: {}, packs: { [sp.id]: { lessons: 1, roleplays: ["a", "b"], last: "2026-02-05", rp: {
+        a: { times: 1, last: "2026-02-04", reached: true, earned: true }, b: { times: 1, last: "2026-02-05", reached: true, earned: true, free: true } } } } };
+      const st = T.survivalTasks([sp], ss);
+      check("survival: a task shared by two role-plays is one line, and a later unaided variant still marks it done without help " + JSON.stringify(st),
+        st.length === 1 && st[0].free === true && T.tracks([sp], ss).free === 1);
+    }
 
     // Real path: the café counter role-play played through the screen with typed answers. Supported (level 1) earns the
     // task but not "without help"; Standard (level 2) earns both; a later run that misses never takes either back.
