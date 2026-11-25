@@ -219,5 +219,8 @@ A pack with `words` runs the beginner track; packs without it keep the listen-fi
 - Study Script (`#/script/<pack>`): the whole dialogue, EN + VI, words tappable, play-all; from the lesson finish card,
   the pack page and (after the lesson) the pack's card on Home and the map.
 - Review: each word becomes a word card (`<pack>/w:<word>`) when the lesson is finished (or on the next launch for lessons
-  finished earlier): due today, or in 3 days for words tapped "Đã biết". Word cards never reviewed lead the next
-  session (newest lesson first, at most 8) inside the shared 20-card cap, so a phrase backlog cannot hide them. Audio: `tools/generate_audio.py` writes `w-<word>` clips for words and sound-focus items.
+  finished earlier). Rule (PR #18, with its exception): never-reviewed word cards lead the very next Review session
+  (newest lesson first, at most 8) inside the shared 20-card cap, so a phrase backlog cannot hide them, EXCEPT words the
+  learner tapped "Đã biết": those are marked known (`packs[<pack>].known`), their cards are due in 3 days, and they are
+  absent from today's session (only cards due today are planned). "Nói theo / I said it" does not mark a word known.
+  A brief restating this rule must keep the exception; `tests.js` drives Lesson 16 both ways through the engine. Audio: `tools/generate_audio.py` writes `w-<word>` clips for words and sound-focus items.
