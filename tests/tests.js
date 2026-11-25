@@ -1858,6 +1858,13 @@ async function main() {
       // Ties: lessons finished the same day with no stored order lead by curriculum position (later lesson first), whatever
       // order their cards were seeded in; a stored completion order beats the curriculum position.
       storage.startGuest();
+      state.settings.recognition = false;
+      older.forEach(p => { state.packs[p.id] = { lessons: 1, roleplays: [], last: today() }; });
+      srs.seedWords(older.slice(0, 2)); // Café 13a's cards are seeded by the Review screen itself, last
+      const s4 = await firstSession(), tieScreen = s4.keys.slice(0, srs.WORD_SLOTS).map(k => k.split("/w:")[0]);
+      check("Word-card order ties through the Review screen: same-day lessons without a stored order (Café 7, 8 seeded first, Café 13a seeded when Review opens) → the screen opens with the later lesson's (" + older[2].id + ") word cards " + JSON.stringify(tieScreen),
+        wordsOf(older[2]).length >= srs.WORD_SLOTS && tieScreen.length === srs.WORD_SLOTS && tieScreen.every(id => id === older[2].id) && s4.served.length === 20);
+      storage.startGuest();
       older.forEach(p => { state.packs[p.id] = { lessons: 1, roleplays: [], last: today() }; });
       srs.seedWords(older);
       const pos = k => cafe.indexOf(srs.splitKey(k)[0]);
