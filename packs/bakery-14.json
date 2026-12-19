@@ -442,7 +442,7 @@
       "3"
      ],
      "hint": {
-      "vi": "Xin lỗi vì nhận nhầm hộp hoặc bị thiếu bánh muffin"
+      "vi": "Xin lỗi vì nhận nhầm hộp và bị thiếu bánh muffin"
      },
      "reply": {
       "en": "Thank you for saying sorry. Can we pack the right box and fix this?",
@@ -475,7 +475,7 @@
       "8"
      ],
      "hint": {
-      "vi": "Nói sẽ khắc phục vấn đề ngay lập tức hoặc xin lỗi đã để chờ"
+      "vi": "Nói sẽ khắc phục vấn đề ngay lập tức và xin lỗi đã để chờ"
      },
      "reply": {
       "en": "Thank you for fixing the problem so nicely!",

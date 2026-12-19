@@ -506,11 +506,10 @@
       "vi": "Cảm ơn! Mình lấy hóa đơn luôn nhé?"
      },
      "you": [
-      "7",
       "10"
      ],
      "hint": {
-      "vi": "Hỏi có lấy hóa đơn không hoặc đưa túi và hóa đơn"
+      "vi": "Đưa túi bánh và hóa đơn, rồi chúc khách một ngày tốt lành"
      },
      "reply": {
       "en": "Yes, thanks for the receipt and change! See you soon.",
