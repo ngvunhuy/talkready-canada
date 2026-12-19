@@ -1,0 +1,558 @@
+{
+ "schemaVersion": 1,
+ "id": "westos-09",
+ "version": 1,
+ "status": "complete",
+ "icon": "🥗",
+ "title": {
+  "en": "Westos 9 · Salads and soups",
+  "vi": "Westos 9 · Salad và súp"
+ },
+ "canDo": {
+  "en": "I can prepare Greek, Caesar, House and Chef salads with dressing, serve hot soups, and remember garlic bread.",
+  "vi": "Tôi có thể chuẩn bị salad Greek, Caesar, House, Chef cùng nước sốt trộn, phục vụ súp nóng và nhớ kèm bánh mì tỏi."
+ },
+ "taskOutcome": {
+  "en": "You prepped Greek, Caesar and Chef salads with dressing and packed hot soup with garlic bread.",
+  "vi": "Bạn đã chuẩn bị salad Greek, Caesar, Chef cùng nước sốt và đóng gói súp nóng kèm bánh mì tỏi.",
+  "can": {
+   "en": "Prep salads, dressing and hot soup",
+   "vi": "Chuẩn bị salad, sốt trộn và súp nóng"
+  }
+ },
+ "missions": [
+  {
+   "id": "salads-soups",
+   "en": "At work, check every salad and soup order: “Small or large?” and “Which dressing?” Tap Done when you did it.",
+   "vi": "Ở chỗ làm, kiểm tra mọi đơn salad và súp: “Small or large?” và “Which dressing?”. Làm xong thì chạm Xong."
+  }
+ ],
+ "hero": {
+  "character": "jess",
+  "scene": "cafe",
+  "hookEn": "Lunch rush! Salads and hot soups all go out with garlic bread.",
+  "hookVi": "Giờ trưa đông khách! Salad và súp nóng đều đi kèm bánh mì tỏi."
+ },
+ "sceneCard": {
+  "place": {
+   "vi": "Quầy salad & súp Westos"
+  },
+  "goal": {
+   "vi": "Hôm nay: học Greek, Caesar, House, Chef salad, sốt trộn và súp nóng."
+  }
+ },
+ "words": [
+  {
+   "word": "salad",
+   "vi": "món salad",
+   "picture": "🥗",
+   "stress": "SAlad",
+   "lineRef": "1"
+  },
+  {
+   "word": "greek",
+   "vi": "kiểu Hy Lạp (Greek)",
+   "picture": "🫒",
+   "stress": "GREEK",
+   "lineRef": "1"
+  },
+  {
+   "word": "caesar",
+   "vi": "salad Caesar",
+   "picture": "🥬",
+   "stress": "CAEsar",
+   "lineRef": "2"
+  },
+  {
+   "word": "chef",
+   "vi": "đầu bếp (Chef Salad)",
+   "picture": "👨‍🍳",
+   "stress": "CHEF",
+   "lineRef": "3"
+  },
+  {
+   "word": "dressing",
+   "vi": "nước sốt trộn salad",
+   "picture": "🫙",
+   "stress": "DRESSing",
+   "lineRef": "4"
+  },
+  {
+   "word": "soup",
+   "vi": "món súp",
+   "picture": "🍲",
+   "stress": "SOUP",
+   "lineRef": "5"
+  }
+ ],
+ "soundFocus": {
+  "target": "word-stress",
+  "titleVi": "Trọng âm",
+  "titleEn": "Word stress",
+  "tipVi": "Nhấn mạnh phần chữ in đậm ở đầu từ: SAlad, DRESSing, CAEsar.",
+  "items": [
+   "salad",
+   "dressing",
+   "caesar"
+  ],
+  "tryEn": "Make the strong part strong: {tail}",
+  "tryVi": "Nói mạnh phần in đậm nhé: {tail}",
+  "passEn": "I can hear the stress!",
+  "passVi": "Nghe rõ trọng âm rồi!"
+ },
+ "roles": {
+  "you": {
+   "en": "Kitchen helper",
+   "vi": "Phụ bếp"
+  },
+  "other": {
+   "en": "Coworker",
+   "vi": "Đồng nghiệp"
+  }
+ },
+ "phrases": [
+  {
+   "id": "1",
+   "n": 1,
+   "en": "Small Greek salad is nine ninety-five; large Greek salad is thirteen ninety-five.",
+   "vi": "Salad Greek nhỏ 9 đô 95; cỡ lớn 13 đô 95.",
+   "keywords": [
+    "greek",
+    "salad",
+    [
+     "nine",
+     "9"
+    ],
+    [
+     "thirteen",
+     "13"
+    ]
+   ]
+  },
+  {
+   "id": "2",
+   "n": 2,
+   "en": "Small Caesar salad is eight ninety-five; large Caesar salad is twelve ninety-five.",
+   "vi": "Salad Caesar nhỏ 8 đô 95; cỡ lớn 12 đô 95.",
+   "keywords": [
+    "caesar",
+    "salad",
+    [
+     "eight",
+     "8"
+    ],
+    [
+     "twelve",
+     "12"
+    ]
+   ]
+  },
+  {
+   "id": "3",
+   "n": 3,
+   "en": "Chef salad is fourteen ninety-five, and chicken Caesar salad is fifteen ninety-five.",
+   "vi": "Chef salad 14 đô 95, còn salad Caesar gà 15 đô 95.",
+   "keywords": [
+    "chef",
+    "salad",
+    "caesar",
+    [
+     "fourteen",
+     "14"
+    ],
+    [
+     "fifteen",
+     "15"
+    ]
+   ]
+  },
+  {
+   "id": "4",
+   "n": 4,
+   "en": "What dressing would you like on the house salad?",
+   "vi": "Bạn muốn nước sốt nào cho salad House ạ?",
+   "keywords": [
+    "dressing",
+    "salad"
+   ]
+  },
+  {
+   "id": "5",
+   "n": 5,
+   "en": "Soup of the day is three ninety-five; baked French onion soup is four ninety-five.",
+   "vi": "Súp trong ngày 3 đô 95; súp hành Pháp đút lò 4 đô 95.",
+   "keywords": [
+    "soup",
+    [
+     "three",
+     "3"
+    ],
+    "onion",
+    [
+     "four",
+     "4"
+    ]
+   ]
+  },
+  {
+   "id": "6",
+   "n": 6,
+   "en": "All salads and soups include garlic bread.",
+   "vi": "Tất cả salad và súp đều kèm bánh mì tỏi.",
+   "keywords": [
+    "salad",
+    "soup",
+    "garlic",
+    "bread"
+   ]
+  },
+  {
+   "id": "7",
+   "n": 7,
+   "en": "Add chicken to any salad for three ninety-five.",
+   "vi": "Thêm thịt gà vào salad tính thêm 3 đô 95.",
+   "keywords": [
+    "chicken",
+    "salad",
+    [
+     "three",
+     "3"
+    ]
+   ]
+  },
+  {
+   "id": "8",
+   "n": 8,
+   "en": "Careful, the baked French onion soup is very hot!",
+   "vi": "Cẩn thận, súp hành Pháp đút lò rất nóng đấy!",
+   "keywords": [
+    "baked",
+    "onion",
+    "soup",
+    "hot"
+   ]
+  },
+  {
+   "id": "9",
+   "n": 9,
+   "en": "Greek salad gets feta cheese, green olive, tomato, onion, and green pepper.",
+   "vi": "Salad Greek có phô mai feta, ô-liu xanh, cà chua, hành tây và ớt chuông xanh.",
+   "keywords": [
+    "greek",
+    "salad",
+    "feta",
+    "olive",
+    "onion",
+    "pepper"
+   ]
+  },
+  {
+   "id": "10",
+   "n": 10,
+   "en": "Sorry, Greek, Caesar, house, or chef salad?",
+   "vi": "Xin lỗi, salad Greek, Caesar, House hay Chef ạ?",
+   "keywords": [
+    "greek",
+    "caesar",
+    "chef",
+    "salad"
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "en": "Salads (all include garlic bread): Greek S $9.95 / L $13.95, Caesar S $8.95 / L $12.95, House S $5.95 / L $7.95, Chef Salad $14.95, Chicken Caesar Salad $15.95, Chicken add-on $3.95.",
+   "vi": "Salad (đều kèm bánh mì tỏi): Greek nhỏ $9.95 / lớn $13.95, Caesar nhỏ $8.95 / lớn $12.95, House nhỏ $5.95 / lớn $7.95, Chef $14.95, Chicken Caesar $15.95, thêm gà $3.95."
+  },
+  {
+   "en": "Soups (include garlic bread): Soup of the Day $3.95, Baked French Onion Soup $4.95.",
+   "vi": "Súp (kèm bánh mì tỏi): Súp trong ngày $3.95, Súp hành Pháp đút lò $4.95."
+  }
+ ],
+ "dialogue": {
+  "title": {
+   "en": "Salads, dressing and hot soup",
+   "vi": "Salad, sốt trộn và súp nóng"
+  },
+  "lines": [
+   {
+    "speaker": "other",
+    "en": "Lunch tickets are up! One large Greek salad, one small Caesar salad, and one chef salad.",
+    "vi": "Có phiếu trưa rồi! Một salad Greek lớn, một salad Caesar nhỏ và một Chef salad."
+   },
+   {
+    "speaker": "you",
+    "phrase": "9"
+   },
+   {
+    "speaker": "other",
+    "en": "Nine ninety-five small, thirteen ninety-five large, with Greek dressing! And Caesar salad?",
+    "vi": "$9.95 nhỏ, $13.95 lớn, kèm sốt trộn Greek! Còn salad Caesar?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "1"
+   },
+   {
+    "speaker": "other",
+    "en": "And what about Caesar salad and chef salad?",
+    "vi": "Còn salad Caesar và Chef salad?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "2"
+   },
+   {
+    "speaker": "you",
+    "phrase": "3"
+   },
+   {
+    "speaker": "other",
+    "en": "Great! Chef salad comes with ham, beef, cheese, and fresh spinach.",
+    "vi": "Tuyệt! Chef salad có giăm bông, thịt bò, phô mai và rau chân vịt tươi."
+   },
+   {
+    "speaker": "other",
+    "en": "Chef salad is fourteen ninety-five with your choice of dressing. Ask about dressing for the house salad!",
+    "vi": "Chef salad $14.95 kèm sốt trộn tùy chọn. Hỏi sốt trộn cho salad House nhé!"
+   },
+   {
+    "speaker": "you",
+    "phrase": "4"
+   },
+   {
+    "speaker": "other",
+    "en": "Ranch dressing on the side for the chef salad and house salad! Now two bowls of soup: soup of the day and baked French onion soup.",
+    "vi": "Sốt ranch để riêng cho Chef salad và House salad! Giờ có hai tô súp: súp ngày và súp hành Pháp đút lò."
+   },
+   {
+    "speaker": "you",
+    "phrase": "5"
+   },
+   {
+    "speaker": "other",
+    "en": "Do not forget what goes with every salad and soup!",
+    "vi": "Đừng quên món đi kèm mọi phần salad và súp nhé!"
+   },
+   {
+    "speaker": "you",
+    "phrase": "6"
+   },
+   {
+    "speaker": "other",
+    "en": "Garlic bread is packed! Hand over the hot soup carefully.",
+    "vi": "Bánh mì tỏi đã bỏ vào rồi! Bưng súp nóng cẩn thận nhé."
+   },
+   {
+    "speaker": "you",
+    "phrase": "8"
+   }
+  ],
+  "character": "jess",
+  "gist": {
+   "line": 10,
+   "options": [
+    {
+     "vi": "Để riêng bên ngoài."
+    },
+    {
+     "vi": "Trộn sẵn vào tô."
+    },
+    {
+     "vi": "Không lấy sốt."
+    }
+   ],
+   "answer": 0,
+   "question": {
+    "vi": "Khách muốn để sốt ranch như thế nào?"
+   }
+  }
+ },
+ "chunks": [
+  "1",
+  "3",
+  "4",
+  "5",
+  "6"
+ ],
+ "listenPick": [
+  {
+   "phrase": "1",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Salad Greek nhỏ 9 đô 95; cỡ lớn 13 đô 95."
+    },
+    {
+     "vi": "Tất cả salad và súp đều kèm bánh mì tỏi."
+    },
+    {
+     "vi": "Thêm thịt gà vào salad tính thêm 3 đô 95."
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "3",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Chef salad 14 đô 95, còn salad Caesar gà 15 đô 95."
+    },
+    {
+     "vi": "Salad Caesar nhỏ 8 đô 95; cỡ lớn 12 đô 95."
+    },
+    {
+     "vi": "Xin lỗi, salad Greek, Caesar, House hay Chef ạ?"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "4",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Bạn muốn nước sốt nào cho salad House ạ?"
+    },
+    {
+     "vi": "Súp trong ngày 3 đô 95; súp hành Pháp đút lò 4 đô 95."
+    },
+    {
+     "vi": "Cẩn thận, súp hành Pháp đút lò rất nóng đấy!"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "5",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "6",
+   "kind": "meaning"
+  }
+ ],
+ "roleplays": [
+  {
+   "id": "salad-soup",
+   "icon": "🥗",
+   "title": {
+    "en": "Prep salads and hot soups",
+    "vi": "Chuẩn bị salad và súp nóng"
+   },
+   "goal": {
+    "en": "Check salad types, dressing, soup prices and garlic bread.",
+    "vi": "Kiểm tra các loại salad, sốt trộn, giá súp và bánh mì tỏi."
+   },
+   "character": "jess",
+   "mood": "listening",
+   "turns": [
+    {
+     "other": {
+      "en": "What goes in the Greek salad?",
+      "vi": "Salad Greek gồm những gì?"
+     },
+     "you": [
+      "9"
+     ],
+     "hint": {
+      "vi": "Feta, ô-liu xanh, cà chua, hành tây, ớt chuông"
+     },
+     "reply": {
+      "en": "Great, Greek salad is ready.",
+      "vi": "Tuyệt, salad Greek xong rồi."
+     }
+    },
+    {
+     "other": {
+      "en": "How much are small and large Caesar salad?",
+      "vi": "Salad Caesar nhỏ và lớn giá bao nhiêu?"
+     },
+     "you": [
+      "2"
+     ],
+     "hint": {
+      "vi": "Nhỏ $8.95, lớn $12.95"
+     },
+     "reply": {
+      "en": "Caesar salad gets Caesar dressing — eight ninety-five small, twelve ninety-five large.",
+      "vi": "Salad Caesar dùng sốt trộn Caesar — $8.95 nhỏ, $12.95 lớn."
+     }
+    },
+    {
+     "other": {
+      "en": "And chef salad and chicken Caesar salad?",
+      "vi": "Còn Chef salad và Chicken Caesar salad?"
+     },
+     "you": [
+      "3"
+     ],
+     "hint": {
+      "vi": "Chef $14.95, Chicken Caesar $15.95"
+     },
+     "reply": {
+      "en": "Chef salad is fourteen ninety-five, with your choice of dressing.",
+      "vi": "Chef salad $14.95, kèm sốt trộn tùy chọn."
+     }
+    },
+    {
+     "other": {
+      "en": "The ticket says house salad, no dressing written. What do you ask?",
+      "vi": "Phiếu ghi House salad nhưng chưa ghi sốt. Bạn hỏi sao?"
+     },
+     "you": [
+      "4"
+     ],
+     "hint": {
+      "vi": "Hỏi muốn nước sốt nào cho salad"
+     },
+     "reply": {
+      "en": "They want ranch dressing on the side.",
+      "vi": "Họ muốn sốt ranch để riêng."
+     }
+    },
+    {
+     "other": {
+      "en": "How much is soup of the day and baked French onion soup?",
+      "vi": "Súp trong ngày và súp hành Pháp đút lò giá sao?"
+     },
+     "you": [
+      "5"
+     ],
+     "hint": {
+      "vi": "Súp ngày $3.95, súp hành Pháp $4.95"
+     },
+     "reply": {
+      "en": "Both soups are hot and ready!",
+      "vi": "Cả hai tô súp nóng đều xong rồi!"
+     }
+    },
+    {
+     "other": {
+      "en": "What comes with every salad and soup?",
+      "vi": "Mọi phần salad và súp đều kèm gì?"
+     },
+     "you": [
+      "6"
+     ],
+     "hint": {
+      "vi": "Kèm bánh mì tỏi"
+     },
+     "mood": "happy"
+    }
+   ]
+  }
+ ],
+ "sos": {
+  "title": {
+   "en": "When you miss a salad or soup",
+   "vi": "Khi nghe không rõ loại salad hoặc súp"
+  },
+  "phrases": [
+   "10",
+   "4",
+   "6"
+  ]
+ }
+}

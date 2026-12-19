@@ -1,0 +1,527 @@
+{
+ "schemaVersion": 1,
+ "id": "westos-11",
+ "version": 1,
+ "status": "complete",
+ "icon": "🍟",
+ "title": {
+  "en": "Westos 11 · Side orders",
+  "vi": "Westos 11 · Các món ăn kèm"
+ },
+ "canDo": {
+  "en": "I can name and pack all Westos side orders: garlic toast, cheese toast, onion rings, French fries, poutine, gravy and meat sauce.",
+  "vi": "Tôi có thể gọi tên và đóng gói các món ăn kèm: bánh mì tỏi nướng, bánh mì phô mai, hành tây chiên vòng, khoai tây chiên, poutine, gravy và sốt thịt."
+ },
+ "taskOutcome": {
+  "en": "You named every side order, its price, and packed hot poutine and fries with gravy.",
+  "vi": "Bạn đã gọi đúng tên và giá các món ăn kèm, và đóng gói poutine nóng cùng khoai chiên sốt gravy.",
+  "can": {
+   "en": "Name and pack all side orders",
+   "vi": "Gọi tên và đóng gói các món ăn kèm"
+  }
+ },
+ "missions": [
+  {
+   "id": "side-orders",
+   "en": "At work, say the Canadian dish “poutine” (fries, cheese curds, hot gravy) and check the side orders on one ticket. Tap Done when you did it.",
+   "vi": "Ở chỗ làm, đọc từ “poutine” (khoai chiên, phô mai tươi, sốt gravy nóng) và kiểm tra món kèm trên một phiếu. Làm xong thì chạm Xong."
+  }
+ ],
+ "hero": {
+  "character": "jess",
+  "scene": "cafe",
+  "hookEn": "Garlic toast, cheese toast, onion rings, fries, poutine and hot gravy!",
+  "hookVi": "Bánh mì tỏi, bánh mì phô mai, hành chiên vòng, khoai chiên, poutine và sốt gravy nóng!"
+ },
+ "sceneCard": {
+  "place": {
+   "vi": "Quầy món ăn kèm Westos"
+  },
+  "goal": {
+   "vi": "Hôm nay: học 7 món ăn kèm và giá từng món cùng Jess."
+  }
+ },
+ "words": [
+  {
+   "word": "toast",
+   "vi": "bánh mì nướng (toast)",
+   "picture": "🍞",
+   "stress": "TOAST",
+   "lineRef": "1"
+  },
+  {
+   "word": "rings",
+   "vi": "hành tây chiên vòng (onion rings)",
+   "picture": "🧅",
+   "stress": "RINGS",
+   "lineRef": "3"
+  },
+  {
+   "word": "fries",
+   "vi": "khoai tây chiên",
+   "picture": "🍟",
+   "stress": "FRIES",
+   "lineRef": "4"
+  },
+  {
+   "word": "poutine",
+   "vi": "poutine (khoai chiên phô mai sốt gravy)",
+   "picture": "🥘",
+   "stress": "pouTINE",
+   "lineRef": "5"
+  },
+  {
+   "word": "gravy",
+   "vi": "nước sốt thịt nâu (gravy)",
+   "picture": "🥣",
+   "stress": "GRAvy",
+   "lineRef": "6"
+  },
+  {
+   "word": "side",
+   "vi": "món ăn kèm",
+   "picture": "🍽️",
+   "stress": "SIDE",
+   "lineRef": "7"
+  }
+ ],
+ "soundFocus": {
+  "target": "s-endings",
+  "titleVi": "Âm -s cuối",
+  "titleEn": "Final -s",
+  "tipVi": "Đuôi -s đọc là âm z rõ ràng trong fries, rings và sides.",
+  "items": [
+   "fries",
+   "rings",
+   "sides"
+  ],
+  "endings": {
+   "fries": "z",
+   "rings": "z",
+   "sides": "z"
+  }
+ },
+ "roles": {
+  "you": {
+   "en": "Kitchen helper",
+   "vi": "Phụ bếp"
+  },
+  "other": {
+   "en": "Coworker",
+   "vi": "Đồng nghiệp"
+  }
+ },
+ "phrases": [
+  {
+   "id": "1",
+   "n": 1,
+   "en": "Garlic toast, two pieces, is two ninety-five.",
+   "vi": "Bánh mì tỏi nướng (2 miếng) giá 2 đô 95.",
+   "keywords": [
+    "garlic",
+    "toast",
+    [
+     "two",
+     "2"
+    ],
+    [
+     "ninety-five",
+     "95"
+    ]
+   ]
+  },
+  {
+   "id": "2",
+   "n": 2,
+   "en": "Cheese toast is four ninety-five.",
+   "vi": "Bánh mì phô mai nướng giá 4 đô 95.",
+   "keywords": [
+    "cheese",
+    "toast",
+    [
+     "four",
+     "4"
+    ]
+   ]
+  },
+  {
+   "id": "3",
+   "n": 3,
+   "en": "Onion rings are seven seventy-five.",
+   "vi": "Hành tây chiên vòng giá 7 đô 75.",
+   "keywords": [
+    "onion",
+    "rings",
+    [
+     "seven",
+     "7"
+    ],
+    [
+     "seventy-five",
+     "75"
+    ]
+   ]
+  },
+  {
+   "id": "4",
+   "n": 4,
+   "en": "French fries are six fifty.",
+   "vi": "Khoai tây chiên giá 6 đô 50.",
+   "keywords": [
+    "fries",
+    [
+     "six",
+     "6"
+    ],
+    [
+     "fifty",
+     "50"
+    ]
+   ]
+  },
+  {
+   "id": "5",
+   "n": 5,
+   "en": "Poutine is nine fifty, with hot gravy and cheese.",
+   "vi": "Poutine giá 9 đô 50, có sốt gravy nóng và phô mai.",
+   "keywords": [
+    "poutine",
+    [
+     "nine",
+     "9"
+    ],
+    [
+     "fifty",
+     "50"
+    ],
+    "gravy"
+   ]
+  },
+  {
+   "id": "6",
+   "n": 6,
+   "en": "Side of gravy is one forty-nine; meat sauce is two ninety-nine.",
+   "vi": "Sốt gravy gọi thêm 1 đô 49; sốt thịt 2 đô 99.",
+   "keywords": [
+    "side",
+    "gravy",
+    [
+     "one",
+     "1"
+    ],
+    "sauce"
+   ]
+  },
+  {
+   "id": "7",
+   "n": 7,
+   "en": "All the side orders and sides are hot and ready!",
+   "vi": "Tất cả các món ăn kèm đều nóng và sẵn sàng!",
+   "keywords": [
+    "side",
+    "sides",
+    "hot",
+    "ready"
+   ]
+  },
+  {
+   "id": "8",
+   "n": 8,
+   "en": "Do you want gravy on the side or on the fries?",
+   "vi": "Bạn muốn sốt gravy để riêng hay rưới lên khoai chiên ạ?",
+   "keywords": [
+    "gravy",
+    "side",
+    "fries"
+   ]
+  },
+  {
+   "id": "9",
+   "n": 9,
+   "en": "One garlic toast, one cheese toast, and one onion rings.",
+   "vi": "Một bánh mì tỏi, một bánh mì phô mai và một hành chiên vòng.",
+   "keywords": [
+    "garlic",
+    "toast",
+    "cheese",
+    "rings"
+   ]
+  },
+  {
+   "id": "10",
+   "n": 10,
+   "en": "Sorry, fries, onion rings, or poutine?",
+   "vi": "Xin lỗi, khoai chiên, hành chiên vòng hay poutine ạ?",
+   "keywords": [
+    "fries",
+    "rings",
+    "poutine"
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "en": "Poutine (pronounced “poo-TEEN”) is a classic Canadian side: French fries topped with cheese curds and hot brown gravy ($9.50 at Westos).",
+   "vi": "Poutine (đọc là “pu-TIN”) là món ăn kèm nổi tiếng của Canada: khoai tây chiên phủ phô mai tươi và sốt gravy nóng ($9.50 tại Westos)."
+  },
+  {
+   "en": "Side orders: Garlic Toast (2 pcs) $2.95, Cheese Toast $4.95, Onion Rings $7.75, French Fries $6.50, Poutine $9.50, Gravy $1.49, Meat Sauce $2.99.",
+   "vi": "Món ăn kèm: Garlic Toast (2 miếng) $2.95, Cheese Toast $4.95, Onion Rings $7.75, French Fries $6.50, Poutine $9.50, Gravy $1.49, Meat Sauce $2.99."
+  }
+ ],
+ "dialogue": {
+  "title": {
+   "en": "Packing the side orders",
+   "vi": "Đóng gói các món ăn kèm"
+  },
+  "lines": [
+   {
+    "speaker": "other",
+    "en": "Big side order ticket! Let us check the sides: garlic toast, cheese toast, onion rings, French fries, and poutine.",
+    "vi": "Phiếu món ăn kèm lớn nè! Kiểm tra các món kèm: bánh mì tỏi, bánh mì phô mai, hành chiên vòng, khoai chiên và poutine."
+   },
+   {
+    "speaker": "you",
+    "phrase": "1"
+   },
+   {
+    "speaker": "other",
+    "en": "Two ninety-five for two pieces of garlic toast. And cheese toast?",
+    "vi": "$2.95 cho 2 miếng bánh mì tỏi. Còn bánh mì phô mai?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "2"
+   },
+   {
+    "speaker": "other",
+    "en": "Four ninety-five. Now onion rings and French fries?",
+    "vi": "$4.95. Còn hành tây chiên vòng và khoai tây chiên?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "3"
+   },
+   {
+    "speaker": "other",
+    "en": "Seven seventy-five for onion rings! And French fries?",
+    "vi": "$7.75 cho hành chiên vòng! Còn khoai tây chiên?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "4"
+   },
+   {
+    "speaker": "other",
+    "en": "Six fifty. And our Canadian favourite, poutine?",
+    "vi": "$6.50. Còn món Canada nổi tiếng, poutine?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "5"
+   },
+   {
+    "speaker": "other",
+    "en": "Nine fifty! What if they add a side of gravy or meat sauce?",
+    "vi": "$9.50! Còn nếu họ gọi thêm sốt gravy hoặc sốt thịt?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "6"
+   },
+   {
+    "speaker": "other",
+    "en": "Are the onion rings, poutine, and rice side orders ready for the Club House sandwich and cheeseburger?",
+    "vi": "Hành chiên vòng, poutine và cơm ăn kèm cho phần Club House sandwich và cheeseburger xong chưa?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "7"
+   }
+  ],
+  "character": "jess",
+  "gist": {
+   "line": 2,
+   "question": {
+    "vi": "Tony nhắc lại giá hai lát bánh mì tỏi là bao nhiêu?"
+   },
+   "options": [
+    {
+     "vi": "2 đô 95."
+    },
+    {
+     "vi": "4 đô 95."
+    },
+    {
+     "vi": "6 đô 50."
+    }
+   ],
+   "answer": 0
+  }
+ },
+ "chunks": [
+  "1",
+  "3",
+  "4",
+  "5",
+  "6"
+ ],
+ "listenPick": [
+  {
+   "phrase": "1",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Bánh mì tỏi nướng (2 miếng) giá 2 đô 95."
+    },
+    {
+     "vi": "Bánh mì phô mai nướng giá 4 đô 95."
+    },
+    {
+     "vi": "Tất cả các món ăn kèm đều nóng và sẵn sàng!"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "3",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Hành tây chiên vòng giá 7 đô 75."
+    },
+    {
+     "vi": "Khoai tây chiên giá 6 đô 50."
+    },
+    {
+     "vi": "Bạn muốn sốt gravy để riêng hay rưới lên khoai chiên ạ?"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "5",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Poutine giá 9 đô 50, có sốt gravy nóng và phô mai."
+    },
+    {
+     "vi": "Sốt gravy gọi thêm 1 đô 49; sốt thịt 2 đô 99."
+    },
+    {
+     "vi": "Xin lỗi, khoai chiên, hành chiên vòng hay poutine ạ?"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "4",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "6",
+   "kind": "meaning"
+  }
+ ],
+ "roleplays": [
+  {
+   "id": "sides-pack",
+   "icon": "🍟",
+   "title": {
+    "en": "Pack hot side orders",
+    "vi": "Đóng gói các món ăn kèm nóng"
+   },
+   "goal": {
+    "en": "Name garlic toast, cheese toast, onion rings, fries, poutine and gravy.",
+    "vi": "Gọi tên và giá garlic toast, cheese toast, onion rings, fries, poutine và gravy."
+   },
+   "character": "jess",
+   "mood": "listening",
+   "turns": [
+    {
+     "other": {
+      "en": "How much is garlic toast and cheese toast?",
+      "vi": "Bánh mì tỏi và bánh mì phô mai giá bao nhiêu?"
+     },
+     "you": [
+      "1",
+      "2"
+     ],
+     "hint": {
+      "vi": "Garlic toast $2.95, cheese toast $4.95"
+     }
+    },
+    {
+     "other": {
+      "en": "And onion rings?",
+      "vi": "Còn hành chiên vòng?"
+     },
+     "you": [
+      "3"
+     ],
+     "hint": {
+      "vi": "Nói $7.75"
+     },
+     "reply": {
+      "en": "Onion rings are hot and crisp! Seven seventy-five for onion rings.",
+      "vi": "Hành chiên vòng nóng giòn rồi! $7.75 cho hành chiên vòng."
+     }
+    },
+    {
+     "other": {
+      "en": "How much are French fries and poutine?",
+      "vi": "Khoai tây chiên và poutine giá sao?"
+     },
+     "you": [
+      "4",
+      "5"
+     ],
+     "hint": {
+      "vi": "Fries $6.50, poutine $9.50"
+     },
+     "reply": {
+      "en": "Got it, French fries six fifty and poutine nine fifty.",
+      "vi": "Rõ, khoai chiên $6.50 và poutine $9.50."
+     }
+    },
+    {
+     "other": {
+      "en": "They want extra gravy on the side — how much is gravy?",
+      "vi": "Họ muốn thêm sốt gravy để riêng — giá bao nhiêu?"
+     },
+     "you": [
+      "6"
+     ],
+     "hint": {
+      "vi": "Gravy $1.49, meat sauce $2.99"
+     }
+    },
+    {
+     "other": {
+      "en": "Are the sides ready?",
+      "vi": "Các món ăn kèm xong chưa?"
+     },
+     "you": [
+      "7"
+     ],
+     "hint": {
+      "vi": "Nói tất cả món ăn kèm đều nóng và sẵn sàng"
+     },
+     "mood": "happy"
+    }
+   ]
+  }
+ ],
+ "sos": {
+  "title": {
+   "en": "When you miss a side order",
+   "vi": "Khi nghe không rõ món ăn kèm"
+  },
+  "phrases": [
+   "10",
+   "8",
+   "6"
+  ]
+ }
+}

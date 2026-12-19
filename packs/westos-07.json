@@ -1,0 +1,503 @@
+{
+ "schemaVersion": 1,
+ "id": "westos-07",
+ "version": 1,
+ "status": "complete",
+ "icon": "🍝",
+ "title": {
+  "en": "Westos 7 · Pasta and garlic bread",
+  "vi": "Westos 7 · Mì Ý và bánh mì tỏi"
+ },
+ "canDo": {
+  "en": "I can name the 2-for-1 pasta dishes (lasagna, spaghetti, fettuccine Alfredo) and remember garlic bread with every pasta.",
+  "vi": "Tôi có thể gọi tên các món mì Ý 2-for-1 (lasagna, spaghetti, fettuccine Alfredo) và nhớ kèm bánh mì tỏi cho mọi phần mì."
+ },
+ "taskOutcome": {
+  "en": "You packed 2-for-1 lasagna, spaghetti and fettuccine orders with garlic bread.",
+  "vi": "Bạn đã đóng gói đúng các đơn mì Ý 2-for-1 gồm lasagna, spaghetti, fettuccine kèm bánh mì tỏi.",
+  "can": {
+   "en": "Pack 2-for-1 pasta with garlic bread",
+   "vi": "Đóng gói mì Ý 2-for-1 kèm bánh mì tỏi"
+  }
+ },
+ "missions": [
+  {
+   "id": "pasta-garlic",
+   "en": "At work, check every pasta order before it leaves the kitchen: “Does it have garlic bread?” Tap Done when you did it.",
+   "vi": "Ở chỗ làm, kiểm tra mọi đơn mì Ý trước khi ra quầy: “Does it have garlic bread?”. Làm xong thì chạm Xong."
+  }
+ ],
+ "hero": {
+  "character": "jess",
+  "scene": "cafe",
+  "hookEn": "Pasta orders are 2-for-1 and all include garlic bread. Pack them with Jess.",
+  "hookVi": "Các món mì Ý đều là 2-for-1 và kèm bánh mì tỏi. Đóng gói cùng Jess nhé."
+ },
+ "sceneCard": {
+  "place": {
+   "vi": "Quầy mì Ý Westos"
+  },
+  "goal": {
+   "vi": "Hôm nay: học lasagna, spaghetti, fettuccine và luôn kèm bánh mì tỏi."
+  }
+ },
+ "words": [
+  {
+   "word": "lasagna",
+   "vi": "mì nướng lasagna",
+   "picture": "🍝",
+   "stress": "laSAGna",
+   "lineRef": "1"
+  },
+  {
+   "word": "spaghetti",
+   "vi": "mì Ý sợi spaghetti",
+   "picture": "🍝",
+   "stress": "spaGHETti",
+   "lineRef": "2"
+  },
+  {
+   "word": "fettuccine",
+   "vi": "mì Ý dẹt fettuccine",
+   "picture": "🍜",
+   "stress": "fettuCCIne",
+   "lineRef": "3"
+  },
+  {
+   "word": "baked",
+   "vi": "đút lò, nướng",
+   "picture": "🔥",
+   "stress": "BAKED",
+   "lineRef": "1"
+  },
+  {
+   "word": "garlic",
+   "vi": "tỏi",
+   "picture": "🧄",
+   "stress": "GARlic",
+   "lineRef": "5"
+  },
+  {
+   "word": "bread",
+   "vi": "bánh mì",
+   "picture": "🥖",
+   "stress": "BREAD",
+   "lineRef": "5"
+  }
+ ],
+ "soundFocus": {
+  "target": "initial-clusters",
+  "titleVi": "Cụm âm đầu",
+  "titleEn": "Initial clusters",
+  "tipVi": "Nói liền hai phụ âm đầu, không chêm nguyên âm ở giữa: br trong bread, pl trong platter, sp trong spaghetti.",
+  "items": [
+   "bread",
+   "platter",
+   "spaghetti"
+  ],
+  "tryEn": "Blend the first two sounds together: {tail}",
+  "tryVi": "Nói liền hai âm đầu nhé: {tail}",
+  "passEn": "Clean start!",
+  "passVi": "Âm đầu rõ lắm!"
+ },
+ "roles": {
+  "you": {
+   "en": "Kitchen helper",
+   "vi": "Phụ bếp"
+  },
+  "other": {
+   "en": "Coworker",
+   "vi": "Đồng nghiệp"
+  }
+ },
+ "phrases": [
+  {
+   "id": "1",
+   "n": 1,
+   "en": "Baked lasagna is nineteen ninety-nine.",
+   "vi": "Lasagna đút lò giá 19 đô 99.",
+   "keywords": [
+    "baked",
+    "lasagna",
+    [
+     "nineteen",
+     "19"
+    ],
+    [
+     "ninety-nine",
+     "99"
+    ]
+   ]
+  },
+  {
+   "id": "2",
+   "n": 2,
+   "en": "Baked spaghetti with meat sauce is nineteen ninety-nine.",
+   "vi": "Spaghetti đút lò sốt thịt giá 19 đô 99.",
+   "keywords": [
+    "baked",
+    "spaghetti",
+    "meat",
+    "sauce"
+   ]
+  },
+  {
+   "id": "3",
+   "n": 3,
+   "en": "Fettuccine Alfredo is nineteen ninety-nine.",
+   "vi": "Fettuccine sốt kem Alfredo giá 19 đô 99.",
+   "keywords": [
+    "fettuccine",
+    "alfredo"
+   ]
+  },
+  {
+   "id": "4",
+   "n": 4,
+   "en": "Spaghetti platter is seventeen ninety-nine.",
+   "vi": "Đĩa spaghetti giá 17 đô 99.",
+   "keywords": [
+    "spaghetti",
+    "platter",
+    [
+     "seventeen",
+     "17"
+    ]
+   ]
+  },
+  {
+   "id": "5",
+   "n": 5,
+   "en": "All pasta orders include garlic bread.",
+   "vi": "Tất cả đơn mì Ý đều kèm bánh mì tỏi.",
+   "keywords": [
+    "pasta",
+    "garlic",
+    "bread"
+   ]
+  },
+  {
+   "id": "6",
+   "n": 6,
+   "en": "Baked four cheese fettuccine is twenty-two ninety-nine.",
+   "vi": "Fettuccine bốn loại phô mai đút lò giá 22 đô 99.",
+   "keywords": [
+    "baked",
+    "cheese",
+    "fettuccine",
+    [
+     "twenty-two",
+     "22"
+    ]
+   ]
+  },
+  {
+   "id": "7",
+   "n": 7,
+   "en": "Baked chicken fettuccine Alfredo is twenty-three ninety-nine.",
+   "vi": "Fettuccine gà sốt Alfredo đút lò giá 23 đô 99.",
+   "keywords": [
+    "baked",
+    "chicken",
+    "fettuccine",
+    "alfredo"
+   ]
+  },
+  {
+   "id": "8",
+   "n": 8,
+   "en": "Baked chicken and mushroom fettuccine is twenty-five ninety-five.",
+   "vi": "Fettuccine gà nấm đút lò giá 25 đô 95.",
+   "keywords": [
+    "baked",
+    "chicken",
+    "mushroom",
+    "fettuccine"
+   ]
+  },
+  {
+   "id": "9",
+   "n": 9,
+   "en": "Did we pack the garlic bread with the lasagna?",
+   "vi": "Mình đã bỏ bánh mì tỏi vào phần lasagna chưa?",
+   "keywords": [
+    "garlic",
+    "bread",
+    "lasagna"
+   ]
+  },
+  {
+   "id": "10",
+   "n": 10,
+   "en": "Sorry, spaghetti or fettuccine?",
+   "vi": "Xin lỗi, spaghetti hay fettuccine ạ?",
+   "keywords": [
+    "spaghetti",
+    "fettuccine"
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "en": "Note on menu spelling: the printed Westos menu spells it “Fettucine”, while standard English spelling is “fettuccine”. Both sound the same!",
+   "vi": "Lưu ý chính tả trên menu: menu in của Westos viết “Fettucine”, còn chính tả chuẩn là “fettuccine”. Cả hai đọc giống hệt nhau!"
+  },
+  {
+   "en": "2-for-1 Pasta prices (all include garlic bread): Baked Lasagna $19.99, Baked Spaghetti with Meat Sauce $19.99, Spaghetti Platter $17.99, Fettucine Alfredo $19.99, Baked Four Cheese Fettucine $22.99, Baked Chicken Fettucine Alfredo $23.99, Baked Chicken & Mushroom Fettucine $25.95.",
+   "vi": "Giá mì Ý 2-for-1 (đều kèm bánh mì tỏi): Lasagna $19.99, Spaghetti sốt thịt $19.99, Spaghetti Platter $17.99, Fettuccine Alfredo $19.99, Four Cheese $22.99, Chicken Alfredo $23.99, Chicken & Mushroom $25.95."
+  }
+ ],
+ "dialogue": {
+  "title": {
+   "en": "Packing 2-for-1 pasta",
+   "vi": "Đóng gói mì Ý 2-for-1"
+  },
+  "lines": [
+   {
+    "speaker": "other",
+    "en": "We have a big pasta ticket! First: two baked lasagna and one spaghetti platter.",
+    "vi": "Có phiếu mì Ý lớn nè! Trước tiên: hai lasagna đút lò và một spaghetti platter."
+   },
+   {
+    "speaker": "you",
+    "phrase": "1"
+   },
+   {
+    "speaker": "other",
+    "en": "Right, nineteen ninety-nine for two baked lasagna. And the spaghetti platter?",
+    "vi": "Đúng, $19.99 cho hai lasagna đút lò. Còn spaghetti platter?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "4"
+   },
+   {
+    "speaker": "other",
+    "en": "Seventeen ninety-nine. Next on the ticket: baked spaghetti with meat sauce.",
+    "vi": "$17.99. Món tiếp trên phiếu: spaghetti đút lò sốt thịt."
+   },
+   {
+    "speaker": "you",
+    "phrase": "2"
+   },
+   {
+    "speaker": "other",
+    "en": "And one fettuccine Alfredo, plus baked four cheese fettuccine and baked chicken and mushroom fettuccine.",
+    "vi": "Và một fettuccine Alfredo, thêm fettuccine bốn phô mai đút lò và fettuccine gà nấm đút lò."
+   },
+   {
+    "speaker": "you",
+    "phrase": "3"
+   },
+   {
+    "speaker": "other",
+    "en": "Do not forget the side for every pasta order!",
+    "vi": "Đừng quên món kèm cho mọi đơn mì Ý nhé!"
+   },
+   {
+    "speaker": "you",
+    "phrase": "5"
+   },
+   {
+    "speaker": "other",
+    "en": "Yes! Garlic bread goes with baked lasagna, spaghetti, and fettuccine. Order is ready!",
+    "vi": "Đúng rồi! Bánh mì tỏi đi kèm lasagna, spaghetti và fettuccine. Đơn xong rồi!"
+   },
+   {
+    "speaker": "you",
+    "phrase": "9"
+   },
+   {
+    "speaker": "other",
+    "en": "Baked lasagna, spaghetti, and fettuccine Alfredo — all plated with garlic bread!",
+    "vi": "Lasagna đút lò, spaghetti và fettuccine Alfredo — đều đã lên đĩa kèm bánh mì tỏi!"
+   }
+  ],
+  "character": "jess",
+  "gist": {
+   "line": 4,
+   "options": [
+    {
+     "vi": "17 đô 99."
+    },
+    {
+     "vi": "19 đô 99."
+    },
+    {
+     "vi": "23 đô 99."
+    }
+   ],
+   "answer": 0,
+   "question": {
+    "vi": "Jess nhắc lại giá đĩa Spaghetti Platter là bao nhiêu?"
+   }
+  }
+ },
+ "chunks": [
+  "1",
+  "2",
+  "3",
+  "5",
+  "9"
+ ],
+ "listenPick": [
+  {
+   "phrase": "1",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Lasagna đút lò giá 19 đô 99."
+    },
+    {
+     "vi": "Đĩa spaghetti giá 17 đô 99."
+    },
+    {
+     "vi": "Tất cả đơn mì Ý đều kèm bánh mì tỏi."
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "2",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Spaghetti đút lò sốt thịt giá 19 đô 99."
+    },
+    {
+     "vi": "Fettuccine sốt kem Alfredo giá 19 đô 99."
+    },
+    {
+     "vi": "Xin lỗi, spaghetti hay fettuccine ạ?"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "5",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Tất cả đơn mì Ý đều kèm bánh mì tỏi."
+    },
+    {
+     "vi": "Fettuccine gà nấm đút lò giá 25 đô 95."
+    },
+    {
+     "vi": "Mình đã bỏ bánh mì tỏi vào phần lasagna chưa?"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "3",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "9",
+   "kind": "meaning"
+  }
+ ],
+ "roleplays": [
+  {
+   "id": "pasta-pack",
+   "icon": "🍝",
+   "title": {
+    "en": "Pack the pasta orders",
+    "vi": "Đóng gói các đơn mì Ý"
+   },
+   "goal": {
+    "en": "Name baked lasagna, spaghetti, fettuccine Alfredo and remember garlic bread.",
+    "vi": "Gọi tên lasagna, spaghetti, fettuccine Alfredo và nhớ kèm bánh mì tỏi."
+   },
+   "character": "jess",
+   "mood": "listening",
+   "turns": [
+    {
+     "other": {
+      "en": "How much is the 2-for-1 baked lasagna?",
+      "vi": "Lasagna đút lò 2-for-1 giá bao nhiêu?"
+     },
+     "you": [
+      "1"
+     ],
+     "hint": {
+      "vi": "Nói $19.99"
+     },
+     "reply": {
+      "en": "Nineteen ninety-nine for baked lasagna.",
+      "vi": "$19.99 cho lasagna đút lò."
+     }
+    },
+    {
+     "other": {
+      "en": "And baked spaghetti with meat sauce?",
+      "vi": "Còn spaghetti đút lò sốt thịt?"
+     },
+     "you": [
+      "2"
+     ],
+     "hint": {
+      "vi": "Nói $19.99"
+     },
+     "reply": {
+      "en": "Right, baked spaghetti with meat sauce is nineteen ninety-nine.",
+      "vi": "Đúng, spaghetti đút lò sốt thịt là $19.99."
+     }
+    },
+    {
+     "other": {
+      "en": "How much is fettuccine Alfredo?",
+      "vi": "Fettuccine Alfredo giá bao nhiêu?"
+     },
+     "you": [
+      "3"
+     ],
+     "hint": {
+      "vi": "Nói $19.99"
+     },
+     "reply": {
+      "en": "Right, fettuccine Alfredo is nineteen ninety-nine, and baked four cheese fettuccine is twenty-two ninety-nine.",
+      "vi": "Đúng, fettuccine Alfredo $19.99 và fettuccine bốn phô mai $22.99."
+     }
+    },
+    {
+     "other": {
+      "en": "Wait, what comes with every pasta order?",
+      "vi": "Khoan, mọi đơn mì Ý đều kèm gì?"
+     },
+     "you": [
+      "5"
+     ],
+     "hint": {
+      "vi": "Kèm bánh mì tỏi (garlic bread)"
+     }
+    },
+    {
+     "other": {
+      "en": "Check the lasagna bag before it goes out!",
+      "vi": "Kiểm tra túi lasagna trước khi giao nhé!"
+     },
+     "you": [
+      "9"
+     ],
+     "hint": {
+      "vi": "Hỏi đã bỏ bánh mì tỏi vào phần lasagna chưa"
+     },
+     "mood": "happy"
+    }
+   ]
+  }
+ ],
+ "sos": {
+  "title": {
+   "en": "When you miss a pasta name",
+   "vi": "Khi nghe không rõ tên món mì Ý"
+  },
+  "phrases": [
+   "10",
+   "5",
+   "9"
+  ]
+ }
+}

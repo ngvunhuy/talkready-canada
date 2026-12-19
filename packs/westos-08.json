@@ -1,0 +1,546 @@
+{
+ "schemaVersion": 1,
+ "id": "westos-08",
+ "version": 1,
+ "status": "complete",
+ "icon": "🍗",
+ "title": {
+  "en": "Westos 8 · Appetizers and wings",
+  "vi": "Westos 8 · Món khai vị và cánh gà"
+ },
+ "canDo": {
+  "en": "I can name chicken wings, dry ribs, chicken fingers, nachos, wing sauces, and use “hot” for both spicy and temperature.",
+  "vi": "Tôi có thể gọi tên cánh gà, sườn khô, gà chiên ngón, nachos, các loại sốt và phân biệt “hot” (cay) với “hot” (nóng)."
+ },
+ "taskOutcome": {
+  "en": "You named appetizers and sauces and used “hot” clearly for spicy and temperature.",
+  "vi": "Bạn đã gọi đúng tên món khai vị, các loại sốt và phân biệt rõ “hot” cay và nóng.",
+  "can": {
+   "en": "Name appetizers, wings and sauces",
+   "vi": "Gọi tên món khai vị, cánh gà và sốt"
+  }
+ },
+ "missions": [
+  {
+   "id": "wings-sauces",
+   "en": "At work, check the four wing styles aloud: teriyaki, honey garlic, hot sauce, Greek style. Tap Done when you did it.",
+   "vi": "Ở chỗ làm, đọc to 4 vị cánh gà: teriyaki, honey garlic, hot sauce, Greek style. Làm xong thì chạm Xong."
+  }
+ ],
+ "hero": {
+  "character": "tony",
+  "scene": "cafe",
+  "hookEn": "Wings, dry ribs, chicken fingers and nachos are flying out of the fryer!",
+  "hookVi": "Cánh gà, sườn khô, gà chiên và nachos đang ra lò liên tục!"
+ },
+ "sceneCard": {
+  "place": {
+   "vi": "Quầy chiên Westos"
+  },
+  "goal": {
+   "vi": "Hôm nay: học cánh gà, sườn khô, gà chiên, nachos, các loại sốt và 2 nghĩa của từ “hot”."
+  }
+ },
+ "words": [
+  {
+   "word": "wings",
+   "vi": "cánh gà",
+   "picture": "🍗",
+   "stress": "WINGS",
+   "lineRef": "1"
+  },
+  {
+   "word": "ribs",
+   "vi": "sườn khô (dry ribs)",
+   "picture": "🍖",
+   "stress": "RIBS",
+   "lineRef": "2"
+  },
+  {
+   "word": "fingers",
+   "vi": "gà chiên ngón (chicken fingers)",
+   "picture": "🍟",
+   "stress": "FINgers",
+   "lineRef": "3"
+  },
+  {
+   "word": "nachos",
+   "vi": "bánh nachos",
+   "picture": "🌮",
+   "stress": "NAchos",
+   "lineRef": "4"
+  },
+  {
+   "word": "sauce",
+   "vi": "nước sốt",
+   "picture": "🥣",
+   "stress": "SAUCE",
+   "lineRef": "5"
+  },
+  {
+   "word": "hot",
+   "vi": "cay / nóng (2 nghĩa)",
+   "picture": "🌶️",
+   "stress": "HOT",
+   "lineRef": "6"
+  }
+ ],
+ "soundFocus": {
+  "target": "ee-i",
+  "titleVi": "Âm “i” dài và ngắn",
+  "titleEn": "Long ee and short i",
+  "tipVi": "“ee” dài và căng trong Greek; “i” ngắn và thả lỏng trong wings và ribs.",
+  "items": [
+   "greek",
+   "wings",
+   "ribs"
+  ],
+  "tryEn": "Long or short? {tail}",
+  "tryVi": "Dài hay ngắn? Thử lại nhé: {tail}",
+  "passEn": "I can hear the vowel.",
+  "passVi": "Nghe rõ nguyên âm rồi!"
+ },
+ "roles": {
+  "you": {
+   "en": "Kitchen helper",
+   "vi": "Phụ bếp"
+  },
+  "other": {
+   "en": "Cook",
+   "vi": "Đầu bếp"
+  }
+ },
+ "phrases": [
+  {
+   "id": "1",
+   "n": 1,
+   "en": "Chicken wings are thirteen ninety-nine.",
+   "vi": "Cánh gà giá 13 đô 99.",
+   "keywords": [
+    "chicken",
+    "wings",
+    [
+     "thirteen",
+     "13"
+    ],
+    [
+     "ninety-nine",
+     "99"
+    ]
+   ]
+  },
+  {
+   "id": "2",
+   "n": 2,
+   "en": "Dry ribs are thirteen ninety-nine, sixteen ounce boneless.",
+   "vi": "Sườn khô không xương 16 oz giá 13 đô 99.",
+   "keywords": [
+    "dry",
+    "ribs",
+    [
+     "thirteen",
+     "13"
+    ]
+   ]
+  },
+  {
+   "id": "3",
+   "n": 3,
+   "en": "Chicken fingers are nine ninety-nine with garlic bread.",
+   "vi": "Gà chiên ngón kèm bánh mì tỏi giá 9 đô 99.",
+   "keywords": [
+    "chicken",
+    "fingers",
+    [
+     "nine",
+     "9"
+    ],
+    "garlic",
+    "bread"
+   ]
+  },
+  {
+   "id": "4",
+   "n": 4,
+   "en": "Nachos are ten ninety-five.",
+   "vi": "Nachos giá 10 đô 95.",
+   "keywords": [
+    "nachos",
+    [
+     "ten",
+     "10"
+    ],
+    [
+     "ninety-five",
+     "95"
+    ]
+   ]
+  },
+  {
+   "id": "5",
+   "n": 5,
+   "en": "Wings come with teriyaki, honey garlic, hot sauce, or Greek style.",
+   "vi": "Cánh gà có sốt teriyaki, mật ong tỏi, sốt cay hoặc kiểu Hy Lạp.",
+   "keywords": [
+    "wings",
+    "teriyaki",
+    "honey",
+    "garlic",
+    "hot",
+    "sauce",
+    "greek"
+   ]
+  },
+  {
+   "id": "6",
+   "n": 6,
+   "en": "How hot? Mild hot sauce or very spicy hot sauce?",
+   "vi": "Cay cỡ nào ạ? Sốt cay nhẹ hay rất cay?",
+   "keywords": [
+    "hot",
+    "sauce",
+    "spicy"
+   ]
+  },
+  {
+   "id": "7",
+   "n": 7,
+   "en": "Careful, the ribs and hot nachos are hot out of the oven!",
+   "vi": "Cẩn thận, sườn khô và nachos nóng vừa ra lò đấy!",
+   "keywords": [
+    "careful",
+    "ribs",
+    "nachos",
+    "hot"
+   ]
+  },
+  {
+   "id": "8",
+   "n": 8,
+   "en": "Chicken fingers come with BBQ, plum, honey mustard, or honey dill sauce.",
+   "vi": "Gà chiên ngón kèm sốt BBQ, sốt mận, mù tạt mật ong hoặc sốt thì là mật ong.",
+   "keywords": [
+    "fingers",
+    "sauce",
+    "honey"
+   ]
+  },
+  {
+   "id": "9",
+   "n": 9,
+   "en": "Popcorn shrimp is ten fifty, and mushrooms are ten fifty.",
+   "vi": "Tôm viên chiên 10 đô 50, nấm chiên cũng 10 đô 50.",
+   "keywords": [
+    "shrimp",
+    "mushrooms",
+    [
+     "ten",
+     "10"
+    ],
+    [
+     "fifty",
+     "50"
+    ]
+   ]
+  },
+  {
+   "id": "10",
+   "n": 10,
+   "en": "Sorry, which sauce for the wings?",
+   "vi": "Xin lỗi, cánh gà dùng sốt nào ạ?",
+   "keywords": [
+    "which",
+    "sauce",
+    "wings"
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "en": "Two meanings of “hot”: 1) Spicy (“hot sauce”, “How hot?”, “hot banana peppers”) and 2) Temperature (“Careful, it is hot!” out of the oven). Both are common in a kitchen!",
+   "vi": "Hai nghĩa của từ “hot”: 1) Cay (“hot sauce”, “How hot?”, “hot banana peppers”) và 2) Nóng nhiệt độ (“Careful, it is hot!” mới ra lò). Cả hai đều rất hay dùng trong bếp!"
+  },
+  {
+   "en": "More appetizers: Pizza Bread $9.95, Chicken Quesadillas $9.95, Party Platter for Two $26.99, Party Platter for Four $52.95.",
+   "vi": "Món khai vị khác: Pizza Bread $9.95, Chicken Quesadillas $9.95, Party Platter for Two $26.99, Party Platter for Four $52.95."
+  }
+ ],
+ "dialogue": {
+  "title": {
+   "en": "Wings, ribs, fingers and two kinds of hot",
+   "vi": "Cánh gà, sườn khô, gà chiên và hai nghĩa của từ hot"
+  },
+  "lines": [
+   {
+    "speaker": "other",
+    "en": "Appetizer ticket! One order of chicken wings, one dry ribs, one chicken fingers, and nachos.",
+    "vi": "Phiếu món khai vị! Một cánh gà, một sườn khô, một gà chiên ngón và nachos."
+   },
+   {
+    "speaker": "you",
+    "phrase": "5"
+   },
+   {
+    "speaker": "other",
+    "en": "They want hot sauce on the wings! Watch out: hot sauce means spicy, and hot from the fryer means temperature.",
+    "vi": "Họ gọi sốt cay cho cánh gà! Chú ý: hot sauce là cay, còn hot mới chiên xong là nóng nhiệt độ."
+   },
+   {
+    "speaker": "you",
+    "phrase": "6"
+   },
+   {
+    "speaker": "other",
+    "en": "Regular hot sauce! And what sauce goes with chicken fingers?",
+    "vi": "Sốt cay thường thôi! Còn gà chiên ngón có những sốt nào?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "8"
+   },
+   {
+    "speaker": "other",
+    "en": "Honey dill sauce, plus garlic bread! How much are chicken wings and dry ribs?",
+    "vi": "Sốt honey dill kèm bánh mì tỏi! Cánh gà và sườn khô giá bao nhiêu?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "1"
+   },
+   {
+    "speaker": "other",
+    "en": "Thirteen ninety-nine for wings, and dry ribs?",
+    "vi": "$13.99 cho cánh gà, còn sườn khô?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "2"
+   },
+   {
+    "speaker": "other",
+    "en": "And how much are chicken fingers and nachos? We have two orders of nachos.",
+    "vi": "Còn gà chiên ngón và nachos giá bao nhiêu? Mình có hai phần nachos."
+   },
+   {
+    "speaker": "you",
+    "phrase": "3"
+   },
+   {
+    "speaker": "other",
+    "en": "And nachos are ten ninety-five. Grab the plates — they are very hot!",
+    "vi": "Và nachos là $10.95. Cầm đĩa nhé — chúng rất nóng đấy!"
+   },
+   {
+    "speaker": "you",
+    "phrase": "7"
+   },
+   {
+    "speaker": "other",
+    "en": "Chicken fingers, dry ribs, wings, and nachos are on the pass!",
+    "vi": "Gà chiên ngón, sườn khô, cánh gà và nachos đã ra quầy!"
+   }
+  ],
+  "character": "tony",
+  "gist": {
+   "line": 6,
+   "options": [
+    {
+     "vi": "Sốt honey dill."
+    },
+    {
+     "vi": "Sốt teriyaki."
+    },
+    {
+     "vi": "Sốt mật ong tỏi."
+    }
+   ],
+   "answer": 0,
+   "question": {
+    "vi": "Khách chọn loại sốt nào cho phần gà chiên ngón?"
+   }
+  }
+ },
+ "chunks": [
+  "1",
+  "2",
+  "3",
+  "5",
+  "6"
+ ],
+ "listenPick": [
+  {
+   "phrase": "1",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Cánh gà giá 13 đô 99."
+    },
+    {
+     "vi": "Nachos giá 10 đô 95."
+    },
+    {
+     "vi": "Xin lỗi, cánh gà dùng sốt nào ạ?"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "2",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Sườn khô không xương 16 oz giá 13 đô 99."
+    },
+    {
+     "vi": "Gà chiên ngón kèm bánh mì tỏi giá 9 đô 99."
+    },
+    {
+     "vi": "Tôm viên chiên 10 đô 50, nấm chiên cũng 10 đô 50."
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "5",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Cánh gà có sốt teriyaki, mật ong tỏi, sốt cay hoặc kiểu Hy Lạp."
+    },
+    {
+     "vi": "Cay cỡ nào ạ? Sốt cay nhẹ hay rất cay?"
+    },
+    {
+     "vi": "Cẩn thận, cánh gà nóng và nachos nóng vừa ra lò đấy!"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "6",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "4",
+   "kind": "meaning"
+  }
+ ],
+ "roleplays": [
+  {
+   "id": "wings-order",
+   "icon": "🍗",
+   "title": {
+    "en": "Sauce the wings and pack appetizers",
+    "vi": "Rưới sốt cánh gà và đóng món khai vị"
+   },
+   "goal": {
+    "en": "Name wing sauces, check how hot, and pack wings, dry ribs, fingers and nachos.",
+    "vi": "Nói các loại sốt cánh gà, hỏi độ cay và đóng gói cánh gà, sườn khô, gà chiên và nachos."
+   },
+   "character": "tony",
+   "mood": "listening",
+   "turns": [
+    {
+     "other": {
+      "en": "What sauces do we have for chicken wings?",
+      "vi": "Cánh gà mình có những sốt nào?"
+     },
+     "you": [
+      "5"
+     ],
+     "hint": {
+      "vi": "Teriyaki, honey garlic, hot sauce, Greek style"
+     },
+     "reply": {
+      "en": "They picked hot sauce on the wings.",
+      "vi": "Họ chọn sốt cay cho cánh gà."
+     }
+    },
+    {
+     "other": {
+      "en": "Ask how spicy they want the hot sauce.",
+      "vi": "Hỏi xem họ muốn sốt cay cỡ nào."
+     },
+     "you": [
+      "6"
+     ],
+     "hint": {
+      "vi": "Hỏi How hot? Mild hay very spicy?"
+     }
+    },
+    {
+     "other": {
+      "en": "How much are the dry ribs?",
+      "vi": "Sườn khô giá bao nhiêu?"
+     },
+     "you": [
+      "2"
+     ],
+     "hint": {
+      "vi": "Nói $13.99, 16 oz boneless"
+     },
+     "reply": {
+      "en": "Right, dry ribs are thirteen ninety-nine.",
+      "vi": "Đúng, sườn khô $13.99."
+     }
+    },
+    {
+     "other": {
+      "en": "What comes with chicken fingers?",
+      "vi": "Gà chiên ngón kèm gì?"
+     },
+     "you": [
+      "3"
+     ],
+     "hint": {
+      "vi": "Nói $9.99 kèm bánh mì tỏi"
+     },
+     "reply": {
+      "en": "Got it, chicken fingers are nine ninety-nine with your choice of sauce.",
+      "vi": "Rõ, gà chiên ngón $9.99 kèm sốt tùy chọn."
+     }
+    },
+    {
+     "other": {
+      "en": "And nachos?",
+      "vi": "Còn nachos?"
+     },
+     "you": [
+      "4"
+     ],
+     "hint": {
+      "vi": "Nói $10.95"
+     },
+     "reply": {
+      "en": "Ten ninety-five for nachos! They are hot out of the oven.",
+      "vi": "$10.95 cho nachos! Vừa ra lò rất nóng."
+     }
+    },
+    {
+     "other": {
+      "en": "The ribs and hot nachos just came out! Warn the server.",
+      "vi": "Sườn và nachos nóng vừa ra lò! Nhắc nhân viên nhé."
+     },
+     "you": [
+      "7"
+     ],
+     "hint": {
+      "vi": "Nhắc cẩn thận, rất nóng"
+     },
+     "mood": "happy"
+    }
+   ]
+  }
+ ],
+ "sos": {
+  "title": {
+   "en": "When you miss the sauce",
+   "vi": "Khi nghe không rõ loại sốt"
+  },
+  "phrases": [
+   "10",
+   "5",
+   "8"
+  ]
+ }
+}
