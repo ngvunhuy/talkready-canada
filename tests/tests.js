@@ -3239,10 +3239,15 @@ async function main() {
     const rPricePeriod = kw.check(["four", "fifty"], ["that'll be four fifty"], false, { target: "That'll be four fifty." });
     const rPhoneDigits = kw.check(["phone number", ["306 555 0142", "three oh six five five five oh one four two"]], ["my phone number is three oh six five five five oh one four two"], false, { target: "My phone number is 306-555-0142." });
     const rHalfPast = kw.check(["meeting", ["thursday at 3:30", "thursday at half past three"]], ["the meeting is on thursday at half past three"], false, { target: "The meeting is on Thursday at 3:30." });
+    const rQuarterAfter = kw.check(["quarter", "twelve"], ["a quarter after twelve"], false, { target: "It's a quarter past twelve." });
     const rWrongNegItem = kw.check(["no", "onions", "please"], ["no butter please"], false, { target: "No onions, please." });
-    check("FIX-ux matcher edge cases: period-ended price, digit-by-digit phone, half-past time pass; wrong negated item fails " +
-      JSON.stringify({ price: rPricePeriod.pass, phone: rPhoneDigits.pass, half: rHalfPast.pass, wrongNeg: [rWrongNegItem.pass, rWrongNegItem.critical?.kind] }),
-      rPricePeriod.pass && rPhoneDigits.pass && rHalfPast.pass && !rWrongNegItem.pass && rWrongNegItem.critical?.kind === "negation");
+    const rMergedQty = kw.check(["two", "lattes", "one", "mocha"], ["twenty one lattes and a mocha"], false, { target: "Two lattes and one mocha." });
+    const rConvOh = kw.check(["two", "lattes", "one", "mocha"], ["oh, two lattes, one mocha"], false, { target: "Two lattes and one mocha." });
+    const rAllergicAlt = kw.check(["no", ["allergies", "allergic"]], ["no, he isn't allergic"], false, { target: "No allergies." });
+    check("FIX-ux matcher edge cases: period-ended price, phone digits, half-past/quarter-after, conversational 'oh', allergy alt pass; merged quantities and wrong negated item fail " +
+      JSON.stringify({ price: rPricePeriod.pass, phone: rPhoneDigits.pass, half: rHalfPast.pass, qAfter: rQuarterAfter.pass, convOh: rConvOh.pass, allergic: rAllergicAlt.pass, merged: [rMergedQty.pass, rMergedQty.critical?.kind], wrongNeg: [rWrongNegItem.pass, rWrongNegItem.critical?.kind] }),
+      rPricePeriod.pass && rPhoneDigits.pass && rHalfPast.pass && rQuarterAfter.pass && rConvOh.pass && rAllergicAlt.pass &&
+      !rMergedQty.pass && rMergedQty.critical?.kind === "number" && !rWrongNegItem.pass && rWrongNegItem.critical?.kind === "negation");
 
     // 2. Supported self-pass vs Standard + Level track unaided()
     const cc = await loadPack("cafe-counter");
