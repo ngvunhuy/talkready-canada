@@ -94,7 +94,7 @@ export default {
           meta: { rp: rp.id, turn: turnIndex, other: { en: tr.other.en, vi: tr.other.vi || "" }, character: who } });
         showMiss();
       };
-      const showMiss = (html = res.miss ? shortCard(res.miss) : "") => { body.querySelector("#rp-explain").innerHTML = html; };
+      const showMiss = (html = res.miss ? shortCard(res.miss) : "") => { const ex = body.querySelector("#rp-explain"); if (ex) ex.innerHTML = html; };
       const scene = body.querySelector(".scene");
       const wireHint = () => {
         const hb = body.querySelector("#rp-hint-btn");
@@ -174,6 +174,7 @@ export default {
     // The customer answers the learner's check-and-confirm question, then the role-play goes on.
     function reply(tr, turnIndex) {
       const ref = { pack: pack.id, ref: "rp-" + rp.id + "-" + turnIndex + "-reply" };
+      if (ctx.onSos) ctx.onSos(null);
       if (widget) { widget.destroy(); widget = null; }
       body.innerHTML =
         '<p class="counter">🎯 <span>' + esc(rp.goal.en) + " · " + (t + 1) + "/" + turns.length + '<span class="vi">' + esc(rp.goal.vi || "") + "</span></span></p>" +
