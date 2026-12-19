@@ -171,7 +171,7 @@ export async function renderReview(root, go) {
       listen: () => attempts.length > 0, // hearing the model before answering would give the answer away
       onAttempt: r => {
         attempts.push(Object.assign({}, r, { assisted }));
-        if (!r.pass && (r.typed || r.partial)) assisted = true; // a typed miss or a partial shows the model line
+        if (!r.pass) assisted = true; // any miss (spoken, partial, critical, or typed) reveals the model line
       },
       onDone: r => {
         if (!attempts.length && r) attempts.push(r);
