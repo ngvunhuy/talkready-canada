@@ -110,7 +110,8 @@ async function route() {
     if (hash === "#/welcome") {
       tabs.querySelectorAll("a").forEach(a => a.classList.remove("on"));
       back.hidden = true;
-      return await renderOnboarding(view, go);
+      current = await renderOnboarding(view, go);
+      return;
     }
     for (const [re, fn, tab, backTo] of ROUTES) {
       const m = hash.match(re);
