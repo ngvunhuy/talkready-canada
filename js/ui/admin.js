@@ -208,10 +208,10 @@ async function renderConfig(root, go, pid) {
       h("App language", "Ngôn ngữ ứng dụng") +
       seg("ui_language", [["en", "EN first", "Tiếng Anh trước"], ["vi", "VI first", "Tiếng Việt trước"]], cfg("ui_language")) +
       h("Simple mode", "Chế độ đơn giản") +
-      '<label class="toggle"><input type="checkbox" id="ad-sguest" data-gflag="simple_picker_guest"' + (cfg("simple_picker_guest") ? " checked" : "") + "><span>" +
+      '<label class="toggle"><input type="checkbox" id="ad-sguest" data-flag="simple_picker_guest"' + (cfg("simple_picker_guest") ? " checked" : "") + "><span>" +
         bi("Show Guest on the Simple profile picker", "Hiện Khách ở màn chọn hồ sơ đơn giản") + "</span></label>" +
-      note("The picker is simple while any profile uses Simple mode. Guest progress is not kept, so Guest is hidden there unless you turn this on.",
-        "Màn chọn hồ sơ ở dạng đơn giản khi có hồ sơ dùng Chế độ đơn giản. Tiến độ của Khách không được giữ, nên Khách bị ẩn ở đó trừ khi bạn bật mục này.") +
+      note("The picker is simple while any profile uses Simple mode. Guest is shown there by default so learners can always try the app; turn off to hide Guest.",
+        "Màn chọn hồ sơ ở dạng đơn giản khi có hồ sơ dùng Chế độ đơn giản. Khách mặc định được hiện để người học luôn vào thử được; tắt mục này để ẩn Khách.") +
       '<label class="toggle"><input type="checkbox" id="ad-gsimple" data-gflag="guest_simple_mode"' + (config.getGlobal("guest_simple_mode") ? " checked" : "") + "><span>" +
         bi("Guest starts in Simple mode", "Khách bắt đầu ở Chế độ đơn giản") + "</span></label>" +
       note("Off by default, like a new profile. Applies from the first screen of every Guest session. Only the view changes; Guest progress is still never saved.",
