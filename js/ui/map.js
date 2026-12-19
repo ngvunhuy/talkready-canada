@@ -5,7 +5,7 @@
 import { state, save } from "../storage.js";
 import { loadAllPacks } from "../content-loader.js";
 import { packVisible, isSimple } from "../admin-config.js";
-import { tracks, tracksHTML, isCafe, isWestos } from "../learning/tracks.js";
+import { tracks, tracksHTML, isCafe, isWestos, isBakery } from "../learning/tracks.js";
 import { packLevel } from "../levels.js";
 import { esc, bi, biVi } from "./dom.js";
 import { earnedRoleplays } from "../learning/real-world.js";
@@ -17,7 +17,7 @@ const ZONES = [
   { band: "a2", icon: "🕘", name: { en: "The full shift", vi: "Trọn một ca làm" }, sub: { en: "A2 · open to close", vi: "A2 · từ mở cửa đến đóng cửa" } },
 ];
 
-export { isCafe, isWestos };
+export { isCafe, isWestos, isBakery };
 export function nodeDone(p, s = state) {
   const r = s.packs[p.id];
   if (!r) return false;
@@ -53,7 +53,7 @@ export async function renderMap(root, go) {
   const seen = new Set(Array.isArray(state.mapLit) ? state.mapLit : []);
   const fresh = packs.filter(p => nodeDone(p) && !seen.has(p.id)).map(p => p.id);
   const n = p => node(p, fresh.includes(p.id));
-  const cafe = packs.filter(isCafe), westos = packs.filter(isWestos), life = packs.filter(p => !isCafe(p) && !isWestos(p));
+  const cafe = packs.filter(isCafe), westos = packs.filter(isWestos), bakery = packs.filter(isBakery), life = packs.filter(p => !isCafe(p) && !isWestos(p) && !isBakery(p));
   const zones = ZONES.map(z => ({ ...z, packs: cafe.filter(p => packLevel(p) === z.band) })).filter(z => z.packs.length);
   const head = isSimple() ? biVi : bi;
   root.innerHTML = '<div class="screen map-screen">' +
@@ -66,6 +66,8 @@ export async function renderMap(root, go) {
         '<ol class="map-path">' + z.packs.map(n).join("") + "</ol></section>").join("") + "</section>" : "") +
     (westos.length ? '<section class="map-westos" id="map-westos"><h3 class="section-h">🍕 ' + head("Westos Pizza", "Quán pizza Westos") + "</h3>" +
       '<ol class="map-path street">' + westos.map(n).join("") + "</ol></section>" : "") +
+    (bakery.length ? '<section class="map-bakery" id="map-bakery"><h3 class="section-h">🥐 ' + head("Bakery", "Tiệm bánh") + "</h3>" +
+      '<ol class="map-path street">' + bakery.map(n).join("") + "</ol></section>" : "") +
     (life.length ? '<section class="map-street" id="map-street"><h3 class="section-h">🍁 ' + head("Around Regina", "Quanh thành phố Regina") + "</h3>" +
       '<ol class="map-path street">' + life.map(n).join("") + "</ol></section>" : "") +
     "</div>";

@@ -1,0 +1,493 @@
+{
+ "schemaVersion": 1,
+ "id": "bakery-01",
+ "version": 1,
+ "status": "complete",
+ "icon": "🥐",
+ "title": {
+  "en": "Bakery 1 · First shift",
+  "vi": "Tiệm bánh 1 · Ca làm đầu tiên"
+ },
+ "canDo": {
+  "en": "I can greet manager Anna, put on my apron, wash my hands at the sink, and ask for help.",
+  "vi": "Tôi có thể chào quản lý Anna, đeo tạp dề, rửa tay ở bồn rửa và nhờ giúp đỡ."
+ },
+ "taskOutcome": {
+  "en": "You greeted Anna, found your apron, washed your hands at the sink and asked for help at the bakery.",
+  "vi": "Bạn đã chào Anna, tìm tạp dề, rửa tay ở bồn rửa và biết nhờ giúp đỡ ở tiệm bánh.",
+  "can": {
+   "en": "Start your first bakery shift",
+   "vi": "Bắt đầu ca làm đầu tiên ở tiệm bánh"
+  }
+ },
+ "missions": [
+  {
+   "id": "bakery-first-shift",
+   "en": "On your first shift, greet the manager and ask “Where is the sink?” or “Can you help me, please?” Tap Done when you did it.",
+   "vi": "Trong ca làm đầu tiên, hãy chào quản lý và hỏi “Where is the sink?” hoặc “Can you help me, please?”. Làm xong thì chạm Xong."
+  }
+ ],
+ "hero": {
+  "character": "anna",
+  "scene": "cafe",
+  "hookEn": "Day one at the bakery in Regina. Manager Anna welcomes you to the kitchen.",
+  "hookVi": "Ngày đầu tiên ở tiệm bánh tại Regina. Quản lý Anna đón bạn vào bếp."
+ },
+ "sceneCard": {
+  "place": {
+   "vi": "Bếp tiệm bánh"
+  },
+  "goal": {
+   "vi": "Hôm nay: chào Anna, đeo tạp dề, rửa tay ở bồn rửa và hỏi khi cần giúp."
+  }
+ },
+ "words": [
+  {
+   "word": "bakery",
+   "vi": "tiệm bánh",
+   "picture": "🥐",
+   "stress": "BAKery",
+   "lineRef": "2"
+  },
+  {
+   "word": "apron",
+   "vi": "tạp dề",
+   "picture": "🦺",
+   "stress": "Apron",
+   "lineRef": "3"
+  },
+  {
+   "word": "wash",
+   "vi": "rửa",
+   "picture": "🧼",
+   "stress": "WASH",
+   "lineRef": "4"
+  },
+  {
+   "word": "hands",
+   "vi": "hai bàn tay",
+   "picture": "🙌",
+   "stress": "HANDS",
+   "lineRef": "4"
+  },
+  {
+   "word": "sink",
+   "vi": "bồn rửa",
+   "picture": "🚰",
+   "stress": "SINK",
+   "lineRef": "5"
+  },
+  {
+   "word": "help",
+   "vi": "giúp đỡ",
+   "picture": "🤝",
+   "stress": "HELP",
+   "lineRef": "7"
+  }
+ ],
+ "soundFocus": {
+  "target": "final-consonants",
+  "titleVi": "Âm cuối",
+  "titleEn": "Final sounds",
+  "tipVi": "Giữ rõ âm cuối của từ: k trong sink và hook, p trong help.",
+  "items": [
+   "sink",
+   "help",
+   "hook"
+  ],
+  "endings": {
+   "sink": "k",
+   "help": "p",
+   "hook": "k"
+  }
+ },
+ "roles": {
+  "you": {
+   "en": "Bakery helper",
+   "vi": "Phụ bếp tiệm bánh"
+  },
+  "other": {
+   "en": "Manager",
+   "vi": "Quản lý"
+  }
+ },
+ "phrases": [
+  {
+   "id": "1",
+   "n": 1,
+   "en": "Hi Anna! Nice to meet you.",
+   "vi": "Chào Anna! Rất vui được gặp chị.",
+   "keywords": [
+    "anna",
+    "meet"
+   ]
+  },
+  {
+   "id": "2",
+   "n": 2,
+   "en": "I am ready to help at the bakery.",
+   "vi": "Tôi sẵn sàng phụ giúp ở tiệm bánh.",
+   "keywords": [
+    "ready",
+    "help",
+    "bakery"
+   ]
+  },
+  {
+   "id": "3",
+   "n": 3,
+   "en": "Where is my apron?",
+   "vi": "Tạp dề của tôi ở đâu ạ?",
+   "keywords": [
+    "where",
+    "apron"
+   ]
+  },
+  {
+   "id": "4",
+   "n": 4,
+   "en": "I will wash my hands first.",
+   "vi": "Tôi sẽ rửa tay trước ạ.",
+   "keywords": [
+    "wash",
+    "hands"
+   ]
+  },
+  {
+   "id": "5",
+   "n": 5,
+   "en": "Where is the sink?",
+   "vi": "Bồn rửa ở đâu ạ?",
+   "keywords": [
+    "where",
+    "sink"
+   ]
+  },
+  {
+   "id": "6",
+   "n": 6,
+   "en": "Hi Tom! I am the new bakery helper.",
+   "vi": "Chào Tom! Tôi là phụ bếp mới của tiệm bánh.",
+   "keywords": [
+    "tom",
+    "bakery",
+    "helper"
+   ]
+  },
+  {
+   "id": "7",
+   "n": 7,
+   "en": "Can you help me, please?",
+   "vi": "Bạn giúp tôi với được không?",
+   "keywords": [
+    "help"
+   ]
+  },
+  {
+   "id": "8",
+   "n": 8,
+   "en": "Got it! Thank you.",
+   "vi": "Tôi hiểu rồi! Cảm ơn.",
+   "keywords": [
+    "got",
+    "thank"
+   ]
+  },
+  {
+   "id": "9",
+   "n": 9,
+   "en": "One moment, please.",
+   "vi": "Xin chờ một chút ạ.",
+   "keywords": [
+    "moment"
+   ]
+  },
+  {
+   "id": "10",
+   "n": 10,
+   "en": "Yes, I will wash my hands at the sink.",
+   "vi": "Vâng, tôi sẽ rửa tay ở bồn rửa.",
+   "keywords": [
+    "wash",
+    "hands",
+    "sink"
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "en": "Always put on a clean apron and wash your hands at the hand sink before touching flour or bread.",
+   "vi": "Luôn đeo tạp dề sạch và rửa tay ở bồn rửa tay trước khi chạm vào bột hay bánh."
+  },
+  {
+   "en": "Manager Anna runs the bakery, Tom is the head baker, and Lily is your coworker.",
+   "vi": "Quản lý Anna điều hành tiệm bánh, Tom là thợ làm bánh chính, và Lily là đồng nghiệp của bạn."
+  }
+ ],
+ "dialogue": {
+  "title": {
+   "en": "Welcome to the bakery",
+   "vi": "Chào mừng đến tiệm bánh"
+  },
+  "character": "anna",
+  "lines": [
+   {
+    "speaker": "other",
+    "en": "Good morning! Welcome to the bakery. I am Anna, the manager.",
+    "vi": "Chào buổi sáng! Chào mừng bạn đến tiệm bánh. Tôi là Anna, quản lý."
+   },
+   {
+    "speaker": "you",
+    "phrase": "1"
+   },
+   {
+    "speaker": "other",
+    "en": "Tom is our baker and Lily works with us too. Ready to start?",
+    "vi": "Tom là thợ làm bánh của tiệm và Lily cũng làm chung với mình. Bạn sẵn sàng bắt đầu chưa?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "2"
+   },
+   {
+    "speaker": "other",
+    "en": "First, put on a clean apron and wash your hands.",
+    "vi": "Trước tiên, đeo tạp dề sạch và rửa tay nhé."
+   },
+   {
+    "speaker": "you",
+    "phrase": "3"
+   },
+   {
+    "speaker": "other",
+    "en": "Your apron is on the blue hook by the back wall.",
+    "vi": "Tạp dề của bạn treo trên móc màu xanh gần bức tường phía sau."
+   },
+   {
+    "speaker": "you",
+    "phrase": "4"
+   },
+   {
+    "speaker": "other",
+    "en": "Great! Always wash your hands at the sink before you touch dough or flour.",
+    "vi": "Tuyệt! Luôn rửa tay ở bồn rửa trước khi chạm vào bột nhào hay bột mì."
+   },
+   {
+    "speaker": "you",
+    "phrase": "5"
+   },
+   {
+    "speaker": "other",
+    "en": "The sink is next to the prep table. Ask me if you need help. If anything looks wrong or is missing, tell me and we can fix it together.",
+    "vi": "Bồn rửa ở ngay cạnh bàn sơ chế. Cần giúp gì thì cứ hỏi tôi nhé. Nếu có gì sai hay thiếu, cứ báo để mình cùng sửa."
+   },
+   {
+    "speaker": "you",
+    "phrase": "7"
+   },
+   {
+    "speaker": "other",
+    "en": "Of course! At closing we wipe the table, sweep and mop the floor, and take out the trash. Tom, Lily, and I will help you learn the bakery.",
+    "vi": "Chắc chắn rồi! Lúc đóng cửa mình lau bàn, quét và lau sàn rồi đổ rác. Tom, Lily và tôi sẽ giúp bạn làm quen với tiệm bánh."
+   },
+   {
+    "speaker": "you",
+    "phrase": "8"
+   }
+  ],
+  "gist": {
+   "line": 6,
+   "question": {
+    "vi": "Tạp dề của bạn treo ở chỗ nào?"
+   },
+   "options": [
+    {
+     "vi": "Trên móc xanh gần tường sau."
+    },
+    {
+     "vi": "Trong tủ trắng gần cửa trước."
+    },
+    {
+     "vi": "Trên ghế đỏ gần quầy thu ngân."
+    }
+   ],
+   "answer": 0
+  }
+ },
+ "chunks": [
+  "2",
+  "3",
+  "4",
+  "5",
+  "7"
+ ],
+ "listenPick": [
+  {
+   "phrase": "2",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Tôi sẵn sàng phụ giúp ở tiệm bánh."
+    },
+    {
+     "vi": "Tạp dề của tôi ở đâu ạ?"
+    },
+    {
+     "vi": "Chào Anna! Rất vui được gặp chị."
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "3",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Tạp dề của tôi ở đâu ạ?"
+    },
+    {
+     "vi": "Bồn rửa ở đâu ạ?"
+    },
+    {
+     "vi": "Tôi hiểu rồi! Cảm ơn."
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "4",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Tôi sẽ rửa tay trước ạ."
+    },
+    {
+     "vi": "Bạn giúp tôi với được không?"
+    },
+    {
+     "vi": "Xin chờ một chút ạ."
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "5",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "7",
+   "kind": "meaning"
+  }
+ ],
+ "roleplays": [
+  {
+   "id": "first-shift",
+   "icon": "🥐",
+   "title": {
+    "en": "Meet Anna at the bakery",
+    "vi": "Gặp Anna tại tiệm bánh"
+   },
+   "goal": {
+    "en": "Greet Anna, find your apron and the sink, and wash your hands.",
+    "vi": "Chào Anna, tìm tạp dề và bồn rửa, rồi rửa tay."
+   },
+   "character": "anna",
+   "mood": "greeting",
+   "turns": [
+    {
+     "other": {
+      "en": "Hi! Welcome to the bakery. I am Anna, the manager.",
+      "vi": "Chào bạn! Chào mừng đến tiệm bánh. Tôi là Anna, quản lý."
+     },
+     "you": [
+      "1"
+     ],
+     "hint": {
+      "vi": "Chào Anna và nói rất vui được gặp"
+     },
+     "mood": "greeting"
+    },
+    {
+     "other": {
+      "en": "Ready to start your shift at the bakery today?",
+      "vi": "Sẵn sàng bắt đầu ca làm ở tiệm bánh hôm nay chưa?"
+     },
+     "you": [
+      "2"
+     ],
+     "hint": {
+      "vi": "Nói bạn sẵn sàng phụ giúp ở tiệm bánh"
+     }
+    },
+    {
+     "other": {
+      "en": "First, put on your clean apron.",
+      "vi": "Trước tiên, đeo tạp dề sạch vào nhé."
+     },
+     "you": [
+      "3"
+     ],
+     "hint": {
+      "vi": "Hỏi tạp dề ở đâu"
+     },
+     "reply": {
+      "en": "Your apron is on the hook by the back wall. Always wear a clean apron.",
+      "vi": "Tạp dề của bạn trên móc gần tường sau. Luôn đeo tạp dề sạch nhé."
+     }
+    },
+    {
+     "other": {
+      "en": "Now wash your hands at the sink before we prep.",
+      "vi": "Giờ rửa tay ở bồn rửa trước khi mình chuẩn bị nhé."
+     },
+     "you": [
+      "5"
+     ],
+     "hint": {
+      "vi": "Hỏi bồn rửa ở đâu"
+     },
+     "reply": {
+      "en": "The sink is right next to the prep table. Clean hands first!",
+      "vi": "Bồn rửa ở ngay cạnh bàn sơ chế. Tay sạch trước tiên nhé!"
+     }
+    },
+    {
+     "other": {
+      "en": "Got your apron on? Remember to wash your hands.",
+      "vi": "Đeo tạp dề xong chưa? Nhớ rửa tay nhé."
+     },
+     "you": [
+      "10"
+     ],
+     "hint": {
+      "vi": "Nói vâng, tôi sẽ rửa tay ở bồn rửa"
+     }
+    },
+    {
+     "other": {
+      "en": "Ask me or Tom if you need help in the bakery.",
+      "vi": "Cần giúp gì ở tiệm bánh thì hỏi tôi hoặc Tom nhé."
+     },
+     "you": [
+      "8"
+     ],
+     "hint": {
+      "vi": "Nói hiểu rồi và cảm ơn"
+     },
+     "mood": "happy"
+    }
+   ]
+  }
+ ],
+ "sos": {
+  "title": {
+   "en": "When you need help on shift",
+   "vi": "Khi cần giúp trong ca làm"
+  },
+  "phrases": [
+   "7",
+   "9",
+   "5"
+  ]
+ }
+}

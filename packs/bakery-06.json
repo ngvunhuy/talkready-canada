@@ -1,0 +1,495 @@
+{
+ "schemaVersion": 1,
+ "id": "bakery-06",
+ "version": 1,
+ "status": "complete",
+ "icon": "🍞",
+ "title": {
+  "en": "Bakery 6 · Bread and buns",
+  "vi": "Tiệm bánh 6 · Bánh mì ổ và bánh mì tròn"
+ },
+ "canDo": {
+  "en": "I can check fresh bread, loaves, buns, and crust, and slice a loaf safely.",
+  "vi": "Tôi có thể kiểm tra bánh mì tươi, ổ bánh mì, bánh mì tròn, vỏ bánh và cắt lát ổ bánh an toàn."
+ },
+ "taskOutcome": {
+  "en": "You checked the fresh bread, buns and crust, and sliced a cooled loaf for Tom.",
+  "vi": "Bạn đã kiểm tra bánh mì tươi, bánh tròn, vỏ bánh và cắt lát ổ bánh đã nguội cho Tom.",
+  "can": {
+   "en": "Handle, check, and slice bread and buns",
+   "vi": "Kiểm tra và cắt bánh mì ổ, bánh mì tròn"
+  }
+ },
+ "missions": [
+  {
+   "id": "bakery-bread",
+   "en": "At a grocery store or bakery, look at the bread shelf and silently name: bread, loaf, bun, crust, slice, fresh. Tap Done when you did it.",
+   "vi": "Ở siêu thị hoặc tiệm bánh, nhìn kệ bánh mì và nhẩm các từ: bread, loaf, bun, crust, slice, fresh. Làm xong thì chạm Xong."
+  }
+ ],
+ "hero": {
+  "character": "tom",
+  "scene": "cafe",
+  "hookEn": "Fresh loaves and warm buns are out of the oven! Sort and slice with Tom.",
+  "hookVi": "Bánh mì ổ tươi và bánh tròn vừa ra lò! Phân loại và cắt lát cùng Tom nhé."
+ },
+ "sceneCard": {
+  "place": {
+   "vi": "Quầy bánh mì tiệm bánh"
+  },
+  "goal": {
+   "vi": "Hôm nay: kiểm tra vỏ bánh, phân loại và cắt lát ổ bánh đã nguội."
+  }
+ },
+ "words": [
+  {
+   "word": "bread",
+   "vi": "bánh mì",
+   "picture": "🍞",
+   "stress": "BREAD",
+   "lineRef": "1"
+  },
+  {
+   "word": "loaf",
+   "vi": "ổ bánh mì",
+   "picture": "🥖",
+   "stress": "LOAF",
+   "lineRef": "2"
+  },
+  {
+   "word": "bun",
+   "vi": "bánh mì tròn",
+   "picture": "🥯",
+   "stress": "BUN",
+   "lineRef": "3"
+  },
+  {
+   "word": "crust",
+   "vi": "vỏ bánh",
+   "picture": "🥐",
+   "stress": "CRUST",
+   "lineRef": "4"
+  },
+  {
+   "word": "slice",
+   "vi": "cắt lát / lát bánh",
+   "picture": "🔪",
+   "stress": "SLICE",
+   "lineRef": "5"
+  },
+  {
+   "word": "fresh",
+   "vi": "tươi / mới ra lò",
+   "picture": "✨",
+   "stress": "FRESH",
+   "lineRef": "1"
+  }
+ ],
+ "soundFocus": {
+  "target": "final-consonants",
+  "titleVi": "Âm cuối",
+  "titleEn": "Final sounds",
+  "tipVi": "Đọc rõ phụ âm cuối: d trong bread, f trong loaf, t trong hot.",
+  "items": [
+   "bread",
+   "loaf",
+   "hot"
+  ],
+  "endings": {
+   "bread": "d",
+   "loaf": "f",
+   "hot": "t"
+  }
+ },
+ "roles": {
+  "you": {
+   "en": "Bakery helper",
+   "vi": "Phụ bếp tiệm bánh"
+  },
+  "other": {
+   "en": "Baker",
+   "vi": "Thợ làm bánh"
+  }
+ },
+ "phrases": [
+  {
+   "id": "1",
+   "n": 1,
+   "en": "The fresh bread is out of the oven.",
+   "vi": "Bánh mì mới ra lò rồi ạ.",
+   "keywords": [
+    "fresh",
+    "bread",
+    "oven"
+   ]
+  },
+  {
+   "id": "2",
+   "n": 2,
+   "en": "This loaf is cool and ready to slice.",
+   "vi": "Ổ bánh mì này đã nguội và sẵn sàng cắt lát ạ.",
+   "keywords": [
+    "loaf",
+    "cool",
+    "slice"
+   ]
+  },
+  {
+   "id": "3",
+   "n": 3,
+   "en": "Each bun is soft and round.",
+   "vi": "Mỗi cái bánh mì tròn đều mềm và tròn ạ.",
+   "keywords": [
+    "bun",
+    "soft",
+    "round"
+   ]
+  },
+  {
+   "id": "4",
+   "n": 4,
+   "en": "The crust is golden brown.",
+   "vi": "Vỏ bánh vàng nâu rồi ạ.",
+   "keywords": [
+    "crust",
+    "golden"
+   ]
+  },
+  {
+   "id": "5",
+   "n": 5,
+   "en": "Should I slice this loaf with the bread knife?",
+   "vi": "Tôi cắt lát ổ bánh này bằng dao bánh mì nhé?",
+   "keywords": [
+    "slice",
+    "loaf",
+    "knife"
+   ]
+  },
+  {
+   "id": "6",
+   "n": 6,
+   "en": "Do you want a whole loaf or a sliced loaf?",
+   "vi": "Anh cần ổ nguyên hay ổ cắt lát ạ?",
+   "keywords": [
+    "whole",
+    "loaf",
+    "sliced"
+   ]
+  },
+  {
+   "id": "7",
+   "n": 7,
+   "en": "The crust is still hot — let the loaf cool first.",
+   "vi": "Vỏ bánh vẫn còn nóng — để ổ bánh nguội trước đã ạ.",
+   "keywords": [
+    "crust",
+    "hot",
+    "loaf",
+    "cool"
+   ]
+  },
+  {
+   "id": "8",
+   "n": 8,
+   "en": "I put the fresh bun tray on the bread rack.",
+   "vi": "Tôi đặt khay bánh tròn tươi lên giá bánh mì rồi ạ.",
+   "keywords": [
+    "fresh",
+    "bun",
+    "tray",
+    "bread"
+   ]
+  },
+  {
+   "id": "9",
+   "n": 9,
+   "en": "One slice is broken, so I will set this loaf aside.",
+   "vi": "Có một lát bị vỡ, nên tôi để riêng ổ bánh này ra ạ.",
+   "keywords": [
+    "slice",
+    "loaf",
+    "aside"
+   ]
+  },
+  {
+   "id": "10",
+   "n": 10,
+   "en": "Can you check the crust on this bread?",
+   "vi": "Anh kiểm tra vỏ bánh mì này giúp tôi được không ạ?",
+   "keywords": [
+    "check",
+    "crust",
+    "bread"
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "en": "One “loaf” of bread, two “loaves”. Never slice a hot loaf — wait until it is cool so the slice stays neat.",
+   "vi": "Số ít là “loaf”, số nhiều là “loaves”. Đừng bao giờ cắt ổ bánh còn nóng — chờ nguội hẳn thì lát cắt mới đẹp."
+  },
+  {
+   "en": "A “bun” is a small round roll (hamburger bun, dinner bun, cinnamon bun).",
+   "vi": "“Bun” là bánh mì tròn nhỏ (bánh burger, bánh ăn kèm, bánh cuộn quế)."
+  }
+ ],
+ "dialogue": {
+  "title": {
+   "en": "Fresh bread and buns",
+   "vi": "Bánh mì và bánh tròn mới ra lò"
+  },
+  "character": "tom",
+  "lines": [
+   {
+    "speaker": "other",
+    "en": "Smell that! We weigh, mix, roll, rest, and rise the dough so our fresh bread bakes soft!",
+    "vi": "Thơm quá! Mình cân, trộn, cán, để nghỉ và ủ nở nên bánh mì tươi nướng ra rất mềm!"
+   },
+   {
+    "speaker": "you",
+    "phrase": "1"
+   },
+   {
+    "speaker": "other",
+    "en": "Check the crust on that white loaf. If anything looks wrong or a label is missing, set it aside so we can fix it.",
+    "vi": "Kiểm tra vỏ của ổ bánh mì trắng kia xem. Nếu có gì sai hay thiếu nhãn thì để riêng ra để mình sửa nhé."
+   },
+   {
+    "speaker": "you",
+    "phrase": "4"
+   },
+   {
+    "speaker": "other",
+    "en": "Awesome! Now check the dinner bun tray — how does each bun look?",
+    "vi": "Tuyệt vời! Giờ xem khay bánh mì tròn ăn kèm — từng cái trông thế nào?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "3"
+   },
+   {
+    "speaker": "other",
+    "en": "Great! We baked eight white loaves and twenty-four buns. Wait before you slice.",
+    "vi": "Tốt! Mình nướng tám ổ trắng và hai mươi bốn bánh tròn. Chờ chút hãy cắt nhé."
+   },
+   {
+    "speaker": "you",
+    "phrase": "7"
+   },
+   {
+    "speaker": "other",
+    "en": "Yes, a hot loaf squashes if you slice it. What about the rye loaf from earlier?",
+    "vi": "Đúng, ổ bánh nóng sẽ bị bẹp nếu cắt ngay. Còn ổ lúa mạch nướng lúc sớm thì sao?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "2"
+   },
+   {
+    "speaker": "other",
+    "en": "Good! You can slice that cooled loaf now.",
+    "vi": "Tốt! Bạn có thể cắt ổ đã nguội đó ngay bây giờ."
+   },
+   {
+    "speaker": "you",
+    "phrase": "5"
+   },
+   {
+    "speaker": "other",
+    "en": "Yes, use the bread knife and keep each slice even. Later we will sweep the extra flour after we roll the next batch.",
+    "vi": "Ừ, dùng dao bánh mì và cắt từng lát đều tay nhé. Lát nữa mình quét phần bột thừa sau khi cán mẻ tiếp theo."
+   },
+   {
+    "speaker": "you",
+    "phrase": "8"
+   }
+  ],
+  "gist": {
+   "line": 6,
+   "question": {
+    "vi": "Sáng nay tiệm nướng bao nhiêu ổ bánh trắng?"
+   },
+   "options": [
+    {
+     "vi": "Tám ổ."
+    },
+    {
+     "vi": "Mười hai ổ."
+    },
+    {
+     "vi": "Bốn ổ."
+    }
+   ],
+   "answer": 0
+  }
+ },
+ "chunks": [
+  "1",
+  "2",
+  "3",
+  "4",
+  "5"
+ ],
+ "listenPick": [
+  {
+   "phrase": "1",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Bánh mì mới ra lò rồi ạ."
+    },
+    {
+     "vi": "Vỏ bánh vàng nâu rồi ạ."
+    },
+    {
+     "vi": "Anh cần ổ nguyên hay ổ cắt lát ạ?"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "2",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Ổ bánh mì này đã nguội và sẵn sàng cắt lát ạ."
+    },
+    {
+     "vi": "Mỗi cái bánh mì tròn đều mềm và tròn ạ."
+    },
+    {
+     "vi": "Tôi đặt khay bánh tròn tươi lên giá bánh mì rồi ạ."
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "5",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Tôi cắt lát ổ bánh này bằng dao bánh mì nhé?"
+    },
+    {
+     "vi": "Vỏ bánh vẫn còn nóng — để ổ bánh nguội trước đã ạ."
+    },
+    {
+     "vi": "Anh kiểm tra vỏ bánh mì này giúp tôi được không ạ?"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "3",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "4",
+   "kind": "meaning"
+  }
+ ],
+ "roleplays": [
+  {
+   "id": "bakery-bread",
+   "icon": "🍞",
+   "title": {
+    "en": "Check and slice bread with Tom",
+    "vi": "Kiểm tra và cắt bánh mì cùng Tom"
+   },
+   "goal": {
+    "en": "Check fresh bread, crust, and buns, and slice the cooled loaf.",
+    "vi": "Kiểm tra bánh mì tươi, vỏ bánh, bánh tròn và cắt ổ đã nguội."
+   },
+   "character": "tom",
+   "mood": "listening",
+   "turns": [
+    {
+     "other": {
+      "en": "Is the fresh bread out of the oven yet?",
+      "vi": "Bánh mì tươi đã ra khỏi lò chưa?"
+     },
+     "you": [
+      "1"
+     ],
+     "hint": {
+      "vi": "Nói bánh mì mới ra lò rồi"
+     }
+    },
+    {
+     "other": {
+      "en": "How does the crust look on this bread?",
+      "vi": "Vỏ của ổ bánh mì này trông thế nào?"
+     },
+     "you": [
+      "4"
+     ],
+     "hint": {
+      "vi": "Nói vỏ bánh vàng nâu rồi"
+     },
+     "reply": {
+      "en": "Perfect golden crust!",
+      "vi": "Vỏ vàng hoàn hảo!"
+     }
+    },
+    {
+     "other": {
+      "en": "And how is each bun on the tray?",
+      "vi": "Còn mỗi cái bánh mì tròn trên khay thì sao?"
+     },
+     "you": [
+      "3"
+     ],
+     "hint": {
+      "vi": "Nói mỗi cái bánh tròn đều mềm và tròn"
+     }
+    },
+    {
+     "other": {
+      "en": "Can we slice the cooled loaf now?",
+      "vi": "Mình cắt lát ổ bánh đã nguội bây giờ được chưa?"
+     },
+     "you": [
+      "2",
+      "5"
+     ],
+     "hint": {
+      "vi": "Nói ổ bánh nguội và sẵn sàng cắt lát, hoặc hỏi cắt bằng dao bánh mì"
+     },
+     "reply": {
+      "en": "Yes, slice that loaf with the bread knife. Keep each slice even.",
+      "vi": "Ừ, cắt lát ổ đó bằng dao bánh mì nhé. Giữ từng lát đều nhau."
+     }
+    },
+    {
+     "other": {
+      "en": "What about the fresh bun tray?",
+      "vi": "Còn khay bánh tròn tươi thì sao?"
+     },
+     "you": [
+      "8"
+     ],
+     "hint": {
+      "vi": "Nói đã đặt khay bánh tròn tươi lên giá bánh mì"
+     },
+     "reply": {
+      "en": "Great work with the fresh bread and bun tray!",
+      "vi": "Làm tốt lắm với bánh mì tươi và khay bánh tròn!"
+     },
+     "mood": "happy"
+    }
+   ]
+  }
+ ],
+ "sos": {
+  "title": {
+   "en": "When you are unsure about slicing",
+   "vi": "Khi không chắc về việc cắt bánh"
+  },
+  "phrases": [
+   "10",
+   "6",
+   "7"
+  ]
+ }
+}

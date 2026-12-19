@@ -1,0 +1,535 @@
+{
+ "schemaVersion": 1,
+ "id": "bakery-10",
+ "version": 1,
+ "status": "complete",
+ "icon": "🧾",
+ "title": {
+  "en": "Bakery 10 · Counter basics",
+  "vi": "Tiệm bánh 10 · Cơ bản tại quầy"
+ },
+ "canDo": {
+  "en": "I can greet a customer, state the price and total, take cash or card, give change, and offer a receipt.",
+  "vi": "Tôi có thể chào khách, báo giá và tổng tiền, nhận tiền mặt hoặc thẻ, thối tiền và đưa hóa đơn."
+ },
+ "taskOutcome": {
+  "en": "You greeted Hannah at the counter, stated the $9.50 total, gave 50 cents change and offered a receipt.",
+  "vi": "Bạn đã chào Hannah tại quầy, báo tổng $9.50, thối 50 xu chính xác và hỏi đưa hóa đơn.",
+  "can": {
+   "en": "Serve a customer and ring up a bakery sale",
+   "vi": "Phục vụ khách và tính tiền tại quầy bánh"
+  }
+ },
+ "missions": [
+  {
+   "id": "bakery-counter",
+   "en": "Read two prices at a store aloud in Canadian style (e.g., $3.50 = “three fifty”, $9.50 = “nine fifty”). Tap Done when you did it.",
+   "vi": "Đọc to hai mức giá ở cửa hàng theo kiểu Canada (vd: $3.50 = “three fifty”, $9.50 = “nine fifty”). Làm xong thì chạm Xong."
+  }
+ ],
+ "hero": {
+  "character": "hannah",
+  "scene": "cafe",
+  "hookEn": "First customer at the counter! Serve Hannah with clear prices and change.",
+  "hookVi": "Vị khách đầu tiên tại quầy! Phục vụ Hannah với giá tiền và tiền thối rõ ràng nhé."
+ },
+ "sceneCard": {
+  "place": {
+   "vi": "Quầy thu ngân tiệm bánh"
+  },
+  "goal": {
+   "vi": "Hôm nay: chào khách, báo giá, tính tổng, nhận tiền mặt hoặc thẻ và đưa hóa đơn."
+  }
+ },
+ "words": [
+  {
+   "word": "price",
+   "vi": "giá tiền",
+   "picture": "🏷️",
+   "stress": "PRICE",
+   "lineRef": "2"
+  },
+  {
+   "word": "total",
+   "vi": "tổng cộng",
+   "picture": "🧮",
+   "stress": "TOtal",
+   "lineRef": "4"
+  },
+  {
+   "word": "cash",
+   "vi": "tiền mặt",
+   "picture": "💵",
+   "stress": "CASH",
+   "lineRef": "5"
+  },
+  {
+   "word": "card",
+   "vi": "thẻ thanh toán",
+   "picture": "💳",
+   "stress": "CARD",
+   "lineRef": "5"
+  },
+  {
+   "word": "change",
+   "vi": "tiền thối",
+   "picture": "🪙",
+   "stress": "CHANGE",
+   "lineRef": "6"
+  },
+  {
+   "word": "receipt",
+   "vi": "hóa đơn",
+   "picture": "🧾",
+   "stress": "reCEIPT",
+   "lineRef": "7"
+  }
+ ],
+ "soundFocus": {
+  "target": "ee-i",
+  "titleVi": "Âm ee dài và i ngắn",
+  "titleEn": "Long ee vs short i",
+  "tipVi": "Kéo dài âm ee trong receipt và sweet, đọc gọn âm i trong bill.",
+  "items": [
+   "receipt",
+   "sweet",
+   "bill"
+  ],
+  "endings": {
+   "receipt": "ee",
+   "sweet": "ee",
+   "bill": "i"
+  }
+ },
+ "roles": {
+  "you": {
+   "en": "Counter helper",
+   "vi": "Nhân viên quầy bánh"
+  },
+  "other": {
+   "en": "Customer",
+   "vi": "Khách hàng"
+  }
+ },
+ "phrases": [
+  {
+   "id": "1",
+   "n": 1,
+   "en": "Good morning! How can I help you?",
+   "vi": "Chào buổi sáng! Tôi có thể giúp gì cho bạn ạ?",
+   "keywords": [
+    "morning",
+    "help"
+   ]
+  },
+  {
+   "id": "2",
+   "n": 2,
+   "en": "The price is three fifty for one muffin.",
+   "vi": "Giá một bánh muffin là ba đô năm mươi xu ($3.50) ạ.",
+   "keywords": [
+    "price",
+    [
+     "three",
+     "3"
+    ],
+    [
+     "fifty",
+     "50"
+    ],
+    "muffin"
+   ]
+  },
+  {
+   "id": "3",
+   "n": 3,
+   "en": "A fresh loaf of bread is six dollars.",
+   "vi": "Một ổ bánh mì tươi giá sáu đô ($6.00) ạ.",
+   "keywords": [
+    "loaf",
+    "bread",
+    [
+     "six",
+     "6"
+    ],
+    "dollars"
+   ]
+  },
+  {
+   "id": "4",
+   "n": 4,
+   "en": "Your total is nine fifty.",
+   "vi": "Tổng cộng của bạn là chín đô năm mươi xu ($9.50) ạ.",
+   "keywords": [
+    "total",
+    [
+     "nine",
+     "9"
+    ],
+    [
+     "fifty",
+     "50"
+    ]
+   ]
+  },
+  {
+   "id": "5",
+   "n": 5,
+   "en": "Will that be cash or card?",
+   "vi": "Bạn trả tiền mặt hay thẻ ạ?",
+   "keywords": [
+    "cash",
+    "card"
+   ]
+  },
+  {
+   "id": "6",
+   "n": 6,
+   "en": "Out of ten dollars, your change is fifty cents.",
+   "vi": "Nhận mười đô, tiền thối của bạn là năm mươi xu ($0.50) ạ.",
+   "keywords": [
+    [
+     "ten",
+     "10"
+    ],
+    "change",
+    [
+     "fifty",
+     "50"
+    ],
+    "cents"
+   ]
+  },
+  {
+   "id": "7",
+   "n": 7,
+   "en": "Would you like your receipt?",
+   "vi": "Bạn có lấy hóa đơn không ạ?",
+   "keywords": [
+    "receipt"
+   ]
+  },
+  {
+   "id": "8",
+   "n": 8,
+   "en": "You can tap your card right here.",
+   "vi": "Bạn chạm thẻ ngay đây ạ.",
+   "keywords": [
+    "tap",
+    "card"
+   ]
+  },
+  {
+   "id": "9",
+   "n": 9,
+   "en": "One moment, please. Let me check the price.",
+   "vi": "Xin chờ một chút ạ. Để tôi kiểm tra giá.",
+   "keywords": [
+    "moment",
+    "check",
+    "price"
+   ]
+  },
+  {
+   "id": "10",
+   "n": 10,
+   "en": "Here is your bag and receipt. Have a great day!",
+   "vi": "Túi bánh và hóa đơn của bạn đây ạ. Chúc bạn một ngày tốt lành!",
+   "keywords": [
+    "bag",
+    "receipt",
+    "great",
+    "day"
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "en": "Canadian spoken prices: $2.50 = “two fifty”, $3.50 = “three fifty”, $6.00 = “six dollars”, $9.50 = “nine fifty”.",
+   "vi": "Cách đọc giá kiểu Canada: $2.50 = “two fifty”, $3.50 = “three fifty”, $6.00 = “six dollars”, $9.50 = “nine fifty”."
+  },
+  {
+   "en": "Arithmetic check: $3.50 muffin + $6.00 loaf = $9.50 total. $10.00 cash − $9.50 = $0.50 change (fifty cents). In Canada, basic bread and muffins of 6+ are often GST-exempt; single pastries may have tax added at the register.",
+   "vi": "Kiểm tra cộng trừ: $3.50 muffin + $6.00 ổ bánh mì = $9.50. Khách đưa $10.00 − $9.50 = $0.50 tiền thối (năm mươi xu)."
+  }
+ ],
+ "dialogue": {
+  "title": {
+   "en": "Serving a morning customer",
+   "vi": "Phục vụ khách buổi sáng"
+  },
+  "character": "hannah",
+  "lines": [
+   {
+    "speaker": "other",
+    "en": "Hi! Everything smells so fresh today.",
+    "vi": "Chào bạn! Hôm nay mọi thứ thơm quá."
+   },
+   {
+    "speaker": "you",
+    "phrase": "1"
+   },
+   {
+    "speaker": "other",
+    "en": "What is the price of that blueberry muffin in the case?",
+    "vi": "Bánh muffin việt quất trong tủ kính giá bao nhiêu vậy?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "2"
+   },
+   {
+    "speaker": "other",
+    "en": "Great, I will take one muffin and one white loaf of bread from the shelf. How much is the loaf?",
+    "vi": "Tuyệt, cho mình một bánh muffin và một ổ bánh mì trắng trên kệ. Ổ bánh mì bao nhiêu tiền?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "3"
+   },
+   {
+    "speaker": "other",
+    "en": "Sounds good! Can you pack one muffin and one loaf in a bag? What is my total? Do you take cash or card?",
+    "vi": "Nghe ổn đấy! Bạn đóng một muffin và một ổ bánh mì vào túi nhé? Tổng cộng bao nhiêu? Tiệm nhận tiền mặt hay thẻ?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "4"
+   },
+   {
+    "speaker": "other",
+    "en": "Nine fifty, nice! I will pay cash today — here is a ten-dollar bill. Sorry, I almost handed the wrong bill! How much change do I get?",
+    "vi": "Chín đô rưỡi, tuyệt! Hôm nay mình trả tiền mặt — tờ mười đô đây. Xin lỗi, suýt nữa mình đưa nhầm tờ tiền! Mình nhận lại bao nhiêu tiền thối?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "6"
+   },
+   {
+    "speaker": "other",
+    "en": "Fifty cents change — thank you! Do I get a receipt?",
+    "vi": "Năm mươi xu tiền thối — cảm ơn bạn! Mình có hóa đơn không?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "7"
+   },
+   {
+    "speaker": "other",
+    "en": "Yes, please! Next time I will pay by card and get a fresh bun and sweet pie with fruit filling too.",
+    "vi": "Có chứ! Lần sau mình sẽ trả bằng thẻ và mua thêm bánh tròn tươi cùng bánh pie nhân trái cây nữa."
+   },
+   {
+    "speaker": "you",
+    "phrase": "10"
+   }
+  ],
+  "gist": {
+   "line": 8,
+   "question": {
+    "vi": "Hannah đưa tờ tiền bao nhiêu đô để trả?"
+   },
+   "options": [
+    {
+     "vi": "Tờ mười đô."
+    },
+    {
+     "vi": "Tờ hai mươi đô."
+    },
+    {
+     "vi": "Tờ năm đô."
+    }
+   ],
+   "answer": 0
+  }
+ },
+ "chunks": [
+  "1",
+  "2",
+  "4",
+  "5",
+  "7"
+ ],
+ "listenPick": [
+  {
+   "phrase": "1",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Chào buổi sáng! Tôi có thể giúp gì cho bạn ạ?"
+    },
+    {
+     "vi": "Bạn trả tiền mặt hay thẻ ạ?"
+    },
+    {
+     "vi": "Bạn chạm thẻ ngay đây ạ."
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "4",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Tổng cộng của bạn là chín đô năm mươi xu ($9.50) ạ."
+    },
+    {
+     "vi": "Giá một bánh muffin là ba đô năm mươi xu ($3.50) ạ."
+    },
+    {
+     "vi": "Xin chờ một chút ạ. Để tôi kiểm tra giá."
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "6",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Nhận mười đô, tiền thối của bạn là năm mươi xu ($0.50) ạ."
+    },
+    {
+     "vi": "Bạn có lấy hóa đơn không ạ?"
+    },
+    {
+     "vi": "Một ổ bánh mì tươi giá sáu đô ($6.00) ạ."
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "5",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "7",
+   "kind": "meaning"
+  }
+ ],
+ "roleplays": [
+  {
+   "id": "bakery-counter",
+   "icon": "🧾",
+   "title": {
+    "en": "Ring up Hannah at the counter",
+    "vi": "Tính tiền cho Hannah tại quầy"
+   },
+   "goal": {
+    "en": "Greet Hannah, give the price and $9.50 total, make 50 cents change, and offer a receipt.",
+    "vi": "Chào Hannah, báo giá và tổng $9.50, thối 50 xu và hỏi hóa đơn."
+   },
+   "character": "hannah",
+   "mood": "greeting",
+   "turns": [
+    {
+     "other": {
+      "en": "Hi there! Good morning.",
+      "vi": "Chào bạn! Chào buổi sáng."
+     },
+     "you": [
+      "1"
+     ],
+     "hint": {
+      "vi": "Chào buổi sáng và hỏi giúp gì được"
+     },
+     "mood": "greeting"
+    },
+    {
+     "other": {
+      "en": "What is the price for one muffin? I did not see the price label.",
+      "vi": "Giá một bánh muffin là bao nhiêu? Mình không thấy nhãn giá."
+     },
+     "you": [
+      "2"
+     ],
+     "hint": {
+      "vi": "Báo giá ba đô năm mươi xu cho một bánh muffin"
+     },
+     "reply": {
+      "en": "Great! One muffin and one six-dollar loaf of bread, please.",
+      "vi": "Tuyệt! Cho mình một bánh muffin và một ổ bánh mì sáu đô nhé."
+     }
+    },
+    {
+     "other": {
+      "en": "What is my total? And can I pay cash or card?",
+      "vi": "Tổng cộng của mình bao nhiêu? Mình trả tiền mặt hay thẻ được không?"
+     },
+     "you": [
+      "4"
+     ],
+     "hint": {
+      "vi": "Báo tổng cộng chín đô năm mươi xu"
+     },
+     "reply": {
+      "en": "Nine fifty total — great price!",
+      "vi": "Tổng chín đô rưỡi — giá hợp lý quá!"
+     }
+    },
+    {
+     "other": {
+      "en": "Can I pay now?",
+      "vi": "Mình thanh toán bây giờ được chưa?"
+     },
+     "you": [
+      "5"
+     ],
+     "hint": {
+      "vi": "Hỏi trả tiền mặt hay thẻ"
+     },
+     "reply": {
+      "en": "Cash today, not card! Here is ten dollars cash.",
+      "vi": "Hôm nay trả tiền mặt, không quẹt thẻ! Mười đô tiền mặt đây."
+     }
+    },
+    {
+     "other": {
+      "en": "Do I get change back from ten dollars cash?",
+      "vi": "Mình có tiền thối lại từ tờ mười đô tiền mặt không?"
+     },
+     "you": [
+      "6"
+     ],
+     "hint": {
+      "vi": "Nói nhận mười đô, tiền thối năm mươi xu"
+     },
+     "reply": {
+      "en": "Fifty cents change — right on the dot!",
+      "vi": "Năm mươi xu tiền thối — chuẩn xác luôn!"
+     }
+    },
+    {
+     "other": {
+      "en": "Thanks! Can I get a receipt too?",
+      "vi": "Cảm ơn! Mình lấy hóa đơn luôn nhé?"
+     },
+     "you": [
+      "7",
+      "10"
+     ],
+     "hint": {
+      "vi": "Hỏi có lấy hóa đơn không hoặc đưa túi và hóa đơn"
+     },
+     "reply": {
+      "en": "Yes, thanks for the receipt and change! See you soon.",
+      "vi": "Vâng, cảm ơn hóa đơn và tiền thối nhé! Hẹn gặp lại."
+     },
+     "mood": "happy"
+    }
+   ]
+  }
+ ],
+ "sos": {
+  "title": {
+   "en": "When you are unsure at the counter",
+   "vi": "Khi không chắc tại quầy thu ngân"
+  },
+  "phrases": [
+   "9",
+   "5",
+   "8"
+  ]
+ }
+}

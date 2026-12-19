@@ -1,0 +1,500 @@
+{
+ "schemaVersion": 1,
+ "id": "bakery-14",
+ "version": 1,
+ "status": "complete",
+ "icon": "🛠️",
+ "title": {
+  "en": "Bakery 14 · Problems",
+  "vi": "Tiệm bánh 14 · Xử lý sự cố"
+ },
+ "canDo": {
+  "en": "I can stay calm when there is a problem, say sorry for a wrong or missing item, ask the customer to wait, and check with manager Anna to fix it.",
+  "vi": "Tôi có thể giữ bình tĩnh khi có sự cố, xin lỗi khi nhầm hoặc thiếu món, mời khách chờ và hỏi quản lý Anna để khắc phục."
+ },
+ "taskOutcome": {
+  "en": "You stayed calm for Karen's wrong box and missing muffin, apologized, asked her to wait and checked with Anna to fix it.",
+  "vi": "Bạn đã giữ bình tĩnh khi Karen bị nhầm hộp và thiếu bánh muffin, xin lỗi, mời khách chờ và nhờ chị Anna xử lý.",
+  "can": {
+   "en": "Handle bakery order problems calmly",
+   "vi": "Xử lý bình tĩnh các sự cố đơn bánh"
+  }
+ },
+ "missions": [
+  {
+   "id": "bakery-problems",
+   "en": "Practise the calm three-step reply aloud: “I am sorry about that. Please wait one moment. Let me check with my manager so we can fix it.” Tap Done when you did it.",
+   "vi": "Tập đọc to câu phản hồi 3 bước bình tĩnh: “I am sorry about that. Please wait one moment. Let me check with my manager so we can fix it.” Làm xong thì chạm Xong."
+  }
+ ],
+ "hero": {
+  "character": "karen",
+  "scene": "cafe",
+  "hookEn": "Karen's pickup box has the wrong item! Stay calm and fix it with manager Anna.",
+  "hookVi": "Hộp bánh đến lấy của Karen bị nhầm món! Giữ bình tĩnh và khắc phục cùng quản lý Anna nhé."
+ },
+ "sceneCard": {
+  "place": {
+   "vi": "Quầy bánh — xử lý sự cố"
+  },
+  "goal": {
+   "vi": "Hôm nay: giữ bình tĩnh, xin lỗi, kiểm tra đơn và báo quản lý sửa lỗi."
+  }
+ },
+ "words": [
+  {
+   "word": "problem",
+   "vi": "vấn đề / sự cố",
+   "picture": "❗",
+   "stress": "PROBlem",
+   "lineRef": "1"
+  },
+  {
+   "word": "wrong",
+   "vi": "nhầm / sai",
+   "picture": "❌",
+   "stress": "WRONG",
+   "lineRef": "2"
+  },
+  {
+   "word": "missing",
+   "vi": "bị thiếu",
+   "picture": "🔎",
+   "stress": "MISSing",
+   "lineRef": "3"
+  },
+  {
+   "word": "sorry",
+   "vi": "xin lỗi",
+   "picture": "🙏",
+   "stress": "SORry",
+   "lineRef": "2"
+  },
+  {
+   "word": "wait",
+   "vi": "chờ đợi",
+   "picture": "⏳",
+   "stress": "WAIT",
+   "lineRef": "5"
+  },
+  {
+   "word": "fix",
+   "vi": "sửa / khắc phục",
+   "picture": "🛠️",
+   "stress": "FIX",
+   "lineRef": "6"
+  }
+ ],
+ "soundFocus": {
+  "target": "word-stress",
+  "titleVi": "Trọng âm từ",
+  "titleEn": "Word stress",
+  "tipVi": "Nhấn mạnh âm tiết đầu tiên: PROB-lem, MISS-ing, SOR-ry.",
+  "items": [
+   "problem",
+   "missing",
+   "sorry"
+  ]
+ },
+ "roles": {
+  "you": {
+   "en": "Counter helper",
+   "vi": "Nhân viên quầy bánh"
+  },
+  "other": {
+   "en": "Customer",
+   "vi": "Khách hàng"
+  }
+ },
+ "phrases": [
+  {
+   "id": "1",
+   "n": 1,
+   "en": "Oh no, what is the problem with your order?",
+   "vi": "Ôi, đơn hàng của bạn gặp vấn đề gì vậy ạ?",
+   "keywords": [
+    "problem",
+    "order"
+   ]
+  },
+  {
+   "id": "2",
+   "n": 2,
+   "en": "I am very sorry, you got the wrong box.",
+   "vi": "Tôi rất xin lỗi, bạn đã nhận nhầm hộp ạ.",
+   "keywords": [
+    "sorry",
+    "wrong",
+    "box"
+   ]
+  },
+  {
+   "id": "3",
+   "n": 3,
+   "en": "I am sorry a muffin is missing from your bag.",
+   "vi": "Tôi xin lỗi vì trong túi của bạn bị thiếu một bánh muffin ạ.",
+   "keywords": [
+    "sorry",
+    "muffin",
+    "missing",
+    "bag"
+   ]
+  },
+  {
+   "id": "4",
+   "n": 4,
+   "en": "May I check your receipt and name on the label?",
+   "vi": "Tôi xem hóa đơn và tên trên nhãn hộp của bạn được không ạ?",
+   "keywords": [
+    "check",
+    "receipt",
+    "name",
+    "label"
+   ]
+  },
+  {
+   "id": "5",
+   "n": 5,
+   "en": "Please wait one moment. Let me check with my manager.",
+   "vi": "Xin vui lòng chờ một chút ạ. Để tôi hỏi quản lý của tôi.",
+   "keywords": [
+    "wait",
+    "moment",
+    "check",
+    "manager"
+   ]
+  },
+  {
+   "id": "6",
+   "n": 6,
+   "en": "We will fix this problem right away.",
+   "vi": "Chúng tôi sẽ khắc phục vấn đề này ngay lập tức ạ.",
+   "keywords": [
+    "fix",
+    "problem",
+    "right"
+   ]
+  },
+  {
+   "id": "7",
+   "n": 7,
+   "en": "Here is the right box with your fresh pastry, cookie, and pie.",
+   "vi": "Đây là đúng hộp của bạn gồm bánh ngọt tươi, bánh quy và bánh pie ạ.",
+   "keywords": [
+    "right",
+    "box",
+    "pastry",
+    "cookie",
+    "pie"
+   ]
+  },
+  {
+   "id": "8",
+   "n": 8,
+   "en": "Sorry for the wait! Thank you for telling me.",
+   "vi": "Xin lỗi đã để bạn chờ! Cảm ơn bạn đã báo cho tôi biết ạ.",
+   "keywords": [
+    "sorry",
+    "wait",
+    "thank"
+   ]
+  },
+  {
+   "id": "9",
+   "n": 9,
+   "en": "Anna can fix the total or refund your card.",
+   "vi": "Chị Anna có thể sửa tổng tiền hoặc hoàn tiền vào thẻ cho bạn ạ.",
+   "keywords": [
+    "anna",
+    "fix",
+    "total",
+    "card"
+   ]
+  },
+  {
+   "id": "10",
+   "n": 10,
+   "en": "If there is an allergy problem, I will check with my manager before any remake.",
+   "vi": "Nếu có vấn đề dị ứng, tôi sẽ hỏi quản lý trước khi làm lại ạ.",
+   "keywords": [
+    "allergy",
+    "problem",
+    "check",
+    "manager"
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "en": "Calm 3-step formula for any bakery problem: 1) Say sorry (“I am sorry about that.”), 2) Check the receipt/label, 3) Ask them to wait while you check with manager Anna to fix it.",
+   "vi": "Công thức 3 bước bình tĩnh khi có sự cố: 1) Xin lỗi (“I am sorry about that.”), 2) Xem hóa đơn/nhãn hộp, 3) Mời khách chờ để hỏi quản lý Anna khắc phục."
+  },
+  {
+   "en": "Never argue with a customer — stay polite, call manager Anna for refunds, wrong orders, or allergy concerns.",
+   "vi": "Không tranh cãi với khách — giữ thái độ lịch sự, gọi quản lý Anna khi cần hoàn tiền, đổi đơn nhầm hay liên quan đến dị ứng."
+  }
+ ],
+ "dialogue": {
+  "title": {
+   "en": "Fixing a wrong pickup box",
+   "vi": "Khắc phục hộp bánh lấy nhầm"
+  },
+  "character": "karen",
+  "lines": [
+   {
+    "speaker": "other",
+    "en": "Excuse me! There is a problem with my pickup order.",
+    "vi": "Xin lỗi bạn! Đơn đến lấy của mình có vấn đề rồi."
+   },
+   {
+    "speaker": "you",
+    "phrase": "1"
+   },
+   {
+    "speaker": "other",
+    "en": "I got the wrong box! My apple pie is here, but my blueberry muffin is missing.",
+    "vi": "Mình nhận nhầm hộp rồi! Bánh pie táo thì có, nhưng bị thiếu bánh muffin việt quất."
+   },
+   {
+    "speaker": "you",
+    "phrase": "4"
+   },
+   {
+    "speaker": "other",
+    "en": "Here is my receipt — the name is Karen Lee, the date and price total are right, and my phone is on the label. I paid by card, not cash, so no change needed.",
+    "vi": "Hóa đơn của mình đây — tên là Karen Lee, ngày và tổng giá đúng rồi, số điện thoại có trên nhãn. Mình trả bằng thẻ, không phải tiền mặt, nên không cần tiền thối."
+   },
+   {
+    "speaker": "you",
+    "phrase": "2"
+   },
+   {
+    "speaker": "other",
+    "en": "Yes, wrong box and one muffin is missing! Good thing I have no nuts, dairy, or gluten allergy. Can you fix it? I have to leave in ten minutes.",
+    "vi": "Đúng, nhầm hộp và thiếu một bánh muffin! May là mình không dị ứng hạt, sữa hay gluten. Bạn sửa giúp được không? Mười phút nữa mình phải đi rồi."
+   },
+   {
+    "speaker": "you",
+    "phrase": "3"
+   },
+   {
+    "speaker": "other",
+    "en": "Thank you for saying sorry. Do I need to wait long?",
+    "vi": "Cảm ơn bạn đã xin lỗi. Mình có phải chờ lâu không?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "5"
+   },
+   {
+    "speaker": "other",
+    "en": "Okay, I will wait right here while you check with Anna.",
+    "vi": "Được, mình chờ ngay đây trong lúc bạn hỏi chị Anna."
+   },
+   {
+    "speaker": "you",
+    "phrase": "6"
+   },
+   {
+    "speaker": "other",
+    "en": "Great! Thank you for helping fix the problem so quickly.",
+    "vi": "Tuyệt! Cảm ơn đã giúp xử lý sự cố nhanh như vậy nhé."
+   },
+   {
+    "speaker": "you",
+    "phrase": "8"
+   }
+  ],
+  "gist": {
+   "line": 6,
+   "question": {
+    "vi": "Karen nói bao lâu nữa cô ấy phải rời đi?"
+   },
+   "options": [
+    {
+     "vi": "Mười phút nữa."
+    },
+    {
+     "vi": "Ba mươi phút nữa."
+    },
+    {
+     "vi": "Một tiếng nữa."
+    }
+   ],
+   "answer": 0
+  }
+ },
+ "chunks": [
+  "1",
+  "2",
+  "3",
+  "5",
+  "6"
+ ],
+ "listenPick": [
+  {
+   "phrase": "1",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Ôi, đơn hàng của bạn gặp vấn đề gì vậy ạ?"
+    },
+    {
+     "vi": "Tôi rất xin lỗi, bạn đã nhận nhầm hộp ạ."
+    },
+    {
+     "vi": "Tôi xem hóa đơn và tên trên nhãn hộp của bạn được không ạ?"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "3",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Tôi xin lỗi vì trong túi của bạn bị thiếu một bánh muffin ạ."
+    },
+    {
+     "vi": "Xin vui lòng chờ một chút ạ. Để tôi hỏi quản lý của tôi."
+    },
+    {
+     "vi": "Chị Anna có thể sửa tổng tiền hoặc hoàn tiền vào thẻ cho bạn ạ."
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "6",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Chúng tôi sẽ khắc phục vấn đề này ngay lập tức ạ."
+    },
+    {
+     "vi": "Xin lỗi đã để bạn chờ! Cảm ơn bạn đã báo cho tôi biết ạ."
+    },
+    {
+     "vi": "Đây là đúng hộp của bạn gồm bánh ngọt tươi, bánh quy và bánh pie ạ."
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "2",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "5",
+   "kind": "meaning"
+  }
+ ],
+ "roleplays": [
+  {
+   "id": "bakery-problems",
+   "icon": "🛠️",
+   "title": {
+    "en": "Fix Karen's order problem",
+    "vi": "Khắc phục sự cố đơn bánh của Karen"
+   },
+   "goal": {
+    "en": "Ask about the problem, apologize for the wrong box or missing muffin, ask her to wait, and check with Anna to fix it.",
+    "vi": "Hỏi vấn đề, xin lỗi vì nhầm hộp hoặc thiếu bánh, mời khách chờ và hỏi Anna khắc phục."
+   },
+   "character": "karen",
+   "mood": "listening",
+   "turns": [
+    {
+     "other": {
+      "en": "Excuse me! There is a problem with my pickup box.",
+      "vi": "Xin lỗi! Hộp bánh đến lấy của mình có vấn đề."
+     },
+     "you": [
+      "1"
+     ],
+     "hint": {
+      "vi": "Hỏi đơn hàng gặp vấn đề gì"
+     },
+     "reply": {
+      "en": "I got the wrong box and a muffin is missing!",
+      "vi": "Mình nhận nhầm hộp và bị thiếu một bánh muffin!"
+     }
+    },
+    {
+     "other": {
+      "en": "Can you look at my receipt? My name and phone are right on it, and I paid by card so no change needed.",
+      "vi": "Bạn xem hóa đơn của mình được không? Tên và số điện thoại ở ngay trên đó, mình trả thẻ nên không cần tiền thối."
+     },
+     "you": [
+      "4"
+     ],
+     "hint": {
+      "vi": "Hỏi xem hóa đơn và tên trên nhãn"
+     }
+    },
+    {
+     "other": {
+      "en": "See? Wrong box and a missing muffin! I am short on time today.",
+      "vi": "Thấy chưa? Nhầm hộp và thiếu một bánh muffin! Hôm nay mình hơi gấp thời gian."
+     },
+     "you": [
+      "2",
+      "3"
+     ],
+     "hint": {
+      "vi": "Xin lỗi vì nhận nhầm hộp hoặc bị thiếu bánh muffin"
+     },
+     "reply": {
+      "en": "Thank you for saying sorry. Can we pack the right box and fix this?",
+      "vi": "Cảm ơn đã xin lỗi. Mình đóng lại đúng hộp và khắc phục được không?"
+     }
+    },
+    {
+     "other": {
+      "en": "Should I wait here?",
+      "vi": "Mình chờ ở đây nhé?"
+     },
+     "you": [
+      "5"
+     ],
+     "hint": {
+      "vi": "Mời khách chờ một chút để hỏi quản lý"
+     },
+     "reply": {
+      "en": "Okay, I will wait while you check with Anna.",
+      "vi": "Được, mình chờ bạn hỏi chị Anna."
+     }
+    },
+    {
+     "other": {
+      "en": "Can you fix the problem now?",
+      "vi": "Bây giờ xử lý xong vấn đề chưa?"
+     },
+     "you": [
+      "6",
+      "8"
+     ],
+     "hint": {
+      "vi": "Nói sẽ khắc phục vấn đề ngay lập tức hoặc xin lỗi đã để chờ"
+     },
+     "reply": {
+      "en": "Thank you for fixing the problem so nicely!",
+      "vi": "Cảm ơn bạn đã khắc phục vấn đề rất chu đáo!"
+     },
+     "mood": "happy"
+    }
+   ]
+  }
+ ],
+ "sos": {
+  "title": {
+   "en": "When a customer reports a problem",
+   "vi": "Khi khách báo có sự cố"
+  },
+  "phrases": [
+   "5",
+   "2",
+   "9"
+  ]
+ }
+}
