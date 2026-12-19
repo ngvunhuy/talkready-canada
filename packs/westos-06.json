@@ -129,9 +129,8 @@
    "en": "One large Westos Royal, no onion.",
    "vi": "Một bánh Westos Royal cỡ lớn, không hành tây.",
    "keywords": [
-    "large",
     "royal",
-    "onion"
+    "no onion"
    ]
   },
   {
@@ -178,10 +177,8 @@
    "en": "Order up! Large Royal, no onion!",
    "vi": "Có món rồi! Royal lớn, không hành!",
    "keywords": [
-    "order",
-    "large",
-    "royal",
-    "onion"
+    "order up",
+    "no onion"
    ]
   },
   {
