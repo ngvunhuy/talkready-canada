@@ -6,6 +6,7 @@ import { speak } from "../speech/tts.js";
 import { mountSpeakCheck } from "../ui/speak-check.js";
 import { avatar, guideId } from "../ui/characters.js";
 import { esc, bi, button, shuffle, listenRow } from "../ui/dom.js";
+import { isSimple } from "../admin-config.js";
 import { lockedForMe } from "../ui/packs.js";
 import { learn, noteEvent } from "./mistakes.js";
 import { loadExplanations } from "./explanations.js";
@@ -50,6 +51,8 @@ export async function renderPlacement(root, go) {
   let items = [], results = [], i = 0, widget = null;
   const cleanup = () => { if (widget) { widget.destroy(); widget = null; } };
   const after = () => root.querySelector("#pl-after");
+  const bar = () => root.querySelector("#pl-bar");
+  const viFirst = () => isSimple();
   const leave = () => { cleanup(); l.placementOffered = true; save(); go(state.onboarded ? "#/me" : "#/start"); };
 
   function intro() {
@@ -66,8 +69,10 @@ export async function renderPlacement(root, go) {
       '<p class="muted">' + bi("Café English for beginners. At the end you get one suggestion: a situation to start with. Every situation stays open.",
         "Tiếng Anh quán cà phê cho người mới. Cuối cùng bạn nhận được một gợi ý: tình huống nên học trước. Mọi tình huống vẫn mở.") + "</p>" +
       (prev ? '<p class="tiny muted">' + bi("Doing it again only changes the suggestion. Your progress stays.", "Làm lại chỉ thay đổi gợi ý. Tiến độ của bạn vẫn giữ nguyên.") + "</p>" : "") +
-      button({ en: "Start", vi: "Bắt đầu", kind: "primary", id: "pl-start" }) +
-      '<button class="link" id="pl-skip">' + (firstTime ? bi("Skip, I'll choose myself", "Bỏ qua, tôi tự chọn") : bi("Not now", "Để sau")) + "</button></div>";
+      '<div class="action-bar" id="pl-bar">' +
+        button({ en: "Start", vi: "Bắt đầu", kind: "primary", id: "pl-start", viFirst: viFirst() }) +
+        '<button class="link" id="pl-skip">' + (firstTime ? bi("Skip, I'll choose myself", "Bỏ qua, tôi tự chọn") : bi("Not now", "Để sau")) + "</button>" +
+      "</div></div>";
     root.querySelector("#pl-start").onclick = () => {
       if (missingTiers(c, packs).length) return notReady();
       try { items = sample(c, packs); } catch (e) { console.warn("Placement sample failed", e); return notReady(); }
@@ -94,9 +99,10 @@ export async function renderPlacement(root, go) {
 
   function record(it, smooth) {
     results.push({ tier: it.tier, packId: it.pack.id, smooth });
-    const nb = after().querySelector("#pl-next") || null;
-    if (!nb) after().insertAdjacentHTML("beforeend", button({ en: "Next", vi: "Tiếp theo", kind: "primary sticky", id: "pl-next" }));
-    after().querySelector("#pl-next").onclick = () => { cleanup(); i++; i < items.length ? show() : result(); };
+    const target = bar() || after();
+    const nb = target.querySelector("#pl-next") || null;
+    if (!nb) target.innerHTML = button({ en: "Next", vi: "Tiếp theo", kind: "primary", id: "pl-next", viFirst: viFirst() });
+    target.querySelector("#pl-next").onclick = () => { cleanup(); i++; i < items.length ? show() : result(); };
   }
 
   function show() {
@@ -109,9 +115,9 @@ export async function renderPlacement(root, go) {
     const options = shuffle([it.phrase, ...[...new Map(pool.map(p => [p.en, p])).values()].slice(0, 2)]);
     let replayed = false;
     root.innerHTML = '<div class="screen placement">' + head({ en: "What did you hear?", vi: "Bạn nghe thấy câu nào?" }) +
-      '<button class="btn secondary play-big" id="pl-play">🔊 <span>' + bi("Play again", "Nghe lại") + "</span></button>" +
       '<div class="options">' + options.map((o, k) => '<button class="option" data-k="' + k + '">' + esc(o.en) + "</button>").join("") + "</div>" +
-      '<div id="pl-after"></div></div>';
+      '<div id="pl-after"></div>' +
+      '<div class="action-bar" id="pl-bar"><button class="btn secondary play-big" id="pl-play">🔊 <span>' + bi("Play again", "Nghe lại") + "</span></button></div></div>";
     root.querySelector("#pl-play").onclick = () => { replayed = true; speak(it.phrase.en); };
     const btns = root.querySelectorAll(".option");
     btns.forEach(b => b.onclick = () => {
@@ -137,7 +143,7 @@ export async function renderPlacement(root, go) {
         '<div class="answer-line ' + (done || "") + '">' + (answer.length ? answer.map(x => '<span class="tile placed">' + esc(x.w) + "</span>").join("")
           : '<span class="placeholder">' + bi("Tap the words below", "Chạm vào các từ bên dưới") + "</span>") + "</div>" +
         '<div class="tiles">' + tiles.map((x, k) => '<button class="tile" data-t="' + k + '"' + (answer.includes(x) || done ? " disabled" : "") + ">" + esc(x.w) + "</button>").join("") + "</div>" +
-        '<div id="pl-after"></div></div>';
+        '<div id="pl-after"></div><div class="action-bar" id="pl-bar"></div></div>';
       root.querySelectorAll("[data-t]").forEach(b => b.onclick = () => {
         answer.push(tiles[+b.dataset.t]);
         if (answer.length < tiles.length) return render();
@@ -153,20 +159,21 @@ export async function renderPlacement(root, go) {
 
   // Self-check fallback asks how it felt, so the suggestion still responds without a microphone.
   function selfAsk(it) {
-    after().innerHTML = '<p class="muted center">' + bi("How did that feel?", "Bạn thấy thế nào?") + "</p>" +
-      '<div class="row2">' + button({ en: "Easy to say", vi: "Dễ nói", kind: "secondary", id: "pl-easy" }) + button({ en: "Hard to say", vi: "Khó nói", kind: "secondary", id: "pl-hard" }) + "</div>";
+    const target = bar() || after();
+    target.innerHTML = '<p class="muted center">' + bi("How did that feel?", "Bạn thấy thế nào?") + "</p>" +
+      '<div class="row2">' + button({ en: "Easy to say", vi: "Dễ nói", kind: "secondary", id: "pl-easy", viFirst: viFirst() }) + button({ en: "Hard to say", vi: "Khó nói", kind: "secondary", id: "pl-hard", viFirst: viFirst() }) + "</div>";
     return new Promise(res => {
-      after().querySelector("#pl-easy").onclick = () => { after().innerHTML = ""; res(true); };
-      after().querySelector("#pl-hard").onclick = () => { after().innerHTML = ""; res(false); };
+      target.querySelector("#pl-easy").onclick = () => { target.innerHTML = ""; res(true); };
+      target.querySelector("#pl-hard").onclick = () => { target.innerHTML = ""; res(false); };
     });
   }
 
   function speechCheck(it) {
     root.innerHTML = '<div class="screen placement">' + head({ en: "Say this in English", vi: "Nói câu này bằng tiếng Anh" }) +
-      '<div class="card prompt-vi">' + esc(it.phrase.vi) + "</div>" + '<div id="pl-box"></div><div id="pl-after"></div></div>';
+      '<div class="card prompt-vi">' + esc(it.phrase.vi) + "</div>" + '<div id="pl-box"></div><div id="pl-after"></div><div class="action-bar" id="pl-bar"></div></div>';
     let missed = null;
     widget = mountSpeakCheck(root.querySelector("#pl-box"), {
-      phrases: [it.phrase],
+      phrases: [it.phrase], bar: bar(),
       onAttempt: r => {
         if (r.self || r.pass || missed) return;
         missed = noteEvent({ kind: "speechCheck", src: "placement", packId: it.pack.id, phraseId: it.phrase.id, expected: it.phrase.en, got: r.heard, meaning: it.phrase.vi, pass: false, typed: !!r.typed });
@@ -192,14 +199,14 @@ export async function renderPlacement(root, go) {
         '<div class="bubble other static"><span class="who">' + esc(it.pack.roles.other.en) + " · " + esc(it.pack.roles.other.vi) + "</span>" +
           '<span class="line">' + esc(tr.other.en) + '</span><span class="vi">' + esc(tr.other.vi || "") + "</span>" + listenRow(tr.other.en, who || "other") + "</div>" +
         (tr.hint && tr.hint.vi ? '<div><button class="link" id="pl-hint">💡 ' + bi("Hint", "Gợi ý") + "</button></div>" : "") +
-        '<div id="pl-box"></div><div id="pl-after"></div></div>';
+        '<div id="pl-box"></div><div id="pl-after"></div><div class="action-bar" id="pl-bar"></div></div>';
       const log = ev => missed || (missed = noteEvent({ kind: "roleplay", src: "placement", packId: it.pack.id, scenarioId: it.rp.id, phraseId: tr.youPhrases[0].id,
         expected: tr.youPhrases.map(p => p.en).join(" "), meaning: tr.youPhrases.map(p => p.vi).join(" "), got: ev.got || "", ...ev,
         meta: { rp: it.rp.id, turn: t, other: { en: tr.other.en, vi: tr.other.vi || "" }, character: who } }));
       const hb = root.querySelector("#pl-hint");
       if (hb) hb.onclick = () => { hinted = true; hb.outerHTML = '<div class="card hint">💡 ' + esc(tr.hint.vi) + "</div>"; log({ hint: true }); };
       widget = mountSpeakCheck(root.querySelector("#pl-box"), {
-        phrases: tr.youPhrases,
+        phrases: tr.youPhrases, bar: bar(),
         onAttempt: r => { if (!r.self && !r.pass) log({ pass: false, got: r.heard, typed: !!r.typed }); },
         onDone: async r => {
           cleanup();
@@ -234,8 +241,10 @@ export async function renderPlacement(root, go) {
         (later.length ? '<p class="muted">' + bi("Earlier situations are saved in Review for later: ", "Các tình huống trước đó được lưu vào phần Ôn tập để ôn sau: ") +
           later.map(p => esc(p.title.en)).join(", ") + "</p>" : "") +
         '<p class="muted">🔓 ' + bi("This is only a suggestion. Every situation is open: you can start anywhere.", "Đây chỉ là gợi ý. Mọi tình huống đều mở: bạn có thể bắt đầu ở bất kỳ đâu.") + "</p>" +
-        button({ en: "Start here", vi: "Bắt đầu ở đây", kind: "primary", id: "pl-go" }) +
-        button({ en: "Choose a different situation", vi: "Chọn tình huống khác", kind: "secondary", id: "pl-other" }) + "</div>";
+        '<div class="action-bar" id="pl-bar">' +
+          button({ en: "Start here", vi: "Bắt đầu ở đây", kind: "primary", id: "pl-go", viFirst: viFirst() }) +
+          button({ en: "Choose a different situation", vi: "Chọn tình huống khác", kind: "secondary", id: "pl-other", viFirst: viFirst() }) +
+        "</div></div>";
       root.querySelector("#pl-go").onclick = () => go("#/pack/" + recId);
       root.querySelector("#pl-other").onclick = () => go("#/packs");
     }

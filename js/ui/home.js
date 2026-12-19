@@ -63,6 +63,7 @@ export async function renderHome(root, go) {
   const rec = todayRecord();
   const mins = toMinutes(rec.sec);
   const goal = state.settings.goalMin;
+  srs.seedWords(packs.filter(p => state.packs[p.id] && state.packs[p.id].lessons > 0));
   const due = srs.dueCount();
   const next = nextPack(open);
   const cb = comebackLevel(), fresh = freshPack(open, next), letter = currentRecap(packs, next);
@@ -108,6 +109,7 @@ export async function renderHome(root, go) {
 function renderSimpleHome(root, go, open, packs, all) {
   const next = nextPack(open);
   const cb = comebackLevel(), fresh = freshPack(open, next), letter = currentRecap(packs, next);
+  srs.seedWords(packs.filter(p => state.packs[p.id] && state.packs[p.id].lessons > 0));
   const due = srs.dueCount() > 0;
   const n = state.streak.count;
   const script = packs.filter(p => scriptLink(p)).sort((x, y) => String(state.packs[y.id].last || "").localeCompare(String(state.packs[x.id].last || "")))[0]; // the latest finished lesson's script

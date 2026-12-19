@@ -1,9 +1,10 @@
-import { esc, bi, button, shuffle } from "../../ui/dom.js";
+import { esc, bi, biVi, button, shuffle } from "../../ui/dom.js";
 import { speak } from "../../speech/tts.js";
 import { phraseLine } from "../../speech/audio.js";
 import { noteEvent } from "../../learning/mistakes.js";
 import { shortCard } from "../../learning/card.js";
 import { resolve } from "../../content-loader.js";
+import { isSimple } from "../../admin-config.js";
 
 // Hear a phrase, pick an answer. Options are rendered strictly by the item's kind (pack `listenPick`):
 // meaning = pictures / Vietnamese only, never English; discrimination = two English lines from this pack's dialogue.
@@ -53,13 +54,16 @@ export default {
       const say = () => speak(target.en, { line: phraseLine(pack, target) });
       let replayed = false;
       const q = item.kind === "discrimination" ? ["Which line did you hear?", "Bạn nghe thấy câu nào?"] : ["What does it mean?", "Câu bạn nghe có nghĩa là gì?"];
+      const viFirst = isSimple();
       body.innerHTML =
         '<p class="counter">' + (i + 1) + " / " + items.length + "</p>" +
         "<h2>" + bi(q[0], q[1]) + "</h2>" +
-        '<button class="btn secondary play-big" id="lp-play" aria-label="Play again / Nghe lại">🔊 <span>' + bi("Play again", "Nghe lại") + "</span></button>" +
         '<div class="options lp-' + item.kind + '" data-kind="' + item.kind + '">' + options.map((o, k) =>
           '<button class="option" data-k="' + k + '">' + optHTML(o) + "</button>").join("") + "</div>" +
-        '<div id="lp-after"></div>';
+        '<div id="lp-after"></div>' +
+        '<div class="action-bar" id="lp-bar">' +
+          '<button class="btn secondary play-big" id="lp-play" aria-label="Play again / Nghe lại">🔊 <span>' + (viFirst ? biVi("Play again", "Nghe lại") : bi("Play again", "Nghe lại")) + "</span></button>" +
+        "</div>";
       body.querySelector("#lp-play").onclick = () => { replayed = true; say(); };
       const btns = body.querySelectorAll(".option");
       btns.forEach(b => b.onclick = () => {
@@ -74,9 +78,10 @@ export default {
         body.querySelector("#lp-after").innerHTML =
           '<p class="feedback ' + (chosen.ok ? "good" : "try") + '">' +
             (chosen.ok ? bi("Correct!", "Đúng rồi!") : bi("Not quite. The answer is in green.", "Chưa đúng. Đáp án là câu màu xanh.")) + "</p>" +
-          (miss ? shortCard(miss) : '<div class="card lp-heard" id="lp-heard"><div class="en">' + esc(target.en) + '</div><div class="vi">' + esc(target.vi) + "</div></div>") +
-          button({ en: "Next", vi: "Tiếp theo", kind: "primary sticky", id: "lp-next" });
-        body.querySelector("#lp-next").onclick = () => { i++; i < items.length ? show() : ctx.next(); };
+          (miss ? shortCard(miss) : '<div class="card lp-heard" id="lp-heard"><div class="en">' + esc(target.en) + '</div><div class="vi">' + esc(target.vi) + "</div></div>");
+        const bar = body.querySelector("#lp-bar");
+        bar.innerHTML = button({ en: "Next", vi: "Tiếp theo", kind: "primary", id: "lp-next", viFirst });
+        bar.querySelector("#lp-next").onclick = () => { i++; i < items.length ? show() : ctx.next(); };
         if (!chosen.ok) say();
       });
       setTimeout(say, 250);

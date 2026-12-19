@@ -304,7 +304,7 @@ export function inferGrade({ attempts = [], hint = false, target = "" } = {}) {
   const texts = r => (r.transcripts && r.transcripts.length ? r.transcripts : [r.heard || ""]);
   const verified = r => !!(r && r.pass && !r.self && (!target || numbersMatch(target, texts(r))));
   const at = attempts.findIndex(verified);
-  const wrongNumber = at < 0 && attempts.some(r => r && r.pass && !r.self);
+  const wrongNumber = at < 0 && attempts.some(r => r && ((r.pass && !r.self) || (r.critical && r.critical.kind === "number")));
   const last = attempts[tries - 1] || null;
   const self = !!(last && last.self);
   const how = at >= 0 ? (attempts[at].typed ? "typed" : "spoken") : self ? "self" : last && last.typed ? "typed" : last ? "spoken" : null;

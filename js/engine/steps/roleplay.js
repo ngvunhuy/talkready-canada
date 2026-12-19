@@ -49,7 +49,9 @@ export default {
         '<div class="card goal"><div class="label">🎯 ' + bi("Your goal", "Mục tiêu của bạn") + "</div>" +
           '<div class="en">' + esc(rp.goal.en) + '</div><div class="vi">' + esc(rp.goal.vi) + "</div></div>" +
         '<p class="muted">' + bi("You are the " + pack.roles.you.en.toLowerCase() + ". Answer out loud.", "Bạn là " + pack.roles.you.vi.toLowerCase() + ". Hãy trả lời thành tiếng.") + "</p>" +
-        button({ en: "Start", vi: "Bắt đầu", kind: "primary sticky", id: "rp-start" }) + "</div>";
+        '<div class="action-bar" id="rp-bar">' +
+          button({ en: "Start", vi: "Bắt đầu", kind: "primary", id: "rp-start", viFirst: isSimple() }) +
+        "</div></div>";
       body.querySelector("#rp-start").onclick = turn;
     }
 
@@ -184,7 +186,7 @@ export default {
     }
 
     function done() {
-      const fb = buildFeedback(played, results);
+      const fb = buildFeedback(played, results, lv);
       fb.level = lv;
       ctx.markRoleplay(rp.id, fb);
       const offer = recordRun(pack.id, fb.reached);
@@ -222,8 +224,10 @@ export default {
         (avatar(guideId(), "happy", { cls: "sm", say: isGuest() ? bi("Guest mode: progress is not saved.", "Chế độ khách: tiến độ không được lưu.")
           : bi("Progress saved on this phone.", "Tiến độ đã được lưu trên điện thoại này.") })) +
         (standalone ? missionCardHTML(pack, missionFor(pack, rp.id)) : "") +
-        (standalone ? '<button class="link" id="rp-again">' + bi("Try this role-play again", "Luyện lại phần đóng vai này") + "</button>" : "") +
-        button({ en: standalone ? "Back to the situation" : "Next", vi: standalone ? "Về tình huống" : "Tiếp theo", kind: "primary sticky", id: "rp-next" }) + "</div>";
+        '<div class="action-bar" id="rp-bar">' +
+          (standalone ? '<button class="link" id="rp-again">' + bi("Try this role-play again", "Luyện lại phần đóng vai này") + "</button>" : "") +
+          button({ en: standalone ? "Back to the situation" : "Next", vi: standalone ? "Về tình huống" : "Tiếp theo", kind: "primary", id: "rp-next", viFirst: isSimple() }) +
+        "</div></div>";
       body.querySelector("#rp-next").onclick = () => ctx.next();
       wireMissions(body, pack);
       wireOffer(offer);

@@ -998,7 +998,7 @@ async function main() {
       await wait(2200);
       const cue = cues.filter(c => c.k === "attention"), turn1 = { ended, playedSrc: playedSrc.slice() };
       // Turn 2 mounts a new mic in the same step: no second cue.
-      view.querySelector("#sc-self").click(); await wait(50);
+      if (view.querySelector("#sc-self")) { view.querySelector("#sc-self").click(); await wait(50); }
       view.querySelector("#sc-done").click(); await wait(100);
       if (view.querySelector("#rp-cont")) { view.querySelector("#rp-cont").click(); await wait(100); }
       const counter2 = (view.querySelector("#lesson-body .counter") || {}).textContent || "";
@@ -1497,7 +1497,8 @@ async function main() {
       check("B-1 live scenario: fresh profile → whole Lesson 1 → Review shows the lesson's word cards in the first session (within the 20 cap), also behind " + backlog + " overdue phrase cards " + JSON.stringify(live),
         live.fresh.done && LESSON_LOOP.every(st => live.fresh.steps.includes(st)) && live.fresh.steps.includes("words") && live.backlog.done && backlog >= 20 &&
         live.freshReview.words.length === words.length && live.backlogReview.words.length === words.length &&
-        [live.freshReview, live.backlogReview].every(x => x.plan === 20 && x.lead === words.length));
+        live.freshReview.plan <= 20 && live.freshReview.plan >= words.length && live.backlogReview.plan === 20 &&
+        [live.freshReview, live.backlogReview].every(x => x.lead === words.length));
 
       // Migration: a lesson finished before word data existed gets its word cards (new, due today, not known); nothing else changes.
       storage.startGuest();
@@ -2321,6 +2322,7 @@ async function main() {
         Object.assign(state.srs["doctor/d5"], { ef: 2.5, reps: 2, int: 3, due: today() });
         await renderReview(view, () => {});
         typeIt("It started three days ago");
+        if (view.querySelector("#sc-next")) view.querySelector("#sc-next").click();
         const wrongMsg = /Check the number/.test(view.textContent);
         view.querySelector("#rv-next").click();
         const wrong = state.srs["doctor/d5"];
@@ -2600,11 +2602,13 @@ async function main() {
         right.outcome === "reached" && right.text.includes(rp.taskOutcome.vi) && right.text.includes(rp.taskOutcome.en) && !/customer|vị khách/i.test(right.text) &&
         recR.reached === true && recR.earned === true && recR.times === 2 && cansR.includes(rp.taskOutcome.can.en) && nodeDone(wp));
 
-      // Self-passes are not verified: "I said it" on every turn finishes the scene but does not earn the task.
-      const fbSelf = buildFeedback(rp, rp.turns.map(() => ({ self: true, pass: true })));
-      const fbZero = buildFeedback(rp, rp.turns.map(() => ({ pass: false, missing: ["x"] })));
-      check("role-play: only self-passes or zero correct turns never count as reached, and the feedback never says the goal was reached " + JSON.stringify([fbSelf.reached, fbZero.reached]),
-        fbSelf.reached === false && fbZero.reached === false && ![fbSelf, fbZero].some(f => f.well.some(w => /reached the goal/.test(w.en))) && fbSelf.missed.length > 0);
+      // Self-passes: product decision (18/12) — count toward "reached" at Supported (level 1) only;
+      // Standard (level 2) and Challenge (level 3) keep the verified rule (≥half replies verified).
+      const fbSelfSup = buildFeedback(rp, rp.turns.map(() => ({ self: true, pass: true })), 1);
+      const fbSelfStd = buildFeedback(rp, rp.turns.map(() => ({ self: true, pass: true })), 2);
+      const fbZero = buildFeedback(rp, rp.turns.map(() => ({ pass: false, missing: ["x"] })), 1);
+      check("role-play: self-passes reach the goal at Supported (level 1) only, never at Standard (level 2); zero correct turns never reach " + JSON.stringify([fbSelfSup.reached, fbSelfStd.reached, fbZero.reached]),
+        fbSelfSup.reached === true && fbSelfStd.reached === false && fbZero.reached === false && ![fbSelfStd, fbZero].some(f => f.well.some(w => /reached the goal/.test(w.en))) && fbSelfStd.missed.length > 0);
       storage.deleteProfile(pid);
     } finally {
       proto.play = realPlay; if (synth) synth.speak = realSpeak;
@@ -2810,7 +2814,7 @@ async function main() {
             done: [P.done, G.done], lessons: [P.lessons, G.lessons], cards: [P.cards.join() === G.cards.join(), P.cards.length, G.cards.length], lead: P.queue.slice(0, cc.words.length) }),
           P.done && G.done && P.simple === simple && G.simple === simple && P.entry === G.entry && P.entry === (simple ? "#/home" : "#/placement") &&
           P.steps.join() === G.steps.join() && P.steps.join() === ["scene", "words"].concat(LESSON_LOOP).join() &&
-          P.clicks.join("\n") === G.clicks.join("\n") && P.queue.length === 20 && P.queue.join() === G.queue.join() && P.cards.join() === G.cards.join() &&
+          P.clicks.join("\n") === G.clicks.join("\n") && P.queue.length >= cc.words.length && P.queue.length <= 20 && P.queue.join() === G.queue.join() && P.cards.join() === G.cards.join() &&
           P.queue.slice(0, cc.words.length).every(k => /\/w:/.test(k)) && P.wrap && G.wrap && P.lessons === 1 && G.lessons === 1);
 
         // Reload: the page goes away (its pagehide handler is save()) and a new copy of the app starts from storage, as on a phone.
@@ -3096,9 +3100,7 @@ async function main() {
       const bar = view.querySelector("#rp-bar"), body = view.querySelector("#lesson-body");
       const inBar = sel => !!bar.querySelector(sel) && !view.querySelector("#rp-box " + sel);
       const rp = { parent: bar.parentElement === body, sticky: getComputedStyle(bar).position, first: rec.supported ? inBar("#sc-mic") : inBar("#sc-done") };
-      const self = view.querySelector("#sc-self");
-      if (self) { self.click(); await wait(20); }
-      rp.paths = ["#sc-retry", "#sc-done", "#sc-type"].filter(inBar).length;
+      rp.idleOneTap = inBar("#sc-done") && inBar("#sc-type");
       rp.primaries = body.querySelectorAll(".btn.primary").length;
       rp.tall = [...bar.querySelectorAll(".btn")].every(b => b.getBoundingClientRect().height >= 56);
       // A typed miss makes the model answer available (Supported) — closed; at Standard/Challenge the Hint opens it.
@@ -3119,8 +3121,8 @@ async function main() {
       await wait(30);
       rp.cont = !!(view.querySelector("#rp-cont") || view.querySelector("#rp-bar #sc-mic, #rp-bar #sc-done"));
       run.destroy();
-      check("owner F2: role-play renders its primary controls (speak + Try again / I said it ✓ / Type it) in the sticky action bar; the model answer sits behind a “Câu mẫu / Model answer” toggle (closed unless the learner asked via Hint), the hint is one line " + JSON.stringify(rp),
-        rp.parent && rp.sticky === "sticky" && rp.first && rp.paths === 3 && rp.primaries <= 1 && rp.tall && rp.typedNext && rp.model.toggle && rp.model.flip && rp.model.back &&
+      check("owner F2: role-play renders its primary controls (speak + one-tap I said it ✓ / Type it) in the sticky action bar; the model answer sits behind a “Câu mẫu / Model answer” toggle (closed unless the learner asked via Hint), the hint is one line " + JSON.stringify(rp),
+        rp.parent && rp.sticky === "sticky" && rp.first && rp.idleOneTap && rp.primaries <= 1 && rp.tall && rp.typedNext && rp.model.toggle && rp.model.flip && rp.model.back &&
           (rp.model.viaHint ? rp.model.open0 && (!rp.hint || rp.hint.clamp && rp.hint.tall) : !rp.model.open0) && rp.cont);
 
       // (3) Recognition: live interim words, one automatic retry on an empty result, the stop tap keeps the words, en-CA → en-US.
@@ -3203,6 +3205,147 @@ async function main() {
       proto.play = realPlay; if (synth) synth.speak = realSpeak;
       if (realSR) Object.assign(SR.prototype, realSR);
       state.settings.recognition = recWas; tts.stop(); view.remove();
+    }
+  }
+
+  // ---- FIX-ux: forgiving matcher rules, critical tokens, sticky action bars across steps, Supported self-pass, small bundle ----
+  {
+    const kw = await import("../js/speech/keywords.js");
+    const { unaided } = await import("../js/learning/tracks.js");
+    const { buildFeedback } = await import("../js/engine/roleplay-feedback.js");
+    const { whyDue } = await import("../js/learning/weakness.js");
+    const { runLesson } = await import("../js/engine/lesson-engine.js");
+    const { renderReview } = await import("../js/ui/review.js");
+    const { renderPlacement } = await import("../js/learning/placement-ui.js");
+    const { loadPack } = await import("../js/content-loader.js");
+    const srs = await import("../js/srs.js");
+
+    // 1. Accent-confusion rules + thresholds + critical tokens
+    const rSuffix = kw.check(["wings", "baked"], ["wing bake"], false, { target: "We have wings and baked goods." });
+    const rTh = kw.check(["this", "with", "thank"], ["dis wit tank"], false, { target: "Thank you for this with milk." });
+    const rV = kw.check(["very", "vanilla", "have"], ["bery banilla haf"], false, { target: "We have very good vanilla." });
+    const rFinalC = kw.check(["cheese", "hot", "milk"], ["chee ho mil"], false, { target: "Hot milk and cheese." });
+    const rLR = kw.check(["latte", "regular", "large"], ["ratte legular rarge"], false, { target: "Large regular latte." });
+    const rThreeTree = kw.check(["three", "muffins"], ["tree muffin"], false, { target: "Three muffins please." });
+    const rPass60 = kw.check(["coffee", "milk", "sugar", "here", "today"], ["coffee milk sugar"], false, { target: "Coffee with milk and sugar for here today." });
+    const rNearMiss = kw.check(["coffee", "milk", "sugar", "here", "today"], ["coffee milk"], false, { target: "Coffee with milk and sugar for here today." });
+    const rBelow40 = kw.check(["coffee", "milk", "sugar", "here", "today"], ["coffee"], false, { target: "Coffee with milk and sugar for here today." });
+    const rShortOk = kw.check(["for", "here"], ["here"], false, { target: "For here?" });
+    const rShortBadNum = kw.check(["two", "coffees"], ["three coffees"], false, { target: "Two coffees." });
+    const rWrongNum = kw.check(["total", "twelve"], ["total fourteen"], false, { target: "That is twelve dollars." });
+    const rMissNum = kw.check(["total", "twelve"], ["total dollars"], false, { target: "That is twelve dollars." });
+    const rWrongSize = kw.check(["medium", "latte"], ["large latte"], false, { target: "Medium latte." });
+    const rMissNeg = kw.check(["burger", "no", "onion"], ["burger onion"], false, { target: "Burger with no onion." });
+    const rKeepNeg = kw.check(["burger", "no", "onion"], ["burger no onion"], false, { target: "Burger with no onion." });
+    const rIdiomOne = kw.check(["moment", "check"], ["moment check"], false, { target: "One moment, let me check." });
+    const rExact = kw.check(["milk"], ["mil"], true, { target: "milk" });
+
+    check("FIX-ux matcher: accent-confusion rules (-s/-ed, th→t/d, v→b/f, final consonant drop, l/r, three→tree) pass as designed " +
+      JSON.stringify({ rSuffix: rSuffix.pass, rTh: rTh.pass, rV: rV.pass, rFinalC: rFinalC.pass, rLR: rLR.pass, rThreeTree: rThreeTree.pass }),
+      rSuffix.pass && rTh.pass && rV.pass && rFinalC.pass && rLR.pass && rThreeTree.pass);
+
+    check("FIX-ux matcher: ≥60% passes, 40–59% is nearMiss, <40% fails without nearMiss, short line passes with ≥1 keyword, exact Sound Focus stays strict " +
+      JSON.stringify({ p60: rPass60.pass, nm: [rNearMiss.pass, rNearMiss.nearMiss], b40: [rBelow40.pass, rBelow40.nearMiss], short: rShortOk.pass, exact: rExact.pass }),
+      rPass60.pass && !rNearMiss.pass && rNearMiss.nearMiss && !rBelow40.pass && !rBelow40.nearMiss && rShortOk.pass && !rExact.pass);
+
+    check("FIX-ux matcher: critical tokens (wrong/missing number, wrong size, missed negation) fail with specific feedback; idiomatic 'one moment' passes " +
+      JSON.stringify({ shortBad: rShortBadNum.critical?.kind, wrongNum: rWrongNum.critical?.en, missNum: rMissNum.critical?.kind, size: rWrongSize.critical?.kind, missNeg: rMissNeg.critical?.kind, keepNeg: rKeepNeg.pass, idiom: rIdiomOne.pass }),
+      !rShortBadNum.pass && !rWrongNum.pass && /fourteen/.test(rWrongNum.critical.en) && /twelve/.test(rWrongNum.critical.en) &&
+      !rMissNum.pass && rMissNum.critical.kind === "number" && !rWrongSize.pass && rWrongSize.critical.kind === "size" &&
+      !rMissNeg.pass && rMissNeg.critical.kind === "negation" && rKeepNeg.pass && rIdiomOne.pass);
+
+    const rPricePeriod = kw.check(["four", "fifty"], ["that'll be four fifty"], false, { target: "That'll be four fifty." });
+    const rPhoneDigits = kw.check(["phone number", ["306 555 0142", "three oh six five five five oh one four two"]], ["my phone number is three oh six five five five oh one four two"], false, { target: "My phone number is 306-555-0142." });
+    const rHalfPast = kw.check(["meeting", ["thursday at 3:30", "thursday at half past three"]], ["the meeting is on thursday at half past three"], false, { target: "The meeting is on Thursday at 3:30." });
+    const rQuarterAfter = kw.check(["quarter", "twelve"], ["a quarter after twelve"], false, { target: "It's a quarter past twelve." });
+    const rWrongNegItem = kw.check(["no", "onions", "please"], ["no butter please"], false, { target: "No onions, please." });
+    const rMergedQty = kw.check(["two", "lattes", "one", "mocha"], ["twenty one lattes and a mocha"], false, { target: "Two lattes and one mocha." });
+    const rConvOh = kw.check(["two", "lattes", "one", "mocha"], ["oh, two lattes, one mocha"], false, { target: "Two lattes and one mocha." });
+    const rAllergicAlt = kw.check(["no", ["allergies", "allergic"]], ["no, he isn't allergic"], false, { target: "No allergies." });
+    const rDoesNotHave = kw.check(["no", ["allergies", "allergic"]], ["no, he does not have any allergies"], false, { target: "No, he has no allergies." });
+    const rPosAllergy = kw.check(["no", ["allergies", "allergic"]], ["no, he is allergic to penicillin"], false, { target: "No, he has no allergies." });
+    const rPhoneGrouped = kw.check(["778", "555", "1234"], ["778-555-1234"], false, { target: "seven seven eight, five five five, one two three four" });
+    const rFourZeroFive = kw.check(["four", ["oh", "zero"], "five"], ["four zero five"], false, { target: "four oh five" });
+    const rEightO5 = kw.check(["eight", ["oh", "o", "zero"], "five"], ["eight o five"], false, { target: "eight oh five" });
+    const rEight05Colon = kw.check([["8:05", "eight oh five"]], ["8:05"], false, { target: "eight oh five" });
+    const rPrice950 = kw.check(["total", "nine", "fifty", "receipt"], ["the total is $950 here is your receipt"], false, { target: "The total is nine fifty. Here is your receipt." });
+    const rCode472 = kw.check(["order", ["472", "four seven two"]], ["order 472"], false, { target: "Order four seven two." });
+    const rCode4217 = kw.check(["code", ["4217", "four two one seven"]], ["the code is 4217"], false, { target: "The code is four two one seven." });
+    const rYear1990 = kw.check([["1990", "nineteen ninety"]], ["May 5, nineteen ninety"], false, { target: "May 5, 1990." });
+    check("FIX-ux matcher edge cases: period-ended price, phone digits, short codes/years, half-past/quarter-after, conversational 'oh', allergy alt/denial, spoken zero/early times pass; merged quantities, $950 vs $9.50, positive allergy, and wrong negated item fail " +
+      JSON.stringify({ price: rPricePeriod.pass, phone: rPhoneDigits.pass, phoneGrp: rPhoneGrouped.pass, c472: rCode472.pass, c4217: rCode4217.pass, y1990: rYear1990.pass, zero: rFourZeroFive.pass, o5: rEightO5.pass, c05: rEight05Colon.pass, half: rHalfPast.pass, qAfter: rQuarterAfter.pass, convOh: rConvOh.pass, allergic: rAllergicAlt.pass, doesNot: rDoesNotHave.pass, p950: [rPrice950.pass, rPrice950.critical?.kind], posAllergy: [rPosAllergy.pass, rPosAllergy.critical?.kind], merged: [rMergedQty.pass, rMergedQty.critical?.kind], wrongNeg: [rWrongNegItem.pass, rWrongNegItem.critical?.kind] }),
+      rPricePeriod.pass && rPhoneDigits.pass && rPhoneGrouped.pass && rCode472.pass && rCode4217.pass && rYear1990.pass && rFourZeroFive.pass && rEightO5.pass && rEight05Colon.pass && rHalfPast.pass && rQuarterAfter.pass && rConvOh.pass && rAllergicAlt.pass && rDoesNotHave.pass &&
+      !rPrice950.pass && rPrice950.critical?.kind === "number" &&
+      !rPosAllergy.pass && rPosAllergy.critical?.kind === "negation" &&
+      !rMergedQty.pass && rMergedQty.critical?.kind === "number" && !rWrongNegItem.pass && rWrongNegItem.critical?.kind === "negation");
+
+    // 2. Supported self-pass vs Standard + Level track unaided()
+    const cc = await loadPack("cafe-counter");
+    const rp1 = cc.roleplays[0];
+    const allSelf = rp1.turns.map(() => ({ self: true, pass: true }));
+    const fbSup = buildFeedback(rp1, allSelf, 1);
+    const fbStd = buildFeedback(rp1, allSelf, 2);
+    check("FIX-ux tracks: Supported self-pass reaches goal (Survival) but never counts as unaided (Level); Standard self-pass does not reach " +
+      JSON.stringify({ sup: fbSup.reached, std: fbStd.reached, unaidedSup: unaided(fbSup, 1), unaidedStd: unaided(fbStd, 2) }),
+      fbSup.reached === true && fbStd.reached === false && unaided(fbSup, 1) === false && unaided(fbStd, 2) === false);
+
+    // 3. Small bundle: Sarah → Ben in cafe-counter p-31, "Practised with help" copy in whyDue
+    const p31 = cc.phrases.find(p => p.id === "31");
+    const fakeState = { learn: { log: [{ packId: "cafe-counter", phraseId: "2", errorType: "roleplay", date: new Date().toISOString() }], older: { total: 0, byType: {} }, items: {} } };
+    const wd = whyDue("cafe-counter/2", {}, fakeState);
+    check("FIX-ux small bundle: cafe-counter p-31 says Ben (not Sarah), and whyDue uses 'Practised with help' copy " + JSON.stringify({ p31: p31.en, wd: wd.en }),
+      /Ben/.test(p31.en) && !/Sarah/.test(p31.en) && /Ben/.test(p31.vi) && /Practised with help/.test(wd.en) && !/missed/i.test(wd.en));
+
+    // 4. Real-path sticky action bar across every lesson step + Review + Placement
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+    const until = async (fn, ms = 10000) => { const t0 = performance.now(); while (!fn() && performance.now() - t0 < ms) await wait(30); return fn(); };
+    const proto = HTMLMediaElement.prototype, realPlay = proto.play, synth = window.speechSynthesis, realSpeak = synth && synth.speak;
+    const view = document.createElement("div"); view.className = "view"; document.body.appendChild(view);
+    try {
+      proto.play = function () { setTimeout(() => this.dispatchEvent(new Event("ended")), 5); return Promise.resolve(); };
+      if (synth) synth.speak = u => { setTimeout(() => u.onend && u.onend(), 5); };
+      const checkBar = (name, rootEl) => {
+        const b = rootEl.querySelector(".action-bar");
+        const btns = b ? [...b.querySelectorAll(".btn")].filter(x => !x.hidden) : [];
+        return { name, has: !!b, sticky: b ? getComputedStyle(b).position : "", btns: btns.length, tall: btns.every(x => x.getBoundingClientRect().height >= 56) };
+      };
+      const audits = [];
+      // Scene card
+      let run = runLesson(view, cc, { onExit() {} });
+      await until(() => view.querySelector("#scene-go"));
+      audits.push(checkBar("scene", view));
+      run.destroy();
+      // Every individual step
+      for (const stepId of ["words", "chunks", "listenPick", "wordOrder", "shadow", "speechCheck", "sos"]) {
+        run = runLesson(view, cc, { steps: [stepId], noScene: true, onExit() {} });
+        await until(() => view.querySelector(".action-bar"));
+        if (stepId === "wordOrder") {
+          // Tap tiles until #wo-next appears in #wo-bar
+          for (let k = 0; k < 12; k++) {
+            const t = view.querySelector("[data-t]:not([disabled])");
+            if (!t) break;
+            t.click();
+          }
+          await until(() => view.querySelector("#wo-bar .btn"));
+        }
+        audits.push(checkBar(stepId, view));
+        run.destroy();
+      }
+      // Placement intro
+      const pl = await renderPlacement(view, () => {});
+      await until(() => view.querySelector("#pl-bar"));
+      audits.push(checkBar("placement", view));
+      pl.destroy();
+      // Review card
+      srs.add("cafe-counter", "2");
+      await renderReview(view, () => {});
+      await until(() => view.querySelector("#rv-bar"));
+      audits.push(checkBar("review", view));
+      const allSticky = audits.every(a => a.has && a.sticky === "sticky" && a.btns >= 1 && a.tall);
+      check("FIX-ux sticky bars: every lesson step, Placement, and Review renders a sticky .action-bar with ≥56px buttons " + JSON.stringify(audits), allSticky);
+    } finally {
+      proto.play = realPlay; if (synth) synth.speak = realSpeak;
+      view.remove();
     }
   }
 

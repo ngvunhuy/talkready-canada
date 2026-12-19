@@ -23,14 +23,14 @@ export default {
         "<h2>" + bi("Say this in English", "Nói câu này bằng tiếng Anh") + "</h2>" +
         '<div class="card prompt-vi">' + esc(p.vi) + "</div>" +
         '<div id="sc-model">' + (cfg("hints_enabled") ? '<button class="link" id="sc-hint">' + bi("Show the English", "Xem câu tiếng Anh") + "</button>" : "") + "</div>" +
-        '<div id="sc-explain"></div><div id="sc-box"></div>';
+        '<div id="sc-explain"></div><div id="sc-box"></div><div class="action-bar" id="sc-bar"></div>';
       let logged = null;
       const explain = html => { body.querySelector("#sc-explain").innerHTML = html; };
       const reveal = () => { body.querySelector("#sc-model").innerHTML = phraseCard(p, { vi: false, line: phraseLine(ctx.pack, p) }); };
       const hb = body.querySelector("#sc-hint");
       if (hb) hb.onclick = reveal;
       widget = mountSpeakCheck(body.querySelector("#sc-box"), {
-        phrases: [p], line: phraseLine(ctx.pack, p),
+        phrases: [p], line: phraseLine(ctx.pack, p), bar: body.querySelector("#sc-bar"),
         onStart: () => explain(""),
         onAttempt: r => {
           reveal();
@@ -72,18 +72,19 @@ export function soundFocus(body, ctx) {
       '<p class="sf-tip" lang="vi">' + esc(sf.tipVi) + "</p>" +
       '<p class="wf-word">' + stressHTML(w) + "</p>" +
       (end ? '<p class="sf-end" lang="vi">' + biVi("Ending sound", "Âm cuối") + ' <b lang="en">' + esc(end) + "</b></p>" : "") +
-      listenRow(word, "you", { line }) + '<div id="sf-box"></div></div>';
+      listenRow(word, "you", { line }) + '<div id="sf-box"></div><div class="action-bar" id="sf-bar"></div></div>';
     speak(word, { line });
+    const bar = body.querySelector("#sf-bar");
     widget = mountSpeakCheck(body.querySelector("#sf-box"), {
-      phrases: [{ en: word, keywords: [word] }], line, doneOnPass: true, exact: true,
+      phrases: [{ en: word, keywords: [word] }], line, doneOnPass: true, exact: true, bar,
       tryMsg: { en: copy("tryEn", "Hold the ending: {tail}"), vi: copy("tryVi", "Thử giữ âm cuối nhé: {tail}") },
       onDone: r => {
         if (!(r && r.pass && !r.self && !r.typed)) { i++; return show(); } // self-pass, typed or moved on: done
         widget.destroy(); widget = null;
         const box = body.querySelector("#sf-box");
-        box.innerHTML = heardBox(r) + '<p class="feedback good" lang="vi">' + biVi(copy("passEn", "I can hear the ending."), copy("passVi", "Nghe rõ âm cuối rồi!")) + "</p>" +
-          button({ en: "Next", vi: "Tiếp theo", kind: "primary", id: "sf-next", viFirst: true });
-        box.querySelector("#sf-next").onclick = () => { i++; show(); };
+        box.innerHTML = heardBox(r) + '<p class="feedback good" lang="vi">' + biVi(copy("passEn", "I can hear the ending."), copy("passVi", "Nghe rõ âm cuối rồi!")) + "</p>";
+        bar.innerHTML = button({ en: "Next", vi: "Tiếp theo", kind: "primary", id: "sf-next", viFirst: true });
+        bar.querySelector("#sf-next").onclick = () => { i++; show(); };
       },
     });
   }
