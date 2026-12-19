@@ -425,7 +425,7 @@
       "5"
      ],
      "hint": {
-      "vi": "Nói tiệm có dùng hạt nên không đoán, hoặc xin chờ để hỏi quản lý"
+      "vi": "Nói tiệm có dùng hạt nên không đoán, và xin chờ để hỏi quản lý"
      },
      "reply": {
       "en": "Good to know you do not guess about nuts!",
@@ -442,7 +442,7 @@
       "4"
      ],
      "hint": {
-      "vi": "Nói bánh kem/bánh ngọt thường có sữa (milk, butter, cream) hoặc bánh mì có gluten"
+      "vi": "Nói bánh kem/bánh ngọt thường có sữa (milk, butter, cream) và bánh mì có gluten"
      },
      "reply": {
       "en": "Thanks for checking dairy and gluten for our allergy!",
@@ -475,7 +475,7 @@
       "7"
      ],
      "hint": {
-      "vi": "Nói sẽ kiểm tra nhãn với Anna hoặc quản lý Anna sẽ kiểm tra"
+      "vi": "Nói sẽ kiểm tra nhãn với Anna và quản lý Anna sẽ kiểm tra"
      },
      "reply": {
       "en": "Great! I will wait while you and your manager check.",
