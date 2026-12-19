@@ -238,12 +238,12 @@ function checkCritical(targetText, heardText, exact) {
   if (tNegs.length) {
     const hToks = normalize(heardText).split(" ").filter(Boolean);
     const hasNeg = hToks.some(t => NEG_WORDS.has(t));
-    if (!hasNeg) {
-      const neg = tNegs[0];
+    const missingNeg = tNegs.find(neg => !hasNeg || !hToks.some(t => tokenMatches(t, neg.item, exact)));
+    if (missingNeg) {
       return {
-        kind: "negation", heard: "", expected: neg.phrase,
-        en: "Watch the negation: the order is “" + neg.phrase + "”.",
-        vi: "Chú ý từ phủ định: đơn là “" + neg.phrase + "”.",
+        kind: "negation", heard: "", expected: missingNeg.phrase,
+        en: "Watch the negation: the order is “" + missingNeg.phrase + "”.",
+        vi: "Chú ý từ phủ định: đơn là “" + missingNeg.phrase + "”.",
       };
     }
   }
