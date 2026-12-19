@@ -149,17 +149,13 @@
    "vi": "Một pizza pepperoni 8 inch và bánh mì tỏi — tổng 23 đô 90.",
    "keywords": [
     [
-     "eight",
-     "8"
-    ],
-    "pepperoni",
-    "toast",
-    [
-     "twenty-three",
+     "twenty three",
+     "23.90",
      "23"
     ],
     [
      "ninety",
+     "23.90",
      "90"
     ]
    ]
@@ -180,13 +176,14 @@
    "en": "Out of twenty-five, here is your change: one dollar and ten cents.",
    "vi": "Bạn đưa 25 đô, tiền thối của bạn là 1 đô 10 xu ạ.",
    "keywords": [
-    "change",
     [
      "one",
+     "1.10",
      "1"
     ],
     [
      "ten",
+     "1.10",
      "10"
     ]
    ]
