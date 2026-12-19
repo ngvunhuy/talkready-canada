@@ -94,6 +94,43 @@ def probe_seconds(path):
     return round(float(out), 2) if out else None
 
 
+def probe_sample_rate(path):
+    if not shutil.which("ffprobe"): return 24000
+    out = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "a:0", "-show_entries", "stream=sample_rate", "-of", "csv=p=0", str(path)],
+                         capture_output=True, text=True).stdout.strip()
+    return int(out) if out.isdigit() else 24000
+
+
+LOUDNORM_I = -16.0
+LOUDNORM_TP = -2.5  # headroom so post-MP3 inter-sample true peak stays <= -1.0 dBTP
+
+
+def normalize(path, kbps=48):
+    """Two-pass EBU R128 loudness normalization to -16 LUFS with true peak <= -1 dBTP (works on short word clips too)."""
+    if not shutil.which("ffmpeg"): return
+    sr = probe_sample_rate(path)
+    p1 = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(path), "-af", "loudnorm=I=-16:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"],
+                        capture_output=True, text=True)
+    m = re.search(r"\{[^{}]*\"input_i\"[^{}]*\}", p1.stderr, re.S)
+    if not m: return
+    stats = json.loads(m.group(0))
+    try:
+        in_i, in_tp = float(stats["input_i"]), float(stats["input_tp"])
+    except (KeyError, ValueError):
+        return
+    if not (-70.0 <= in_i <= 0.0): return
+    gain = LOUDNORM_I - in_i
+    if in_tp + gain <= LOUDNORM_TP:
+        af = f"volume={gain:.2f}dB"
+    else:
+        lim = 10 ** (LOUDNORM_TP / 20.0)
+        af = f"volume={gain:.2f}dB,alimiter=limit={lim:.4f}:attack=0.5:release=50:level=disabled"
+    tmp = path.with_suffix(".tmp.mp3")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(path), "-af", af,
+                    "-ar", str(sr), "-ac", "1", "-b:a", f"{kbps}k", str(tmp)], check=True)
+    tmp.replace(path)
+
+
 def transcode(path, kbps):
     tmp = path.with_suffix(".tmp.mp3")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(path), "-ac", "1", "-b:a", f"{kbps}k", str(tmp)], check=True)
@@ -117,6 +154,7 @@ async def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--pack", action="append", help="limit to these pack ids (default: casting.json packs)")
     ap.add_argument("--force", action="store_true", help="regenerate every line")
+    ap.add_argument("--normalize", action="store_true", help="loudness-normalize existing MP3s and refresh manifest without re-synthesizing")
     ap.add_argument("--dry-run", action="store_true", help="list what would be generated")
     args = ap.parse_args()
 
@@ -165,9 +203,13 @@ async def main():
             for text, e, _ in jobs: print(f"  {e['lineRef']:<22} {e['character']:<6} {e['voice']:<20} {e['rate']:>5}  {text}")
             continue
         await asyncio.gather(*(synth(t, e["voice"], e["rate"], e["pitch"], p, sem) for t, e, p in jobs))
-        for _, e, p in jobs:
-            if kbps: transcode(p, kbps)
-            e["kbps"] = kbps or 48
+        norm_targets = [(e, AUDIO / e["file"]) for e in by_hash.values()] if args.normalize else [(e, p) for _, e, p in jobs]
+        if norm_targets:
+            from concurrent.futures import ThreadPoolExecutor
+            with ThreadPoolExecutor(max_workers=6) as pool:
+                list(pool.map(lambda ep: normalize(ep[1], kbps or 48), norm_targets))
+            for e, _ in norm_targets:
+                e["kbps"] = kbps or 48
         # Remove files no longer referenced.
         keep = {e["file"] for e in lines.values()}
         for f in out_dir.glob("*.mp3"):
@@ -182,7 +224,7 @@ async def main():
             total = sum((AUDIO / f).stat().st_size for f in files)
         for f, e in files.items():
             e["bytes"], e["v"] = (AUDIO / f).stat().st_size, content(AUDIO / f)
-            if e.get("seconds") is None or any(e is j[1] for j in jobs): e["seconds"] = probe_seconds(AUDIO / f)
+            if args.normalize or e.get("seconds") is None or any(e is j[1] for j in jobs): e["seconds"] = probe_seconds(AUDIO / f)
         for e in lines.values():                 # shared-file lines copy the owner's size/duration
             o = files[e["file"]]
             e.update({"bytes": o["bytes"], "v": o["v"], "seconds": o["seconds"], "kbps": o.get("kbps")})
