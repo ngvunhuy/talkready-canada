@@ -3885,6 +3885,44 @@ async function main() {
       check("FIX-audio-progress (audio manifest): 678 normalized MP3 files with v/bytes/seconds/kbps metadata " +
         JSON.stringify({ packs: Object.keys(man.packs || {}).length, uniqueFiles: uniqFiles.size, allNormalizedMeta }),
         allNormalizedMeta);
+
+      // 9. v68 QA residual 1: Guest Me & Home hero greet as Guest/Khách (never a saved profile's name) and stay Guest on reload/autoStart.
+      const { homeHero, loadGreetings } = await import("../js/ui/hero.js");
+      const { renderPicker } = await import("../js/ui/profiles.js");
+      await loadGreetings();
+      storage.startGuest();
+      renderMe(view, () => {});
+      const guestMeTxt = view.textContent || "";
+      const guestHeroHtml = homeHero(cafe, "");
+      const guestSessionSticky = sessionStorage.getItem("talkready.active") === "guest";
+      check("FIX-audio-progress (v68 residual 1 - Guest greeting): Guest Me & Home hero greet as Guest/Khách, never saved profile name, session stays Guest " +
+        JSON.stringify({ hasGuestMe: /Guest/.test(guestMeTxt) && /Khách/.test(guestMeTxt), noBaoHoa: !/Bao Hoa/.test(guestMeTxt + guestHeroHtml), hasGuestHero: /Guest/.test(guestHeroHtml) && /Khách/.test(guestHeroHtml), guestSessionSticky }),
+        /Guest/.test(guestMeTxt) && /Khách/.test(guestMeTxt) && !/Bao Hoa/.test(guestMeTxt + guestHeroHtml) && /Guest/.test(guestHeroHtml) && /Khách/.test(guestHeroHtml) && guestSessionSticky);
+
+      // 10. v68 QA residual 2: Guest landing/first hero greeting is workplace-neutral EN+VI (café + Westos Pizza), not café-only.
+      const gr = await (await fetch("../packs/greetings.json", { cache: "no-cache" })).json();
+      const firstLines = ["morning", "day", "evening"].flatMap(s => gr.first[s] || []);
+      const heroNeutral = firstLines.length === 3 && firstLines.every(l => !/Welcome to our caf/i.test(l.en) && /café/i.test(l.en) && /Westos Pizza/i.test(l.en) && /Westos Pizza/i.test(l.vi));
+      check("FIX-audio-progress (v68 residual 2 - neutral hero greeting): first-visit hero lines are workplace-neutral EN+VI (café + Westos Pizza) " +
+        JSON.stringify({ count: firstLines.length, heroNeutral }),
+        heroNeutral);
+
+      // 11. v68 QA residual 3: Picker at 6-profile cap renders Add someone disabled with EN+VI limit note in Full & Simple mode.
+      const addedCap = [];
+      while (storage.profiles().length < storage.MAX_PROFILES) addedCap.push(storage.createProfile({ name: "Cap " + storage.profiles().length }).id);
+      storage.activate(pid);
+      renderPicker(view, () => {});
+      const capFullAdd = view.querySelector("#pk-add"), capFullLim = view.querySelector("#pk-limit");
+      const capFullOk = !!capFullAdd && capFullAdd.disabled && capFullAdd.getAttribute("aria-disabled") === "true" && /Limit reached|Đã đạt/.test(capFullAdd.textContent) && !!capFullLim;
+      config.setProfile(pid, "simple_mode", true);
+      renderPicker(view, () => {});
+      const capSimpAdd = view.querySelector("#pk-add"), capSimpLim = view.querySelector("#pk-limit");
+      const capSimpOk = !!capSimpAdd && capSimpAdd.disabled && capSimpAdd.getAttribute("aria-disabled") === "true" && /Limit reached|Đã đạt/.test(capSimpAdd.textContent) && !!capSimpLim;
+      config.setProfile(pid, "simple_mode", undefined);
+      addedCap.forEach(id => storage.deleteProfile(id));
+      check("FIX-audio-progress (v68 residual 3 - 6-profile cap picker): #pk-add shown disabled with EN+VI limit note in Full & Simple mode " +
+        JSON.stringify({ capFullOk, capSimpOk }),
+        capFullOk && capSimpOk);
     } finally {
       config.setProfile(pid, "simple_mode", undefined);
       proto.play = realPlay; proto.pause = realPause;

@@ -1,6 +1,6 @@
 // Hero bands: Home (Mai greets the learner by name, names the next step, one Continue button)
 // and situation pages (character in the setting + a one-line story hook). Presentation only: reads state, writes nothing.
-import { state, activeProfile } from "../storage.js";
+import { state, activeProfile, isGuest } from "../storage.js";
 import { today, addDays, daysBetween } from "../date.js";
 import { esc, bi, biVi } from "./dom.js";
 import { guideId } from "./characters.js";
@@ -47,7 +47,11 @@ export function greetingLine({ s = state, t = today(), hour = new Date().getHour
   return { state: st, en: fillName(line.en, nm.en || data.nameFallback.en), vi: fillName(line.vi, nm.vi || data.nameFallback.vi) };
 }
 
-const learnerName = () => { const p = activeProfile(); return p ? { en: p.name, vi: p.name } : null; };
+const learnerName = () => {
+  if (isGuest()) return { en: "Guest", vi: "Khách" };
+  const p = activeProfile();
+  return p ? { en: p.name, vi: p.name } : null;
+};
 
 // Home hero: café scene with Mai, her greeting, "Today: <next situation>" and the one Continue button.
 export function homeHero(next, buttonHTML, { simple = false, extra = "" } = {}) {

@@ -481,6 +481,7 @@ body.in-lesson .guest-bar { font-size: .8rem; padding: 4px 12px; }
 .pick-tile { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-height: 150px; padding: 14px 8px; border: 2px solid transparent; border-radius: var(--r-lg); background: var(--surface); box-shadow: var(--sh-2); cursor: pointer; text-align: center; color: var(--ink); }
 .pick-tile:active { transform: scale(.98); }
 .pick-tile.current { border-color: var(--primary); }
+.pick-tile:disabled, .pick-tile.disabled { opacity: .55; cursor: not-allowed; }
 .pick-tile.add { border: 2px dashed var(--line-2); box-shadow: none; background: transparent; }
 .pick-tile.guest { background: var(--surface-2); }
 .pick-name { font-size: 1.1rem; line-height: 1.2; overflow-wrap: anywhere; } .pick-name .vi { font-size: .8rem; }

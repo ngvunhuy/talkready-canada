@@ -121,7 +121,7 @@ async function renderSimpleMe(root, go) {
 }
 
 function profileCard(p, { simple = false } = {}) {
-  if (!p) {
+  if (isGuest() || !p) {
     return '<section class="card me-profile"><span class="pav lg guest-ico" aria-hidden="true">👤</span><div>' +
       '<div class="me-name">' + bi("Guest", "Khách") + "</div>" +
       '<div class="tiny muted">' + bi("Progress is not saved after you leave.", "Tiến độ không được lưu sau khi bạn rời đi.") + "</div></div></section>" +
