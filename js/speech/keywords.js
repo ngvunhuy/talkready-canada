@@ -167,7 +167,7 @@ function extractSizes(text, exact) {
 }
 
 const NEG_SKIP = new Set(["problem", "worries", "worry", "thanks", "thank", "that", "that's", "thats", "i", "it", "it's", "we", "you", "one", "way", "need"]);
-const NEG_WORDS = new Set(["no", "not", "without", "don't", "dont", "never", "hold", "none", "zero"]);
+const NEG_WORDS = new Set(["no", "not", "without", "don't", "dont", "isn't", "isnt", "aren't", "arent", "wasn't", "wasnt", "weren't", "werent", "hasn't", "hasnt", "haven't", "havent", "doesn't", "doesnt", "didn't", "didnt", "can't", "cant", "won't", "wont", "never", "hold", "none", "zero"]);
 function extractNegations(text) {
   const toks = normalize(text).split(" ").filter(Boolean);
   const out = [];
@@ -239,7 +239,6 @@ function checkCritical(targetText, heardText, exact, keywords = []) {
   const tNegs = extractNegations(targetText);
   if (tNegs.length) {
     const hToks = normalize(heardText).split(" ").filter(Boolean);
-    const hasNeg = hToks.some(t => NEG_WORDS.has(t));
     const altsFor = item => {
       const set = new Set([item]);
       for (const k of keywords || []) {
@@ -249,7 +248,15 @@ function checkCritical(targetText, heardText, exact, keywords = []) {
       }
       return [...set];
     };
-    const missingNeg = tNegs.find(neg => !hasNeg || !altsFor(neg.item).some(a => hToks.some(t => tokenMatches(t, a, exact))));
+    const hasNegatedItem = item => {
+      const alts = altsFor(item);
+      for (let i = 0; i < hToks.length; i++) {
+        if (!alts.some(a => tokenMatches(hToks[i], a, exact))) continue;
+        if ((i > 0 && NEG_WORDS.has(hToks[i - 1])) || (i > 1 && NEG_WORDS.has(hToks[i - 2]))) return true;
+      }
+      return false;
+    };
+    const missingNeg = tNegs.find(neg => !hasNegatedItem(neg.item));
     if (missingNeg) {
       return {
         kind: "negation", heard: "", expected: missingNeg.phrase,
