@@ -23,7 +23,7 @@ export const KEYS = {
   tts_voice:                  { type: "string", def: "", scope: "global" }, // narrator voice name; "" = automatic best voice
   ui_font_size:               { type: "string", def: "standard", values: ["standard", "large"], scope: "both", simpleDef: "large" },
   ui_language:                { type: "string", def: "en", values: ["en", "vi"], scope: "global" },
-  // Simple mode: a presentation filter (fewer tabs, VI-first tab labels, no landing page, Large text by default).
+  // Simple mode: a presentation filter (VI-first tab labels, no landing page, Large text by default).
   // Never touches learning data; turning it off removes the key, so the config is exactly as before.
   simple_mode:                { type: "boolean", def: false, scope: "profile" },
   audio_only:                 { type: "boolean", def: false, scope: "profile" }, // admin override (product default off): hide English in listen-and-pick + drills until answered. The dialogue step is always listen-first.

@@ -82,8 +82,6 @@ button { font: inherit; color: inherit; }
 .tabs a.on { color: var(--primary-text); } .tabs a.on .vi { color: var(--ink-2); }
 .tabs a.on span[aria-hidden] { background: var(--primary-soft); }
 body.in-lesson .tabs, body.no-tabs .tabs, body.in-lesson .top { display: none; }
-html.simple-mode .tabs { grid-template-columns: repeat(3, 1fr); }
-html.simple-mode .tabs a[data-tab="review"] { display: none; }
 html.simple-mode .top:has(#back:not([hidden])) .brand-sub { display: none; } /* Large text: keep back, brand and Switch on one 390px row */
 @media (max-width: 420px) { .top:has(#back:not([hidden])) .brand-sub { display: none; } }
 body.in-lesson .view { padding-top: 0; padding-bottom: calc(16px + var(--safe-b)); }
@@ -101,6 +99,7 @@ body.in-lesson .view { padding-top: 0; padding-bottom: calc(16px + var(--safe-b)
 .btn.listen span { font-size: .9rem; font-weight: 800; }
 .btn-ico { font-size: 1.3em; line-height: 1; }
 .btn.sticky { position: sticky; bottom: calc(14px + var(--safe-b)); margin-top: 22px; z-index: 5; }
+body:not(.in-lesson):not(.no-tabs) .btn.sticky { bottom: calc(86px + var(--safe-b)); } /* clear of the tab bar */
 .btn.mic { min-height: 96px; font-size: 1.25rem; border-radius: var(--r-lg); }
 .btn.mic.listening, .btn.recording { background: var(--ink); color: var(--bg); box-shadow: var(--sh-2); }
 .btn.mic.listening .vi, .btn.recording .vi { color: inherit; opacity: .8; }
@@ -433,7 +432,17 @@ body.in-lesson .view { padding-top: 0; padding-bottom: calc(16px + var(--safe-b)
 .demo-mic { margin-right: 6px; }
 .demo-timer { height: 8px; margin-top: 10px; border-radius: var(--r-pill); background: color-mix(in srgb, var(--honey) 22%, transparent); overflow: hidden; }
 .demo-timer i { display: block; height: 100%; background: var(--honey); border-radius: var(--r-pill); transform-origin: left center; transform: scaleX(0); }
-.landing #ld-start { min-height: 72px; font-size: 1.2rem; margin-top: 18px; }
+.landing #ld-start { min-height: 60px; font-size: 1.15rem; margin: 0; }
+.landing-bar { margin-top: 16px; }
+@media (max-width: 600px) {
+  .landing .hero h1 { font-size: 1.6rem; margin: 8px 0 10px; }
+  .landing .hero .hero-scene { height: 176px; }
+  .landing .hero .hero-mai { margin-left: -64px; bottom: 38px; }
+  .landing .hero .hero-mai .char-art { width: 128px; height: 128px; }
+  .landing .hero .hero-counter { height: 54px; }
+  .landing .hero .hero-cup { bottom: 46px; width: 34px; height: 40px; }
+  .landing .hero .hero-say { margin: 12px 0 4px; font-size: .95rem; }
+}
 .landing-more { display: grid; gap: 0 18px; }
 @media (min-width: 960px) {
   body:has(.landing) .view { max-width: 1120px; padding-top: 32px; }

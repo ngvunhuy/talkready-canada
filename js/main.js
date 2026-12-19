@@ -78,7 +78,6 @@ async function route() {
   if (needsMigration()) hash = "#/migrate";
   else if (!hasActive() && !/^#\/(profiles(\/.*)?|about)$/.test(hash)) hash = "#/profiles";
   else if (hasActive() && hash === "#/migrate") hash = "#/home";
-  if (hash === "#/profiles/new" && simplePicker()) hash = "#/profiles"; // Simple picker has no Add profile
   if (/^#\/profile\//.test(hash) && isSimple()) hash = "#/me"; // Simple Me has no Edit profile (PIN, delete)
   const picking = /^#\/(profiles(\/.*)?|migrate)$/.test(hash);
   if (!picking && hasActive()) hash = entryHash(hash, isSimple());
@@ -104,12 +103,12 @@ async function route() {
       return renderPicker(view, go);
     }
     if (hash === "#/start") {
-      document.body.classList.add("no-tabs");
+      tabs.querySelectorAll("a").forEach(a => a.classList.remove("on"));
       back.hidden = true;
       return await renderLanding(view, go);
     }
     if (hash === "#/welcome") {
-      document.body.classList.add("no-tabs");
+      tabs.querySelectorAll("a").forEach(a => a.classList.remove("on"));
       back.hidden = true;
       return await renderOnboarding(view, go);
     }
@@ -117,8 +116,7 @@ async function route() {
       const m = hash.match(re);
       if (!m) continue;
       if (!tab) document.body.classList.add("in-lesson");
-      const onTab = tab === "review" && isSimple() ? "home" : tab; // Simple mode hides the Review tab; Review opens from Today
-      tabs.querySelectorAll("a").forEach(a => a.classList.toggle("on", a.dataset.tab === onTab));
+      tabs.querySelectorAll("a").forEach(a => a.classList.toggle("on", a.dataset.tab === tab));
       back.hidden = !backTo;
       if (backTo) back.onclick = () => go(typeof backTo === "function" ? backTo(m[1]) : backTo);
       return await fn(...m.slice(1));
