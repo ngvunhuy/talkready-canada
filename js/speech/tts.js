@@ -2,7 +2,7 @@
 // Voices are ranked by quality tier first (A: enhanced/premium/neural, B: plain, C: compact), region second
 // (en-CA, en-US, en-GB, other English). Every character in packs/characters.json gets a cast voice + pitch/rate.
 import { cfg, onConfigChange } from "../admin-config.js";
-import { hasLine, playLine, stopAudio, loadManifest, primeAudio, playing } from "./audio.js";
+import { hasLine, playLine, stopAudio, loadManifest, primeAudio, playing, afterLine } from "./audio.js";
 import { stopPlayback } from "./recorder.js";
 const synth = typeof window !== "undefined" ? window.speechSynthesis : null;
 const listeners = new Set();
@@ -11,6 +11,14 @@ let ranked = [];
 let cast = { you: null, other: null, chars: {} };
 let castData = { order: [], profiles: {} };
 let ttsToken = 0;
+let currentPlayback = null;
+
+export function isIOS() {
+  if (typeof navigator === "undefined") return false;
+  const ua = navigator.userAgent || "";
+  if (/iPad|iPhone|iPod/.test(ua)) return true;
+  return navigator.platform === "MacIntel" && (navigator.maxTouchPoints || 0) > 1;
+}
 
 export const supported = !!(synth && typeof SpeechSynthesisUtterance !== "undefined");
 
@@ -133,13 +141,18 @@ export function onSpeak(fn) { listeners.add(fn); }
 // line: { pack, ref } of a pre-recorded file (js/speech/audio.js); played first, system TTS is the fallback.
 export function speak(text, opts = {}) {
   const { rate = cfg("tts_rate_default"), line = null } = opts;
+  let p;
   if (line && hasLine(line)) {
     listeners.forEach(fn => fn());
     if (supported) synth.cancel();
-    return playLine(line, rate).then(ok => (ok === null ? speakTTS(text, opts, false) : ok));
+    p = playLine(line, rate).then(ok => (ok === null ? speakTTS(text, opts, false) : ok));
+  } else {
+    stopAudio();
+    p = speakTTS(text, opts);
   }
-  stopAudio();
-  return speakTTS(text, opts);
+  const tracked = p.finally(() => { if (currentPlayback === tracked) currentPlayback = null; });
+  currentPlayback = tracked;
+  return tracked;
 }
 
 function speakTTS(text, { rate = cfg("tts_rate_default"), who = "you", voiceName = "", fallback = null } = {}, notify = true) {
@@ -189,11 +202,21 @@ export async function canHear(lines = []) {
   });
   return synth.getVoices().length > 0;
 }
-export function stop() { ttsToken++; stopAudio(); stopPlayback(); if (supported) synth.cancel(); }
-// Before the microphone opens: stop every line and wait until the player and speech synthesis have let go of the audio
-// session (iOS hands the microphone a dead or ducked input while playback still holds it), then a short settle.
-export const release = { settleMs: 300, maxMs: 800 };
-export async function releaseAudio() {
+export function stop() { ttsToken++; currentPlayback = null; stopAudio(); stopPlayback(); if (supported) synth.cancel(); }
+// Before the microphone opens: wait for any active model playback to finish cleanly (real ended / TTS onend)
+// so the model word is never truncated, then release the audio session and settle (700ms on iOS, 300ms elsewhere).
+export const release = { settleMs: isIOS() ? 700 : 300, iosSettleMs: 700, otherSettleMs: 300, maxMs: 800, playbackMaxMs: 15000 };
+export async function releaseAudio({ waitForPlayback = true } = {}) {
+  if (waitForPlayback) {
+    if (currentPlayback) {
+      await Promise.race([currentPlayback, new Promise(r => setTimeout(r, release.playbackMaxMs))]);
+    } else if (playing()) {
+      await new Promise(r => {
+        const t = setTimeout(r, release.playbackMaxMs);
+        afterLine(() => { clearTimeout(t); r(); });
+      });
+    }
+  }
   stop();
   const busy = () => playing() || (supported && (synth.speaking || synth.pending));
   for (let t = 0; busy() && t < release.maxMs; t += 50) await new Promise(r => setTimeout(r, 50));
