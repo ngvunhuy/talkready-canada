@@ -105,7 +105,7 @@ export function readyToReview(s = state, limit = 5) {
     const id = it.packId && it.phraseId ? it.packId + "/" + it.phraseId : it.expected || it.key;
     if (!id || seen.has(id)) continue;
     seen.add(id);
-    out.push({ key: id, packId: it.packId, phraseId: it.phraseId, en: it.expected || "", vi: it.meaning || "", count: it.misses || 1 });
+    out.push({ key: id, packId: it.packId, phraseId: it.phraseId, en: it.expected || "", vi: it.meaning || "", count: it.misses || 1, item: it });
     if (out.length >= limit) break;
   }
   return out;
