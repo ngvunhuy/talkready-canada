@@ -118,12 +118,12 @@ export function extractNumbers(text, allowTree = false, allowOh = false) {
       if (im[1] !== "00") out.push({ val: String(Number(im[1])), digits: im[1], label: im[1] });
       continue;
     }
-    if ((t === "half" || t === "quarter") && toks[i + 1] === "past" && toks[i + 2]) {
+    if ((t === "half" || t === "quarter") && (toks[i + 1] === "past" || toks[i + 1] === "after") && toks[i + 2]) {
       const hrTok = toks[i + 2];
       const hr = /^\d+$/.test(hrTok) ? Number(hrTok) : (hrTok in NUM_WORDS ? NUM_WORDS[hrTok] : null);
       if (hr != null) {
         out.push({ val: String(hr), digits: String(hr), label: hrTok });
-        out.push({ val: t === "half" ? "30" : "15", digits: t === "half" ? "30" : "15", label: t + " past " + hrTok });
+        out.push({ val: t === "half" ? "30" : "15", digits: t === "half" ? "30" : "15", label: t + " " + toks[i + 1] + " " + hrTok });
         i += 2;
         continue;
       }
