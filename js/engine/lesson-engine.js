@@ -50,7 +50,8 @@ export function runLesson(root, pack, opts = {}) {
     }
   }
   let index = startStep;
-  let lastRp = null, lastReached = null;
+  let lastRp = resumed && saved && saved.rpId ? (pack.roleplays || []).find(r => r.id === saved.rpId) || null : null;
+  let lastReached = resumed && saved && typeof saved.rpReached === "boolean" ? saved.rpReached : null;
   const knownNow = new Set(); // words tapped "Đã biết" in this run
   let cleanup = null;
   let sosHook = null;
@@ -58,7 +59,14 @@ export function runLesson(root, pack, opts = {}) {
   const persistResume = (sub = 0) => {
     if (steps.length <= 1) return;
     if (index === 0 && sub <= 0) return;
-    setLessonResume(pack.id, { step: index, stepName: steps[index], sub, total: steps.length });
+    setLessonResume(pack.id, {
+      step: index,
+      stepName: steps[index],
+      sub,
+      total: steps.length,
+      rpId: lastRp ? lastRp.id : null,
+      rpReached: lastReached,
+    });
   };
 
   root.innerHTML =
