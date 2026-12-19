@@ -63,7 +63,7 @@ button { font: inherit; color: inherit; }
 
 /* Top bar and tabs */
 .top { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 8px; min-height: 60px; padding: env(safe-area-inset-top, 0) 12px 0; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
-.brand { font-weight: 800; font-size: 1.08rem; display: flex; align-items: center; gap: 8px; letter-spacing: -.01em; }
+.brand { font-weight: 800; font-size: 1.08rem; display: flex; align-items: center; gap: 8px; letter-spacing: -.01em; min-width: 0; flex: 0 1 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .brand-sub { font-weight: 600; color: var(--primary-text); }
 .logo { display: inline-flex; width: 30px; height: 30px; border-radius: 9px; background: var(--primary); align-items: center; justify-content: center; box-shadow: var(--sh-1); }
 .logo svg { width: 18px; height: 18px; display: block; }
@@ -85,7 +85,8 @@ body.in-lesson .tabs, body.no-tabs .tabs, body.in-lesson .top { display: none; }
 html.simple-mode .tabs { grid-template-columns: repeat(3, 1fr); }
 html.simple-mode .tabs a[data-tab="review"] { display: none; }
 html.simple-mode .top:has(#back:not([hidden])) .brand-sub { display: none; } /* Large text: keep back, brand and Switch on one 390px row */
-body.in-lesson .view { padding-top: 0; }
+@media (max-width: 420px) { .top:has(#back:not([hidden])) .brand-sub { display: none; } }
+body.in-lesson .view { padding-top: 0; padding-bottom: calc(16px + var(--safe-b)); }
 
 /* Buttons */
 .btn { position: relative; display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: var(--tap); padding: 12px 18px; margin: 10px 0; border-radius: var(--r); border: 2px solid transparent; font-weight: 800; font-size: 1.08rem; line-height: 1.2; text-align: center; cursor: pointer; }
@@ -453,6 +454,7 @@ body.in-lesson .view { padding-top: 0; }
 .who-btn { margin-left: auto; display: flex; align-items: center; gap: 6px; min-height: 48px; padding: 4px 12px 4px 4px; border: 1px solid var(--line); border-radius: var(--r-pill); background: var(--surface); cursor: pointer; font-weight: 800; font-size: .85rem; line-height: 1.1; box-shadow: var(--sh-1); }
 .net-chip:not([hidden]) + .who-btn { margin-left: 0; }
 .top .net-chip { margin-left: auto; }
+.who-btn { flex: 0 0 auto; }
 .who-btn .vi { font-size: .7rem; }
 .who-btn[hidden] { display: none; }
 .guest-bar { background: var(--honey-soft); color: var(--honey-ink); font-weight: 800; font-size: .88rem; text-align: center; padding: 8px 12px; }
@@ -704,12 +706,17 @@ html.vi-minimal .tabs .tab-txt > .vi:not(.en-sub) { display: none; }
    above scroll under it. Must be a direct child of the scrolling lesson body. */
 .action-bar { position: sticky; bottom: 0; z-index: 6; margin: 14px -4px 0; padding: 10px 4px calc(10px + var(--safe-b));
   background: var(--bg); box-shadow: 0 -10px 12px -6px var(--bg); }
+body:not(.in-lesson):not(.no-tabs) .action-bar { bottom: calc(74px + var(--safe-b)); }
 .action-bar:empty { display: none; }
 .action-bar .btn, .action-bar .paths { margin-top: 0; }
-.action-bar .btn + .btn, .action-bar .btn + .link, .action-bar .link + .btn { margin-top: 8px; }
+.action-bar .btn + .btn, .action-bar .btn + .link, .action-bar .link + .btn, .action-bar .btn + .paths, .action-bar .paths + .btn { margin-top: 8px; }
 .action-bar .btn.mic { min-height: 72px; }
 .action-bar .paths { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.action-bar .paths.paths-2 { grid-template-columns: repeat(2, 1fr); }
+.action-bar .paths.paths-1 { grid-template-columns: 1fr; }
 .action-bar .paths .btn + .btn { margin-top: 0; }
+.action-bar .row2 { margin: 0; }
+.action-bar .row2 .btn { margin: 0; }
 .action-bar .btn.path { min-height: 56px; padding: 8px 6px; justify-content: center; text-align: center; }
 .action-bar .btn.path .btn-ico { display: none; }
 .action-bar .feedback { margin: 0 0 8px; }

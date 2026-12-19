@@ -135,8 +135,10 @@ export default {
         '<div class="listen-first dx" data-phase="chunk-hear" data-ex="' + k + '">' + exHead() +
           '<p class="gist-line" lang="vi">' + esc(d.title.vi) + "</p>" + stageHTML() +
           '<p class="ls-status" id="dlg-status" aria-live="polite">' + biVi("Listen first. The words appear when it ends.", "Nghe trước. Chữ sẽ hiện ra khi nghe xong.") + "</p>" +
-          button({ en: "Play again", vi: "Nghe lại", icon: "🔁", kind: "secondary", id: "dx-replay", viFirst: true }) +
-          '<button class="link ls-slow" id="dx-slow">🐢 ' + biVi("Slower (0.75×)", "Nghe chậm (0.75×)") + "</button>" +
+          '<div class="action-bar" id="dx-bar">' +
+            button({ en: "Play again", vi: "Nghe lại", icon: "🔁", kind: "secondary", id: "dx-replay", viFirst: true }) +
+            '<button class="link ls-slow" id="dx-slow">🐢 ' + biVi("Slower (0.75×)", "Nghe chậm (0.75×)") + "</button>" +
+          "</div>" +
         "</div>";
       const stage = body.querySelector("#dlg-stage");
       // Ears only while it plays; when the chunk ends (played or failed) its script appears by itself — no extra tap.
@@ -155,8 +157,10 @@ export default {
         '<div class="listen-first dx" data-phase="chunk-reveal" data-ex="' + k + '">' + exHead() +
           '<p class="muted" lang="vi">' + biVi("Tap a bold word to hear it. Tap a line to hear it again.", "Chạm vào từ in đậm để nghe. Chạm vào câu để nghe lại.") + "</p>" +
           '<div class="chat">' + exchanges[k].map(i => lineHTML(pack, char, words, lines[i], i, true)).join("") + "</div>" +
-          button({ en: "Listen again with the words", vi: "Nghe lại", icon: "🔁", kind: "secondary", id: "dx-again", viFirst: true, attrs: "hidden" }) +
-          button({ en: "Next", vi: "Tiếp theo", kind: "primary sticky", id: "dx-next", viFirst: true, attrs: "hidden" }) +
+          '<div class="action-bar" id="dx-bar">' +
+            button({ en: "Listen again with the words", vi: "Nghe lại", icon: "🔁", kind: "secondary", id: "dx-again", viFirst: true, attrs: "hidden" }) +
+            button({ en: "Next", vi: "Tiếp theo", kind: "primary", id: "dx-next", viFirst: true, attrs: "hidden" }) +
+          "</div>" +
         "</div>";
       wireWords(body.querySelector(".chat"), pack);
       const bubbles = [...body.querySelectorAll(".wline")];
@@ -197,8 +201,10 @@ export default {
           '<div class="ls-dots" aria-hidden="true">' + lines.map(l => '<i class="' + l.speaker + '"></i>').join("") + "</div>" +
           '<p class="ls-status" id="dlg-status" aria-live="polite"></p>' +
           '<div id="dlg-gist"></div>' +
-          button({ en: "Play again", vi: "Nghe lại", icon: "🔁", kind: "primary play-big", id: "dlg-replay", viFirst: true }) +
-          '<button class="link ls-slow" id="dlg-slow">🐢 ' + biVi("Slower (0.75×)", "Nghe chậm (0.75×)") + "</button>" +
+          '<div class="action-bar" id="dlg-bar">' +
+            button({ en: "Play again", vi: "Nghe lại", icon: "🔁", kind: "primary play-big", id: "dlg-replay", viFirst: true }) +
+            '<button class="link ls-slow" id="dlg-slow">🐢 ' + biVi("Slower (0.75×)", "Nghe chậm (0.75×)") + "</button>" +
+          "</div>" +
         "</div>";
       const root = body.querySelector(".listen-first");
       const stage = body.querySelector("#dlg-stage");
@@ -246,9 +252,9 @@ export default {
         replay.hidden = true;
         body.querySelector("#dlg-slow").hidden = true;
         statusVi("No audio on this device — you can read the conversation instead.", "Không phát được âm thanh trên thiết bị này — bạn có thể đọc lại đoạn hội thoại.");
-        const box = body.querySelector("#dlg-gist");
-        box.innerHTML = button({ en: "Read the conversation", vi: "Đọc đoạn hội thoại", icon: "📖", kind: "primary sticky", id: "dlg-read", viFirst: true });
-        box.querySelector("#dlg-read").onclick = () => reveal(true);
+        const bar = body.querySelector("#dlg-bar");
+        bar.insertAdjacentHTML("beforeend", button({ en: "Read the conversation", vi: "Đọc đoạn hội thoại", icon: "📖", kind: "primary", id: "dlg-read", viFirst: true }));
+        bar.querySelector("#dlg-read").onclick = () => reveal(true);
       }
 
       // ---- 2. ONE GIST QUESTION: a wrong pick replays the mapped line; she picks again ----
@@ -276,12 +282,13 @@ export default {
             b.classList.add("correct");
             replay.hidden = true;
             body.querySelector("#dlg-slow").hidden = true;
-            after.innerHTML = '<p class="feedback good">' + biVi("Yes! You understood.", "Đúng rồi! Bạn đã nghe hiểu.") + "</p>" +
-              (beginner // every line was already read exchange by exchange
-                ? button({ en: "Next", vi: "Tiếp theo", kind: "primary sticky", id: "dlg-next", viFirst: true })
-                : button({ en: "Read & hear", vi: "Xem chữ và nghe lại", icon: "📖", kind: "primary sticky", id: "dlg-reveal", viFirst: true }));
-            if (beginner) after.querySelector("#dlg-next").onclick = () => ctx.next();
-            else after.querySelector("#dlg-reveal").onclick = () => reveal();
+            after.innerHTML = '<p class="feedback good">' + biVi("Yes! You understood.", "Đúng rồi! Bạn đã nghe hiểu.") + "</p>";
+            const bar = body.querySelector("#dlg-bar");
+            bar.insertAdjacentHTML("beforeend", beginner // every line was already read exchange by exchange
+              ? button({ en: "Next", vi: "Tiếp theo", kind: "primary", id: "dlg-next", viFirst: true })
+              : button({ en: "Read & hear", vi: "Xem chữ và nghe lại", icon: "📖", kind: "primary", id: "dlg-reveal", viFirst: true }));
+            if (beginner) bar.querySelector("#dlg-next").onclick = () => ctx.next();
+            else bar.querySelector("#dlg-reveal").onclick = () => reveal();
             return;
           }
           b.classList.add("tried");
@@ -306,8 +313,10 @@ export default {
                 '<span class="who">' + (l.speaker === "you" ? esc(pack.roles.you.en) + " · " + esc(pack.roles.you.vi) + ' <span class="mine-tag" lang="vi">Câu của bạn</span>'
                   : (char ? esc(char.name) + " · " : "") + esc(pack.roles.other.en) + " · " + esc(pack.roles.other.vi)) + "</span>" +
                 '<span class="line">' + (silent ? markWords(l.en, words) : esc(l.en)) + '</span><span class="vi">' + esc(l.vi) + "</span></" + (silent ? "div>" : "button>")).join("") + "</div>" +
-            button({ en: "Play it all again", vi: "Nghe lại cả đoạn", icon: "🔁", kind: "secondary", id: "dlg-all", attrs: "hidden" }) +
-            button({ en: "Next", vi: "Tiếp theo", kind: "primary sticky", id: "dlg-next", attrs: "hidden" }) +
+            '<div class="action-bar" id="dlg-bar">' +
+              button({ en: "Play it all again", vi: "Nghe lại cả đoạn", icon: "🔁", kind: "secondary", id: "dlg-all", attrs: "hidden" }) +
+              button({ en: "Next", vi: "Tiếp theo", kind: "primary", id: "dlg-next", attrs: "hidden" }) +
+            "</div>" +
           "</div>";
         if (silent && words.length) wireWords(body.querySelector(".chat"), pack);
         const bubbles = body.querySelectorAll(".bubble");
@@ -380,10 +389,11 @@ export const wordsFirst = {
         listenRow(w.word, "you", { line }) +
         '<h2 class="wf-say" lang="vi">' + biVi("Say it after me", "Nói theo") + "</h2>" +
         '<div id="wf-box"></div>' +
-        '<button class="link wf-known" id="wf-known">' + biVi("I know this word", "Đã biết") + "</button></div>";
+        '<button class="link wf-known" id="wf-known">' + biVi("I know this word", "Đã biết") + "</button>" +
+        '<div class="action-bar" id="wf-bar"></div></div>';
       speak(w.word, { line });
       widget = mountSpeakCheck(body.querySelector("#wf-box"), {
-        phrases: [{ en: w.word, keywords: [w.word] }], line,
+        phrases: [{ en: w.word, keywords: [w.word] }], line, bar: body.querySelector("#wf-bar"),
         onDone: () => { i++; show(); },
       });
       body.querySelector("#wf-known").onclick = () => { ctx.markWord && ctx.markWord(wordId(w)); i++; show(); };
