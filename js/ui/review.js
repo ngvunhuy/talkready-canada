@@ -144,8 +144,8 @@ export async function renderReview(root, go) {
     wirePanel();
   }
 
-  function head(k, pack) {
-    return '<p class="counter">' + bi(queue.length + " left in this session", "còn " + queue.length + " thẻ trong lượt này") + " · " + esc(pack.icon) + " " + esc(pack.title.en) + "</p>" +
+  function head(k, pack, n = queue.length) {
+    return '<p class="counter">' + bi(n + " left in this session", "còn " + n + " thẻ trong lượt này") + " · " + esc(pack.icon) + " " + esc(pack.title.en) + "</p>" +
       '<p class="why-due">🕑 ' + bi(whyDue(k, state.srs[k])) + "</p>";
   }
 
@@ -161,13 +161,13 @@ export async function renderReview(root, go) {
       "<h2>" + bi("Say it in English", "Nói bằng tiếng Anh") + "</h2>" +
       '<div class="card prompt-vi">' + esc(p.vi) + "</div>" +
       '<div id="rv-model">' + (cfg("hints_enabled") ? '<button class="link" id="rv-hint">' + bi("Show the English", "Xem câu tiếng Anh") + "</button>" : "") + "</div>" +
-      '<div id="rv-box"></div></div>' + panel();
+      '<div id="rv-box"></div><div class="action-bar" id="rv-bar"></div></div>' + panel();
     wirePanel();
     root.querySelector("#rv-box").addEventListener("click", e => { if (e.target.closest(".listen")) assisted = true; });
     const hb = root.querySelector("#rv-hint");
     if (hb) hb.onclick = () => { hint = true; root.querySelector("#rv-model").innerHTML = phraseCard(p, { vi: false, line }); };
     widget = mountSpeakCheck(root.querySelector("#rv-box"), {
-      phrases: [p], line, doneOnPass: true,
+      phrases: [p], line, doneOnPass: true, bar: root.querySelector("#rv-bar"),
       listen: () => attempts.length > 0, // hearing the model before answering would give the answer away
       onAttempt: r => {
         attempts.push(Object.assign({}, r, { assisted }));
@@ -192,7 +192,7 @@ export async function renderReview(root, go) {
     root.innerHTML = '<div class="screen rv-word" data-k="' + esc(k) + '" data-mode="' + (pick ? "pick" : "say") + '">' + head(k, pack) +
       "<h2>" + (pick ? bi("Listen. What does this word mean?", "Nghe. Từ này nghĩa là gì?") : bi("Listen, then say the word", "Nghe rồi nói lại từ này")) + "</h2>" +
       '<div class="card rv-wcard">' + (w.picture && !pick ? '<div class="wf-pic" aria-hidden="true">' + esc(w.picture) + "</div>" : "") + listenRow(w.word, "you", { line }) + "</div>" +
-      '<div id="rv-box"></div></div>' + panel();
+      '<div id="rv-box"></div><div class="action-bar" id="rv-bar"></div></div>' + panel();
     wirePanel();
     speak(w.word, { line });
     const box = root.querySelector("#rv-box");
@@ -212,7 +212,7 @@ export async function renderReview(root, go) {
       return;
     }
     widget = mountSpeakCheck(box, {
-      phrases: [p], line, doneOnPass: true,
+      phrases: [p], line, doneOnPass: true, bar: root.querySelector("#rv-bar"),
       // Hearing the word is the prompt itself; a typed miss shows the model word, so a retry after it is copying.
       onAttempt: r => {
         attempts.push(Object.assign({}, r, { assisted }));
@@ -228,7 +228,8 @@ export async function renderReview(root, go) {
     const pin = !simple && firstWeekOver();
     let pinned = false;
     const ok = remembered(inferred);
-    root.innerHTML = '<div class="screen rv-reveal">' + head(k, pack) +
+    const leftAfter = Math.max(0, queue.length - 1);
+    root.innerHTML = '<div class="screen rv-reveal">' + head(k, pack, leftAfter) +
       '<div class="card prompt-vi">' + esc(p.vi) + "</div>" +
       (r && r.heard && !r.self ? heardBox(r, r.typed) : "") +
       '<p class="feedback good">' + (ok && inferred.firstTry ? bi("Nice – you remembered it.", "Tốt lắm – bạn đã nhớ câu này.")
@@ -238,8 +239,10 @@ export async function renderReview(root, go) {
       (w ? '<div class="card phrase rv-wcard">' + (w.picture ? '<div class="wf-pic" aria-hidden="true">' + esc(w.picture) + "</div>" : "") +
           '<div class="en big-en wf-word">' + stressHTML(w) + "</div>" + listenRow(w.word, "you", { line }) + "</div>"
         : phraseCard(p, { vi: false, line })) +
-      (pin ? '<button class="link rv-pin" id="rv-pin" aria-pressed="false">📌 ' + bi("Practise this line again soon", "Luyện lại câu này") + "</button>" : "") +
-      button({ en: "Next", vi: "Tiếp", kind: "primary sticky", id: "rv-next" }) + "</div>" + panel();
+      '<div class="action-bar" id="rv-bar">' +
+        (pin ? '<button class="link rv-pin" id="rv-pin" aria-pressed="false">📌 ' + bi("Practise this line again soon", "Luyện lại câu này") + "</button>" : "") +
+        button({ en: "Next", vi: "Tiếp", kind: "primary", id: "rv-next", viFirst: simple }) +
+      "</div></div>" + panel();
     wirePanel();
     speak(p.en, { line });
     const pb = root.querySelector("#rv-pin");
