@@ -241,8 +241,8 @@ async function main() {
       meIds === "me-switch,me-review,me-help" && !meBad.length);
     check("simple me: streak line = real streak, situations completed shown, rendering writes no data " + JSON.stringify(lines),
       lines[0] === String(storage.state.streak.count) && /^\d+$/.test(lines[1]) && meUntouched);
-    check("simple picker: avatar + name only, no Add profile, no import, Guest shown by default (Guest parity) and hideable by admin " + JSON.stringify({ pick, guestOff }),
-      pick.tiles === 2 && !pick.add && pick.guest && !pick.sub && !pick.imp && pick.text === "Bao Hoa|QA Test" && guestOff);
+    check("simple picker: avatar + name, Add someone, no import, Guest shown by default (Guest parity) and hideable by admin " + JSON.stringify({ pick, guestOff }),
+      pick.tiles === 2 && pick.add && pick.guest && !pick.sub && !pick.imp && pick.text === "Bao Hoa|QA Test" && guestOff);
     check("simple phrasebook: no + / ✓ button, review card kept (full mode still adds/removes)", kept && removedFull);
     check("simple me/picker: full Me and picker back when off; config byte-identical to before",
       fullMe && fullPick && raw() === before, JSON.stringify({ fullMe, fullPick }));
@@ -2925,12 +2925,12 @@ async function main() {
             const btn = await until(() => view.querySelector(".simple-me #me-full"));
             const r = { onboarded, simpleBefore: config.isSimple(), button: !!btn, height: btn ? Math.round(btn.getBoundingClientRect().height) : 0 };
             if (btn) btn.click();
-            if (onboarded) await until(() => !view.querySelector(".simple-me") && view.querySelector(".stats"));
+            await until(() => !view.querySelector(".simple-me") && view.querySelector(".stats"));
             return Object.assign(r, { full: !config.isSimple(), routed: gone.join(), fullMe: !view.querySelector(".simple-me") && !!view.querySelector(".stats"),
               sameSession: storage.isGuest() && storage.activeId() === id && storage.state === live, progress: JSON.stringify(state) === before && state.packs["cafe-counter"].lessons === 1 });
           } finally { config.setGlobal("guest_simple_mode", undefined); }
         };
-        // Before first-run setup, Full sends the learner to Full's first screen (placement), as for a Full profile; after it, to Full Me.
+        // Switching back to Full from Me stays on Full Me (entryHash never intercepts tab routes).
         const viaDevice = await back("device", false), viaSession = await back("session", true);
         const pid = enter("profile", true);
         renderMe(view, () => {});
@@ -2938,7 +2938,7 @@ async function main() {
         const profileMe = { simple: !!view.querySelector(".simple-me"), button: !!view.querySelector("#me-full") };
         config.setProfile(pid, "simple_mode", undefined); storage.deleteProfile(pid); made.splice(made.indexOf(pid), 1);
         const ok = r => r.simpleBefore && r.button && r.height >= 56 && r.full && r.sameSession && r.progress &&
-          (r.onboarded ? r.routed === "#/me" && r.fullMe : r.routed === "#/placement");
+          r.routed === "#/me" && r.fullMe;
         check("G-1: a Simple Guest switches back to Full in the app (Simple Me), from the device setting and from a session setting: same session, progress intact; a Simple profile's Me has no such control " +
           JSON.stringify({ viaDevice, viaSession, profileMe }), ok(viaDevice) && ok(viaSession) && profileMe.simple && !profileMe.button);
       }
@@ -3451,8 +3451,8 @@ async function main() {
       const created = [];
       try {
         while (storage.profiles().length < storage.MAX_PROFILES) {
-          const p = storage.createProfile({ name: "Seed " + (storage.profiles().length + 1), avatar: "tea" });
-          created.push(p.id);
+          const id = storage.createProfile({ name: "Seed " + (storage.profiles().length + 1), avatar: "tea" });
+          created.push(id);
         }
         renderPicker(view, () => {});
         const full6 = { count: storage.profiles().length, guest: !!view.querySelector("#pk-guest"), add: !!view.querySelector("#pk-add") };
@@ -3540,12 +3540,13 @@ async function main() {
       await renderReview(view, h => { readyTarget = h; });
       const rbtn = view.querySelector("#rv-ready-go");
       if (rbtn) rbtn.click();
-      config.setProfile(prevId, "simple_mode", true);
+      const spId = (storage.profiles()[0] || {}).id || prevId;
+      config.setProfile(spId, "simple_mode", true);
       config.setGlobal("simple_picker_guest", false);
       renderPicker(view, () => {});
       const hiddenWhenOff = !view.querySelector("#pk-guest");
       config.setGlobal("simple_picker_guest", undefined);
-      config.setProfile(prevId, "simple_mode", undefined);
+      config.setProfile(spId, "simple_mode", undefined);
       const SR1 = window.SpeechRecognition, SR2 = window.webkitSpeechRecognition;
       window.SpeechRecognition = undefined; window.webkitSpeechRecognition = undefined;
       let unsupShown = false;
@@ -3562,6 +3563,131 @@ async function main() {
       config.setProfile(prevId, "simple_mode", undefined);
       proto.play = realPlay; if (synth) synth.speak = realSpeak;
       view.remove();
+    }
+  }
+
+  // ---- FIX-onboarding: never trap learner, no forced redirect, CTA above fold at 375x667, Simple Review tab parity, picker Add someone + Guest, track-neutral copy ----
+  {
+    const config = await import("../js/admin-config.js");
+    const { entryHash } = await import("../js/learning/placement.js");
+    const { renderPicker } = await import("../js/ui/profiles.js");
+    const { renderLanding } = await import("../js/ui/landing.js");
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+    const until = async (fn, ms = 12000) => { const t0 = performance.now(); while (!fn() && performance.now() - t0 < ms) await wait(40); return fn(); };
+    const snap = localStorage.getItem("talkready.v2");
+    const frame = document.createElement("iframe");
+    frame.style.cssText = "position:fixed;left:0;top:0;width:375px;height:667px;border:0;z-index:9999;background:#fff;";
+    document.body.appendChild(frame);
+    try {
+      // Unit check Fix 2: entryHash offers placement once on #/, never intercepts #/home #/map #/review #/packs #/me before or after Skip.
+      storage.startGuest();
+      const firstEntry = entryHash("#/", false);
+      const beforeSkip = ["#/home", "#/map", "#/review", "#/packs", "#/me"].map(h => entryHash(h, false));
+      storage.state.learn = { ...(storage.state.learn || {}), placementOffered: true };
+      const afterSkipEntry = entryHash("#/", false);
+      const afterSkipDeep = ["#/home", "#/map", "#/review", "#/packs", "#/me"].map(h => entryHash(h, false));
+      check("FIX-onboarding Fix 2 (entryHash): offers placement once on #/, never intercepts #/home #/map #/review #/packs #/me before or after Skip " +
+        JSON.stringify({ firstEntry, beforeSkip, afterSkipEntry, afterSkipDeep }),
+        firstEntry === "#/placement" && afterSkipEntry === "#/home" &&
+        beforeSkip.join(",") === "#/home,#/map,#/review,#/packs,#/me" &&
+        afterSkipDeep.join(",") === "#/home,#/map,#/review,#/packs,#/me");
+
+      // Unit check Fix 5: Switch picker shows Add someone + Guest in both Full and Simple mode (and admin toggle still hides Guest).
+      const pEl = document.createElement("div");
+      const p0 = storage.profiles()[0];
+      renderPicker(pEl, () => {});
+      const fullAdd = pEl.querySelector("#pk-add"), fullGuest = pEl.querySelector("#pk-guest");
+      if (p0) config.setProfile(p0.id, "simple_mode", true);
+      renderPicker(pEl, () => {});
+      const simpleAdd = pEl.querySelector("#pk-add"), simpleGuest = pEl.querySelector("#pk-guest");
+      config.setGlobal("simple_picker_guest", false);
+      renderPicker(pEl, () => {});
+      const simpleGuestOff = !pEl.querySelector("#pk-guest") && !!pEl.querySelector("#pk-add");
+      config.setGlobal("simple_picker_guest", undefined);
+      if (p0) config.setProfile(p0.id, "simple_mode", undefined);
+      check("FIX-onboarding Fix 5 (picker completeness): Add someone + Guest present in Full and Simple picker, admin toggle still hides Guest " +
+        JSON.stringify({ fullAdd: fullAdd && fullAdd.textContent, fullGuest: !!fullGuest, simpleAdd: simpleAdd && simpleAdd.textContent, simpleGuest: !!simpleGuest, simpleGuestOff }),
+        !!fullAdd && /Add someone|Thêm người/.test(fullAdd.textContent) && !!fullGuest &&
+        !!simpleAdd && /Add someone|Thêm người/.test(simpleAdd.textContent) && !!simpleGuest && simpleGuestOff);
+
+      // Unit check Fix 6: Track-neutral landing copy mentioning workplace English, café and Westos/pizza.
+      const lEl = document.createElement("div");
+      await renderLanding(lEl, () => {});
+      const h1Txt = (lEl.querySelector("h1") || {}).textContent || "";
+      const heroTxt = (lEl.querySelector(".hero") || {}).textContent || "";
+      check("FIX-onboarding Fix 6 (track-neutral landing copy): hero is workplace English mentioning café and Westos Pizza, not café-only " +
+        JSON.stringify({ h1Txt }),
+        !/Practise real café English/i.test(h1Txt) && /workplace English/i.test(h1Txt) && /café/i.test(heroTxt) && /Westos|pizza/i.test(heroTxt));
+
+      // Live 375x667 app checks for Fixes 1, 2, 3, 4: fresh Guest state in real index.html.
+      localStorage.removeItem("talkready.v2");
+      frame.src = "../index.html#/profiles";
+      const doc = () => frame.contentDocument;
+      const win = () => frame.contentWindow;
+      await until(() => doc() && doc().querySelector("#pk-guest"));
+      doc().querySelector("#pk-guest").click();
+      // First entry offers placement -> Skip -> lands on Home with tabs + welcome card.
+      await until(() => doc().querySelector("#pl-skip"));
+      doc().querySelector("#pl-skip").click();
+      await until(() => doc().querySelector("#home-start"));
+      const skipHash = win().location.hash;
+      const hasWelcomeCard = !!doc().querySelector("#home-welcome");
+      const homeTabsVis = win().getComputedStyle(doc().querySelector("#tabs")).display !== "none";
+      // Deep links not intercepted after Skip.
+      win().location.hash = "#/map";
+      await until(() => doc().querySelector(".map-screen, #map-svg, .map-node, h1"));
+      const mapHash = win().location.hash;
+      win().location.hash = "#/review";
+      await until(() => doc().querySelector("#rv-box, #rv-phrases, .review, h1"));
+      const revHash = win().location.hash;
+      check("FIX-onboarding Fix 2 (live after Skip): Skip lands on #/home with tabs and welcome card; #/map and #/review deep links not intercepted " +
+        JSON.stringify({ skipHash, hasWelcomeCard, homeTabsVis, mapHash, revHash }),
+        skipHash === "#/home" && hasWelcomeCard && homeTabsVis && mapHash === "#/map" && revHash === "#/review");
+
+      // Fix 1 & Fix 3: Fresh Guest on #/start sees 4 tabs and #ld-start visible at 375x667 without scrolling; #/welcome also sees 4 tabs and can tap away.
+      win().location.hash = "#/start";
+      await until(() => doc().querySelector("#ld-start"));
+      win().scrollTo(0, 0);
+      await wait(80);
+      const startNoTabs = doc().body.classList.contains("no-tabs");
+      const tabsEl = doc().querySelector("#tabs");
+      const tabsRect = tabsEl.getBoundingClientRect();
+      const tabLinks = [...tabsEl.querySelectorAll("a")];
+      const all4Vis = tabLinks.length === 4 && tabLinks.every(a => win().getComputedStyle(a).display !== "none" && a.getBoundingClientRect().height >= 56);
+      const ctaRect = doc().querySelector("#ld-start").getBoundingClientRect();
+      const ctaAboveFold = win().scrollY === 0 && ctaRect.top >= 0 && ctaRect.bottom <= 667 && ctaRect.bottom <= tabsRect.top + 2 && ctaRect.height >= 56;
+      // Navigate to #/welcome and verify tabs are visible & tappable.
+      win().location.hash = "#/welcome";
+      await until(() => doc().querySelector("#hook-box"));
+      const welcomeNoTabs = doc().body.classList.contains("no-tabs");
+      const welcomeTabsVis = win().getComputedStyle(tabsEl).display !== "none";
+      tabsEl.querySelector('a[data-tab="packs"]').click();
+      await until(() => win().location.hash === "#/packs");
+      const escapedToPacks = win().location.hash === "#/packs";
+      check("FIX-onboarding Fix 1 (never trap learner): 4 tabs visible & tappable on #/start and #/welcome for fresh Guest, tapping Situations escapes " +
+        JSON.stringify({ startNoTabs, all4Vis, welcomeNoTabs, welcomeTabsVis, escapedToPacks }),
+        !startNoTabs && all4Vis && !welcomeNoTabs && welcomeTabsVis && escapedToPacks);
+      check("FIX-onboarding Fix 3 (CTA above fold 375x667): #ld-start visible at scrollY=0 without scrolling, above tab bar, height >= 56px " +
+        JSON.stringify({ top: Math.round(ctaRect.top), bottom: Math.round(ctaRect.bottom), height: Math.round(ctaRect.height), tabsTop: Math.round(tabsRect.top) }),
+        ctaAboveFold);
+
+      // Fix 4: Simple mode has Review tab visible & tappable; Simple Home / Map / Review all reachable.
+      doc().documentElement.classList.add("simple-mode");
+      await wait(40);
+      const revTab = tabsEl.querySelector('a[data-tab="review"]');
+      const revTabCs = win().getComputedStyle(revTab);
+      const revTabRect = revTab.getBoundingClientRect();
+      const simpleReviewTabVis = revTabCs.display !== "none" && revTabRect.width > 40 && revTabRect.height >= 56;
+      revTab.click();
+      await until(() => win().location.hash === "#/review");
+      const simpleRevReached = win().location.hash === "#/review";
+      doc().documentElement.classList.remove("simple-mode");
+      check("FIX-onboarding Fix 4 (Simple Review tab parity): Review tab visible in html.simple-mode (4-col bar) and navigates to #/review " +
+        JSON.stringify({ display: revTabCs.display, w: Math.round(revTabRect.width), h: Math.round(revTabRect.height), simpleRevReached }),
+        simpleReviewTabVis && simpleRevReached);
+    } finally {
+      frame.remove();
+      if (snap !== null) localStorage.setItem("talkready.v2", snap); else localStorage.removeItem("talkready.v2");
     }
   }
 
