@@ -14,21 +14,20 @@ export async function renderLanding(root, go) {
     '<div class="screen landing">' +
       '<section class="hero">' +
         '<p class="eyebrow">' + bi("TalkReady Canada", "Tiếng Anh tình huống cho người Việt ở Canada") + "</p>" +
-        "<h1>" + bi("Practise real café English for your job in Canada.", "Luyện tiếng Anh thật ở quầy cà phê cho công việc tại Canada.") + "</h1>" +
+        "<h1>" + bi("Practise real workplace English for your job in Canada.", "Luyện tiếng Anh đi làm thực tế cho công việc tại Canada.") + "</h1>" +
         '<div class="hero-scene" id="hero-scene">' +
           WALL +
           '<div class="char hero-mai" data-char="' + esc(guideId()) + '" data-mood="greeting"><div class="char-art">' + characterSVG(guideId(), "greeting") + "</div></div>" +
           '<div class="hero-counter" aria-hidden="true">' + COUNTER + "</div>" + CUP +
         "</div>" +
-        '<div class="char-say hero-say">' + bi("Hi! I'm Mai. Let's practise one real café line together – right now, no sign-up.", "Chào bạn! Mình là Mai. Mình cùng luyện một câu thật ở quán cà phê nhé – ngay bây giờ, không cần đăng ký.") + "</div>" +
+        '<div class="char-say hero-say">' + bi("Hi! I'm Mai. Practise real café and Westos Pizza counter English with me – right now, no sign-up.", "Chào bạn! Mình là Mai. Cùng luyện tiếng Anh quầy cà phê và Westos Pizza với mình nhé – ngay bây giờ, không cần đăng ký.") + "</div>" +
         '<div class="card demo" id="hero-demo"></div>' +
-        button({ en: "Start the café lesson", vi: "Bắt đầu bài quầy cà phê", icon: "▶", kind: "primary", id: "ld-start" }) +
         '<p class="tiny muted center">' + bi("Free · No sign-up · Works offline", "Miễn phí · Không cần đăng ký · Dùng được khi không có mạng") + "</p>" +
       "</section>" +
       '<section class="card"><div class="label">' + bi("Who it's for", "Dành cho ai") + "</div>" +
         "<ul class=\"ticks\">" +
           "<li>" + bi("Vietnamese newcomers starting English from zero", "Người Việt mới sang, bắt đầu tiếng Anh từ con số 0") + "</li>" +
-          "<li>" + bi("People starting a job at a café counter", "Người bắt đầu làm ở quầy cà phê") + "</li>" +
+          "<li>" + bi("People starting a shift at a café or Westos Pizza counter", "Người bắt đầu ca làm ở quầy cà phê hoặc tiệm Westos Pizza") + "</li>" +
           "<li>" + bi("Busy adults: short sessions, big buttons, little reading", "Người bận rộn: bài ngắn, nút lớn, ít chữ") + "</li>" +
         "</ul></section>" +
       '<section class="card"><div class="label">' + bi("How a lesson works", "Một bài học gồm gì") + "</div>" +
@@ -44,6 +43,9 @@ export async function renderLanding(root, go) {
       '<section class="card trust"><div class="label">' + bi("Your privacy", "Quyền riêng tư") + "</div>" +
         "<p>" + bi("No account, no ads, no tracking. Your progress and voice stay on this phone.", "Không tài khoản, không quảng cáo, không theo dõi. Tiến độ và giọng nói của bạn chỉ ở trên điện thoại này.") + "</p></section>" +
       (state.onboarded ? button({ en: "Go to my dashboard", vi: "Về trang tiến độ", kind: "secondary", id: "ld-home" }) : "") +
+      '<div class="action-bar landing-bar" id="ld-bar">' +
+        button({ en: "Start the lesson", vi: "Bắt đầu bài học", icon: "▶", kind: "primary", id: "ld-start" }) +
+      "</div>" +
     "</div>";
   const idx = await loadIndex();
   const cafe = packs.find(p => p.id === idx.hook.pack);

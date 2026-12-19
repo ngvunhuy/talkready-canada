@@ -61,7 +61,7 @@ const formFields = (name, labelEn, labelVi) =>
 export function enterProfile(id, go) {
   store.activate(id);
   reconcileStreak();
-  go("#/home");
+  go("#/");
 }
 
 // ---- picker ----
@@ -81,7 +81,7 @@ export function renderPicker(root, go) {
       (p.pin ? '<span class="pick-sub">🔒 ' + bi("PIN", "Mã PIN") + "</span>"
         : p.id === last ? '<span class="pick-sub">' + bi("Last used", "Dùng gần nhất") + "</span>" : "") + "</button>").join("") +
     (full ? "" : '<button class="pick-tile add" id="pk-add"><span class="pav lg add-ico" aria-hidden="true">+</span><b class="pick-name">' +
-      bi("Add profile", "Thêm hồ sơ") + "</b></button>") +
+      bi("Add someone", "Thêm người") + "</b></button>") +
     '<button class="pick-tile guest' + (store.isGuest() ? " current" : "") + '" id="pk-guest"><span class="pav lg guest-ico" aria-hidden="true">👤</span><b class="pick-name">' +
       bi("Guest", "Khách") + '</b><span class="pick-sub">' + bi("Not saved", "Không lưu") + "</span></button>" +
     "</div>" +
@@ -100,21 +100,24 @@ export function renderPicker(root, go) {
   if (add) add.onclick = () => go("#/profiles/new");
   root.querySelector("#pk-guest").onclick = () => {
     if (!store.isGuest()) store.startGuest({ goalMin: cfg("goal_default_min") });
-    go("#/home");
+    go("#/");
   };
 }
 
-// Simple picker: avatar + name only. No Add profile, no backup import, Guest only if admin allows it
-// (guest progress is not kept). A profile without a PIN opens straight to Home.
+// Simple picker: avatar + name, Add someone (up to MAX_PROFILES), no backup import, Guest shown by default
+// (admin can hide via simple_picker_guest). A profile without a PIN opens straight to Home.
 function renderSimplePicker(root, go) {
   const ps = store.profiles();
   const cur = store.activeProfile();
   const guest = cfg("simple_picker_guest");
+  const full = ps.length >= store.MAX_PROFILES;
   root.innerHTML = '<div class="screen picker simple-picker">' +
     "<h1>" + biVi("Who is learning?", "Ai đang học?") + "</h1>" +
     '<div class="pick-grid">' +
     ps.map(p => '<button class="pick-tile' + (cur && cur.id === p.id ? " current" : "") + '" data-id="' + esc(p.id) + '">' +
       profileAvatar(p, "lg") + '<b class="pick-name">' + esc(p.name) + "</b></button>").join("") +
+    (full ? "" : '<button class="pick-tile add" id="pk-add"><span class="pav lg add-ico" aria-hidden="true">+</span><b class="pick-name">' +
+      biVi("Add someone", "Thêm người") + "</b></button>") +
     (guest ? '<button class="pick-tile guest' + (store.isGuest() ? " current" : "") + '" id="pk-guest"><span class="pav lg guest-ico" aria-hidden="true">👤</span><b class="pick-name">' +
       biVi("Guest", "Khách") + "</b></button>" : "") +
     "</div></div>";
@@ -124,10 +127,12 @@ function renderSimplePicker(root, go) {
     if (p.pin) return go("#/profiles/pin/" + p.id);
     enterProfile(p.id, go);
   });
+  const add = root.querySelector("#pk-add");
+  if (add) add.onclick = () => go("#/profiles/new");
   const g = root.querySelector("#pk-guest");
   if (g) g.onclick = () => {
     if (!store.isGuest()) store.startGuest({ goalMin: cfg("goal_default_min") });
-    go("#/home");
+    go("#/");
   };
 }
 
