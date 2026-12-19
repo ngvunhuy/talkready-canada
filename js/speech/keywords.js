@@ -181,7 +181,7 @@ function extractNegations(text) {
   return out;
 }
 
-function checkCritical(targetText, heardText, exact) {
+function checkCritical(targetText, heardText, exact, keywords = []) {
   if (!targetText) return null;
   // 1. Numbers
   const tNums = extractNumbers(targetText, false);
@@ -241,7 +241,16 @@ function checkCritical(targetText, heardText, exact) {
   if (tNegs.length) {
     const hToks = normalize(heardText).split(" ").filter(Boolean);
     const hasNeg = hToks.some(t => NEG_WORDS.has(t));
-    const missingNeg = tNegs.find(neg => !hasNeg || !hToks.some(t => tokenMatches(t, neg.item, exact)));
+    const altsFor = item => {
+      const set = new Set([item]);
+      for (const k of keywords || []) {
+        if (!Array.isArray(k)) continue;
+        const toks = k.flatMap(a => normalize(a).split(" ").filter(Boolean));
+        if (toks.some(w => tokenMatches(w, item, exact))) toks.forEach(w => { if (!NEG_WORDS.has(w) && !STOP.has(w)) set.add(w); });
+      }
+      return [...set];
+    };
+    const missingNeg = tNegs.find(neg => !hasNeg || !altsFor(neg.item).some(a => hToks.some(t => tokenMatches(t, a, exact))));
     if (missingNeg) {
       return {
         kind: "negation", heard: "", expected: missingNeg.phrase,
@@ -318,7 +327,7 @@ export function check(keywords, transcripts, exact, opts = {}) {
     const tokens = text.split(" ").filter(Boolean);
     const matched = [], missing = [];
     keywords.forEach(k => (matchOne(k, text, tokens, exact) ? matched : missing).push(label(k)));
-    const critical = checkCritical(target, tr, exact);
+    const critical = checkCritical(target, tr, exact, keywords);
     const pass = !critical && matched.length >= need;
     const score = (pass ? 1000 : 0) + (!critical ? 100 : 0) + matched.length;
     if (!best || score > best._score) best = { heard: tr, matched, missing, critical, pass, alt: i, _score: score };
