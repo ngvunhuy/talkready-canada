@@ -1,7 +1,7 @@
 // Speech recognition adapter. Only used where the browser supports it.
 // Note: on some browsers (e.g. Chrome) the browser vendor processes the audio; the app itself stores and sends nothing.
 // Callers must never treat recognition as a gate: every failure has a self-check / typed fallback.
-import { getDevice, setDevice } from "../storage.js";
+import { getDevice, setDevice, getProfileDevice, setProfileDevice } from "../storage.js";
 
 const getRec = () => (typeof window !== "undefined" ? (window.SpeechRecognition || window.webkitSpeechRecognition) : null);
 
@@ -21,7 +21,6 @@ export const timing = {
 export let lastLang = null;
 let langAt = -1; // -1 = lazy-load from device preference
 let serviceErrCount = 0;
-let lastDiag = null;
 let active = null;
 let activeAbort = null;
 
@@ -40,12 +39,11 @@ export function resetLangPreference() {
 }
 
 export function getLastDiag() {
-  return lastDiag || getDevice("lastSpeechDiag") || null;
+  return getProfileDevice("lastSpeechDiag") || null;
 }
 
 export function clearLastDiag() {
-  lastDiag = null;
-  setDevice("lastSpeechDiag", null);
+  setProfileDevice("lastSpeechDiag", null);
 }
 
 // Extract up to maxAlts combined alternative transcripts from a SpeechRecognitionResultList.
@@ -150,8 +148,7 @@ function once(Rec, lang, maxMs, onInterim, onOpen) {
           totalMs: Math.round(nowMs - startAt),
         },
       };
-      lastDiag = diag;
-      setDevice("lastSpeechDiag", diag);
+      setProfileDevice("lastSpeechDiag", diag);
       return diag;
     };
 
