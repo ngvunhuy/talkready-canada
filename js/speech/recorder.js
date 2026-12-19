@@ -28,11 +28,15 @@ export async function start({ maxMs = 8000 } = {}) {
 }
 
 let playingEl = null;
+let playingDone = null;
 
 export function stopPlayback() {
+  if (playingDone) { const d = playingDone; playingDone = null; d(false); }
   if (!playingEl) return;
-  try { playingEl.pause(); } catch (e) { /* ignore */ }
+  const a = playingEl;
   playingEl = null;
+  a.onended = a.onerror = null;
+  try { a.pause(); } catch (e) { /* ignore */ }
 }
 
 export function play(url) {
@@ -40,9 +44,19 @@ export function play(url) {
   return new Promise(resolve => {
     const a = new Audio(url);
     playingEl = a;
-    const done = ok => { if (playingEl === a) playingEl = null; resolve(ok); };
+    let settled = false;
+    const done = ok => {
+      if (settled) return;
+      settled = true;
+      if (playingEl === a) playingEl = null;
+      if (playingDone === done) playingDone = null;
+      a.onended = a.onerror = null;
+      resolve(ok);
+    };
+    playingDone = done;
     a.onended = () => done(true);
     a.onerror = () => done(false);
-    a.play().catch(() => done(false));
+    const p = a.play();
+    if (p && p.then) p.then(() => { if (settled) try { a.pause(); } catch (e) { /* ignore */ } }, () => done(false));
   });
 }
