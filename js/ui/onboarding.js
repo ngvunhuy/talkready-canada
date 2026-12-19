@@ -16,7 +16,7 @@ export async function renderOnboarding(root, go) {
 
   root.innerHTML =
     '<div class="screen hook">' +
-      '<p class="eyebrow">' + bi("Lesson 1 · Café counter", "Bài 1 · Quầy cà phê") + "</p>" +
+      '<p class="eyebrow">' + bi("First line · Workplace English", "Câu đầu tiên · Tiếng Anh đi làm") + "</p>" +
       "<h1>" + bi("Say your first line at work", "Nói câu đầu tiên ở chỗ làm") + "</h1>" +
       avatar(guideId(), "listening", { say: bi("A customer walks in. You say hi first!", "Một vị khách bước vào. Bạn chào trước nhé!") }) +
       '<p class="muted">' + bi("Listen, then say:", "Nghe rồi nói:") + "</p>" +
@@ -34,8 +34,8 @@ export async function renderOnboarding(root, go) {
     root.innerHTML =
       '<div class="screen hook">' +
         avatar(guideId(), "happy", { cls: "lg center", say: bi("You just spoke English for work!", "Bạn vừa nói tiếng Anh cho công việc!") }) +
-        '<p class="muted center">' + bi("Now let's learn the whole café conversation.", "Giờ mình học cả đoạn hội thoại ở quầy cà phê nhé.") + "</p>" +
-        button({ en: "Continue the café lesson", vi: "Tiếp tục bài quầy cà phê", kind: "primary sticky", id: "hook-go" }) +
+        '<p class="muted center">' + bi("Now let's practise your first full workplace conversation — café or Westos Pizza.", "Giờ mình cùng luyện trọn đoạn hội thoại đi làm đầu tiên — quán cà phê hoặc Westos Pizza.") + "</p>" +
+        button({ en: "Continue the lesson", vi: "Tiếp tục bài học", kind: "primary sticky", id: "hook-go" }) +
       "</div>";
     root.querySelector("#hook-go").onclick = () => go("#/lesson/" + pack.id);
     speak("Great job!");
