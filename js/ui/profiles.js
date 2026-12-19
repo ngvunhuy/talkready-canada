@@ -80,12 +80,13 @@ export function renderPicker(root, go) {
       profileAvatar(p, "lg") + '<b class="pick-name">' + esc(p.name) + "</b>" +
       (p.pin ? '<span class="pick-sub">🔒 ' + bi("PIN", "Mã PIN") + "</span>"
         : p.id === last ? '<span class="pick-sub">' + bi("Last used", "Dùng gần nhất") + "</span>" : "") + "</button>").join("") +
-    (full ? "" : '<button class="pick-tile add" id="pk-add"><span class="pav lg add-ico" aria-hidden="true">+</span><b class="pick-name">' +
-      bi("Add someone", "Thêm người") + "</b></button>") +
+    '<button type="button" class="pick-tile add' + (full ? " disabled" : "") + '" id="pk-add"' + (full ? ' disabled aria-disabled="true"' : "") + '>' +
+      '<span class="pav lg add-ico" aria-hidden="true">+</span><b class="pick-name">' + bi("Add someone", "Thêm người") + "</b>" +
+      (full ? '<span class="pick-sub">' + bi("Limit reached (6/6)", "Đã đạt tối đa (6/6)") + "</span>" : "") + "</button>" +
     '<button class="pick-tile guest' + (store.isGuest() ? " current" : "") + '" id="pk-guest"><span class="pav lg guest-ico" aria-hidden="true">👤</span><b class="pick-name">' +
       bi("Guest", "Khách") + '</b><span class="pick-sub">' + bi("Not saved", "Không lưu") + "</span></button>" +
     "</div>" +
-    (full ? '<p class="tiny muted">' + bi("This phone has the maximum of 6 profiles.", "Điện thoại này đã có tối đa 6 hồ sơ.") + "</p>" : "") +
+    (full ? '<p class="tiny muted" id="pk-limit">' + bi("This phone has reached the 6-profile limit.", "Điện thoại này đã đạt giới hạn 6 hồ sơ.") + "</p>" : "") +
     '<p class="tiny muted">' + bi("Profiles are saved only on this phone.", "Hồ sơ chỉ được lưu trên điện thoại này.") + "</p>" +
     (ps.length || store.isGuest() ? "" : '<h3 class="section-h">' + bi("New phone?", "Điện thoại mới?") + "</h3>" + backupControls({ exportBtn: false })) +
     "</div>";
@@ -97,7 +98,7 @@ export function renderPicker(root, go) {
   });
   if (!ps.length && !store.isGuest()) wireBackup(root, go);
   const add = root.querySelector("#pk-add");
-  if (add) add.onclick = () => go("#/profiles/new");
+  if (add && !full) add.onclick = () => go("#/profiles/new");
   root.querySelector("#pk-guest").onclick = () => {
     if (!store.isGuest()) store.startGuest({ goalMin: cfg("goal_default_min") });
     go("#/");
@@ -116,11 +117,14 @@ function renderSimplePicker(root, go) {
     '<div class="pick-grid">' +
     ps.map(p => '<button class="pick-tile' + (cur && cur.id === p.id ? " current" : "") + '" data-id="' + esc(p.id) + '">' +
       profileAvatar(p, "lg") + '<b class="pick-name">' + esc(p.name) + "</b></button>").join("") +
-    (full ? "" : '<button class="pick-tile add" id="pk-add"><span class="pav lg add-ico" aria-hidden="true">+</span><b class="pick-name">' +
-      biVi("Add someone", "Thêm người") + "</b></button>") +
+    '<button type="button" class="pick-tile add' + (full ? " disabled" : "") + '" id="pk-add"' + (full ? ' disabled aria-disabled="true"' : "") + '>' +
+      '<span class="pav lg add-ico" aria-hidden="true">+</span><b class="pick-name">' + biVi("Add someone", "Thêm người") + "</b>" +
+      (full ? '<span class="pick-sub">' + biVi("Limit reached (6/6)", "Đã đạt tối đa (6/6)") + "</span>" : "") + "</button>" +
     (guest ? '<button class="pick-tile guest' + (store.isGuest() ? " current" : "") + '" id="pk-guest"><span class="pav lg guest-ico" aria-hidden="true">👤</span><b class="pick-name">' +
       biVi("Guest", "Khách") + "</b></button>" : "") +
-    "</div></div>";
+    "</div>" +
+    (full ? '<p class="tiny muted" id="pk-limit">' + biVi("This phone has reached the 6-profile limit.", "Điện thoại này đã đạt giới hạn 6 hồ sơ.") + "</p>" : "") +
+    "</div>";
   root.querySelectorAll(".pick-tile[data-id]").forEach(b => b.onclick = () => {
     const p = store.getProfile(b.dataset.id);
     if (cur && cur.id === p.id) return go("#/home");
@@ -128,7 +132,7 @@ function renderSimplePicker(root, go) {
     enterProfile(p.id, go);
   });
   const add = root.querySelector("#pk-add");
-  if (add) add.onclick = () => go("#/profiles/new");
+  if (add && !full) add.onclick = () => go("#/profiles/new");
   const g = root.querySelector("#pk-guest");
   if (g) g.onclick = () => {
     if (!store.isGuest()) store.startGuest({ goalMin: cfg("goal_default_min") });

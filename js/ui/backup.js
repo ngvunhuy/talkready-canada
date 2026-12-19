@@ -6,8 +6,8 @@ import { esc, bi, button } from "./dom.js";
 
 export function backupControls({ exportBtn = true } = {}) {
   if (isGuest()) return "";
-  return (exportBtn ? button({ en: "Export backup", vi: "Xuất bản sao lưu", icon: "⬇️", kind: "secondary", id: "me-export" }) : "") +
-    button({ en: "Import backup", vi: "Nhập bản sao lưu", icon: "⬆️", kind: "secondary", id: "me-import" }) +
+  return (exportBtn ? button({ en: "Export backup", vi: "Sao lưu tiến độ (Xuất tệp)", icon: "⬇️", kind: "secondary", id: "me-export" }) : "") +
+    button({ en: "Import backup", vi: "Khôi phục tiến độ (Nhập tệp)", icon: "⬆️", kind: "secondary", id: "me-import" }) +
     '<input type="file" id="me-file" accept="application/json,.json" hidden>' +
     '<div id="me-import-box" class="card import-box" hidden></div>';
 }

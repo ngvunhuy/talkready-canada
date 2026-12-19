@@ -3,9 +3,9 @@
  "note": "Mai's Home greeting. {{learnerName}} becomes the profile name (nameFallback for Guest). Each state has morning (5-11h), day (12-16h) and evening (17-4h) lines; one line is picked per day. Milestones are streak days. Comeback = 2+ missed days: warm, never counts days lost.",
  "nameFallback": { "en": "friend", "vi": "bạn" },
  "first": {
-  "morning": [{ "en": "Good morning, {{learnerName}}! I'm Mai. Welcome to our café.", "vi": "Chào buổi sáng, {{learnerName}}! Mình là Mai. Chào mừng bạn đến quán của tụi mình." }],
-  "day": [{ "en": "Hi {{learnerName}}! I'm Mai. Welcome to our café.", "vi": "Chào {{learnerName}}! Mình là Mai. Chào mừng bạn đến quán của tụi mình." }],
-  "evening": [{ "en": "Good evening, {{learnerName}}! I'm Mai. Welcome to our café.", "vi": "Chào buổi tối, {{learnerName}}! Mình là Mai. Chào mừng bạn đến quán của tụi mình." }]
+  "morning": [{ "en": "Good morning, {{learnerName}}! I'm Mai. Let's practise workplace English for café and Westos Pizza shifts.", "vi": "Chào buổi sáng, {{learnerName}}! Mình là Mai. Cùng luyện tiếng Anh đi làm cho ca quán cà phê và Westos Pizza nhé." }],
+  "day": [{ "en": "Hi {{learnerName}}! I'm Mai. Let's practise workplace English for café and Westos Pizza shifts.", "vi": "Chào {{learnerName}}! Mình là Mai. Cùng luyện tiếng Anh đi làm cho ca quán cà phê và Westos Pizza nhé." }],
+  "evening": [{ "en": "Good evening, {{learnerName}}! I'm Mai. Let's practise workplace English for café and Westos Pizza shifts.", "vi": "Chào buổi tối, {{learnerName}}! Mình là Mai. Cùng luyện tiếng Anh đi làm cho ca quán cà phê và Westos Pizza nhé." }]
  },
  "daily": {
   "morning": [

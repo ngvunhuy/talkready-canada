@@ -52,9 +52,9 @@ export function renderMe(root, go) {
     '<h3 class="section-h">' + bi("Privacy", "Quyền riêng tư") + "</h3>" +
     '<p class="muted">' + (isGuest() ? bi("No account. No tracking. Guest mode: progress is not saved.", "Không cần tài khoản. Không theo dõi. Chế độ khách: tiến độ không được lưu.")
       : bi("No account. No tracking. Your progress is saved only on this phone.", "Không cần tài khoản. Không theo dõi. Tiến độ chỉ lưu trên điện thoại này.")) + "</p>" +
-    (isGuest() ? "" : '<h3 class="section-h">' + bi("Backup", "Sao lưu") + "</h3>" +
-      '<p class="tiny muted">' + bi("One file with every profile on this phone. Keep it private. Use it to move to a new phone.",
-        "Một tệp chứa mọi hồ sơ trên điện thoại này. Hãy giữ kín. Dùng để chuyển sang điện thoại mới.") + "</p>" +
+    (isGuest() ? "" : '<h3 class="section-h" id="me-backup-h">' + bi("Backup progress", "Sao lưu tiến độ") + "</h3>" +
+      '<p class="tiny muted">' + bi("Save all profiles to one file on this phone (no account, no cloud). Use it to move progress between Safari and the Home Screen app, or to a new phone.",
+        "Lưu toàn bộ hồ sơ vào một tệp trên điện thoại này (không tài khoản, không đám mây). Dùng để chuyển tiến độ giữa Safari và ứng dụng trên Màn hình chính, hoặc sang điện thoại mới.") + "</p>" +
       backupControls() +
       button({ en: "Reset this profile's progress", vi: "Xoá tiến độ của hồ sơ này", kind: "danger", id: "me-reset" })) +
     '<h3 class="section-h">' + bi("Admin mode", "Chế độ quản trị") + "</h3>" +
@@ -121,7 +121,7 @@ async function renderSimpleMe(root, go) {
 }
 
 function profileCard(p, { simple = false } = {}) {
-  if (!p) {
+  if (isGuest() || !p) {
     return '<section class="card me-profile"><span class="pav lg guest-ico" aria-hidden="true">👤</span><div>' +
       '<div class="me-name">' + bi("Guest", "Khách") + "</div>" +
       '<div class="tiny muted">' + bi("Progress is not saved after you leave.", "Tiến độ không được lưu sau khi bạn rời đi.") + "</div></div></section>" +

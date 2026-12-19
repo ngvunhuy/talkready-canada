@@ -64,7 +64,10 @@ export const phraseLine = (pack, p) => (pack && p && p.id != null ? { pack: pack
 
 // Resolves true when the file played to the end, false if it was stopped, null if it could not play (caller falls back).
 export function playLine(line, rate = 1) {
-  if (refreshing) return refreshing.then(() => playLine(line, rate));
+  if (refreshing) {
+    const waitToken = ++token;
+    return refreshing.then(() => (waitToken === token ? playLine(line, rate) : false));
+  }
   const e = entryFor(line);
   if (!e || typeof Audio === "undefined") return Promise.resolve(null);
   stopAudio();
@@ -87,7 +90,7 @@ export function playLine(line, rate = 1) {
     el.onended = () => finish(true);
     el.onerror = () => finish(null);
     const p = el.play();
-    if (p && p.catch) p.catch(() => finish(null));
+    if (p && p.then) p.then(() => { if (my !== token) el.pause(); }, () => finish(null));
     // Neither ended nor error by the expected end: keep waiting while the file still progresses;
     // if it is stuck (still loading, stalled) stop it and report null, so speak() falls back to system speech.
     const watch = () => {
@@ -104,7 +107,11 @@ export function playLine(line, rate = 1) {
 export function stopAudio() {
   if (stopper) { const s = stopper; stopper = null; s(); }
   token++;
-  if (el && !el.paused) el.pause();
+  if (el) {
+    el.onended = el.onerror = null;
+    try { el.pause(); } catch (e) { /* ignore */ }
+    try { el.currentTime = 0; } catch (e) { /* ignore */ }
+  }
 }
 
 // Pack opened: fetch its audio files so the service worker caches them for offline use.

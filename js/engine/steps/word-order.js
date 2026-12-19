@@ -1,5 +1,5 @@
 import { esc, bi, button, shuffle } from "../../ui/dom.js";
-import { speak } from "../../speech/tts.js";
+import { speak, stop } from "../../speech/tts.js";
 import { phraseLine } from "../../speech/audio.js";
 import { noteEvent } from "../../learning/mistakes.js";
 import { shortCard } from "../../learning/card.js";
@@ -13,7 +13,8 @@ export default {
   render(body, ctx) {
     const candidates = ctx.pack.chunkPhrases.filter(p => { const n = words(p.en).length; return n >= 3 && n <= 9; });
     const items = shuffle(candidates.length ? candidates : ctx.pack.chunkPhrases).slice(0, 3);
-    let i = 0;
+    let i = 0; // shuffled quiz restarts at question 1 on step resume so no item is skipped or repeated
+    ctx.setCleanup(() => stop());
     function show() {
       ctx.sub(i, items.length);
       const p = items[i];
@@ -52,7 +53,7 @@ export default {
         if (ok) {
           after.innerHTML = '<p class="feedback good">' + bi("Perfect!", "Hoàn hảo!") + "</p>";
           bar.innerHTML = button({ en: "Next", vi: "Tiếp theo", kind: "primary", id: "wo-next", viFirst });
-          bar.querySelector("#wo-next").onclick = () => { i++; i < items.length ? show() : ctx.next(); };
+          bar.querySelector("#wo-next").onclick = () => { stop(); i++; i < items.length ? show() : ctx.next(); };
           speak(p.en, { line: phraseLine(ctx.pack, p) });
         } else {
           const miss = logged ? null : noteEvent({ kind: "wordOrder", packId: ctx.pack.id, phraseId: p.id, expected: p.en, got: answer.map(t => t.w).join(" "), meaning: p.vi, correct: false });
@@ -62,7 +63,7 @@ export default {
           bar.innerHTML = '<div class="row2">' + button({ en: "Try again", vi: "Thử lại", kind: "secondary", id: "wo-retry", viFirst }) +
             button({ en: "Next", vi: "Tiếp theo", kind: "primary", id: "wo-next", viFirst }) + "</div>";
           bar.querySelector("#wo-retry").onclick = () => { answer.length = 0; render(); };
-          bar.querySelector("#wo-next").onclick = () => { i++; i < items.length ? show() : ctx.next(); };
+          bar.querySelector("#wo-next").onclick = () => { stop(); i++; i < items.length ? show() : ctx.next(); };
           speak(p.en, { line: phraseLine(ctx.pack, p) });
         }
       }

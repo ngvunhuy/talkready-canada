@@ -1,5 +1,5 @@
 import { bi, button, phraseCard } from "../../ui/dom.js";
-import { speak } from "../../speech/tts.js";
+import { speak, stop } from "../../speech/tts.js";
 import { phraseLine } from "../../speech/audio.js";
 import { isSimple } from "../../admin-config.js";
 
@@ -8,9 +8,11 @@ export default {
   render(body, ctx) {
     const list = ctx.pack.chunkPhrases;
     const viFirst = isSimple();
-    let i = 0;
+    let i = Math.min(Math.max(0, ctx.initialSub || 0), Math.max(0, list.length - 1));
+    ctx.setCleanup(() => stop());
     function show() {
       ctx.sub(i, list.length);
+      ctx.saveSub && ctx.saveSub(i);
       const p = list[i];
       body.innerHTML =
         '<p class="counter">' + (i + 1) + " / " + list.length + "</p>" +
@@ -19,7 +21,7 @@ export default {
         '<div class="action-bar" id="ch-bar">' +
           button({ en: i < list.length - 1 ? "Next phrase" : "Next", vi: i < list.length - 1 ? "Cụm tiếp theo" : "Tiếp theo", kind: "primary", id: "ch-next", viFirst }) +
         "</div>";
-      body.querySelector("#ch-next").onclick = () => { i++; i < list.length ? show() : ctx.next(); };
+      body.querySelector("#ch-next").onclick = () => { stop(); i++; i < list.length ? show() : ctx.next(); };
       speak(p.en, { line: phraseLine(ctx.pack, p) });
     }
     show();

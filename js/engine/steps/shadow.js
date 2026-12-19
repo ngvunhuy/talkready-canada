@@ -1,5 +1,5 @@
 import { bi, biVi, button, phraseCard } from "../../ui/dom.js";
-import { speak } from "../../speech/tts.js";
+import { speak, stop } from "../../speech/tts.js";
 import { phraseLine } from "../../speech/audio.js";
 import * as recorder from "../../speech/recorder.js";
 import { mountFallback, speechStepsOff } from "../../ui/speak-check.js";
@@ -19,15 +19,17 @@ export default {
   title: { en: "Shadow: record and compare", vi: "Nói theo: ghi âm và so sánh" },
   render(body, ctx) {
     const items = ctx.pack.chunkPhrases.slice(0, 3);
-    let i = 0;
+    let i = Math.min(Math.max(0, ctx.initialSub || 0), Math.max(0, items.length - 1));
     let session = null;
-    ctx.setCleanup(() => { if (session) session.stop(); });
+    let alive = true;
+    ctx.setCleanup(() => { alive = false; if (session) session.stop(); recorder.stopPlayback(); stop(); });
 
     function show() {
       ctx.sub(i, items.length);
+      ctx.saveSub && ctx.saveSub(i);
       const p = items[i];
       let myUrl = null;
-      const nextBtn = () => { i++; i < items.length ? show() : ctx.next(); };
+      const nextBtn = () => { recorder.stopPlayback(); stop(); i++; i < items.length ? show() : ctx.next(); };
 
       const viFirst = isSimple();
       const skipLink = '<button class="link" id="sh-skip">' + (viFirst ? biVi("Can't record now? Self-check or type", "Không ghi âm được? Tự kiểm tra hoặc gõ") : bi("Can't record now? Self-check or type", "Không ghi âm được? Tự kiểm tra hoặc gõ")) + "</button>";
@@ -73,14 +75,15 @@ export default {
         const $ = id => body.querySelector(id);
         if ($("#sh-listen")) $("#sh-listen").onclick = async () => {
           await speak(p.en, { rate: 0.75, line: phraseLine(ctx.pack, p) });
-          if (phase === "listen") render("ready");
+          if (alive && phase === "listen") render("ready");
         };
         if ($("#sh-rec")) $("#sh-rec").onclick = async () => {
           try {
             session = await recorder.start();
+            if (!alive) { session.stop(); session = null; return; }
             render("recording");
-            session.finished.then(url => { myUrl = url; session = null; render("compare"); recorder.play(url); });
-          } catch (e) { render("fallback", micCode(e)); }
+            session.finished.then(url => { myUrl = url; session = null; if (!alive) return; render("compare"); recorder.play(url); });
+          } catch (e) { if (alive) render("fallback", micCode(e)); }
         };
         if ($("#sh-skip")) $("#sh-skip").onclick = () => render("fallback");
         if ($("#sh-stop")) $("#sh-stop").onclick = () => session && session.stop();

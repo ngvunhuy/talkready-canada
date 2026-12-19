@@ -1,13 +1,13 @@
 // Generic lesson engine: runs the fixed lesson loop for ANY content pack.
 // Contains zero pack-specific code; every step reads only pack data.
 import { STEPS } from "./steps/index.js";
-import { state, save } from "../storage.js";
+import { state, save, getLessonResume, setLessonResume, clearLessonResume } from "../storage.js";
 import * as srs from "../srs.js";
 import { countLesson } from "../retention.js";
 import { stop as stopSpeech, unlockAudio } from "../speech/tts.js";
 import { loadManifest } from "../speech/audio.js";
 import { abort as stopRec } from "../speech/recognition.js";
-import { esc, bi, button, confirmBi, phraseCard } from "../ui/dom.js";
+import { esc, bi, button, phraseCard } from "../ui/dom.js";
 import { cfg, isSimple } from "../admin-config.js";
 import { today, addDays } from "../date.js";
 import { avatar, guideId, getCharacter } from "../ui/characters.js";
@@ -38,20 +38,45 @@ export function runLesson(root, pack, opts = {}) {
   const full = base.length > 1 && base[0] === "dialogue";
   const steps = lessonSteps(pack, base);
   const repair = getRepairCard();
-  let index = 0;
-  let lastRp = null, lastReached = null;
+  const saved = opts.resume && steps.length > 1 ? getLessonResume(pack.id) : null;
+  let startStep = 0, pendingSub = 0, resumed = false;
+  if (saved) {
+    const byName = saved.stepName ? steps.indexOf(saved.stepName) : -1;
+    const idx = byName >= 0 ? byName : Math.min(Math.max(0, saved.step), steps.length - 1);
+    if (idx > 0 || (saved.sub || 0) > 0) {
+      startStep = idx;
+      pendingSub = saved.sub || 0;
+      resumed = true;
+    }
+  }
+  let index = startStep;
+  let lastRp = resumed && saved && saved.rpId ? (pack.roleplays || []).find(r => r.id === saved.rpId) || null : null;
+  let lastReached = resumed && saved && typeof saved.rpReached === "boolean" ? saved.rpReached : null;
   const knownNow = new Set(); // words tapped "Đã biết" in this run
   let cleanup = null;
   let sosHook = null;
 
+  const persistResume = (sub = 0) => {
+    if (steps.length <= 1) return;
+    if (index === 0 && sub <= 0) return;
+    setLessonResume(pack.id, {
+      step: index,
+      stepName: steps[index],
+      sub,
+      total: steps.length,
+      rpId: lastRp ? lastRp.id : null,
+      rpReached: lastReached,
+    });
+  };
+
   root.innerHTML =
     '<div class="lesson">' +
       '<header class="lesson-top">' +
-        '<button class="icon-btn" id="lesson-close" aria-label="Close / Đóng">✕</button>' +
+        '<button type="button" class="icon-btn" id="lesson-close" aria-label="Close / Đóng">✕</button>' +
         '<div class="lesson-meta"><div class="bar"><i id="lesson-bar"></i></div>' +
         '<div class="step-name" id="lesson-step"></div></div>' +
-        (cfg("sos_always_visible") ? '<button class="icon-btn sos-btn" id="lesson-sos" aria-label="SOS card / Thẻ cứu nguy" aria-expanded="false">🆘</button>' : "") +
-        (repair ? '<button class="icon-btn repair-btn" id="lesson-repair" aria-label="When you don\'t understand / Khi bạn không hiểu" title="When you don\'t understand / Khi bạn không hiểu" aria-expanded="false">❓</button>' : "") +
+        (cfg("sos_always_visible") ? '<button type="button" class="icon-btn sos-btn" id="lesson-sos" aria-label="SOS card / Thẻ cứu nguy" aria-expanded="false">🆘</button>' : "") +
+        (repair ? '<button type="button" class="icon-btn repair-btn" id="lesson-repair" aria-label="When you don\'t understand / Khi bạn không hiểu" title="When you don\'t understand / Khi bạn không hiểu" aria-expanded="false">❓</button>' : "") +
       "</header>" +
       (cfg("sos_always_visible") ? '<div class="sos-panel" id="lesson-sos-panel" hidden><div class="sos-card"><div class="sos-head">🆘 ' + bi(pack.sos.title) + "</div>" +
         pack.sosPhrases.map(p => phraseCard(p, { num: false })).join("") + "</div></div>" : "") +
@@ -79,7 +104,8 @@ export function runLesson(root, pack, opts = {}) {
   if (repairClose) repairClose.onclick = () => togglePanel(null, false);
 
   root.querySelector("#lesson-close").onclick = () => {
-    if (index === 0 || confirmBi("Leave this lesson?", "Rời bài học này?")) { teardown(); opts.onExit && opts.onExit(); }
+    teardown();
+    opts.onExit && opts.onExit();
   };
 
   function teardown() { stopSpeech(); stopRec(); sosHook = null; if (cleanup) { try { cleanup(); } catch (e) { /* ignore */ } cleanup = null; } }
@@ -92,7 +118,9 @@ export function runLesson(root, pack, opts = {}) {
   const ctx = {
     pack,
     opts,
+    initialSub: 0,
     sub: setSub,
+    saveSub(sub) { persistResume(sub); },
     next() { teardown(); index++; index < steps.length ? show() : finish(); },
     setCleanup(fn) { cleanup = fn; },
     onSos(fn) { sosHook = fn; },
@@ -144,6 +172,9 @@ export function runLesson(root, pack, opts = {}) {
 
   function show() {
     const step = STEPS[steps[index]];
+    ctx.initialSub = pendingSub;
+    pendingSub = 0;
+    persistResume(ctx.initialSub);
     setRegister(REGISTER[steps[index]] || "", steps[index]);
     stepName.innerHTML = (steps.length > 1 ? (index + 1) + "/" + steps.length + " · " : "") + bi(step.title);
     setSub(0, 1);
@@ -158,6 +189,7 @@ export function runLesson(root, pack, opts = {}) {
     const isLesson = steps.length > 1;
     if (!isLesson) { teardown(); opts.onExit && opts.onExit(); return; }
     if (isLesson) {
+      clearLessonResume(pack.id);
       const pp = packProgress(pack.id);
       pp.lessons++;
       pp.last = today();
@@ -199,6 +231,8 @@ export function runLesson(root, pack, opts = {}) {
     if (script) script.onclick = () => { teardown(); if (opts.onScript) opts.onScript(pack.id); else location.hash = "#/script/" + pack.id; };
   }
 
-  if (full && !opts.noScene) showScene(); else show();
+  if (resumed) show();
+  else if (full && !opts.noScene) showScene();
+  else show();
   return { destroy: teardown };
 }

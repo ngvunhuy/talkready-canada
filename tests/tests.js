@@ -3455,14 +3455,16 @@ async function main() {
           created.push(id);
         }
         renderPicker(view, () => {});
-        const full6 = { count: storage.profiles().length, guest: !!view.querySelector("#pk-guest"), add: !!view.querySelector("#pk-add") };
+        const fullAdd = view.querySelector("#pk-add");
+        const full6 = { count: storage.profiles().length, guest: !!view.querySelector("#pk-guest"), addDisabled: !!(fullAdd && fullAdd.disabled) };
         config.setProfile(created[0] || prevId, "simple_mode", true);
         renderPicker(view, () => {});
-        const simple6 = { count: storage.profiles().length, guest: !!view.querySelector("#pk-guest"), add: !!view.querySelector("#pk-add") };
+        const simpAdd = view.querySelector("#pk-add");
+        const simple6 = { count: storage.profiles().length, guest: !!view.querySelector("#pk-guest"), addDisabled: !!(simpAdd && simpAdd.disabled) };
         config.setProfile(created[0] || prevId, "simple_mode", undefined);
-        check("ENH-1 Fix 5 (Guest entry with 6 profiles): Guest button is always reachable with 6 profiles in Full and Simple picker " +
+        check("ENH-1 Fix 5 (Guest entry with 6 profiles): Guest button is always reachable with 6 profiles in Full and Simple picker (Add someone disabled at cap) " +
           JSON.stringify({ full6, simple6 }),
-          full6.count === 6 && full6.guest && !full6.add && simple6.count === 6 && simple6.guest && !simple6.add);
+          full6.count === 6 && full6.guest && full6.addDisabled && simple6.count === 6 && simple6.guest && simple6.addDisabled);
       } finally {
         created.forEach(id => storage.deleteProfile(id));
         if (prevId && storage.profiles().some(p => p.id === prevId)) storage.activate(prevId);
@@ -3703,6 +3705,231 @@ async function main() {
     } finally {
       frame.remove();
       if (snap !== null) localStorage.setItem("talkready.v2", snap); else localStorage.removeItem("talkready.v2");
+    }
+  }
+
+  // ---- FIX-audio-progress: mid-lesson resume, Guest session-only resume, pagehide flush, reliable ✕ exit, audio stop, backup labels ----
+  {
+    const { runLesson, packProgress } = await import("../js/engine/lesson-engine.js");
+    const { renderPack } = await import("../js/ui/packs.js");
+    const { renderMe } = await import("../js/ui/me.js");
+    const { playLine, stopAudio, loadManifest } = await import("../js/speech/audio.js");
+    const { stop: stopSpeech } = await import("../js/speech/tts.js");
+    const recorder = await import("../js/speech/recorder.js");
+    const config = await import("../js/admin-config.js");
+
+    const view = document.createElement("div");
+    document.body.appendChild(view);
+    const cafe = await loadPack("cafe-counter");
+    const existing = storage.profiles();
+    const pid = existing[0] ? existing[0].id : storage.createProfile({ name: "Resume Tester" }).id;
+    const otherPid = existing[1] ? existing[1].id : storage.createProfile({ name: "Other Learner" }).id;
+    storage.activate(pid);
+    storage.clearLessonResume("cafe-counter");
+    storage.state.onboarded = true;
+    storage.save();
+
+    const proto = HTMLMediaElement.prototype;
+    const realPlay = proto.play, realPause = proto.pause;
+    let pauseCalls = 0, playCalls = 0;
+    proto.play = function () { playCalls++; return Promise.resolve(); };
+    proto.pause = function () { pauseCalls++; };
+    const synth = window.speechSynthesis;
+    const realSpeak = synth && synth.speak, realCancel = synth && synth.cancel;
+    let cancelCalls = 0;
+    if (synth) { synth.speak = () => {}; synth.cancel = () => { cancelCalls++; }; }
+    const realConfirm = window.confirm;
+    let confirmCalls = 0;
+    window.confirm = () => { confirmCalls++; return true; };
+
+    try {
+      // 1. Mid-lesson resume: persist synchronously per profile+pack on step & sub-step change, reload/re-enter offers Continue + Restart in Full & Simple.
+      let exited = 0;
+      const run1 = runLesson(view, cafe, { resume: true, noScene: true, onExit() { exited++; } });
+      for (let g = 0; g < 16 && !(storage.getLessonResume("cafe-counter") && storage.getLessonResume("cafe-counter").step >= 1); g++) {
+        const b = view.querySelector("#wf-known, #sc-done, #dl-next, #dl-done, #ch-next, .action-bar .btn.primary");
+        if (!b) break;
+        b.click();
+      }
+      // Also advance one sub-step if on chunks.
+      const chNext = view.querySelector("#ch-next");
+      if (chNext) chNext.click();
+      const savedMid = storage.getLessonResume("cafe-counter");
+      const rawMid = JSON.parse(localStorage.getItem("talkready.v2") || "{}").data?.[pid]?.resume?.["cafe-counter"];
+
+      // 2. Lesson ✕ exits immediately without confirm dialog, stops audio, and preserves resume state.
+      pauseCalls = 0; cancelCalls = 0; confirmCalls = 0;
+      const closeBtn = view.querySelector("#lesson-close");
+      const closeRect = closeBtn.getBoundingClientRect();
+      const closeType = closeBtn.getAttribute("type");
+      closeBtn.click();
+      const afterCloseResume = storage.getLessonResume("cafe-counter");
+      check("FIX-audio-progress (✕ exit): exits immediately with resume saved, no confirm dialog, audio stopped, >=56px touch target " +
+        JSON.stringify({ exited, confirmCalls, cancelCalls, closeType, w: Math.round(closeRect.width), h: Math.round(closeRect.height), afterCloseResume }),
+        exited === 1 && confirmCalls === 0 && cancelCalls >= 1 && closeType === "button" && closeRect.width >= 56 && closeRect.height >= 56 && !!afterCloseResume && afterCloseResume.step >= 1);
+
+      // Re-entering pack in Full and Simple modes offers "Continue / Học tiếp" + "Start from the beginning / Học lại từ đầu".
+      await renderPack(view, () => {}, "cafe-counter");
+      const fullStart = view.querySelector("#pk-start");
+      const fullRestart = view.querySelector("#pk-restart");
+      const fullHasContinue = !!fullStart && fullStart.dataset.resume === "1" && /Continue/.test(fullStart.textContent) && /Học tiếp/.test(fullStart.textContent) && !!fullRestart;
+
+      config.setProfile(pid, "simple_mode", true);
+      await renderPack(view, () => {}, "cafe-counter");
+      const simpStart = view.querySelector("#pk-start");
+      const simpRestart = view.querySelector("#pk-restart");
+      const simpHasContinue = !!simpStart && simpStart.dataset.resume === "1" && /Continue/.test(simpStart.textContent) && /Học tiếp/.test(simpStart.textContent) && !!simpRestart;
+      config.setProfile(pid, "simple_mode", undefined);
+
+      // Simulate reload by switching away & back (re-reads persisted state) and resuming the lesson.
+      storage.activate(otherPid);
+      storage.clearLessonResume("cafe-counter");
+      const otherResume = storage.getLessonResume("cafe-counter"); // must be null (per-profile isolation)
+      storage.activate(pid);
+      const run2 = runLesson(view, cafe, { resume: true, onExit() {} });
+      const resumedStepText = (view.querySelector("#lesson-step") || {}).textContent || "";
+      const skippedScene = !view.querySelector("#scene-go");
+      run2.destroy();
+      check("FIX-audio-progress (mid-lesson resume + Simple parity): synchronous persistence, per-profile isolation, Continue/Restart in Full & Simple, resumes at saved step " +
+        JSON.stringify({ savedMid, rawMid, otherResume, fullHasContinue, simpHasContinue, skippedScene, resumedStepText }),
+        !!savedMid && savedMid.step >= 1 && !!rawMid && rawMid.step === savedMid.step && rawMid.sub === savedMid.sub &&
+        otherResume === null && fullHasContinue && simpHasContinue && skippedScene && resumedStepText.startsWith((savedMid.step + 1) + "/"));
+
+      // 3. Resume cleared on lesson finish + no double-credit.
+      const lessonsBefore = packProgress("cafe-counter").lessons;
+      const runFin = runLesson(view, cafe, { steps: ["chunks", "chunks"], resume: false, noScene: true, onExit() {} });
+      storage.setLessonResume("cafe-counter", { step: 1, stepName: "chunks", sub: 0, total: 2 });
+      for (let g = 0; g < 30 && !view.querySelector("#lesson-done"); g++) {
+        const b = view.querySelector("#ch-next");
+        if (!b) break;
+        b.click();
+      }
+      const doneShown = !!view.querySelector("#lesson-done");
+      const resumeAfterFin = storage.getLessonResume("cafe-counter");
+      const rawAfterFin = JSON.parse(localStorage.getItem("talkready.v2") || "{}").data?.[pid]?.resume?.["cafe-counter"];
+      const lessonsAfter = packProgress("cafe-counter").lessons;
+      runFin.destroy();
+      check("FIX-audio-progress (finish clears resume, no double-credit): resume deleted from state & localStorage, lessons incremented once " +
+        JSON.stringify({ doneShown, resumeAfterFin, rawAfterFin, lessonsBefore, lessonsAfter }),
+        doneShown && resumeAfterFin === null && rawAfterFin === undefined && lessonsAfter === lessonsBefore + 1);
+
+      // 4. Guest session-only resume: resumes within session, never written to localStorage, fresh on new Guest session.
+      storage.startGuest();
+      storage.setLessonResume("cafe-counter", { step: 2, stepName: "listenPick", sub: 1, total: 7 });
+      const guestInSession = storage.getLessonResume("cafe-counter");
+      await renderPack(view, () => {}, "cafe-counter");
+      const guestContinue = !!(view.querySelector("#pk-start") && view.querySelector("#pk-start").dataset.resume === "1");
+      const rawDbGuest = localStorage.getItem("talkready.v2") || "";
+      const noGuestInStorage = !rawDbGuest.includes('"guest"') && !rawDbGuest.includes("listenPick");
+      storage.startGuest(); // new Guest session
+      const guestAfterReset = storage.getLessonResume("cafe-counter");
+      check("FIX-audio-progress (Guest session-only resume): resumes in session, never persisted to localStorage, cleared on fresh Guest session " +
+        JSON.stringify({ guestInSession, guestContinue, noGuestInStorage, guestAfterReset }),
+        !!guestInSession && guestInSession.step === 2 && guestContinue && noGuestInStorage && guestAfterReset === null);
+
+      // 5. Pagehide + visibilitychange->hidden flush for saveSoon() pending writes.
+      storage.activate(pid);
+      const beforeSec = storage.state.practiceSeconds || 0;
+      storage.state.practiceSeconds = beforeSec + 17;
+      storage.saveSoon();
+      const pendingBeforePagehide = storage.hasPendingSave();
+      const storedBeforePagehide = JSON.parse(localStorage.getItem("talkready.v2") || "{}").data?.[pid]?.practiceSeconds;
+      window.dispatchEvent(new Event("pagehide"));
+      const pendingAfterPagehide = storage.hasPendingSave();
+      const storedAfterPagehide = JSON.parse(localStorage.getItem("talkready.v2") || "{}").data?.[pid]?.practiceSeconds;
+
+      storage.state.practiceSeconds = beforeSec + 29;
+      storage.saveSoon();
+      const origVis = Object.getOwnPropertyDescriptor(Document.prototype, "visibilityState") || Object.getOwnPropertyDescriptor(document, "visibilityState");
+      Object.defineProperty(document, "visibilityState", { configurable: true, get: () => "hidden" });
+      document.dispatchEvent(new Event("visibilitychange"));
+      if (origVis) Object.defineProperty(document, "visibilityState", origVis);
+      else delete document.visibilityState;
+      const pendingAfterHidden = storage.hasPendingSave();
+      const storedAfterHidden = JSON.parse(localStorage.getItem("talkready.v2") || "{}").data?.[pid]?.practiceSeconds;
+      check("FIX-audio-progress (pagehide + visibilitychange->hidden flush): flushes pending saveSoon() writes immediately " +
+        JSON.stringify({ pendingBeforePagehide, storedBeforePagehide, pendingAfterPagehide, storedAfterPagehide, pendingAfterHidden, storedAfterHidden }),
+        pendingBeforePagehide && storedBeforePagehide !== beforeSec + 17 &&
+        !pendingAfterPagehide && storedAfterPagehide === beforeSec + 17 &&
+        !pendingAfterHidden && storedAfterHidden === beforeSec + 29);
+
+      // 6. Audio stop on navigation / exit: stops prerecorded audio, recorder playback, and speech synthesis immediately; late play() resolves paused.
+      await loadManifest();
+      let resolveLate = null;
+      proto.play = function () { playCalls++; return new Promise(r => { resolveLate = r; }); };
+      pauseCalls = 0; cancelCalls = 0;
+      const pAudio = playLine({ pack: "cafe-counter", ref: "d-0" });
+      const pRec = recorder.play("blob:fake-rec");
+      stopSpeech();
+      if (resolveLate) resolveLate();
+      await Promise.all([pAudio, pRec]);
+      check("FIX-audio-progress (audio stop on exit/navigation): stop() immediately pauses audio + recorder playback and cancels TTS " +
+        JSON.stringify({ pauseCalls, cancelCalls }),
+        pauseCalls >= 2 && cancelCalls >= 1);
+
+      // 7. Backup visibility on Me screen: EN+VI "Sao lưu tiến độ" + Safari/Home Screen note for saved profiles, hidden for Guest.
+      renderMe(view, () => {});
+      const meTxt = view.textContent || "";
+      const hasBackupVi = /Sao lưu tiến độ/.test(meTxt) && /Safari/.test(meTxt) && /Màn hình chính/.test(meTxt) && !!view.querySelector("#me-export") && !!view.querySelector("#me-import");
+      storage.startGuest();
+      renderMe(view, () => {});
+      const guestNoBackup = !view.querySelector("#me-export") && !view.querySelector("#me-import");
+      storage.activate(pid);
+      check("FIX-audio-progress (Me backup visibility): clear EN+VI 'Sao lưu tiến độ' + Safari/Home Screen note for saved profile, hidden for Guest " +
+        JSON.stringify({ hasBackupVi, guestNoBackup }),
+        hasBackupVi && guestNoBackup);
+
+      // 8. Audio manifest integrity: all 678 unique MP3 files across 19 packs have v/bytes/seconds/kbps metadata.
+      const man = await (await fetch("../audio/manifest.json", { cache: "no-cache" })).json();
+      const lines = Object.values(man.packs || {}).flatMap(p => Object.values(p.lines || {}));
+      const uniqFiles = new Set(lines.map(e => e.file));
+      const allNormalizedMeta = uniqFiles.size === 678 && lines.every(e => e.v && e.bytes > 0 && e.seconds > 0 && e.kbps >= 32);
+      check("FIX-audio-progress (audio manifest): 678 normalized MP3 files with v/bytes/seconds/kbps metadata " +
+        JSON.stringify({ packs: Object.keys(man.packs || {}).length, uniqueFiles: uniqFiles.size, allNormalizedMeta }),
+        allNormalizedMeta);
+
+      // 9. v68 QA residual 1: Guest Me & Home hero greet as Guest/Khách (never a saved profile's name).
+      const { homeHero, loadGreetings } = await import("../js/ui/hero.js");
+      const { renderPicker } = await import("../js/ui/profiles.js");
+      await loadGreetings();
+      storage.startGuest();
+      renderMe(view, () => {});
+      const guestMeTxt = view.textContent || "";
+      const guestHeroHtml = homeHero(cafe, "");
+      check("FIX-audio-progress (v68 residual 1 - Guest greeting): Guest Me & Home hero greet as Guest/Khách, never saved profile name " +
+        JSON.stringify({ hasGuestMe: /Guest/.test(guestMeTxt) && /Khách/.test(guestMeTxt), noBaoHoa: !/Bao Hoa/.test(guestMeTxt + guestHeroHtml), hasGuestHero: /Guest/.test(guestHeroHtml) && /Khách/.test(guestHeroHtml) }),
+        /Guest/.test(guestMeTxt) && /Khách/.test(guestMeTxt) && !/Bao Hoa/.test(guestMeTxt + guestHeroHtml) && /Guest/.test(guestHeroHtml) && /Khách/.test(guestHeroHtml));
+
+      // 10. v68 QA residual 2: Guest landing/first hero greeting is workplace-neutral EN+VI (café + Westos Pizza), not café-only.
+      const gr = await (await fetch("../packs/greetings.json", { cache: "no-cache" })).json();
+      const firstLines = ["morning", "day", "evening"].flatMap(s => gr.first[s] || []);
+      const heroNeutral = firstLines.length === 3 && firstLines.every(l => !/Welcome to our caf/i.test(l.en) && /café/i.test(l.en) && /Westos Pizza/i.test(l.en) && /Westos Pizza/i.test(l.vi));
+      check("FIX-audio-progress (v68 residual 2 - neutral hero greeting): first-visit hero lines are workplace-neutral EN+VI (café + Westos Pizza) " +
+        JSON.stringify({ count: firstLines.length, heroNeutral }),
+        heroNeutral);
+
+      // 11. v68 QA residual 3: Picker at 6-profile cap renders Add someone disabled with EN+VI limit note in Full & Simple mode.
+      const addedCap = [];
+      while (storage.profiles().length < storage.MAX_PROFILES) addedCap.push(storage.createProfile({ name: "Cap " + storage.profiles().length }).id);
+      storage.activate(pid);
+      renderPicker(view, () => {});
+      const capFullAdd = view.querySelector("#pk-add"), capFullLim = view.querySelector("#pk-limit");
+      const capFullOk = !!capFullAdd && capFullAdd.disabled && capFullAdd.getAttribute("aria-disabled") === "true" && /Limit reached|Đã đạt/.test(capFullAdd.textContent) && !!capFullLim;
+      config.setProfile(pid, "simple_mode", true);
+      renderPicker(view, () => {});
+      const capSimpAdd = view.querySelector("#pk-add"), capSimpLim = view.querySelector("#pk-limit");
+      const capSimpOk = !!capSimpAdd && capSimpAdd.disabled && capSimpAdd.getAttribute("aria-disabled") === "true" && /Limit reached|Đã đạt/.test(capSimpAdd.textContent) && !!capSimpLim;
+      config.setProfile(pid, "simple_mode", undefined);
+      addedCap.forEach(id => storage.deleteProfile(id));
+      check("FIX-audio-progress (v68 residual 3 - 6-profile cap picker): #pk-add shown disabled with EN+VI limit note in Full & Simple mode " +
+        JSON.stringify({ capFullOk, capSimpOk }),
+        capFullOk && capSimpOk);
+    } finally {
+      config.setProfile(pid, "simple_mode", undefined);
+      proto.play = realPlay; proto.pause = realPause;
+      if (synth) { synth.speak = realSpeak; synth.cancel = realCancel; }
+      window.confirm = realConfirm;
+      view.remove();
     }
   }
 

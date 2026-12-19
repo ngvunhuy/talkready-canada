@@ -1,5 +1,5 @@
 import { esc, bi, biVi, button, phraseCard, listenRow } from "../../ui/dom.js";
-import { speak } from "../../speech/tts.js";
+import { speak, stop } from "../../speech/tts.js";
 import { wordsOf, wordId, wordLine, stressHTML } from "./dialogue.js";
 import { mountSpeakCheck, heardBox } from "../../ui/speak-check.js";
 import { phraseLine } from "../../speech/audio.js";
@@ -14,15 +14,17 @@ export default {
   title: { en: "Say it", vi: "Nói câu" },
   render(body, ctx) {
     const items = ctx.pack.chunkPhrases;
-    let i = 0;
+    let i = Math.min(Math.max(0, ctx.initialSub || 0), Math.max(0, items.length - 1));
     let widget = null;
     let timer = null;
     const stopTimer = () => { if (timer) { clearInterval(timer); timer = null; } };
-    ctx.setCleanup(() => { stopTimer(); if (widget) widget.destroy(); });
+    ctx.setCleanup(() => { stopTimer(); if (widget) widget.destroy(); stop(); });
     const sayLog = [];
     function show() {
       stopTimer();
+      stop();
       ctx.sub(i, items.length);
+      ctx.saveSub && ctx.saveSub(i);
       const p = items[i];
       const line = phraseLine(ctx.pack, p);
       const t = isSimple() ? biVi : bi;

@@ -4,7 +4,7 @@ import { loadAllPacks, loadPack, resolve } from "../content-loader.js";
 import { warmPack } from "../speech/audio.js";
 import { packProgress, lessonSteps } from "../engine/lesson-engine.js";
 import { esc, bi, biVi, button, phraseCard, listenRow } from "./dom.js";
-import { state } from "../storage.js";
+import { state, getLessonResume, clearLessonResume } from "../storage.js";
 import { avatar, guideId } from "./characters.js";
 import { packHero } from "./hero.js";
 import { stampFor } from "./scenes.js";
@@ -120,9 +120,14 @@ export async function renderPack(root, go, id) {
   if (isSimple()) return renderSimplePack(root, go, p, lk);
   const pp = packProgress(p.id);
   const stepN = lessonSteps(p).length;
+  const res = getLessonResume(p.id);
+  const hasResume = !!(res && (res.step > 0 || res.sub > 0));
   root.innerHTML = '<div class="screen">' + packTop(p) +
     (lk ? lockCard(p)
-      : button({ en: pp.lessons ? "Start lesson again" : "Start lesson", vi: "Bắt đầu học (" + stepN + " bước · ≈10 phút)", icon: "▶", kind: "primary", id: "pk-start", attrs: 'data-steps="' + stepN + '"' })) +
+      : (hasResume
+          ? button({ en: "Continue", vi: "Học tiếp (bước " + (res.step + 1) + "/" + stepN + ")", icon: "▶", kind: "primary", id: "pk-start", attrs: 'data-steps="' + stepN + '" data-resume="1"' }) +
+            button({ en: "Start from the beginning", vi: "Học lại từ đầu", icon: "↺", kind: "secondary", id: "pk-restart" })
+          : button({ en: pp.lessons ? "Start lesson again" : "Start lesson", vi: "Bắt đầu học (" + stepN + " bước · ≈10 phút)", icon: "▶", kind: "primary", id: "pk-start", attrs: 'data-steps="' + stepN + '"' }))) +
     '<h3 class="section-h">' + bi("Role-plays", "Đóng vai") + "</h3>" +
     (lk ? "" : levelCard(p)) +
     rpList(p, pp, lk) +
@@ -153,6 +158,8 @@ const rpList = (p, pp, lk) => '<div class="pack-list">' + p.roleplays.map(r =>
 function wirePack(root, go, p) {
   const start = root.querySelector("#pk-start");
   if (start) start.onclick = () => go("#/lesson/" + p.id);
+  const restart = root.querySelector("#pk-restart");
+  if (restart) restart.onclick = () => { clearLessonResume(p.id); go("#/lesson/" + p.id); };
   const rp = root.querySelector("#pk-rp");
   if (rp) rp.onclick = () => go("#/roleplay/" + p.id + "/" + rp.dataset.next);
   root.querySelector("#pk-phrases").onclick = () => go("#/phrases/" + p.id);
@@ -175,9 +182,14 @@ function wirePack(root, go, p) {
 function renderSimplePack(root, go, p, lk) {
   const pp = state.packs[p.id] || { lessons: 0, roleplays: [] };
   const next = nextRoleplay(p, pp, rpLevel(p.id));
+  const res = getLessonResume(p.id);
+  const hasResume = !!(res && (res.step > 0 || res.sub > 0));
   const big = (en, vi, icon, kind, id, attrs = "") => button({ en, vi, icon, kind: kind + " big", id, attrs, viFirst: true });
   root.innerHTML = '<div class="screen simple-pack">' + packHeroHTML(p) +
-    (lk ? lockCard(p) : big("Start lesson", "Bắt đầu học", "▶", "primary", "pk-start") +
+    (lk ? lockCard(p) : (hasResume
+        ? big("Continue", "Học tiếp", "▶", "primary", "pk-start", 'data-resume="1"') +
+          button({ en: "Start from the beginning", vi: "Học lại từ đầu", icon: "↺", kind: "secondary", id: "pk-restart", viFirst: true })
+        : big("Start lesson", "Bắt đầu học", "▶", "primary", "pk-start")) +
       (next ? big("Role-play", "Đóng vai", "🎭", "secondary", "pk-rp", 'data-next="' + esc(next.id) + '"') : "")) +
     big("SOS card", "Thẻ cứu nguy", "🆘", "sos", "pk-sos") + scriptBtn(p) + canDoCard(p) +
     '<details class="s-more" id="pk-tools"><summary>🧰 ' + biVi("More: role-plays & tools", "Thêm: đóng vai & công cụ") + "</summary>" +
