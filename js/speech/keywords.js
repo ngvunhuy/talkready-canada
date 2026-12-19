@@ -187,10 +187,11 @@ function checkCritical(targetText, heardText, exact) {
   if (tNums.length) {
     const wantsThree = tNums.some(n => n.val === "3" || (n.digits && n.digits.includes("3")));
     const hNums = extractNumbers(heardText, !exact && wantsThree);
+    const isCodeOrTime = tNums.some(n => n.digits && n.digits.length >= 3) || /\d:\d\d/.test(targetText);
     const tSeq = tNums.map(n => n.digits || n.val).join("");
     const hSeq = hNums.map(n => n.digits || n.val).join("");
-    if (tSeq && hSeq === tSeq) {
-      // Exact digit-sequence match (e.g. "306-555-0142" vs "three oh six five five five oh one four two", or "3:30" vs "half past three")
+    if (isCodeOrTime && tSeq && hSeq === tSeq) {
+      // Exact digit-sequence match for phone/code numbers ("306-555-0142") or colon times ("3:30" vs "330" / "half past three")
     } else {
       const tVals = new Set(tNums.map(n => n.val));
       const hVals = new Set(hNums.map(n => n.val));
