@@ -53,7 +53,7 @@ export async function renderPlacement(root, go) {
   const after = () => root.querySelector("#pl-after");
   const bar = () => root.querySelector("#pl-bar");
   const viFirst = () => isSimple();
-  const leave = () => { cleanup(); l.placementOffered = true; save(); go(state.onboarded ? "#/me" : "#/start"); };
+  const leave = () => { cleanup(); l.placementOffered = true; save(); go(state.onboarded ? "#/me" : "#/home"); };
 
   function intro() {
     const prev = placement();
