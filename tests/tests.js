@@ -3236,10 +3236,10 @@ async function main() {
       !rMissNum.pass && rMissNum.critical.kind === "number" && !rWrongSize.pass && rWrongSize.critical.kind === "size" &&
       !rMissNeg.pass && rMissNeg.critical.kind === "negation" && rKeepNeg.pass && rIdiomOne.pass);
 
-    const rPricePeriod = chk(["four", "fifty"], ["that'll be four fifty"], false, { target: "That'll be four fifty." });
-    const rPhoneDigits = chk(["phone number", ["306 555 0142", "three oh six five five five oh one four two"]], ["my phone number is three oh six five five five oh one four two"], false, { target: "My phone number is 306-555-0142." });
-    const rHalfPast = chk(["meeting", ["thursday at 3:30", "thursday at half past three"]], ["the meeting is on thursday at half past three"], false, { target: "The meeting is on Thursday at 3:30." });
-    const rWrongNegItem = chk(["no", "onions", "please"], ["no butter please"], false, { target: "No onions, please." });
+    const rPricePeriod = kw.check(["four", "fifty"], ["that'll be four fifty"], false, { target: "That'll be four fifty." });
+    const rPhoneDigits = kw.check(["phone number", ["306 555 0142", "three oh six five five five oh one four two"]], ["my phone number is three oh six five five five oh one four two"], false, { target: "My phone number is 306-555-0142." });
+    const rHalfPast = kw.check(["meeting", ["thursday at 3:30", "thursday at half past three"]], ["the meeting is on thursday at half past three"], false, { target: "The meeting is on Thursday at 3:30." });
+    const rWrongNegItem = kw.check(["no", "onions", "please"], ["no butter please"], false, { target: "No onions, please." });
     check("FIX-ux matcher edge cases: period-ended price, digit-by-digit phone, half-past time pass; wrong negated item fails " +
       JSON.stringify({ price: rPricePeriod.pass, phone: rPhoneDigits.pass, half: rHalfPast.pass, wrongNeg: [rWrongNegItem.pass, rWrongNegItem.critical?.kind] }),
       rPricePeriod.pass && rPhoneDigits.pass && rHalfPast.pass && !rWrongNegItem.pass && rWrongNegItem.critical?.kind === "negation");
