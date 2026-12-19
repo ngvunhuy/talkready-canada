@@ -1,0 +1,506 @@
+{
+ "schemaVersion": 1,
+ "id": "market-05",
+ "version": 1,
+ "status": "complete",
+ "icon": "🍎",
+ "title": {
+  "en": "Market 5 · Produce names",
+  "vi": "Market 5 · Tên rau củ và trái cây"
+ },
+ "canDo": {
+  "en": "I can name common produce (apples, bananas, carrots, tomatoes, onions, potatoes) and keep produce displays fresh.",
+  "vi": "Tôi có thể gọi tên các loại rau củ trái cây phổ biến (táo, chuối, cà rốt, cà chua, hành tây, khoai tây) và giữ quầy rau củ luôn tươi."
+ },
+ "taskOutcome": {
+  "en": "You named apples, bananas, carrots, tomatoes, onions, and potatoes and stocked the produce tables neatly.",
+  "vi": "Bạn đã gọi đúng tên táo, chuối, cà rốt, cà chua, hành tây, khoai tây và sắp quầy rau củ gọn gàng.",
+  "can": {
+   "en": "Name and stock common produce",
+   "vi": "Gọi tên và sắp xếp rau củ trái cây"
+  }
+ },
+ "missions": [
+  {
+   "id": "market-produce",
+   "en": "In a grocery produce section, point to and say six items: apples, bananas, carrots, tomatoes, onions, potatoes. Tap Done when you did it.",
+   "vi": "Ở khu rau củ siêu thị, chỉ và đọc tên 6 món: apples, bananas, carrots, tomatoes, onions, potatoes. Làm xong thì chạm Xong."
+  }
+ ],
+ "hero": {
+  "character": "sara",
+  "scene": "store",
+  "hookEn": "Morning delivery in produce! Fresh apples, bananas, carrots, tomatoes, onions, and potatoes.",
+  "hookVi": "Hàng sáng về khu rau củ! Táo, chuối, cà rốt, cà chua, hành tây và khoai tây tươi."
+ },
+ "sceneCard": {
+  "place": {
+   "vi": "Khu rau củ trái cây (Produce)"
+  },
+  "goal": {
+   "vi": "Hôm nay: gọi tên 6 loại rau củ trái cây chính và sắp quầy rau củ tươi đẹp."
+  }
+ },
+ "words": [
+  {
+   "word": "apples",
+   "vi": "táo",
+   "picture": "🍎",
+   "stress": "APples",
+   "lineRef": "1"
+  },
+  {
+   "word": "bananas",
+   "vi": "chuối",
+   "picture": "🍌",
+   "stress": "baNAnas",
+   "lineRef": "2"
+  },
+  {
+   "word": "carrots",
+   "vi": "cà rốt",
+   "picture": "🥕",
+   "stress": "CARrots",
+   "lineRef": "3"
+  },
+  {
+   "word": "tomatoes",
+   "vi": "cà chua",
+   "picture": "🍅",
+   "stress": "toMAtoes",
+   "lineRef": "4"
+  },
+  {
+   "word": "onions",
+   "vi": "hành tây",
+   "picture": "🧅",
+   "stress": "ONions",
+   "lineRef": "5"
+  },
+  {
+   "word": "potatoes",
+   "vi": "khoai tây",
+   "picture": "🥔",
+   "stress": "poTAtoes",
+   "lineRef": "6"
+  }
+ ],
+ "soundFocus": {
+  "target": "s-endings",
+  "titleVi": "Âm cuối -s",
+  "titleEn": "Final -s sounds",
+  "tipVi": "Đọc rõ âm cuối -s/-z ở cuối tên trái cây và rau củ: apples, bananas, carrots, tomatoes.",
+  "items": [
+   "apples",
+   "bananas",
+   "carrots",
+   "tomatoes"
+  ],
+  "endings": {
+   "apples": "z",
+   "bananas": "z",
+   "carrots": "s",
+   "tomatoes": "z"
+  }
+ },
+ "roles": {
+  "you": {
+   "en": "Produce helper",
+   "vi": "Nhân viên khu rau củ"
+  },
+  "other": {
+   "en": "Coworker",
+   "vi": "Đồng nghiệp"
+  }
+ },
+ "phrases": [
+  {
+   "id": "1",
+   "n": 1,
+   "en": "The fresh apples go at the front.",
+   "vi": "Táo tươi xếp ở phía trước.",
+   "keywords": [
+    "fresh",
+    "apples",
+    "front"
+   ]
+  },
+  {
+   "id": "2",
+   "n": 2,
+   "en": "We need more bananas on this table.",
+   "vi": "Mình cần thêm chuối trên bàn này.",
+   "keywords": [
+    "need",
+    "bananas",
+    "table"
+   ]
+  },
+  {
+   "id": "3",
+   "n": 3,
+   "en": "The carrots are fresh and neat.",
+   "vi": "Cà rốt tươi và xếp ngay ngắn rồi.",
+   "keywords": [
+    "carrots",
+    "fresh",
+    "neat"
+   ]
+  },
+  {
+   "id": "4",
+   "n": 4,
+   "en": "Handle the tomatoes gently, please.",
+   "vi": "Xin nhẹ tay với cà chua nhé.",
+   "keywords": [
+    "handle",
+    "tomatoes",
+    "gently"
+   ]
+  },
+  {
+   "id": "5",
+   "n": 5,
+   "en": "Put the onions next to the potatoes.",
+   "vi": "Đặt hành tây cạnh khoai tây.",
+   "keywords": [
+    "onions",
+    "next",
+    "potatoes"
+   ]
+  },
+  {
+   "id": "6",
+   "n": 6,
+   "en": "These bags of potatoes are full.",
+   "vi": "Mấy túi khoai tây này đã xếp đầy.",
+   "keywords": [
+    "bags",
+    "potatoes",
+    "full"
+   ]
+  },
+  {
+   "id": "7",
+   "n": 7,
+   "en": "I will pull the old bananas and tomatoes.",
+   "vi": "Tôi sẽ lấy chuối và cà chua cũ ra.",
+   "keywords": [
+    "pull",
+    "old",
+    "bananas",
+    "tomatoes"
+   ]
+  },
+  {
+   "id": "8",
+   "n": 8,
+   "en": "Where do the carrots and onions go?",
+   "vi": "Cà rốt và hành tây xếp ở đâu ạ?",
+   "keywords": [
+    "where",
+    "carrots",
+    "onions"
+   ]
+  },
+  {
+   "id": "9",
+   "n": 9,
+   "en": "Sorry, can you say that again?",
+   "vi": "Xin lỗi, bạn nói lại được không?",
+   "keywords": [
+    "say",
+    "again"
+   ]
+  },
+  {
+   "id": "10",
+   "n": 10,
+   "en": "Got it! Thank you.",
+   "vi": "Tôi hiểu rồi! Cảm ơn.",
+   "keywords": [
+    "got",
+    "thank"
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "en": "Soft produce like tomatoes and bananas bruises easily — set them down gently and pull any bruised or old pieces.",
+   "vi": "Rau quả mềm như cà chua (tomatoes) và chuối (bananas) rất dễ dập — đặt nhẹ tay và lọc bỏ quả cũ/dập."
+  },
+  {
+   "en": "Root vegetables like potatoes, onions, and carrots are heavy and usually go on lower tables or bins.",
+   "vi": "Củ nặng như khoai tây (potatoes), hành tây (onions) và cà rốt (carrots) thường để ở bàn thấp hoặc thùng dưới."
+  }
+ ],
+ "dialogue": {
+  "title": {
+   "en": "Stocking the produce tables",
+   "vi": "Sắp xếp quầy rau củ"
+  },
+  "character": "sara",
+  "lines": [
+   {
+    "speaker": "other",
+    "en": "Morning! Let us stock the produce section with fresh apples, bananas, carrots, tomatoes, onions, and potatoes.",
+    "vi": "Chào buổi sáng! Mình sắp khu rau củ với táo, chuối, cà rốt, cà chua, hành tây và khoai tây tươi nhé."
+   },
+   {
+    "speaker": "you",
+    "phrase": "1"
+   },
+   {
+    "speaker": "other",
+    "en": "Yes, apples right at the front! And check the bananas — the bananas table is almost empty.",
+    "vi": "Đúng, táo ngay phía trước! Xem chuối kìa — bàn chuối gần hết rồi."
+   },
+   {
+    "speaker": "you",
+    "phrase": "2"
+   },
+   {
+    "speaker": "other",
+    "en": "Also check the old bananas and soft tomatoes — pull any bad bananas or tomatoes.",
+    "vi": "Kiểm tra cả chuối cũ và cà chua mềm nhé — lọc bỏ chuối hay cà chua hỏng ra."
+   },
+   {
+    "speaker": "you",
+    "phrase": "7"
+   },
+   {
+    "speaker": "other",
+    "en": "Good! Tomatoes are fragile and bruise fast, so stack the tomatoes in one neat layer.",
+    "vi": "Tốt! Cà chua dễ dập lắm nên xếp cà chua thành một lớp ngay ngắn thôi."
+   },
+   {
+    "speaker": "you",
+    "phrase": "4"
+   },
+   {
+    "speaker": "other",
+    "en": "Now stock the carrots, onions, and potatoes from the cart. Put the carrots sign up too.",
+    "vi": "Giờ sắp cà rốt, hành tây và khoai tây từ xe đẩy nhé. Gắn luôn bảng giá cà rốt lên."
+   },
+   {
+    "speaker": "you",
+    "phrase": "3"
+   },
+   {
+    "speaker": "other",
+    "en": "Great carrots! Where do the onions and potatoes go? Put the onions by the carrots and potatoes.",
+    "vi": "Cà rốt đẹp lắm! Hành tây và khoai tây để ở đâu? Đặt hành tây gần cà rốt và khoai tây nhé."
+   },
+   {
+    "speaker": "you",
+    "phrase": "5"
+   },
+   {
+    "speaker": "other",
+    "en": "Perfect! Check the onions and potatoes bags — keep the produce floor clean with a broom.",
+    "vi": "Hoàn hảo! Xem mấy túi hành tây và khoai tây — giữ sàn khu rau củ sạch bằng chổi nhé."
+   },
+   {
+    "speaker": "you",
+    "phrase": "6"
+   }
+  ],
+  "gist": {
+   "line": 6,
+   "question": {
+    "vi": "Vì sao Sara bảo chỉ xếp cà chua một lớp?"
+   },
+   "options": [
+    {
+     "vi": "Vì cà chua rất dễ bị dập."
+    },
+    {
+     "vi": "Vì cà chua quá nặng."
+    },
+    {
+     "vi": "Vì cà chua đã hết hạn."
+    }
+   ],
+   "answer": 0
+  }
+ },
+ "chunks": [
+  "1",
+  "2",
+  "3",
+  "4",
+  "5"
+ ],
+ "listenPick": [
+  {
+   "phrase": "1",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Táo tươi xếp ở phía trước."
+    },
+    {
+     "vi": "Cà rốt tươi và xếp ngay ngắn rồi."
+    },
+    {
+     "vi": "Mấy túi khoai tây này đã xếp đầy."
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "2",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Mình cần thêm chuối trên bàn này."
+    },
+    {
+     "vi": "Xin nhẹ tay với cà chua nhé."
+    },
+    {
+     "vi": "Tôi sẽ lấy chuối và cà chua cũ ra."
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "5",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Đặt hành tây cạnh khoai tây."
+    },
+    {
+     "vi": "Cà rốt và hành tây xếp ở đâu ạ?"
+    },
+    {
+     "vi": "Tôi hiểu rồi! Cảm ơn."
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "3",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "4",
+   "kind": "meaning"
+  }
+ ],
+ "roleplays": [
+  {
+   "id": "market-produce",
+   "icon": "🍎",
+   "title": {
+    "en": "Stock produce with Sara",
+    "vi": "Sắp rau củ cùng Sara"
+   },
+   "goal": {
+    "en": "Stock apples, bananas, carrots, tomatoes, onions, and potatoes neatly.",
+    "vi": "Sắp táo, chuối, cà rốt, cà chua, hành tây và khoai tây gọn gàng."
+   },
+   "character": "sara",
+   "mood": "listening",
+   "turns": [
+    {
+     "other": {
+      "en": "Where do the fresh apples go in produce?",
+      "vi": "Táo tươi xếp ở đâu trong khu rau củ?"
+     },
+     "you": [
+      "1"
+     ],
+     "hint": {
+      "vi": "Nói táo tươi xếp ở phía trước"
+     }
+    },
+    {
+     "other": {
+      "en": "Look at the bananas — that table is almost empty.",
+      "vi": "Nhìn chuối kìa — bàn đó gần trống rồi."
+     },
+     "you": [
+      "2"
+     ],
+     "hint": {
+      "vi": "Nói mình cần thêm chuối trên bàn này"
+     },
+     "reply": {
+      "en": "I will bring more bananas and fresh carrots.",
+      "vi": "Tôi sẽ mang thêm chuối và cà rốt tươi ra."
+     }
+    },
+    {
+     "other": {
+      "en": "How do the carrots look now?",
+      "vi": "Cà rốt trông thế nào rồi?"
+     },
+     "you": [
+      "3"
+     ],
+     "hint": {
+      "vi": "Nói cà rốt tươi và ngay ngắn"
+     },
+     "reply": {
+      "en": "Nice carrots! Check the tomatoes next.",
+      "vi": "Cà rốt đẹp đấy! Xem cà chua tiếp nhé."
+     }
+    },
+    {
+     "other": {
+      "en": "Be careful with the tomatoes on the cart — tomatoes bruise fast!",
+      "vi": "Cẩn thận với cà chua trên xe đẩy nhé — cà chua dễ dập lắm!"
+     },
+     "you": [
+      "4"
+     ],
+     "hint": {
+      "vi": "Nói xin nhẹ tay với cà chua"
+     }
+    },
+    {
+     "other": {
+      "en": "Where should I put the onions and potatoes?",
+      "vi": "Hành tây và khoai tây đặt ở đâu?"
+     },
+     "you": [
+      "5"
+     ],
+     "hint": {
+      "vi": "Nói đặt hành tây cạnh khoai tây"
+     },
+     "reply": {
+      "en": "Good! Put the onions right next to the potatoes.",
+      "vi": "Tốt! Đặt hành tây ngay cạnh khoai tây."
+     }
+    },
+    {
+     "other": {
+      "en": "Are the onions and potatoes full now?",
+      "vi": "Hành tây và khoai tây đã đầy chưa?"
+     },
+     "you": [
+      "6"
+     ],
+     "hint": {
+      "vi": "Nói mấy túi khoai tây đã đầy"
+     },
+     "mood": "happy"
+    }
+   ]
+  }
+ ],
+ "sos": {
+  "title": {
+   "en": "When you need help in produce",
+   "vi": "Khi cần giúp ở khu rau củ"
+  },
+  "phrases": [
+   "8",
+   "9",
+   "10"
+  ]
+ }
+}

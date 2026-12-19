@@ -1,0 +1,506 @@
+{
+ "schemaVersion": 1,
+ "id": "market-09",
+ "version": 1,
+ "status": "complete",
+ "icon": "🛍️",
+ "title": {
+  "en": "Market 9 · Bags and boxes",
+  "vi": "Market 9 · Túi và thùng hàng"
+ },
+ "canDo": {
+  "en": "I can offer a reusable bag or box, pack heavy items on the bottom and fragile items like eggs and bread on top.",
+  "vi": "Tôi có thể hỏi khách có cần túi hay thùng không, xếp đồ nặng ở dưới và đồ dễ vỡ như trứng và bánh mì ở trên."
+ },
+ "taskOutcome": {
+  "en": "You offered customer Kevin a bag or box, packed heavy cans on the bottom, and kept fragile eggs and bread safe on top.",
+  "vi": "Bạn đã hỏi khách Kevin cần túi hay thùng, xếp đồ nặng ở dưới và giữ trứng, bánh mì dễ vỡ an toàn ở trên.",
+  "can": {
+   "en": "Pack bags and boxes safely",
+   "vi": "Đóng túi và thùng hàng an toàn"
+  }
+ },
+ "missions": [
+  {
+   "id": "market-packing",
+   "en": "When packing groceries, say aloud: “Heavy on the bottom, fragile on top.” Tap Done when you did it.",
+   "vi": "Khi xếp đồ đi chợ vào túi, nói to: “Heavy on the bottom, fragile on top.” Làm xong thì chạm Xong."
+  }
+ ],
+ "hero": {
+  "character": "kevin",
+  "scene": "store",
+  "hookEn": "Customer Kevin has heavy milk, soup cans, fragile eggs, and soft bread.",
+  "hookVi": "Khách Kevin mua bình sữa nặng, hộp súp, trứng dễ vỡ và bánh mì mềm."
+ },
+ "sceneCard": {
+  "place": {
+   "vi": "Quầy đóng gói siêu thị"
+  },
+  "goal": {
+   "vi": "Hôm nay: hỏi túi/thùng, xếp đồ nặng dưới đáy, đồ nhẹ và dễ vỡ lên trên."
+  }
+ },
+ "words": [
+  {
+   "word": "bag",
+   "vi": "túi đựng hàng",
+   "picture": "🛍️",
+   "stress": "BAG",
+   "lineRef": "1"
+  },
+  {
+   "word": "box",
+   "vi": "thùng giấy",
+   "picture": "📦",
+   "stress": "BOX",
+   "lineRef": "1"
+  },
+  {
+   "word": "heavy",
+   "vi": "nặng",
+   "picture": "🏋️",
+   "stress": "HEAvy",
+   "lineRef": "3"
+  },
+  {
+   "word": "light",
+   "vi": "nhẹ",
+   "picture": "🪶",
+   "stress": "LIGHT",
+   "lineRef": "4"
+  },
+  {
+   "word": "pack",
+   "vi": "đóng gói, xếp vào túi",
+   "picture": "📥",
+   "stress": "PACK",
+   "lineRef": "2"
+  },
+  {
+   "word": "fragile",
+   "vi": "dễ vỡ",
+   "picture": "🥚",
+   "stress": "FRAgile",
+   "lineRef": "4"
+  }
+ ],
+ "soundFocus": {
+  "target": "final-consonants",
+  "titleVi": "Âm cuối",
+  "titleEn": "Final sounds",
+  "tipVi": "Đọc rõ âm cuối: g trong bag, k trong pack, t trong light.",
+  "items": [
+   "bag",
+   "pack",
+   "light"
+  ],
+  "endings": {
+   "bag": "g",
+   "pack": "k",
+   "light": "t"
+  }
+ },
+ "roles": {
+  "you": {
+   "en": "Store packer",
+   "vi": "Nhân viên đóng gói"
+  },
+  "other": {
+   "en": "Customer",
+   "vi": "Khách hàng"
+  }
+ },
+ "phrases": [
+  {
+   "id": "1",
+   "n": 1,
+   "en": "Would you like a bag or a box today?",
+   "vi": "Hôm nay bạn muốn lấy túi hay thùng giấy ạ?",
+   "keywords": [
+    "bag",
+    "box"
+   ]
+  },
+  {
+   "id": "2",
+   "n": 2,
+   "en": "A reusable bag is twenty-five cents. Let me pack it.",
+   "vi": "Túi dùng nhiều lần giá 25 xu. Để tôi xếp đồ nhé.",
+   "keywords": [
+    "bag",
+    [
+     "twenty-five",
+     "25"
+    ],
+    "cents",
+    "pack"
+   ]
+  },
+  {
+   "id": "3",
+   "n": 3,
+   "en": "I will pack the heavy milk on the bottom.",
+   "vi": "Tôi sẽ xếp sữa nặng ở dưới đáy.",
+   "keywords": [
+    "pack",
+    "heavy",
+    "bottom"
+   ]
+  },
+  {
+   "id": "4",
+   "n": 4,
+   "en": "Eggs and bread are light and fragile, on top.",
+   "vi": "Trứng và bánh mì nhẹ và dễ vỡ, xếp trên cùng.",
+   "keywords": [
+    "eggs",
+    "bread",
+    "light",
+    "fragile",
+    "top"
+   ]
+  },
+  {
+   "id": "5",
+   "n": 5,
+   "en": "Is this bag too heavy for you?",
+   "vi": "Túi này có quá nặng với bạn không ạ?",
+   "keywords": [
+    "bag",
+    "heavy"
+   ]
+  },
+  {
+   "id": "6",
+   "n": 6,
+   "en": "I will pack a light bag for fragile items.",
+   "vi": "Tôi sẽ xếp một túi nhẹ cho đồ dễ vỡ.",
+   "keywords": [
+    "pack",
+    "light",
+    "bag",
+    "fragile"
+   ]
+  },
+  {
+   "id": "7",
+   "n": 7,
+   "en": "Cold dairy items go in one bag together.",
+   "vi": "Đồ lạnh khu sữa xếp chung một túi nhé.",
+   "keywords": [
+    "cold",
+    "dairy",
+    "bag"
+   ]
+  },
+  {
+   "id": "8",
+   "n": 8,
+   "en": "Here is your box — careful, it is heavy.",
+   "vi": "Thùng của bạn đây — cẩn thận, hơi nặng đấy ạ.",
+   "keywords": [
+    "box",
+    "careful",
+    "heavy"
+   ]
+  },
+  {
+   "id": "9",
+   "n": 9,
+   "en": "Sorry, can you say that again?",
+   "vi": "Xin lỗi, bạn nói lại được không?",
+   "keywords": [
+    "say",
+    "again"
+   ]
+  },
+  {
+   "id": "10",
+   "n": 10,
+   "en": "You are welcome! Have a good day.",
+   "vi": "Không có gì ạ! Chúc bạn một ngày tốt lành.",
+   "keywords": [
+    "welcome",
+    "good",
+    "day"
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "en": "Canadian stores no longer give free single-use plastic bags. Reusable bags cost around 25 cents, and free cardboard boxes are often available.",
+   "vi": "Siêu thị Canada không phát miễn phí túi ni-lông dùng một lần nữa. Túi vải tái sử dụng khoảng 25 xu, và thường có thùng giấy miễn phí."
+  },
+  {
+   "en": "Golden packing rule: heavy items (milk, cans, potatoes) on the bottom; light and fragile items (eggs, bread, tomatoes) on top.",
+   "vi": "Quy tắc vàng khi đóng gói: đồ nặng (sữa, đồ hộp, khoai tây) ở dưới; đồ nhẹ và dễ vỡ (trứng, bánh mì, cà chua) ở trên."
+  }
+ ],
+ "dialogue": {
+  "title": {
+   "en": "Packing Kevin’s groceries",
+   "vi": "Đóng gói đồ cho khách Kevin"
+  },
+  "character": "kevin",
+  "lines": [
+   {
+    "speaker": "other",
+    "en": "Hi! I forgot my bags at home today. Can you help me pack?",
+    "vi": "Chào bạn! Hôm nay tôi quên mang túi ở nhà rồi. Bạn giúp tôi đóng gói được không?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "1"
+   },
+   {
+    "speaker": "other",
+    "en": "A reusable bag is great! How much is a bag?",
+    "vi": "Túi dùng nhiều lần cũng tốt! Một túi bao nhiêu tiền?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "2"
+   },
+   {
+    "speaker": "other",
+    "en": "Great! I have heavy milk, heavy soup cans, rice, carrots, and onions.",
+    "vi": "Tuyệt! Tôi có bình sữa nặng, hộp súp nặng, gạo, cà rốt và hành tây."
+   },
+   {
+    "speaker": "you",
+    "phrase": "3"
+   },
+   {
+    "speaker": "other",
+    "en": "And please watch my fragile eggs, tomatoes, bananas, and fresh bread!",
+    "vi": "Và nhớ để ý trứng dễ vỡ, cà chua, chuối và bánh mì tươi của tôi nhé!"
+   },
+   {
+    "speaker": "you",
+    "phrase": "4"
+   },
+   {
+    "speaker": "other",
+    "en": "Good idea! Can you pack a light bag too? I am walking home.",
+    "vi": "Ý hay đấy! Bạn xếp thêm một túi nhẹ nữa được không? Tôi đi bộ về nhà."
+   },
+   {
+    "speaker": "you",
+    "phrase": "6"
+   },
+   {
+    "speaker": "other",
+    "en": "Two light bags are perfect! One for heavy items and one light bag for fragile eggs and bread.",
+    "vi": "Hai túi nhẹ quá tuyệt! Một túi đồ nặng, một túi nhẹ cho trứng và bánh mì dễ vỡ."
+   },
+   {
+    "speaker": "you",
+    "phrase": "5"
+   },
+   {
+    "speaker": "other",
+    "en": "Not heavy at all! Thanks for how neat you pack my bag and box.",
+    "vi": "Không nặng chút nào! Cảm ơn bạn đã xếp túi và thùng gọn gàng."
+   },
+   {
+    "speaker": "you",
+    "phrase": "10"
+   }
+  ],
+  "gist": {
+   "line": 8,
+   "question": {
+    "vi": "Vì sao Kevin muốn xếp túi nhẹ?"
+   },
+   "options": [
+    {
+     "vi": "Vì anh ấy đi bộ về nhà."
+    },
+    {
+     "vi": "Vì anh ấy chỉ mua một quả táo."
+    },
+    {
+     "vi": "Vì anh ấy không có tiền lẻ."
+    }
+   ],
+   "answer": 0
+  }
+ },
+ "chunks": [
+  "1",
+  "3",
+  "4",
+  "5",
+  "6"
+ ],
+ "listenPick": [
+  {
+   "phrase": "1",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Hôm nay bạn muốn lấy túi hay thùng giấy ạ?"
+    },
+    {
+     "vi": "Túi này có quá nặng với bạn không ạ?"
+    },
+    {
+     "vi": "Đồ lạnh khu sữa xếp chung một túi nhé."
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "3",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Tôi sẽ xếp sữa nặng ở dưới đáy."
+    },
+    {
+     "vi": "Thùng của bạn đây — cẩn thận, hơi nặng đấy ạ."
+    },
+    {
+     "vi": "Túi dùng nhiều lần giá 25 xu. Để tôi xếp đồ nhé."
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "4",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Trứng và bánh mì nhẹ và dễ vỡ, xếp trên cùng."
+    },
+    {
+     "vi": "Tôi sẽ xếp một túi nhẹ cho đồ dễ vỡ."
+    },
+    {
+     "vi": "Không có gì ạ! Chúc bạn một ngày tốt lành."
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "5",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "6",
+   "kind": "meaning"
+  }
+ ],
+ "roleplays": [
+  {
+   "id": "market-bags-boxes",
+   "icon": "🛍️",
+   "title": {
+    "en": "Pack bags for customer Kevin",
+    "vi": "Đóng túi cho khách Kevin"
+   },
+   "goal": {
+    "en": "Offer a bag or box, pack heavy items on bottom, fragile items on top, and keep bags light.",
+    "vi": "Hỏi túi/thùng, xếp đồ nặng dưới, đồ dễ vỡ trên và giữ túi nhẹ."
+   },
+   "character": "kevin",
+   "mood": "greeting",
+   "turns": [
+    {
+     "other": {
+      "en": "Hi! I do not have a bag with me today. Can you pack my items?",
+      "vi": "Chào bạn! Hôm nay tôi không mang túi. Bạn xếp đồ giúp tôi nhé?"
+     },
+     "you": [
+      "1"
+     ],
+     "hint": {
+      "vi": "Hỏi khách muốn túi hay thùng giấy"
+     },
+     "mood": "greeting"
+    },
+    {
+     "other": {
+      "en": "I will take a bag, please. How much is it?",
+      "vi": "Cho tôi lấy túi nhé. Bao nhiêu tiền?"
+     },
+     "you": [
+      "2"
+     ],
+     "hint": {
+      "vi": "Nói túi 25 xu và để tôi xếp đồ"
+     }
+    },
+    {
+     "other": {
+      "en": "Where will you pack the heavy milk and soup?",
+      "vi": "Bạn sẽ xếp sữa và súp nặng ở đâu?"
+     },
+     "you": [
+      "3"
+     ],
+     "hint": {
+      "vi": "Nói sẽ xếp sữa nặng ở dưới đáy"
+     },
+     "reply": {
+      "en": "Good, pack heavy items on the bottom!",
+      "vi": "Tốt, xếp đồ nặng ở dưới đáy!"
+     }
+    },
+    {
+     "other": {
+      "en": "What about my fragile eggs, tomatoes, and bread?",
+      "vi": "Còn trứng, cà chua và bánh mì dễ vỡ của tôi?"
+     },
+     "you": [
+      "4"
+     ],
+     "hint": {
+      "vi": "Nói nhẹ và dễ vỡ nên xếp trên cùng"
+     },
+     "reply": {
+      "en": "Keep fragile eggs and bread light on top.",
+      "vi": "Giữ trứng và bánh mì dễ vỡ nhẹ nhàng ở trên."
+     }
+    },
+    {
+     "other": {
+      "en": "Can you pack a second light bag so it is easy to carry?",
+      "vi": "Bạn xếp thêm túi nhẹ thứ hai cho dễ xách nhé?"
+     },
+     "you": [
+      "6"
+     ],
+     "hint": {
+      "vi": "Nói sẽ xếp túi nhẹ cho đồ dễ vỡ"
+     }
+    },
+    {
+     "other": {
+      "en": "Let me lift it — feels light and great!",
+      "vi": "Để tôi xách thử — nhẹ và vừa tay lắm!"
+     },
+     "you": [
+      "5"
+     ],
+     "hint": {
+      "vi": "Hỏi túi này có quá nặng không"
+     },
+     "mood": "happy"
+    }
+   ]
+  }
+ ],
+ "sos": {
+  "title": {
+   "en": "When packing for a customer",
+   "vi": "Khi đóng gói cho khách"
+  },
+  "phrases": [
+   "7",
+   "8",
+   "9"
+  ]
+ }
+}

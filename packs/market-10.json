@@ -1,0 +1,514 @@
+{
+ "schemaVersion": 1,
+ "id": "market-10",
+ "version": 1,
+ "status": "complete",
+ "icon": "⚠️",
+ "title": {
+  "en": "Market 10 · Spills and safety",
+  "vi": "Market 10 · Tràn đổ và an toàn"
+ },
+ "canDo": {
+  "en": "I can warn customers about a wet floor or broken glass, clean a spill safely with a broom, and lift heavy boxes safely.",
+  "vi": "Tôi có thể cảnh báo khách về sàn ướt hoặc mảnh kính vỡ, dọn chỗ tràn đổ an toàn bằng chổi và nâng thùng nặng đúng cách."
+ },
+ "taskOutcome": {
+  "en": "You put up a wet floor sign, kept customers away from broken glass, swept with a broom, and lifted heavy boxes safely.",
+  "vi": "Bạn đã đặt biển sàn ướt, chặn khách khỏi mảnh kính vỡ, quét bằng chổi và nâng thùng nặng an toàn.",
+  "can": {
+   "en": "Handle spills, glass, and heavy lifting safely",
+   "vi": "Xử lý tràn đổ, kính vỡ và nâng đồ nặng an toàn"
+  }
+ },
+ "missions": [
+  {
+   "id": "market-safety",
+   "en": "Practice the three safety lines aloud: wet floor sign, broken glass warning, and bend your knees to lift. Tap Done when you did it.",
+   "vi": "Tập nói to 3 câu an toàn: biển sàn ướt, cảnh báo kính vỡ và gập gối khi nâng thùng nặng. Làm xong thì chạm Xong."
+  }
+ ],
+ "hero": {
+  "character": "dave",
+  "scene": "store",
+  "hookEn": "A jar broke in aisle five! Stay calm: wet floor sign, broken glass, broom, safe lift.",
+  "hookVi": "Một lọ thủy tinh vỡ ở dãy năm! Bình tĩnh: biển sàn ướt, kính vỡ, chổi, nâng đồ an toàn."
+ },
+ "sceneCard": {
+  "place": {
+   "vi": "Dãy kệ số 5 — sự cố tràn đổ"
+  },
+  "goal": {
+   "vi": "Hôm nay: xử lý sàn ướt, mảnh kính vỡ bằng chổi và nâng thùng nặng đúng tư thế."
+  }
+ },
+ "words": [
+  {
+   "word": "spill",
+   "vi": "chỗ tràn đổ",
+   "picture": "💧",
+   "stress": "SPILL",
+   "lineRef": "1"
+  },
+  {
+   "word": "wet",
+   "vi": "ướt",
+   "picture": "⚠️",
+   "stress": "WET",
+   "lineRef": "2"
+  },
+  {
+   "word": "floor",
+   "vi": "sàn nhà",
+   "picture": "🟫",
+   "stress": "FLOOR",
+   "lineRef": "2"
+  },
+  {
+   "word": "glass",
+   "vi": "mảnh kính, thủy tinh",
+   "picture": "🫙",
+   "stress": "GLASS",
+   "lineRef": "3"
+  },
+  {
+   "word": "broom",
+   "vi": "cây chổi",
+   "picture": "🧹",
+   "stress": "BROOM",
+   "lineRef": "4"
+  },
+  {
+   "word": "lift",
+   "vi": "nâng lên",
+   "picture": "💪",
+   "stress": "LIFT",
+   "lineRef": "5"
+  }
+ ],
+ "soundFocus": {
+  "target": "final-consonants",
+  "titleVi": "Âm cuối",
+  "titleEn": "Final sounds",
+  "tipVi": "Đọc rõ âm cuối: t trong wet và lift, s trong glass.",
+  "items": [
+   "wet",
+   "glass",
+   "lift"
+  ],
+  "endings": {
+   "wet": "t",
+   "glass": "s",
+   "lift": "t"
+  }
+ },
+ "roles": {
+  "you": {
+   "en": "Store helper",
+   "vi": "Nhân viên siêu thị"
+  },
+  "other": {
+   "en": "Manager",
+   "vi": "Quản lý"
+  }
+ },
+ "phrases": [
+  {
+   "id": "1",
+   "n": 1,
+   "en": "There is a spill in aisle five.",
+   "vi": "Có chỗ tràn đổ ở dãy số năm.",
+   "keywords": [
+    "spill",
+    "aisle",
+    "five"
+   ]
+  },
+  {
+   "id": "2",
+   "n": 2,
+   "en": "Careful, wet floor! I will put up a wet floor sign.",
+   "vi": "Cẩn thận, sàn ướt! Tôi sẽ đặt biển báo sàn ướt.",
+   "keywords": [
+    "careful",
+    "wet",
+    "floor",
+    "sign"
+   ]
+  },
+  {
+   "id": "3",
+   "n": 3,
+   "en": "Stop! Broken glass on the floor. Do not step there.",
+   "vi": "Dừng lại! Có mảnh kính vỡ trên sàn. Đừng bước vào đó.",
+   "keywords": [
+    "stop",
+    "broken",
+    "glass",
+    "floor"
+   ]
+  },
+  {
+   "id": "4",
+   "n": 4,
+   "en": "I will sweep the glass with a broom.",
+   "vi": "Tôi sẽ quét mảnh kính bằng cây chổi.",
+   "keywords": [
+    "sweep",
+    "glass",
+    "broom"
+   ]
+  },
+  {
+   "id": "5",
+   "n": 5,
+   "en": "Bend your knees to lift a heavy box.",
+   "vi": "Gập đầu gối khi nâng thùng nặng.",
+   "keywords": [
+    "bend",
+    "knees",
+    "lift",
+    "heavy"
+   ]
+  },
+  {
+   "id": "6",
+   "n": 6,
+   "en": "This box is too heavy — can you help me lift it?",
+   "vi": "Thùng này quá nặng — bạn giúp tôi nâng nó được không?",
+   "keywords": [
+    "box",
+    "heavy",
+    "help",
+    "lift"
+   ]
+  },
+  {
+   "id": "7",
+   "n": 7,
+   "en": "Never pick up broken glass with bare hands.",
+   "vi": "Không bao giờ nhặt mảnh kính vỡ bằng tay trần.",
+   "keywords": [
+    "never",
+    "broken",
+    "glass",
+    "hands"
+   ]
+  },
+  {
+   "id": "8",
+   "n": 8,
+   "en": "Stay by the spill while I get the broom.",
+   "vi": "Đứng canh chỗ tràn đổ trong lúc tôi đi lấy chổi.",
+   "keywords": [
+    "stay",
+    "spill",
+    "broom"
+   ]
+  },
+  {
+   "id": "9",
+   "n": 9,
+   "en": "Manager Dave, we need help with a spill.",
+   "vi": "Quản lý Dave ơi, chúng tôi cần giúp xử lý chỗ tràn đổ.",
+   "keywords": [
+    "dave",
+    "help",
+    "spill"
+   ]
+  },
+  {
+   "id": "10",
+   "n": 10,
+   "en": "The floor is clean and dry now.",
+   "vi": "Sàn đã sạch và khô rồi ạ.",
+   "keywords": [
+    "floor",
+    "clean",
+    "dry"
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "en": "Safety rule 1: NEVER leave a spill or broken glass unguarded. Put up a yellow “Wet Floor” sign first, and sweep glass with a broom and dustpan — never bare hands.",
+   "vi": "Quy tắc an toàn 1: KHÔNG BAO GIỜ bỏ mặc chỗ tràn đổ hay kính vỡ. Đặt biển vàng “Wet Floor” trước, quét kính bằng chổi và đồ hốt — tuyệt đối không nhặt tay trần."
+  },
+  {
+   "en": "Safety rule 2: Always bend your knees when you lift a heavy box, keep it close to your body, and ask a coworker to help lift if it is too heavy.",
+   "vi": "Quy tắc an toàn 2: Luôn gập đầu gối khi nâng thùng nặng, ôm sát người, và nhờ đồng nghiệp nâng phụ nếu quá nặng."
+  }
+ ],
+ "dialogue": {
+  "title": {
+   "en": "Handling a spill and heavy box safely",
+   "vi": "Xử lý tràn đổ và nâng thùng nặng an toàn"
+  },
+  "character": "dave",
+  "lines": [
+   {
+    "speaker": "other",
+    "en": "Sara called — a glass jar fell on the floor in aisle five and made a big spill!",
+    "vi": "Sara vừa gọi — một lọ thủy tinh rơi vỡ trên sàn ở dãy năm và tràn đổ ra nhiều lắm!"
+   },
+   {
+    "speaker": "you",
+    "phrase": "1"
+   },
+   {
+    "speaker": "other",
+    "en": "Good! A customer is walking near the spill and wet floor. Warn them first!",
+    "vi": "Tốt! Có khách đang đi gần chỗ tràn đổ và sàn ướt. Cảnh báo họ trước!"
+   },
+   {
+    "speaker": "you",
+    "phrase": "2"
+   },
+   {
+    "speaker": "other",
+    "en": "And warn them about the broken glass on the floor by the spill!",
+    "vi": "Và cảnh báo họ về mảnh kính vỡ trên sàn cạnh chỗ tràn đổ nữa!"
+   },
+   {
+    "speaker": "you",
+    "phrase": "3"
+   },
+   {
+    "speaker": "other",
+    "en": "Great! Never touch broken glass with bare hands. Grab the broom — where is the broom?",
+    "vi": "Tuyệt! Đừng bao giờ chạm kính vỡ bằng tay trần. Lấy cây chổi nhé — chổi ở đâu?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "4"
+   },
+   {
+    "speaker": "other",
+    "en": "Exactly — use the broom and dustpan for glass, then mop the wet floor spill. Now we have a heavy box to lift.",
+    "vi": "Chính xác — dùng chổi và đồ hốt quét kính, rồi lau sạch chỗ sàn ướt bị tràn. Giờ mình có thùng nặng cần nâng."
+   },
+   {
+    "speaker": "you",
+    "phrase": "5"
+   },
+   {
+    "speaker": "other",
+    "en": "And what if the box is too heavy to lift alone? Ask Sara to cover or help lift.",
+    "vi": "Còn nếu thùng quá nặng không nâng một mình được thì sao? Nhờ Sara đứng thay hoặc nâng phụ nhé."
+   },
+   {
+    "speaker": "you",
+    "phrase": "6"
+   },
+   {
+    "speaker": "other",
+    "en": "Smart! Put the broom back when the spill on the wet floor is dry. Keep the wet floor sign up until then.",
+    "vi": "Thông minh lắm! Cất chổi lại khi chỗ tràn đổ trên sàn ướt đã khô. Để biển sàn ướt đến lúc đó nhé."
+   },
+   {
+    "speaker": "you",
+    "phrase": "10"
+   }
+  ],
+  "gist": {
+   "line": 6,
+   "question": {
+    "vi": "Dave dặn không bao giờ làm gì với mảnh kính vỡ?"
+   },
+   "options": [
+    {
+     "vi": "Không bao giờ chạm vào bằng tay trần."
+    },
+    {
+     "vi": "Không bao giờ dùng chổi quét."
+    },
+    {
+     "vi": "Không bao giờ đặt biển báo."
+    }
+   ],
+   "answer": 0
+  }
+ },
+ "chunks": [
+  "1",
+  "2",
+  "4",
+  "5",
+  "8"
+ ],
+ "listenPick": [
+  {
+   "phrase": "1",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Có chỗ tràn đổ ở dãy số năm."
+    },
+    {
+     "vi": "Sàn đã sạch và khô rồi ạ."
+    },
+    {
+     "vi": "Quản lý Dave ơi, chúng tôi cần giúp xử lý chỗ tràn đổ."
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "2",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Cẩn thận, sàn ướt! Tôi sẽ đặt biển báo sàn ướt."
+    },
+    {
+     "vi": "Dừng lại! Có mảnh kính vỡ trên sàn. Đừng bước vào đó."
+    },
+    {
+     "vi": "Không bao giờ nhặt mảnh kính vỡ bằng tay trần."
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "4",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Tôi sẽ quét mảnh kính bằng cây chổi."
+    },
+    {
+     "vi": "Gập đầu gối khi nâng thùng nặng."
+    },
+    {
+     "vi": "Thùng này quá nặng — bạn giúp tôi nâng nó được không?"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "5",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "8",
+   "kind": "meaning"
+  }
+ ],
+ "roleplays": [
+  {
+   "id": "market-safety",
+   "icon": "⚠️",
+   "title": {
+    "en": "Safety drill with manager Dave",
+    "vi": "Thực hành an toàn cùng quản lý Dave"
+   },
+   "goal": {
+    "en": "Report a spill, warn about wet floor and broken glass, use a broom, and lift safely.",
+    "vi": "Báo chỗ tràn đổ, cảnh báo sàn ướt và kính vỡ, dùng chổi và nâng đồ an toàn."
+   },
+   "character": "dave",
+   "mood": "listening",
+   "turns": [
+    {
+     "other": {
+      "en": "What happened in aisle five? Is there a spill?",
+      "vi": "Chuyện gì xảy ra ở dãy năm vậy? Có tràn đổ phải không?"
+     },
+     "you": [
+      "1"
+     ],
+     "hint": {
+      "vi": "Báo có chỗ tràn đổ ở dãy năm"
+     },
+     "reply": {
+      "en": "Stay by the spill so no customer slips.",
+      "vi": "Đứng canh chỗ tràn đổ để khách không bị trượt."
+     }
+    },
+    {
+     "other": {
+      "en": "A customer is coming! Warn them about the wet floor.",
+      "vi": "Có khách đi tới! Cảnh báo sàn ướt đi."
+     },
+     "you": [
+      "2"
+     ],
+     "hint": {
+      "vi": "Nói cẩn thận sàn ướt và sẽ đặt biển báo"
+     },
+     "reply": {
+      "en": "Good! Put the wet floor sign right by the spill.",
+      "vi": "Tốt! Đặt biển sàn ướt ngay chỗ tràn đổ."
+     }
+    },
+    {
+     "other": {
+      "en": "There is broken glass too — stop them!",
+      "vi": "Có mảnh kính vỡ nữa — chặn họ lại!"
+     },
+     "you": [
+      "3"
+     ],
+     "hint": {
+      "vi": "Nói dừng lại, có mảnh kính vỡ trên sàn"
+     }
+    },
+    {
+     "other": {
+      "en": "How will you clean the broken glass with a broom?",
+      "vi": "Bạn sẽ dọn mảnh kính vỡ bằng chổi thế nào?"
+     },
+     "you": [
+      "4"
+     ],
+     "hint": {
+      "vi": "Nói sẽ quét mảnh kính bằng cây chổi"
+     },
+     "reply": {
+      "en": "Right — always use a broom for glass, never bare hands.",
+      "vi": "Đúng — luôn dùng chổi quét kính, không dùng tay trần."
+     }
+    },
+    {
+     "other": {
+      "en": "Now tell me the safe way to lift a heavy box.",
+      "vi": "Giờ nói cách nâng thùng nặng an toàn nhé."
+     },
+     "you": [
+      "5"
+     ],
+     "hint": {
+      "vi": "Nói gập đầu gối khi nâng thùng nặng"
+     }
+    },
+    {
+     "other": {
+      "en": "And what do you say if a box is too heavy to lift?",
+      "vi": "Còn nếu thùng quá nặng để nâng thì nói sao?"
+     },
+     "you": [
+      "6"
+     ],
+     "hint": {
+      "vi": "Nói thùng quá nặng và nhờ giúp nâng"
+     },
+     "reply": {
+      "en": "Good! Always ask for help to lift a heavy box.",
+      "vi": "Tốt! Luôn nhờ giúp khi nâng thùng nặng nhé."
+     },
+     "mood": "happy"
+    }
+   ]
+  }
+ ],
+ "sos": {
+  "title": {
+   "en": "In a spill or safety emergency",
+   "vi": "Khi có tràn đổ hay sự cố an toàn"
+  },
+  "phrases": [
+   "9",
+   "8",
+   "7"
+  ]
+ }
+}
