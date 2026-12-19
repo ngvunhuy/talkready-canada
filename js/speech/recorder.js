@@ -27,11 +27,38 @@ export async function start({ maxMs = 8000 } = {}) {
   };
 }
 
+let playingEl = null;
+let playingDone = null;
+
+export function stopPlayback() {
+  const a = playingEl, d = playingDone;
+  playingEl = null;
+  playingDone = null;
+  if (a) {
+    a.onended = a.onerror = null;
+    try { a.pause(); } catch (e) { /* ignore */ }
+  }
+  if (d) d(false);
+}
+
 export function play(url) {
+  stopPlayback();
   return new Promise(resolve => {
     const a = new Audio(url);
-    a.onended = () => resolve(true);
-    a.onerror = () => resolve(false);
-    a.play().catch(() => resolve(false));
+    playingEl = a;
+    let settled = false;
+    const done = ok => {
+      if (settled) return;
+      settled = true;
+      if (playingEl === a) playingEl = null;
+      if (playingDone === done) playingDone = null;
+      a.onended = a.onerror = null;
+      resolve(ok);
+    };
+    playingDone = done;
+    a.onended = () => done(true);
+    a.onerror = () => done(false);
+    const p = a.play();
+    if (p && p.then) p.then(() => { if (settled) try { a.pause(); } catch (e) { /* ignore */ } }, () => done(false));
   });
 }

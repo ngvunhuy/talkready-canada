@@ -1,5 +1,5 @@
 import { esc, bi, button, listenRow } from "../../ui/dom.js";
-import { speak } from "../../speech/tts.js";
+import { speak, stop } from "../../speech/tts.js";
 import { phraseLine } from "../../speech/audio.js";
 import { mountSpeakCheck } from "../../ui/speak-check.js";
 import { avatar, setMood, guideId } from "../../ui/characters.js";
@@ -34,7 +34,7 @@ export default {
     let widget = null;
     let results = [];
     let lv = 1, turns = [], played = rp;
-    ctx.setCleanup(() => widget && widget.destroy());
+    ctx.setCleanup(() => { if (widget) widget.destroy(); stop(); });
 
     function intro() {
       t = 0; results = [];
