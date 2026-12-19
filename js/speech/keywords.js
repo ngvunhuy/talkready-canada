@@ -114,8 +114,26 @@ export function extractNumbers(text, allowTree = false) {
     }
     const im = t.match(/^(\d+)$/);
     if (im) {
-      if (im[1] !== "00") out.push({ val: String(Number(im[1])), label: im[1] });
+      if (im[1] !== "00") out.push({ val: String(Number(im[1])), digits: im[1], label: im[1] });
       continue;
+    }
+    if ((t === "half" || t === "quarter") && toks[i + 1] === "past" && toks[i + 2]) {
+      const hrTok = toks[i + 2];
+      const hr = /^\d+$/.test(hrTok) ? Number(hrTok) : (hrTok in NUM_WORDS ? NUM_WORDS[hrTok] : null);
+      if (hr != null) {
+        out.push({ val: String(hr), digits: String(hr), label: hrTok });
+        out.push({ val: t === "half" ? "30" : "15", digits: t === "half" ? "30" : "15", label: t + " past " + hrTok });
+        i += 2;
+        continue;
+      }
+    }
+    if (t === "oh") {
+      const prev = toks[i - 1], nxt = toks[i + 1];
+      const isNum = x => x && (/^\d+$/.test(x) || x in NUM_WORDS || x === "oh");
+      if (isNum(prev) || isNum(nxt)) {
+        out.push({ val: "0", digits: "0", label: "oh" });
+        continue;
+      }
     }
     if (t === "one" && (PRONOUN_ONE.has(toks[i - 1]) || IDIOM_ONE.has(toks[i + 1]))) continue;
     let w = t;
@@ -167,33 +185,39 @@ function checkCritical(targetText, heardText, exact) {
   // 1. Numbers
   const tNums = extractNumbers(targetText, false);
   if (tNums.length) {
-    const wantsThree = tNums.some(n => n.val === "3");
+    const wantsThree = tNums.some(n => n.val === "3" || (n.digits && n.digits.includes("3")));
     const hNums = extractNumbers(heardText, !exact && wantsThree);
-    const tVals = new Set(tNums.map(n => n.val));
-    const hVals = new Set(hNums.map(n => n.val));
-    const wrong = hNums.find(n => !tVals.has(n.val));
-    const missing = tNums.find(n => !hVals.has(n.val));
-    if (wrong && missing) {
-      return {
-        kind: "number", heard: wrong.label, expected: missing.label,
-        en: "I heard " + wrong.label + ". The order is " + missing.label + ".",
-        vi: "Mình nghe là " + wrong.label + ". Đơn là " + missing.label + ".",
-      };
-    }
-    if (wrong) {
-      const exp = tNums[0].label;
-      return {
-        kind: "number", heard: wrong.label, expected: exp,
-        en: "I heard " + wrong.label + ". The order is " + exp + ".",
-        vi: "Mình nghe là " + wrong.label + ". Đơn là " + exp + ".",
-      };
-    }
-    if (missing) {
-      return {
-        kind: "number", heard: "", expected: missing.label,
-        en: "I didn't hear the number. The order is " + missing.label + ".",
-        vi: "Mình chưa nghe thấy con số. Đơn là " + missing.label + ".",
-      };
+    const tSeq = tNums.map(n => n.digits || n.val).join("");
+    const hSeq = hNums.map(n => n.digits || n.val).join("");
+    if (tSeq && hSeq === tSeq) {
+      // Exact digit-sequence match (e.g. "306-555-0142" vs "three oh six five five five oh one four two", or "3:30" vs "half past three")
+    } else {
+      const tVals = new Set(tNums.map(n => n.val));
+      const hVals = new Set(hNums.map(n => n.val));
+      const wrong = hNums.find(n => !tVals.has(n.val));
+      const missing = tNums.find(n => !hVals.has(n.val));
+      if (wrong && missing) {
+        return {
+          kind: "number", heard: wrong.label, expected: missing.label,
+          en: "I heard " + wrong.label + ". The order is " + missing.label + ".",
+          vi: "Mình nghe là " + wrong.label + ". Đơn là " + missing.label + ".",
+        };
+      }
+      if (wrong) {
+        const exp = tNums[0].label;
+        return {
+          kind: "number", heard: wrong.label, expected: exp,
+          en: "I heard " + wrong.label + ". The order is " + exp + ".",
+          vi: "Mình nghe là " + wrong.label + ". Đơn là " + exp + ".",
+        };
+      }
+      if (missing) {
+        return {
+          kind: "number", heard: "", expected: missing.label,
+          en: "I didn't hear the number. The order is " + missing.label + ".",
+          vi: "Mình chưa nghe thấy con số. Đơn là " + missing.label + ".",
+        };
+      }
     }
   }
   // 2. Sizes (only when target specifies a single order size, not a question listing sizes)
