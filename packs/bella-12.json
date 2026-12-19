@@ -1,0 +1,542 @@
+{
+ "schemaVersion": 1,
+ "id": "bella-12",
+ "version": 1,
+ "status": "complete",
+ "icon": "📦",
+ "title": {
+  "en": "Bella 12 · Family combos 1–10",
+  "vi": "Bella 12 · Các gói Family Combo 1–10"
+ },
+ "canDo": {
+  "en": "I can read Family Combos 1–10, check every item in the bag (pizza, wings/dry ribs, salad, garlic toast, soft drink) and remember they are take-out or delivery only.",
+  "vi": "Tôi có thể đọc các gói Family Combo 1–10, kiểm tra đủ món trong túi (pizza, cánh gà/sườn khô, salad, bánh mì tỏi, nước ngọt) và nhớ chỉ bán mang đi hoặc giao hàng."
+ },
+ "taskOutcome": {
+  "en": "You packed Family Combos 1–10 accurately for pickup and delivery.",
+  "vi": "Bạn đã kiểm tra và đóng gói chính xác các gói Family Combo 1–10 cho đơn đến lấy và giao hàng.",
+  "can": {
+   "en": "Pack Family Combos 1–10 accurately",
+   "vi": "Đóng gói chính xác Family Combo 1–10"
+  }
+ },
+ "missions": [
+  {
+   "id": "family-combos",
+   "en": "At work, double-check one Family Combo bag before sealing: soft drink, garlic toast, and wings or dry ribs choice. Tap Done when you did it.",
+   "vi": "Ở chỗ làm, kiểm tra kỹ một túi Family Combo trước khi đóng: nước ngọt, bánh mì tỏi và lựa chọn cánh gà hay sườn khô. Làm xong thì chạm Xong."
+  }
+ ],
+ "hero": {
+  "character": "mike",
+  "scene": "cafe",
+  "hookEn": "Ten Family Combos, take-out or delivery only! Check every item with Mike.",
+  "hookVi": "Mười gói Family Combo, chỉ bán mang đi hoặc giao hàng! Kiểm tra từng món cùng Mike nhé."
+ },
+ "sceneCard": {
+  "place": {
+   "vi": "Quầy đóng gói Combo Bella"
+  },
+  "goal": {
+   "vi": "Hôm nay: học 10 gói Family Combo và kiểm tra đủ món cho đơn mang đi / giao hàng."
+  }
+ },
+ "words": [
+  {
+   "word": "combo",
+   "vi": "gói combo",
+   "picture": "📦",
+   "stress": "COMbo",
+   "lineRef": "2"
+  },
+  {
+   "word": "family",
+   "vi": "gia đình (Family Combo)",
+   "picture": "👨‍👩‍👧‍👦",
+   "stress": "FAMily",
+   "lineRef": "1"
+  },
+  {
+   "word": "drink",
+   "vi": "nước uống (soft drink)",
+   "picture": "🥤",
+   "stress": "DRINK",
+   "lineRef": "2"
+  },
+  {
+   "word": "choice",
+   "vi": "sự lựa chọn",
+   "picture": "🔀",
+   "stress": "CHOICE",
+   "lineRef": "4"
+  },
+  {
+   "word": "pickup",
+   "vi": "đến lấy (take-out)",
+   "picture": "🛍️",
+   "stress": "PICKup",
+   "lineRef": "1"
+  },
+  {
+   "word": "delivery",
+   "vi": "giao hàng",
+   "picture": "🚗",
+   "stress": "deLIVery",
+   "lineRef": "1"
+  }
+ ],
+ "soundFocus": {
+  "target": "ed-endings",
+  "titleVi": "Đuôi -ed cuối",
+  "titleEn": "Final -ed",
+  "tipVi": "Đuôi -ed đọc là t trong packed và baked, đọc là d trong ordered.",
+  "items": [
+   "packed",
+   "toasted"
+  ],
+  "endings": {
+   "packed": "t",
+   "toasted": "id"
+  }
+ },
+ "roles": {
+  "you": {
+   "en": "Kitchen helper",
+   "vi": "Phụ bếp"
+  },
+  "other": {
+   "en": "Manager",
+   "vi": "Quản lý"
+  }
+ },
+ "phrases": [
+  {
+   "id": "1",
+   "n": 1,
+   "en": "Family combos are for pickup or delivery only.",
+   "vi": "Các gói Family Combo chỉ dành cho mang đi hoặc giao hàng.",
+   "keywords": [
+    "family",
+    "combo",
+    "pickup",
+    "delivery"
+   ]
+  },
+  {
+   "id": "2",
+   "n": 2,
+   "en": "Combo one is twenty-two ninety-nine: eight inch pizza, three toppings, one pound wings or dry ribs, and one soft drink.",
+   "vi": "Combo 1 giá 22 đô 99: pizza 8 inch 3 nhân, 1 lb cánh gà hoặc sườn khô, và 1 nước ngọt.",
+   "keywords": [
+    "combo",
+    [
+     "one",
+     "1"
+    ],
+    [
+     "twenty-two",
+     "22"
+    ],
+    "wings",
+    "ribs",
+    "drink"
+   ]
+  },
+  {
+   "id": "3",
+   "n": 3,
+   "en": "Combo two is thirty ninety-nine with a ten inch pizza; combo three is forty-nine ninety-nine with a twelve inch pizza and large Caesar salad.",
+   "vi": "Combo 2 giá 30 đô 99 với pizza 10 inch; Combo 3 giá 49 đô 99 với pizza 12 inch và salad Caesar lớn.",
+   "keywords": [
+    "combo",
+    [
+     "two",
+     "2"
+    ],
+    [
+     "three",
+     "3"
+    ],
+    "caesar",
+    "salad"
+   ]
+  },
+  {
+   "id": "4",
+   "n": 4,
+   "en": "Combo four is thirty-two ninety-nine: two large lasagna, two garlic toast, and your choice of wings, dry ribs, or large Caesar salad.",
+   "vi": "Combo 4 giá 32 đô 99: 2 lasagna lớn, 2 bánh mì tỏi và chọn cánh gà, sườn khô hoặc salad Caesar lớn.",
+   "keywords": [
+    "combo",
+    [
+     "four",
+     "4"
+    ],
+    "lasagna",
+    "toast",
+    "choice"
+   ]
+  },
+  {
+   "id": "5",
+   "n": 5,
+   "en": "Combo five is two Bella burgers with fries and one soft drink for thirty-two ninety-nine.",
+   "vi": "Combo 5 là 2 Bella Burger kèm khoai chiên và 1 nước ngọt giá 32 đô 99.",
+   "keywords": [
+    "combo",
+    [
+     "five",
+     "5"
+    ],
+    "burger",
+    "fries",
+    "drink"
+   ]
+  },
+  {
+   "id": "6",
+   "n": 6,
+   "en": "Combo six is two subs with fries and one soft drink for twenty-six ninety-nine.",
+   "vi": "Combo 6 là 2 bánh mì sub kèm khoai chiên và 1 nước ngọt giá 26 đô 99.",
+   "keywords": [
+    "combo",
+    [
+     "six",
+     "6"
+    ],
+    "sub",
+    "fries",
+    "drink"
+   ]
+  },
+  {
+   "id": "7",
+   "n": 7,
+   "en": "Combo seven is six chicken fingers with fries, large Caesar salad, two garlic toast, and one soft drink for twenty-seven ninety-nine.",
+   "vi": "Combo 7 là 6 miếng gà chiên, khoai chiên, salad Caesar lớn, 2 bánh mì tỏi và 1 nước ngọt giá 27 đô 99.",
+   "keywords": [
+    "combo",
+    [
+     "seven",
+     "7"
+    ],
+    "fingers",
+    "salad",
+    "toast",
+    "drink"
+   ]
+  },
+  {
+   "id": "8",
+   "n": 8,
+   "en": "Combo eight is two pounds wings and combo nine is two pounds dry ribs, each thirty-eight ninety-nine with fries, large Caesar salad, and two garlic toast.",
+   "vi": "Combo 8 là 2 lb cánh gà, Combo 9 là 2 lb sườn khô, đồng giá 38 đô 99 kèm khoai chiên, salad Caesar lớn và 2 bánh mì tỏi.",
+   "keywords": [
+    "combo",
+    [
+     "eight",
+     "8"
+    ],
+    [
+     "nine",
+     "9"
+    ],
+    "wings",
+    "ribs"
+   ]
+  },
+  {
+   "id": "9",
+   "n": 9,
+   "en": "Combo ten is six pieces fish and chips for two with large Caesar salad and two garlic toast for thirty-four ninety-nine.",
+   "vi": "Combo 10 là 6 miếng cá và khoai cho 2 người, kèm salad Caesar lớn và 2 bánh mì tỏi giá 34 đô 99.",
+   "keywords": [
+    "combo",
+    [
+     "ten",
+     "10"
+    ],
+    "fish",
+    "salad",
+    "toast"
+   ]
+  },
+  {
+   "id": "10",
+   "n": 10,
+   "en": "I packed the family combo with the soft drink — ready for pickup or delivery!",
+   "vi": "Tôi đóng gói xong Family Combo kèm nước ngọt — sẵn sàng đến lấy hoặc giao hàng!",
+   "keywords": [
+    "packed",
+    "family",
+    "combo",
+    "drink",
+    "pickup",
+    "delivery"
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "en": "All 10 Family Combos are take-out or delivery only: 1) $22.99, 2) $30.99, 3) $49.99, 4) $32.99, 5) $32.99, 6) $26.99, 7) $27.99, 8) $38.99, 9) $38.99, 10) $34.99.",
+   "vi": "Cả 10 gói Family Combo chỉ bán mang đi hoặc giao hàng: 1) $22.99, 2) $30.99, 3) $49.99, 4) $32.99, 5) $32.99, 6) $26.99, 7) $27.99, 8) $38.99, 9) $38.99, 10) $34.99."
+  }
+ ],
+ "dialogue": {
+  "title": {
+   "en": "Checking Family Combos 1–10",
+   "vi": "Kiểm tra các gói Family Combo 1–10"
+  },
+  "lines": [
+   {
+    "speaker": "other",
+    "en": "Friday night means lots of Family Combos! First rule: can a customer eat a family combo in the dining room?",
+    "vi": "Tối thứ Sáu có rất nhiều đơn Family Combo! Quy tắc đầu tiên: khách có ăn Family Combo tại quán được không?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "1"
+   },
+   {
+    "speaker": "other",
+    "en": "Right, pickup or delivery only! Someone ordered combo one. What is inside?",
+    "vi": "Đúng, chỉ đến lấy hoặc giao hàng! Có khách đặt Combo 1. Trong đó gồm gì?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "2"
+   },
+   {
+    "speaker": "other",
+    "en": "Good, do not forget the soft drink! What about combo two and combo three?",
+    "vi": "Tốt, đừng quên nước ngọt! Còn Combo 2 và Combo 3?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "3"
+   },
+   {
+    "speaker": "other",
+    "en": "Next ticket: combo four for delivery. They get a choice on combo four — what is their choice?",
+    "vi": "Phiếu tiếp: Combo 4 giao hàng. Combo 4 có phần lựa chọn — họ được chọn gì?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "4"
+   },
+   {
+    "speaker": "other",
+    "en": "Nice! Combo five is two Bella burgers, and combo six is two oven-toasted subs. How much is combo five?",
+    "vi": "Tốt! Combo 5 là 2 Bella Burger, Combo 6 là 2 bánh mì sub nướng lò. Combo 5 giá bao nhiêu?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "5"
+   },
+   {
+    "speaker": "other",
+    "en": "Thirty-two ninety-nine! And combo six?",
+    "vi": "$32.99! Còn Combo 6?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "6"
+   },
+   {
+    "speaker": "other",
+    "en": "Combo seven is six chicken fingers, eight is wings, nine is dry ribs, ten is fish and chips. Is the family combo packed?",
+    "vi": "Combo 7 là 6 gà chiên ngón, 8 cánh gà, 9 sườn khô, 10 cá khoai. Túi Family Combo đóng xong chưa?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "10"
+   }
+  ],
+  "character": "mike",
+  "gist": {
+   "line": 10,
+   "options": [
+    {
+     "vi": "32 đô 99."
+    },
+    {
+     "vi": "22 đô 99."
+    },
+    {
+     "vi": "26 đô 99."
+    }
+   ],
+   "answer": 0,
+   "question": {
+    "vi": "Mike nhắc lại giá Combo 5 là bao nhiêu?"
+   }
+  }
+ },
+ "chunks": [
+  "1",
+  "2",
+  "4",
+  "5",
+  "10"
+ ],
+ "listenPick": [
+  {
+   "phrase": "1",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Các gói Family Combo chỉ dành cho mang đi hoặc giao hàng."
+    },
+    {
+     "vi": "Combo 5 là 2 Bella Burger kèm khoai chiên và 1 nước ngọt giá 32 đô 99."
+    },
+    {
+     "vi": "Combo 6 là 2 bánh mì sub kèm khoai chiên và 1 nước ngọt giá 26 đô 99."
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "2",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Combo 1 giá 22 đô 99: pizza 8 inch 3 nhân, 1 lb cánh gà hoặc sườn khô, và 1 nước ngọt."
+    },
+    {
+     "vi": "Combo 4 giá 32 đô 99: 2 lasagna lớn, 2 bánh mì tỏi và chọn cánh gà, sườn khô hoặc salad Caesar lớn."
+    },
+    {
+     "vi": "Combo 10 là 6 miếng cá và khoai cho 2 người, kèm salad Caesar lớn và 2 bánh mì tỏi giá 34 đô 99."
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "4",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Combo 4 giá 32 đô 99: 2 lasagna lớn, 2 bánh mì tỏi và chọn cánh gà, sườn khô hoặc salad Caesar lớn."
+    },
+    {
+     "vi": "Combo 7 là 6 miếng gà chiên, khoai chiên, salad Caesar lớn, 2 bánh mì tỏi và 1 nước ngọt giá 27 đô 99."
+    },
+    {
+     "vi": "Tôi đóng gói xong Family Combo kèm nước ngọt — sẵn sàng đến lấy hoặc giao hàng!"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "5",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "10",
+   "kind": "meaning"
+  }
+ ],
+ "roleplays": [
+  {
+   "id": "combo-check",
+   "icon": "📦",
+   "title": {
+    "en": "Pack Family Combos with Mike",
+    "vi": "Đóng gói Family Combo cùng Mike"
+   },
+   "goal": {
+    "en": "Confirm pickup/delivery only, combo contents, choices and soft drinks.",
+    "vi": "Xác nhận chỉ mang đi/giao hàng, các món trong combo, phần lựa chọn và nước ngọt."
+   },
+   "character": "mike",
+   "mood": "listening",
+   "turns": [
+    {
+     "other": {
+      "en": "Can we serve a family combo for dine-in?",
+      "vi": "Mình có phục vụ Family Combo ăn tại quán không?"
+     },
+     "you": [
+      "1"
+     ],
+     "hint": {
+      "vi": "Nói chỉ dành cho pickup hoặc delivery"
+     }
+    },
+    {
+     "other": {
+      "en": "Check combo one for pickup — what goes in it?",
+      "vi": "Kiểm tra Combo 1 đến lấy — gồm những gì?"
+     },
+     "you": [
+      "2"
+     ],
+     "hint": {
+      "vi": "Pizza 8 inch 3 nhân, 1 lb wings/dry ribs, 1 soft drink, $22.99"
+     },
+     "reply": {
+      "en": "Right, wings or dry ribs is their choice, plus one soft drink.",
+      "vi": "Đúng, cánh gà hay sườn khô tùy chọn, cộng 1 nước ngọt."
+     }
+    },
+    {
+     "other": {
+      "en": "What is in combo four for delivery?",
+      "vi": "Combo 4 giao hàng gồm gì?"
+     },
+     "you": [
+      "4"
+     ],
+     "hint": {
+      "vi": "2 lasagna lớn, 2 garlic toast, chọn wings/dry ribs/large Caesar salad, $32.99"
+     },
+     "reply": {
+      "en": "Their choice for combo four is large Caesar salad.",
+      "vi": "Họ chọn salad Caesar lớn cho Combo 4."
+     }
+    },
+    {
+     "other": {
+      "en": "And combo six?",
+      "vi": "Còn Combo 6?"
+     },
+     "you": [
+      "6"
+     ],
+     "hint": {
+      "vi": "2 subs, fries, 1 soft drink, $26.99"
+     },
+     "reply": {
+      "en": "Two subs with fries and a soft drink for twenty-six ninety-nine — great family choice!",
+      "vi": "Hai bánh mì sub kèm khoai chiên và nước ngọt giá $26.99 — lựa chọn tuyệt vời cho gia đình!"
+     }
+    },
+    {
+     "other": {
+      "en": "Is the family combo bag packed with the drink?",
+      "vi": "Túi Family Combo đã bỏ nước ngọt vào chưa?"
+     },
+     "you": [
+      "10"
+     ],
+     "hint": {
+      "vi": "Nói đã đóng gói xong, sẵn sàng pickup hoặc delivery"
+     },
+     "mood": "happy"
+    }
+   ]
+  }
+ ],
+ "sos": {
+  "title": {
+   "en": "When you forget a combo number",
+   "vi": "Khi quên nội dung gói combo"
+  },
+  "phrases": [
+   "1",
+   "2",
+   "4"
+  ]
+ }
+}

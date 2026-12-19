@@ -1,0 +1,513 @@
+{
+ "schemaVersion": 1,
+ "id": "bella-02",
+ "version": 1,
+ "status": "complete",
+ "icon": "🥓",
+ "title": {
+  "en": "Bella 2 · Meat toppings",
+  "vi": "Bella 2 · Nhân thịt pizza"
+ },
+ "canDo": {
+  "en": "I can name and hand over the meat toppings: pepperoni, bacon, ham, salami, sausage, Italian sausage and beef.",
+  "vi": "Tôi có thể gọi tên và đưa các loại nhân thịt: pepperoni, thịt xông khói, giăm bông, salami, xúc xích và thịt bò."
+ },
+ "taskOutcome": {
+  "en": "You named every meat topping and handed Tony the right trays in the kitchen.",
+  "vi": "Bạn đã gọi đúng tên các loại nhân thịt và đưa đúng khay cho Tony trong bếp.",
+  "can": {
+   "en": "Name and pass meat toppings",
+   "vi": "Gọi tên và đưa các loại nhân thịt"
+  }
+ },
+ "missions": [
+  {
+   "id": "meat-toppings",
+   "en": "At work, read the labels on the meat trays aloud: pepperoni, bacon, ham, salami, sausage, beef. Tap Done when you did it.",
+   "vi": "Ở chỗ làm, hãy đọc to nhãn trên các khay thịt: pepperoni, bacon, ham, salami, sausage, beef. Làm xong thì chạm Xong."
+  }
+ ],
+ "hero": {
+  "character": "tony",
+  "scene": "cafe",
+  "hookEn": "Tony is prepping the pizza line. Hand him the right meat trays.",
+  "hookVi": "Tony đang chuẩn bị quầy làm pizza. Hãy đưa đúng khay thịt cho anh ấy."
+ },
+ "sceneCard": {
+  "place": {
+   "vi": "Quầy chuẩn bị pizza"
+  },
+  "goal": {
+   "vi": "Hôm nay: học 6 loại nhân thịt và đưa đúng khay cho Tony."
+  }
+ },
+ "words": [
+  {
+   "word": "pepperoni",
+   "vi": "xúc xích pepperoni",
+   "picture": "🍕",
+   "stress": "peppeROni",
+   "lineRef": "1"
+  },
+  {
+   "word": "bacon",
+   "vi": "thịt xông khói",
+   "picture": "🥓",
+   "stress": "BAcon",
+   "lineRef": "2"
+  },
+  {
+   "word": "ham",
+   "vi": "giăm bông",
+   "picture": "🍖",
+   "stress": "HAM",
+   "lineRef": "3"
+  },
+  {
+   "word": "salami",
+   "vi": "xúc xích salami",
+   "picture": "🥩",
+   "stress": "saLAmi",
+   "lineRef": "4"
+  },
+  {
+   "word": "sausage",
+   "vi": "xúc xích",
+   "picture": "🌭",
+   "stress": "SAUsage",
+   "lineRef": "5"
+  },
+  {
+   "word": "beef",
+   "vi": "thịt bò",
+   "picture": "🐄",
+   "stress": "BEEF",
+   "lineRef": "6"
+  }
+ ],
+ "soundFocus": {
+  "target": "s-endings",
+  "titleVi": "Âm -s cuối",
+  "titleEn": "Final -s",
+  "tipVi": "Nghe rõ âm s hoặc z ở cuối từ số nhiều: meats có s, toppings và hands có z.",
+  "items": [
+   "meats",
+   "toppings",
+   "hands"
+  ],
+  "endings": {
+   "meats": "s",
+   "toppings": "z",
+   "hands": "z"
+  }
+ },
+ "roles": {
+  "you": {
+   "en": "Kitchen helper",
+   "vi": "Phụ bếp"
+  },
+  "other": {
+   "en": "Cook",
+   "vi": "Đầu bếp"
+  }
+ },
+ "phrases": [
+  {
+   "id": "1",
+   "n": 1,
+   "en": "Here is the pepperoni.",
+   "vi": "Pepperoni đây ạ.",
+   "keywords": [
+    "pepperoni"
+   ]
+  },
+  {
+   "id": "2",
+   "n": 2,
+   "en": "Here is the bacon.",
+   "vi": "Thịt xông khói đây ạ.",
+   "keywords": [
+    "bacon"
+   ]
+  },
+  {
+   "id": "3",
+   "n": 3,
+   "en": "Here is the ham.",
+   "vi": "Giăm bông đây ạ.",
+   "keywords": [
+    "ham"
+   ]
+  },
+  {
+   "id": "4",
+   "n": 4,
+   "en": "Here is the salami.",
+   "vi": "Salami đây ạ.",
+   "keywords": [
+    "salami"
+   ]
+  },
+  {
+   "id": "5",
+   "n": 5,
+   "en": "Italian sausage or regular sausage?",
+   "vi": "Xúc xích Ý hay xúc xích thường ạ?",
+   "keywords": [
+    "italian",
+    "sausage"
+   ]
+  },
+  {
+   "id": "6",
+   "n": 6,
+   "en": "Here is the beef.",
+   "vi": "Thịt bò đây ạ.",
+   "keywords": [
+    "beef"
+   ]
+  },
+  {
+   "id": "7",
+   "n": 7,
+   "en": "I washed my hands at the sink. What meat do you need?",
+   "vi": "Tôi rửa tay ở bồn rồi. Anh cần loại thịt nào ạ?",
+   "keywords": [
+    "hands",
+    "sink",
+    "meat"
+   ]
+  },
+  {
+   "id": "8",
+   "n": 8,
+   "en": "We have pepperoni, bacon, ham, salami, sausage, and beef.",
+   "vi": "Chúng ta có pepperoni, thịt xông khói, giăm bông, salami, xúc xích và thịt bò.",
+   "keywords": [
+    "pepperoni",
+    "bacon",
+    "ham",
+    "salami",
+    "sausage",
+    "beef"
+   ]
+  },
+  {
+   "id": "9",
+   "n": 9,
+   "en": "Sorry, which meat topping?",
+   "vi": "Xin lỗi, nhân thịt nào ạ?",
+   "keywords": [
+    "which",
+    "meat"
+   ]
+  },
+  {
+   "id": "10",
+   "n": 10,
+   "en": "Can you point to the tray, please?",
+   "vi": "Anh chỉ vào khay giúp tôi được không?",
+   "keywords": [
+    "point",
+    "tray"
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "en": "Bella has two sausages on the menu: #4 Italian Sausage and #18 Sausage. Always check which one!",
+   "vi": "Menu Bella có 2 loại xúc xích: số 4 Italian Sausage (xúc xích Ý) và số 18 Sausage (xúc xích thường). Luôn hỏi rõ loại nào!"
+  },
+  {
+   "en": "Wash your hands at the sink whenever you switch from raw meat to ready toppings.",
+   "vi": "Luôn rửa tay ở bồn rửa mỗi khi chuyển từ thịt sống sang nhân khác."
+  }
+ ],
+ "dialogue": {
+  "title": {
+   "en": "Stocking the meat toppings",
+   "vi": "Chuẩn bị các khay nhân thịt"
+  },
+  "lines": [
+   {
+    "speaker": "other",
+    "en": "Hey! Apron on and hands clean? Let us stock the meat toppings in the kitchen.",
+    "vi": "Này! Đeo tạp dề và rửa tay sạch chưa? Mình xếp các khay nhân thịt trong bếp nhé."
+   },
+   {
+    "speaker": "you",
+    "phrase": "7"
+   },
+   {
+    "speaker": "other",
+    "en": "First, pass me the pepperoni and the bacon.",
+    "vi": "Trước tiên, đưa anh pepperoni và thịt xông khói nhé."
+   },
+   {
+    "speaker": "you",
+    "phrase": "1"
+   },
+   {
+    "speaker": "other",
+    "en": "Thanks! Now the bacon.",
+    "vi": "Cảm ơn! Giờ đưa thịt xông khói."
+   },
+   {
+    "speaker": "you",
+    "phrase": "2"
+   },
+   {
+    "speaker": "other",
+    "en": "Great. Next I need ham and salami for the meats tray.",
+    "vi": "Tuyệt. Tiếp theo anh cần giăm bông và salami cho khay thịt."
+   },
+   {
+    "speaker": "you",
+    "phrase": "3"
+   },
+   {
+    "speaker": "other",
+    "en": "And the salami, please.",
+    "vi": "Và salami nữa nhé."
+   },
+   {
+    "speaker": "you",
+    "phrase": "4"
+   },
+   {
+    "speaker": "other",
+    "en": "Now pass me the sausage.",
+    "vi": "Giờ đưa anh xúc xích nhé."
+   },
+   {
+    "speaker": "you",
+    "phrase": "5"
+   },
+   {
+    "speaker": "other",
+    "en": "Italian sausage first, then regular sausage and beef.",
+    "vi": "Xúc xích Ý trước, rồi xúc xích thường và thịt bò."
+   },
+   {
+    "speaker": "you",
+    "phrase": "6"
+   },
+   {
+    "speaker": "other",
+    "en": "Nice help! Can you name all six meat toppings?",
+    "vi": "Phụ tốt lắm! Em đọc lại cả sáu loại nhân thịt được không?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "8"
+   }
+  ],
+  "character": "tony",
+  "gist": {
+   "line": 12,
+   "options": [
+    {
+     "vi": "Xúc xích Ý trước, rồi xúc xích thường và thịt bò."
+    },
+    {
+     "vi": "Thịt bò trước, rồi xúc xích thường và xúc xích Ý."
+    },
+    {
+     "vi": "Xúc xích thường trước, rồi thịt bò và xúc xích Ý."
+    }
+   ],
+   "answer": 0,
+   "question": {
+    "vi": "Tony dặn xếp các khay theo thứ tự nào?"
+   }
+  }
+ },
+ "chunks": [
+  "1",
+  "2",
+  "3",
+  "4",
+  "5"
+ ],
+ "listenPick": [
+  {
+   "phrase": "1",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Pepperoni đây ạ."
+    },
+    {
+     "vi": "Thịt xông khói đây ạ."
+    },
+    {
+     "vi": "Giăm bông đây ạ."
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "2",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Thịt xông khói đây ạ."
+    },
+    {
+     "vi": "Salami đây ạ."
+    },
+    {
+     "vi": "Thịt bò đây ạ."
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "3",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Giăm bông đây ạ."
+    },
+    {
+     "vi": "Xúc xích Ý hay xúc xích thường ạ?"
+    },
+    {
+     "vi": "Xin lỗi, nhân thịt nào ạ?"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "5",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "8",
+   "kind": "meaning"
+  }
+ ],
+ "roleplays": [
+  {
+   "id": "meat-line",
+   "icon": "🥓",
+   "title": {
+    "en": "Pass the meat trays to Tony",
+    "vi": "Đưa khay thịt cho Tony"
+   },
+   "goal": {
+    "en": "Hand Tony the pepperoni, bacon, ham, salami, sausage and beef.",
+    "vi": "Đưa đúng pepperoni, thịt xông khói, giăm bông, salami, xúc xích và thịt bò cho Tony."
+   },
+   "character": "tony",
+   "mood": "listening",
+   "turns": [
+    {
+     "other": {
+      "en": "Put on your apron and wash your hands at the sink. Ready to help with the meats?",
+      "vi": "Đeo tạp dề và rửa tay ở bồn nhé. Sẵn sàng phụ xếp thịt chưa?"
+     },
+     "you": [
+      "7"
+     ],
+     "hint": {
+      "vi": "Nói đã rửa tay và hỏi anh cần thịt gì"
+     }
+    },
+    {
+     "other": {
+      "en": "Pass me the pepperoni, please.",
+      "vi": "Đưa anh pepperoni nhé."
+     },
+     "you": [
+      "1"
+     ],
+     "hint": {
+      "vi": "Đưa pepperoni"
+     },
+     "reply": {
+      "en": "Thanks, pepperoni goes first.",
+      "vi": "Cảm ơn, pepperoni để đầu tiên."
+     }
+    },
+    {
+     "other": {
+      "en": "Now the bacon and the ham.",
+      "vi": "Giờ thịt xông khói và giăm bông."
+     },
+     "you": [
+      "2",
+      "3"
+     ],
+     "hint": {
+      "vi": "Đưa bacon rồi đưa ham"
+     },
+     "reply": {
+      "en": "Got the bacon and ham.",
+      "vi": "Nhận được thịt xông khói và giăm bông rồi."
+     }
+    },
+    {
+     "other": {
+      "en": "Next, I need salami.",
+      "vi": "Tiếp theo, anh cần salami."
+     },
+     "you": [
+      "4"
+     ],
+     "hint": {
+      "vi": "Đưa salami"
+     },
+     "reply": {
+      "en": "Great, salami goes right next to ham.",
+      "vi": "Tuyệt, salami để ngay cạnh giăm bông."
+     }
+    },
+    {
+     "other": {
+      "en": "Can you grab the sausage for me?",
+      "vi": "Lấy giúp anh xúc xích với?"
+     },
+     "you": [
+      "5"
+     ],
+     "hint": {
+      "vi": "Hỏi xúc xích Ý hay xúc xích thường"
+     },
+     "reply": {
+      "en": "Italian sausage, thanks!",
+      "vi": "Xúc xích Ý, cảm ơn!"
+     }
+    },
+    {
+     "other": {
+      "en": "Last one: beef.",
+      "vi": "Món cuối: thịt bò."
+     },
+     "you": [
+      "6"
+     ],
+     "hint": {
+      "vi": "Đưa thịt bò"
+     },
+     "mood": "happy",
+     "reply": {
+      "en": "Awesome, beef is stocked! Wash your hands at the sink.",
+      "vi": "Tuyệt vời, thịt bò đã xếp xong! Rửa tay ở bồn nhé."
+     }
+    }
+   ]
+  }
+ ],
+ "sos": {
+  "title": {
+   "en": "When you miss a meat topping",
+   "vi": "Khi nghe không rõ tên nhân thịt"
+  },
+  "phrases": [
+   "9",
+   "10",
+   "5"
+  ]
+ }
+}

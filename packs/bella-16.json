@@ -1,0 +1,485 @@
+{
+ "schemaVersion": 1,
+ "id": "bella-16",
+ "version": 1,
+ "status": "complete",
+ "icon": "🛡️",
+ "title": {
+  "en": "Bella 16 · Problems and allergy safety",
+  "vi": "Bella 16 · Xử lý sự cố và an toàn dị ứng"
+ },
+ "canDo": {
+  "en": "I can handle a wrong pizza, a shrimp allergy safely (never guessing — check first and get the manager), and a late delivery politely.",
+  "vi": "Tôi có thể xử lý bánh làm sai, khách dị ứng tôm một cách an toàn (không bao giờ đoán — kiểm tra và gọi quản lý), và giao hàng trễ một cách lịch sự."
+ },
+ "taskOutcome": {
+  "en": "You apologized politely, never guessed on a shrimp allergy, checked first and got manager Mike.",
+  "vi": "Bạn đã xin lỗi lịch sự, không đoán bừa khi khách dị ứng tôm, kiểm tra trước và gọi quản lý Mike.",
+  "can": {
+   "en": "Handle problems and allergies safely",
+   "vi": "Xử lý sự cố và dị ứng an toàn"
+  }
+ },
+ "missions": [
+  {
+   "id": "allergy-safety",
+   "en": "Remember the safety rule: if a customer says “I am allergic to…”, never say “It is fine” first — say “Let me check and get my manager.” Tap Done when you did it.",
+   "vi": "Nhớ quy tắc an toàn: khi khách nói “I am allergic to…”, không bao giờ nói “Không sao đâu” trước — hãy nói “Let me check and get my manager.” Làm xong thì chạm Xong."
+  }
+ ],
+ "hero": {
+  "character": "mark",
+  "scene": "cafe",
+  "hookEn": "Mark has a wrong pizza and a shrimp allergy. Stay calm, check first, and get Mike.",
+  "hookVi": "Mark bị giao nhầm bánh và bị dị ứng tôm. Bình tĩnh, kiểm tra trước và gọi Mike."
+ },
+ "sceneCard": {
+  "place": {
+   "vi": "Quầy dịch vụ khách hàng Bella"
+  },
+  "goal": {
+   "vi": "Hôm nay: xử lý bánh sai, dị ứng tôm an toàn, giao hàng trễ và gọi quản lý Mike."
+  }
+ },
+ "words": [
+  {
+   "word": "wrong",
+   "vi": "sai, nhầm",
+   "picture": "❌",
+   "stress": "WRONG",
+   "lineRef": "2"
+  },
+  {
+   "word": "allergy",
+   "vi": "dị ứng",
+   "picture": "🤧",
+   "stress": "ALlergy",
+   "lineRef": "4"
+  },
+  {
+   "word": "allergic",
+   "vi": "bị dị ứng",
+   "picture": "⚠️",
+   "stress": "alLERgic",
+   "lineRef": "3"
+  },
+  {
+   "word": "check",
+   "vi": "kiểm tra",
+   "picture": "🔍",
+   "stress": "CHECK",
+   "lineRef": "3"
+  },
+  {
+   "word": "manager",
+   "vi": "quản lý",
+   "picture": "👔",
+   "stress": "MANager",
+   "lineRef": "4"
+  },
+  {
+   "word": "sorry",
+   "vi": "xin lỗi",
+   "picture": "🙏",
+   "stress": "SORry",
+   "lineRef": "1"
+  }
+ ],
+ "soundFocus": {
+  "target": "word-stress",
+  "titleVi": "Trọng âm",
+  "titleEn": "Word stress",
+  "tipVi": "Nhấn mạnh phần chữ in đậm: ALlergy, MANager, SORry.",
+  "items": [
+   "allergy",
+   "manager",
+   "sorry"
+  ],
+  "tryEn": "Make the strong part strong: {tail}",
+  "tryVi": "Nói mạnh phần in đậm nhé: {tail}",
+  "passEn": "Clear word stress!",
+  "passVi": "Trọng âm rõ lắm!"
+ },
+ "roles": {
+  "you": {
+   "en": "Order taker",
+   "vi": "Nhân viên nhận đơn"
+  },
+  "other": {
+   "en": "Customer",
+   "vi": "Khách"
+  }
+ },
+ "phrases": [
+  {
+   "id": "1",
+   "n": 1,
+   "en": "I am very sorry about that.",
+   "vi": "Tôi rất xin lỗi về chuyện đó.",
+   "keywords": [
+    "sorry"
+   ]
+  },
+  {
+   "id": "2",
+   "n": 2,
+   "en": "Let me check your ticket — we made the wrong pizza.",
+   "vi": "Để tôi kiểm tra phiếu của bạn — chúng tôi làm nhầm bánh rồi.",
+   "keywords": [
+    "check",
+    "ticket",
+    "wrong",
+    "pizza"
+   ]
+  },
+  {
+   "id": "3",
+   "n": 3,
+   "en": "Thank you for telling me you are allergic to shrimp. Let me check the label and kitchen first.",
+   "vi": "Cảm ơn bạn đã báo bạn bị dị ứng tôm. Để tôi kiểm tra nhãn và bếp trước đã.",
+   "keywords": [
+    "allergic",
+    "shrimp",
+    "check"
+   ]
+  },
+  {
+   "id": "4",
+   "n": 4,
+   "en": "For a food allergy, I will get my manager Mike right away.",
+   "vi": "Với dị ứng thực phẩm, tôi sẽ gọi quản lý Mike ngay ạ.",
+   "keywords": [
+    "allergy",
+    "manager",
+    "mike"
+   ]
+  },
+  {
+   "id": "5",
+   "n": 5,
+   "en": "I never guess with an allergy. One moment, please.",
+   "vi": "Tôi không bao giờ đoán khi có dị ứng. Xin chờ một chút ạ.",
+   "keywords": [
+    "never",
+    "guess",
+    "allergy"
+   ]
+  },
+  {
+   "id": "6",
+   "n": 6,
+   "en": "I am sorry your delivery is late. Let me check with our driver Ryan.",
+   "vi": "Tôi xin lỗi đơn giao hàng của bạn bị trễ. Để tôi kiểm tra với tài xế Ryan.",
+   "keywords": [
+    "sorry",
+    "delivery",
+    "late",
+    "check",
+    "driver"
+   ]
+  },
+  {
+   "id": "7",
+   "n": 7,
+   "en": "We will remake your pizza right away, no shrimp.",
+   "vi": "Chúng tôi sẽ làm lại bánh cho bạn ngay, không có tôm.",
+   "keywords": [
+    "remake",
+    "no shrimp"
+   ]
+  },
+  {
+   "id": "8",
+   "n": 8,
+   "en": "Thank you for your patience. Here is your right order.",
+   "vi": "Cảm ơn bạn đã kiên nhẫn. Đây là đơn đúng của bạn ạ.",
+   "keywords": [
+    "patience",
+    "order"
+   ]
+  },
+  {
+   "id": "9",
+   "n": 9,
+   "en": "One moment, please, I will get my manager.",
+   "vi": "Xin chờ một chút, tôi sẽ gọi quản lý ạ.",
+   "keywords": [
+    "moment",
+    "manager"
+   ]
+  },
+  {
+   "id": "10",
+   "n": 10,
+   "en": "Sorry, let me check the kitchen first.",
+   "vi": "Xin lỗi, để tôi kiểm tra bếp trước đã.",
+   "keywords": [
+    "sorry",
+    "check",
+    "kitchen"
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "en": "Allergy safety rule: NEVER say “It is safe” or “No problem” before checking! Always say “Let me check first” and get your manager Mike.",
+   "vi": "Quy tắc an toàn dị ứng: KHÔNG BAO GIỜ nói “An toàn mà” hay “Không sao đâu” trước khi kiểm tra! Luôn nói “Để tôi kiểm tra trước” và gọi quản lý Mike."
+  },
+  {
+   "en": "Stay calm and polite for late deliveries or wrong pizzas: apologize (“I am very sorry”), check the ticket or driver Ryan, and fix it fast.",
+   "vi": "Giữ bình tĩnh và lịch sự khi giao trễ hay làm nhầm bánh: xin lỗi, kiểm tra phiếu hoặc tài xế Ryan, và sửa ngay."
+  }
+ ],
+ "dialogue": {
+  "title": {
+   "en": "Wrong pizza and a shrimp allergy",
+   "vi": "Bánh làm nhầm và dị ứng tôm"
+  },
+  "lines": [
+   {
+    "speaker": "other",
+    "en": "Excuse me! My delivery was late, and this is the wrong pizza.",
+    "vi": "Xin lỗi! Đơn giao hàng của tôi bị trễ, và đây là bánh bị nhầm."
+   },
+   {
+    "speaker": "you",
+    "phrase": "1"
+   },
+   {
+    "speaker": "other",
+    "en": "I ordered a Veggie Royal with spinach, feta, and green olive, and this has shrimp on it! I am allergic to shrimp.",
+    "vi": "Tôi đặt Veggie Royal có rau chân vịt, feta và ô-liu xanh mà bánh này có tôm! Tôi bị dị ứng tôm."
+   },
+   {
+    "speaker": "you",
+    "phrase": "3"
+   },
+   {
+    "speaker": "other",
+    "en": "Is the tomato sauce safe for a shrimp allergy?",
+    "vi": "Sốt cà chua có an toàn cho người dị ứng tôm không?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "4"
+   },
+   {
+    "speaker": "other",
+    "en": "Thank you for not guessing!",
+    "vi": "Cảm ơn bạn đã không đoán bừa!"
+   },
+   {
+    "speaker": "you",
+    "phrase": "5"
+   },
+   {
+    "speaker": "other",
+    "en": "Can you also check why the pizza was wrong?",
+    "vi": "Bạn kiểm tra giúp sao bánh lại bị nhầm nhé?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "2"
+   },
+   {
+    "speaker": "other",
+    "en": "Mike checked the ingredients and clean pan with Tony, so a remake is safe. Will you remake it?",
+    "vi": "Mike đã kiểm tra nguyên liệu và khay sạch với Tony nên làm lại sẽ an toàn. Bạn sẽ làm lại chứ?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "7"
+   }
+  ],
+  "character": "mark",
+  "gist": {
+   "line": 4,
+   "options": [
+    {
+     "vi": "Sốt cà chua."
+    },
+    {
+     "vi": "Phô mai nướng."
+    },
+    {
+     "vi": "Vỏ bánh mì."
+    }
+   ],
+   "answer": 0,
+   "question": {
+    "vi": "Mark hỏi về thành phần của món nào?"
+   }
+  }
+ },
+ "chunks": [
+  "1",
+  "2",
+  "3",
+  "4",
+  "6"
+ ],
+ "listenPick": [
+  {
+   "phrase": "1",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Tôi rất xin lỗi về chuyện đó."
+    },
+    {
+     "vi": "Tôi không bao giờ đoán khi có dị ứng. Xin chờ một chút ạ."
+    },
+    {
+     "vi": "Xin lỗi, để tôi kiểm tra bếp trước đã."
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "2",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Để tôi kiểm tra phiếu của bạn — chúng tôi làm nhầm bánh rồi."
+    },
+    {
+     "vi": "Chúng tôi sẽ làm lại bánh cho bạn ngay, không có tôm."
+    },
+    {
+     "vi": "Cảm ơn bạn đã kiên nhẫn. Đây là đơn đúng của bạn ạ."
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "3",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Cảm ơn bạn đã báo bạn bị dị ứng tôm. Để tôi kiểm tra nhãn và bếp trước đã."
+    },
+    {
+     "vi": "Với dị ứng thực phẩm, tôi sẽ gọi quản lý Mike ngay ạ."
+    },
+    {
+     "vi": "Xin chờ một chút, tôi sẽ gọi quản lý ạ."
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "4",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "6",
+   "kind": "meaning"
+  }
+ ],
+ "roleplays": [
+  {
+   "id": "allergy-problem",
+   "icon": "🛡️",
+   "title": {
+    "en": "Handle Mark’s wrong pizza and allergy",
+    "vi": "Xử lý bánh nhầm và dị ứng của Mark"
+   },
+   "goal": {
+    "en": "Apologize, check the ticket, never guess on shrimp allergy, and get manager Mike.",
+    "vi": "Xin lỗi, kiểm tra phiếu, không đoán bừa khi dị ứng tôm và gọi quản lý Mike."
+   },
+   "character": "mark",
+   "mood": "sorry",
+   "turns": [
+    {
+     "other": {
+      "en": "Excuse me, my delivery is late and you gave me the wrong pizza!",
+      "vi": "Xin lỗi, đơn giao hàng bị trễ và quán giao nhầm bánh!"
+     },
+     "you": [
+      "1"
+     ],
+     "hint": {
+      "vi": "Xin lỗi lịch sự"
+     }
+    },
+    {
+     "other": {
+      "en": "I am allergic to shrimp, and this pizza has shrimp on it!",
+      "vi": "Tôi bị dị ứng tôm mà bánh này có tôm!"
+     },
+     "you": [
+      "3"
+     ],
+     "hint": {
+      "vi": "Cảm ơn đã báo, nói để kiểm tra nhãn và bếp trước"
+     }
+    },
+    {
+     "other": {
+      "en": "Is the crust safe for my allergy?",
+      "vi": "Đế bánh có an toàn cho dị ứng của tôi không?"
+     },
+     "you": [
+      "4"
+     ],
+     "hint": {
+      "vi": "Không đoán, nói sẽ gọi quản lý Mike ngay"
+     },
+     "reply": {
+      "en": "Good, please get your manager.",
+      "vi": "Tốt, gọi quản lý giúp tôi nhé."
+     }
+    },
+    {
+     "other": {
+      "en": "Can you check my ticket?",
+      "vi": "Bạn kiểm tra phiếu của tôi nhé?"
+     },
+     "you": [
+      "2"
+     ],
+     "hint": {
+      "vi": "Kiểm tra phiếu và nhận làm nhầm bánh"
+     }
+    },
+    {
+     "other": {
+      "en": "And what about my late delivery?",
+      "vi": "Còn vụ giao hàng trễ thì sao?"
+     },
+     "you": [
+      "6"
+     ],
+     "hint": {
+      "vi": "Xin lỗi giao trễ và kiểm tra với tài xế Ryan"
+     }
+    },
+    {
+     "other": {
+      "en": "Mike checked the kitchen and clean pan, so a remake is safe. Thanks for handling this safely.",
+      "vi": "Mike đã kiểm tra bếp và khay sạch nên làm lại sẽ an toàn. Cảm ơn bạn đã xử lý an toàn."
+     },
+     "you": [
+      "7"
+     ],
+     "hint": {
+      "vi": "Nói sẽ làm lại bánh ngay, không có tôm"
+     },
+     "mood": "happy"
+    }
+   ]
+  }
+ ],
+ "sos": {
+  "title": {
+   "en": "When a customer has a problem or allergy",
+   "vi": "Khi khách gặp sự cố hoặc dị ứng"
+  },
+  "phrases": [
+   "9",
+   "10",
+   "5"
+  ]
+ }
+}

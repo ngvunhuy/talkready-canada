@@ -506,6 +506,17 @@ print(f"recycling: {len(_tot)} words of café lessons 1-{RECYCLE_FROM} across {l
       f"min {min(_tot.values())} (need {RECYCLE_MIN}), lowest: " + ", ".join(f"{w} {n}" for w, n in sorted(_tot.items(), key=lambda x: x[1])[:6])
       + f"; fixture: {_recycle_self_test()} under-count caught, Challenge-unreachable turn, model answers and other senses not counted")
 
+BELLA_RECYCLE_FROM = 12
+bella = [pid for pid in idx["packs"] if pid.startswith("bella-")]
+if bella:
+    bella_packs = [json.loads((ROOT / f"{pid}.json").read_text()) for pid in bella]
+    w_words = [(i + 1, w["word"]) for i, p in enumerate(bella_packs[:BELLA_RECYCLE_FROM]) for w in p.get("words") or []]
+    w_counts, w_errs = recycling_errors(bella_packs, w_words)
+    errors.extend(f"bella recycling: {e}" for e in w_errs)
+    _wtot = {w: sum(c.values()) for w, c in w_counts.items()}
+    print(f"bella recycling: {len(_wtot)} words of bella lessons 1-{BELLA_RECYCLE_FROM} across {len(bella)} bella lessons (practised encounters only), "
+          f"min {min(_wtot.values())} (need {RECYCLE_MIN}), lowest: " + ", ".join(f"{w} {n}" for w, n in sorted(_wtot.items(), key=lambda x: x[1])[:6]))
+
 hook = idx.get("hook", {})
 need(hook.get("pack") in idx["packs"], "index", "hook.pack must be a listed pack")
 if errors:

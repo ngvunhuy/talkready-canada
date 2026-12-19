@@ -324,7 +324,7 @@ async function main() {
     if (hadPk) storage.state.packs["cafe-counter"] = pkCopy; else delete storage.state.packs["cafe-counter"];
     storage.save();
     check("simple situations: compact rows (icon, EN + VI title), ✓ when completed, no counts/bars/tags; all visible packs shown " + JSON.stringify({ rows: rows.length, all: all.length }),
-      compact && allShown && all.length === 51 && !!counter.querySelector(".tick") && rows.filter(r => r.querySelector(".tick")).length >= 1);
+      compact && allShown && all.length === 67 && !!counter.querySelector(".tick") && rows.filter(r => r.querySelector(".tick")).length >= 1);
     check("simple situations: packs above the admin cap hidden (full mode keeps them locked with reason); admin-hidden packs hidden " + JSON.stringify(capped),
       capped.length > 0 && !capped.some(id => cappedRows.includes(id)) && fullLocked && hiddenGone);
     check("simple pack detail: exactly Start / Role-play / SOS big buttons, tools + tips collapsed at the bottom, Start opens the lesson in 1 tap " + JSON.stringify({ bigs, went }),
@@ -614,7 +614,7 @@ async function main() {
     const fullHost = document.createElement("div"); fullHost.innerHTML = T.tracksHTML(T.tracks(all));
     check("words known: packs that did not load (offline) keep their known words; the café total is hidden instead of shrinking " + JSON.stringify({ known: off.known, partial: off.partial, allPartial: T.wordsKnown(all).partial }),
       off.known === fk.known + 1 && off.partial === true && T.wordsKnown(all).partial === false &&
-      !/\b(of|trong) \d+ (words|từ)/.test(offHost.textContent) && /of 263 words/.test(fullHost.textContent));
+      !/\b(of|trong) \d+ (words|từ)/.test(offHost.textContent) && /of 333 words/.test(fullHost.textContent));
 
     // Survival: only role-plays whose task was reached. Lessons finished, opened, or a role-play played without reaching
     // its goal list nothing; the level line never counts lessons.
@@ -877,7 +877,7 @@ async function main() {
     }
     const cc = await loadPack("cafe-counter"), food = await loadPack("cafe-08-food");
     check("audio: every pack in audio/casting.json (" + casting.packs.join(", ") + ") has a file for every dialogue, phrase, role-play and SOS line; non-pilot packs have none",
-      casting.packs.length === 3 && !missing.length && !audio.hasLine(audio.phraseLine(food, food.phrases[0])) && !Object.keys(audio.loadManifest && (await audio.loadManifest()).packs).some(id => !casting.packs.includes(id)), missing.join(" "));
+      casting.packs.length === 19 && !missing.length && !audio.hasLine(audio.phraseLine(food, food.phrases[0])) && !Object.keys(audio.loadManifest && (await audio.loadManifest()).packs).some(id => !casting.packs.includes(id)), missing.join(" "));
     const proto = HTMLMediaElement.prototype, realPlay = proto.play, played = [];
     const synth = window.speechSynthesis, realSpeak = synth && synth.speak, spoken = [];
     proto.play = function () { played.push({ src: this.src, rate: this.playbackRate }); setTimeout(() => this.onended && this.onended(), 5); return Promise.resolve(); };
@@ -1037,7 +1037,7 @@ async function main() {
     for (const pk of all) {
       const g = gistFor(pk);
       if (!g) { noGist.push(pk.id); continue; }
-      if (PILOTS.includes(pk.id) ? g.generated : !g.generated) dishonest.push(pk.id + " authored/generated mismatch");
+      if ((PILOTS.includes(pk.id) || pk.id.startsWith("bella-")) ? g.generated : !g.generated) dishonest.push(pk.id + " authored/generated mismatch");
       if (g.generated) {
         const heard = pk.dialogue.lines.map(l => l.vi), phraseVi = pk.phrases.map(p => p.vi);
         const [right, ...wrong] = g.options.map(o => o.vi);
@@ -1889,6 +1889,24 @@ async function main() {
       const badFull = opens("full");
       check("B-2b: every lesson 15–38 opens on its own Words First after the scene card, in Simple mode and as Guest in Full mode " + JSON.stringify({ badSimple, badFull }),
         simpleOn && !badSimple.length && !badFull.length && !config.isSimple());
+
+      // Bella Pizza track (16 lessons): every bella-01..bella-16 opens on Words First in Simple mode and as Guest in Full mode.
+      const bella = (await (await import("../js/content-loader.js")).loadAllPacks()).filter(p => /^bella-/.test(p.id));
+      const opensW = mode => bella.map(p => {
+        const r = runLesson(view, p, { steps: LESSON_LOOP, onExit() {} });
+        const go = view.querySelector("#scene-go"); if (go) go.click();
+        const wf = view.querySelector(".words-first"), res = view.querySelector(".lesson").dataset.step === "words" && !!wf && wf.dataset.word === wordsOf(p)[0].word;
+        r.destroy();
+        return res ? null : mode + ":" + p.id;
+      }).filter(Boolean);
+      storage.activate(a); config.setProfile(a, "simple_mode", true);
+      const badWSimple = opensW("simple");
+      config.setProfile(a, "simple_mode", undefined);
+      storage.startGuest();
+      state.settings.recognition = false;
+      const badWFull = opensW("full");
+      check("Bella Pizza track: all 16 lessons have words + soundFocus and open on Words First in Simple mode and as Guest in Full mode " + JSON.stringify({ count: bella.length, badWSimple, badWFull }),
+        bella.length === 16 && bella.every(p => (p.words || []).length >= 5 && !!p.soundFocus) && !badWSimple.length && !badWFull.length);
 
       // Lesson 15 (cafe-18): Words First (system TTS) → exchanges heard with the English hidden, auto-revealed → whole dialogue → gist → chunks.
       const P = packs[0], pw = wordsOf(P), pl = P.dialogue.lines, pex = exchangesOf(pl), g = gistFor(P);

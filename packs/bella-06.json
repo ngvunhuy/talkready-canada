@@ -1,0 +1,486 @@
+{
+ "schemaVersion": 1,
+ "id": "bella-06",
+ "version": 1,
+ "status": "complete",
+ "icon": "🧾",
+ "title": {
+  "en": "Bella 6 · Reading the order ticket",
+  "vi": "Bella 6 · Đọc phiếu order"
+ },
+ "canDo": {
+  "en": "I can read pizza order tickets aloud, catch “no onion” or “extra cheese”, and call “Order up!”",
+  "vi": "Tôi có thể đọc to phiếu order pizza, nhận ra yêu cầu “không hành” hay “thêm phô mai” và hô “Order up!”"
+ },
+ "taskOutcome": {
+  "en": "You read rush tickets clearly, caught no onion and extra cheese, and called Order up!",
+  "vi": "Bạn đã đọc rõ phiếu order giờ cao điểm, chú ý không hành và thêm phô mai, và hô Order up!",
+  "can": {
+   "en": "Read kitchen order tickets",
+   "vi": "Đọc phiếu order trong bếp"
+  }
+ },
+ "missions": [
+  {
+   "id": "read-ticket",
+   "en": "At work, read one real kitchen ticket aloud to the cook: size, pizza name, and any “no” or “extra”. Tap Done when you did it.",
+   "vi": "Ở chỗ làm, hãy đọc to một phiếu bếp thật cho đầu bếp: cỡ bánh, tên bánh và ghi chú “no” hoặc “extra”. Làm xong thì chạm Xong."
+  }
+ ],
+ "hero": {
+  "character": "tony",
+  "scene": "cafe",
+  "hookEn": "Friday rush! Tickets are printing fast. Read each ticket to Tony.",
+  "hookVi": "Giờ cao điểm thứ Sáu! Phiếu in ra liên tục. Hãy đọc từng phiếu cho Tony."
+ },
+ "sceneCard": {
+  "place": {
+   "vi": "Bảng phiếu bếp Bella"
+  },
+  "goal": {
+   "vi": "Hôm nay: đọc phiếu order, chú ý “no onion”, “extra cheese” và hô “Order up!”."
+  }
+ },
+ "words": [
+  {
+   "word": "ticket",
+   "vi": "phiếu order",
+   "picture": "🧾",
+   "stress": "TICKet",
+   "lineRef": "1"
+  },
+  {
+   "word": "order",
+   "vi": "đơn hàng",
+   "picture": "📋",
+   "stress": "ORder",
+   "lineRef": "6"
+  },
+  {
+   "word": "extra",
+   "vi": "thêm",
+   "picture": "➕",
+   "stress": "EXtra",
+   "lineRef": "3"
+  },
+  {
+   "word": "large",
+   "vi": "cỡ lớn (12 inch)",
+   "picture": "🍕",
+   "stress": "LARGE",
+   "lineRef": "2"
+  },
+  {
+   "word": "medium",
+   "vi": "cỡ vừa (10 inch)",
+   "picture": "📏",
+   "stress": "MEdium",
+   "lineRef": "4"
+  },
+  {
+   "word": "ready",
+   "vi": "xong, sẵn sàng",
+   "picture": "✅",
+   "stress": "REAdy",
+   "lineRef": "5"
+  }
+ ],
+ "soundFocus": {
+  "target": "ed-endings",
+  "titleVi": "Đuôi -ed cuối",
+  "titleEn": "Final -ed",
+  "tipVi": "Đuôi -ed đọc là t trong baked và checked, đọc là d trong ordered.",
+  "items": [
+   "baked",
+   "checked",
+   "ordered"
+  ],
+  "endings": {
+   "baked": "t",
+   "checked": "t",
+   "ordered": "d"
+  }
+ },
+ "roles": {
+  "you": {
+   "en": "Kitchen helper",
+   "vi": "Phụ bếp"
+  },
+  "other": {
+   "en": "Cook",
+   "vi": "Đầu bếp"
+  }
+ },
+ "phrases": [
+  {
+   "id": "1",
+   "n": 1,
+   "en": "New ticket! Ready, Tony?",
+   "vi": "Có phiếu mới! Sẵn sàng chưa Tony?",
+   "keywords": [
+    "ticket",
+    "ready",
+    "tony"
+   ]
+  },
+  {
+   "id": "2",
+   "n": 2,
+   "en": "One large Bella Royal, no onion.",
+   "vi": "Một bánh Bella Royal cỡ lớn, không hành tây.",
+   "keywords": [
+    "royal",
+    "no onion"
+   ]
+  },
+  {
+   "id": "3",
+   "n": 3,
+   "en": "Add extra cheese and extra bacon.",
+   "vi": "Thêm phô mai và thêm thịt xông khói.",
+   "keywords": [
+    "extra",
+    "cheese",
+    "bacon"
+   ]
+  },
+  {
+   "id": "4",
+   "n": 4,
+   "en": "Two medium pizzas: one Hawaiian, one Veggie Royal.",
+   "vi": "Hai pizza cỡ vừa: một Hawaiian, một Veggie Royal.",
+   "keywords": [
+    [
+     "two",
+     "2"
+    ],
+    "medium",
+    "hawaiian",
+    "veggie"
+   ]
+  },
+  {
+   "id": "5",
+   "n": 5,
+   "en": "I checked the ticket. It is baked and ready!",
+   "vi": "Tôi kiểm tra phiếu rồi. Bánh nướng xong và sẵn sàng!",
+   "keywords": [
+    "checked",
+    "ticket",
+    "baked",
+    "ready"
+   ]
+  },
+  {
+   "id": "6",
+   "n": 6,
+   "en": "Order up! Large Royal, no onion!",
+   "vi": "Có món rồi! Royal lớn, không hành!",
+   "keywords": [
+    "order up",
+    "no onion"
+   ]
+  },
+  {
+   "id": "7",
+   "n": 7,
+   "en": "They ordered extra feta and shrimp on the twelve inch.",
+   "vi": "Họ gọi thêm feta và tôm cho bánh 12 inch.",
+   "keywords": [
+    "ordered",
+    "extra",
+    "feta",
+    "shrimp"
+   ]
+  },
+  {
+   "id": "8",
+   "n": 8,
+   "en": "One eight inch Cooks Special, no green pepper.",
+   "vi": "Một Cooks Special 8 inch, không ớt chuông xanh.",
+   "keywords": [
+    [
+     "eight",
+     "8"
+    ],
+    "special",
+    "pepper"
+   ]
+  },
+  {
+   "id": "9",
+   "n": 9,
+   "en": "Wait, let me check the ticket again.",
+   "vi": "Khoan đã, để tôi xem lại phiếu.",
+   "keywords": [
+    "check",
+    "ticket"
+   ]
+  },
+  {
+   "id": "10",
+   "n": 10,
+   "en": "Is this order ready to box?",
+   "vi": "Đơn này sẵn sàng đóng hộp chưa ạ?",
+   "keywords": [
+    "order",
+    "ready",
+    "box"
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "en": "In pizza kitchens, “Order up!” means the food is ready on the counter for pickup or delivery.",
+   "vi": "Trong bếp, hô “Order up!” nghĩa là món đã xong ở quầy để mang đi hoặc giao hàng."
+  },
+  {
+   "en": "Always call out “no …” (like “no onion”) and “extra …” (like “extra cheese”) clearly.",
+   "vi": "Luôn đọc thật rõ “no …” (không lấy gì) và “extra …” (thêm gì)."
+  }
+ ],
+ "dialogue": {
+  "title": {
+   "en": "Friday rush tickets",
+   "vi": "Phiếu order giờ cao điểm thứ Sáu"
+  },
+  "lines": [
+   {
+    "speaker": "other",
+    "en": "Wash your hands and grab that ticket! What is on the first order?",
+    "vi": "Rửa tay rồi lấy phiếu kia nhé! Đơn đầu tiên có gì?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "2"
+   },
+   {
+    "speaker": "other",
+    "en": "One large Bella Royal, no onion. Any extra topping?",
+    "vi": "Một Bella Royal lớn, không hành. Có thêm nhân gì không?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "3"
+   },
+   {
+    "speaker": "other",
+    "en": "Extra cheese and extra bacon, got it! What is on the next ticket?",
+    "vi": "Thêm phô mai và thêm thịt xông khói, rõ! Phiếu tiếp theo có gì?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "4"
+   },
+   {
+    "speaker": "other",
+    "en": "Two medium pizzas: one medium Hawaiian, one medium Veggie Royal. Did they order anything else?",
+    "vi": "Hai bánh cỡ vừa: một Hawaiian cỡ vừa, một Veggie Royal cỡ vừa. Họ có gọi thêm gì không?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "7"
+   },
+   {
+    "speaker": "other",
+    "en": "Extra feta and shrimp on twelve inch. Is the large Royal baked and ready?",
+    "vi": "Thêm feta và tôm trên bánh 12 inch. Bánh Royal lớn nướng xong chưa?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "5"
+   },
+   {
+    "speaker": "other",
+    "en": "Great! Call it out to the counter!",
+    "vi": "Tuyệt! Hô ra quầy đi!"
+   },
+   {
+    "speaker": "you",
+    "phrase": "6"
+   }
+  ],
+  "character": "tony",
+  "gist": {
+   "line": 4,
+   "options": [
+    {
+     "vi": "Thêm thịt xông khói."
+    },
+    {
+     "vi": "Thêm hành tây."
+    },
+    {
+     "vi": "Thêm nấm."
+    }
+   ],
+   "answer": 0,
+   "question": {
+    "vi": "Ngoài phô mai, khách còn gọi thêm nhân gì cho bánh đầu tiên?"
+   }
+  }
+ },
+ "chunks": [
+  "2",
+  "3",
+  "4",
+  "5",
+  "6"
+ ],
+ "listenPick": [
+  {
+   "phrase": "2",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Một bánh Bella Royal cỡ lớn, không hành tây."
+    },
+    {
+     "vi": "Thêm phô mai và thêm thịt xông khói."
+    },
+    {
+     "vi": "Có phiếu mới! Sẵn sàng chưa Tony?"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "3",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Thêm phô mai và thêm thịt xông khói."
+    },
+    {
+     "vi": "Hai pizza cỡ vừa: một Hawaiian, một Veggie Royal."
+    },
+    {
+     "vi": "Khoan đã, để tôi xem lại phiếu."
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "4",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Hai pizza cỡ vừa: một Hawaiian, một Veggie Royal."
+    },
+    {
+     "vi": "Có món rồi! Royal lớn, không hành!"
+    },
+    {
+     "vi": "Đơn này sẵn sàng đóng hộp chưa ạ?"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "5",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "6",
+   "kind": "meaning"
+  }
+ ],
+ "roleplays": [
+  {
+   "id": "rush-tickets",
+   "icon": "🧾",
+   "title": {
+    "en": "Call out tickets to Tony",
+    "vi": "Đọc phiếu order cho Tony"
+   },
+   "goal": {
+    "en": "Read two tickets aloud with no onion, extra cheese, and call Order up!",
+    "vi": "Đọc to hai phiếu order có không hành, thêm phô mai và hô Order up!"
+   },
+   "character": "tony",
+   "mood": "rush",
+   "turns": [
+    {
+     "other": {
+      "en": "Read me the first ticket!",
+      "vi": "Đọc cho anh phiếu đầu tiên!"
+     },
+     "you": [
+      "2"
+     ],
+     "hint": {
+      "vi": "Một Royal lớn, không hành tây"
+     },
+     "reply": {
+      "en": "Large Royal, no onion!",
+      "vi": "Royal lớn, không hành!"
+     }
+    },
+    {
+     "other": {
+      "en": "Any extra on that large order?",
+      "vi": "Đơn lớn đó có thêm gì không?"
+     },
+     "you": [
+      "3"
+     ],
+     "hint": {
+      "vi": "Thêm phô mai và thêm thịt xông khói"
+     }
+    },
+    {
+     "other": {
+      "en": "Next ticket! What are the two medium pizzas?",
+      "vi": "Phiếu tiếp! Hai bánh cỡ vừa là bánh gì?"
+     },
+     "you": [
+      "4"
+     ],
+     "hint": {
+      "vi": "Hai cỡ vừa: một Hawaiian, một Veggie Royal"
+     },
+     "reply": {
+      "en": "Two medium: one medium Hawaiian and one medium Veggie Royal! Next is a Cooks Special.",
+      "vi": "Hai cỡ vừa: một Hawaiian vừa và một Veggie Royal vừa! Tiếp theo là Cooks Special."
+     }
+    },
+    {
+     "other": {
+      "en": "Did you check if the large Royal is baked and ready?",
+      "vi": "Em xem Royal lớn nướng xong chưa?"
+     },
+     "you": [
+      "5"
+     ],
+     "hint": {
+      "vi": "Nói đã kiểm tra phiếu, bánh nướng xong và sẵn sàng"
+     }
+    },
+    {
+     "other": {
+      "en": "Call it out now!",
+      "vi": "Hô ra quầy đi!"
+     },
+     "you": [
+      "6"
+     ],
+     "hint": {
+      "vi": "Hô Order up! Royal lớn, không hành!"
+     },
+     "mood": "happy"
+    }
+   ]
+  }
+ ],
+ "sos": {
+  "title": {
+   "en": "When a ticket is unclear",
+   "vi": "Khi phiếu order không rõ"
+  },
+  "phrases": [
+   "9",
+   "10",
+   "1"
+  ]
+ }
+}
