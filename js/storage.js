@@ -140,6 +140,8 @@ export function setLessonResume(packId, rec) {
     stepName: rec.stepName || null,
     sub: Number.isInteger(rec.sub) && rec.sub > 0 ? rec.sub : 0,
     total: Number.isInteger(rec.total) ? rec.total : 0,
+    rpId: rec.rpId || null,
+    rpReached: typeof rec.rpReached === "boolean" ? rec.rpReached : null,
     updated: now(),
   };
   save();
