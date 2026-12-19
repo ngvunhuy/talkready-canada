@@ -167,7 +167,7 @@ function speechCheckCard(viFirst) {
     '<div class="label">🎤 ' + t("Speech check", "Kiểm tra mic") + "</div>" +
     '<div id="me-diag-body" aria-live="polite">' + diagHTML(getLastDiag(), viFirst) + "</div>" +
     button({ en: "Test mic (5s)", vi: "Thử mic (5 giây)", icon: "🎤", kind: "secondary", id: "me-mic-test", viFirst }) +
-    '<p class="tiny muted">' + t("Saved on this device only. Nothing is uploaded.", "Chỉ lưu trên điện thoại này. Không gửi dữ liệu đi đâu.") + "</p>" +
+    '<p class="tiny muted">' + t("Results stay on this device. TalkReady uploads nothing (your browser may process live mic audio).", "Kết quả chỉ lưu trên máy này. TalkReady không gửi dữ liệu (trình duyệt có thể xử lý âm thanh trực tiếp).") + "</p>" +
     "</section>";
 }
 
