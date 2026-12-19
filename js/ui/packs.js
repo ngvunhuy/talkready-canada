@@ -2,7 +2,7 @@
 import * as srs from "../srs.js";
 import { loadAllPacks, loadPack, resolve } from "../content-loader.js";
 import { warmPack } from "../speech/audio.js";
-import { packProgress } from "../engine/lesson-engine.js";
+import { packProgress, lessonSteps } from "../engine/lesson-engine.js";
 import { esc, bi, biVi, button, phraseCard, listenRow } from "./dom.js";
 import { state } from "../storage.js";
 import { avatar, guideId } from "./characters.js";
@@ -15,6 +15,7 @@ import { loadNumbers, withNumbersEntry } from "../learning/numbers-ui.js";
 import { numbersData } from "../learning/numbers.js";
 import { missionCardHTML, wireMissions, rpEarned } from "../learning/real-world.js";
 import { RP_LEVELS, MAX_LEVEL, rpLevel, setRpLevel, levelLocked, nextRoleplay } from "../engine/roleplay-level.js";
+import { TRACK_SECTIONS } from "../learning/tracks.js";
 
 export const lockedForMe = p => isLocked(p, cfg("roleplay_cap"));
 
@@ -54,17 +55,22 @@ export async function renderPacks(root, go) {
   if (isSimple()) return renderSimplePacks(root, go, packs);
   root.innerHTML = '<div class="screen"><h1>' + bi("Situations", "Tình huống") + "</h1>" +
     button({ en: "My map", vi: "Bản đồ của tôi", icon: "🗺️", kind: "secondary", id: "packs-map" }) +
-    '<div class="pack-list">' + withNumbersEntry(packs, packs.map(p => {
-      const pp = packProgress(p.id);
-      const lk = lockedForMe(p);
-      return '<button class="pack-item' + (lk ? " locked" : "") + '" data-id="' + esc(p.id) + '"><span class="pack-ico" aria-hidden="true">' + esc(p.icon) + "</span>" +
-        '<span class="pack-txt"><b>' + esc(p.title.en) + '</b><span class="vi">' + esc(p.title.vi) + "</span>" +
-        (lk ? '<span class="tiny lock-why">🔒 ' + bi(lockReason(p)) + "</span>" : "") +
-        '<span class="tags">' + (p.status === "complete" ? '<span class="tag">' + bi("Full pack", "Đầy đủ") + "</span>" : '<span class="tag soft">' + bi("Starter", "Cơ bản") + "</span>") +
-
-        (isStartHere(p.id) ? '<span class="tag start">🧭 ' + bi("Start here", "Bắt đầu ở đây") + "</span>" : isReviewLater(p.id) ? '<span class="tag soft">🔁 ' + bi("Review later", "Ôn sau") + "</span>" : "") + "</span></span>" +
-        (lk ? '<span class="lock-ico" aria-label="Locked / Đã khoá">🔒</span>' : pp.lessons ? stamp(p) : '<span class="chev" aria-hidden="true">›</span>') + "</button>";
-    })) + "</div>" + (packs.length ? "" : emptyNote()) + "</div>";
+    TRACK_SECTIONS.map(sec => {
+      const list = packs.filter(sec.test);
+      if (!list.length) return "";
+      return '<section class="track-group" id="packs-track-' + sec.id + '" data-track="' + sec.id + '">' +
+        '<h3 class="track-h">' + sec.icon + " " + bi(sec.en, sec.vi) + "</h3>" +
+        '<div class="pack-list">' + withNumbersEntry(list, list.map(p => {
+          const pp = packProgress(p.id);
+          const lk = lockedForMe(p);
+          return '<button class="pack-item' + (lk ? " locked" : "") + '" data-id="' + esc(p.id) + '"><span class="pack-ico" aria-hidden="true">' + esc(p.icon) + "</span>" +
+            '<span class="pack-txt"><b>' + esc(p.title.en) + '</b><span class="vi">' + esc(p.title.vi) + "</span>" +
+            (lk ? '<span class="tiny lock-why">🔒 ' + bi(lockReason(p)) + "</span>" : "") +
+            '<span class="tags">' + (p.status === "complete" ? '<span class="tag">' + bi("Full pack", "Đầy đủ") + "</span>" : '<span class="tag soft">' + bi("Starter", "Cơ bản") + "</span>") +
+            (isStartHere(p.id) ? '<span class="tag start">🧭 ' + bi("Start here", "Bắt đầu ở đây") + "</span>" : isReviewLater(p.id) ? '<span class="tag soft">🔁 ' + bi("Review later", "Ôn sau") + "</span>" : "") + "</span></span>" +
+            (lk ? '<span class="lock-ico" aria-label="Locked / Đã khoá">🔒</span>' : pp.lessons ? stamp(p) : '<span class="chev" aria-hidden="true">›</span>') + "</button>";
+        })) + "</div></section>";
+    }).join("") + (packs.length ? "" : emptyNote()) + "</div>";
   root.querySelectorAll(".pack-item[data-id]").forEach(b => b.onclick = () => go("#/pack/" + b.dataset.id));
   root.querySelectorAll("[data-numbers]").forEach(b => b.onclick = () => go("#/numbers"));
   root.querySelector("#packs-map").onclick = () => go("#/map");
@@ -75,15 +81,23 @@ export async function renderPacks(root, go) {
 const doneOnce = p => !!(state.packs[p.id] && state.packs[p.id].lessons > 0);
 function renderSimplePacks(root, go, all) {
   const packs = all.filter(p => !lockedForMe(p));
-  const rows = packs.map(p => '<button class="pack-item s-pack" data-id="' + esc(p.id) + '"><span class="pack-ico" aria-hidden="true">' + esc(p.icon) + "</span>" +
-    '<span class="pack-txt"><b>' + esc(p.title.en) + '</b><span class="vi">' + esc(p.title.vi) + "</span></span>" +
-    (doneOnce(p) ? '<span class="tick" aria-label="Done / Đã xong">✓</span>' : '<span class="chev" aria-hidden="true">›</span>') + "</button>");
-  const d = numbersData(), at = d ? packs.findIndex(p => p.id === d.placeAfter) : -1;
-  if (at >= 0 && doneOnce({ id: d.unlockAfter }))
-    rows.splice(at + 1, 0, '<button class="pack-item s-pack numbers-entry" data-numbers><span class="pack-ico" aria-hidden="true">' + esc(d.icon) + "</span>" +
-      '<span class="pack-txt"><b>' + esc(d.title.en) + '</b><span class="vi">' + esc(d.title.vi) + '</span></span><span class="chev" aria-hidden="true">›</span></button>');
+  const d = numbersData();
+  const sections = TRACK_SECTIONS.map(sec => {
+    const list = packs.filter(sec.test);
+    if (!list.length) return "";
+    const rows = list.map(p => '<button class="pack-item s-pack" data-id="' + esc(p.id) + '"><span class="pack-ico" aria-hidden="true">' + esc(p.icon) + "</span>" +
+      '<span class="pack-txt"><b>' + esc(p.title.en) + '</b><span class="vi">' + esc(p.title.vi) + "</span></span>" +
+      (doneOnce(p) ? '<span class="tick" aria-label="Done / Đã xong">✓</span>' : '<span class="chev" aria-hidden="true">›</span>') + "</button>");
+    const at = d ? list.findIndex(p => p.id === d.placeAfter) : -1;
+    if (at >= 0 && doneOnce({ id: d.unlockAfter }))
+      rows.splice(at + 1, 0, '<button class="pack-item s-pack numbers-entry" data-numbers><span class="pack-ico" aria-hidden="true">' + esc(d.icon) + "</span>" +
+        '<span class="pack-txt"><b>' + esc(d.title.en) + '</b><span class="vi">' + esc(d.title.vi) + '</span></span><span class="chev" aria-hidden="true">›</span></button>');
+    return '<section class="track-group" id="packs-track-' + sec.id + '" data-track="' + sec.id + '">' +
+      '<h3 class="track-h">' + sec.icon + " " + biVi(sec.en, sec.vi) + "</h3>" +
+      '<div class="pack-list">' + rows.join("") + "</div></section>";
+  }).join("");
   root.innerHTML = '<div class="screen simple-packs"><h1>' + biVi("Situations", "Tình huống") + "</h1>" +
-    '<div class="pack-list">' + rows.join("") + "</div>" + (packs.length ? "" : emptyNote()) + "</div>";
+    sections + (packs.length ? "" : emptyNote()) + "</div>";
   root.querySelectorAll(".pack-item[data-id]").forEach(b => b.onclick = () => go("#/pack/" + b.dataset.id));
   root.querySelectorAll("[data-numbers]").forEach(b => b.onclick = () => go("#/numbers"));
 }
@@ -105,9 +119,10 @@ export async function renderPack(root, go, id) {
   const lk = lockedForMe(p);
   if (isSimple()) return renderSimplePack(root, go, p, lk);
   const pp = packProgress(p.id);
+  const stepN = lessonSteps(p).length;
   root.innerHTML = '<div class="screen">' + packTop(p) +
     (lk ? lockCard(p)
-      : button({ en: pp.lessons ? "Start lesson again" : "Start lesson", vi: "Bắt đầu học (≈10 phút)", icon: "▶", kind: "primary", id: "pk-start" })) +
+      : button({ en: pp.lessons ? "Start lesson again" : "Start lesson", vi: "Bắt đầu học (" + stepN + " bước · ≈10 phút)", icon: "▶", kind: "primary", id: "pk-start", attrs: 'data-steps="' + stepN + '"' })) +
     '<h3 class="section-h">' + bi("Role-plays", "Đóng vai") + "</h3>" +
     (lk ? "" : levelCard(p)) +
     rpList(p, pp, lk) +

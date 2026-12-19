@@ -14,7 +14,13 @@ import { taskFor, rpEarned, earnedRoleplays } from "./real-world.js";
 import { esc, bi, biVi } from "../ui/dom.js";
 
 export const KNOWN_RECALLS = 2;
-const isCafe = p => /^cafe-/.test(p.id);
+export const isCafe = p => /^cafe-/.test(p.id);
+export const isWestos = p => /^westos-/.test(p.id);
+export const TRACK_SECTIONS = [
+  { id: "cafe", icon: "☕", en: "The café", vi: "Quán cà phê", test: isCafe },
+  { id: "westos", icon: "🍕", en: "Westos Pizza", vi: "Quán pizza Westos", test: isWestos },
+  { id: "regina", icon: "🍁", en: "Around Regina", vi: "Quanh thành phố Regina", test: p => !isCafe(p) && !isWestos(p) },
+];
 
 export const cardKnown = c => !!c && (+c.reps || 0) >= KNOWN_RECALLS;
 

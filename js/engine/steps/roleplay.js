@@ -3,7 +3,7 @@ import { speak } from "../../speech/tts.js";
 import { phraseLine } from "../../speech/audio.js";
 import { mountSpeakCheck } from "../../ui/speak-check.js";
 import { avatar, setMood, guideId } from "../../ui/characters.js";
-import { buildFeedback } from "../roleplay-feedback.js";
+import { buildFeedback, pickTakeaway } from "../roleplay-feedback.js";
 import { cfg } from "../../admin-config.js";
 import { isGuest } from "../../storage.js";
 import { noteEvent } from "../../learning/mistakes.js";
@@ -94,7 +94,7 @@ export default {
           meta: { rp: rp.id, turn: turnIndex, other: { en: tr.other.en, vi: tr.other.vi || "" }, character: who } });
         showMiss();
       };
-      const showMiss = (html = res.miss ? shortCard(res.miss) : "") => { body.querySelector("#rp-explain").innerHTML = html; };
+      const showMiss = (html = res.miss ? shortCard(res.miss) : "") => { const ex = body.querySelector("#rp-explain"); if (ex) ex.innerHTML = html; };
       const scene = body.querySelector(".scene");
       const wireHint = () => {
         const hb = body.querySelector("#rp-hint-btn");
@@ -111,6 +111,7 @@ export default {
       };
       wireHint();
       const sb = body.querySelector("#rp-sos-btn");
+      if (ctx.onSos) ctx.onSos(() => { res.sos = true; miss({ sos: true }); });
       if (sb) sb.onclick = () => {
         res.sos = true; sb.remove();
         body.querySelector("#rp-sos").innerHTML = '<div class="sos-card"><div class="sos-head">🆘 ' + bi(pack.sos.title) + "</div>" +
@@ -173,6 +174,7 @@ export default {
     // The customer answers the learner's check-and-confirm question, then the role-play goes on.
     function reply(tr, turnIndex) {
       const ref = { pack: pack.id, ref: "rp-" + rp.id + "-" + turnIndex + "-reply" };
+      if (ctx.onSos) ctx.onSos(null);
       if (widget) { widget.destroy(); widget = null; }
       body.innerHTML =
         '<p class="counter">🎯 <span>' + esc(rp.goal.en) + " · " + (t + 1) + "/" + turns.length + '<span class="vi">' + esc(rp.goal.vi || "") + "</span></span></p>" +
@@ -180,29 +182,37 @@ export default {
         '<div class="bubble other static"><span class="who">' + esc(pack.roles.other.en) + " · " + esc(pack.roles.other.vi) + "</span>" +
           '<span class="line">' + esc(tr.reply.en) + '</span><span class="vi">' + esc(tr.reply.vi || "") + "</span>" +
           listenRow(tr.reply.en, who || "other", { line: ref }) + "</div>" +
-        button({ en: "Next", vi: "Tiếp theo", kind: "primary sticky", id: "rp-cont" });
+        '<div class="action-bar" id="rp-cont-bar">' + button({ en: "Next", vi: "Tiếp theo", kind: "primary", id: "rp-cont", viFirst: isSimple() }) + "</div>";
       body.querySelector("#rp-cont").onclick = nextTurn;
       speak(tr.reply.en, { who: who || "other", line: ref });
     }
 
     function done() {
+      if (ctx.onSos) ctx.onSos(null);
       const fb = buildFeedback(played, results, lv);
       fb.level = lv;
       ctx.markRoleplay(rp.id, fb);
       const offer = recordRun(pack.id, fb.reached);
       ctx.sub(1, 1);
       const standalone = !ctx.isLesson;
-      const types = {};
-      results.forEach(r => { if (r && r.miss) types[r.miss.errorType] = (types[r.miss.errorType] || 0) + 1; });
-      const top = Object.entries(types).sort((a, b) => b[1] - a[1])[0];
-      const ti = top && typeInfo(top[0]);
-      const typeLine = '<div class="card fb type-line"><div class="label">🧭 ' + bi("Most common mistake type", "Loại lỗi gặp nhiều nhất") + "</div>" +
-        (ti ? "<p>" + ti.icon + " " + bi(ti.en, ti.vi) + ' · <a href="#/drill/' + top[0] + '" class="link" id="rp-drill">' + bi("Practise my mistakes", "Luyện lại lỗi của tôi") + "</a></p>"
-          : "<p>" + bi("No mistakes noted in this role-play.", "Không ghi nhận lỗi nào trong phần đóng vai này.") + "</p>") + "</div>";
+      const tk = pickTakeaway(played, results, pack);
+      const tkLine = tk ? phraseLine(pack, tk.phrase) : null;
+      const takeawayHTML = tk
+        ? '<div class="card takeaway" id="rp-takeaway" data-kind="' + esc(tk.kind) + '">' +
+            '<div class="label">🎯 ' + bi("One focus (30s)", "Một điểm tập trung (30 giây)") + "</div>" +
+            '<p class="tk-why">' + bi(tk.en, tk.vi) + "</p>" +
+            '<div class="tk-model"><b>' + esc(tk.phrase.en) + '</b><span class="vi">' + esc(tk.phrase.vi || "") + "</span>" +
+              listenRow(tk.phrase.en, "you", { line: tkLine }) + "</div>" +
+            '<button class="btn secondary" id="rp-tk-done"><span class="btn-txt">' + bi("I practised it ✓", "Tôi đã luyện ✓") + "</span></button>" +
+          "</div>"
+        : '<div class="card takeaway good" id="rp-takeaway" data-kind="clean">' +
+            '<p class="tk-clean">✓ ' + bi("Nothing to fix this time — your key lines were clear. Try again tomorrow to make them stick.",
+              "Lần này không có gì cần sửa — các câu chính của bạn đều rõ ràng. Ngày mai luyện lại để nhớ lâu hơn nhé.") + "</p>" +
+          "</div>";
       // Honest outcome: success copy and the earned task only when the task was reached; otherwise a warm
       // "practise these lines" card with every reply that was not verified (already queued for review by markRoleplay).
       const task = fb.reached ? (taskFor(pack, rp) || { en: "You reached the goal: " + rp.goal.en, vi: "Bạn đã đạt mục tiêu: " + rp.goal.vi }) : null;
-      const lineList = list => "<ul>" + list.map(p => '<li><b>' + esc(p.phrase.en) + "</b>" + bi(p.reason) + listenRow(p.phrase.en) + "</li>").join("") + "</ul>";
+      const lineList = list => "<ul>" + list.map(p => '<li><b>' + esc(p.phrase.en) + "</b>" + bi(p.reason) + listenRow(p.phrase.en, "you", { line: phraseLine(pack, p.phrase) }) + "</li>").join("") + "</ul>";
       const queued = '<p class="tiny muted">' + bi("Added to your review.", "Đã thêm vào phần ôn tập.") + "</p>";
       body.innerHTML = '<div class="rp-intro" data-outcome="' + (fb.reached ? "reached" : "practise") + '">' +
         (fb.reached
@@ -215,12 +225,7 @@ export default {
             '<div class="card goal"><div class="label">' + bi("Your goal", "Mục tiêu của bạn") + '</div><div class="en">' + esc(rp.goal.en) + '</div><div class="vi">' + esc(rp.goal.vi) + "</div></div>") +
         '<div class="card fb good-list"><div class="label">👍 ' + bi("What went well", "Bạn đã làm tốt") + "</div><ul>" +
           fb.well.map(w => "<li>" + bi(w) + "</li>").join("") + "</ul></div>" +
-        (fb.reached
-          ? '<div class="card fb practice-list"><div class="label">🎯 ' + bi("Practise next", "Cần luyện thêm") + "</div>" +
-            (fb.practice.length ? lineList(fb.practice) + queued
-              : '<p>' + bi("Nothing to fix this time. Do it again tomorrow to make it stick.", "Lần này không có gì cần sửa. Ngày mai luyện lại để nhớ lâu hơn.") + "</p>") + "</div>"
-          : "") +
-        typeLine + offerHTML(offer) +
+        takeawayHTML + offerHTML(offer) +
         (avatar(guideId(), "happy", { cls: "sm", say: isGuest() ? bi("Guest mode: progress is not saved.", "Chế độ khách: tiến độ không được lưu.")
           : bi("Progress saved on this phone.", "Tiến độ đã được lưu trên điện thoại này.") })) +
         (standalone ? missionCardHTML(pack, missionFor(pack, rp.id)) : "") +
@@ -229,6 +234,11 @@ export default {
           button({ en: standalone ? "Back to the situation" : "Next", vi: standalone ? "Về tình huống" : "Tiếp theo", kind: "primary", id: "rp-next", viFirst: isSimple() }) +
         "</div></div>";
       body.querySelector("#rp-next").onclick = () => ctx.next();
+      const tkBtn = body.querySelector("#rp-tk-done");
+      if (tkBtn) tkBtn.onclick = () => {
+        tkBtn.disabled = true;
+        tkBtn.innerHTML = '<span class="btn-txt">✓ ' + bi("Practised!", "Đã luyện!") + "</span>";
+      };
       wireMissions(body, pack);
       wireOffer(offer);
       const again = body.querySelector("#rp-again");
