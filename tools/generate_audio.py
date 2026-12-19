@@ -46,7 +46,8 @@ def resolve(pmap, ref):
 def lines_for(pack, casting):
     """Yield (lineRef, speakerId, en) for every speakable EN line in a pack."""
     pmap = {str(p["id"]): p for p in pack["phrases"]}
-    learner = casting["learner"]
+    pid = pack.get("id", "")
+    learner = next((v for pre, v in (casting.get("learnerByPrefix") or {}).items() if pid.startswith(pre)), casting["learner"])
     for p in pack["phrases"]:
         yield "p-" + str(p["id"]), learner, p["en"]
     dlg = pack.get("dialogue") or {}
