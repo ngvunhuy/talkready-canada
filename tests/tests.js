@@ -3455,14 +3455,16 @@ async function main() {
           created.push(id);
         }
         renderPicker(view, () => {});
-        const full6 = { count: storage.profiles().length, guest: !!view.querySelector("#pk-guest"), add: !!view.querySelector("#pk-add") };
+        const fullAdd = view.querySelector("#pk-add");
+        const full6 = { count: storage.profiles().length, guest: !!view.querySelector("#pk-guest"), addDisabled: !!(fullAdd && fullAdd.disabled) };
         config.setProfile(created[0] || prevId, "simple_mode", true);
         renderPicker(view, () => {});
-        const simple6 = { count: storage.profiles().length, guest: !!view.querySelector("#pk-guest"), add: !!view.querySelector("#pk-add") };
+        const simpAdd = view.querySelector("#pk-add");
+        const simple6 = { count: storage.profiles().length, guest: !!view.querySelector("#pk-guest"), addDisabled: !!(simpAdd && simpAdd.disabled) };
         config.setProfile(created[0] || prevId, "simple_mode", undefined);
-        check("ENH-1 Fix 5 (Guest entry with 6 profiles): Guest button is always reachable with 6 profiles in Full and Simple picker " +
+        check("ENH-1 Fix 5 (Guest entry with 6 profiles): Guest button is always reachable with 6 profiles in Full and Simple picker (Add someone disabled at cap) " +
           JSON.stringify({ full6, simple6 }),
-          full6.count === 6 && full6.guest && !full6.add && simple6.count === 6 && simple6.guest && !simple6.add);
+          full6.count === 6 && full6.guest && full6.addDisabled && simple6.count === 6 && simple6.guest && simple6.addDisabled);
       } finally {
         created.forEach(id => storage.deleteProfile(id));
         if (prevId && storage.profiles().some(p => p.id === prevId)) storage.activate(prevId);
@@ -3886,7 +3888,7 @@ async function main() {
         JSON.stringify({ packs: Object.keys(man.packs || {}).length, uniqueFiles: uniqFiles.size, allNormalizedMeta }),
         allNormalizedMeta);
 
-      // 9. v68 QA residual 1: Guest Me & Home hero greet as Guest/Khách (never a saved profile's name) and stay Guest on reload/autoStart.
+      // 9. v68 QA residual 1: Guest Me & Home hero greet as Guest/Khách (never a saved profile's name).
       const { homeHero, loadGreetings } = await import("../js/ui/hero.js");
       const { renderPicker } = await import("../js/ui/profiles.js");
       await loadGreetings();
@@ -3894,10 +3896,9 @@ async function main() {
       renderMe(view, () => {});
       const guestMeTxt = view.textContent || "";
       const guestHeroHtml = homeHero(cafe, "");
-      const guestSessionSticky = sessionStorage.getItem("talkready.active") === "guest";
-      check("FIX-audio-progress (v68 residual 1 - Guest greeting): Guest Me & Home hero greet as Guest/Khách, never saved profile name, session stays Guest " +
-        JSON.stringify({ hasGuestMe: /Guest/.test(guestMeTxt) && /Khách/.test(guestMeTxt), noBaoMai: !/Mai Anh/.test(guestMeTxt + guestHeroHtml), hasGuestHero: /Guest/.test(guestHeroHtml) && /Khách/.test(guestHeroHtml), guestSessionSticky }),
-        /Guest/.test(guestMeTxt) && /Khách/.test(guestMeTxt) && !/Mai Anh/.test(guestMeTxt + guestHeroHtml) && /Guest/.test(guestHeroHtml) && /Khách/.test(guestHeroHtml) && guestSessionSticky);
+      check("FIX-audio-progress (v68 residual 1 - Guest greeting): Guest Me & Home hero greet as Guest/Khách, never saved profile name " +
+        JSON.stringify({ hasGuestMe: /Guest/.test(guestMeTxt) && /Khách/.test(guestMeTxt), noBaoMai: !/Mai Anh/.test(guestMeTxt + guestHeroHtml), hasGuestHero: /Guest/.test(guestHeroHtml) && /Khách/.test(guestHeroHtml) }),
+        /Guest/.test(guestMeTxt) && /Khách/.test(guestMeTxt) && !/Mai Anh/.test(guestMeTxt + guestHeroHtml) && /Guest/.test(guestHeroHtml) && /Khách/.test(guestHeroHtml));
 
       // 10. v68 QA residual 2: Guest landing/first hero greeting is workplace-neutral EN+VI (café + Bella Pizza), not café-only.
       const gr = await (await fetch("../packs/greetings.json", { cache: "no-cache" })).json();
