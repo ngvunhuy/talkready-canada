@@ -99,8 +99,9 @@ const IDIOM_ONE = new Set(["moment", "second", "sec", "more", "thing"]);
 // Extract numbers as { val: "12", label: "twelve" } from text.
 // allowTree: when the target expects "three" (3), "tree" (th→t) is read as 3.
 export function extractNumbers(text, allowTree = false) {
-  const raw = String(text || "").toLowerCase().replace(/[’‘]/g, "'").replace(/\$/g, " ");
-  const toks = raw.replace(/[^a-z0-9.]+/g, " ").trim().split(" ").filter(Boolean);
+  const raw = String(text || "").toLowerCase().replace(/[’‘]/g, "'").replace(/\$/g, " ")
+    .replace(/(\d)\.(\d)/g, "$1__DEC__$2").replace(/[^a-z0-9_]+/g, " ").replace(/__DEC__/g, ".");
+  const toks = raw.trim().split(/\s+/).filter(Boolean);
   const out = [];
   for (let i = 0; i < toks.length; i++) {
     const t = toks[i];
