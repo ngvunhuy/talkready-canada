@@ -205,7 +205,7 @@ export async function canHear(lines = []) {
 export function stop() { ttsToken++; currentPlayback = null; stopAudio(); stopPlayback(); if (supported) synth.cancel(); }
 // Before the microphone opens: wait for any active model playback to finish cleanly (real ended / TTS onend)
 // so the model word is never truncated, then release the audio session and settle (700ms on iOS, 300ms elsewhere).
-export const release = { settleMs: isIOS() ? 700 : 300, iosSettleMs: 700, otherSettleMs: 300, maxMs: 800, playbackMaxMs: 6000 };
+export const release = { settleMs: isIOS() ? 700 : 300, iosSettleMs: 700, otherSettleMs: 300, maxMs: 800, playbackMaxMs: 15000 };
 export async function releaseAudio({ waitForPlayback = true } = {}) {
   if (waitForPlayback) {
     if (currentPlayback) {
