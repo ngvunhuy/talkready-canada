@@ -3244,12 +3244,17 @@ async function main() {
     const rMergedQty = kw.check(["two", "lattes", "one", "mocha"], ["twenty one lattes and a mocha"], false, { target: "Two lattes and one mocha." });
     const rConvOh = kw.check(["two", "lattes", "one", "mocha"], ["oh, two lattes, one mocha"], false, { target: "Two lattes and one mocha." });
     const rAllergicAlt = kw.check(["no", ["allergies", "allergic"]], ["no, he isn't allergic"], false, { target: "No allergies." });
+    const rDoesNotHave = kw.check(["no", ["allergies", "allergic"]], ["no, he does not have any allergies"], false, { target: "No, he has no allergies." });
     const rPosAllergy = kw.check(["no", ["allergies", "allergic"]], ["no, he is allergic to penicillin"], false, { target: "No, he has no allergies." });
     const rPhoneGrouped = kw.check(["778", "555", "1234"], ["778-555-1234"], false, { target: "seven seven eight, five five five, one two three four" });
     const rFourZeroFive = kw.check(["four", ["oh", "zero"], "five"], ["four zero five"], false, { target: "four oh five" });
-    check("FIX-ux matcher edge cases: period-ended price, phone digits, half-past/quarter-after, conversational 'oh', allergy alt, spoken zero pass; merged quantities, positive allergy, and wrong negated item fail " +
-      JSON.stringify({ price: rPricePeriod.pass, phone: rPhoneDigits.pass, phoneGrp: rPhoneGrouped.pass, zero: rFourZeroFive.pass, half: rHalfPast.pass, qAfter: rQuarterAfter.pass, convOh: rConvOh.pass, allergic: rAllergicAlt.pass, posAllergy: [rPosAllergy.pass, rPosAllergy.critical?.kind], merged: [rMergedQty.pass, rMergedQty.critical?.kind], wrongNeg: [rWrongNegItem.pass, rWrongNegItem.critical?.kind] }),
-      rPricePeriod.pass && rPhoneDigits.pass && rPhoneGrouped.pass && rFourZeroFive.pass && rHalfPast.pass && rQuarterAfter.pass && rConvOh.pass && rAllergicAlt.pass &&
+    const rEightO5 = kw.check(["eight", ["oh", "o", "zero"], "five"], ["eight o five"], false, { target: "eight oh five" });
+    const rEight05Colon = kw.check([["8:05", "eight oh five"]], ["8:05"], false, { target: "eight oh five" });
+    const rPrice950 = kw.check(["total", "nine", "fifty", "receipt"], ["the total is $950 here is your receipt"], false, { target: "The total is nine fifty. Here is your receipt." });
+    check("FIX-ux matcher edge cases: period-ended price, phone digits, half-past/quarter-after, conversational 'oh', allergy alt/denial, spoken zero/early times pass; merged quantities, $950 vs $9.50, positive allergy, and wrong negated item fail " +
+      JSON.stringify({ price: rPricePeriod.pass, phone: rPhoneDigits.pass, phoneGrp: rPhoneGrouped.pass, zero: rFourZeroFive.pass, o5: rEightO5.pass, c05: rEight05Colon.pass, half: rHalfPast.pass, qAfter: rQuarterAfter.pass, convOh: rConvOh.pass, allergic: rAllergicAlt.pass, doesNot: rDoesNotHave.pass, p950: [rPrice950.pass, rPrice950.critical?.kind], posAllergy: [rPosAllergy.pass, rPosAllergy.critical?.kind], merged: [rMergedQty.pass, rMergedQty.critical?.kind], wrongNeg: [rWrongNegItem.pass, rWrongNegItem.critical?.kind] }),
+      rPricePeriod.pass && rPhoneDigits.pass && rPhoneGrouped.pass && rFourZeroFive.pass && rEightO5.pass && rEight05Colon.pass && rHalfPast.pass && rQuarterAfter.pass && rConvOh.pass && rAllergicAlt.pass && rDoesNotHave.pass &&
+      !rPrice950.pass && rPrice950.critical?.kind === "number" &&
       !rPosAllergy.pass && rPosAllergy.critical?.kind === "negation" &&
       !rMergedQty.pass && rMergedQty.critical?.kind === "number" && !rWrongNegItem.pass && rWrongNegItem.critical?.kind === "negation");
 
