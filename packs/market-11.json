@@ -1,0 +1,513 @@
+{
+ "schemaVersion": 1,
+ "id": "market-11",
+ "version": 1,
+ "status": "complete",
+ "icon": "🥖",
+ "title": {
+  "en": "Market 11 · Bakery and deli counter",
+  "vi": "Market 11 · Quầy bánh mì và thịt nguội"
+ },
+ "canDo": {
+  "en": "I can help a customer at the bakery and deli counter with fresh bread, sliced turkey, sliced ham, and simple totals.",
+  "vi": "Tôi có thể phục vụ khách ở quầy bánh mì và thịt nguội với bánh mì tươi, gà tây thái lát, giăm bông thái lát và báo tổng đơn giản."
+ },
+ "taskOutcome": {
+  "en": "You helped customer Susan at the bakery and deli counter with fresh bread, sliced turkey, and sliced ham.",
+  "vi": "Bạn đã phục vụ khách Susan ở quầy bánh mì và thịt nguội với bánh mì tươi, gà tây và giăm bông thái lát.",
+  "can": {
+   "en": "Serve customers at bakery and deli",
+   "vi": "Phục vụ ở quầy bánh mì và thịt nguội"
+  }
+ },
+ "missions": [
+  {
+   "id": "market-bakery-deli",
+   "en": "Next time you pass a supermarket bakery or deli counter, say aloud: “Fresh bread is at the bakery, sliced turkey and ham at the deli.” Tap Done when you did it.",
+   "vi": "Lần tới đi ngang quầy bánh mì hoặc thịt nguội siêu thị, nói to: “Fresh bread is at the bakery, sliced turkey and ham at the deli.” Làm xong thì chạm Xong."
+  }
+ ],
+ "hero": {
+  "character": "susan",
+  "scene": "store",
+  "hookEn": "Customer Susan is at the bakery and deli counter asking for fresh bread, sliced turkey, and ham.",
+  "hookVi": "Khách Susan đang ở quầy bánh mì và thịt nguội hỏi mua bánh mì tươi, gà tây và giăm bông thái lát."
+ },
+ "sceneCard": {
+  "place": {
+   "vi": "Quầy bánh mì và thịt nguội (Bakery & Deli)"
+  },
+  "goal": {
+   "vi": "Hôm nay: hỏi độ dày lát cắt, gọi tên bánh mì, gà tây, giăm bông và gói hàng gọn gàng."
+  }
+ },
+ "words": [
+  {
+   "word": "bakery",
+   "vi": "quầy bánh mì",
+   "picture": "🥐",
+   "stress": "BAkery",
+   "lineRef": "1"
+  },
+  {
+   "word": "bread",
+   "vi": "bánh mì",
+   "picture": "🍞",
+   "stress": "BREAD",
+   "lineRef": "2"
+  },
+  {
+   "word": "deli",
+   "vi": "quầy thịt nguội",
+   "picture": "🥪",
+   "stress": "DEli",
+   "lineRef": "1"
+  },
+  {
+   "word": "sliced",
+   "vi": "đã thái lát",
+   "picture": "🔪",
+   "stress": "SLICED",
+   "lineRef": "3"
+  },
+  {
+   "word": "turkey",
+   "vi": "thịt gà tây",
+   "picture": "🦃",
+   "stress": "TURkey",
+   "lineRef": "3"
+  },
+  {
+   "word": "ham",
+   "vi": "thịt giăm bông",
+   "picture": "🍖",
+   "stress": "HAM",
+   "lineRef": "4"
+  }
+ ],
+ "soundFocus": {
+  "target": "sh-ch-j",
+  "titleVi": "Âm sh, ch và j",
+  "titleEn": "sh, ch and j sounds",
+  "tipVi": "Phân biệt rõ: sh trong fresh, ch trong cheese, j trong badge.",
+  "items": [
+   "fresh",
+   "cheese",
+   "badge"
+  ],
+  "tryEn": "Clear sh, ch or j: {tail}",
+  "tryVi": "Đọc rõ âm sh, ch hoặc j nhé: {tail}",
+  "passEn": "Clear sound!",
+  "passVi": "Âm rõ lắm!"
+ },
+ "roles": {
+  "you": {
+   "en": "Bakery & deli helper",
+   "vi": "Nhân viên quầy bánh & thịt nguội"
+  },
+  "other": {
+   "en": "Customer",
+   "vi": "Khách hàng"
+  }
+ },
+ "phrases": [
+  {
+   "id": "1",
+   "n": 1,
+   "en": "Welcome to the bakery and deli counter!",
+   "vi": "Chào mừng bạn đến quầy bánh mì và thịt nguội!",
+   "keywords": [
+    "welcome",
+    "bakery",
+    "deli"
+   ]
+  },
+  {
+   "id": "2",
+   "n": 2,
+   "en": "We have fresh bread from the bakery today.",
+   "vi": "Hôm nay quầy bánh mì có bánh mì mới nướng tươi ạ.",
+   "keywords": [
+    "fresh",
+    "bread",
+    "bakery"
+   ]
+  },
+  {
+   "id": "3",
+   "n": 3,
+   "en": "Would you like sliced turkey or sliced ham?",
+   "vi": "Bạn muốn lấy gà tây thái lát hay giăm bông thái lát ạ?",
+   "keywords": [
+    "sliced",
+    "turkey",
+    "ham"
+   ]
+  },
+  {
+   "id": "4",
+   "n": 4,
+   "en": "Thin sliced ham or thick sliced ham?",
+   "vi": "Giăm bông thái lát mỏng hay lát dày ạ?",
+   "keywords": [
+    "thin",
+    "sliced",
+    "ham",
+    "thick"
+   ]
+  },
+  {
+   "id": "5",
+   "n": 5,
+   "en": "Here is your turkey and bread — ten dollars total.",
+   "vi": "Gà tây và bánh mì của bạn đây — tổng 10 đô ạ.",
+   "keywords": [
+    "turkey",
+    "bread",
+    [
+     "ten",
+     "10"
+    ],
+    "dollars"
+   ]
+  },
+  {
+   "id": "6",
+   "n": 6,
+   "en": "Would you like your bread sliced too?",
+   "vi": "Bạn có muốn cắt lát bánh mì luôn không ạ?",
+   "keywords": [
+    "bread",
+    "sliced"
+   ]
+  },
+  {
+   "id": "7",
+   "n": 7,
+   "en": "Deli turkey is six fifty, and bread is three fifty.",
+   "vi": "Gà tây quầy deli 6 đô 50, còn bánh mì 3 đô 50.",
+   "keywords": [
+    "deli",
+    "turkey",
+    [
+     "six",
+     "6"
+    ],
+    "fifty",
+    "bread",
+    [
+     "three",
+     "3"
+    ]
+   ]
+  },
+  {
+   "id": "8",
+   "n": 8,
+   "en": "One moment, please. I will pack your ham.",
+   "vi": "Xin chờ một chút ạ. Tôi sẽ gói giăm bông cho bạn.",
+   "keywords": [
+    "moment",
+    "pack",
+    "ham"
+   ]
+  },
+  {
+   "id": "9",
+   "n": 9,
+   "en": "Sorry, can you say that again?",
+   "vi": "Xin lỗi, bạn nói lại được không?",
+   "keywords": [
+    "say",
+    "again"
+   ]
+  },
+  {
+   "id": "10",
+   "n": 10,
+   "en": "Anything else from the bakery or deli?",
+   "vi": "Bạn cần thêm gì ở quầy bánh mì hay thịt nguội nữa không?",
+   "keywords": [
+    "anything",
+    "bakery",
+    "deli"
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "en": "At Canadian deli counters, customers ask for meat “thin sliced” or “shaved” (very thin), and often buy 200 or 300 grams of turkey or ham.",
+   "vi": "Ở quầy deli Canada, khách hay gọi thịt “thin sliced” (thái mỏng) hoặc “shaved” (thái rất mỏng), thường mua 200–300 gram gà tây hoặc giăm bông."
+  },
+  {
+   "en": "Quick math check: deli turkey $6.50 + fresh bread $3.50 = $10.00 total (no GST on basic groceries).",
+   "vi": "Kiểm tra nhanh phép tính: gà tây deli $6.50 + bánh mì tươi $3.50 = đúng $10.00 (không thuế cho thực phẩm cơ bản)."
+  }
+ ],
+ "dialogue": {
+  "title": {
+   "en": "Serving Susan at bakery and deli",
+   "vi": "Phục vụ Susan ở quầy bánh mì và thịt nguội"
+  },
+  "character": "susan",
+  "lines": [
+   {
+    "speaker": "other",
+    "en": "Hi! Is this the bakery and deli counter? I see your store badge.",
+    "vi": "Chào bạn! Đây có phải quầy bánh mì và thịt nguội không? Tôi thấy bảng tên của bạn."
+   },
+   {
+    "speaker": "you",
+    "phrase": "1"
+   },
+   {
+    "speaker": "other",
+    "en": "Great! Do you have fresh bread from the bakery? I came early for fresh bread.",
+    "vi": "Tuyệt! Quầy bánh mì có bánh mì mới nướng không? Tôi đến sớm để mua bánh mì tươi."
+   },
+   {
+    "speaker": "you",
+    "phrase": "2"
+   },
+   {
+    "speaker": "other",
+    "en": "Yes, one loaf of fresh bread, please! And I need deli meat and cheese for lunch.",
+    "vi": "Vâng, cho tôi một ổ bánh mì tươi nhé! Và tôi cần ít thịt nguội với phô mai cho bữa trưa."
+   },
+   {
+    "speaker": "you",
+    "phrase": "3"
+   },
+   {
+    "speaker": "other",
+    "en": "Sliced turkey and some sliced ham, please! I love fresh deli ham.",
+    "vi": "Cho tôi gà tây thái lát và một ít giăm bông thái lát nhé! Tôi rất thích giăm bông tươi."
+   },
+   {
+    "speaker": "you",
+    "phrase": "4"
+   },
+   {
+    "speaker": "other",
+    "en": "Thin sliced ham and thin sliced turkey, please. How much are the turkey and bread?",
+    "vi": "Giăm bông thái mỏng và gà tây thái mỏng nhé. Gà tây và bánh mì bao nhiêu tiền?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "7"
+   },
+   {
+    "speaker": "other",
+    "en": "Six fifty plus three fifty — and yes, I would love the bread sliced too!",
+    "vi": "6 đô 50 cộng 3 đô 50 — và vâng, tôi cũng muốn cắt lát bánh mì luôn!"
+   },
+   {
+    "speaker": "you",
+    "phrase": "5"
+   },
+   {
+    "speaker": "other",
+    "en": "Ten dollars for the sliced turkey and fresh bread! I will pay by card at checkout — thank you!",
+    "vi": "10 đô cho gà tây thái lát và bánh mì tươi! Tôi sẽ trả thẻ ở quầy tính tiền — cảm ơn bạn!"
+   },
+   {
+    "speaker": "you",
+    "phrase": "10"
+   }
+  ],
+  "gist": {
+   "line": 8,
+   "question": {
+    "vi": "Susan muốn thái giăm bông và gà tây như thế nào?"
+   },
+   "options": [
+    {
+     "vi": "Thái lát mỏng (thin sliced)."
+    },
+    {
+     "vi": "Thái lát dày (thick sliced)."
+    },
+    {
+     "vi": "Để nguyên miếng không cắt."
+    }
+   ],
+   "answer": 0
+  }
+ },
+ "chunks": [
+  "1",
+  "2",
+  "3",
+  "4",
+  "5"
+ ],
+ "listenPick": [
+  {
+   "phrase": "1",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Chào mừng bạn đến quầy bánh mì và thịt nguội!"
+    },
+    {
+     "vi": "Bạn cần thêm gì ở quầy bánh mì hay thịt nguội nữa không?"
+    },
+    {
+     "vi": "Bạn có muốn cắt lát bánh mì luôn không ạ?"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "3",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Bạn muốn lấy gà tây thái lát hay giăm bông thái lát ạ?"
+    },
+    {
+     "vi": "Giăm bông thái lát mỏng hay lát dày ạ?"
+    },
+    {
+     "vi": "Xin chờ một chút ạ. Tôi sẽ gói giăm bông cho bạn."
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "5",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Gà tây và bánh mì của bạn đây — tổng 10 đô ạ."
+    },
+    {
+     "vi": "Hôm nay quầy bánh mì có bánh mì mới nướng tươi ạ."
+    },
+    {
+     "vi": "Gà tây quầy deli 6 đô 50, còn bánh mì 3 đô 50."
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "2",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "4",
+   "kind": "meaning"
+  }
+ ],
+ "roleplays": [
+  {
+   "id": "market-bakery-deli",
+   "icon": "🥖",
+   "title": {
+    "en": "Serve Susan at bakery and deli",
+    "vi": "Phục vụ Susan ở quầy bánh & deli"
+   },
+   "goal": {
+    "en": "Welcome Susan, offer fresh bread, sliced turkey and ham, ask thin or thick, and give the $10 total.",
+    "vi": "Chào Susan, mời bánh mì tươi, gà tây/giăm bông thái lát, hỏi mỏng hay dày và báo tổng 10 đô."
+   },
+   "character": "susan",
+   "mood": "greeting",
+   "turns": [
+    {
+     "other": {
+      "en": "Hi! Is the bakery and deli open?",
+      "vi": "Chào bạn! Quầy bánh mì và thịt nguội mở rồi phải không?"
+     },
+     "you": [
+      "1"
+     ],
+     "hint": {
+      "vi": "Chào mừng đến quầy bánh mì và thịt nguội"
+     },
+     "mood": "greeting"
+    },
+    {
+     "other": {
+      "en": "Do you have fresh bread today?",
+      "vi": "Hôm nay có bánh mì tươi không?"
+     },
+     "you": [
+      "2"
+     ],
+     "hint": {
+      "vi": "Nói có bánh mì tươi từ quầy bánh mì"
+     },
+     "reply": {
+      "en": "Great, one loaf of fresh bread from the bakery!",
+      "vi": "Tuyệt, một ổ bánh mì tươi từ quầy bánh!"
+     }
+    },
+    {
+     "other": {
+      "en": "I also need some deli meat for lunch.",
+      "vi": "Tôi cũng cần ít thịt nguội cho bữa trưa."
+     },
+     "you": [
+      "3"
+     ],
+     "hint": {
+      "vi": "Hỏi muốn gà tây hay giăm bông thái lát"
+     }
+    },
+    {
+     "other": {
+      "en": "Sliced ham and sliced turkey, please.",
+      "vi": "Cho tôi giăm bông thái lát và gà tây thái lát."
+     },
+     "you": [
+      "4"
+     ],
+     "hint": {
+      "vi": "Hỏi thái lát mỏng hay dày"
+     },
+     "reply": {
+      "en": "Thin sliced ham and turkey, please!",
+      "vi": "Thái lát mỏng nhé!"
+     }
+    },
+    {
+     "other": {
+      "en": "How much are the deli turkey and bread?",
+      "vi": "Gà tây deli và bánh mì bao nhiêu tiền?"
+     },
+     "you": [
+      "7"
+     ],
+     "hint": {
+      "vi": "Nói gà tây 6 đô 50, bánh mì 3 đô 50"
+     }
+    },
+    {
+     "other": {
+      "en": "Thanks! Is it ready?",
+      "vi": "Cảm ơn! Xong chưa ạ?"
+     },
+     "you": [
+      "5"
+     ],
+     "hint": {
+      "vi": "Đưa gà tây và bánh mì, báo tổng 10 đô"
+     },
+     "mood": "happy"
+    }
+   ]
+  }
+ ],
+ "sos": {
+  "title": {
+   "en": "When serving at bakery or deli",
+   "vi": "Khi phục vụ ở quầy bánh hay deli"
+  },
+  "phrases": [
+   "8",
+   "6",
+   "9"
+  ]
+ }
+}

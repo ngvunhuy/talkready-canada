@@ -1,0 +1,487 @@
+{
+ "schemaVersion": 1,
+ "id": "market-04",
+ "version": 1,
+ "status": "complete",
+ "icon": "📅",
+ "title": {
+  "en": "Market 4 · Dates and freshness",
+  "vi": "Market 4 · Hạn sử dụng và độ tươi"
+ },
+ "canDo": {
+  "en": "I can check best-before dates, rotate old stock to the front and fresh stock to the back, and pull expired items.",
+  "vi": "Tôi có thể kiểm tra hạn sử dụng, xoay hàng cũ ra trước hàng mới vào sau, và lấy hàng hết hạn ra khỏi kệ."
+ },
+ "taskOutcome": {
+  "en": "You checked the dates, rotated old stock to the front, put fresh stock behind, and pulled expired items.",
+  "vi": "Bạn đã kiểm tra hạn sử dụng, xoay hàng cũ ra trước, xếp hàng tươi ra sau và gỡ hàng hết hạn.",
+  "can": {
+   "en": "Check dates and rotate stock",
+   "vi": "Kiểm tra hạn dùng và xoay vòng hàng"
+  }
+ },
+ "missions": [
+  {
+   "id": "market-dates",
+   "en": "Check the best-before date on a milk carton or bread bag at home and say “I will check the date and rotate the stock.” Tap Done when you did it.",
+   "vi": "Xem hạn sử dụng trên hộp sữa hoặc túi bánh mì ở nhà và nói “I will check the date and rotate the stock.” Làm xong thì chạm Xong."
+  }
+ ],
+ "hero": {
+  "character": "sara",
+  "scene": "store",
+  "hookEn": "Fresh stock just arrived. Sara shows you how to check dates and rotate.",
+  "hookVi": "Hàng mới vừa về. Sara chỉ bạn cách xem hạn dùng và xoay vòng hàng."
+ },
+ "sceneCard": {
+  "place": {
+   "vi": "Kệ hàng tươi siêu thị"
+  },
+  "goal": {
+   "vi": "Hôm nay: kiểm tra hạn dùng, xoay hàng cũ ra trước, hàng tươi ra sau và loại bỏ hàng hết hạn."
+  }
+ },
+ "words": [
+  {
+   "word": "date",
+   "vi": "ngày, hạn sử dụng",
+   "picture": "📅",
+   "stress": "DATE",
+   "lineRef": "1"
+  },
+  {
+   "word": "fresh",
+   "vi": "tươi, mới",
+   "picture": "🌿",
+   "stress": "FRESH",
+   "lineRef": "2"
+  },
+  {
+   "word": "check",
+   "vi": "kiểm tra",
+   "picture": "🔍",
+   "stress": "CHECK",
+   "lineRef": "1"
+  },
+  {
+   "word": "expired",
+   "vi": "hết hạn",
+   "picture": "⛔",
+   "stress": "exPIRED",
+   "lineRef": "3"
+  },
+  {
+   "word": "rotate",
+   "vi": "xoay vòng hàng (cũ trước mới sau)",
+   "picture": "🔄",
+   "stress": "ROtate",
+   "lineRef": "2"
+  },
+  {
+   "word": "old",
+   "vi": "cũ (hạn gần hơn)",
+   "picture": "⏳",
+   "stress": "OLD",
+   "lineRef": "4"
+  }
+ ],
+ "soundFocus": {
+  "target": "final-consonants",
+  "titleVi": "Âm cuối",
+  "titleEn": "Final sounds",
+  "tipVi": "Đọc rõ âm cuối: t trong date và rotate, k trong check, d trong old.",
+  "items": [
+   "date",
+   "check",
+   "old"
+  ],
+  "endings": {
+   "date": "t",
+   "check": "k",
+   "old": "d"
+  }
+ },
+ "roles": {
+  "you": {
+   "en": "Stocker",
+   "vi": "Nhân viên sắp hàng"
+  },
+  "other": {
+   "en": "Coworker",
+   "vi": "Đồng nghiệp"
+  }
+ },
+ "phrases": [
+  {
+   "id": "1",
+   "n": 1,
+   "en": "I always check the date first.",
+   "vi": "Tôi luôn kiểm tra hạn sử dụng trước.",
+   "keywords": [
+    "check",
+    "date"
+   ]
+  },
+  {
+   "id": "2",
+   "n": 2,
+   "en": "I will rotate the fresh stock to the back.",
+   "vi": "Tôi sẽ xoay hàng tươi mới ra phía sau.",
+   "keywords": [
+    "rotate",
+    "fresh",
+    "back"
+   ]
+  },
+  {
+   "id": "3",
+   "n": 3,
+   "en": "This item is expired. I will pull it.",
+   "vi": "Món này hết hạn rồi. Tôi sẽ lấy nó ra.",
+   "keywords": [
+    "expired",
+    "pull"
+   ]
+  },
+  {
+   "id": "4",
+   "n": 4,
+   "en": "Put the old date at the front.",
+   "vi": "Đặt hàng có hạn cũ ra phía trước.",
+   "keywords": [
+    "old",
+    "date",
+    "front"
+   ]
+  },
+  {
+   "id": "5",
+   "n": 5,
+   "en": "The date is still fresh and good.",
+   "vi": "Hạn dùng vẫn còn mới và tốt.",
+   "keywords": [
+    "date",
+    "fresh",
+    "good"
+   ]
+  },
+  {
+   "id": "6",
+   "n": 6,
+   "en": "Where do expired items go?",
+   "vi": "Hàng hết hạn để ở đâu ạ?",
+   "keywords": [
+    "where",
+    "expired"
+   ]
+  },
+  {
+   "id": "7",
+   "n": 7,
+   "en": "Let me check the date on this box.",
+   "vi": "Để tôi kiểm tra hạn sử dụng trên hộp này.",
+   "keywords": [
+    "check",
+    "date",
+    "box"
+   ]
+  },
+  {
+   "id": "8",
+   "n": 8,
+   "en": "Got it! Thank you.",
+   "vi": "Tôi hiểu rồi! Cảm ơn.",
+   "keywords": [
+    "got",
+    "thank"
+   ]
+  },
+  {
+   "id": "9",
+   "n": 9,
+   "en": "Sorry, can you check this date with me?",
+   "vi": "Xin lỗi, bạn xem hạn dùng này cùng tôi được không?",
+   "keywords": [
+    "check",
+    "date"
+   ]
+  },
+  {
+   "id": "10",
+   "n": 10,
+   "en": "All the old stock is at the front now.",
+   "vi": "Toàn bộ hàng hạn cũ đã ở phía trước rồi.",
+   "keywords": [
+    "old",
+    "stock",
+    "front"
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "en": "Canadian packages use “BB” for “Best Before” (e.g., 2026 DE 20). Always rotate: old dates in front, fresh dates in back (FIFO: First In, First Out).",
+   "vi": "Bao bì ở Canada ghi “BB” nghĩa là “Best Before” (tốt nhất trước ngày…). Luôn xoay vòng: hạn cũ ra trước, hạn mới vào sau."
+  },
+  {
+   "en": "Never leave expired food on the shelf — pull it right away and put it in the back-room bin for manager Dave.",
+   "vi": "Không bao giờ để đồ ăn hết hạn trên kệ — lấy ra ngay và cho vào thùng ở phòng sau cho quản lý Dave."
+  }
+ ],
+ "dialogue": {
+  "title": {
+   "en": "Checking dates and rotating stock",
+   "vi": "Kiểm tra hạn dùng và xoay vòng hàng"
+  },
+  "character": "sara",
+  "lines": [
+   {
+    "speaker": "other",
+    "en": "Before you stock this cold dairy shelf, check every date on the yogurt and butter.",
+    "vi": "Trước khi châm kệ sữa lạnh này, kiểm tra hết hạn dùng trên sữa chua và bơ nhé."
+   },
+   {
+    "speaker": "you",
+    "phrase": "1"
+   },
+   {
+    "speaker": "other",
+    "en": "Good! Look at this yogurt — the date passed yesterday. It is expired.",
+    "vi": "Tốt! Nhìn hộp sữa chua này kìa — hạn qua hôm qua rồi. Hết hạn rồi."
+   },
+   {
+    "speaker": "you",
+    "phrase": "3"
+   },
+   {
+    "speaker": "other",
+    "en": "Yes, put expired items in the red bin in the back room for manager Dave.",
+    "vi": "Đúng, bỏ hàng hết hạn vào thùng đỏ ở phòng sau cho quản lý Dave nhé."
+   },
+   {
+    "speaker": "you",
+    "phrase": "4"
+   },
+   {
+    "speaker": "other",
+    "en": "Exactly! Old date at the front, and rotate the fresh butter and yogurt behind it.",
+    "vi": "Chính xác! Hạn cũ ra trước, còn xoay bơ và sữa chua mới ra phía sau."
+   },
+   {
+    "speaker": "you",
+    "phrase": "2"
+   },
+   {
+    "speaker": "other",
+    "en": "How about this pack of butter? Check the date — is it expired or fresh?",
+    "vi": "Còn gói bơ này thì sao? Xem hạn dùng — hết hạn hay còn tươi?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "5"
+   },
+   {
+    "speaker": "other",
+    "en": "Great! Always rotate the dairy stock so every shelf stays cold, fresh, and neat.",
+    "vi": "Tuyệt! Luôn xoay vòng hàng khu sữa để kệ nào cũng lạnh, tươi và gọn gàng nhé."
+   },
+   {
+    "speaker": "you",
+    "phrase": "10"
+   }
+  ],
+  "gist": {
+   "line": 4,
+   "question": {
+    "vi": "Hàng hết hạn cần bỏ vào đâu?"
+   },
+   "options": [
+    {
+     "vi": "Thùng đỏ ở phòng sau cho quản lý Dave."
+    },
+    {
+     "vi": "Xếp ra phía trước kệ giảm giá."
+    },
+    {
+     "vi": "Để trên xe đẩy ở đầu dãy."
+    }
+   ],
+   "answer": 0
+  }
+ },
+ "chunks": [
+  "1",
+  "2",
+  "3",
+  "4",
+  "5"
+ ],
+ "listenPick": [
+  {
+   "phrase": "1",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Tôi luôn kiểm tra hạn sử dụng trước."
+    },
+    {
+     "vi": "Hạn dùng vẫn còn mới và tốt."
+    },
+    {
+     "vi": "Hàng hết hạn để ở đâu ạ?"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "2",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Tôi sẽ xoay hàng tươi mới ra phía sau."
+    },
+    {
+     "vi": "Đặt hàng có hạn cũ ra phía trước."
+    },
+    {
+     "vi": "Để tôi kiểm tra hạn sử dụng trên hộp này."
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "3",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Món này hết hạn rồi. Tôi sẽ lấy nó ra."
+    },
+    {
+     "vi": "Toàn bộ hàng hạn cũ đã ở phía trước rồi."
+    },
+    {
+     "vi": "Xin lỗi, bạn xem hạn dùng này cùng tôi được không?"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "4",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "5",
+   "kind": "meaning"
+  }
+ ],
+ "roleplays": [
+  {
+   "id": "market-dates",
+   "icon": "📅",
+   "title": {
+    "en": "Rotate stock with Sara",
+    "vi": "Xoay vòng hàng cùng Sara"
+   },
+   "goal": {
+    "en": "Check dates, pull expired stock, put old dates in front and fresh stock in back.",
+    "vi": "Kiểm tra hạn dùng, gỡ hàng hết hạn, đặt hàng cũ ra trước và hàng mới ra sau."
+   },
+   "character": "sara",
+   "mood": "listening",
+   "turns": [
+    {
+     "other": {
+      "en": "What do you do first before you stock the cold dairy shelf?",
+      "vi": "Bạn làm gì đầu tiên trước khi sắp hàng lên kệ sữa lạnh?"
+     },
+     "you": [
+      "1"
+     ],
+     "hint": {
+      "vi": "Nói tôi luôn kiểm tra hạn sử dụng trước"
+     }
+    },
+    {
+     "other": {
+      "en": "Look, this yogurt date was two days ago — it is expired!",
+      "vi": "Nhìn kìa, hạn sữa chua này từ hai hôm trước — hết hạn rồi!"
+     },
+     "you": [
+      "3"
+     ],
+     "hint": {
+      "vi": "Nói món này hết hạn, tôi sẽ lấy ra"
+     },
+     "reply": {
+      "en": "Good catch! Never leave expired stock out.",
+      "vi": "Phát hiện tốt! Đừng bao giờ để hàng hết hạn trên kệ."
+     }
+    },
+    {
+     "other": {
+      "en": "Where does the old date go when we rotate?",
+      "vi": "Khi xoay vòng thì hàng hạn cũ để ở đâu?"
+     },
+     "you": [
+      "4"
+     ],
+     "hint": {
+      "vi": "Nói đặt hàng hạn cũ ra phía trước"
+     }
+    },
+    {
+     "other": {
+      "en": "And where do you put the fresh butter and yogurt?",
+      "vi": "Còn bơ và sữa chua mới để ở đâu?"
+     },
+     "you": [
+      "2"
+     ],
+     "hint": {
+      "vi": "Nói sẽ xoay hàng tươi ra phía sau"
+     },
+     "reply": {
+      "en": "Yes, rotate fresh stock to the back.",
+      "vi": "Đúng, xoay hàng tươi ra phía sau."
+     }
+    },
+    {
+     "other": {
+      "en": "Check this butter date — it is next month. Is it expired or fresh?",
+      "vi": "Xem hạn bơ này — tận tháng sau. Hết hạn hay còn tươi?"
+     },
+     "you": [
+      "5"
+     ],
+     "hint": {
+      "vi": "Nói hạn dùng vẫn còn mới và tốt"
+     }
+    },
+    {
+     "other": {
+      "en": "Is the old stock rotated now?",
+      "vi": "Hàng cũ đã xoay xong chưa?"
+     },
+     "you": [
+      "10"
+     ],
+     "hint": {
+      "vi": "Nói toàn bộ hàng cũ đã ở phía trước"
+     },
+     "mood": "happy"
+    }
+   ]
+  }
+ ],
+ "sos": {
+  "title": {
+   "en": "When you are unsure about a date",
+   "vi": "Khi không chắc về hạn sử dụng"
+  },
+  "phrases": [
+   "9",
+   "6",
+   "7"
+  ]
+ }
+}
