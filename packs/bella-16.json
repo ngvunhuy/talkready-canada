@@ -283,8 +283,8 @@
    },
    {
     "speaker": "other",
-    "en": "Okay, I appreciate that. Will you remake it?",
-    "vi": "Được, tôi cảm ơn. Bạn sẽ làm lại chứ?"
+    "en": "Mike checked the ingredients and clean pan with Tony, so a remake is safe. Will you remake it?",
+    "vi": "Mike đã kiểm tra nguyên liệu và khay sạch với Tony nên làm lại sẽ an toàn. Bạn sẽ làm lại chứ?"
    },
    {
     "speaker": "you",
@@ -457,8 +457,8 @@
     },
     {
      "other": {
-      "en": "Thanks for handling this safely.",
-      "vi": "Cảm ơn bạn đã xử lý an toàn."
+      "en": "Mike checked the kitchen and clean pan, so a remake is safe. Thanks for handling this safely.",
+      "vi": "Mike đã kiểm tra bếp và khay sạch nên làm lại sẽ an toàn. Cảm ơn bạn đã xử lý an toàn."
      },
      "you": [
       "7"
