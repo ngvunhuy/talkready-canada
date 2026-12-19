@@ -98,7 +98,8 @@ const IDIOM_ONE = new Set(["moment", "second", "sec", "more", "thing"]);
 
 // Extract numbers as { val: "12", label: "twelve" } from text.
 // allowTree: when the target expects "three" (3), "tree" (th→t) is read as 3.
-export function extractNumbers(text, allowTree = false) {
+// allowOh: when the target expects a zero digit (e.g. phone number "306-555-0142"), "oh" adjacent to digits is read as 0.
+export function extractNumbers(text, allowTree = false, allowOh = false) {
   const raw = String(text || "").toLowerCase().replace(/[’‘]/g, "'").replace(/\$/g, " ")
     .replace(/(\d)\.(\d)/g, "$1__DEC__$2").replace(/[^a-z0-9_]+/g, " ").replace(/__DEC__/g, ".");
   const toks = raw.trim().split(/\s+/).filter(Boolean);
@@ -127,7 +128,7 @@ export function extractNumbers(text, allowTree = false) {
         continue;
       }
     }
-    if (t === "oh") {
+    if (t === "oh" && allowOh) {
       const prev = toks[i - 1], nxt = toks[i + 1];
       const isNum = x => x && (/^\d+$/.test(x) || x in NUM_WORDS || x === "oh");
       if (isNum(prev) || isNum(nxt)) {
@@ -186,7 +187,8 @@ function checkCritical(targetText, heardText, exact) {
   const tNums = extractNumbers(targetText, false);
   if (tNums.length) {
     const wantsThree = tNums.some(n => n.val === "3" || (n.digits && n.digits.includes("3")));
-    const hNums = extractNumbers(heardText, !exact && wantsThree);
+    const wantsZero = /0|\bzero\b/i.test(targetText);
+    const hNums = extractNumbers(heardText, !exact && wantsThree, wantsZero);
     const isCodeOrTime = tNums.some(n => n.digits && n.digits.length >= 3) || /\d:\d\d/.test(targetText);
     const tSeq = tNums.map(n => n.digits || n.val).join("");
     const hSeq = hNums.map(n => n.digits || n.val).join("");
