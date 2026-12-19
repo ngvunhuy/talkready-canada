@@ -3534,6 +3534,30 @@ async function main() {
         JSON.stringify({ rqCount: rqList.length, hasFull: !!rqFull, hasSimple: !!rqSimple, cap: dueCap.length, wordSlots: srs.WORD_SLOTS }),
         rqList.length >= 1 && !!rqFull && !!rqSimple && /Ready to review|Sẵn sàng ôn lại/.test(rqFullTxt) && /Ready to review|Sẵn sàng ôn lại/.test(rqSimpleTxt) &&
         !/wrong words/i.test(rqFullTxt + rqSimpleTxt) && dueCap.length <= 20 && srs.WORD_SLOTS === 8);
+
+      // Devin Review regression guards: #/drill/ready route, simple_picker_guest=false toggle, unsupported SR anticipation pause.
+      let readyTarget = "";
+      await renderReview(view, h => { readyTarget = h; });
+      const rbtn = view.querySelector("#rv-ready-go");
+      if (rbtn) rbtn.click();
+      config.setProfile(prevId, "simple_mode", true);
+      config.setGlobal("simple_picker_guest", false);
+      renderPicker(view, () => {});
+      const hiddenWhenOff = !view.querySelector("#pk-guest");
+      config.setGlobal("simple_picker_guest", undefined);
+      config.setProfile(prevId, "simple_mode", undefined);
+      const SR1 = window.SpeechRecognition, SR2 = window.webkitSpeechRecognition;
+      window.SpeechRecognition = undefined; window.webkitSpeechRecognition = undefined;
+      let unsupShown = false;
+      try {
+        const rUnsup = runLesson(view, w01, { steps: ["speechCheck"], onExit() {} });
+        const wb = view.querySelector("#sc-wait");
+        unsupShown = !!wb && !wb.hidden && !!view.querySelector("#sc-done") && !!view.querySelector("#sc-type");
+        rUnsup.destroy();
+      } finally { window.SpeechRecognition = SR1; window.webkitSpeechRecognition = SR2; }
+      check("ENH-1 review guards: #rv-ready-go -> #/drill/ready, simple_picker_guest=false hides Guest, anticipation pause runs without SpeechRecognition " +
+        JSON.stringify({ readyTarget, hiddenWhenOff, unsupShown }),
+        readyTarget === "#/drill/ready" && hiddenWhenOff && unsupShown);
     } finally {
       config.setProfile(prevId, "simple_mode", undefined);
       proto.play = realPlay; if (synth) synth.speak = realSpeak;
