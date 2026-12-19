@@ -67,10 +67,16 @@ export async function renderHome(root, go) {
   const due = srs.dueCount();
   const next = nextPack(open);
   const cb = comebackLevel(), fresh = freshPack(open, next), letter = currentRecap(packs, next);
+  const welcomeCard = !state.onboarded ? '<section class="card welcome-card" id="home-welcome">' +
+    '<div class="label">' + bi("First line with Mai", "Câu đầu tiên cùng Mai") + "</div>" +
+    "<p>" + bi("Practise one real workplace line for café or Bella Pizza shifts – or pick any situation below.",
+      "Luyện thử một câu tiếng Anh đi làm cho ca quán cà phê hoặc Bella Pizza – hoặc chọn bất kỳ tình huống nào bên dưới.") + "</p>" +
+    button({ en: "Try your first line", vi: "Thử câu đầu tiên", icon: "🎤", kind: "secondary", id: "home-welcome-go" }) +
+    "</section>" : "";
   root.innerHTML =
     '<div class="screen dash">' +
       homeHero(next, next ? button({ en: "Continue", vi: "Học tiếp", icon: "▶", kind: "primary", id: "home-start" }) : emptyNote()) +
-      recapCard(letter) + comebackCard(cb, { next, fresh }) +
+      welcomeCard + recapCard(letter) + comebackCard(cb, { next, fresh }) +
       '<section class="today-card">' +
         '<div class="ring-wrap">' + goalRing(goalProgress(), mins + " / " + goal + " min") +
           '<div class="ring-label">' + (rec.goalMet ? "✓" : "<b>" + mins + "</b>/" + goal) + '<span class="vi">' + (rec.goalMet ? "Xong!" : "phút") + "</span></div></div>" +
@@ -100,6 +106,8 @@ export async function renderHome(root, go) {
       button({ en: "Review" + (due ? " · " + due + " due now" : ""), vi: due ? "Ôn tập · " + due + " thẻ đến hạn" : "Ôn tập", icon: "🔁", kind: "secondary", id: "home-review" }) +
     "</div>";
   if (next) root.querySelector("#home-start").onclick = () => go("#/lesson/" + next.id);
+  const wg = root.querySelector("#home-welcome-go");
+  if (wg) wg.onclick = () => go("#/welcome");
   root.querySelector("#home-review").onclick = () => go("#/review");
   root.querySelector("#home-map").onclick = () => go("#/map");
   root.querySelectorAll("[data-pack]").forEach(b => b.onclick = () => go("#/pack/" + b.dataset.pack));

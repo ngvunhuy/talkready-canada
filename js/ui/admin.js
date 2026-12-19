@@ -226,8 +226,8 @@ async function renderConfig(root, go, pid) {
       h("Simple mode", "Chế độ đơn giản") +
       '<label class="toggle"><input type="checkbox" id="ad-simple" data-pflag="simple_mode"' + (config.isSimple(prof.id) ? " checked" : "") + "><span>" +
         "Chế độ đơn giản / Simple mode</span></label>" +
-      note("3 tabs (Review opens from Today), Vietnamese-first tab labels, large text, no welcome page. Only changes what " + prof.name + " sees: lessons, progress and review cards stay exactly the same.",
-        "3 thẻ (Ôn tập mở từ Hôm nay), nhãn tiếng Việt trước, chữ lớn, bỏ trang giới thiệu. Chỉ đổi giao diện " + prof.name + " nhìn thấy: bài học, tiến độ và thẻ ôn tập giữ nguyên.") +
+      note("4 tabs (Vietnamese-first labels), large text, straight to Home. Only changes what " + prof.name + " sees: lessons, progress and review cards stay exactly the same.",
+        "4 thẻ (nhãn tiếng Việt trước), chữ lớn, vào thẳng trang chính. Chỉ đổi giao diện " + prof.name + " nhìn thấy: bài học, tiến độ và thẻ ôn tập giữ nguyên.") +
       h("Listening", "Nghe") +
       note("Product default for every profile, including Simple mode: each lesson opens with the scene card, then " + prof.name + " hears the whole conversation with the English hidden, " +
         "answers one meaning question (no score), and only then reads the lines. This has no switch.",

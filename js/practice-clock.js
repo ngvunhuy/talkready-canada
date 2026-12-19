@@ -20,7 +20,7 @@ export function practiceClock({ who, where, visible, add, now = Date.now }) {
   };
 }
 
-// The timer gate: practice counts once first-run setup is done, or from the first screen in Simple mode (a profile or Guest alike).
-export const practiceCounts = () => state.onboarded || isSimple();
+// The timer gate: practice counts once first-run setup is done or placement was skipped, or from the first screen in Simple mode (a profile or Guest alike).
+export const practiceCounts = () => !!(state.onboarded || isSimple() || (state.learn && state.learn.placementOffered));
 // One timer tick through the gate: what the app's 5-second interval runs.
 export const practiceTick = (clock, sec) => (practiceCounts() ? clock.tick(sec) : null);
