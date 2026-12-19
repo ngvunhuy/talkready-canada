@@ -14,10 +14,12 @@ export const speechStepsOff = () => !state.settings.recognition || !cfg("speech_
 export function canRecognize() { return rec.supported && !speechStepsOff(); }
 
 const FAIL = {
-  "no-speech": ["I didn't hear anything. That's OK – choose how to continue.",
-    "Mình chưa nghe thấy gì. Không sao – hãy chọn cách tiếp tục."],
-  "not-allowed": ["The microphone is not allowed. To allow it, tap the lock icon next to the web address and turn on Microphone, then try again. Or say it aloud and tap “I said it”.",
-    "Micro chưa được cho phép. Để bật, chạm biểu tượng ổ khóa cạnh địa chỉ web và bật Micro, rồi thử lại. Hoặc nói to rồi chạm “Tôi đã nói”."],
+  "no-speech": ["I didn't hear anything. Wait for “Listening…”, hold the phone closer, or choose how to continue.",
+    "Mình chưa nghe thấy gì. Chờ hiện “Đang nghe…”, đưa điện thoại gần hơn, hoặc chọn cách tiếp tục."],
+  "not-allowed": ["The microphone is not allowed. Tap the microphone below after allowing access in your browser, or choose how to continue.",
+    "Micro chưa được cho phép. Hãy bật quyền Micro trong trình duyệt rồi chạm nút micro bên dưới, hoặc chọn cách tiếp tục."],
+  aborted: ["Tap the microphone button below to speak, or choose how to continue.",
+    "Chạm nút micro bên dưới để nói, hoặc chọn cách tiếp tục."],
   "audio-capture": ["No microphone was found. Say it aloud and tap “I said it”, or type your answer.",
     "Không tìm thấy micro. Hãy nói to rồi chạm “Tôi đã nói”, hoặc gõ câu trả lời."],
   network: ["The speech check needs the internet right now. Say it aloud and tap “I said it”, or type your answer.",
@@ -31,7 +33,7 @@ const FAIL = {
   other: ["The speech check didn't work this time. Choose how to continue.",
     "Lần này không kiểm tra giọng nói được. Hãy chọn cách tiếp tục."],
 };
-const ALIAS = { "service-not-allowed": "not-allowed", aborted: "no-speech", "start-failed": "unsupported", "language-not-supported": "unsupported" };
+const ALIAS = { "service-not-allowed": "not-allowed", "start-failed": "unsupported", "language-not-supported": "unsupported" };
 export const failCode = code => { const c = ALIAS[code] || code; return FAIL[c] ? c : "other"; };
 const lbl = (en, vi) => (isSimple() ? biVi(en, vi) : bi(en, vi));
 
@@ -190,6 +192,23 @@ export function mountSpeakCheck(el, opts) {
     $("#sc-type").onclick = () => fallback({ retry: () => startListening(), startType: true });
   }
 
+  // Prominent tap-to-talk recovery for not-allowed / service-not-allowed / immediate aborted (iOS Safari).
+  function renderTapToTalk(rawCode) {
+    const c = failCode(rawCode);
+    opts.onFail && opts.onFail(c);
+    const msg = '<p class="feedback try" role="status" data-code="' + c + '">' + lbl(FAIL[c][0], FAIL[c][1]) + "</p>";
+    paint("speak", "tap-to-talk", noticeHtml() + (opts.bar ? "" : msg),
+      (opts.bar ? msg : "") +
+      button({ en: "Tap and speak", vi: "Chạm rồi nói", icon: "🎤", kind: "primary mic", id: "sc-mic", viFirst }) +
+      '<div class="paths paths-2">' +
+        button({ en: "I said it ✓", vi: "Tôi đã nói", kind: "path", id: "sc-done", viFirst }) +
+        button({ en: "Type it", vi: "Gõ câu trả lời", icon: "⌨️", kind: "path", id: "sc-type", viFirst }) +
+      "</div>");
+    $("#sc-mic").onclick = () => startListening();
+    $("#sc-done").onclick = selfPass;
+    $("#sc-type").onclick = () => fallback({ retry: () => startListening(), startType: true });
+  }
+
   // auto: the one automatic retry after an empty result (nothing heard), before the "I didn't hear anything" card.
   async function startListening(auto = false) {
     const my = ++run;
@@ -215,13 +234,18 @@ export function mountSpeakCheck(el, opts) {
       $("#sc-stop").onclick = () => { stopped = true; rec.stop(); };
       $("#sc-done").onclick = () => { run++; selfPass(); };
     };
-    await releaseAudio(); // the shared player / speech synthesis must let go of the audio session first (iOS)
+    await releaseAudio(); // wait for model playback to finish + settle before opening the mic (iOS)
     if (!alive || my !== run) return;
     rec.listen({ onOpen, onInterim: t => { const l = $("#sc-live"); if (l) l.textContent = "“" + t + "”"; } })
       .then(({ transcripts, lang }) => {
         if (!alive || my !== run) return;
-        const r = judge(keywords, transcripts, opts.accept, opts.exact, modelText);
-        r.transcripts = transcripts; r.lang = lang;
+        const clean = (transcripts || []).filter(t => t && String(t).trim());
+        if (!clean.length) {
+          if (!auto && !stopped) return startListening(true);
+          return fallback({ code: "no-speech", retry: () => startListening() });
+        }
+        const r = judge(keywords, clean, opts.accept, opts.exact, modelText);
+        r.transcripts = clean; r.lang = lang;
         r.partial = !!r.nearMiss;
         if (r.critical) { opts.onAttempt && opts.onAttempt(r); return fallback({ code: "critical", heard: r, retry: () => startListening() }); }
         if (!r.pass && !r.nearMiss) { opts.onAttempt && opts.onAttempt(r); return fallback({ code: "nomatch", heard: r, retry: () => startListening() }); }
@@ -232,7 +256,12 @@ export function mountSpeakCheck(el, opts) {
       .catch(err => {
         if (!alive || my !== run) return;
         const code = (err && err.code) || "other";
-        if (!auto && !stopped && failCode(code) === "no-speech") return startListening(true);
+        if (code === "not-allowed" || code === "service-not-allowed" || (code === "aborted" && err && err.immediate)) {
+          return renderTapToTalk(code);
+        }
+        if (!auto && !stopped && (failCode(code) === "no-speech" || (code === "aborted" && !(err && err.immediate)))) {
+          return startListening(true);
+        }
         fallback({ code, retry: () => startListening() });
       });
   }
@@ -260,6 +289,7 @@ export function mountSpeakCheck(el, opts) {
 
   if (speechStepsOff()) fallback({ forced: true });
   else if (!rec.supported) fallback({ code: "unsupported" });
+  else if (opts.autoStart) startListening(false);
   else renderIdle();
   return { destroy() { alive = false; run++; rec.abort(); } };
 }
