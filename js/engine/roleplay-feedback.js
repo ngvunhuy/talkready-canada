@@ -17,7 +17,7 @@ export function rpWellLine(pack, d) {
     : { en: "You did the task with " + with_.en + " in role-play", vi: "Bạn đã làm được việc với " + with_.vi + " trong phần đóng vai" };
 }
 
-export function buildFeedback(rp, results) {
+export function buildFeedback(rp, results, level = 1) {
   const n = rp.turns.length;
   const spoken = r => r && !r.self && !r.typed; // typed answers are checked too, but are not "said"
   const recTurns = results.filter(spoken);
@@ -26,12 +26,15 @@ export function buildFeedback(rp, results) {
   const sos = results.filter(r => r && r.sos).length;
   const assisted = results.filter(r => r && r.assisted).length;
   // Task outcome. Verified = the key words were checked (spoken or typed, repair pattern included); "I said it" is a
-  // self-pass and a near miss is a partial: neither is a failure, neither is verified. Reached = no reply ended
-  // missed and at least half the replies were verified. The scene always finishes either way.
+  // self-pass and a near miss is a partial: neither is a failure, neither is verified.
+  // Product decision (18/12): self-pass counts toward "reached" at Supported level (1) only;
+  // Standard (2) and Challenge (3) keep the verified rule (≥half replies verified). The scene always finishes either way.
   const verified = r => r && r.pass && !r.self;
+  const selfOrVerified = r => r && (r.pass || r.self);
   const missedTurn = r => !r || (!r.pass && !r.self && !r.partial);
   const verifiedN = results.filter(verified).length;
-  const reached = results.length === n && !results.some(missedTurn) && verifiedN >= Math.ceil(n / 2);
+  const qualifyingN = level <= 1 ? results.filter(selfOrVerified).length : verifiedN;
+  const reached = results.length === n && !results.some(missedTurn) && qualifyingN >= Math.ceil(n / 2);
   const well = [reached ? { en: "You reached the goal: " + rp.goal.en, vi: "Bạn đã đạt mục tiêu: " + rp.goal.vi }
     : { en: "You went through the whole scene.", vi: "Bạn đã đi hết cảnh." }];
   if (recTurns.length && firstTry) well.push({ en: "You said the key words first time in " + firstTry + " of " + n + " replies.", vi: "Bạn nói đúng từ khóa ngay lần đầu ở " + firstTry + " trên " + n + " câu." });

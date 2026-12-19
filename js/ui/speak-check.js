@@ -1,9 +1,9 @@
 // "Say it" widget: keyword-spotting speech check with an honest "I heard: ..." readout.
 // Never shows a percentage or pronunciation score.
-// RULE: speech recognition NEVER blocks progress. After any failed attempt the learner gets three equal paths:
-// Try again, "I said it" (self-check, completes the step) and "Type it" (checked with the same keyword logic).
+// RULE: speech recognition NEVER blocks progress. "I said it ✓" is always one tap in the sticky bar,
+// and after any failed attempt the learner gets Try again / "I said it ✓" / "Type it".
 import { state, save } from "../storage.js";
-import { cfg } from "../admin-config.js";
+import { cfg, isSimple } from "../admin-config.js";
 import * as rec from "../speech/recognition.js";
 import { releaseAudio } from "../speech/tts.js";
 import { keywordsFor, check } from "../speech/keywords.js";
@@ -26,19 +26,22 @@ const FAIL = {
     "Trình duyệt này không kiểm tra giọng nói được. Hãy nói to rồi chạm “Tôi đã nói”, hoặc gõ câu trả lời."],
   nomatch: ["I heard you, but not the key words yet. Listen to the model, then choose how to continue.",
     "Mình nghe được bạn, nhưng chưa có từ khóa. Nghe câu mẫu rồi chọn cách tiếp tục."],
+  critical: ["Check the order detail above. Listen to the model, then choose how to continue.",
+    "Hãy kiểm tra lại chi tiết đơn hàng ở trên. Nghe câu mẫu rồi chọn cách tiếp tục."],
   other: ["The speech check didn't work this time. Choose how to continue.",
     "Lần này không kiểm tra giọng nói được. Hãy chọn cách tiếp tục."],
 };
 const ALIAS = { "service-not-allowed": "not-allowed", aborted: "no-speech", "start-failed": "unsupported", "language-not-supported": "unsupported" };
 export const failCode = code => { const c = ALIAS[code] || code; return FAIL[c] ? c : "other"; };
+const lbl = (en, vi) => (isSimple() ? biVi(en, vi) : bi(en, vi));
 
 // One-time (per profile) reassurance the first time recognition fails.
 function noticeHtml() {
   if (state.settings.recNoticeShown) return "";
   state.settings.recNoticeShown = true;
   save();
-  return '<div class="card notice" role="note"><div class="label">💡 ' + bi("Good to know", "Bạn nên biết") + "</div>" +
-    "<p>" + bi("You can always practise speaking by listening, repeating aloud and tapping “I said it”. The microphone check is optional.",
+  return '<div class="card notice" role="note"><div class="label">💡 ' + lbl("Good to know", "Bạn nên biết") + "</div>" +
+    "<p>" + lbl("You can always practise speaking by listening, repeating aloud and tapping “I said it”. The microphone check is optional.",
       "Bạn luôn có thể luyện nói bằng cách nghe, nhắc lại thành tiếng và chạm “Tôi đã nói”. Kiểm tra bằng micro là không bắt buộc.") + "</p></div>";
 }
 
@@ -47,27 +50,22 @@ const chips = r => '<div class="chips">' +
   r.missing.map(k => '<span class="chip miss">○ ' + esc(k) + "</span>").join("") + "</div>";
 
 export const heardBox = (r, typed) => '<div class="heard"><div class="heard-label">' +
-  (typed ? bi("You typed:", "Bạn đã gõ:") : bi("I heard:", "Mình nghe được:")) + "</div>" +
+  (typed ? lbl("You typed:", "Bạn đã gõ:") : lbl("I heard:", "Mình nghe được:")) + "</div>" +
   '<div class="heard-text">“' + esc(r.heard || "…") + "”</div>" + chips(r) + "</div>";
 
-// Fallback panel: three equal paths. Used after a failed attempt, in "speech steps off" mode,
-// and by any speaking step (e.g. Shadow) whose microphone path failed.
-// opts: { phrases, who, code?, heard?: result, retry?: fn, forced?: bool, onStart, onAttempt, onDone, onFail }
-// onStart runs when a new attempt begins (speaking or typing), so callers can clear the previous attempt's feedback.
-// opts.tryMsg: { en, vi } shown instead of the generic message after a recognised answer without the key words.
 // opts.accept: extra keyword sets that also count as a pass (e.g. repair + confirm on off-script turns).
-export function judge(keywords, transcripts, accept, exact) {
-  const r = check(keywords, transcripts, exact);
+export function judge(keywords, transcripts, accept, exact, target) {
+  const r = check(keywords, transcripts, exact, target ? { target } : {});
   if (r.pass || !accept) return r;
   for (const ks of accept) {
-    const a = check(ks, transcripts);
-    if (a.pass) return Object.assign(r, { pass: true, partial: false, repair: true, matched: a.matched, missing: [] });
+    const a = check(ks, transcripts, exact);
+    if (a.pass) return Object.assign(r, { pass: true, partial: false, nearMiss: false, critical: null, repair: true, matched: a.matched, missing: [] });
   }
   return r;
 }
 
-// opts.bar: an element (a direct child of the step body, class "action-bar") that holds the widget's buttons, so they
-// stay on screen while the feedback above them scrolls. Without it everything renders in el, as before.
+// opts.bar: an element (class "action-bar") that holds the widget's buttons so they stay pinned at the bottom
+// while content above scrolls. Without it everything renders in el.
 function painter(el, bar) {
   const paint = (cls, st, info, acts) => {
     const open = '<div class="' + cls + '" data-state="' + st + '">';
@@ -84,6 +82,7 @@ export function mountFallback(el, opts) {
   const modelText = opts.phrases.map(p => p.en).join(" ");
   el.dataset.model = modelText;
   const { paint, $ } = painter(el, opts.bar);
+  const viFirst = isSimple();
   const finish = r => { opts.onAttempt && opts.onAttempt(r); opts.onDone && opts.onDone(r); };
   const code = opts.code ? failCode(opts.code) : null;
   const notice = code && !opts.forced ? noticeHtml() : "";
@@ -92,18 +91,23 @@ export function mountFallback(el, opts) {
   // opts.listen: false (or a function returning false) hides the model's listen buttons on this panel.
   const listenOK = () => (typeof opts.listen === "function" ? opts.listen() : opts.listen !== false);
   function renderPanel() {
+    const crit = opts.heard && opts.heard.critical;
     const msg = opts.forced
-      ? '<p class="feedback">' + bi("Say it out loud, then tap “I said it” – or type it.", "Hãy nói to, rồi chạm “Tôi đã nói” – hoặc gõ câu trả lời.") + "</p>"
-      : code ? '<p class="feedback try" role="status" data-code="' + code + '">' + (code === "nomatch" && opts.tryMsg ? biVi(opts.tryMsg) : bi(FAIL[code][0], FAIL[code][1])) + "</p>"
-      : '<p class="feedback">' + bi("Say it out loud. Then listen and compare.", "Hãy nói to. Sau đó nghe và so sánh.") + "</p>";
-    // With an action bar the one-line message sits right above the three paths, so it is never scrolled away.
+      ? '<p class="feedback">' + lbl("Say it out loud, then tap “I said it” – or type it.", "Hãy nói to, rồi chạm “Tôi đã nói” – hoặc gõ câu trả lời.") + "</p>"
+      : crit ? '<p class="feedback try" role="status" data-code="critical">' + lbl(crit.en, crit.vi) + "</p>"
+      : code ? '<p class="feedback try" role="status" data-code="' + code + '">' + (code === "nomatch" && opts.tryMsg ? biVi(opts.tryMsg) : lbl(FAIL[code][0], FAIL[code][1])) + "</p>"
+      : '<p class="feedback">' + lbl("Say it out loud. Then listen and compare.", "Hãy nói to. Sau đó nghe và so sánh.") + "</p>";
+    const showModelCard = (code === "nomatch" || code === "critical") && listenOK();
     paint("speak fallback", opts.forced ? "self" : code ? "fail" : "self",
       notice + (opts.bar ? "" : msg) + (opts.heard ? heardBox(opts.heard) : "") +
-      (listenOK() ? listenRow(modelText, opts.who || "you", { line: opts.line }) : ""),
-      (opts.bar ? msg : "") + '<div class="paths">' +
-        (opts.retry ? button({ en: "Try again", vi: "Thử lại", icon: "🎤", kind: "path", id: "sc-retry" }) : "") +
-        button({ en: "I said it ✓", vi: "Tôi đã nói", kind: "path", id: "sc-done" }) +
-        button({ en: "Type it", vi: "Gõ câu trả lời", icon: "⌨️", kind: "path", id: "sc-type" }) +
+      (showModelCard
+        ? '<div class="card model-line"><div class="label">' + lbl("Model line", "Câu mẫu") + '</div><div class="en">' + esc(modelText) + "</div>" +
+          listenRow(modelText, opts.who || "you", { line: opts.line }) + "</div>"
+        : listenOK() ? listenRow(modelText, opts.who || "you", { line: opts.line }) : ""),
+      (opts.bar ? msg : "") + '<div class="paths' + (opts.retry ? "" : " paths-2") + '">' +
+        (opts.retry ? button({ en: "Try again", vi: "Thử lại", icon: "🎤", kind: "path", id: "sc-retry", viFirst }) : "") +
+        button({ en: "I said it ✓", vi: "Tôi đã nói", kind: "path", id: "sc-done", viFirst }) +
+        button({ en: "Type it", vi: "Gõ câu trả lời", icon: "⌨️", kind: "path", id: "sc-type", viFirst }) +
       "</div>");
     if ($("#sc-retry")) $("#sc-retry").onclick = opts.retry;
     $("#sc-done").onclick = () => finish({ self: true, pass: true, heard: "", matched: [], missing: [] });
@@ -113,17 +117,17 @@ export function mountFallback(el, opts) {
   function renderType(prev) {
     opts.onStart && opts.onStart();
     paint("speak typed", "type",
-      '<label class="type-label" for="sc-input">' + bi("Type your answer in English", "Gõ câu trả lời bằng tiếng Anh") + "</label>" +
+      '<label class="type-label" for="sc-input">' + lbl("Type your answer in English", "Gõ câu trả lời bằng tiếng Anh") + "</label>" +
       '<input id="sc-input" class="text-in" type="text" lang="en" autocomplete="off" autocapitalize="sentences" spellcheck="false" enterkeyhint="done">' +
       '<p class="tiny muted" id="sc-type-msg" role="status"></p>',
-      button({ en: "Check", vi: "Kiểm tra", kind: "primary", id: "sc-check" }) +
-      '<button class="link" id="sc-back">' + bi("Back to the options", "Quay lại các lựa chọn") + "</button>");
+      button({ en: "Check", vi: "Kiểm tra", kind: "primary", id: "sc-check", viFirst }) +
+      '<button class="link" id="sc-back">' + lbl("Back to the options", "Quay lại các lựa chọn") + "</button>");
     const input = $("#sc-input");
     if (typeof prev === "string") input.value = prev;
     const submit = () => {
       const text = input.value.trim();
-      if (!text) { $("#sc-type-msg").innerHTML = bi("Type a few words first.", "Hãy gõ vài từ trước."); return; }
-      renderTyped(judge(keywords, [text], opts.accept, opts.exact));
+      if (!text) { $("#sc-type-msg").innerHTML = lbl("Type a few words first.", "Hãy gõ vài từ trước."); return; }
+      renderTyped(judge(keywords, [text], opts.accept, opts.exact, modelText));
     };
     $("#sc-check").onclick = submit;
     input.onkeydown = e => { if (e.key === "Enter") submit(); };
@@ -133,25 +137,27 @@ export function mountFallback(el, opts) {
 
   function renderTyped(r) {
     r.typed = true;
-    const partial = !r.pass && r.matched.length > 0;
+    const partial = !!r.nearMiss;
     opts.onAttempt && opts.onAttempt(Object.assign({ partial }, r));
     if (r.pass && opts.doneOnPass) return opts.onDone && opts.onDone(r);
-    paint("speak", "typed-" + (r.pass ? "pass" : partial ? "partial" : "miss"), heardBox(r, true) +
-      (r.pass
-        ? '<p class="feedback good">' + bi("Nice! Your answer has the key words.", "Tốt lắm! Câu trả lời có đủ từ khóa.") + "</p>"
+    const fb = r.pass
+      ? '<p class="feedback good">' + lbl("Nice! Your answer has the key words.", "Tốt lắm! Câu trả lời có đủ từ khóa.") + "</p>"
+      : r.critical
+        ? '<p class="feedback try" role="status" data-code="critical">' + lbl(r.critical.en, r.critical.vi) + "</p>"
         : partial
-          ? '<p class="feedback good">' + bi("Good try! You have some of the key words. Compare with the model line, then say it aloud.", "Cố gắng tốt! Bạn có một số từ khóa. So sánh với câu mẫu rồi nói to nhé.") + "</p>"
-          : '<p class="feedback try">' + bi("Not quite yet. Compare with the model line and say it aloud.", "Chưa đúng lắm. So sánh với câu mẫu rồi nói to nhé.") + "</p>") +
-      (r.pass ? "" : '<div class="card model-line"><div class="label">' + bi("Model line", "Câu mẫu") + '</div><div class="en">' + esc(modelText) + "</div>" +
+          ? '<p class="feedback good">' + lbl("Good try! You have most of the key words. Compare with the model line, then say it aloud.", "Cố gắng tốt! Bạn đã có gần đủ từ khóa. So sánh với câu mẫu rồi nói to nhé.") + "</p>"
+          : '<p class="feedback try">' + lbl("Not quite yet. Compare with the model line and say it aloud.", "Chưa đúng lắm. So sánh với câu mẫu rồi nói to nhé.") + "</p>";
+    paint("speak", "typed-" + (r.pass ? "pass" : partial ? "partial" : "miss"), heardBox(r, true) + fb +
+      (r.pass ? "" : '<div class="card model-line"><div class="label">' + lbl("Model line", "Câu mẫu") + '</div><div class="en">' + esc(modelText) + "</div>" +
         listenRow(modelText, opts.who || "you", { line: opts.line }) + "</div>"),
-      (r.pass ? "" : '<button class="link" id="sc-type">' + bi("Type it again", "Gõ lại") + "</button>") +
-      button({ en: "Continue", vi: "Tiếp tục", kind: "primary", id: "sc-next" }));
+      (r.pass ? "" : '<button class="link" id="sc-type">' + lbl("Type it again", "Gõ lại") + "</button>") +
+      button({ en: "Continue", vi: "Tiếp tục", kind: "primary", id: "sc-next", viFirst }));
     $("#sc-next").onclick = () => opts.onDone && opts.onDone(r);
     const again = $("#sc-type");
     if (again) again.onclick = () => renderType(r.heard);
   }
 
-  renderPanel();
+  if (opts.startType) renderType(); else renderPanel();
 }
 
 // opts: { phrases: [phrase], onStart(), onAttempt(result), onDone(result), onFail(code), who, doneOnPass?, bar? }
@@ -161,17 +167,27 @@ export function mountSpeakCheck(el, opts) {
   const modelText = opts.phrases.map(p => p.en).join(" ");
   el.dataset.model = modelText;
   const { paint, $ } = painter(el, opts.bar);
+  const viFirst = isSimple();
   let alive = true, run = 0;
 
   function finish(result) { rec.abort(); opts.onDone && opts.onDone(result); }
+  const selfPass = () => {
+    const r = { self: true, pass: true, heard: "", matched: [], missing: [] };
+    opts.onAttempt && opts.onAttempt(r);
+    finish(r);
+  };
   const fallback = extra => mountFallback(el, Object.assign({ phrases: opts.phrases, line: opts.line, accept: opts.accept, exact: opts.exact, tryMsg: opts.tryMsg, doneOnPass: opts.doneOnPass, who: opts.who, listen: opts.listen, bar: opts.bar, onStart: opts.onStart, onAttempt: opts.onAttempt, onDone: finish, onFail: opts.onFail }, extra));
 
   function renderIdle() {
     paint("speak", "idle", "",
-      button({ en: "Tap and speak", vi: "Chạm rồi nói", icon: "🎤", kind: "primary mic", id: "sc-mic" }) +
-      '<button class="link" id="sc-self">' + bi("Can't speak now? Self-check or type", "Không nói được? Tự kiểm tra hoặc gõ") + "</button>");
+      button({ en: "Tap and speak", vi: "Chạm rồi nói", icon: "🎤", kind: "primary mic", id: "sc-mic", viFirst }) +
+      '<div class="paths paths-2">' +
+        button({ en: "I said it ✓", vi: "Tôi đã nói", kind: "path", id: "sc-done", viFirst }) +
+        button({ en: "Type it", vi: "Gõ câu trả lời", icon: "⌨️", kind: "path", id: "sc-type", viFirst }) +
+      "</div>");
     $("#sc-mic").onclick = () => startListening();
-    $("#sc-self").onclick = () => fallback({ retry: () => startListening() });
+    $("#sc-done").onclick = selfPass;
+    $("#sc-type").onclick = () => fallback({ retry: () => startListening(), startType: true });
   }
 
   // auto: the one automatic retry after an empty result (nothing heard), before the "I didn't hear anything" card.
@@ -181,31 +197,34 @@ export function mountSpeakCheck(el, opts) {
     let stopped = false;
     // Until the mic is really open (audio released AND recognition started) nothing invites speech: words said in
     // that window would be lost. On the automatic retry the "say it once more" prompt also waits for the open mic.
-    const missed = auto ? '<p class="tiny muted" id="sc-missed">' + bi("I didn't catch that.", "Mình chưa nghe rõ.") + "</p>" : "";
-    const again = auto ? '<p class="tiny muted" id="sc-again">' + bi("I didn't catch that. Say it once more.", "Mình chưa nghe rõ. Nói lại một lần nữa nhé.") + "</p>" : "";
+    const missed = auto ? '<p class="tiny muted" id="sc-missed">' + lbl("I didn't catch that.", "Mình chưa nghe rõ.") + "</p>" : "";
+    const again = auto ? '<p class="tiny muted" id="sc-again">' + lbl("I didn't catch that. Say it once more.", "Mình chưa nghe rõ. Nói lại một lần nữa nhé.") + "</p>" : "";
     paint("speak", "preparing", "",
       '<button class="btn primary mic preparing" id="sc-prep" disabled><span class="btn-ico" aria-hidden="true">⏳</span>' +
-        '<span class="btn-txt">' + bi("Getting ready…", "Đang chuẩn bị…") + '</span><span class="mic-done tiny">' + bi("Wait a moment", "Chờ một chút") + "</span></button>" + missed);
+        '<span class="btn-txt">' + lbl("Getting ready…", "Đang chuẩn bị…") + '</span><span class="mic-done tiny">' + lbl("Wait a moment", "Chờ một chút") + "</span></button>" + missed);
     // The live words sit next to the pulsing button (in the action bar when there is one): never below the fold.
     const onOpen = () => {
       if (!alive || my !== run) return;
       paint("speak", "listening", "",
         '<button class="btn primary mic listening" id="sc-stop"><span class="btn-ico pulse" aria-hidden="true">🎤</span>' +
-          '<span class="btn-txt">' + bi("Listening… speak now", "Đang nghe… hãy nói") + '</span><span class="mic-done tiny">' + bi("Tap when you finish", "Nói xong thì chạm") + "</span></button>" +
-        '<div class="heard live"><div class="heard-label">' + bi("I heard:", "Mình nghe được:") + "</div>" +
-          '<div class="heard-text" id="sc-live" aria-live="polite">…</div>' + again + "</div>");
+          '<span class="btn-txt">' + lbl("Listening… speak now", "Đang nghe… hãy nói") + '</span><span class="mic-done tiny">' + lbl("Tap when you finish", "Nói xong thì chạm") + "</span></button>" +
+        '<div class="heard live"><div class="heard-label">' + lbl("I heard:", "Mình nghe được:") + "</div>" +
+          '<div class="heard-text" id="sc-live" aria-live="polite">…</div>' + again + "</div>" +
+        '<div class="paths paths-1">' + button({ en: "I said it ✓", vi: "Tôi đã nói", kind: "path", id: "sc-done", viFirst }) + "</div>");
       // Tapping the pulsing button ends the session but KEEPS what was heard (abort would throw it away).
       $("#sc-stop").onclick = () => { stopped = true; rec.stop(); };
+      $("#sc-done").onclick = () => { run++; selfPass(); };
     };
     await releaseAudio(); // the shared player / speech synthesis must let go of the audio session first (iOS)
     if (!alive || my !== run) return;
     rec.listen({ onOpen, onInterim: t => { const l = $("#sc-live"); if (l) l.textContent = "“" + t + "”"; } })
       .then(({ transcripts, lang }) => {
         if (!alive || my !== run) return;
-        const r = judge(keywords, transcripts, opts.accept, opts.exact);
+        const r = judge(keywords, transcripts, opts.accept, opts.exact, modelText);
         r.transcripts = transcripts; r.lang = lang;
-        r.partial = !r.pass && r.matched.length > 0;
-        if (!r.pass && !r.partial) { opts.onAttempt && opts.onAttempt(r); return fallback({ code: "nomatch", heard: r, retry: () => startListening() }); }
+        r.partial = !!r.nearMiss;
+        if (r.critical) { opts.onAttempt && opts.onAttempt(r); return fallback({ code: "critical", heard: r, retry: () => startListening() }); }
+        if (!r.pass && !r.nearMiss) { opts.onAttempt && opts.onAttempt(r); return fallback({ code: "nomatch", heard: r, retry: () => startListening() }); }
         opts.onAttempt && opts.onAttempt(r);
         if (r.pass && opts.doneOnPass) return finish(r);
         renderResult(r);
@@ -221,15 +240,22 @@ export function mountSpeakCheck(el, opts) {
   function renderResult(r) {
     paint("speak", r.pass ? "pass" : "partial", heardBox(r) +
       (r.pass
-        ? '<p class="feedback good">' + bi("Nice! You said the key words.", "Tốt lắm! Bạn đã nói đủ từ khóa.") + "</p>"
-        : '<p class="feedback good">' + bi("Good try! I heard some of the key words. Listen to the model line and say it once more if you like.", "Cố gắng tốt! Mình nghe được một số từ khóa. Nghe câu mẫu và nói lại nếu bạn muốn.") + "</p>" +
-          '<div class="card model-line"><div class="label">' + bi("Model line", "Câu mẫu") + '</div><div class="en">' + esc(modelText) + "</div>" +
+        ? '<p class="feedback good">' + lbl("Nice! You said the key words.", "Tốt lắm! Bạn đã nói đủ từ khóa.") + "</p>"
+        : '<p class="feedback good">' + lbl("Almost there! Listen to the model line and try once more, or continue.", "Gần được rồi! Nghe câu mẫu rồi thử thêm một lần, hoặc tiếp tục nhé.") + "</p>" +
+          '<div class="card model-line"><div class="label">' + lbl("Model line", "Câu mẫu") + '</div><div class="en">' + esc(modelText) + "</div>" +
           listenRow(modelText, opts.who || "you", { line: opts.line }) + "</div>"),
-      (r.pass ? "" : button({ en: "Try again", vi: "Thử lại", icon: "🎤", kind: "secondary", id: "sc-mic" })) +
-      button({ en: "Continue", vi: "Tiếp tục", kind: "primary", id: "sc-next" }));
+      r.pass
+        ? button({ en: "Continue", vi: "Tiếp tục", kind: "primary", id: "sc-next", viFirst })
+        : '<div class="paths paths-2">' +
+            button({ en: "Try again", vi: "Thử lại", icon: "🎤", kind: "path", id: "sc-mic", viFirst }) +
+            button({ en: "I said it ✓", vi: "Tôi đã nói", kind: "path", id: "sc-done", viFirst }) +
+          "</div>" +
+          button({ en: "Continue", vi: "Tiếp tục", kind: "primary", id: "sc-next", viFirst }));
     $("#sc-next").onclick = () => finish(r);
     const m = $("#sc-mic");
     if (m) m.onclick = () => startListening();
+    const d = $("#sc-done");
+    if (d) d.onclick = selfPass;
   }
 
   if (speechStepsOff()) fallback({ forced: true });

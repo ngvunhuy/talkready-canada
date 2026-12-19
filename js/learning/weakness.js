@@ -74,13 +74,13 @@ export function whyDue(cardKey, card, s = state) {
     const order = typeOrder(s);
     const rank = t => { const i = order.indexOf(t); return i < 0 ? 99 : i; };
     const ts = Object.keys(counts).sort((a, b) => rank(a) - rank(b)).map(typeInfo);
-    return { en: "You missed this " + times(week.length, " this week") + " (" + ts.map(t => t.en.toLowerCase()).join(", ") + ")",
-      vi: "Tuần này bạn sai câu này " + week.length + " lần (" + ts.map(t => t.vi.toLowerCase()).join(", ") + ")" };
+    return { en: "Practised with help " + times(week.length, " this week") + " (" + ts.map(t => t.en.toLowerCase()).join(", ") + ")",
+      vi: "Tuần này bạn đã luyện câu này có trợ giúp " + week.length + " lần (" + ts.map(t => t.vi.toLowerCase()).join(", ") + ")" };
   }
   if (it) {
     const t = typeInfo(it.type);
-    return { en: "You missed this " + times(it.misses, "") + " before and haven't fixed it yet (" + t.en.toLowerCase() + ")",
-      vi: "Trước đây bạn sai câu này " + it.misses + " lần, chưa sửa xong (" + t.vi.toLowerCase() + ")" };
+    return { en: "Practised with help " + times(it.misses, "") + " before — let's try again (" + t.en.toLowerCase() + ")",
+      vi: "Trước đây bạn đã luyện câu này có trợ giúp " + it.misses + " lần — thử lại nhé (" + t.vi.toLowerCase() + ")" };
   }
   if (card && card.later) return { en: "From a situation before your starting point, saved for later", vi: "Từ tình huống trước điểm bắt đầu của bạn, để ôn sau" };
   if (card && !card.reps) return cardKey.includes("/w:") ? { en: "New word from your lesson", vi: "Từ mới trong bài học của bạn" }
