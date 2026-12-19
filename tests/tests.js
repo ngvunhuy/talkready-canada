@@ -237,8 +237,8 @@ async function main() {
     renderPicker(el, go);
     const fullPick = !!el.querySelector("#pk-add") && !!el.querySelector("#pk-guest");
     storage.save();
-    check("simple me: only Switch user, Review, Help; no stats/goal/placement/speaking/backup/edit/admin/reset " + JSON.stringify({ meIds, meBad }),
-      meIds === "me-switch,me-review,me-help" && !meBad.length);
+    check("simple me: only Switch user, Review, Speech check mic test, Help; no stats/goal/placement/speaking-toggle/backup/edit/admin/reset " + JSON.stringify({ meIds, meBad }),
+      meIds === "me-switch,me-review,me-mic-test,me-help" && !meBad.length);
     check("simple me: streak line = real streak, situations completed shown, rendering writes no data " + JSON.stringify(lines),
       lines[0] === String(storage.state.streak.count) && /^\d+$/.test(lines[1]) && meUntouched);
     check("simple picker: avatar + name, Add someone, no import, Guest shown by default (Guest parity) and hideable by admin " + JSON.stringify({ pick, guestOff }),
@@ -3955,6 +3955,318 @@ async function main() {
       proto.play = realPlay; proto.pause = realPause;
       if (synth) { synth.speak = realSpeak; synth.cancel = realCancel; }
       window.confirm = realConfirm;
+      view.remove();
+    }
+  }
+
+  // ---- FIX-speech: reliable recognition (final/interim settle, all alternatives, no audio collision, iOS tap-to-talk, lang fallback, onstart timeout, onerror rescue, Me diagnostics, Words First slow help) ----
+  {
+    const config = await import("../js/admin-config.js");
+    const rec = await import("../js/speech/recognition.js");
+    const tts = await import("../js/speech/tts.js");
+    const { mountSpeakCheck } = await import("../js/ui/speak-check.js");
+    const { renderMe } = await import("../js/ui/me.js");
+    const { runLesson } = await import("../js/engine/lesson-engine.js");
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+    const until = async (fn, ms = 6000) => { const t0 = performance.now(); while (!fn() && performance.now() - t0 < ms) await wait(20); return fn(); };
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    const realSR = SR && { start: SR.prototype.start, stop: SR.prototype.stop, abort: SR.prototype.abort };
+    const proto = HTMLMediaElement.prototype, realPlay = proto.play, realPause = proto.pause;
+    const synth = window.speechSynthesis, realSpeak = synth && synth.speak, realCancel = synth && synth.cancel;
+    const prevSettle = tts.release.settleMs;
+    const prevTiming = rec.timing ? Object.assign({}, rec.timing) : null;
+    const recWas = storage.state.settings.recognition;
+    const view = Object.assign(document.createElement("div"), { id: "fix-speech-view" });
+    document.body.appendChild(view);
+    const cc = await loadPack("cafe-counter");
+    try {
+      storage.startGuest();
+      storage.state.settings.recognition = true;
+      tts.release.settleMs = 40;
+      if (rec.resetLangPreference) rec.resetLangPreference();
+
+      if (SR) {
+        const box = document.createElement("div");
+        const bar = document.createElement("div");
+        bar.className = "action-bar";
+        view.appendChild(box);
+        view.appendChild(bar);
+        const mkRes = (alts, isFinal) => {
+          const arr = alts.map(t => ({ transcript: t, confidence: 0.9 }));
+          arr.isFinal = !!isFinal;
+          return arr;
+        };
+        let script = [], starts = [], lastRec = null;
+        SR.prototype.start = function () {
+          lastRec = this;
+          starts.push({ lang: this.lang, maxAlternatives: this.maxAlternatives, at: performance.now() });
+          const step = script.shift() || (() => this.onend && this.onend());
+          setTimeout(() => step(this), 10);
+        };
+        SR.prototype.stop = function () { setTimeout(() => this.onend && this.onend(), 10); };
+        SR.prototype.abort = function () {};
+        const milkPhrase = [{ en: "milk", keywords: ["milk"] }];
+        const mountMilk = () => {
+          box.innerHTML = ""; bar.innerHTML = "";
+          return mountSpeakCheck(box, { phrases: milkPhrase, bar, onDone() {} });
+        };
+
+        // 1. Interim wrong ("me") then final correct ("milk") passes (never aborts on first interim).
+        starts = [];
+        script = [r => {
+          r.onstart && r.onstart();
+          r.onresult({ results: [mkRes(["me"], false)] });
+          setTimeout(() => {
+            r.onresult({ results: [mkRes(["milk"], true)] });
+            r.onend && r.onend();
+          }, 120);
+        }];
+        let w = mountMilk();
+        bar.querySelector("#sc-mic").click();
+        await until(() => box.querySelector('[data-state="pass"], [data-state="fail"]'), 3000);
+        const s1 = { pass: !!box.querySelector('[data-state="pass"]'), starts: starts.length, maxAlts: starts[0]?.maxAlternatives };
+        w.destroy();
+        check("FIX-speech (1 - interim wrong then final correct): waits for isFinal, passes with maxAlternatives=5 " + JSON.stringify(s1),
+          s1.pass && s1.starts === 1 && s1.maxAlts === 5);
+
+        // 2. Correct word in alternative 3 passes and "I heard:" shows best alternative ("milk").
+        starts = [];
+        script = [r => {
+          r.onstart && r.onstart();
+          r.onresult({ results: [mkRes(["mill", "mick", "milk", "meek", "silk"], true)] });
+          r.onend && r.onend();
+        }];
+        w = mountMilk();
+        bar.querySelector("#sc-mic").click();
+        await until(() => box.querySelector('[data-state="pass"], [data-state="fail"]'), 3000);
+        const heard2 = (box.querySelector(".heard-text") || {}).textContent || "";
+        const s2 = { pass: !!box.querySelector('[data-state="pass"]'), heard: heard2 };
+        w.destroy();
+        check("FIX-speech (2 - alternative 3 passes): matches alt 3 and 'I heard:' shows best alternative 'milk' " + JSON.stringify(s2),
+          s2.pass && /milk/i.test(s2.heard));
+
+        // 3. Empty interim ("") then final ("milk") passes.
+        starts = [];
+        script = [r => {
+          r.onstart && r.onstart();
+          r.onresult({ results: [mkRes([""], false)] });
+          setTimeout(() => {
+            r.onresult({ results: [mkRes(["milk"], true)] });
+            r.onend && r.onend();
+          }, 100);
+        }];
+        w = mountMilk();
+        bar.querySelector("#sc-mic").click();
+        await until(() => box.querySelector('[data-state="pass"], [data-state="fail"]'), 3000);
+        const s3 = { pass: !!box.querySelector('[data-state="pass"]'), starts: starts.length };
+        w.destroy();
+        check("FIX-speech (3 - empty interim then final): ignores empty interim and passes on final " + JSON.stringify(s3),
+          s3.pass && s3.starts === 1);
+
+        // 4. no-speech auto-retry once then 3-path fallback with hint.
+        starts = [];
+        script = [
+          r => { r.onstart && r.onstart(); r.onerror({ error: "no-speech" }); r.onend && r.onend(); },
+          r => { r.onstart && r.onstart(); r.onerror({ error: "no-speech" }); r.onend && r.onend(); },
+        ];
+        w = mountMilk();
+        bar.querySelector("#sc-mic").click();
+        await until(() => bar.querySelector('[data-state="fail"]'), 3000);
+        const s4 = {
+          starts: starts.length,
+          paths: ["#sc-retry", "#sc-done", "#sc-type"].filter(sel => bar.querySelector(sel)).length,
+          code: (bar.querySelector("[data-code]") || {}).dataset?.code,
+          hint: /Listening|Đang nghe/i.test(bar.textContent || ""),
+        };
+        w.destroy();
+        check("FIX-speech (4 - no-speech auto-retry once then fallback): retries once, shows 3 paths + hint " + JSON.stringify(s4),
+          s4.starts === 2 && s4.paths === 3 && s4.code === "no-speech" && s4.hint);
+
+        // 5. not-allowed shows prominent tap-to-talk mic button (>=56px), no retry loop, plus I said it / Type it.
+        starts = [];
+        script = [r => { r.onerror({ error: "not-allowed" }); }];
+        w = mountMilk();
+        bar.querySelector("#sc-mic").click();
+        await until(() => bar.querySelector('[data-state="tap-to-talk"], [data-state="fail"]'), 3000);
+        const mic5 = bar.querySelector("#sc-mic");
+        const s5 = {
+          state: (bar.querySelector("[data-state]") || {}).dataset?.state,
+          starts: starts.length,
+          hasMic: !!mic5 && mic5.classList.contains("primary") && mic5.getBoundingClientRect().height >= 56,
+          hasDone: !!bar.querySelector("#sc-done"),
+          hasType: !!bar.querySelector("#sc-type"),
+        };
+        w.destroy();
+        check("FIX-speech (5 - not-allowed tap-to-talk): shows prominent >=56px #sc-mic without loop + fallbacks " + JSON.stringify(s5),
+          s5.state === "tap-to-talk" && s5.starts === 1 && s5.hasMic && s5.hasDone && s5.hasType);
+
+        // 6. language-not-supported falls back en-CA -> en-US and remembers en-US for next call.
+        if (rec.resetLangPreference) rec.resetLangPreference();
+        starts = [];
+        script = [
+          r => { r.onerror({ error: "language-not-supported" }); },
+          r => { r.onstart && r.onstart(); r.onresult({ results: [mkRes(["milk"], true)] }); r.onend && r.onend(); },
+          r => { r.onstart && r.onstart(); r.onresult({ results: [mkRes(["milk"], true)] }); r.onend && r.onend(); },
+        ];
+        w = mountMilk();
+        bar.querySelector("#sc-mic").click();
+        await until(() => box.querySelector('[data-state="pass"]'), 3000);
+        w.destroy();
+        w = mountMilk();
+        bar.querySelector("#sc-mic").click();
+        await until(() => box.querySelector('[data-state="pass"]'), 3000);
+        w.destroy();
+        const s6 = { tried: starts.map(x => x.lang), lastLang: rec.lastLang };
+        if (rec.resetLangPreference) rec.resetLangPreference();
+        check("FIX-speech (6 - language-not-supported fallback): en-CA -> en-US and remembers en-US " + JSON.stringify(s6),
+          s6.tried.join(",") === "en-CA,en-US,en-US" && s6.lastLang === "en-US");
+
+        // 7. Timeout measured from onstart (not listen() call).
+        let stopCalledAt = 0, onstartAt = 0;
+        const listenCallAt = performance.now();
+        SR.prototype.stop = function () { stopCalledAt = performance.now(); setTimeout(() => this.onend && this.onend(), 10); };
+        script = [r => {
+          setTimeout(() => {
+            onstartAt = performance.now();
+            r.onstart && r.onstart();
+          }, 180);
+        }];
+        await rec.listen({ maxMs: 140 }).catch(() => {});
+        SR.prototype.stop = function () { setTimeout(() => this.onend && this.onend(), 10); };
+        const s7 = {
+          sinceListen: Math.round(stopCalledAt - listenCallAt),
+          sinceStart: Math.round(stopCalledAt - onstartAt),
+          defaultMaxMs: rec.timing ? rec.timing.maxMs : null,
+        };
+        check("FIX-speech (7 - timeout from onstart): default 12s, timer starts at onstart not listen() " + JSON.stringify(s7),
+          s7.defaultMaxMs === 12000 && s7.sinceListen >= 300 && s7.sinceStart >= 120);
+
+        // 8. onerror without onend resolves/rejects within errorGraceMs (~1s default; tested at 150ms) and maps message.
+        if (rec.timing) rec.timing.errorGraceMs = 150;
+        starts = [];
+        script = [r => { r.onstart && r.onstart(); r.onerror({ error: "network" }); /* no onend! */ }];
+        w = mountMilk();
+        bar.querySelector("#sc-mic").click();
+        await until(() => bar.querySelector('[data-state="fail"]'), 1500);
+        const s8 = {
+          failed: !!bar.querySelector('[data-state="fail"]'),
+          code: (bar.querySelector("[data-code]") || {}).dataset?.code,
+          diagErr: rec.getLastDiag ? rec.getLastDiag()?.error : null,
+        };
+        if (rec.timing && prevTiming) rec.timing.errorGraceMs = prevTiming.errorGraceMs;
+        w.destroy();
+        check("FIX-speech (8 - onerror without onend): settles via rescue timer with mapped network error & diag " + JSON.stringify(s8),
+          s8.failed && s8.code === "network" && s8.diagErr === "network");
+
+        // 9. Playback-not-ended delays listen start (model audio plays to ended, never truncated).
+        let playbackEndedAt = 0, truncated = false, armed = false;
+        proto.play = function () {
+          setTimeout(() => {
+            playbackEndedAt = performance.now();
+            this.onended && this.onended();
+          }, 180);
+          return Promise.resolve();
+        };
+        proto.pause = function () { if (armed && !playbackEndedAt) truncated = true; return realPause.apply(this, arguments); };
+        if (synth) {
+          synth.speak = u => {
+            setTimeout(() => { playbackEndedAt = performance.now(); u.onend && u.onend(); }, 180);
+          };
+          synth.cancel = () => { if (armed && !playbackEndedAt) truncated = true; };
+        }
+        starts = [];
+        script = [r => { r.onstart && r.onstart(); r.onresult({ results: [mkRes(["milk"], true)] }); r.onend && r.onend(); }];
+        tts.speak("milk");
+        armed = true;
+        w = mountMilk();
+        bar.querySelector("#sc-mic").click();
+        await until(() => box.querySelector('[data-state="pass"]'), 3000);
+        const s9 = {
+          playbackEndedAt: Math.round(playbackEndedAt),
+          recStartAt: Math.round(starts[0]?.at || 0),
+          delayedAfterPlayback: !!playbackEndedAt && !!starts[0] && starts[0].at >= playbackEndedAt + tts.release.settleMs - 15,
+          truncated,
+        };
+        w.destroy();
+        proto.play = realPlay; proto.pause = realPause;
+        if (synth) { synth.speak = realSpeak; synth.cancel = realCancel; }
+        check("FIX-speech (9 - playback-not-ended delays listen): awaits playback ended + settle before rec.start() " + JSON.stringify(s9),
+          s9.delayedAfterPlayback && !s9.truncated);
+
+        // 10. Diagnostics on Me screen (Full, Simple, Guest parity) + Words First slow 0.75x replay & sound-focus hint.
+        const diag = rec.getLastDiag ? rec.getLastDiag() : null;
+        const diagShape = !!diag && typeof diag.lang === "string" && Array.isArray(diag.alternatives) && diag.timing && typeof diag.timing.totalMs === "number";
+        const meBox = document.createElement("div");
+        view.appendChild(meBox);
+        renderMe(meBox, () => {});
+        const meGuestFull = !!meBox.querySelector("#me-speech-diag") && !!meBox.querySelector("#me-mic-test") &&
+          /Speech check/.test(meBox.textContent) && /Kiểm tra mic/.test(meBox.textContent);
+        config.setProfile(config.GUEST, "simple_mode", true);
+        await renderMe(meBox, () => {});
+        const meGuestSimple = !!meBox.querySelector("#me-speech-diag") && !!meBox.querySelector("#me-mic-test") &&
+          /Speech check/.test(meBox.textContent) && /Kiểm tra mic/.test(meBox.textContent);
+        config.setProfile(config.GUEST, "simple_mode", undefined);
+
+        // Words First single-word help on first failed attempt (0.75x replay + sound-focus hint for "milk").
+        const wfRates = [];
+        proto.play = function () { wfRates.push(this.playbackRate); setTimeout(() => this.onended && this.onended(), 10); return Promise.resolve(); };
+        if (synth) synth.speak = u => { wfRates.push(u.rate); setTimeout(() => u.onend && u.onend(), 10); };
+        const wfView = document.createElement("div");
+        view.appendChild(wfView);
+        const wfRun = runLesson(wfView, cc, { steps: ["words"], onExit() {} });
+        await until(() => wfView.querySelector("#wf-known"), 2000);
+        // Advance from coffee (index 0) to milk (index 1) so soundFocus.endings["milk"] = "k" is tested.
+        while (wfView.querySelector(".words-first") && wfView.querySelector(".words-first").dataset.word !== "milk") {
+          wfView.querySelector("#wf-known").click();
+          await wait(20);
+        }
+        wfRates.length = 0;
+        await until(() => wfView.querySelector("#wf-bar #sc-mic"), 2000);
+        starts = [];
+        script = [r => { r.onstart && r.onstart(); r.onresult({ results: [mkRes(["banana"], true)] }); r.onend && r.onend(); }];
+        wfView.querySelector("#wf-bar #sc-mic").click();
+        await until(() => wfView.querySelector("#wf-hint") && !wfView.querySelector("#wf-hint").hidden, 3000);
+        const wfHintTxt = (wfView.querySelector("#wf-hint") || {}).textContent || "";
+        const wfHelped = wfRates.some(r => Math.abs(r - 0.75) < 0.05) && /0\.75/.test(wfHintTxt) && /-k/.test(wfHintTxt);
+        wfRun.destroy();
+        check("FIX-speech (10 - Me diagnostics parity + Words First 0.75x help): diag recorded, Full/Simple/Guest Me panel, slow replay + sound-focus hint " +
+          JSON.stringify({ diagShape, meGuestFull, meGuestSimple, wfHelped, wfRates, wfHintTxt }),
+          diagShape && meGuestFull && meGuestSimple && wfHelped);
+
+        // 11. Interim settle calls r.stop() and accepts a corrected isFinal result delivered before onend.
+        starts = [];
+        script = [r => {
+          r.onstart && r.onstart();
+          r.onresult({ results: [mkRes(["mint"], false)] });
+          r.stop = () => {
+            setTimeout(() => {
+              r.onresult({ results: [mkRes(["milk"], true)] });
+              r.onend && r.onend();
+            }, 15);
+          };
+        }];
+        const res11 = await rec.listen();
+        check("FIX-speech (11 - interim stop delivers corrected final): r.stop() waits for final result before settling " + JSON.stringify(res11.transcripts),
+          Array.isArray(res11.transcripts) && res11.transcripts[0] === "milk");
+
+        // 12. Diagnostics are isolated per profile/Guest session and device writes never overwrite talkready.v2.
+        const v2Before = localStorage.getItem("talkready.v2");
+        const hadDiag = !!rec.getLastDiag();
+        storage.startGuest();
+        const guestFreshDiag = rec.getLastDiag();
+        const v2After = localStorage.getItem("talkready.v2");
+        check("FIX-speech (12 - diag isolation + no talkready.v2 overwrite): fresh guest sees null, v2 untouched " + JSON.stringify({ hadDiag, guestFreshDiag, v2Same: v2Before === v2After }),
+          hadDiag && guestFreshDiag === null && v2Before === v2After);
+      }
+    } finally {
+      tts.release.settleMs = prevSettle;
+      if (rec.timing && prevTiming) Object.assign(rec.timing, prevTiming);
+      if (rec.resetLangPreference) rec.resetLangPreference();
+      proto.play = realPlay; proto.pause = realPause;
+      if (synth) { synth.speak = realSpeak; synth.cancel = realCancel; }
+      if (realSR) Object.assign(SR.prototype, realSR);
+      storage.state.settings.recognition = recWas;
+      tts.stop();
       view.remove();
     }
   }
