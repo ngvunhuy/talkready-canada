@@ -115,7 +115,7 @@ export default {
       "</div>";
 
     // ---- 0. BEGINNER: exchange by exchange — hear (English hidden), then reveal line by line with tappable words ----
-    let k = 0;
+    let k = Math.min(Math.max(0, ctx.initialSub || 0), Math.max(0, exchanges.length - 1));
     async function playEx(r, onLine) {
       const t = ++token;
       rate = r;
@@ -131,6 +131,7 @@ export default {
     const exHead = () => '<p class="counter dx-count" lang="vi">' + biVi("Part " + (k + 1) + " of " + exchanges.length, "Đoạn " + (k + 1) + " / " + exchanges.length) + "</p>";
     function exHear() {
       ctx.sub(k, exchanges.length + 1);
+      ctx.saveSub && ctx.saveSub(k);
       body.innerHTML =
         '<div class="listen-first dx" data-phase="chunk-hear" data-ex="' + k + '">' + exHead() +
           '<p class="gist-line" lang="vi">' + esc(d.title.vi) + "</p>" + stageHTML() +
@@ -359,8 +360,13 @@ export default {
     }
 
     // No recording and no voice: skip the exchanges (nothing to hear); the listen-first step says so and leads to reading.
-    if (beginner) canHear(lines.map((_, i) => lineRef(pack, i))).then(ok => (ok ? exHear() : listenFirst()));
-    else listenFirst();
+    if (beginner) {
+      const initToken = token;
+      canHear(lines.map((_, i) => lineRef(pack, i))).then(ok => {
+        if (initToken !== token) return;
+        ok ? exHear() : listenFirst();
+      });
+    } else listenFirst();
   },
 };
 
@@ -373,12 +379,14 @@ export const wordsFirst = {
   render(body, ctx) {
     const { pack } = ctx;
     const words = wordsOf(pack).slice(0, 8);
-    let i = 0, widget = null;
+    let i = Math.min(Math.max(0, ctx.initialSub || 0), Math.max(0, words.length - 1)), widget = null;
     ctx.setCleanup(() => { if (widget) widget.destroy(); stop(); });
     function show() {
+      stop();
       if (widget) { widget.destroy(); widget = null; }
       if (i >= words.length) return ctx.next();
       ctx.sub(i, words.length);
+      ctx.saveSub && ctx.saveSub(i);
       const w = words[i], line = wordLine(pack, w);
       body.innerHTML = '<div class="words-first" data-word="' + esc(wordId(w)) + '">' +
         '<div class="wf-dots" role="img" aria-label="' + (i + 1) + " / " + words.length + '">' +

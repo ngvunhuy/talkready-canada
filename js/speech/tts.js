@@ -3,12 +3,14 @@
 // (en-CA, en-US, en-GB, other English). Every character in packs/characters.json gets a cast voice + pitch/rate.
 import { cfg, onConfigChange } from "../admin-config.js";
 import { hasLine, playLine, stopAudio, loadManifest, primeAudio, playing } from "./audio.js";
+import { stopPlayback } from "./recorder.js";
 const synth = typeof window !== "undefined" ? window.speechSynthesis : null;
 const listeners = new Set();
 const voiceListeners = new Set();
 let ranked = [];
 let cast = { you: null, other: null, chars: {} };
 let castData = { order: [], profiles: {} };
+let ttsToken = 0;
 
 export const supported = !!(synth && typeof SpeechSynthesisUtterance !== "undefined");
 
@@ -143,6 +145,7 @@ export function speak(text, opts = {}) {
 function speakTTS(text, { rate = cfg("tts_rate_default"), who = "you", voiceName = "", fallback = null } = {}, notify = true) {
   if (notify) listeners.forEach(fn => fn());
   if (!supported) return Promise.resolve(false);
+  const my = ++ttsToken;
   synth.cancel();
   return new Promise(resolve => {
     const u = new SpeechSynthesisUtterance(cleanForSpeech(text));
@@ -157,7 +160,7 @@ function speakTTS(text, { rate = cfg("tts_rate_default"), who = "you", voiceName
     // A network voice (e.g. Google, offline) can fail: retry once on the best on-device voice, same pitch/rate.
     const local = v && !v.localService && !fallback ? ranked.find(x => x.localService) : null;
     u.onerror = e => {
-      if (local && !done && !/interrupted|canceled/.test((e && e.error) || "")) { done = true; resolve(speakTTS(text, { rate, who, voiceName, fallback: local }, false)); }
+      if (my === ttsToken && local && !done && !/interrupted|canceled/.test((e && e.error) || "")) { done = true; resolve(speakTTS(text, { rate, who, voiceName, fallback: local }, false)); }
       else finish(false);
     };
     // Safety net: some mobile browsers never fire onend.
@@ -186,7 +189,7 @@ export async function canHear(lines = []) {
   });
   return synth.getVoices().length > 0;
 }
-export function stop() { stopAudio(); if (supported) synth.cancel(); }
+export function stop() { ttsToken++; stopAudio(); stopPlayback(); if (supported) synth.cancel(); }
 // Before the microphone opens: stop every line and wait until the player and speech synthesis have let go of the audio
 // session (iOS hands the microphone a dead or ducked input while playback still holds it), then a short settle.
 export const release = { settleMs: 300, maxMs: 800 };

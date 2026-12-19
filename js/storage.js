@@ -22,6 +22,7 @@ function defaults() {
     mapLit: [], // D-05: pack ids whose map node already played its light-up (full-mode map only)
     learn: { placement: null, log: [], older: { total: 0, byType: {} }, items: {} }, // js/learning/: starting point, mistake log, drill items
     rpLevels: {},    // packId -> { level: 1|2|3, wins } (js/engine/roleplay-level.js)
+    resume: {},      // packId -> { step, stepName, sub, total, updated } (in-progress mid-lesson position)
   };
 }
 
@@ -126,6 +127,29 @@ export function setRpLevelRec(packId, rec, profileId) {
   if (s === state) save(); else persist();
 }
 
+// ---- mid-lesson resume (per profile + pack); Guest keeps it in session memory only ----
+export function getLessonResume(packId) {
+  const r = state.resume && state.resume[packId];
+  return r && typeof r === "object" && Number.isInteger(r.step) ? clone(r) : null;
+}
+export function setLessonResume(packId, rec) {
+  if (!packId || !rec || !Number.isInteger(rec.step)) return;
+  state.resume = state.resume || {};
+  state.resume[packId] = {
+    step: rec.step,
+    stepName: rec.stepName || null,
+    sub: Number.isInteger(rec.sub) && rec.sub > 0 ? rec.sub : 0,
+    total: Number.isInteger(rec.total) ? rec.total : 0,
+    updated: now(),
+  };
+  save();
+}
+export function clearLessonResume(packId) {
+  if (!state.resume || !(packId in state.resume)) return;
+  delete state.resume[packId];
+  save();
+}
+
 // ---- saving ----
 let timer = null;
 export function save() {
@@ -136,10 +160,12 @@ export function save() {
   try { writeDb(db); } catch (e) { /* storage full or private mode */ }
 }
 
-// Batch frequent writes (e.g. the practice timer).
+// Batch frequent writes (e.g. the practice timer). Flushed immediately on pagehide / visibilitychange->hidden.
 export function saveSoon() {
   if (!timer) timer = setTimeout(save, 5000);
 }
+export function hasPendingSave() { return timer !== null; }
+export function flushSave() { if (timer !== null) save(); }
 
 // Clears the active profile's progress (keeps its settings).
 export function resetAll() {
@@ -341,5 +367,6 @@ export function importBackup(b) {
 
 autoStart();
 
-window.addEventListener("pagehide", save);
-document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") save(); });
+window.addEventListener("pagehide", flushSave);
+window.addEventListener("beforeunload", flushSave);
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") flushSave(); });
