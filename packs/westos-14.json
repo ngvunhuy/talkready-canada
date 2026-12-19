@@ -1,0 +1,496 @@
+{
+ "schemaVersion": 1,
+ "id": "westos-14",
+ "version": 1,
+ "status": "complete",
+ "icon": "🚗",
+ "title": {
+  "en": "Westos 14 · Phone order: delivery",
+  "vi": "Westos 14 · Nhận đơn điện thoại: giao hàng"
+ },
+ "canDo": {
+  "en": "I can take a delivery phone order, write down the street address and phone number, give the exact total, and say “About forty minutes.”",
+  "vi": "Tôi có thể nhận đơn giao hàng qua điện thoại, ghi địa chỉ đường và số điện thoại, báo đúng tổng tiền và hẹn “Khoảng 40 phút.”"
+ },
+ "taskOutcome": {
+  "en": "You took David’s delivery order with his street address, phone number, total ($32.49) and 40-minute wait.",
+  "vi": "Bạn đã nhận đơn giao hàng của David gồm địa chỉ, số điện thoại, tổng tiền ($32.49) và thời gian 40 phút.",
+  "can": {
+   "en": "Take a delivery phone order",
+   "vi": "Nhận đơn giao hàng qua điện thoại"
+  }
+ },
+ "missions": [
+  {
+   "id": "phone-delivery",
+   "en": "Practice repeating an address aloud slowly, street number first, then street name. Tap Done when you did it.",
+   "vi": "Luyện đọc chậm lại một địa chỉ, số nhà trước rồi đến tên đường. Làm xong thì chạm Xong."
+  }
+ ],
+ "hero": {
+  "character": "david",
+  "scene": "phone",
+  "hookEn": "David wants Combo 1 and poutine delivered to his home in Regina.",
+  "hookVi": "David muốn đặt Combo 1 và poutine giao tới nhà ở Regina."
+ },
+ "sceneCard": {
+  "place": {
+   "vi": "Quầy giao hàng Westos"
+  },
+  "goal": {
+   "vi": "Hôm nay: nhận đơn giao hàng, hỏi địa chỉ, số điện thoại, báo tổng tiền và hẹn 40 phút."
+  }
+ },
+ "words": [
+  {
+   "word": "street",
+   "vi": "con đường",
+   "picture": "🛣️",
+   "stress": "STREET",
+   "lineRef": "2"
+  },
+  {
+   "word": "deliver",
+   "vi": "giao hàng",
+   "picture": "🚗",
+   "stress": "deLIVer",
+   "lineRef": "2"
+  },
+  {
+   "word": "driver",
+   "vi": "tài xế giao hàng",
+   "picture": "🧢",
+   "stress": "DRIver",
+   "lineRef": "6"
+  },
+  {
+   "word": "total",
+   "vi": "tổng cộng",
+   "picture": "💵",
+   "stress": "TOtal",
+   "lineRef": "4"
+  },
+  {
+   "word": "forty",
+   "vi": "bốn mươi (40)",
+   "picture": "4️⃣",
+   "stress": "FORty",
+   "lineRef": "5"
+  },
+  {
+   "word": "bell",
+   "vi": "chuông cửa",
+   "picture": "🔔",
+   "stress": "BELL",
+   "lineRef": "6"
+  }
+ ],
+ "soundFocus": {
+  "target": "initial-clusters",
+  "titleVi": "Cụm âm đầu",
+  "titleEn": "Initial clusters",
+  "tipVi": "Nói liền các phụ âm đầu: str trong street, dr trong driver, br trong bring.",
+  "items": [
+   "street",
+   "driver",
+   "bring"
+  ],
+  "tryEn": "Blend the start cleanly: {tail}",
+  "tryVi": "Nói liền cụm âm đầu nhé: {tail}",
+  "passEn": "Clear start!",
+  "passVi": "Âm đầu rõ lắm!"
+ },
+ "roles": {
+  "you": {
+   "en": "Order taker",
+   "vi": "Nhân viên nhận đơn"
+  },
+  "other": {
+   "en": "Delivery customer",
+   "vi": "Khách đặt giao hàng"
+  }
+ },
+ "phrases": [
+  {
+   "id": "1",
+   "n": 1,
+   "en": "Westos Pizza, pickup or delivery?",
+   "vi": "Westos Pizza xin nghe, đến lấy hay giao hàng ạ?",
+   "keywords": [
+    "westos",
+    "pickup",
+    "delivery"
+   ]
+  },
+  {
+   "id": "2",
+   "n": 2,
+   "en": "What street address should we deliver to?",
+   "vi": "Chúng tôi giao đến địa chỉ đường nào ạ?",
+   "keywords": [
+    "street",
+    "deliver"
+   ]
+  },
+  {
+   "id": "3",
+   "n": 3,
+   "en": "That is two-one-five Albert Street, and your phone number is three-zero-six, five-five-five, zero-one-nine-eight.",
+   "vi": "Địa chỉ là 215 đường Albert, và số điện thoại là 3-0-6, 5-5-5, 0-1-9-8.",
+   "keywords": [
+    "albert",
+    "street",
+    "phone",
+    "number"
+   ]
+  },
+  {
+   "id": "4",
+   "n": 4,
+   "en": "Combo one and one poutine — your total is thirty-two forty-nine.",
+   "vi": "Combo 1 và một poutine — tổng cộng của bạn là 32 đô 49.",
+   "keywords": [
+    "combo",
+    "poutine",
+    "total",
+    [
+     "thirty-two",
+     "32"
+    ],
+    [
+     "forty-nine",
+     "49"
+    ]
+   ]
+  },
+  {
+   "id": "5",
+   "n": 5,
+   "en": "Delivery will be about forty minutes.",
+   "vi": "Giao hàng sẽ mất khoảng bốn mươi phút ạ.",
+   "keywords": [
+    "delivery",
+    [
+     "forty",
+     "40"
+    ],
+    "minutes"
+   ]
+  },
+  {
+   "id": "6",
+   "n": 6,
+   "en": "Our driver Ryan will ring the bell and bring the hot food.",
+   "vi": "Tài xế Ryan sẽ bấm chuông và mang đồ ăn nóng tới.",
+   "keywords": [
+    "driver",
+    "ryan",
+    "bell",
+    "bring"
+   ]
+  },
+  {
+   "id": "7",
+   "n": 7,
+   "en": "Will you pay the driver by cash or card?",
+   "vi": "Bạn sẽ trả tài xế bằng tiền mặt hay thẻ ạ?",
+   "keywords": [
+    "driver",
+    "cash",
+    "card"
+   ]
+  },
+  {
+   "id": "8",
+   "n": 8,
+   "en": "Westos Pizza is at four-three-nine Albert Street.",
+   "vi": "Westos Pizza ở số 439 đường Albert.",
+   "keywords": [
+    "albert",
+    "street"
+   ]
+  },
+  {
+   "id": "9",
+   "n": 9,
+   "en": "Sorry, could you spell the street name, please?",
+   "vi": "Xin lỗi, bạn đánh vần tên đường giúp tôi được không?",
+   "keywords": [
+    "spell",
+    "street"
+   ]
+  },
+  {
+   "id": "10",
+   "n": 10,
+   "en": "Is there an apartment number or side bell?",
+   "vi": "Có số căn hộ hay chuông cửa bên hông không ạ?",
+   "keywords": [
+    "apartment",
+    "bell"
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "en": "Check the math: Combo 1 ($22.99) + Poutine ($9.50) = $32.49 (“thirty-two forty-nine”).",
+   "vi": "Kiểm tra cộng tiền: Combo 1 ($22.99) + Poutine ($9.50) = $32.49."
+  },
+  {
+   "en": "Always ask for the street number, street name, apartment/buzzer or bell, and phone number so driver Ryan can find the customer.",
+   "vi": "Luôn hỏi số nhà, tên đường, số căn hộ hoặc chuông cửa và số điện thoại để tài xế Ryan dễ tìm."
+  }
+ ],
+ "dialogue": {
+  "title": {
+   "en": "David calls for delivery",
+   "vi": "David gọi đặt giao hàng"
+  },
+  "lines": [
+   {
+    "speaker": "you",
+    "phrase": "1"
+   },
+   {
+    "speaker": "other",
+    "en": "Delivery, please! I would like to place a delivery order.",
+    "vi": "Giao hàng nhé! Tôi muốn đặt một đơn giao hàng."
+   },
+   {
+    "speaker": "you",
+    "phrase": "2"
+   },
+   {
+    "speaker": "other",
+    "en": "I want Family Combo 1 — eight inch pizza with ham, pineapple, and cheese like a Hawaiian, wings, and a Coke — plus one poutine.",
+    "vi": "Tôi muốn Family Combo 1 — pizza 8 inch nhân giăm bông, thơm và phô mai như Hawaiian, cánh gà và một Coke — thêm một phần poutine."
+   },
+   {
+    "speaker": "you",
+    "phrase": "3"
+   },
+   {
+    "speaker": "other",
+    "en": "Yes, that is right! What is the total?",
+    "vi": "Đúng rồi! Tổng cộng bao nhiêu tiền?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "4"
+   },
+   {
+    "speaker": "other",
+    "en": "Thirty-two forty-nine, great. How long for delivery?",
+    "vi": "$32.49, tuyệt. Giao hàng mất bao lâu?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "5"
+   },
+   {
+    "speaker": "other",
+    "en": "About forty minutes. Can the driver ring the front bell?",
+    "vi": "Khoảng 40 phút. Tài xế bấm chuông cửa trước được không?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "6"
+   },
+   {
+    "speaker": "other",
+    "en": "Thanks! I will pay the driver by card.",
+    "vi": "Cảm ơn! Tôi sẽ trả thẻ cho tài xế."
+   }
+  ],
+  "character": "david",
+  "gist": {
+   "line": 11,
+   "options": [
+    {
+     "vi": "Trả bằng thẻ."
+    },
+    {
+     "vi": "Trả bằng tiền mặt."
+    },
+    {
+     "vi": "Đã trả trước qua mạng."
+    }
+   ],
+   "answer": 0,
+   "question": {
+    "vi": "David sẽ thanh toán cho tài xế bằng cách nào?"
+   }
+  }
+ },
+ "chunks": [
+  "1",
+  "2",
+  "4",
+  "5",
+  "6"
+ ],
+ "listenPick": [
+  {
+   "phrase": "1",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Westos Pizza xin nghe, đến lấy hay giao hàng ạ?"
+    },
+    {
+     "vi": "Bạn sẽ trả tài xế bằng tiền mặt hay thẻ ạ?"
+    },
+    {
+     "vi": "Xin lỗi, bạn đánh vần tên đường giúp tôi được không?"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "2",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Chúng tôi giao đến địa chỉ đường nào ạ?"
+    },
+    {
+     "vi": "Giao hàng sẽ mất khoảng bốn mươi phút ạ."
+    },
+    {
+     "vi": "Có số căn hộ hay chuông cửa bên hông không ạ?"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "4",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Combo 1 và một poutine — tổng cộng của bạn là 32 đô 49."
+    },
+    {
+     "vi": "Tài xế Ryan sẽ bấm chuông và mang đồ ăn nóng tới."
+    },
+    {
+     "vi": "Westos Pizza ở số 439 đường Albert."
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "5",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "6",
+   "kind": "meaning"
+  }
+ ],
+ "roleplays": [
+  {
+   "id": "phone-delivery",
+   "icon": "🚗",
+   "title": {
+    "en": "Take David’s delivery call",
+    "vi": "Nhận cuộc gọi đặt giao hàng của David"
+   },
+   "goal": {
+    "en": "Get David’s street address and phone, state total $32.49 and 40-minute delivery.",
+    "vi": "Ghi địa chỉ và số điện thoại của David, báo tổng $32.49 và hẹn 40 phút."
+   },
+   "character": "david",
+   "mood": "greeting",
+   "turns": [
+    {
+     "other": {
+      "en": "Hi! Can I order Combo one and one poutine?",
+      "vi": "Chào! Tôi đặt Combo 1 và một poutine được không?"
+     },
+     "you": [
+      "1"
+     ],
+     "hint": {
+      "vi": "Hỏi đến lấy hay giao hàng"
+     },
+     "reply": {
+      "en": "Delivery, please.",
+      "vi": "Giao hàng nhé."
+     }
+    },
+    {
+     "other": {
+      "en": "Ready for my address?",
+      "vi": "Sẵn sàng ghi địa chỉ chưa?"
+     },
+     "you": [
+      "2"
+     ],
+     "hint": {
+      "vi": "Hỏi địa chỉ đường cần giao tới"
+     }
+    },
+    {
+     "other": {
+      "en": "Two-one-five Albert Street, phone three-zero-six, five-five-five, zero-one-nine-eight.",
+      "vi": "215 đường Albert, số 3-0-6, 5-5-5, 0-1-9-8."
+     },
+     "you": [
+      "3"
+     ],
+     "hint": {
+      "vi": "Đọc lại địa chỉ và số điện thoại"
+     }
+    },
+    {
+     "other": {
+      "en": "Yes! What is the total?",
+      "vi": "Đúng! Tổng bao nhiêu?"
+     },
+     "you": [
+      "4"
+     ],
+     "hint": {
+      "vi": "Báo tổng $32.49"
+     }
+    },
+    {
+     "other": {
+      "en": "How long will delivery take?",
+      "vi": "Giao hàng mất bao lâu?"
+     },
+     "you": [
+      "5"
+     ],
+     "hint": {
+      "vi": "Báo khoảng 40 phút"
+     }
+    },
+    {
+     "other": {
+      "en": "Please ring the front bell!",
+      "vi": "Nhớ bấm chuông cửa trước nhé!"
+     },
+     "you": [
+      "6"
+     ],
+     "hint": {
+      "vi": "Nói tài xế Ryan sẽ bấm chuông và mang đồ nóng tới"
+     },
+     "mood": "happy"
+    }
+   ]
+  }
+ ],
+ "sos": {
+  "title": {
+   "en": "When you miss a delivery address",
+   "vi": "Khi nghe không rõ địa chỉ giao hàng"
+  },
+  "phrases": [
+   "9",
+   "10",
+   "8"
+  ]
+ }
+}

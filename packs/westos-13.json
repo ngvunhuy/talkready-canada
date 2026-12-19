@@ -1,0 +1,514 @@
+{
+ "schemaVersion": 1,
+ "id": "westos-13",
+ "version": 1,
+ "status": "complete",
+ "icon": "📞",
+ "title": {
+  "en": "Westos 13 · Phone order: pickup",
+  "vi": "Westos 13 · Nhận đơn điện thoại: đến lấy"
+ },
+ "canDo": {
+  "en": "I can answer the Westos phone, take a pickup order, get the customer’s name and phone number digit by digit, and say “Ready in twenty minutes.”",
+  "vi": "Tôi có thể nghe điện thoại quán Westos, nhận đơn đến lấy, xin tên và số điện thoại từng số một, và báo “Xong sau 20 phút.”"
+ },
+ "taskOutcome": {
+  "en": "You answered the phone, took Karen’s pickup order, checked her phone number and gave the pickup time.",
+  "vi": "Bạn đã nghe điện thoại, nhận đơn đến lấy của Karen, ghi đúng số điện thoại và báo giờ đến lấy.",
+  "can": {
+   "en": "Take a pickup phone order",
+   "vi": "Nhận đơn đến lấy qua điện thoại"
+  }
+ },
+ "missions": [
+  {
+   "id": "phone-pickup",
+   "en": "Practice answering the phone aloud: “Westos Pizza, how can I help you?” and reading (306) 545-2992 digit by digit. Tap Done when you did it.",
+   "vi": "Luyện đọc to câu nghe điện thoại: “Westos Pizza, how can I help you?” và đọc số (306) 545-2992 từng số một. Làm xong thì chạm Xong."
+  }
+ ],
+ "hero": {
+  "character": "karen",
+  "scene": "phone",
+  "hookEn": "You are on the phone now! Karen calls (306) 545-2992 for a pickup order.",
+  "hookVi": "Bạn bắt đầu trực điện thoại rồi! Karen gọi số (306) 545-2992 đặt đơn đến lấy."
+ },
+ "sceneCard": {
+  "place": {
+   "vi": "Quầy điện thoại Westos"
+  },
+  "goal": {
+   "vi": "Hôm nay: nghe điện thoại, nhận đơn đến lấy, ghi tên, số điện thoại và báo 20 phút."
+  }
+ },
+ "words": [
+  {
+   "word": "phone",
+   "vi": "điện thoại",
+   "picture": "📞",
+   "stress": "PHONE",
+   "lineRef": "3"
+  },
+  {
+   "word": "name",
+   "vi": "tên",
+   "picture": "🏷️",
+   "stress": "NAME",
+   "lineRef": "2"
+  },
+  {
+   "word": "number",
+   "vi": "số (điện thoại)",
+   "picture": "🔢",
+   "stress": "NUMber",
+   "lineRef": "3"
+  },
+  {
+   "word": "twenty",
+   "vi": "hai mươi (20)",
+   "picture": "2️⃣",
+   "stress": "TWENty",
+   "lineRef": "6"
+  },
+  {
+   "word": "minutes",
+   "vi": "phút",
+   "picture": "⏱️",
+   "stress": "MINutes",
+   "lineRef": "6"
+  },
+  {
+   "word": "counter",
+   "vi": "quầy thanh toán",
+   "picture": "🏪",
+   "stress": "COUNter",
+   "lineRef": "7"
+  }
+ ],
+ "soundFocus": {
+  "target": "final-clusters",
+  "titleVi": "Cụm âm cuối",
+  "titleEn": "Final clusters",
+  "tipVi": "Nói rõ cả hai phụ âm cuối, không bỏ âm t: front, west, next.",
+  "items": [
+   "front",
+   "west",
+   "next"
+  ],
+  "endings": {
+   "front": "nt",
+   "west": "st",
+   "next": "st"
+  }
+ },
+ "roles": {
+  "you": {
+   "en": "Order taker",
+   "vi": "Nhân viên nhận đơn"
+  },
+  "other": {
+   "en": "Phone customer",
+   "vi": "Khách gọi điện"
+  }
+ },
+ "phrases": [
+  {
+   "id": "1",
+   "n": 1,
+   "en": "Westos Pizza, how can I help you?",
+   "vi": "Westos Pizza xin nghe, tôi có thể giúp gì cho bạn ạ?",
+   "keywords": [
+    "westos",
+    "pizza",
+    "help"
+   ]
+  },
+  {
+   "id": "2",
+   "n": 2,
+   "en": "Is this for pickup or delivery? Can I get your name, please?",
+   "vi": "Đơn này đến lấy hay giao hàng ạ? Cho tôi xin tên của bạn nhé?",
+   "keywords": [
+    "pickup",
+    "delivery",
+    "name"
+   ]
+  },
+  {
+   "id": "3",
+   "n": 3,
+   "en": "What is your phone number, please?",
+   "vi": "Số điện thoại của bạn là gì ạ?",
+   "keywords": [
+    "phone",
+    "number"
+   ]
+  },
+  {
+   "id": "4",
+   "n": 4,
+   "en": "Let me repeat your number: three-zero-six, five-five-five, zero-one-four-two.",
+   "vi": "Để tôi đọc lại số của bạn: 3-0-6, 5-5-5, 0-1-4-2.",
+   "keywords": [
+    [
+     "three",
+     "3"
+    ],
+    [
+     "five",
+     "5"
+    ],
+    "number"
+   ]
+  },
+  {
+   "id": "5",
+   "n": 5,
+   "en": "One ten inch Cooks Special and one garlic toast — thirty-two eighty.",
+   "vi": "Một Cooks Special 10 inch và một bánh mì tỏi — tổng 32 đô 80.",
+   "keywords": [
+    [
+     "ten",
+     "10"
+    ],
+    "special",
+    "toast",
+    [
+     "thirty-two",
+     "32"
+    ],
+    [
+     "eighty",
+     "80"
+    ]
+   ]
+  },
+  {
+   "id": "6",
+   "n": 6,
+   "en": "Your pickup order will be ready in twenty minutes.",
+   "vi": "Đơn đến lấy của bạn sẽ xong trong hai mươi phút nữa.",
+   "keywords": [
+    "pickup",
+    "ready",
+    [
+     "twenty",
+     "20"
+    ],
+    "minutes"
+   ]
+  },
+  {
+   "id": "7",
+   "n": 7,
+   "en": "Pay at the front counter when you come in. See you next time!",
+   "vi": "Bạn thanh toán ở quầy phía trước khi tới nhé. Hẹn gặp lại!",
+   "keywords": [
+    "front",
+    "counter",
+    "next"
+   ]
+  },
+  {
+   "id": "8",
+   "n": 8,
+   "en": "Our store phone number is three-zero-six, five-four-five, two-nine-nine-two.",
+   "vi": "Số điện thoại quán là 3-0-6, 5-4-5, 2-9-9-2.",
+   "keywords": [
+    "phone",
+    "number",
+    [
+     "three",
+     "3"
+    ]
+   ]
+  },
+  {
+   "id": "9",
+   "n": 9,
+   "en": "Sorry, could you say your phone number one digit at a time?",
+   "vi": "Xin lỗi, bạn đọc từng số điện thoại một giúp tôi được không?",
+   "keywords": [
+    "phone",
+    "number",
+    "digit"
+   ]
+  },
+  {
+   "id": "10",
+   "n": 10,
+   "en": "Sorry, could you spell your name, please?",
+   "vi": "Xin lỗi, bạn đánh vần tên giúp tôi được không?",
+   "keywords": [
+    "spell",
+    "name"
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "en": "Say phone numbers digit by digit: (306) 545-2992 is “three-zero-six, five-four-five, two-nine-nine-two”.",
+   "vi": "Đọc số điện thoại từng chữ số một: (306) 545-2992 đọc là “three-zero-six, five-four-five, two-nine-nine-two”."
+  },
+  {
+   "en": "Check the math: 10\" Cooks Special ($29.85) + Garlic Toast ($2.95) = $32.80 (“thirty-two eighty”).",
+   "vi": "Kiểm tra cộng tiền: Cooks Special 10\" ($29.85) + Garlic Toast ($2.95) = $32.80."
+  }
+ ],
+ "dialogue": {
+  "title": {
+   "en": "Karen calls for pickup",
+   "vi": "Karen gọi điện đặt đơn đến lấy"
+  },
+  "lines": [
+   {
+    "speaker": "you",
+    "phrase": "1"
+   },
+   {
+    "speaker": "other",
+    "en": "Hi! I would like to order a ten inch medium Cooks Special pizza and one garlic toast. No nachos or chef salad today.",
+    "vi": "Chào bạn! Tôi muốn đặt một pizza Cooks Special 10 inch cỡ vừa và một bánh mì tỏi. Hôm nay không lấy nachos hay Chef salad."
+   },
+   {
+    "speaker": "you",
+    "phrase": "2"
+   },
+   {
+    "speaker": "other",
+    "en": "For pickup, please. My name is Karen.",
+    "vi": "Đến lấy nhé. Tên tôi là Karen."
+   },
+   {
+    "speaker": "you",
+    "phrase": "3"
+   },
+   {
+    "speaker": "other",
+    "en": "My phone number is three-zero-six, five-five-five, zero-one-four-two.",
+    "vi": "Số điện thoại của tôi là 3-0-6, 5-5-5, 0-1-4-2."
+   },
+   {
+    "speaker": "you",
+    "phrase": "4"
+   },
+   {
+    "speaker": "other",
+    "en": "Yes, that is right! How much is the order?",
+    "vi": "Đúng rồi! Đơn hết bao nhiêu tiền?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "5"
+   },
+   {
+    "speaker": "other",
+    "en": "Great! When will it be ready? I am on West Albert Street.",
+    "vi": "Tuyệt! Khi nào thì xong? Tôi ở gần đường West Albert."
+   },
+   {
+    "speaker": "you",
+    "phrase": "6"
+   },
+   {
+    "speaker": "other",
+    "en": "Twenty minutes, awesome. Where do I pick it up?",
+    "vi": "Hai mươi phút, tuyệt quá. Tôi lấy ở đâu?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "7"
+   }
+  ],
+  "character": "karen",
+  "gist": {
+   "line": 9,
+   "options": [
+    {
+     "vi": "Đường West Albert."
+    },
+    {
+     "vi": "Đường Victoria."
+    },
+    {
+     "vi": "Đường Broad."
+    }
+   ],
+   "answer": 0,
+   "question": {
+    "vi": "Karen nói cô ấy đang ở con đường nào?"
+   }
+  }
+ },
+ "chunks": [
+  "1",
+  "2",
+  "3",
+  "5",
+  "6"
+ ],
+ "listenPick": [
+  {
+   "phrase": "1",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Westos Pizza xin nghe, tôi có thể giúp gì cho bạn ạ?"
+    },
+    {
+     "vi": "Số điện thoại của bạn là gì ạ?"
+    },
+    {
+     "vi": "Xin lỗi, bạn đánh vần tên giúp tôi được không?"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "2",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Đơn này đến lấy hay giao hàng ạ? Cho tôi xin tên của bạn nhé?"
+    },
+    {
+     "vi": "Đơn đến lấy của bạn sẽ xong trong hai mươi phút nữa."
+    },
+    {
+     "vi": "Bạn thanh toán ở quầy phía trước khi tới nhé. Hẹn gặp lại!"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "3",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Số điện thoại của bạn là gì ạ?"
+    },
+    {
+     "vi": "Một Cooks Special 10 inch và một bánh mì tỏi — tổng 32 đô 80."
+    },
+    {
+     "vi": "Xin lỗi, bạn đọc từng số điện thoại một giúp tôi được không?"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "5",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "6",
+   "kind": "meaning"
+  }
+ ],
+ "roleplays": [
+  {
+   "id": "phone-pickup",
+   "icon": "📞",
+   "title": {
+    "en": "Take Karen’s pickup call",
+    "vi": "Nhận cuộc gọi đặt đơn đến lấy của Karen"
+   },
+   "goal": {
+    "en": "Answer the phone, get name and phone number, confirm $32.80 and 20 minutes.",
+    "vi": "Nghe điện thoại, xin tên và số điện thoại, báo giá $32.80 và hẹn 20 phút."
+   },
+   "character": "karen",
+   "mood": "greeting",
+   "turns": [
+    {
+     "other": {
+      "en": "(Phone rings) Hello?",
+      "vi": "(Chuông điện thoại reo) Alô?"
+     },
+     "you": [
+      "1"
+     ],
+     "hint": {
+      "vi": "Chào: Westos Pizza, how can I help you?"
+     }
+    },
+    {
+     "other": {
+      "en": "Hi! One ten inch Cooks Special and one garlic toast, please.",
+      "vi": "Chào! Cho tôi một Cooks Special 10 inch và một bánh mì tỏi."
+     },
+     "you": [
+      "2"
+     ],
+     "hint": {
+      "vi": "Hỏi đến lấy hay giao hàng và xin tên"
+     },
+     "reply": {
+      "en": "Pickup, and my name is Karen.",
+      "vi": "Đến lấy, tên tôi là Karen."
+     }
+    },
+    {
+     "other": {
+      "en": "Do you need my phone number?",
+      "vi": "Bạn có cần số điện thoại tôi không?"
+     },
+     "you": [
+      "3"
+     ],
+     "hint": {
+      "vi": "Hỏi số điện thoại"
+     }
+    },
+    {
+     "other": {
+      "en": "Three-zero-six, five-five-five, zero-one-four-two.",
+      "vi": "3-0-6, 5-5-5, 0-1-4-2."
+     },
+     "you": [
+      "4"
+     ],
+     "hint": {
+      "vi": "Đọc lại từng số điện thoại"
+     }
+    },
+    {
+     "other": {
+      "en": "Yep! What is my total?",
+      "vi": "Đúng! Tổng của tôi bao nhiêu?"
+     },
+     "you": [
+      "5"
+     ],
+     "hint": {
+      "vi": "Xác nhận món và giá $32.80"
+     }
+    },
+    {
+     "other": {
+      "en": "How long until it is ready?",
+      "vi": "Bao lâu nữa thì xong?"
+     },
+     "you": [
+      "6"
+     ],
+     "hint": {
+      "vi": "Báo xong trong 20 phút"
+     },
+     "mood": "happy"
+    }
+   ]
+  }
+ ],
+ "sos": {
+  "title": {
+   "en": "When you miss a phone detail",
+   "vi": "Khi nghe không rõ thông tin qua điện thoại"
+  },
+  "phrases": [
+   "9",
+   "10",
+   "8"
+  ]
+ }
+}
