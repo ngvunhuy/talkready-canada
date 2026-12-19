@@ -16,10 +16,12 @@ import { esc, bi, biVi } from "../ui/dom.js";
 export const KNOWN_RECALLS = 2;
 export const isCafe = p => /^cafe-/.test(p.id);
 export const isBella = p => /^bella-/.test(p.id);
+export const isBakery = p => /^bakery-/.test(p.id);
 export const TRACK_SECTIONS = [
   { id: "cafe", icon: "☕", en: "The café", vi: "Quán cà phê", test: isCafe },
   { id: "bella", icon: "🍕", en: "Bella Pizza", vi: "Quán pizza Bella", test: isBella },
-  { id: "regina", icon: "🍁", en: "Around Regina", vi: "Quanh thành phố Regina", test: p => !isCafe(p) && !isBella(p) },
+  { id: "bakery", icon: "🥐", en: "Bakery", vi: "Tiệm bánh", test: isBakery },
+  { id: "regina", icon: "🍁", en: "Around Regina", vi: "Quanh thành phố Regina", test: p => !isCafe(p) && !isBella(p) && !isBakery(p) },
 ];
 
 export const cardKnown = c => !!c && (+c.reps || 0) >= KNOWN_RECALLS;

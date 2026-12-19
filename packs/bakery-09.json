@@ -1,0 +1,495 @@
+{
+ "schemaVersion": 1,
+ "id": "bakery-09",
+ "version": 1,
+ "status": "complete",
+ "icon": "📦",
+ "title": {
+  "en": "Bakery 9 · Display and packaging",
+  "vi": "Tiệm bánh 9 · Trưng bày và đóng gói"
+ },
+ "canDo": {
+  "en": "I can stock the shelf and display case, add a label, and pack items in a box or bag.",
+  "vi": "Tôi có thể bày bánh lên kệ và tủ trưng bày, dán nhãn và đóng gói vào hộp hoặc túi."
+ },
+ "taskOutcome": {
+  "en": "You stocked the bread shelf and glass case, checked every label and packed boxes and bags with Anna.",
+  "vi": "Bạn đã bày kệ bánh mì và tủ kính, kiểm tra đủ nhãn và đóng hộp, đóng túi gọn gàng cùng Anna.",
+  "can": {
+   "en": "Stock displays and pack boxes and bags",
+   "vi": "Trưng bày tủ bánh và đóng hộp, đóng túi"
+  }
+ },
+ "missions": [
+  {
+   "id": "bakery-display",
+   "en": "Next time you buy baked goods, notice the label, box, bag, shelf, and display case and say each English word. Tap Done when you did it.",
+   "vi": "Lần tới khi mua bánh, để ý nhãn (label), hộp (box), túi (bag), kệ (shelf) và tủ kính (case) rồi nhẩm tiếng Anh. Làm xong thì chạm Xong."
+  }
+ ],
+ "hero": {
+  "character": "anna",
+  "scene": "cafe",
+  "hookEn": "Ten minutes before doors open! Stock the case and pack boxes with Anna.",
+  "hookVi": "Còn mười phút là mở cửa! Bày tủ kính và đóng hộp cùng Anna nhé."
+ },
+ "sceneCard": {
+  "place": {
+   "vi": "Quầy trưng bày tiệm bánh"
+  },
+  "goal": {
+   "vi": "Hôm nay: bày kệ, xếp tủ kính, dán nhãn và đóng hộp, đóng túi cùng Anna."
+  }
+ },
+ "words": [
+  {
+   "word": "box",
+   "vi": "cái hộp",
+   "picture": "📦",
+   "stress": "BOX",
+   "lineRef": "1"
+  },
+  {
+   "word": "bag",
+   "vi": "cái túi giấy",
+   "picture": "🛍️",
+   "stress": "BAG",
+   "lineRef": "2"
+  },
+  {
+   "word": "label",
+   "vi": "nhãn / tem tên bánh",
+   "picture": "🏷️",
+   "stress": "LAbel",
+   "lineRef": "3"
+  },
+  {
+   "word": "shelf",
+   "vi": "cái kệ",
+   "picture": "📚",
+   "stress": "SHELF",
+   "lineRef": "4"
+  },
+  {
+   "word": "case",
+   "vi": "tủ kính trưng bày",
+   "picture": "🪟",
+   "stress": "CASE",
+   "lineRef": "5"
+  },
+  {
+   "word": "pack",
+   "vi": "đóng gói",
+   "picture": "🎁",
+   "stress": "PACK",
+   "lineRef": "1"
+  }
+ ],
+ "soundFocus": {
+  "target": "final-clusters",
+  "titleVi": "Cụm phụ âm cuối",
+  "titleEn": "Final clusters",
+  "tipVi": "Đọc rõ âm cuối: lf trong shelf, ks trong box, k trong pack.",
+  "items": [
+   "shelf",
+   "box",
+   "pack"
+  ],
+  "endings": {
+   "shelf": "lf",
+   "box": "ks",
+   "pack": "k"
+  }
+ },
+ "roles": {
+  "you": {
+   "en": "Bakery helper",
+   "vi": "Phụ bếp tiệm bánh"
+  },
+  "other": {
+   "en": "Manager",
+   "vi": "Quản lý"
+  }
+ },
+ "phrases": [
+  {
+   "id": "1",
+   "n": 1,
+   "en": "I will pack the cake in a flat box.",
+   "vi": "Tôi sẽ đóng bánh kem vào hộp phẳng ạ.",
+   "keywords": [
+    "pack",
+    "cake",
+    "box"
+   ]
+  },
+  {
+   "id": "2",
+   "n": 2,
+   "en": "Put the fresh loaf in a paper bag.",
+   "vi": "Cho ổ bánh mì tươi vào túi giấy ạ.",
+   "keywords": [
+    "fresh",
+    "loaf",
+    "bag"
+   ]
+  },
+  {
+   "id": "3",
+   "n": 3,
+   "en": "Every box and bag needs a clear label.",
+   "vi": "Mỗi hộp và túi đều cần nhãn rõ ràng ạ.",
+   "keywords": [
+    "box",
+    "bag",
+    "label"
+   ]
+  },
+  {
+   "id": "4",
+   "n": 4,
+   "en": "I put the bread and buns on the back shelf.",
+   "vi": "Tôi đã xếp bánh mì và bánh tròn lên kệ sau rồi ạ.",
+   "keywords": [
+    "bread",
+    "shelf"
+   ]
+  },
+  {
+   "id": "5",
+   "n": 5,
+   "en": "The display case is full of fresh pastry, muffin, and pie.",
+   "vi": "Tủ kính trưng bày đã đầy bánh ngọt tươi, muffin và bánh pie ạ.",
+   "keywords": [
+    "case",
+    "pastry",
+    "muffin",
+    "pie"
+   ]
+  },
+  {
+   "id": "6",
+   "n": 6,
+   "en": "Should I pack this cookie in a bag or a box?",
+   "vi": "Tôi đóng chiếc bánh quy này vào túi hay hộp ạ?",
+   "keywords": [
+    "pack",
+    "cookie",
+    "bag",
+    "box"
+   ]
+  },
+  {
+   "id": "7",
+   "n": 7,
+   "en": "This label shows the price and ingredients.",
+   "vi": "Nhãn này ghi giá tiền và thành phần ạ.",
+   "keywords": [
+    "label",
+    "price",
+    "ingredients"
+   ]
+  },
+  {
+   "id": "8",
+   "n": 8,
+   "en": "Put the older loaf in front on the shelf.",
+   "vi": "Xếp ổ bánh làm trước ra phía trước trên kệ ạ.",
+   "keywords": [
+    "loaf",
+    "front",
+    "shelf"
+   ]
+  },
+  {
+   "id": "9",
+   "n": 9,
+   "en": "Use clean tongs when you pack from the case.",
+   "vi": "Dùng kẹp sạch khi lấy bánh từ tủ kính đóng gói ạ.",
+   "keywords": [
+    "tongs",
+    "pack",
+    "case"
+   ]
+  },
+  {
+   "id": "10",
+   "n": 10,
+   "en": "The shelf and case are stocked and every label is checked.",
+   "vi": "Kệ và tủ kính đã bày đủ và mọi nhãn đều đã kiểm tra rồi ạ.",
+   "keywords": [
+    "shelf",
+    "case",
+    "label",
+    "checked"
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "en": "First in, first out (FIFO): put earlier items in front on the shelf and newer items behind.",
+   "vi": "Vào trước, ra trước (FIFO): xếp bánh làm trước ra mặt trước kệ, bánh mới hơn ở phía sau."
+  },
+  {
+   "en": "Always check that every box and bag has the right price and ingredient label for allergy safety.",
+   "vi": "Luôn kiểm tra mỗi hộp và túi có đúng nhãn giá và thành phần để đảm bảo an toàn dị ứng."
+  }
+ ],
+ "dialogue": {
+  "title": {
+   "en": "Stocking the front display",
+   "vi": "Bày bánh ra quầy trước"
+  },
+  "character": "anna",
+  "lines": [
+   {
+    "speaker": "other",
+    "en": "We open at seven o'clock! First wipe the glass case and empty the counter trash, then stock the shelf and case.",
+    "vi": "Mình mở cửa lúc bảy giờ! Trước tiên lau tủ kính và đổ rác ở quầy, rồi bày kệ và tủ kính nhé."
+   },
+   {
+    "speaker": "you",
+    "phrase": "4"
+   },
+   {
+    "speaker": "other",
+    "en": "Good! Remember to put the earlier loaf and fresh bun tray in front on the shelf.",
+    "vi": "Tốt! Nhớ xếp ổ bánh nướng trước và khay bánh tròn tươi ra phía trước kệ nhé."
+   },
+   {
+    "speaker": "you",
+    "phrase": "8"
+   },
+   {
+    "speaker": "other",
+    "en": "Now check the glass case for our sweet items, cookie tray, and fruit pastry filling.",
+    "vi": "Giờ kiểm tra tủ kính đựng các món bánh ngọt, khay bánh quy và bánh nhân trái cây nhé."
+   },
+   {
+    "speaker": "you",
+    "phrase": "5"
+   },
+   {
+    "speaker": "other",
+    "en": "Looks delicious! How do we pack a cake versus a loaf of bread?",
+    "vi": "Trông ngon mắt quá! Mình đóng gói bánh kem và ổ bánh mì khác nhau thế nào?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "1"
+   },
+   {
+    "speaker": "other",
+    "en": "Right, a cake goes in a sturdy box so the icing stays smooth. What about a loaf?",
+    "vi": "Đúng, bánh kem vào hộp cứng để kem phủ luôn mịn. Còn ổ bánh mì?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "2"
+   },
+   {
+    "speaker": "other",
+    "en": "Yes, a paper bag keeps the crust crisp! Write the date on every label too — each label shows the price for cash or card total, plus nuts, dairy, and gluten for allergy safety.",
+    "vi": "Đúng, túi giấy giữ vỏ bánh giòn! Ghi cả ngày lên mỗi nhãn nhé — mỗi nhãn có giá để tính tổng tiền mặt hay thẻ, cùng thông tin hạt, sữa và gluten cho an toàn dị ứng."
+   },
+   {
+    "speaker": "you",
+    "phrase": "3"
+   },
+   {
+    "speaker": "other",
+    "en": "Exactly! Double-check each box so nothing is wrong or missing before pickup — easier to fix now than say sorry later!",
+    "vi": "Chính xác! Kiểm tra kỹ từng hộp để không có gì sai hay thiếu trước khi giao — sửa ngay bây giờ dễ hơn xin lỗi về sau!"
+   },
+   {
+    "speaker": "you",
+    "phrase": "10"
+   }
+  ],
+  "gist": {
+   "line": 0,
+   "question": {
+    "vi": "Anna nói tiệm bánh mở cửa lúc mấy giờ?"
+   },
+   "options": [
+    {
+     "vi": "Bảy giờ sáng."
+    },
+    {
+     "vi": "Chín giờ sáng."
+    },
+    {
+     "vi": "Sáu giờ sáng."
+    }
+   ],
+   "answer": 0
+  }
+ },
+ "chunks": [
+  "1",
+  "2",
+  "3",
+  "4",
+  "5"
+ ],
+ "listenPick": [
+  {
+   "phrase": "1",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Tôi sẽ đóng bánh kem vào hộp phẳng ạ."
+    },
+    {
+     "vi": "Cho ổ bánh mì tươi vào túi giấy ạ."
+    },
+    {
+     "vi": "Nhãn này ghi giá tiền và thành phần ạ."
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "3",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Mỗi hộp và túi đều cần nhãn rõ ràng ạ."
+    },
+    {
+     "vi": "Tôi đã xếp bánh mì và bánh tròn lên kệ sau rồi ạ."
+    },
+    {
+     "vi": "Tôi đóng chiếc bánh quy này vào túi hay hộp ạ?"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "5",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Tủ kính trưng bày đã đầy bánh ngọt tươi, muffin và bánh pie ạ."
+    },
+    {
+     "vi": "Xếp ổ bánh làm trước ra phía trước trên kệ ạ."
+    },
+    {
+     "vi": "Dùng kẹp sạch khi lấy bánh từ tủ kính đóng gói ạ."
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "2",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "4",
+   "kind": "meaning"
+  }
+ ],
+ "roleplays": [
+  {
+   "id": "bakery-display",
+   "icon": "📦",
+   "title": {
+    "en": "Stock and pack with Anna",
+    "vi": "Trưng bày và đóng gói cùng Anna"
+   },
+   "goal": {
+    "en": "Stock the shelf and case, check labels, and pack a cake box and bread bag.",
+    "vi": "Bày kệ và tủ kính, kiểm tra nhãn, và đóng hộp bánh kem, túi bánh mì."
+   },
+   "character": "anna",
+   "mood": "listening",
+   "turns": [
+    {
+     "other": {
+      "en": "Where did you put the bread and buns?",
+      "vi": "Bạn xếp bánh mì và bánh tròn ở đâu rồi?"
+     },
+     "you": [
+      "4"
+     ],
+     "hint": {
+      "vi": "Nói đã xếp lên kệ sau"
+     }
+    },
+    {
+     "other": {
+      "en": "How does the front display case look?",
+      "vi": "Tủ kính trưng bày phía trước trông thế nào?"
+     },
+     "you": [
+      "5"
+     ],
+     "hint": {
+      "vi": "Nói tủ kính đã đầy bánh ngọt tươi, muffin và bánh pie"
+     },
+     "reply": {
+      "en": "Great! The case looks neat and full.",
+      "vi": "Tuyệt! Tủ kính gọn gàng và đầy đặn."
+     }
+    },
+    {
+     "other": {
+      "en": "How should we pack the birthday cake?",
+      "vi": "Mình đóng gói bánh sinh nhật thế nào?"
+     },
+     "you": [
+      "1"
+     ],
+     "hint": {
+      "vi": "Nói sẽ đóng bánh kem vào hộp phẳng"
+     }
+    },
+    {
+     "other": {
+      "en": "And how do we pack a fresh loaf of bread?",
+      "vi": "Còn ổ bánh mì tươi thì đóng gói thế nào?"
+     },
+     "you": [
+      "2"
+     ],
+     "hint": {
+      "vi": "Nói cho ổ bánh mì tươi vào túi giấy"
+     },
+     "reply": {
+      "en": "Yes, pack a paper bag for the loaf so the crust stays crisp, and pack a box for the cake.",
+      "vi": "Đúng, đóng túi giấy cho ổ bánh mì để vỏ bánh giòn, và đóng hộp cho bánh kem."
+     }
+    },
+    {
+     "other": {
+      "en": "What goes on every box and bag before it hits the shelf?",
+      "vi": "Cần dán gì lên mỗi hộp và túi trước khi lên kệ?"
+     },
+     "you": [
+      "3"
+     ],
+     "hint": {
+      "vi": "Nói mỗi hộp và túi đều cần nhãn rõ ràng"
+     },
+     "reply": {
+      "en": "Right! A clear label on every box and bag.",
+      "vi": "Đúng rồi! Nhãn rõ ràng trên mọi hộp và túi."
+     },
+     "mood": "happy"
+    }
+   ]
+  }
+ ],
+ "sos": {
+  "title": {
+   "en": "When you are unsure how to pack",
+   "vi": "Khi không chắc cách đóng gói"
+  },
+  "phrases": [
+   "6",
+   "7",
+   "9"
+  ]
+ }
+}

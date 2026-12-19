@@ -1,0 +1,494 @@
+{
+ "schemaVersion": 1,
+ "id": "bakery-03",
+ "version": 1,
+ "status": "complete",
+ "icon": "🥣",
+ "title": {
+  "en": "Bakery 3 · Tools",
+  "vi": "Tiệm bánh 3 · Dụng cụ"
+ },
+ "canDo": {
+  "en": "I can name and pass the bowl, tray, spoon, knife, scale, and mixer to coworker Lily.",
+  "vi": "Tôi có thể gọi tên và đưa tô, khay, muỗng, dao, cân và máy trộn cho đồng nghiệp Lily."
+ },
+ "taskOutcome": {
+  "en": "You set up the bowl, tray, spoon, knife, scale and mixer at the prep bench with Lily.",
+  "vi": "Bạn đã chuẩn bị đủ tô, khay, muỗng, dao, cân và máy trộn tại bàn sơ chế cùng Lily.",
+  "can": {
+   "en": "Name and set up bakery tools",
+   "vi": "Gọi tên và chuẩn bị dụng cụ tiệm bánh"
+  }
+ },
+ "missions": [
+  {
+   "id": "bakery-tools",
+   "en": "At home or work, name five kitchen tools in English as you pick them up: bowl, tray, spoon, knife, scale. Tap Done when you did it.",
+   "vi": "Ở nhà hoặc chỗ làm, gọi tên năm dụng cụ bếp bằng tiếng Anh khi cầm lên: bowl, tray, spoon, knife, scale. Làm xong thì chạm Xong."
+  }
+ ],
+ "hero": {
+  "character": "bakery_lily",
+  "scene": "cafe",
+  "hookEn": "Set up the prep bench with Lily before Tom starts mixing!",
+  "hookVi": "Chuẩn bị bàn sơ chế cùng Lily trước khi Tom bắt đầu trộn bột!"
+ },
+ "sceneCard": {
+  "place": {
+   "vi": "Bàn sơ chế tiệm bánh"
+  },
+  "goal": {
+   "vi": "Hôm nay: học tên và sắp xếp các món đồ nghề trên bàn cùng Lily."
+  }
+ },
+ "words": [
+  {
+   "word": "bowl",
+   "vi": "cái tô lớn",
+   "picture": "🥣",
+   "stress": "BOWL",
+   "lineRef": "1"
+  },
+  {
+   "word": "tray",
+   "vi": "khay nướng",
+   "picture": "🍽️",
+   "stress": "TRAY",
+   "lineRef": "2"
+  },
+  {
+   "word": "spoon",
+   "vi": "cái muỗng",
+   "picture": "🥄",
+   "stress": "SPOON",
+   "lineRef": "3"
+  },
+  {
+   "word": "knife",
+   "vi": "con dao",
+   "picture": "🔪",
+   "stress": "KNIFE",
+   "lineRef": "4"
+  },
+  {
+   "word": "scale",
+   "vi": "cái cân",
+   "picture": "⚖️",
+   "stress": "SCALE",
+   "lineRef": "5"
+  },
+  {
+   "word": "mixer",
+   "vi": "máy trộn bột",
+   "picture": "⚙️",
+   "stress": "MIXer",
+   "lineRef": "6"
+  }
+ ],
+ "soundFocus": {
+  "target": "final-l",
+  "titleVi": "Âm -l cuối",
+  "titleEn": "Final -l",
+  "tipVi": "Đưa đầu lưỡi chạm nhẹ chân răng trên ở cuối từ: bowl, scale, salt.",
+  "items": [
+   "bowl",
+   "scale",
+   "salt"
+  ],
+  "endings": {
+   "bowl": "l",
+   "scale": "l",
+   "salt": "lt"
+  }
+ },
+ "roles": {
+  "you": {
+   "en": "Bakery helper",
+   "vi": "Phụ bếp tiệm bánh"
+  },
+  "other": {
+   "en": "Coworker",
+   "vi": "Đồng nghiệp"
+  }
+ },
+ "phrases": [
+  {
+   "id": "1",
+   "n": 1,
+   "en": "Here is the big bowl for the flour.",
+   "vi": "Đây là cái tô lớn để đựng bột mì.",
+   "keywords": [
+    "big",
+    "bowl",
+    "flour"
+   ]
+  },
+  {
+   "id": "2",
+   "n": 2,
+   "en": "I lined the baking tray with paper.",
+   "vi": "Tôi đã lót giấy lên khay nướng rồi.",
+   "keywords": [
+    "lined",
+    "tray",
+    "paper"
+   ]
+  },
+  {
+   "id": "3",
+   "n": 3,
+   "en": "Here is a clean spoon.",
+   "vi": "Đây là cái muỗng sạch.",
+   "keywords": [
+    "clean",
+    "spoon"
+   ]
+  },
+  {
+   "id": "4",
+   "n": 4,
+   "en": "Be careful, this knife is sharp.",
+   "vi": "Cẩn thận nhé, con dao này sắc lắm.",
+   "keywords": [
+    "careful",
+    "knife",
+    "sharp"
+   ]
+  },
+  {
+   "id": "5",
+   "n": 5,
+   "en": "Put the bowl on the scale first.",
+   "vi": "Đặt cái tô lên cân trước nhé.",
+   "keywords": [
+    "bowl",
+    "scale"
+   ]
+  },
+  {
+   "id": "6",
+   "n": 6,
+   "en": "Is the mixer clean and ready?",
+   "vi": "Máy trộn bột đã sạch và sẵn sàng chưa?",
+   "keywords": [
+    "mixer",
+    "clean",
+    "ready"
+   ]
+  },
+  {
+   "id": "7",
+   "n": 7,
+   "en": "I will wash the bowl, tray, and spoon at the sink.",
+   "vi": "Tôi sẽ rửa tô, khay và muỗng ở bồn rửa.",
+   "keywords": [
+    "wash",
+    "bowl",
+    "tray",
+    "spoon",
+    "sink"
+   ]
+  },
+  {
+   "id": "8",
+   "n": 8,
+   "en": "Where does the scale go?",
+   "vi": "Cái cân để ở đâu vậy?",
+   "keywords": [
+    "where",
+    "scale"
+   ]
+  },
+  {
+   "id": "9",
+   "n": 9,
+   "en": "Please turn off the mixer before you touch it.",
+   "vi": "Nhớ tắt máy trộn trước khi chạm vào nhé.",
+   "keywords": [
+    "turn",
+    "off",
+    "mixer"
+   ]
+  },
+  {
+   "id": "10",
+   "n": 10,
+   "en": "Can you pass me the knife and tray?",
+   "vi": "Bạn đưa giúp tôi con dao và cái khay nhé?",
+   "keywords": [
+    "pass",
+    "knife",
+    "tray"
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "en": "Safety rule: always turn off the mixer before putting a spoon or your hands near the bowl.",
+   "vi": "Quy tắc an toàn: luôn tắt máy trộn (turn off the mixer) trước khi đưa muỗng hay tay gần tô."
+  },
+  {
+   "en": "Say “Sharp!” or “Careful, knife!” when carrying a knife past coworkers.",
+   "vi": "Nói “Sharp!” hoặc “Careful, knife!” khi cầm dao đi ngang đồng nghiệp."
+  }
+ ],
+ "dialogue": {
+  "title": {
+   "en": "Setting up the prep bench",
+   "vi": "Chuẩn bị bàn sơ chế"
+  },
+  "character": "bakery_lily",
+  "lines": [
+   {
+    "speaker": "other",
+    "en": "Hi! Let us set up the bench for Tom. Can you grab a big bowl?",
+    "vi": "Chào bạn! Mình chuẩn bị bàn cho Tom nhé. Bạn lấy giúp một cái tô lớn được không?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "1"
+   },
+   {
+    "speaker": "other",
+    "en": "Thanks! We also need a baking tray for the buns.",
+    "vi": "Cảm ơn! Mình cũng cần một khay nướng cho bánh mì tròn."
+   },
+   {
+    "speaker": "you",
+    "phrase": "2"
+   },
+   {
+    "speaker": "other",
+    "en": "Great! Pass me a spoon for the sugar and salt.",
+    "vi": "Tuyệt! Đưa giúp mình một cái muỗng để múc đường và muối nhé."
+   },
+   {
+    "speaker": "you",
+    "phrase": "3"
+   },
+   {
+    "speaker": "other",
+    "en": "Good. Put the bread knife on the wooden board, not in the sink.",
+    "vi": "Tốt. Đặt dao cắt bánh mì lên thớt gỗ nhé, đừng bỏ vào bồn rửa."
+   },
+   {
+    "speaker": "you",
+    "phrase": "4"
+   },
+   {
+    "speaker": "other",
+    "en": "Right, never hide a knife in soapy water! Now check the scale.",
+    "vi": "Đúng rồi, đừng bao giờ ngâm dao trong nước xà phòng! Giờ kiểm tra cái cân nhé."
+   },
+   {
+    "speaker": "you",
+    "phrase": "5"
+   },
+   {
+    "speaker": "other",
+    "en": "Yes, press zero on the scale so Tom can weigh flour and mix dough, then let it rest and rise. Last step: check the stand mixer.",
+    "vi": "Đúng, bấm về số 0 trên cân để Tom cân bột mì và trộn bột, rồi để bột nghỉ và nở. Bước cuối: kiểm tra máy trộn đứng."
+   },
+   {
+    "speaker": "you",
+    "phrase": "6"
+   },
+   {
+    "speaker": "other",
+    "en": "Yes, I washed the mixer bowl and wiped the counter. Put your apron on, wipe the scale, and drop used paper in the trash. Later we sweep and mop the floor.",
+    "vi": "Rồi, mình rửa tô máy trộn và lau quầy rồi. Đeo tạp dề vào, lau cái cân và bỏ giấy thừa vào thùng rác nhé. Lát nữa mình quét và lau sàn."
+   },
+   {
+    "speaker": "you",
+    "phrase": "9"
+   }
+  ],
+  "gist": {
+   "line": 6,
+   "question": {
+    "vi": "Lily dặn đặt con dao ở đâu?"
+   },
+   "options": [
+    {
+     "vi": "Trên thớt gỗ."
+    },
+    {
+     "vi": "Trong bồn rửa."
+    },
+    {
+     "vi": "Trên kệ kính."
+    }
+   ],
+   "answer": 0
+  }
+ },
+ "chunks": [
+  "1",
+  "2",
+  "3",
+  "4",
+  "6"
+ ],
+ "listenPick": [
+  {
+   "phrase": "1",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Đây là cái tô lớn để đựng bột mì."
+    },
+    {
+     "vi": "Đây là cái muỗng sạch."
+    },
+    {
+     "vi": "Cái cân để ở đâu vậy?"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "2",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Tôi đã lót giấy lên khay nướng rồi."
+    },
+    {
+     "vi": "Cẩn thận nhé, con dao này sắc lắm."
+    },
+    {
+     "vi": "Máy trộn bột đã sạch và sẵn sàng chưa?"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "5",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Đặt cái tô lên cân trước nhé."
+    },
+    {
+     "vi": "Tôi sẽ rửa tô, khay và muỗng ở bồn rửa."
+    },
+    {
+     "vi": "Nhớ tắt máy trộn trước khi chạm vào nhé."
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "4",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "6",
+   "kind": "meaning"
+  }
+ ],
+ "roleplays": [
+  {
+   "id": "bakery-tools",
+   "icon": "🥣",
+   "title": {
+    "en": "Prep tools with Lily",
+    "vi": "Chuẩn bị dụng cụ cùng Lily"
+   },
+   "goal": {
+    "en": "Pass the bowl, tray, spoon, knife, scale, and check the mixer.",
+    "vi": "Đưa tô, khay, muỗng, dao, cân và kiểm tra máy trộn."
+   },
+   "character": "bakery_lily",
+   "mood": "listening",
+   "turns": [
+    {
+     "other": {
+      "en": "Can you bring a big bowl for the flour?",
+      "vi": "Bạn lấy giúp một cái tô lớn đựng bột mì nhé?"
+     },
+     "you": [
+      "1"
+     ],
+     "hint": {
+      "vi": "Đưa tô lớn đựng bột mì"
+     }
+    },
+    {
+     "other": {
+      "en": "Did you prepare the baking tray?",
+      "vi": "Bạn chuẩn bị khay nướng chưa?"
+     },
+     "you": [
+      "2"
+     ],
+     "hint": {
+      "vi": "Nói đã lót giấy lên khay nướng"
+     },
+     "reply": {
+      "en": "Nice! That tray is ready for the oven.",
+      "vi": "Tốt lắm! Khay đó sẵn sàng vào lò rồi."
+     }
+    },
+    {
+     "other": {
+      "en": "I need a spoon and the bread knife, please.",
+      "vi": "Mình cần một cái muỗng và dao cắt bánh mì nhé."
+     },
+     "you": [
+      "3",
+      "4"
+     ],
+     "hint": {
+      "vi": "Đưa muỗng sạch hoặc nhắc dao sắc cẩn thận"
+     },
+     "reply": {
+      "en": "Thanks for warning me about the sharp knife and passing the spoon!",
+      "vi": "Cảm ơn bạn đã nhắc dao sắc và đưa muỗng nhé!"
+     }
+    },
+    {
+     "other": {
+      "en": "How do we weigh flour on the scale?",
+      "vi": "Mình cân bột mì trên cân thế nào nhỉ?"
+     },
+     "you": [
+      "5"
+     ],
+     "hint": {
+      "vi": "Nói đặt tô lên cân trước"
+     }
+    },
+    {
+     "other": {
+      "en": "What should we check on the mixer?",
+      "vi": "Mình cần kiểm tra gì ở máy trộn?"
+     },
+     "you": [
+      "6",
+      "9"
+     ],
+     "hint": {
+      "vi": "Hỏi máy trộn sạch chưa hoặc nhắc tắt máy trước khi chạm"
+     },
+     "reply": {
+      "en": "Yes! The mixer is clean and turned off.",
+      "vi": "Đúng rồi! Máy trộn sạch và đã tắt."
+     },
+     "mood": "happy"
+    }
+   ]
+  }
+ ],
+ "sos": {
+  "title": {
+   "en": "When you need a tool",
+   "vi": "Khi cần dụng cụ"
+  },
+  "phrases": [
+   "8",
+   "10",
+   "4"
+  ]
+ }
+}

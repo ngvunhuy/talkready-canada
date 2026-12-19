@@ -1,0 +1,495 @@
+{
+ "schemaVersion": 1,
+ "id": "bakery-08",
+ "version": 1,
+ "status": "complete",
+ "icon": "🧁",
+ "title": {
+  "en": "Bakery 8 · Decorating and filling",
+  "vi": "Tiệm bánh 8 · Trang trí và nhân bánh"
+ },
+ "canDo": {
+  "en": "I can add cream filling, spread smooth icing, and place fresh fruit on top of a cake.",
+  "vi": "Tôi có thể cho nhân kem, phết lớp phủ kem mịn và đặt trái cây tươi lên mặt bánh."
+ },
+ "taskOutcome": {
+  "en": "You filled the cake with cream, spread smooth icing and added fresh fruit on top with Lily.",
+  "vi": "Bạn đã cho nhân kem vào bánh, phết lớp phủ mịn và trang trí trái cây tươi trên mặt bánh cùng Lily.",
+  "can": {
+   "en": "Fill and decorate cakes cleanly",
+   "vi": "Cho nhân và trang trí bánh kem gọn đẹp"
+  }
+ },
+ "missions": [
+  {
+   "id": "bakery-decorating",
+   "en": "Look at a cake or cupcake photo and name the parts in English: cream, icing, filling, fruit, top, smooth. Tap Done when you did it.",
+   "vi": "Nhìn một tấm ảnh bánh kem hoặc cupcake và gọi tên các phần bằng tiếng Anh: cream, icing, filling, fruit, top, smooth. Làm xong thì chạm Xong."
+  }
+ ],
+ "hero": {
+  "character": "bakery_lily",
+  "scene": "cafe",
+  "hookEn": "Time to finish the birthday cake! Spread icing and add fruit with Lily.",
+  "hookVi": "Đến giờ hoàn thiện bánh sinh nhật! Phết kem phủ và xếp trái cây cùng Lily nhé."
+ },
+ "sceneCard": {
+  "place": {
+   "vi": "Bàn trang trí bánh"
+  },
+  "goal": {
+   "vi": "Hôm nay: cho nhân, phết lớp phủ mịn và xếp trái cây lên mặt bánh cùng Lily."
+  }
+ },
+ "words": [
+  {
+   "word": "cream",
+   "vi": "kem tươi",
+   "picture": "🥛",
+   "stress": "CREAM",
+   "lineRef": "1"
+  },
+  {
+   "word": "icing",
+   "vi": "kem phủ bánh",
+   "picture": "🎂",
+   "stress": "ICing",
+   "lineRef": "2"
+  },
+  {
+   "word": "filling",
+   "vi": "nhân bánh",
+   "picture": "🍓",
+   "stress": "FILLing",
+   "lineRef": "1"
+  },
+  {
+   "word": "fruit",
+   "vi": "trái cây",
+   "picture": "🫐",
+   "stress": "FRUIT",
+   "lineRef": "4"
+  },
+  {
+   "word": "top",
+   "vi": "mặt trên / phía trên",
+   "picture": "⬆️",
+   "stress": "TOP",
+   "lineRef": "4"
+  },
+  {
+   "word": "smooth",
+   "vi": "mịn / phẳng mịn",
+   "picture": "✨",
+   "stress": "SMOOTH",
+   "lineRef": "3"
+  }
+ ],
+ "soundFocus": {
+  "target": "sh-ch-j",
+  "titleVi": "Âm sh, ch và j",
+  "titleEn": "sh, ch, and j sounds",
+  "tipVi": "Phân biệt rõ ba âm: sh trong fresh, ch trong chocolate, j trong jam.",
+  "items": [
+   "fresh",
+   "chocolate",
+   "jam"
+  ],
+  "endings": {
+   "fresh": "sh",
+   "chocolate": "ch",
+   "jam": "j"
+  }
+ },
+ "roles": {
+  "you": {
+   "en": "Bakery helper",
+   "vi": "Phụ bếp tiệm bánh"
+  },
+  "other": {
+   "en": "Coworker",
+   "vi": "Đồng nghiệp"
+  }
+ },
+ "phrases": [
+  {
+   "id": "1",
+   "n": 1,
+   "en": "I will spoon the cream filling into the middle.",
+   "vi": "Tôi sẽ múc nhân kem vào giữa bánh.",
+   "keywords": [
+    "spoon",
+    "cream",
+    "filling"
+   ]
+  },
+  {
+   "id": "2",
+   "n": 2,
+   "en": "Do you want vanilla icing or chocolate icing?",
+   "vi": "Bạn muốn kem phủ vani hay kem phủ sô-cô-la?",
+   "keywords": [
+    "vanilla",
+    "chocolate",
+    "icing"
+   ]
+  },
+  {
+   "id": "3",
+   "n": 3,
+   "en": "I spread the icing smooth on the sides.",
+   "vi": "Tôi đã phết kem phủ mịn ở thành bánh rồi.",
+   "keywords": [
+    "spread",
+    "icing",
+    "smooth"
+   ]
+  },
+  {
+   "id": "4",
+   "n": 4,
+   "en": "I will put fresh fruit on top of the cake.",
+   "vi": "Tôi sẽ đặt trái cây tươi lên mặt trên của bánh.",
+   "keywords": [
+    "fresh",
+    "fruit",
+    "top",
+    "cake"
+   ]
+  },
+  {
+   "id": "5",
+   "n": 5,
+   "en": "This pastry has sweet berry jam filling.",
+   "vi": "Chiếc bánh ngọt này có nhân mứt dâu ngọt.",
+   "keywords": [
+    "pastry",
+    "jam",
+    "filling"
+   ]
+  },
+  {
+   "id": "6",
+   "n": 6,
+   "en": "Keep the cream cold in the fridge until we need it.",
+   "vi": "Giữ kem tươi lạnh trong tủ lạnh cho tới khi dùng nhé.",
+   "keywords": [
+    "cream",
+    "cold",
+    "fridge"
+   ]
+  },
+  {
+   "id": "7",
+   "n": 7,
+   "en": "Is the top smooth enough?",
+   "vi": "Mặt trên đã đủ mịn chưa?",
+   "keywords": [
+    "top",
+    "smooth"
+   ]
+  },
+  {
+   "id": "8",
+   "n": 8,
+   "en": "I washed the fresh fruit at the sink first.",
+   "vi": "Tôi đã rửa trái cây tươi ở bồn rửa trước rồi.",
+   "keywords": [
+    "washed",
+    "fruit",
+    "sink"
+   ]
+  },
+  {
+   "id": "9",
+   "n": 9,
+   "en": "Can you show me how to make the icing smooth?",
+   "vi": "Bạn chỉ giúp mình cách phết kem phủ cho mịn nhé?",
+   "keywords": [
+    "show",
+    "icing",
+    "smooth"
+   ]
+  },
+  {
+   "id": "10",
+   "n": 10,
+   "en": "The cake with cream filling and fruit on top is ready for the box.",
+   "vi": "Chiếc bánh kem có nhân kem và trái cây trên mặt đã sẵn sàng vào hộp rồi.",
+   "keywords": [
+    "cake",
+    "cream",
+    "filling",
+    "fruit",
+    "top"
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "en": "Always make sure a cake is completely cool before adding cream or icing, or the icing will melt.",
+   "vi": "Luôn chắc chắn bánh kem đã nguội hẳn trước khi cho kem tươi hoặc kem phủ, nếu không kem sẽ chảy."
+  },
+  {
+   "en": "Wash and pat dry fresh fruit before placing it on top of icing.",
+   "vi": "Rửa sạch và thấm khô trái cây tươi trước khi đặt lên mặt kem phủ."
+  }
+ ],
+ "dialogue": {
+  "title": {
+   "en": "Finishing a birthday cake",
+   "vi": "Hoàn thiện bánh sinh nhật"
+  },
+  "character": "bakery_lily",
+  "lines": [
+   {
+    "speaker": "other",
+    "en": "The chocolate cake is cool and sweet! Let us add the cream filling between the two layers.",
+    "vi": "Bánh kem sô-cô-la đã nguội và thơm ngọt! Mình cho nhân kem vào giữa hai lớp bánh nhé."
+   },
+   {
+    "speaker": "you",
+    "phrase": "1"
+   },
+   {
+    "speaker": "other",
+    "en": "Nice and even! You can also pipe berry jam filling into the sweet pastry later. Now grab the icing.",
+    "vi": "Đều tay lắm! Lát nữa mình cũng bơm nhân mứt dâu vào bánh ngọt. Giờ lấy kem phủ nhé."
+   },
+   {
+    "speaker": "you",
+    "phrase": "2"
+   },
+   {
+    "speaker": "other",
+    "en": "Vanilla icing today. Use the flat knife to make the sides smooth.",
+    "vi": "Hôm nay dùng kem phủ vani. Dùng dao phẳng phết thành bánh cho mịn nhé."
+   },
+   {
+    "speaker": "you",
+    "phrase": "3"
+   },
+   {
+    "speaker": "other",
+    "en": "Wow, that icing is super smooth! Now check the top.",
+    "vi": "Ồ, lớp kem phủ mịn quá! Giờ kiểm tra mặt trên nhé."
+   },
+   {
+    "speaker": "you",
+    "phrase": "7"
+   },
+   {
+    "speaker": "other",
+    "en": "Yes, very smooth! Put six strawberries and blueberries on top — fresh fruit looks great.",
+    "vi": "Rồi, rất mịn! Xếp sáu quả dâu tây và việt quất lên trên nhé — trái cây tươi nhìn rất đẹp."
+   },
+   {
+    "speaker": "you",
+    "phrase": "4"
+   },
+   {
+    "speaker": "other",
+    "en": "Did you wash the fruit and keep the extra cream cold?",
+    "vi": "Bạn đã rửa trái cây và cất phần kem dư vào chỗ lạnh chưa?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "6"
+   },
+   {
+    "speaker": "other",
+    "en": "Awesome! Put the finished cake in the fridge so the icing stays firm. Then wipe the table so we do not need to mop the floor early.",
+    "vi": "Tuyệt lắm! Cất chiếc bánh đã xong vào tủ lạnh để lớp kem phủ giữ dáng nhé. Rồi lau bàn để khỏi phải lau sàn sớm."
+   },
+   {
+    "speaker": "you",
+    "phrase": "10"
+   }
+  ],
+  "gist": {
+   "line": 8,
+   "question": {
+    "vi": "Lily dặn xếp bao nhiêu quả dâu tây lên mặt bánh?"
+   },
+   "options": [
+    {
+     "vi": "Sáu quả."
+    },
+    {
+     "vi": "Mười quả."
+    },
+    {
+     "vi": "Hai quả."
+    }
+   ],
+   "answer": 0
+  }
+ },
+ "chunks": [
+  "1",
+  "2",
+  "3",
+  "4",
+  "7"
+ ],
+ "listenPick": [
+  {
+   "phrase": "1",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Tôi sẽ múc nhân kem vào giữa bánh."
+    },
+    {
+     "vi": "Tôi đã phết kem phủ mịn ở thành bánh rồi."
+    },
+    {
+     "vi": "Mặt trên đã đủ mịn chưa?"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "2",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Bạn muốn kem phủ vani hay kem phủ sô-cô-la?"
+    },
+    {
+     "vi": "Tôi sẽ đặt trái cây tươi lên mặt trên của bánh."
+    },
+    {
+     "vi": "Giữ kem tươi lạnh trong tủ lạnh cho tới khi dùng nhé."
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "4",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Tôi sẽ đặt trái cây tươi lên mặt trên của bánh."
+    },
+    {
+     "vi": "Chiếc bánh ngọt này có nhân mứt dâu ngọt."
+    },
+    {
+     "vi": "Bạn chỉ giúp mình cách phết kem phủ cho mịn nhé?"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "3",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "7",
+   "kind": "meaning"
+  }
+ ],
+ "roleplays": [
+  {
+   "id": "bakery-decorating",
+   "icon": "🧁",
+   "title": {
+    "en": "Decorate a cake with Lily",
+    "vi": "Trang trí bánh kem cùng Lily"
+   },
+   "goal": {
+    "en": "Add cream filling, spread smooth icing, and put fresh fruit on top.",
+    "vi": "Cho nhân kem, phết kem phủ mịn và đặt trái cây tươi lên mặt bánh."
+   },
+   "character": "bakery_lily",
+   "mood": "listening",
+   "turns": [
+    {
+     "other": {
+      "en": "First, add the cream filling between the cake layers.",
+      "vi": "Trước tiên, cho nhân kem vào giữa các lớp bánh kem nhé."
+     },
+     "you": [
+      "1"
+     ],
+     "hint": {
+      "vi": "Nói sẽ múc nhân kem vào giữa bánh"
+     }
+    },
+    {
+     "other": {
+      "en": "Now we need icing for the outside of the cake.",
+      "vi": "Giờ mình cần kem phủ cho bên ngoài bánh."
+     },
+     "you": [
+      "2"
+     ],
+     "hint": {
+      "vi": "Hỏi muốn kem phủ vani hay sô-cô-la"
+     },
+     "reply": {
+      "en": "Vanilla icing, please. Make it smooth.",
+      "vi": "Kem phủ vani nhé. Phết cho mịn nhé."
+     }
+    },
+    {
+     "other": {
+      "en": "How are the sides looking?",
+      "vi": "Thành bánh trông sao rồi?"
+     },
+     "you": [
+      "3"
+     ],
+     "hint": {
+      "vi": "Nói đã phết kem phủ mịn ở thành bánh"
+     }
+    },
+    {
+     "other": {
+      "en": "Great! Now add fresh fruit on top.",
+      "vi": "Tuyệt! Giờ xếp trái cây tươi lên mặt trên nhé."
+     },
+     "you": [
+      "4"
+     ],
+     "hint": {
+      "vi": "Nói sẽ đặt trái cây tươi lên mặt trên của bánh"
+     },
+     "reply": {
+      "en": "Lovely fruit on top! Do not forget the extra cream.",
+      "vi": "Trái cây trên mặt đẹp quá! Đừng quên phần kem tươi dư nhé."
+     }
+    },
+    {
+     "other": {
+      "en": "Where should we keep the extra cream?",
+      "vi": "Phần kem tươi dư cất ở đâu?"
+     },
+     "you": [
+      "6"
+     ],
+     "hint": {
+      "vi": "Nói giữ kem tươi lạnh trong tủ lạnh"
+     },
+     "reply": {
+      "en": "Right! Keep cream cold and the cake icing stays smooth.",
+      "vi": "Đúng rồi! Giữ kem lạnh thì lớp kem phủ bánh luôn mịn."
+     },
+     "mood": "happy"
+    }
+   ]
+  }
+ ],
+ "sos": {
+  "title": {
+   "en": "When you need help decorating",
+   "vi": "Khi cần giúp trang trí bánh"
+  },
+  "phrases": [
+   "9",
+   "7",
+   "8"
+  ]
+ }
+}

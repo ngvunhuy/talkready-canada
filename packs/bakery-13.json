@@ -1,0 +1,501 @@
+{
+ "schemaVersion": 1,
+ "id": "bakery-13",
+ "version": 1,
+ "status": "complete",
+ "icon": "🧹",
+ "title": {
+  "en": "Bakery 13 · Cleaning and closing",
+  "vi": "Tiệm bánh 13 · Dọn dẹp và đóng cửa"
+ },
+ "canDo": {
+  "en": "I can clean tools at the sink, wipe the counter, sweep and mop the floor, and take out the trash at closing.",
+  "vi": "Tôi có thể rửa dụng cụ ở bồn rửa, lau quầy, quét và lau sàn, và đổ rác khi đóng cửa."
+ },
+ "taskOutcome": {
+  "en": "You cleaned the sink and tools, wiped the case, swept and mopped the floor and took out the trash with Anna.",
+  "vi": "Bạn đã rửa bồn và dụng cụ, lau tủ kính, quét và lau sàn, rồi đổ rác xong cùng Anna.",
+  "can": {
+   "en": "Clean and close the bakery safely",
+   "vi": "Dọn dẹp và đóng cửa tiệm bánh sạch sẽ"
+  }
+ },
+ "missions": [
+  {
+   "id": "bakery-closing",
+   "en": "While tidying your kitchen tonight, say each action in English: “Clean, wipe, sweep, mop, trash.” Tap Done when you did it.",
+   "vi": "Khi dọn bếp tối nay, đọc từng hành động bằng tiếng Anh: “Clean, wipe, sweep, mop, trash.” Làm xong thì chạm Xong."
+  }
+ ],
+ "hero": {
+  "character": "anna",
+  "scene": "cafe",
+  "hookEn": "End of shift! Clean the kitchen, wipe the case, and finish closing with Anna.",
+  "hookVi": "Cuối ca rồi! Dọn bếp, lau tủ kính và hoàn tất đóng cửa cùng Anna nhé."
+ },
+ "sceneCard": {
+  "place": {
+   "vi": "Tiệm bánh — giờ đóng cửa"
+  },
+  "goal": {
+   "vi": "Hôm nay: lau quầy, rửa dụng cụ, quét, lau sàn và đổ rác cùng Anna."
+  }
+ },
+ "words": [
+  {
+   "word": "clean",
+   "vi": "sạch / dọn sạch",
+   "picture": "✨",
+   "stress": "CLEAN",
+   "lineRef": "1"
+  },
+  {
+   "word": "wipe",
+   "vi": "lau (khăn)",
+   "picture": "🧽",
+   "stress": "WIPE",
+   "lineRef": "2"
+  },
+  {
+   "word": "sweep",
+   "vi": "quét",
+   "picture": "🧹",
+   "stress": "SWEEP",
+   "lineRef": "3"
+  },
+  {
+   "word": "floor",
+   "vi": "sàn nhà",
+   "picture": "🪣",
+   "stress": "FLOOR",
+   "lineRef": "3"
+  },
+  {
+   "word": "trash",
+   "vi": "rác",
+   "picture": "🗑️",
+   "stress": "TRASH",
+   "lineRef": "5"
+  },
+  {
+   "word": "mop",
+   "vi": "lau sàn (cây lau)",
+   "picture": "🧼",
+   "stress": "MOP",
+   "lineRef": "4"
+  }
+ ],
+ "soundFocus": {
+  "target": "final-consonants",
+  "titleVi": "Âm cuối",
+  "titleEn": "Final sounds",
+  "tipVi": "Đọc rõ âm cuối: p trong wipe, sweep và mop, sh trong trash.",
+  "items": [
+   "wipe",
+   "sweep",
+   "trash"
+  ],
+  "endings": {
+   "wipe": "p",
+   "sweep": "p",
+   "trash": "sh"
+  }
+ },
+ "roles": {
+  "you": {
+   "en": "Bakery helper",
+   "vi": "Phụ bếp tiệm bánh"
+  },
+  "other": {
+   "en": "Manager",
+   "vi": "Quản lý"
+  }
+ },
+ "phrases": [
+  {
+   "id": "1",
+   "n": 1,
+   "en": "I will wash and clean the bowl, tray, spoon, and knife at the sink.",
+   "vi": "Tôi sẽ rửa sạch tô, khay, muỗng và dao ở bồn rửa ạ.",
+   "keywords": [
+    "wash",
+    "clean",
+    "sink"
+   ]
+  },
+  {
+   "id": "2",
+   "n": 2,
+   "en": "I will wipe the counter, shelf, and glass case.",
+   "vi": "Tôi sẽ lau quầy, kệ và tủ kính ạ.",
+   "keywords": [
+    "wipe",
+    "counter",
+    "shelf",
+    "case"
+   ]
+  },
+  {
+   "id": "3",
+   "n": 3,
+   "en": "First, I will sweep the flour off the floor.",
+   "vi": "Trước tiên tôi sẽ quét bột mì trên sàn nhà ạ.",
+   "keywords": [
+    "sweep",
+    "flour",
+    "floor"
+   ]
+  },
+  {
+   "id": "4",
+   "n": 4,
+   "en": "Next, I will mop the floor with hot soapy water.",
+   "vi": "Tiếp theo tôi sẽ lau sàn bằng nước xà phòng nóng ạ.",
+   "keywords": [
+    "mop",
+    "floor",
+    "water"
+   ]
+  },
+  {
+   "id": "5",
+   "n": 5,
+   "en": "I will take out the trash and put in a new bag.",
+   "vi": "Tôi sẽ mang rác ra ngoài và lồng túi mới ạ.",
+   "keywords": [
+    "trash",
+    "new",
+    "bag"
+   ]
+  },
+  {
+   "id": "6",
+   "n": 6,
+   "en": "Is the oven off and the mixer clean?",
+   "vi": "Lò nướng đã tắt và máy trộn đã sạch chưa ạ?",
+   "keywords": [
+    "oven",
+    "off",
+    "mixer",
+    "clean"
+   ]
+  },
+  {
+   "id": "7",
+   "n": 7,
+   "en": "Careful, the floor is wet after I mop.",
+   "vi": "Cẩn thận nhé, sàn còn ướt sau khi tôi lau sàn ạ.",
+   "keywords": [
+    "careful",
+    "floor",
+    "wet",
+    "mop"
+   ]
+  },
+  {
+   "id": "8",
+   "n": 8,
+   "en": "I hung up my apron and washed my hands.",
+   "vi": "Tôi đã treo tạp dề lên và rửa tay rồi ạ.",
+   "keywords": [
+    "apron",
+    "washed",
+    "hands"
+   ]
+  },
+  {
+   "id": "9",
+   "n": 9,
+   "en": "Where does the trash go outside?",
+   "vi": "Bên ngoài bỏ rác ở đâu ạ?",
+   "keywords": [
+    "where",
+    "trash",
+    "outside"
+   ]
+  },
+  {
+   "id": "10",
+   "n": 10,
+   "en": "Everything is clean, wiped, and mopped. Good night, Anna!",
+   "vi": "Mọi thứ đã sạch sẽ, lau quầy và lau sàn xong rồi ạ. Chúc ngủ ngon, chị Anna!",
+   "keywords": [
+    "clean",
+    "wiped",
+    "mopped",
+    "anna"
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "en": "Always sweep flour off the floor BEFORE you mop! Wet flour turns into sticky paste.",
+   "vi": "Luôn quét sạch bột mì trên sàn TRƯỚC khi lau ướt! Bột mì gặp nước sẽ dính bết rất khó lau."
+  },
+  {
+   "en": "Double-check that the oven and mixer are turned off before leaving the bakery.",
+   "vi": "Kiểm tra kỹ lò nướng và máy trộn đã tắt trước khi rời tiệm bánh."
+  }
+ ],
+ "dialogue": {
+  "title": {
+   "en": "Closing the bakery kitchen",
+   "vi": "Dọn dẹp đóng cửa bếp tiệm bánh"
+  },
+  "character": "anna",
+  "lines": [
+   {
+    "speaker": "other",
+    "en": "It is six o'clock — time to clean up and close the bakery!",
+    "vi": "Sáu giờ rồi — đến giờ dọn dẹp và đóng cửa tiệm bánh!"
+   },
+   {
+    "speaker": "you",
+    "phrase": "1"
+   },
+   {
+    "speaker": "other",
+    "en": "Thank you! Remember to turn off the oven and wipe the front display.",
+    "vi": "Cảm ơn bạn! Nhớ tắt lò nướng và lau khu trưng bày phía trước nhé."
+   },
+   {
+    "speaker": "you",
+    "phrase": "2"
+   },
+   {
+    "speaker": "other",
+    "en": "Awesome! There is flour on the floor by the scale. Sweep before you mop!",
+    "vi": "Tuyệt! Có bột mì trên sàn gần cái cân. Quét trước khi lau sàn nhé!"
+   },
+   {
+    "speaker": "you",
+    "phrase": "3"
+   },
+   {
+    "speaker": "other",
+    "en": "Smart — wet flour gets sticky. After you sweep the floor, grab the mop.",
+    "vi": "Chuẩn đấy — bột ướt sẽ dính lắm. Quét sàn xong thì lấy cây lau sàn nhé."
+   },
+   {
+    "speaker": "you",
+    "phrase": "4"
+   },
+   {
+    "speaker": "other",
+    "en": "Put up the yellow wet-floor sign too! And do not forget the trash.",
+    "vi": "Đặt bảng vàng báo sàn ướt nữa nhé! Và đừng quên đổ rác."
+   },
+   {
+    "speaker": "you",
+    "phrase": "5"
+   },
+   {
+    "speaker": "other",
+    "en": "The green trash bin outside the back door is for trash. Did you check the oven and mixer?",
+    "vi": "Thùng rác màu xanh ngoài cửa sau là để bỏ rác. Bạn kiểm tra lò nướng và máy trộn chưa?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "6"
+   },
+   {
+    "speaker": "other",
+    "en": "Yes, both are off and clean! I will count the cash, card slips, and change, and check tomorrow's pickup date. Put your apron in the laundry bin and wash your hands.",
+    "vi": "Rồi, cả hai đều tắt và sạch rồi! Tôi sẽ đếm tiền mặt, biên lai thẻ, tiền thối và xem ngày lấy đơn ngày mai. Bỏ tạp dề vào giỏ giặt và rửa tay nhé."
+   },
+   {
+    "speaker": "you",
+    "phrase": "10"
+   }
+  ],
+  "gist": {
+   "line": 8,
+   "question": {
+    "vi": "Anna dặn đặt biển báo sàn ướt màu gì?"
+   },
+   "options": [
+    {
+     "vi": "Biển màu vàng."
+    },
+    {
+     "vi": "Biển màu đỏ."
+    },
+    {
+     "vi": "Biển màu xanh dương."
+    }
+   ],
+   "answer": 0
+  }
+ },
+ "chunks": [
+  "1",
+  "2",
+  "3",
+  "4",
+  "5"
+ ],
+ "listenPick": [
+  {
+   "phrase": "2",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Tôi sẽ lau quầy, kệ và tủ kính ạ."
+    },
+    {
+     "vi": "Trước tiên tôi sẽ quét bột mì trên sàn nhà ạ."
+    },
+    {
+     "vi": "Bên ngoài bỏ rác ở đâu ạ?"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "4",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Tiếp theo tôi sẽ lau sàn bằng nước xà phòng nóng ạ."
+    },
+    {
+     "vi": "Tôi sẽ mang rác ra ngoài và lồng túi mới ạ."
+    },
+    {
+     "vi": "Cẩn thận nhé, sàn còn ướt sau khi tôi lau sàn ạ."
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "5",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Tôi sẽ mang rác ra ngoài và lồng túi mới ạ."
+    },
+    {
+     "vi": "Lò nướng đã tắt và máy trộn đã sạch chưa ạ?"
+    },
+    {
+     "vi": "Tôi đã treo tạp dề lên và rửa tay rồi ạ."
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "1",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "3",
+   "kind": "meaning"
+  }
+ ],
+ "roleplays": [
+  {
+   "id": "bakery-closing",
+   "icon": "🧹",
+   "title": {
+    "en": "Close the bakery with Anna",
+    "vi": "Đóng cửa tiệm bánh cùng Anna"
+   },
+   "goal": {
+    "en": "Clean tools, wipe the counter, sweep and mop the floor, and take out the trash.",
+    "vi": "Rửa dụng cụ, lau quầy, quét và lau sàn, và đổ rác."
+   },
+   "character": "anna",
+   "mood": "listening",
+   "turns": [
+    {
+     "other": {
+      "en": "Ready to clean up? What will you wash at the sink?",
+      "vi": "Sẵn sàng dọn dẹp chưa? Bạn sẽ rửa gì ở bồn rửa?"
+     },
+     "you": [
+      "1"
+     ],
+     "hint": {
+      "vi": "Nói sẽ rửa sạch tô, khay, muỗng và dao ở bồn rửa"
+     }
+    },
+    {
+     "other": {
+      "en": "Great! Can you wipe the front area too?",
+      "vi": "Tuyệt! Bạn lau khu phía trước giúp luôn nhé?"
+     },
+     "you": [
+      "2"
+     ],
+     "hint": {
+      "vi": "Nói sẽ lau quầy, kệ và tủ kính"
+     },
+     "reply": {
+      "en": "Thanks! Always wipe the counter and glass case clean.",
+      "vi": "Cảm ơn! Luôn lau quầy và tủ kính sạch sẽ nhé."
+     }
+    },
+    {
+     "other": {
+      "en": "There is flour on the floor. What do you do first?",
+      "vi": "Có bột mì trên sàn. Bạn làm gì trước?"
+     },
+     "you": [
+      "3"
+     ],
+     "hint": {
+      "vi": "Nói trước tiên sẽ quét bột mì trên sàn nhà"
+     },
+     "reply": {
+      "en": "Good, sweep every corner before you mop!",
+      "vi": "Tốt, quét sạch từng góc trước khi lau sàn nhé!"
+     }
+    },
+    {
+     "other": {
+      "en": "Good! Now that you finished the sweep, what is next for the floor?",
+      "vi": "Tốt! Quét xong rồi, bước tiếp theo cho sàn nhà là gì?"
+     },
+     "you": [
+      "4"
+     ],
+     "hint": {
+      "vi": "Nói tiếp theo sẽ lau sàn bằng nước xà phòng nóng"
+     },
+     "reply": {
+      "en": "Yes, mop the floor well and watch for wet spots.",
+      "vi": "Đúng, lau sàn kỹ và cẩn thận chỗ trơn ướt nhé."
+     }
+    },
+    {
+     "other": {
+      "en": "Last job: what about the trash?",
+      "vi": "Việc cuối: còn rác thì sao?"
+     },
+     "you": [
+      "5"
+     ],
+     "hint": {
+      "vi": "Nói sẽ mang rác ra ngoài và lồng túi mới"
+     },
+     "reply": {
+      "en": "Awesome job! Put the trash in the green bin. After you sweep, wipe, and mop, the bakery is clean!",
+      "vi": "Làm tốt lắm! Bỏ rác vào thùng xanh nhé. Quét, lau quầy và lau sàn xong là tiệm bánh sạch tinh tươm!"
+     },
+     "mood": "happy"
+    }
+   ]
+  }
+ ],
+ "sos": {
+  "title": {
+   "en": "When you need closing instructions",
+   "vi": "Khi cần hỏi hướng dẫn đóng cửa"
+  },
+  "phrases": [
+   "9",
+   "6",
+   "7"
+  ]
+ }
+}

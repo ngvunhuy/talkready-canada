@@ -1,0 +1,500 @@
+{
+ "schemaVersion": 1,
+ "id": "bakery-07",
+ "version": 1,
+ "status": "complete",
+ "icon": "🎂",
+ "title": {
+  "en": "Bakery 7 · Cakes and pastries",
+  "vi": "Tiệm bánh 7 · Bánh kem và bánh ngọt"
+ },
+ "canDo": {
+  "en": "I can name and sort cake, pastry, muffin, pie, cookie, and sweet trays with Lily.",
+  "vi": "Tôi có thể gọi tên và sắp xếp khay bánh kem, bánh ngọt, muffin, bánh pie và bánh quy cùng Lily."
+ },
+ "taskOutcome": {
+  "en": "You sorted the morning cake, pastry, muffin, pie and cookie trays with Lily.",
+  "vi": "Bạn đã phân loại xong các khay bánh kem, bánh ngọt, muffin, pie và bánh quy buổi sáng cùng Lily.",
+  "can": {
+   "en": "Name and sort cakes and pastries",
+   "vi": "Gọi tên và sắp xếp bánh kem, bánh ngọt"
+  }
+ },
+ "missions": [
+  {
+   "id": "bakery-pastries",
+   "en": "At a bakery counter, spot and silently name: cake, pastry, muffin, pie, cookie. Tap Done when you did it.",
+   "vi": "Tại quầy bánh ngọt, nhìn và nhẩm tên tiếng Anh: cake, pastry, muffin, pie, cookie. Làm xong thì chạm Xong."
+  }
+ ],
+ "hero": {
+  "character": "bakery_lily",
+  "scene": "cafe",
+  "hookEn": "Sweet trays are coming out! Sort cakes, pies, muffins, and cookies with Lily.",
+  "hookVi": "Các khay bánh ngọt đang ra lò! Sắp xếp bánh kem, pie, muffin và bánh quy cùng Lily nhé."
+ },
+ "sceneCard": {
+  "place": {
+   "vi": "Khu bánh ngọt tiệm bánh"
+  },
+  "goal": {
+   "vi": "Hôm nay: nhận diện và sắp xếp các khay đồ ngọt buổi sáng cùng Lily."
+  }
+ },
+ "words": [
+  {
+   "word": "cake",
+   "vi": "bánh kem / bánh gato",
+   "picture": "🎂",
+   "stress": "CAKE",
+   "lineRef": "1"
+  },
+  {
+   "word": "pastry",
+   "vi": "bánh ngọt nướng",
+   "picture": "🥐",
+   "stress": "PAStry",
+   "lineRef": "2"
+  },
+  {
+   "word": "muffin",
+   "vi": "bánh muffin",
+   "picture": "🧁",
+   "stress": "MUFfin",
+   "lineRef": "3"
+  },
+  {
+   "word": "pie",
+   "vi": "bánh pie (nướng vỏ)",
+   "picture": "🥧",
+   "stress": "PIE",
+   "lineRef": "4"
+  },
+  {
+   "word": "cookie",
+   "vi": "bánh quy",
+   "picture": "🍪",
+   "stress": "COOKie",
+   "lineRef": "5"
+  },
+  {
+   "word": "sweet",
+   "vi": "ngọt",
+   "picture": "🍯",
+   "stress": "SWEET",
+   "lineRef": "6"
+  }
+ ],
+ "soundFocus": {
+  "target": "s-endings",
+  "titleVi": "Âm -s cuối",
+  "titleEn": "Final -s",
+  "tipVi": "Đọc rõ âm cuối: s trong cakes, z trong pies và muffins.",
+  "items": [
+   "cakes",
+   "pies",
+   "muffins"
+  ],
+  "endings": {
+   "cakes": "s",
+   "pies": "z",
+   "muffins": "z"
+  }
+ },
+ "roles": {
+  "you": {
+   "en": "Bakery helper",
+   "vi": "Phụ bếp tiệm bánh"
+  },
+  "other": {
+   "en": "Coworker",
+   "vi": "Đồng nghiệp"
+  }
+ },
+ "phrases": [
+  {
+   "id": "1",
+   "n": 1,
+   "en": "The chocolate cake is cool and ready.",
+   "vi": "Bánh kem sô-cô-la đã nguội và sẵn sàng rồi.",
+   "keywords": [
+    "chocolate",
+    "cake",
+    "cool",
+    "ready"
+   ]
+  },
+  {
+   "id": "2",
+   "n": 2,
+   "en": "Put each fresh pastry on the clean tray.",
+   "vi": "Đặt từng chiếc bánh ngọt tươi lên khay sạch nhé.",
+   "keywords": [
+    "fresh",
+    "pastry",
+    "tray"
+   ]
+  },
+  {
+   "id": "3",
+   "n": 3,
+   "en": "This blueberry muffin is still warm.",
+   "vi": "Bánh muffin việt quất này vẫn còn ấm.",
+   "keywords": [
+    "blueberry",
+    "muffin",
+    "warm"
+   ]
+  },
+  {
+   "id": "4",
+   "n": 4,
+   "en": "The apple pie needs ten more minutes in the oven.",
+   "vi": "Bánh pie táo cần thêm mười phút trong lò.",
+   "keywords": [
+    "apple",
+    "pie",
+    "ten",
+    "oven"
+   ]
+  },
+  {
+   "id": "5",
+   "n": 5,
+   "en": "Each butter cookie is soft in the middle.",
+   "vi": "Mỗi chiếc bánh quy bơ đều mềm ở giữa.",
+   "keywords": [
+    "butter",
+    "cookie",
+    "soft"
+   ]
+  },
+  {
+   "id": "6",
+   "n": 6,
+   "en": "This sweet pastry has butter, sugar, and eggs.",
+   "vi": "Chiếc bánh ngọt này có bơ, đường và trứng.",
+   "keywords": [
+    "sweet",
+    "pastry",
+    "butter",
+    "sugar",
+    "eggs"
+   ]
+  },
+  {
+   "id": "7",
+   "n": 7,
+   "en": "Where should I put the pie and cake trays?",
+   "vi": "Tôi nên đặt khay bánh pie và bánh kem ở đâu?",
+   "keywords": [
+    "where",
+    "pie",
+    "cake",
+    "trays"
+   ]
+  },
+  {
+   "id": "8",
+   "n": 8,
+   "en": "We have a fresh muffin tray and a cookie tray ready.",
+   "vi": "Mình có sẵn một khay muffin tươi và một khay bánh quy rồi.",
+   "keywords": [
+    "fresh",
+    "muffin",
+    "cookie",
+    "ready"
+   ]
+  },
+  {
+   "id": "9",
+   "n": 9,
+   "en": "Is this muffin sweet or plain?",
+   "vi": "Bánh muffin này ngọt hay ít đường vậy?",
+   "keywords": [
+    "muffin",
+    "sweet",
+    "plain"
+   ]
+  },
+  {
+   "id": "10",
+   "n": 10,
+   "en": "I will pack the cookie and pastry carefully so they do not break.",
+   "vi": "Tôi sẽ xếp bánh quy và bánh ngọt cẩn thận để không bị vỡ.",
+   "keywords": [
+    "pack",
+    "cookie",
+    "pastry",
+    "carefully"
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "en": "“Pastry” covers flaky baked treats like croissants, danishes, and turnovers.",
+   "vi": "“Pastry” là nhóm bánh ngọt nướng nhiều lớp như croissant, bánh danish, bánh nhân trái cây."
+  },
+  {
+   "en": "Always handle a warm cookie or pastry with a flat spatula so it keeps its shape.",
+   "vi": "Luôn dùng xẻng phẳng nhấc bánh quy hay bánh ngọt còn ấm để giữ nguyên hình dáng."
+  }
+ ],
+ "dialogue": {
+  "title": {
+   "en": "Sorting morning pastries",
+   "vi": "Sắp xếp bánh ngọt buổi sáng"
+  },
+  "character": "bakery_lily",
+  "lines": [
+   {
+    "speaker": "other",
+    "en": "All the sweet items are coming out! First, how is the chocolate cake?",
+    "vi": "Tất cả đồ ngọt đang ra lò rồi! Trước tiên, bánh kem sô-cô-la sao rồi?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "1"
+   },
+   {
+    "speaker": "other",
+    "en": "Great! We have two cakes and three apple pies today. Check the pastry tray next.",
+    "vi": "Tuyệt! Hôm nay mình có hai bánh kem và ba bánh pie táo. Xem khay bánh ngọt tiếp nhé."
+   },
+   {
+    "speaker": "you",
+    "phrase": "2"
+   },
+   {
+    "speaker": "other",
+    "en": "Nice! What about the blueberry muffins?",
+    "vi": "Tốt! Còn mấy cái bánh muffin việt quất thì sao?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "3"
+   },
+   {
+    "speaker": "other",
+    "en": "Good, let every muffin cool a little. Tom helped mix the batter and roll the pie crust with fruit filling. Did you check the apple pie in the oven?",
+    "vi": "Tốt, để mỗi cái muffin nguội bớt nhé. Tom đã phụ trộn bột và cán vỏ bánh pie nhân trái cây. Bạn kiểm tra bánh pie táo trong lò chưa?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "4"
+   },
+   {
+    "speaker": "other",
+    "en": "Got it, I will watch the timer for the pie crust. How is the butter cookie batch? Note that this cookie has no nuts, but it has dairy and gluten.",
+    "vi": "Hiểu rồi, mình sẽ canh hẹn giờ cho vỏ bánh pie. Mẻ bánh quy bơ sao rồi? Nhớ là bánh quy này không có hạt nhưng có sữa và gluten nhé."
+   },
+   {
+    "speaker": "you",
+    "phrase": "5"
+   },
+   {
+    "speaker": "other",
+    "en": "Yum! Those sweet cookies sell fast every morning.",
+    "vi": "Ngon quá! Mấy chiếc bánh quy ngọt đó sáng nào cũng bán nhanh lắm."
+   },
+   {
+    "speaker": "you",
+    "phrase": "6"
+   },
+   {
+    "speaker": "other",
+    "en": "Right! Put the pie on the cooling rack and the cake on the prep table.",
+    "vi": "Đúng rồi! Đặt bánh pie lên giá nguội và bánh kem lên bàn sơ chế nhé."
+   },
+   {
+    "speaker": "you",
+    "phrase": "8"
+   }
+  ],
+  "gist": {
+   "line": 2,
+   "question": {
+    "vi": "Hôm nay tiệm làm bao nhiêu chiếc bánh pie táo?"
+   },
+   "options": [
+    {
+     "vi": "Ba chiếc."
+    },
+    {
+     "vi": "Sáu chiếc."
+    },
+    {
+     "vi": "Một chiếc."
+    }
+   ],
+   "answer": 0
+  }
+ },
+ "chunks": [
+  "1",
+  "2",
+  "3",
+  "4",
+  "5"
+ ],
+ "listenPick": [
+  {
+   "phrase": "1",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Bánh kem sô-cô-la đã nguội và sẵn sàng rồi."
+    },
+    {
+     "vi": "Bánh muffin việt quất này vẫn còn ấm."
+    },
+    {
+     "vi": "Bánh muffin này ngọt hay ít đường vậy?"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "2",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Đặt từng chiếc bánh ngọt tươi lên khay sạch nhé."
+    },
+    {
+     "vi": "Bánh pie táo cần thêm mười phút trong lò."
+    },
+    {
+     "vi": "Tôi nên đặt khay bánh pie và bánh kem ở đâu?"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "5",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Mỗi chiếc bánh quy bơ đều mềm ở giữa."
+    },
+    {
+     "vi": "Chiếc bánh ngọt này có bơ, đường và trứng."
+    },
+    {
+     "vi": "Tôi sẽ xếp bánh quy và bánh ngọt cẩn thận để không bị vỡ."
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "3",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "4",
+   "kind": "meaning"
+  }
+ ],
+ "roleplays": [
+  {
+   "id": "bakery-pastries",
+   "icon": "🎂",
+   "title": {
+    "en": "Sort cakes and pastries with Lily",
+    "vi": "Sắp xếp bánh kem và bánh ngọt cùng Lily"
+   },
+   "goal": {
+    "en": "Report on the cake, pastry, muffin, pie, and cookie trays.",
+    "vi": "Báo tình trạng khay bánh kem, bánh ngọt, muffin, pie và bánh quy."
+   },
+   "character": "bakery_lily",
+   "mood": "listening",
+   "turns": [
+    {
+     "other": {
+      "en": "Is the chocolate cake ready to decorate?",
+      "vi": "Bánh kem sô-cô-la sẵn sàng trang trí chưa?"
+     },
+     "you": [
+      "1"
+     ],
+     "hint": {
+      "vi": "Nói bánh kem sô-cô-la đã nguội và sẵn sàng"
+     },
+     "reply": {
+      "en": "Awesome! A cool cake is much easier to ice.",
+      "vi": "Tuyệt! Bánh kem nguội dễ phết kem hơn nhiều."
+     }
+    },
+    {
+     "other": {
+      "en": "Where should each fresh pastry go?",
+      "vi": "Mỗi chiếc bánh ngọt tươi đặt ở đâu?"
+     },
+     "you": [
+      "2"
+     ],
+     "hint": {
+      "vi": "Nói đặt lên khay sạch"
+     }
+    },
+    {
+     "other": {
+      "en": "How is the blueberry muffin tray?",
+      "vi": "Khay bánh muffin việt quất sao rồi?"
+     },
+     "you": [
+      "3"
+     ],
+     "hint": {
+      "vi": "Nói bánh muffin việt quất vẫn còn ấm"
+     }
+    },
+    {
+     "other": {
+      "en": "Is the apple pie done baking?",
+      "vi": "Bánh pie táo nướng xong chưa?"
+     },
+     "you": [
+      "4"
+     ],
+     "hint": {
+      "vi": "Nói bánh pie táo cần thêm mười phút trong lò"
+     },
+     "reply": {
+      "en": "Thanks! Ten more minutes for the pie.",
+      "vi": "Cảm ơn! Thêm mười phút cho bánh pie."
+     }
+    },
+    {
+     "other": {
+      "en": "And how is each butter cookie?",
+      "vi": "Còn mỗi chiếc bánh quy bơ thì sao?"
+     },
+     "you": [
+      "5"
+     ],
+     "hint": {
+      "vi": "Nói mỗi chiếc bánh quy bơ mềm ở giữa"
+     },
+     "reply": {
+      "en": "Perfect! Sweet, soft cookie trays ready for display.",
+      "vi": "Hoàn hảo! Khay bánh quy ngọt mềm sẵn sàng trưng bày."
+     },
+     "mood": "happy"
+    }
+   ]
+  }
+ ],
+ "sos": {
+  "title": {
+   "en": "When you are unsure about a pastry",
+   "vi": "Khi không chắc về loại bánh ngọt"
+  },
+  "phrases": [
+   "7",
+   "9",
+   "10"
+  ]
+ }
+}

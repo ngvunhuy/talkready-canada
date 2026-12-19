@@ -6,11 +6,15 @@
   "bella-01", "bella-02", "bella-03", "bella-04",
   "bella-05", "bella-06", "bella-07", "bella-08",
   "bella-09", "bella-10", "bella-11", "bella-12",
-  "bella-13", "bella-14", "bella-15", "bella-16"
+  "bella-13", "bella-14", "bella-15", "bella-16",
+  "bakery-01", "bakery-02", "bakery-03", "bakery-04",
+  "bakery-05", "bakery-06", "bakery-07", "bakery-08",
+  "bakery-09", "bakery-10", "bakery-11", "bakery-12",
+  "bakery-13", "bakery-14"
  ],
  "narrator": "mai",
  "learner": "mai",
- "learnerByPrefix": { "bella-": "bella_learner" },
+ "learnerByPrefix": { "bella-": "bella_learner", "bakery-": "bakery_learner" },
  "fastTalk": { "rate": "+35%", "minRunLetters": 18, "about": "Deliberate jammed-together customer lines (a word of 18+ letters) are spoken rushed; the text stays exactly as written." },
  "size": { "maxPackMB": 1.5, "transcodeKbps": 32 },
  "characters": {
@@ -29,6 +33,10 @@
   "karen":  { "voice": "en-US-AriaNeural",        "gender": "female", "rate": "+2%", "pitch": "+2Hz", "note": "Bella phone customer" },
   "david":  { "voice": "en-US-EricNeural",        "gender": "male",   "rate": "-2%", "pitch": "-3Hz", "note": "Bella delivery customer" },
   "hannah": { "voice": "en-US-AvaNeural",         "gender": "female", "rate": "-3%", "pitch": "+3Hz", "note": "Bella counter customer" },
-  "mark":   { "voice": "en-US-SteffanNeural",     "gender": "male",   "rate": "+2%", "pitch": "-2Hz", "note": "Bella customer" }
+  "mark":   { "voice": "en-US-SteffanNeural",     "gender": "male",   "rate": "+2%", "pitch": "-2Hz", "note": "Bella customer" },
+  "bakery_learner": { "voice": "en-US-JennyNeural", "gender": "female", "rate": "-6%", "pitch": "+2Hz", "note": "Bakery learner model voice, distinct from narrator mai" },
+  "anna":        { "voice": "en-US-EmmaNeural",     "gender": "female", "rate": "-2%", "pitch": "-1Hz", "note": "Bakery manager" },
+  "tom":         { "voice": "en-CA-LiamNeural",     "gender": "male",   "rate": "-2%", "pitch": "-3Hz", "note": "Bakery baker" },
+  "bakery_lily": { "voice": "en-US-MichelleNeural", "gender": "female", "rate": "+2%", "pitch": "+2Hz", "note": "Bakery coworker (adult)" }
  }
 }

@@ -324,7 +324,7 @@ async function main() {
     if (hadPk) storage.state.packs["cafe-counter"] = pkCopy; else delete storage.state.packs["cafe-counter"];
     storage.save();
     check("simple situations: compact rows (icon, EN + VI title), ✓ when completed, no counts/bars/tags; all visible packs shown " + JSON.stringify({ rows: rows.length, all: all.length }),
-      compact && allShown && all.length === 67 && !!counter.querySelector(".tick") && rows.filter(r => r.querySelector(".tick")).length >= 1);
+      compact && allShown && all.length === 81 && !!counter.querySelector(".tick") && rows.filter(r => r.querySelector(".tick")).length >= 1);
     check("simple situations: packs above the admin cap hidden (full mode keeps them locked with reason); admin-hidden packs hidden " + JSON.stringify(capped),
       capped.length > 0 && !capped.some(id => cappedRows.includes(id)) && fullLocked && hiddenGone);
     check("simple pack detail: exactly Start / Role-play / SOS big buttons, tools + tips collapsed at the bottom, Start opens the lesson in 1 tap " + JSON.stringify({ bigs, went }),
@@ -614,7 +614,7 @@ async function main() {
     const fullHost = document.createElement("div"); fullHost.innerHTML = T.tracksHTML(T.tracks(all));
     check("words known: packs that did not load (offline) keep their known words; the café total is hidden instead of shrinking " + JSON.stringify({ known: off.known, partial: off.partial, allPartial: T.wordsKnown(all).partial }),
       off.known === fk.known + 1 && off.partial === true && T.wordsKnown(all).partial === false &&
-      !/\b(of|trong) \d+ (words|từ)/.test(offHost.textContent) && /of 333 words/.test(fullHost.textContent));
+      !/\b(of|trong) \d+ (words|từ)/.test(offHost.textContent) && /of 377 words/.test(fullHost.textContent));
 
     // Survival: only role-plays whose task was reached. Lessons finished, opened, or a role-play played without reaching
     // its goal list nothing; the level line never counts lessons.
@@ -877,7 +877,7 @@ async function main() {
     }
     const cc = await loadPack("cafe-counter"), food = await loadPack("cafe-08-food");
     check("audio: every pack in audio/casting.json (" + casting.packs.join(", ") + ") has a file for every dialogue, phrase, role-play and SOS line; non-pilot packs have none",
-      casting.packs.length === 19 && !missing.length && !audio.hasLine(audio.phraseLine(food, food.phrases[0])) && !Object.keys(audio.loadManifest && (await audio.loadManifest()).packs).some(id => !casting.packs.includes(id)), missing.join(" "));
+      casting.packs.length === 33 && !missing.length && !audio.hasLine(audio.phraseLine(food, food.phrases[0])) && !Object.keys(audio.loadManifest && (await audio.loadManifest()).packs).some(id => !casting.packs.includes(id)), missing.join(" "));
     const proto = HTMLMediaElement.prototype, realPlay = proto.play, played = [];
     const synth = window.speechSynthesis, realSpeak = synth && synth.speak, spoken = [];
     proto.play = function () { played.push({ src: this.src, rate: this.playbackRate }); setTimeout(() => this.onended && this.onended(), 5); return Promise.resolve(); };
@@ -1037,7 +1037,7 @@ async function main() {
     for (const pk of all) {
       const g = gistFor(pk);
       if (!g) { noGist.push(pk.id); continue; }
-      if ((PILOTS.includes(pk.id) || pk.id.startsWith("bella-")) ? g.generated : !g.generated) dishonest.push(pk.id + " authored/generated mismatch");
+      if ((PILOTS.includes(pk.id) || pk.id.startsWith("bella-") || pk.id.startsWith("bakery-")) ? g.generated : !g.generated) dishonest.push(pk.id + " authored/generated mismatch");
       if (g.generated) {
         const heard = pk.dialogue.lines.map(l => l.vi), phraseVi = pk.phrases.map(p => p.vi);
         const [right, ...wrong] = g.options.map(o => o.vi);
@@ -1907,6 +1907,24 @@ async function main() {
       const badWFull = opensW("full");
       check("Bella Pizza track: all 16 lessons have words + soundFocus and open on Words First in Simple mode and as Guest in Full mode " + JSON.stringify({ count: bella.length, badWSimple, badWFull }),
         bella.length === 16 && bella.every(p => (p.words || []).length >= 5 && !!p.soundFocus) && !badWSimple.length && !badWFull.length);
+
+      // Bakery track (14 lessons): every bakery-01..bakery-14 opens on Words First in Simple mode and as Guest in Full mode.
+      const bakery = (await (await import("../js/content-loader.js")).loadAllPacks()).filter(p => /^bakery-/.test(p.id));
+      const opensB = mode => bakery.map(p => {
+        const r = runLesson(view, p, { steps: LESSON_LOOP, onExit() {} });
+        const go = view.querySelector("#scene-go"); if (go) go.click();
+        const wf = view.querySelector(".words-first"), res = view.querySelector(".lesson").dataset.step === "words" && !!wf && wf.dataset.word === wordsOf(p)[0].word;
+        r.destroy();
+        return res ? null : mode + ":" + p.id;
+      }).filter(Boolean);
+      storage.activate(a); config.setProfile(a, "simple_mode", true);
+      const badBSimple = opensB("simple");
+      config.setProfile(a, "simple_mode", undefined);
+      storage.startGuest();
+      state.settings.recognition = false;
+      const badBFull = opensB("full");
+      check("Bakery track: all 14 lessons have 6-8 words + soundFocus and open on Words First in Simple mode and as Guest in Full mode " + JSON.stringify({ count: bakery.length, badBSimple, badBFull }),
+        bakery.length === 14 && bakery.every(p => (p.words || []).length >= 6 && (p.words || []).length <= 8 && !!p.soundFocus) && !badBSimple.length && !badBFull.length);
 
       // Lesson 15 (cafe-18): Words First (system TTS) → exchanges heard with the English hidden, auto-revealed → whole dialogue → gist → chunks.
       const P = packs[0], pw = wordsOf(P), pl = P.dialogue.lines, pex = exchangesOf(pl), g = gistFor(P);
@@ -3380,36 +3398,42 @@ async function main() {
       proto.play = () => Promise.resolve();
       if (synth) synth.speak = () => {};
 
-      // Fix 1: Bella track heading on Home, Situations (Full + Simple), and Map (Full + Simple), consistent order: cafe, bella, regina.
+      // Fix 1: Bella + Bakery track headings on Home, Situations (Full + Simple), and Map (Full + Simple), consistent order: cafe, bella, bakery, regina.
       config.setProfile(prevId, "simple_mode", undefined);
       await renderHome(view, () => {});
       const homeOrder = [...view.querySelectorAll("[data-track]")].map(s => s.dataset.track).join(",");
       const homeW = view.querySelectorAll("#home-track-bella [data-pack]").length;
       const homeWHead = (view.querySelector("#home-track-bella .track-h") || {}).textContent || "";
+      const homeB = view.querySelectorAll("#home-track-bakery [data-pack]").length;
+      const homeBHead = (view.querySelector("#home-track-bakery .track-h") || {}).textContent || "";
       await renderMap(view, () => {});
-      const mapOrder = [...view.querySelectorAll("#map-cafe, #map-bella, #map-street")].map(s => s.id).join(",");
+      const mapOrder = [...view.querySelectorAll("#map-cafe, #map-bella, #map-bakery, #map-street")].map(s => s.id).join(",");
       const mapW = view.querySelectorAll("#map-bella [data-pack]").length;
-      const mapStreetHasW = [...view.querySelectorAll("#map-street [data-pack]")].some(b => /^bella-/.test(b.dataset.pack));
+      const mapB = view.querySelectorAll("#map-bakery [data-pack]").length;
+      const mapStreetHasW = [...view.querySelectorAll("#map-street [data-pack]")].some(b => /^(?:bella|bakery)-/.test(b.dataset.pack));
       config.setProfile(prevId, "simple_mode", true);
       await renderMap(view, () => {});
       const mapSimpleW = view.querySelectorAll("#map-bella [data-pack]").length;
+      const mapSimpleB = view.querySelectorAll("#map-bakery [data-pack]").length;
       await renderPacks(view, () => {});
       const packsSimpleOrder = [...view.querySelectorAll("[data-track]")].map(s => s.dataset.track).join(",");
       const packsSimpleW = view.querySelectorAll("#packs-track-bella [data-id]").length;
+      const packsSimpleB = view.querySelectorAll("#packs-track-bakery [data-id]").length;
       config.setProfile(prevId, "simple_mode", undefined);
-      check("ENH-1 Fix 1 (Bella track heading): Home, Map (Full+Simple), and Situations group Bella 1–16 under its own labelled section consistently " +
-        JSON.stringify({ homeOrder, homeW, mapOrder, mapW, mapStreetHasW, mapSimpleW, packsSimpleOrder, packsSimpleW }),
-        homeOrder === "cafe,bella,regina" && homeW === 16 && /Bella Pizza/.test(homeWHead) &&
-        mapOrder === "map-cafe,map-bella,map-street" && mapW === 16 && !mapStreetHasW && mapSimpleW === 16 &&
-        packsSimpleOrder === "cafe,bella,regina" && packsSimpleW === 16);
+      check("ENH-1 Fix 1 (Bella + Bakery track headings): Home, Map (Full+Simple), and Situations group Bella 1–16 and Bakery 1–14 under labelled sections consistently " +
+        JSON.stringify({ homeOrder, homeW, homeB, mapOrder, mapW, mapB, mapStreetHasW, mapSimpleW, mapSimpleB, packsSimpleOrder, packsSimpleW, packsSimpleB }),
+        homeOrder === "cafe,bella,bakery,regina" && homeW === 16 && /Bella Pizza/.test(homeWHead) && homeB === 14 && /Bakery/.test(homeBHead) && /Tiệm bánh/.test(homeBHead) &&
+        mapOrder === "map-cafe,map-bella,map-bakery,map-street" && mapW === 16 && mapB === 14 && !mapStreetHasW && mapSimpleW === 16 && mapSimpleB === 14 &&
+        packsSimpleOrder === "cafe,bella,bakery,regina" && packsSimpleW === 16 && packsSimpleB === 14);
 
-      // Fix 2: Track-aware success copy (no café copy in Bella or Around Regina).
+      // Fix 2: Track-aware success copy (no café copy in Bella, Bakery, or Around Regina).
       const sayCafe = goodSay("cafe-counter").map(x => x[0]).join(" | ");
       const sayBella = goodSay("bella-01").map(x => x[0]).join(" | ");
+      const sayBakery = goodSay("bakery-01").map(x => x[0]).join(" | ");
       const sayLife = goodSay("life-bus").map(x => x[0]).join(" | ");
-      check("ENH-1 Fix 2 (track-aware success copy): café copy only in café packs, never in Bella or Around Regina " +
-        JSON.stringify({ sayCafe, sayBella, sayLife }),
-        /caf[eé]/i.test(sayCafe) && !/caf[eé]/i.test(sayBella) && !/caf[eé]/i.test(sayLife) && /Bella/.test(sayBella));
+      check("ENH-1 Fix 2 (track-aware success copy): café copy only in café packs, never in Bella, Bakery, or Around Regina " +
+        JSON.stringify({ sayCafe, sayBella, sayBakery, sayLife }),
+        /caf[eé]/i.test(sayCafe) && !/caf[eé]/i.test(sayBella) && !/caf[eé]/i.test(sayBakery) && !/caf[eé]/i.test(sayLife) && /Bella/.test(sayBella) && /bakery/i.test(sayBakery));
 
       // Fix 3: Honest role-play feedback when SOS is used; self-pass counts at Supported only.
       const w01 = await loadPack("bella-01");
@@ -3883,8 +3907,8 @@ async function main() {
       const man = await (await fetch("../audio/manifest.json", { cache: "no-cache" })).json();
       const lines = Object.values(man.packs || {}).flatMap(p => Object.values(p.lines || {}));
       const uniqFiles = new Set(lines.map(e => e.file));
-      const allNormalizedMeta = uniqFiles.size === 678 && lines.every(e => e.v && e.bytes > 0 && e.seconds > 0 && e.kbps >= 32);
-      check("FIX-audio-progress (audio manifest): 678 normalized MP3 files with v/bytes/seconds/kbps metadata " +
+      const allNormalizedMeta = uniqFiles.size === 1144 && lines.every(e => e.v && e.bytes > 0 && e.seconds > 0 && e.kbps >= 32);
+      check("FIX-audio-progress (audio manifest): 1144 normalized MP3 files with v/bytes/seconds/kbps metadata " +
         JSON.stringify({ packs: Object.keys(man.packs || {}).length, uniqueFiles: uniqFiles.size, allNormalizedMeta }),
         allNormalizedMeta);
 

@@ -1,0 +1,507 @@
+{
+ "schemaVersion": 1,
+ "id": "bakery-02",
+ "version": 1,
+ "status": "complete",
+ "icon": "🌾",
+ "title": {
+  "en": "Bakery 2 · Ingredients",
+  "vi": "Tiệm bánh 2 · Nguyên liệu"
+ },
+ "canDo": {
+  "en": "I can name and fetch flour, sugar, butter, eggs, milk, and salt for baker Tom.",
+  "vi": "Tôi có thể gọi tên và lấy bột mì, đường, bơ, trứng, sữa và muối cho thợ làm bánh Tom."
+ },
+ "taskOutcome": {
+  "en": "You fetched flour, sugar, butter, eggs, milk and salt from the shelf and fridge for Tom.",
+  "vi": "Bạn đã lấy đúng bột mì, đường, bơ, trứng, sữa và muối từ kệ và tủ lạnh cho Tom.",
+  "can": {
+   "en": "Name and fetch baking ingredients",
+   "vi": "Gọi tên và lấy đúng nguyên liệu làm bánh"
+  }
+ },
+ "missions": [
+  {
+   "id": "bakery-ingredients",
+   "en": "In your kitchen or at work, point to flour, sugar, butter, eggs, milk, and salt and say each English word aloud. Tap Done when you did it.",
+   "vi": "Trong bếp hoặc ở chỗ làm, chỉ vào bột mì, đường, bơ, trứng, sữa và muối rồi đọc to từng từ tiếng Anh. Làm xong thì chạm Xong."
+  }
+ ],
+ "hero": {
+  "character": "tom",
+  "scene": "cafe",
+  "hookEn": "Morning prep with baker Tom! Bring the right baking supplies to the bench.",
+  "hookVi": "Chuẩn bị buổi sáng cùng thợ làm bánh Tom! Lấy đúng đồ nghề và nguyên liệu ra bàn."
+ },
+ "sceneCard": {
+  "place": {
+   "vi": "Kho và tủ lạnh tiệm bánh"
+  },
+  "goal": {
+   "vi": "Hôm nay: học tên và lấy đúng các món làm bánh cho Tom."
+  }
+ },
+ "words": [
+  {
+   "word": "flour",
+   "vi": "bột mì",
+   "picture": "🌾",
+   "stress": "FLOUR",
+   "lineRef": "1"
+  },
+  {
+   "word": "sugar",
+   "vi": "đường",
+   "picture": "🍬",
+   "stress": "SUGar",
+   "lineRef": "2"
+  },
+  {
+   "word": "butter",
+   "vi": "bơ",
+   "picture": "🧈",
+   "stress": "BUTter",
+   "lineRef": "3"
+  },
+  {
+   "word": "eggs",
+   "vi": "trứng",
+   "picture": "🥚",
+   "stress": "EGGS",
+   "lineRef": "4"
+  },
+  {
+   "word": "milk",
+   "vi": "sữa",
+   "picture": "🥛",
+   "stress": "MILK",
+   "lineRef": "5"
+  },
+  {
+   "word": "salt",
+   "vi": "muối",
+   "picture": "🧂",
+   "stress": "SALT",
+   "lineRef": "6"
+  }
+ ],
+ "soundFocus": {
+  "target": "s-endings",
+  "titleVi": "Âm -s cuối",
+  "titleEn": "Final -s",
+  "tipVi": "Đọc rõ âm cuối: z trong eggs và bags, s trong checks.",
+  "items": [
+   "eggs",
+   "bags",
+   "checks"
+  ],
+  "endings": {
+   "eggs": "z",
+   "bags": "z",
+   "checks": "s"
+  }
+ },
+ "roles": {
+  "you": {
+   "en": "Bakery helper",
+   "vi": "Phụ bếp tiệm bánh"
+  },
+  "other": {
+   "en": "Baker",
+   "vi": "Thợ làm bánh"
+  }
+ },
+ "phrases": [
+  {
+   "id": "1",
+   "n": 1,
+   "en": "Here is the flour from the dry shelf.",
+   "vi": "Đây là bột mì từ kệ đồ khô ạ.",
+   "keywords": [
+    "flour",
+    "shelf"
+   ]
+  },
+  {
+   "id": "2",
+   "n": 2,
+   "en": "Do you need white sugar or brown sugar?",
+   "vi": "Anh cần đường trắng hay đường nâu ạ?",
+   "keywords": [
+    "white",
+    "brown",
+    "sugar"
+   ]
+  },
+  {
+   "id": "3",
+   "n": 3,
+   "en": "I brought cold butter from the fridge.",
+   "vi": "Tôi lấy bơ lạnh từ tủ lạnh ra rồi ạ.",
+   "keywords": [
+    "butter",
+    "fridge"
+   ]
+  },
+  {
+   "id": "4",
+   "n": 4,
+   "en": "Here are the fresh eggs.",
+   "vi": "Đây là trứng tươi ạ.",
+   "keywords": [
+    "fresh",
+    "eggs"
+   ]
+  },
+  {
+   "id": "5",
+   "n": 5,
+   "en": "I have the milk right here.",
+   "vi": "Tôi có sữa ngay đây ạ.",
+   "keywords": [
+    "milk",
+    "here"
+   ]
+  },
+  {
+   "id": "6",
+   "n": 6,
+   "en": "Where do we keep the salt?",
+   "vi": "Mình để muối ở đâu ạ?",
+   "keywords": [
+    "where",
+    "salt"
+   ]
+  },
+  {
+   "id": "7",
+   "n": 7,
+   "en": "We are low on flour and sugar.",
+   "vi": "Mình sắp hết bột mì và đường rồi ạ.",
+   "keywords": [
+    "low",
+    "flour",
+    "sugar"
+   ]
+  },
+  {
+   "id": "8",
+   "n": 8,
+   "en": "I will wash my hands after I touch eggs.",
+   "vi": "Tôi sẽ rửa tay sau khi chạm vào trứng ạ.",
+   "keywords": [
+    "wash",
+    "hands",
+    "eggs"
+   ]
+  },
+  {
+   "id": "9",
+   "n": 9,
+   "en": "All six items are on the table: flour, sugar, butter, eggs, milk, and salt.",
+   "vi": "Đủ sáu món trên bàn rồi ạ: bột mì, đường, bơ, trứng, sữa và muối.",
+   "keywords": [
+    "flour",
+    "sugar",
+    "butter",
+    "eggs",
+    "milk",
+    "salt"
+   ]
+  },
+  {
+   "id": "10",
+   "n": 10,
+   "en": "Can you help me lift the flour?",
+   "vi": "Anh giúp tôi nâng bao bột mì được không ạ?",
+   "keywords": [
+    "help",
+    "flour"
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "en": "Dry goods (flour, sugar, salt) stay on the dry shelf. Cold goods (butter, eggs, milk) stay in the fridge.",
+   "vi": "Đồ khô (flour, sugar, salt) để trên kệ khô. Đồ lạnh (butter, eggs, milk) để trong tủ lạnh."
+  },
+  {
+   "en": "Always wash your hands at the sink after handling raw eggs.",
+   "vi": "Luôn rửa tay ở bồn rửa sau khi cầm trứng sống."
+  }
+ ],
+ "dialogue": {
+  "title": {
+   "en": "Getting morning ingredients",
+   "vi": "Lấy nguyên liệu buổi sáng"
+  },
+  "character": "tom",
+  "lines": [
+   {
+    "speaker": "other",
+    "en": "Morning! Ready to help me bake? Please bring the flour first so we can weigh and mix the dough.",
+    "vi": "Chào buổi sáng! Sẵn sàng phụ tôi làm bánh chưa? Lấy giúp tôi bột mì trước để mình cân và trộn bột nhé."
+   },
+   {
+    "speaker": "you",
+    "phrase": "1"
+   },
+   {
+    "speaker": "other",
+    "en": "Thanks! Next we need sugar for the sweet dough. We weigh sugar on the scale before we mix.",
+    "vi": "Cảm ơn! Tiếp theo mình cần đường cho bột ngọt. Mình cân đường trên cân trước khi trộn nhé."
+   },
+   {
+    "speaker": "you",
+    "phrase": "2"
+   },
+   {
+    "speaker": "other",
+    "en": "White sugar today. Also grab cold butter from the fridge. Remember: butter and milk are dairy, and flour has gluten for allergy checks.",
+    "vi": "Hôm nay dùng đường trắng. Lấy thêm bơ lạnh trong tủ lạnh nhé. Nhớ là bơ và sữa thuộc nhóm dairy, còn bột mì có gluten để kiểm tra dị ứng."
+   },
+   {
+    "speaker": "you",
+    "phrase": "3"
+   },
+   {
+    "speaker": "other",
+    "en": "Now bring twelve eggs and the milk from the bottom fridge shelf.",
+    "vi": "Giờ lấy mười hai quả trứng và sữa ở ngăn dưới tủ lạnh nhé."
+   },
+   {
+    "speaker": "you",
+    "phrase": "4"
+   },
+   {
+    "speaker": "other",
+    "en": "Do not forget the milk too, and wash your hands after touching eggs.",
+    "vi": "Đừng quên sữa nữa nhé, và nhớ rửa tay sau khi cầm trứng."
+   },
+   {
+    "speaker": "you",
+    "phrase": "5"
+   },
+   {
+    "speaker": "other",
+    "en": "Last one: we need a little salt for the bread dough.",
+    "vi": "Món cuối: mình cần chút muối cho bột bánh mì."
+   },
+   {
+    "speaker": "you",
+    "phrase": "6"
+   },
+   {
+    "speaker": "other",
+    "en": "The salt is in the green bin next to the big bags of flour.",
+    "vi": "Muối ở trong thùng màu xanh lá cạnh mấy bao bột mì lớn."
+   },
+   {
+    "speaker": "you",
+    "phrase": "9"
+   }
+  ],
+  "gist": {
+   "line": 12,
+   "question": {
+    "vi": "Tom nói thùng đựng muối màu gì?"
+   },
+   "options": [
+    {
+     "vi": "Thùng màu xanh lá."
+    },
+    {
+     "vi": "Thùng màu vàng."
+    },
+    {
+     "vi": "Thùng màu đỏ."
+    }
+   ],
+   "answer": 0
+  }
+ },
+ "chunks": [
+  "1",
+  "2",
+  "3",
+  "4",
+  "6"
+ ],
+ "listenPick": [
+  {
+   "phrase": "1",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Đây là bột mì từ kệ đồ khô ạ."
+    },
+    {
+     "vi": "Tôi lấy bơ lạnh từ tủ lạnh ra rồi ạ."
+    },
+    {
+     "vi": "Tôi có sữa ngay đây ạ."
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "2",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Anh cần đường trắng hay đường nâu ạ?"
+    },
+    {
+     "vi": "Đây là trứng tươi ạ."
+    },
+    {
+     "vi": "Mình để muối ở đâu ạ?"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "3",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Tôi lấy bơ lạnh từ tủ lạnh ra rồi ạ."
+    },
+    {
+     "vi": "Mình sắp hết bột mì và đường rồi ạ."
+    },
+    {
+     "vi": "Anh giúp tôi nâng bao bột mì được không ạ?"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "5",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "6",
+   "kind": "meaning"
+  }
+ ],
+ "roleplays": [
+  {
+   "id": "bakery-ingredients",
+   "icon": "🌾",
+   "title": {
+    "en": "Fetch ingredients for Tom",
+    "vi": "Lấy nguyên liệu cho Tom"
+   },
+   "goal": {
+    "en": "Bring flour, sugar, butter, eggs, milk, and salt to Tom.",
+    "vi": "Lấy bột mì, đường, bơ, trứng, sữa và muối cho Tom."
+   },
+   "character": "tom",
+   "mood": "listening",
+   "turns": [
+    {
+     "other": {
+      "en": "Can you grab the flour from the dry shelf?",
+      "vi": "Bạn lấy giúp tôi bột mì trên kệ khô được không?"
+     },
+     "you": [
+      "1"
+     ],
+     "hint": {
+      "vi": "Đưa bột mì từ kệ đồ khô"
+     },
+     "reply": {
+      "en": "Thanks! That flour looks good.",
+      "vi": "Cảm ơn! Bột mì này ổn rồi."
+     }
+    },
+    {
+     "other": {
+      "en": "We need sugar next for the muffins.",
+      "vi": "Tiếp theo mình cần đường cho bánh muffin."
+     },
+     "you": [
+      "2"
+     ],
+     "hint": {
+      "vi": "Hỏi cần đường trắng hay đường nâu"
+     },
+     "reply": {
+      "en": "White sugar, please.",
+      "vi": "Đường trắng nhé."
+     }
+    },
+    {
+     "other": {
+      "en": "Can you get butter and eggs from the fridge?",
+      "vi": "Bạn lấy bơ và trứng trong tủ lạnh giúp tôi nhé?"
+     },
+     "you": [
+      "3",
+      "4"
+     ],
+     "hint": {
+      "vi": "Nói đã lấy bơ lạnh từ tủ lạnh hoặc đưa trứng tươi"
+     },
+     "reply": {
+      "en": "Great, cold butter and fresh eggs. Remember to wash your hands at the sink.",
+      "vi": "Tuyệt, bơ lạnh và trứng tươi. Nhớ rửa tay ở bồn rửa nhé."
+     }
+    },
+    {
+     "other": {
+      "en": "Do you have the milk too?",
+      "vi": "Bạn có mang sữa ra luôn chưa?"
+     },
+     "you": [
+      "5"
+     ],
+     "hint": {
+      "vi": "Nói tôi có sữa ngay đây"
+     }
+    },
+    {
+     "other": {
+      "en": "Last thing: grab the salt for our bread.",
+      "vi": "Món cuối: lấy muối cho bánh mì nhé."
+     },
+     "you": [
+      "6"
+     ],
+     "hint": {
+      "vi": "Hỏi mình để muối ở đâu"
+     },
+     "reply": {
+      "en": "The salt is right next to the flour and sugar.",
+      "vi": "Muối ở ngay cạnh bột mì và đường."
+     }
+    },
+    {
+     "other": {
+      "en": "Did we get all six items?",
+      "vi": "Mình lấy đủ cả sáu món chưa?"
+     },
+     "you": [
+      "9"
+     ],
+     "hint": {
+      "vi": "Xác nhận đủ bột mì, đường, bơ, trứng, sữa và muối"
+     },
+     "mood": "happy"
+    }
+   ]
+  }
+ ],
+ "sos": {
+  "title": {
+   "en": "When you cannot find an ingredient",
+   "vi": "Khi không tìm thấy nguyên liệu"
+  },
+  "phrases": [
+   "6",
+   "7",
+   "10"
+  ]
+ }
+}

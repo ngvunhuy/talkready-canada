@@ -1,0 +1,501 @@
+{
+ "schemaVersion": 1,
+ "id": "bakery-04",
+ "version": 1,
+ "status": "complete",
+ "icon": "🥨",
+ "title": {
+  "en": "Bakery 4 · Mixing and dough",
+  "vi": "Tiệm bánh 4 · Trộn bột và nhào bột"
+ },
+ "canDo": {
+  "en": "I can weigh flour, mix dough, roll it out, and let the dough rest and rise with Tom.",
+  "vi": "Tôi có thể cân bột mì, trộn bột, cán bột và để bột nghỉ, nở cùng Tom."
+ },
+ "taskOutcome": {
+  "en": "You weighed the ingredients, mixed and rolled the dough, and left it to rest and rise.",
+  "vi": "Bạn đã cân nguyên liệu, trộn và cán bột, rồi để bột nghỉ và nở đúng cách.",
+  "can": {
+   "en": "Mix, roll, and proof dough",
+   "vi": "Trộn, cán và ủ bột nở"
+  }
+ },
+ "missions": [
+  {
+   "id": "bakery-dough",
+   "en": "Next time you mix anything in a bowl, say the steps in English: “Weigh, mix, roll, rest, rise.” Tap Done when you did it.",
+   "vi": "Lần tới khi trộn gì trong tô, đọc các bước bằng tiếng Anh: “Weigh, mix, roll, rest, rise.” Làm xong thì chạm Xong."
+  }
+ ],
+ "hero": {
+  "character": "tom",
+  "scene": "cafe",
+  "hookEn": "Time to make bread dough! Follow Tom step by step at the mixer.",
+  "hookVi": "Đến giờ làm bột bánh mì! Làm theo từng bước cùng Tom ở máy trộn nhé."
+ },
+ "sceneCard": {
+  "place": {
+   "vi": "Khu trộn bột tiệm bánh"
+  },
+  "goal": {
+   "vi": "Hôm nay: cân nguyên liệu, trộn, cán và ủ bột cùng Tom."
+  }
+ },
+ "words": [
+  {
+   "word": "dough",
+   "vi": "khối bột nhào",
+   "picture": "🥖",
+   "stress": "DOUGH",
+   "lineRef": "2"
+  },
+  {
+   "word": "mix",
+   "vi": "trộn",
+   "picture": "🥣",
+   "stress": "MIX",
+   "lineRef": "2"
+  },
+  {
+   "word": "weigh",
+   "vi": "cân",
+   "picture": "⚖️",
+   "stress": "WEIGH",
+   "lineRef": "1"
+  },
+  {
+   "word": "roll",
+   "vi": "cán / vo tròn",
+   "picture": "🥐",
+   "stress": "ROLL",
+   "lineRef": "4"
+  },
+  {
+   "word": "rest",
+   "vi": "để bột nghỉ",
+   "picture": "⏳",
+   "stress": "REST",
+   "lineRef": "5"
+  },
+  {
+   "word": "rise",
+   "vi": "nở lên",
+   "picture": "⬆️",
+   "stress": "RISE",
+   "lineRef": "6"
+  }
+ ],
+ "soundFocus": {
+  "target": "final-clusters",
+  "titleVi": "Cụm phụ âm cuối",
+  "titleEn": "Final clusters",
+  "tipVi": "Đọc đủ cả hai phụ âm cuối: st trong rest và first, ft trong soft.",
+  "items": [
+   "rest",
+   "soft",
+   "first"
+  ],
+  "endings": {
+   "rest": "st",
+   "soft": "ft",
+   "first": "st"
+  }
+ },
+ "roles": {
+  "you": {
+   "en": "Bakery helper",
+   "vi": "Phụ bếp tiệm bánh"
+  },
+  "other": {
+   "en": "Baker",
+   "vi": "Thợ làm bánh"
+  }
+ },
+ "phrases": [
+  {
+   "id": "1",
+   "n": 1,
+   "en": "I will weigh the flour and sugar on the scale.",
+   "vi": "Tôi sẽ cân bột mì và đường trên cân ạ.",
+   "keywords": [
+    "weigh",
+    "flour",
+    "sugar",
+    "scale"
+   ]
+  },
+  {
+   "id": "2",
+   "n": 2,
+   "en": "Now mix the dough in the bowl.",
+   "vi": "Giờ trộn bột nhào trong tô ạ.",
+   "keywords": [
+    "mix",
+    "dough",
+    "bowl"
+   ]
+  },
+  {
+   "id": "3",
+   "n": 3,
+   "en": "Add butter, eggs, milk, and salt to the mixer.",
+   "vi": "Cho bơ, trứng, sữa và muối vào máy trộn ạ.",
+   "keywords": [
+    "butter",
+    "eggs",
+    "milk",
+    "salt",
+    "mixer"
+   ]
+  },
+  {
+   "id": "4",
+   "n": 4,
+   "en": "Should I roll the dough on the table?",
+   "vi": "Tôi cán bột trên bàn nhé?",
+   "keywords": [
+    "roll",
+    "dough",
+    "table"
+   ]
+  },
+  {
+   "id": "5",
+   "n": 5,
+   "en": "Let the dough rest for twenty minutes.",
+   "vi": "Để bột nghỉ hai mươi phút ạ.",
+   "keywords": [
+    "dough",
+    "rest",
+    "twenty"
+   ]
+  },
+  {
+   "id": "6",
+   "n": 6,
+   "en": "The dough needs to rise until it is big and soft.",
+   "vi": "Bột cần nở đến khi to và mềm ạ.",
+   "keywords": [
+    "dough",
+    "rise",
+    "soft"
+   ]
+  },
+  {
+   "id": "7",
+   "n": 7,
+   "en": "Is the dough too sticky?",
+   "vi": "Bột có bị dính quá không ạ?",
+   "keywords": [
+    "dough",
+    "sticky"
+   ]
+  },
+  {
+   "id": "8",
+   "n": 8,
+   "en": "I will add a little flour so I can roll it.",
+   "vi": "Tôi thêm chút bột mì để cán cho dễ ạ.",
+   "keywords": [
+    "add",
+    "flour",
+    "roll"
+   ]
+  },
+  {
+   "id": "9",
+   "n": 9,
+   "en": "How long should we mix the dough?",
+   "vi": "Mình trộn bột bao lâu ạ?",
+   "keywords": [
+    "how",
+    "long",
+    "mix",
+    "dough"
+   ]
+  },
+  {
+   "id": "10",
+   "n": 10,
+   "en": "The dough has finished its rest and is ready to rise on the tray.",
+   "vi": "Bột đã nghỉ xong và sẵn sàng ủ nở trên khay rồi ạ.",
+   "keywords": [
+    "dough",
+    "rest",
+    "rise",
+    "tray"
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "en": "In a bakery, “rest” means short bench time (10–20 minutes) so dough relaxes; “rise” (proof) means letting yeast dough grow bigger before baking.",
+   "vi": "Trong tiệm bánh, “rest” là để bột nghỉ ngắn (10–20 phút) cho mềm; “rise” là ủ cho bột nở to trước khi nướng."
+  },
+  {
+   "en": "Weighing on a scale is more accurate than using cups.",
+   "vi": "Cân bằng cân (weigh on a scale) chính xác hơn đong bằng cốc."
+  }
+ ],
+ "dialogue": {
+  "title": {
+   "en": "Making bread dough",
+   "vi": "Làm bột bánh mì"
+  },
+  "character": "tom",
+  "lines": [
+   {
+    "speaker": "other",
+    "en": "Let us make morning dough! First, weigh the flour and sugar carefully.",
+    "vi": "Mình làm bột buổi sáng nhé! Trước tiên, cân bột mì và đường cẩn thận."
+   },
+   {
+    "speaker": "you",
+    "phrase": "1"
+   },
+   {
+    "speaker": "other",
+    "en": "Perfect! Put the flour, sugar, and salt in the mixer bowl.",
+    "vi": "Tuyệt! Cho bột mì, đường và muối vào tô máy trộn nhé."
+   },
+   {
+    "speaker": "you",
+    "phrase": "2"
+   },
+   {
+    "speaker": "other",
+    "en": "Next, add the butter, eggs, and milk, then mix on low speed for five minutes.",
+    "vi": "Tiếp theo cho bơ, trứng và sữa vào, rồi trộn tốc độ thấp năm phút."
+   },
+   {
+    "speaker": "you",
+    "phrase": "3"
+   },
+   {
+    "speaker": "other",
+    "en": "Good! Turn off the mixer. The dough looks soft and smooth.",
+    "vi": "Tốt! Tắt máy trộn đi. Bột trông mềm và mịn rồi đấy."
+   },
+   {
+    "speaker": "you",
+    "phrase": "4"
+   },
+   {
+    "speaker": "other",
+    "en": "Yes, put a little flour on the table and roll the dough into buns.",
+    "vi": "Ừ, rắc chút bột mì lên bàn rồi vo cán bột thành bánh tròn nhé."
+   },
+   {
+    "speaker": "you",
+    "phrase": "5"
+   },
+   {
+    "speaker": "other",
+    "en": "Right! After twenty minutes to rest, put the tray in the warm box so the dough can rise.",
+    "vi": "Đúng! Sau hai mươi phút nghỉ, đặt khay vào tủ ấm để bột nở nhé."
+   },
+   {
+    "speaker": "you",
+    "phrase": "6"
+   },
+   {
+    "speaker": "other",
+    "en": "Exactly! When the dough finishes its rise, we bake it in the oven.",
+    "vi": "Chính xác! Khi bột nở xong, mình cho vào lò nướng."
+   }
+  ],
+  "gist": {
+   "line": 4,
+   "question": {
+    "vi": "Tom dặn trộn bột ở tốc độ thấp trong bao lâu?"
+   },
+   "options": [
+    {
+     "vi": "Năm phút."
+    },
+    {
+     "vi": "Mười lăm phút."
+    },
+    {
+     "vi": "Ba mươi phút."
+    }
+   ],
+   "answer": 0
+  }
+ },
+ "chunks": [
+  "1",
+  "2",
+  "4",
+  "5",
+  "6"
+ ],
+ "listenPick": [
+  {
+   "phrase": "1",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Tôi sẽ cân bột mì và đường trên cân ạ."
+    },
+    {
+     "vi": "Tôi cán bột trên bàn nhé?"
+    },
+    {
+     "vi": "Bột có bị dính quá không ạ?"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "2",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Giờ trộn bột nhào trong tô ạ."
+    },
+    {
+     "vi": "Để bột nghỉ hai mươi phút ạ."
+    },
+    {
+     "vi": "Mình trộn bột bao lâu ạ?"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "6",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Bột cần nở đến khi to và mềm ạ."
+    },
+    {
+     "vi": "Cho bơ, trứng, sữa và muối vào máy trộn ạ."
+    },
+    {
+     "vi": "Tôi thêm chút bột mì để cán cho dễ ạ."
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "4",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "5",
+   "kind": "meaning"
+  }
+ ],
+ "roleplays": [
+  {
+   "id": "bakery-dough",
+   "icon": "🥨",
+   "title": {
+    "en": "Mix dough with Tom",
+    "vi": "Trộn bột cùng Tom"
+   },
+   "goal": {
+    "en": "Weigh, mix, roll, rest, and rise the dough with Tom.",
+    "vi": "Cân, trộn, cán, để nghỉ và ủ bột nở cùng Tom."
+   },
+   "character": "tom",
+   "mood": "listening",
+   "turns": [
+    {
+     "other": {
+      "en": "First step for the dough: can you weigh the flour and sugar?",
+      "vi": "Bước đầu làm bột: bạn cân bột mì và đường nhé?"
+     },
+     "you": [
+      "1"
+     ],
+     "hint": {
+      "vi": "Nói sẽ cân bột mì và đường trên cân"
+     },
+     "reply": {
+      "en": "Great! Weigh on the scale so every batch matches before we mix.",
+      "vi": "Tuyệt! Cân trên cân để mẻ nào cũng đều trước khi trộn."
+     }
+    },
+    {
+     "other": {
+      "en": "Now what do we do in the bowl? Remember to mix with the spoon or mixer.",
+      "vi": "Giờ mình làm gì trong tô? Nhớ trộn bằng muỗng hoặc máy trộn nhé."
+     },
+     "you": [
+      "2"
+     ],
+     "hint": {
+      "vi": "Nói trộn bột nhào trong tô"
+     },
+     "reply": {
+      "en": "Nice! Mix the dough smooth so it is easy to roll.",
+      "vi": "Tốt! Trộn bột mịn để dễ cán nhé."
+     }
+    },
+    {
+     "other": {
+      "en": "The dough is mixed. Ready to roll it?",
+      "vi": "Bột trộn xong rồi. Sẵn sàng cán bột chưa?"
+     },
+     "you": [
+      "4"
+     ],
+     "hint": {
+      "vi": "Hỏi có cán bột trên bàn không"
+     },
+     "reply": {
+      "en": "Yes, roll the dough gently on the table, then let it rest.",
+      "vi": "Ừ, cán bột nhẹ tay trên bàn rồi để bột nghỉ nhé."
+     }
+    },
+    {
+     "other": {
+      "en": "How long do we let the dough rest?",
+      "vi": "Mình để bột nghỉ bao lâu?"
+     },
+     "you": [
+      "5"
+     ],
+     "hint": {
+      "vi": "Nói để bột nghỉ hai mươi phút"
+     },
+     "reply": {
+      "en": "Twenty minutes to rest, then let it rise before we bake.",
+      "vi": "Nghỉ hai mươi phút, rồi ủ nở trước khi nướng nhé."
+     }
+    },
+    {
+     "other": {
+      "en": "And after the rest, what does the dough do?",
+      "vi": "Và sau khi nghỉ, bột cần làm gì?"
+     },
+     "you": [
+      "6"
+     ],
+     "hint": {
+      "vi": "Nói bột cần nở đến khi to và mềm"
+     },
+     "reply": {
+      "en": "Right! Let it rise until it is big and soft, then we bake it.",
+      "vi": "Đúng! Để bột nở đến khi to và mềm rồi mình nướng."
+     },
+     "mood": "happy"
+    }
+   ]
+  }
+ ],
+ "sos": {
+  "title": {
+   "en": "When you are unsure about dough",
+   "vi": "Khi không chắc về bột"
+  },
+  "phrases": [
+   "9",
+   "7",
+   "8"
+  ]
+ }
+}
