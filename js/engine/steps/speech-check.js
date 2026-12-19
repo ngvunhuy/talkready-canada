@@ -85,7 +85,7 @@ export default {
           if (!logged) logged = noteEvent({ kind: "speechCheck", packId: ctx.pack.id, phraseId: p.id, expected: p.en, got: r.heard, meaning: p.vi, pass: false, typed: !!r.typed });
           if (logged) explain(shortCard(Object.assign({}, logged, { got: r.heard || "", via: r.typed ? "typed" : r.heard ? "heard" : null })));
         },
-        onFail: () => { cancelWait("failed"); reveal(); },
+        onFail: code => { if (code === "unsupported") return; cancelWait("failed"); reveal(); },
         onDone: () => {
           stopTimer();
           i++;
