@@ -1,5 +1,5 @@
 import { esc, bi, biVi, button, shuffle } from "../../ui/dom.js";
-import { speak } from "../../speech/tts.js";
+import { speak, stop } from "../../speech/tts.js";
 import { phraseLine } from "../../speech/audio.js";
 import { noteEvent } from "../../learning/mistakes.js";
 import { shortCard } from "../../learning/card.js";
@@ -46,9 +46,14 @@ export default {
   render(body, ctx) {
     const { pack } = ctx;
     const items = shuffle(listenItems(pack)).slice(0, 4);
-    let i = 0;
+    let i = Math.min(Math.max(0, ctx.initialSub || 0), Math.max(0, items.length - 1));
+    let sayTimer = 0;
+    const clearSay = () => { if (sayTimer) { clearTimeout(sayTimer); sayTimer = 0; } };
+    ctx.setCleanup(() => { clearSay(); stop(); });
     function show() {
+      clearSay();
       ctx.sub(i, items.length);
+      ctx.saveSub && ctx.saveSub(i);
       const item = items[i], target = item.target;
       const options = listenOptions(pack, item);
       const say = () => speak(target.en, { line: phraseLine(pack, target) });
@@ -81,10 +86,10 @@ export default {
           (miss ? shortCard(miss) : '<div class="card lp-heard" id="lp-heard"><div class="en">' + esc(target.en) + '</div><div class="vi">' + esc(target.vi) + "</div></div>");
         const bar = body.querySelector("#lp-bar");
         bar.innerHTML = button({ en: "Next", vi: "Tiếp theo", kind: "primary", id: "lp-next", viFirst });
-        bar.querySelector("#lp-next").onclick = () => { i++; i < items.length ? show() : ctx.next(); };
+        bar.querySelector("#lp-next").onclick = () => { clearSay(); stop(); i++; i < items.length ? show() : ctx.next(); };
         if (!chosen.ok) say();
       });
-      setTimeout(say, 250);
+      sayTimer = setTimeout(() => { sayTimer = 0; say(); }, 250);
     }
     show();
   },
