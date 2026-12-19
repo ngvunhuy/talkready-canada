@@ -3,6 +3,7 @@
 // `state` is always the ACTIVE profile's data; engine modules read and write it as before.
 const V1 = "talkready.v1";
 const KEY = "talkready.v2";
+const DEVICE_KEY = "talkready.device.v1";
 const SESSION = "talkready.session"; // active profile for this app session (PIN already entered)
 export const SCHEMA = 2;
 export const MAX_PROFILES = 6;
@@ -153,10 +154,20 @@ export function clearLessonResume(packId) {
   save();
 }
 
-// ---- device-local preferences & diagnostics (never uploaded; Guest keeps them in memory only) ----
+// ---- device-local preferences & per-profile diagnostics (stored outside talkready.v2 so writes never clobber progress; Guest stays in memory) ----
+function readDeviceStore() {
+  try {
+    const d = parse(localStorage.getItem(DEVICE_KEY));
+    return isObj(d) ? d : {};
+  } catch (e) { return {}; }
+}
+function writeDeviceStore(d) {
+  try { localStorage.setItem(DEVICE_KEY, JSON.stringify(d)); } catch (e) { /* storage full or private mode */ }
+}
 export function getDevice(key) {
   if (isGuest()) return key in deviceMem ? clone(deviceMem[key]) : null;
-  return isObj(db.device) && key in db.device ? clone(db.device[key]) : null;
+  const d = readDeviceStore();
+  return key in d ? clone(d[key]) : null;
 }
 export function setDevice(key, val) {
   const drop = val === undefined || val === null;
@@ -164,9 +175,33 @@ export function setDevice(key, val) {
     if (drop) delete deviceMem[key]; else deviceMem[key] = clone(val);
     return;
   }
-  if (!isObj(db.device)) db.device = {};
-  if (drop) delete db.device[key]; else db.device[key] = clone(val);
-  try { writeDb(db); } catch (e) { /* storage full or private mode */ }
+  const d = readDeviceStore();
+  if (drop) delete d[key]; else d[key] = clone(val);
+  writeDeviceStore(d);
+}
+export function getProfileDevice(key) {
+  if (!active) return null;
+  if (active.guest) {
+    const gk = "p:" + key;
+    return gk in deviceMem ? clone(deviceMem[gk]) : null;
+  }
+  const d = readDeviceStore();
+  const bag = isObj(d.byProfile) && isObj(d.byProfile[active.id]) ? d.byProfile[active.id] : null;
+  return bag && key in bag ? clone(bag[key]) : null;
+}
+export function setProfileDevice(key, val) {
+  if (!active) return;
+  const drop = val === undefined || val === null;
+  if (active.guest) {
+    const gk = "p:" + key;
+    if (drop) delete deviceMem[gk]; else deviceMem[gk] = clone(val);
+    return;
+  }
+  const d = readDeviceStore();
+  if (!isObj(d.byProfile)) d.byProfile = {};
+  if (!isObj(d.byProfile[active.id])) d.byProfile[active.id] = {};
+  if (drop) delete d.byProfile[active.id][key]; else d.byProfile[active.id][key] = clone(val);
+  writeDeviceStore(d);
 }
 
 // ---- saving ----
@@ -271,6 +306,8 @@ export function deleteProfile(id) {
   delete db.data[id];
   delete db.admin.profiles[id];
   if (db.lastId === id) db.lastId = null;
+  const d = readDeviceStore();
+  if (isObj(d.byProfile) && id in d.byProfile) { delete d.byProfile[id]; writeDeviceStore(d); }
   save();
   writeDb(db);
 }
@@ -376,7 +413,6 @@ export function importBackup(b) {
   }
   // Older backups have no admin config: keep this device's one.
   next.admin = cleanAdmin(clone(b.adminConfig || db.admin));
-  if (isObj(db.device)) next.device = clone(db.device);
   for (const id of Object.keys(next.admin.profiles)) if (!next.data[id]) delete next.admin.profiles[id];
   clearTimeout(timer); timer = null;
   writeDb(next); // throws on failure, before anything in memory changes
