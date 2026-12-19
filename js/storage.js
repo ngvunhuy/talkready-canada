@@ -204,7 +204,6 @@ export function startGuest({ goalMin } = {}) {
   leave();
   active = { id: "guest", guest: true };
   if (goalMin) state.settings.goalMin = goalMin;
-  try { sessionStorage.setItem(SESSION, "guest"); } catch (e) { /* ignore */ }
 }
 
 export function signOut() { leave(); }
@@ -214,7 +213,6 @@ export function autoStart() {
   if (active || pendingV1) return;
   let sid = null;
   try { sid = sessionStorage.getItem(SESSION); } catch (e) { /* ignore */ }
-  if (sid === "guest") { startGuest(); return; }
   if (sid && getProfile(sid)) { activate(sid); return; }
   if (db.profiles.length === 1 && !db.profiles[0].pin) activate(db.profiles[0].id);
 }
