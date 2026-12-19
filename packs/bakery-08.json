@@ -94,12 +94,7 @@
    "fresh",
    "chocolate",
    "jam"
-  ],
-  "endings": {
-   "fresh": "sh",
-   "chocolate": "ch",
-   "jam": "j"
-  }
+  ]
  },
  "roles": {
   "you": {

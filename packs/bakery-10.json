@@ -94,12 +94,7 @@
    "receipt",
    "sweet",
    "bill"
-  ],
-  "endings": {
-   "receipt": "ee",
-   "sweet": "ee",
-   "bill": "i"
-  }
+  ]
  },
  "roles": {
   "you": {
