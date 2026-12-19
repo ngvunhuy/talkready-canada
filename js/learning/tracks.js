@@ -17,11 +17,13 @@ export const KNOWN_RECALLS = 2;
 export const isCafe = p => /^cafe-/.test(p.id);
 export const isWestos = p => /^westos-/.test(p.id);
 export const isMarket = p => /^market-/.test(p.id);
+export const isBakery = p => /^bakery-/.test(p.id);
 export const TRACK_SECTIONS = [
   { id: "cafe", icon: "☕", en: "The café", vi: "Quán cà phê", test: isCafe },
   { id: "westos", icon: "🍕", en: "Westos Pizza", vi: "Quán pizza Westos", test: isWestos },
   { id: "market", icon: "🛒", en: "Supermarket", vi: "Siêu thị", test: isMarket },
-  { id: "regina", icon: "🍁", en: "Around Regina", vi: "Quanh thành phố Regina", test: p => !isCafe(p) && !isWestos(p) && !isMarket(p) },
+  { id: "bakery", icon: "🥐", en: "Bakery", vi: "Tiệm bánh", test: isBakery },
+  { id: "regina", icon: "🍁", en: "Around Regina", vi: "Quanh thành phố Regina", test: p => !isCafe(p) && !isWestos(p) && !isMarket(p) && !isBakery(p) },
 ];
 
 export const cardKnown = c => !!c && (+c.reps || 0) >= KNOWN_RECALLS;

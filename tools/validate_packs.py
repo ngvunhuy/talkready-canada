@@ -528,6 +528,16 @@ if market:
     print(f"market recycling: {len(_mtot)} words of market lessons 1-{MARKET_RECYCLE_FROM} across {len(market)} market lessons (practised encounters only), "
           f"min {min(_mtot.values())} (need {RECYCLE_MIN}), lowest: " + ", ".join(f"{w} {n}" for w, n in sorted(_mtot.items(), key=lambda x: x[1])[:6]))
 
+BAKERY_RECYCLE_FROM = 14
+bakery = [pid for pid in idx["packs"] if pid.startswith("bakery-")]
+if bakery:
+    bakery_packs = [json.loads((ROOT / f"{pid}.json").read_text()) for pid in bakery]
+    b_words = [(i + 1, w["word"]) for i, p in enumerate(bakery_packs[:BAKERY_RECYCLE_FROM]) for w in p.get("words") or []]
+    b_counts, b_errs = recycling_errors(bakery_packs, b_words)
+    errors.extend(f"bakery recycling: {e}" for e in b_errs)
+    _btot = {w: sum(c.values()) for w, c in b_counts.items()}
+    print(f"bakery recycling: {len(_btot)} words of bakery lessons 1-{BAKERY_RECYCLE_FROM} across {len(bakery)} bakery lessons (practised encounters only), "
+          f"min {min(_btot.values())} (need {RECYCLE_MIN}), lowest: " + ", ".join(f"{w} {n}" for w, n in sorted(_btot.items(), key=lambda x: x[1])[:6]))
 hook = idx.get("hook", {})
 need(hook.get("pack") in idx["packs"], "index", "hook.pack must be a listed pack")
 if errors:

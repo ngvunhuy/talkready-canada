@@ -81,7 +81,21 @@
   "market-11",
   "market-12",
   "market-13",
-  "market-14"
+  "market-14",
+  "bakery-01",
+  "bakery-02",
+  "bakery-03",
+  "bakery-04",
+  "bakery-05",
+  "bakery-06",
+  "bakery-07",
+  "bakery-08",
+  "bakery-09",
+  "bakery-10",
+  "bakery-11",
+  "bakery-12",
+  "bakery-13",
+  "bakery-14"
  ],
  "hook": {
   "pack": "cafe-counter",
