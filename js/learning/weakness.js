@@ -89,3 +89,19 @@ export function whyDue(cardKey, card, s = state) {
   const gap = !card ? 1 : card.last && card.last.d && card.due ? Math.max(1, daysBetween(card.last.d, card.due)) : card.int;
   return { en: "Due again " + gap + " day(s) after your last review", vi: "Đến lịch ôn lại sau " + gap + " ngày kể từ lần ôn trước" };
 }
+
+// Positive "ready to review" queue: words/lines missed or practised with help, reusing existing weakness/SRS data.
+// Read-only surfacing — never alters SRS scheduling, caps or ordering.
+export function readyToReview(s = state, limit = 6) {
+  const seen = new Set();
+  const out = [];
+  const items = openItems({}, s).slice().sort((a, b) => (b.misses || 0) - (a.misses || 0) || String(b.last || "").localeCompare(String(a.last || "")));
+  for (const it of items) {
+    const id = it.packId && it.phraseId ? it.packId + "/" + it.phraseId : it.expected || it.key;
+    if (!id || seen.has(id)) continue;
+    seen.add(id);
+    out.push({ key: id, packId: it.packId, phraseId: it.phraseId, en: it.expected || "", vi: it.meaning || "", count: it.misses || 1 });
+    if (out.length >= limit) break;
+  }
+  return out;
+}

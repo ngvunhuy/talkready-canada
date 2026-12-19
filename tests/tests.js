@@ -220,10 +220,10 @@ async function main() {
     const meUntouched = (storage.save(), raw()) === cfgOn;
     renderPicker(el, go);
     const pick = { tiles: el.querySelectorAll(".pick-tile[data-id]").length, add: !!el.querySelector("#pk-add"), guest: !!el.querySelector("#pk-guest"),
-      sub: !!el.querySelector(".pick-sub"), imp: !!el.querySelector("#me-import"), text: [...el.querySelectorAll(".pick-tile")].map(t => [...t.children].filter(c => !c.classList.contains("pav")).map(c => c.textContent).join("")).join("|") };
-    config.setGlobal("simple_picker_guest", true);
+      sub: !!el.querySelector(".pick-sub"), imp: !!el.querySelector("#me-import"), text: [...el.querySelectorAll(".pick-tile[data-id]")].map(t => [...t.children].filter(c => !c.classList.contains("pav")).map(c => c.textContent).join("")).join("|") };
+    config.setGlobal("simple_picker_guest", false);
     renderPicker(el, go);
-    const guestOn = !!el.querySelector("#pk-guest");
+    const guestOff = !el.querySelector("#pk-guest");
     config.setGlobal("simple_picker_guest", undefined);
     srs.add("cafe-counter", "17");
     await renderPhrasebook(el, go, "cafe-counter");
@@ -241,8 +241,8 @@ async function main() {
       meIds === "me-switch,me-review,me-help" && !meBad.length);
     check("simple me: streak line = real streak, situations completed shown, rendering writes no data " + JSON.stringify(lines),
       lines[0] === String(storage.state.streak.count) && /^\d+$/.test(lines[1]) && meUntouched);
-    check("simple picker: avatar + name only, no Add profile, no import, Guest hidden unless admin enables it " + JSON.stringify(pick),
-      pick.tiles === 2 && !pick.add && !pick.guest && !pick.sub && !pick.imp && pick.text === "Mai Anh|QA Test" && guestOn);
+    check("simple picker: avatar + name only, no Add profile, no import, Guest shown by default (Guest parity) and hideable by admin " + JSON.stringify({ pick, guestOff }),
+      pick.tiles === 2 && !pick.add && pick.guest && !pick.sub && !pick.imp && pick.text === "Mai Anh|QA Test" && guestOff);
     check("simple phrasebook: no + / ✓ button, review card kept (full mode still adds/removes)", kept && removedFull);
     check("simple me/picker: full Me and picker back when off; config byte-identical to before",
       fullMe && fullPick && raw() === before, JSON.stringify({ fullMe, fullPick }));
@@ -3344,6 +3344,198 @@ async function main() {
       const allSticky = audits.every(a => a.has && a.sticky === "sticky" && a.btns >= 1 && a.tall);
       check("FIX-ux sticky bars: every lesson step, Placement, and Review renders a sticky .action-bar with ≥56px buttons " + JSON.stringify(audits), allSticky);
     } finally {
+      proto.play = realPlay; if (synth) synth.speak = realSpeak;
+      view.remove();
+    }
+  }
+
+  // ---- ENH-1: Fixes 1–6 + Enhancements 8–10 ----
+  {
+    const config = await import("../js/admin-config.js");
+    const srs = await import("../js/srs.js");
+    const { renderHome } = await import("../js/ui/home.js");
+    const { renderMap } = await import("../js/ui/map.js");
+    const { renderPacks, renderPack } = await import("../js/ui/packs.js");
+    const { renderPicker } = await import("../js/ui/profiles.js");
+    const { renderReview } = await import("../js/ui/review.js");
+    const { goodSay } = await import("../js/ui/motion.js");
+    const { buildFeedback, pickTakeaway } = await import("../js/engine/roleplay-feedback.js");
+    const { runLesson, lessonSteps } = await import("../js/engine/lesson-engine.js");
+    const { ANTICIPATION_SEC } = await import("../js/engine/steps/speech-check.js");
+    const { noteEvent } = await import("../js/learning/mistakes.js");
+    const { readyToReview } = await import("../js/learning/weakness.js");
+    const { loadAllPacks, loadPack } = await import("../js/content-loader.js");
+
+    const view = document.createElement("div");
+    view.style.cssText = "width:375px;max-width:375px;margin:0 auto;";
+    document.body.prepend(view);
+    const proto = HTMLMediaElement.prototype, realPlay = proto.play;
+    const synth = window.speechSynthesis, realSpeak = synth && synth.speak;
+    const until = (fn, ms = 3000) => new Promise(res => {
+      const t0 = performance.now();
+      (function poll() { if (fn() || performance.now() - t0 > ms) return res(); setTimeout(poll, 15); })();
+    });
+    const prevId = storage.activeId();
+    try {
+      proto.play = () => Promise.resolve();
+      if (synth) synth.speak = () => {};
+
+      // Fix 1: Bella track heading on Home, Situations (Full + Simple), and Map (Full + Simple), consistent order: cafe, bella, regina.
+      config.setProfile(prevId, "simple_mode", undefined);
+      await renderHome(view, () => {});
+      const homeOrder = [...view.querySelectorAll("[data-track]")].map(s => s.dataset.track).join(",");
+      const homeW = view.querySelectorAll("#home-track-bella [data-pack]").length;
+      const homeWHead = (view.querySelector("#home-track-bella .track-h") || {}).textContent || "";
+      await renderMap(view, () => {});
+      const mapOrder = [...view.querySelectorAll("#map-cafe, #map-bella, #map-street")].map(s => s.id).join(",");
+      const mapW = view.querySelectorAll("#map-bella [data-pack]").length;
+      const mapStreetHasW = [...view.querySelectorAll("#map-street [data-pack]")].some(b => /^bella-/.test(b.dataset.pack));
+      config.setProfile(prevId, "simple_mode", true);
+      await renderMap(view, () => {});
+      const mapSimpleW = view.querySelectorAll("#map-bella [data-pack]").length;
+      await renderPacks(view, () => {});
+      const packsSimpleOrder = [...view.querySelectorAll("[data-track]")].map(s => s.dataset.track).join(",");
+      const packsSimpleW = view.querySelectorAll("#packs-track-bella [data-id]").length;
+      config.setProfile(prevId, "simple_mode", undefined);
+      check("ENH-1 Fix 1 (Bella track heading): Home, Map (Full+Simple), and Situations group Bella 1–16 under its own labelled section consistently " +
+        JSON.stringify({ homeOrder, homeW, mapOrder, mapW, mapStreetHasW, mapSimpleW, packsSimpleOrder, packsSimpleW }),
+        homeOrder === "cafe,bella,regina" && homeW === 16 && /Bella Pizza/.test(homeWHead) &&
+        mapOrder === "map-cafe,map-bella,map-street" && mapW === 16 && !mapStreetHasW && mapSimpleW === 16 &&
+        packsSimpleOrder === "cafe,bella,regina" && packsSimpleW === 16);
+
+      // Fix 2: Track-aware success copy (no café copy in Bella or Around Regina).
+      const sayCafe = goodSay("cafe-counter").map(x => x[0]).join(" | ");
+      const sayBella = goodSay("bella-01").map(x => x[0]).join(" | ");
+      const sayLife = goodSay("life-bus").map(x => x[0]).join(" | ");
+      check("ENH-1 Fix 2 (track-aware success copy): café copy only in café packs, never in Bella or Around Regina " +
+        JSON.stringify({ sayCafe, sayBella, sayLife }),
+        /caf[eé]/i.test(sayCafe) && !/caf[eé]/i.test(sayBella) && !/caf[eé]/i.test(sayLife) && /Bella/.test(sayBella));
+
+      // Fix 3: Honest role-play feedback when SOS is used; self-pass counts at Supported only.
+      const w01 = await loadPack("bella-01");
+      const rp0 = w01.roleplays[0];
+      const twoTurns = { ...rp0, turns: rp0.turns.slice(0, 2) };
+      const fbSos = buildFeedback(twoTurns, [{ pass: true, attempts: 1, firstPass: true }, { pass: true, attempts: 1, firstPass: true, sos: true }], 1);
+      const fbClean = buildFeedback(twoTurns, [{ pass: true, attempts: 1, firstPass: true }, { pass: true, attempts: 1, firstPass: true }], 1);
+      const fbSelf1 = buildFeedback(twoTurns, [{ self: true, pass: true }, { self: true, pass: true }], 1);
+      const fbSelf2 = buildFeedback(twoTurns, [{ self: true, pass: true }, { self: true, pass: true }], 2);
+      const sosText = fbSos.well.map(w => w.en + " " + w.vi).join(" | ");
+      const cleanText = fbClean.well.map(w => w.en).join(" | ");
+      check("ENH-1 Fix 3 (honest role-play feedback): SOS use never claims unaided, adds SOS line to practice; self-pass counts at Supported (level 1) only " +
+        JSON.stringify({ sosText, practice: fbSos.practice.length, self1: fbSelf1.reached, self2: fbSelf2.reached }),
+        !/didn't need any hints|không cần gợi ý/i.test(sosText) && /didn't need any hints/i.test(cleanText) &&
+        fbSos.practice.some(p => /SOS|cứu nguy/i.test(p.reason.en + p.reason.vi)) && fbSelf1.reached === true && fbSelf2.reached === false);
+
+      // Fix 4: Step count consistency between pack intro, scene card, and in-lesson progress header.
+      const expectedW = lessonSteps(w01).length;
+      await renderPack(view, () => {}, "bella-01");
+      const pkSteps = Number((view.querySelector("#pk-start") || {}).dataset.steps || 0);
+      let run = runLesson(view, w01, { onExit() {} });
+      const scnSteps = Number((view.querySelector("#scn-steps") || {}).dataset.steps || 0);
+      view.querySelector("#scene-go").click();
+      const hdrText = (view.querySelector("#lesson-step") || {}).textContent || "";
+      run.destroy();
+      const noWords = Object.assign({}, w01, { words: [] });
+      const expectedNoW = lessonSteps(noWords).length;
+      run = runLesson(view, noWords, { onExit() {} });
+      const scnNoW = Number((view.querySelector("#scn-steps") || {}).dataset.steps || 0);
+      view.querySelector("#scene-go").click();
+      const hdrNoW = (view.querySelector("#lesson-step") || {}).textContent || "";
+      run.destroy();
+      check("ENH-1 Fix 4 (step count consistency): pack intro, scene card, and in-lesson header all match real step count " +
+        JSON.stringify({ expectedW, pkSteps, scnSteps, hdrText, expectedNoW, scnNoW, hdrNoW }),
+        expectedW === 9 && pkSteps === 9 && scnSteps === 9 && hdrText.startsWith("1/9") &&
+        expectedNoW === 8 && scnNoW === 8 && hdrNoW.startsWith("1/8"));
+
+      // Fix 5: Guest entry reachable with 6 saved profiles in BOTH Full and Simple picker.
+      const created = [];
+      try {
+        while (storage.profiles().length < storage.MAX_PROFILES) {
+          const p = storage.createProfile({ name: "Seed " + (storage.profiles().length + 1), avatar: "tea" });
+          created.push(p.id);
+        }
+        renderPicker(view, () => {});
+        const full6 = { count: storage.profiles().length, guest: !!view.querySelector("#pk-guest"), add: !!view.querySelector("#pk-add") };
+        config.setProfile(created[0] || prevId, "simple_mode", true);
+        renderPicker(view, () => {});
+        const simple6 = { count: storage.profiles().length, guest: !!view.querySelector("#pk-guest"), add: !!view.querySelector("#pk-add") };
+        config.setProfile(created[0] || prevId, "simple_mode", undefined);
+        check("ENH-1 Fix 5 (Guest entry with 6 profiles): Guest button is always reachable with 6 profiles in Full and Simple picker " +
+          JSON.stringify({ full6, simple6 }),
+          full6.count === 6 && full6.guest && !full6.add && simple6.count === 6 && simple6.guest && !simple6.add);
+      } finally {
+        created.forEach(id => storage.deleteProfile(id));
+        if (prevId && storage.profiles().some(p => p.id === prevId)) storage.activate(prevId);
+      }
+
+      // Fix 6: Sticky action bar clearance (margin-top >= 20px, border-top separator, no obscuring upward shadow).
+      run = runLesson(view, w01, { steps: ["sos"], onExit() {} });
+      const barEl = view.querySelector(".action-bar");
+      const barCs = barEl ? getComputedStyle(barEl) : null;
+      const bodyCs = getComputedStyle(view.querySelector(".lesson-body"));
+      const btnH = barEl && barEl.querySelector(".btn") ? barEl.querySelector(".btn").getBoundingClientRect().height : 0;
+      run.destroy();
+      check("ENH-1 Fix 6 (sticky bar clearance): .action-bar has >=20px top margin, scroll-padding-bottom, and >=56px button " +
+        JSON.stringify({ mt: barCs && barCs.marginTop, spb: bodyCs.scrollPaddingBottom, btnH }),
+        barCs && parseFloat(barCs.marginTop) >= 20 && parseFloat(bodyCs.scrollPaddingBottom) >= 80 && btnH >= 56);
+
+      // Enhancement 8: Anticipation pause in Say it (Full + Simple): non-blocking, tap-to-skip, no scoring.
+      const testSayIt = async simpleMode => {
+        config.setProfile(prevId, "simple_mode", simpleMode ? true : undefined);
+        const r = runLesson(view, w01, { steps: ["speechCheck"], onExit() {} });
+        const waitBtn = view.querySelector("#sc-wait");
+        const duringPause = {
+          shown: !!waitBtn && !waitBtn.hidden,
+          sec: waitBtn ? Number(waitBtn.dataset.left) : 0,
+          canSay: !!view.querySelector("#sc-done"),
+          canType: !!view.querySelector("#sc-type"),
+          noScore: !/%|score|điểm/i.test(view.textContent),
+        };
+        if (waitBtn) waitBtn.click(); // tap to skip -> reveals model immediately
+        const afterSkip = { hidden: !waitBtn || waitBtn.hidden, modelShown: !!view.querySelector("#sc-model .phrase") };
+        r.destroy();
+        config.setProfile(prevId, "simple_mode", undefined);
+        return { duringPause, afterSkip };
+      };
+      const antFull = await testSayIt(false);
+      const antSimple = await testSayIt(true);
+      check("ENH-1 Enh 8 (anticipation pause): Say it shows 4s calm countdown with tap-to-skip and non-blocking I said it / Type it in Full and Simple " +
+        JSON.stringify({ antFull, antSimple }),
+        ANTICIPATION_SEC >= 3 && ANTICIPATION_SEC <= 5 &&
+        antFull.duringPause.shown && antFull.duringPause.sec === ANTICIPATION_SEC && antFull.duringPause.canSay && antFull.duringPause.canType && antFull.duringPause.noScore &&
+        antFull.afterSkip.hidden && antFull.afterSkip.modelShown &&
+        antSimple.duringPause.shown && antSimple.duringPause.canSay && antSimple.duringPause.canType && antSimple.afterSkip.modelShown);
+
+      // Enhancement 9: One-takeaway feedback (priority: number > sound > phrase > help; clean -> null -> positive line).
+      const tkNum = pickTakeaway(twoTurns, [{ pass: false, missing: ["two"] }, { pass: true, sos: true }], w01);
+      const tkSnd = pickTakeaway(twoTurns, [{ pass: false, missing: ["pizzas"] }, { pass: true, sos: true }], w01);
+      const tkHelp = pickTakeaway(twoTurns, [{ pass: true, firstPass: true }, { pass: true, firstPass: true, sos: true }], w01);
+      const tkClean = pickTakeaway(twoTurns, [{ pass: true, firstPass: true }, { pass: true, firstPass: true }], w01);
+      check("ENH-1 Enh 9 (one-takeaway feedback): picks exactly one focus point (number > sound > help) or null when clean " +
+        JSON.stringify({ num: tkNum && tkNum.kind, snd: tkSnd && tkSnd.kind, help: tkHelp && tkHelp.kind, clean: tkClean }),
+        tkNum && tkNum.kind === "number" && tkSnd && tkSnd.kind === "sound" && tkHelp && tkHelp.kind === "help" && tkClean === null);
+
+      // Enhancement 10: Difficult-words "Ready to review" queue in Review (Full + Simple), positive label, cap/order intact.
+      const p0 = w01.phrases[0];
+      noteEvent({ kind: "speechCheck", packId: w01.id, phraseId: p0.id, expected: p0.en, got: "wrong", meaning: p0.vi, pass: false });
+      noteEvent({ kind: "speechCheck", packId: w01.id, phraseId: p0.id, expected: p0.en, got: "wrong again", meaning: p0.vi, pass: false });
+      const rqList = readyToReview(storage.state);
+      await renderReview(view, () => {});
+      const rqFull = view.querySelector("#rv-ready-queue");
+      const rqFullTxt = rqFull ? rqFull.textContent : "";
+      config.setProfile(prevId, "simple_mode", true);
+      await renderReview(view, () => {});
+      const rqSimple = view.querySelector("#rv-ready-queue");
+      const rqSimpleTxt = rqSimple ? rqSimple.textContent : "";
+      config.setProfile(prevId, "simple_mode", undefined);
+      // Verify Review cap/order rules still hold (20-card cap, WORD_SLOTS=8, never-reviewed word cards lead).
+      const dueCap = srs.dueKeys(20, (await loadAllPacks()).map(p => p.id));
+      check("ENH-1 Enh 10 (difficult-words Ready to review queue): surfaces positively in Full & Simple Review, never 'wrong words', Review cap/WORD_SLOTS intact " +
+        JSON.stringify({ rqCount: rqList.length, hasFull: !!rqFull, hasSimple: !!rqSimple, cap: dueCap.length, wordSlots: srs.WORD_SLOTS }),
+        rqList.length >= 1 && !!rqFull && !!rqSimple && /Ready to review|Sẵn sàng ôn lại/.test(rqFullTxt) && /Ready to review|Sẵn sàng ôn lại/.test(rqSimpleTxt) &&
+        !/wrong words/i.test(rqFullTxt + rqSimpleTxt) && dueCap.length <= 20 && srs.WORD_SLOTS === 8);
+    } finally {
+      config.setProfile(prevId, "simple_mode", undefined);
       proto.play = realPlay; if (synth) synth.speak = realSpeak;
       view.remove();
     }

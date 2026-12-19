@@ -10,7 +10,7 @@ import { packVisible, isSimple } from "../admin-config.js";
 import { lockedForMe, lockReason, emptyNote } from "./packs.js";
 import { startIndex } from "../learning/placement.js";
 import { loadNumbers, withNumbersEntry } from "../learning/numbers-ui.js";
-import { tracks, tracksHTML } from "../learning/tracks.js";
+import { tracks, tracksHTML, TRACK_SECTIONS } from "../learning/tracks.js";
 import { comebackLevel, comebackCard, wireComeback, freshPack, currentRecap, recapCard, wireRecap } from "./home-cards.js";
 
 export function goalRing(progress, label) {
@@ -83,14 +83,20 @@ export async function renderHome(root, go) {
       tracksHTML(tracks(all), { id: "home-tracks" }) +
       '<h3 class="section-h">' + bi("Your situations", "Các tình huống của bạn") + "</h3>" +
       button({ en: "My map", vi: "Bản đồ của tôi", icon: "🗺️", kind: "secondary", id: "home-map" }) +
-      '<div class="pack-list">' + withNumbersEntry(packs, packs.map(p => {
-        const pc = packPercent(p);
-        const lk = lockedForMe(p);
-        return '<button class="pack-item small' + (lk ? " locked" : "") + '" data-pack="' + esc(p.id) + '"><span class="pack-ico" aria-hidden="true">' + esc(p.icon) + "</span>" +
-          '<span class="pack-txt"><b>' + esc(p.title.en) + '</b><span class="vi">' + pc.rp + "/" + pc.total + " role-plays · " + pc.lessons + " " + (pc.lessons === 1 ? "lesson" : "lessons") + "</span>" +
-          (lk ? '<span class="tiny lock-why">🔒 ' + bi(lockReason(p)) + "</span>" : '<span class="pbar thin"><span style="width:' + Math.round(pc.frac * 100) + '%"></span></span>') + "</span>" +
-          (lk ? '<span class="lock-ico" aria-label="Locked / Đã khoá">🔒</span>' : pc.frac >= 1 ? '<span class="tick">✓</span>' : '<span class="chev">›</span>') + "</button>" + scriptLink(p);
-      })) + "</div>" +
+      TRACK_SECTIONS.map(sec => {
+        const list = packs.filter(sec.test);
+        if (!list.length) return "";
+        return '<section class="track-group" id="home-track-' + sec.id + '" data-track="' + sec.id + '">' +
+          '<h4 class="track-h">' + sec.icon + " " + bi(sec.en, sec.vi) + "</h4>" +
+          '<div class="pack-list">' + withNumbersEntry(list, list.map(p => {
+            const pc = packPercent(p);
+            const lk = lockedForMe(p);
+            return '<button class="pack-item small' + (lk ? " locked" : "") + '" data-pack="' + esc(p.id) + '"><span class="pack-ico" aria-hidden="true">' + esc(p.icon) + "</span>" +
+              '<span class="pack-txt"><b>' + esc(p.title.en) + '</b><span class="vi">' + pc.rp + "/" + pc.total + " role-plays · " + pc.lessons + " " + (pc.lessons === 1 ? "lesson" : "lessons") + "</span>" +
+              (lk ? '<span class="tiny lock-why">🔒 ' + bi(lockReason(p)) + "</span>" : '<span class="pbar thin"><span style="width:' + Math.round(pc.frac * 100) + '%"></span></span>') + "</span>" +
+              (lk ? '<span class="lock-ico" aria-label="Locked / Đã khoá">🔒</span>' : pc.frac >= 1 ? '<span class="tick">✓</span>' : '<span class="chev">›</span>') + "</button>" + scriptLink(p);
+          })) + "</div></section>";
+      }).join("") +
       button({ en: "Review" + (due ? " · " + due + " due now" : ""), vi: due ? "Ôn tập · " + due + " thẻ đến hạn" : "Ôn tập", icon: "🔁", kind: "secondary", id: "home-review" }) +
     "</div>";
   if (next) root.querySelector("#home-start").onclick = () => go("#/lesson/" + next.id);

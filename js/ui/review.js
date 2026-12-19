@@ -10,7 +10,7 @@ import { mountSpeakCheck, heardBox } from "./speak-check.js";
 import { state } from "../storage.js";
 import { today, daysBetween, addDays } from "../date.js";
 import { inferGrade, remembered } from "../srs.js";
-import { whyDue, openItems } from "../learning/weakness.js";
+import { whyDue, openItems, readyToReview } from "../learning/weakness.js";
 import { learn } from "../learning/mistakes.js";
 import { loadExplanations } from "../learning/explanations.js";
 import { fullCard } from "../learning/card.js";
@@ -19,9 +19,21 @@ import { numbersData } from "../learning/numbers.js";
 import { isSimple, cfg } from "../admin-config.js";
 import { wordsOf, wordLine, stressHTML } from "../engine/steps/dialogue.js";
 
+// Positive "Ready to review" queue: words/lines missed or practised with help, surfaced without gating.
+function readyQueueHTML() {
+  const list = readyToReview(state, 5);
+  if (!list.length) return "";
+  return '<section class="card ready-queue" id="rv-ready-queue">' +
+    '<div class="label">✨ ' + bi("Ready to review", "Sẵn sàng ôn lại") + "</div>" +
+    '<p class="tiny muted">' + bi("Lines you practised with help — ready for a quick refresh.", "Những câu bạn từng luyện có trợ giúp — sẵn sàng ôn nhanh.") + "</p>" +
+    '<ul class="rq-list">' + list.map(it => '<li><span>' + esc(it.en) + '</span>' + (it.vi ? '<span class="vi">' + esc(it.vi) + "</span>" : "") + "</li>").join("") + "</ul>" +
+    button({ en: "Review these now", vi: "Ôn ngay", icon: "✨", kind: "secondary", id: "rv-ready-go", viFirst: isSimple() }) +
+  "</section>";
+}
+
 // "Practise my mistakes" entry + the full explanation cards for recent mistakes (one per item).
 function mistakesPanel() {
-  return '<section class="numbers-panel"><div class="pack-list">' + numbersEntry() + "</div></section>" + mistakeBook();
+  return readyQueueHTML() + '<section class="numbers-panel"><div class="pack-list">' + numbersEntry() + "</div></section>" + mistakeBook();
 }
 function mistakeBook() {
   const log = mistakeLog();
@@ -53,6 +65,7 @@ function simpleHub() {
   return '<div class="screen simple-review"><h1>' + bi("Review", "Ôn tập") + "</h1>" +
     button({ en: "Review phrases", vi: "Ôn câu đã học", icon: "🔁", kind: "primary big", id: "rv-phrases" }) +
     button({ en: "Practise my mistakes", vi: "Luyện lỗi của tôi", icon: "🎯", kind: "secondary big", id: "rv-drill" }) +
+    readyQueueHTML() +
     (log ? '<section class="mistakes-panel">' + log + "</section>" : "") +
     (d ? '<button class="link rv-numbers" data-numbers><span aria-hidden="true">' + esc(d.icon) + "</span> " + bi(d.title) + "</button>" : "") +
     "</div>";
@@ -262,6 +275,8 @@ export async function renderReview(root, go) {
   function wirePanel() {
     const d = root.querySelector("#rv-drill");
     if (d) d.onclick = () => go("#/drill");
+    const rq = root.querySelector("#rv-ready-go");
+    if (rq) rq.onclick = () => go("#/drill");
     root.querySelectorAll("[data-numbers]").forEach(b => b.onclick = () => go("#/numbers"));
   }
   if (simple) hub(); else show();

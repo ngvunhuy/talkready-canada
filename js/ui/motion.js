@@ -32,10 +32,17 @@ const SAY = {
   step: [["You've got this. One step at a time.", "Bạn làm được mà. Từng bước một nhé."],
     ["Listen first, then try. No rush.", "Nghe trước, rồi thử. Không vội đâu."],
     ["Nice and easy – I'm right here.", "Cứ từ từ – có mình ở đây."]],
-  good: [["Yes! That's it.", "Đúng rồi! Giỏi lắm."], ["Perfect – just like a real café.", "Tuyệt – y như ở quán thật."], ["Great job!", "Làm tốt lắm!"]],
+  good: [["Yes! That's it.", "Đúng rồi! Giỏi lắm."], ["Perfect – just like in real life.", "Tuyệt – y như ngoài đời thật."], ["Great job!", "Làm tốt lắm!"]],
   try: [["Almost! Look at the model answer.", "Gần đúng rồi! Xem câu mẫu nhé."], ["That's okay – mistakes help you learn.", "Không sao – sai giúp mình học."], ["Good try! Let's look together.", "Thử tốt lắm! Mình cùng xem nhé."]],
   speak: [["Your turn – speak when you're ready.", "Đến lượt bạn – sẵn sàng thì nói nhé."]],
 };
+export function goodSay(packId) {
+  const id = packId || (location.hash.match(/^#\/(?:lesson|roleplay)\/([\w-]+)/) || [])[1] || "";
+  const mid = /^cafe-/.test(id) ? ["Perfect – just like a real café.", "Tuyệt – y như ở quán thật."]
+    : /^bella-/.test(id) ? ["Perfect – just like a real shift at Bella.", "Tuyệt – y như một ca làm thật ở Bella."]
+    : SAY.good[1];
+  return [SAY.good[0], mid, SAY.good[2]];
+}
 const pick = (arr, n) => arr[n % arr.length];
 let sayCount = 0;
 
@@ -61,7 +68,7 @@ function companionSet(state, mood) {
   const box = companion();
   if (!box) return;
   const char = box.querySelector(".char");
-  const list = state === "step" && view.querySelector("#sc-mic, #sh-rec, #rp-start") ? SAY.speak : SAY[state];
+  const list = state === "good" ? goodSay() : state === "step" && view.querySelector("#sc-mic, #sh-rec, #rp-start") ? SAY.speak : SAY[state];
   const [en, vi] = pick(list, sayCount++);
   box.dataset.state = state;
   box.querySelector(".companion-say").innerHTML = bi(en, vi);
