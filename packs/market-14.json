@@ -469,14 +469,26 @@
       "vi": "Hỏi trả bằng thẻ hay tiền mặt"
      },
      "reply": {
-      "en": "Where do I tap my card?",
-      "vi": "Tôi chạm thẻ ở đâu?"
+      "en": "I will try my card first.",
+      "vi": "Tôi thử dùng thẻ trước nhé."
      }
     },
     {
      "other": {
-      "en": "Let me tap — wait, I have ten dollars cash instead! Can you give me change?",
-      "vi": "Để tôi chạm thẻ — khoan, tôi trả 10 đô tiền mặt nhé! Bạn thối tiền cho tôi nhé?"
+      "en": "Where do I tap my card?",
+      "vi": "Tôi chạm thẻ ở đâu?"
+     },
+     "you": [
+      "5"
+     ],
+     "hint": {
+      "vi": "Chỉ khách chạm thẻ ngay trên máy"
+     }
+    },
+    {
+     "other": {
+      "en": "Actually, I have ten dollars cash instead! Can you give me change?",
+      "vi": "Thôi, tôi trả 10 đô tiền mặt nhé! Bạn thối tiền cho tôi nhé?"
      },
      "you": [
       "6"

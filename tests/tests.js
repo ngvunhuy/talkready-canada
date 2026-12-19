@@ -3905,12 +3905,12 @@ async function main() {
         JSON.stringify({ hasBackupVi, guestNoBackup }),
         hasBackupVi && guestNoBackup);
 
-      // 8. Audio manifest integrity: all 1126 unique MP3 files across 33 packs have v/bytes/seconds/kbps metadata.
+      // 8. Audio manifest integrity: all 1127 unique MP3 files across 33 packs have v/bytes/seconds/kbps metadata.
       const man = await (await fetch("../audio/manifest.json", { cache: "no-cache" })).json();
       const lines = Object.values(man.packs || {}).flatMap(p => Object.values(p.lines || {}));
       const uniqFiles = new Set(lines.map(e => e.file));
-      const allNormalizedMeta = uniqFiles.size === 1126 && lines.every(e => e.v && e.bytes > 0 && e.seconds > 0 && e.kbps >= 32);
-      check("FIX-audio-progress (audio manifest): 1126 normalized MP3 files across 33 packs with v/bytes/seconds/kbps metadata " +
+      const allNormalizedMeta = uniqFiles.size === 1127 && lines.every(e => e.v && e.bytes > 0 && e.seconds > 0 && e.kbps >= 32);
+      check("FIX-audio-progress (audio manifest): 1127 normalized MP3 files across 33 packs with v/bytes/seconds/kbps metadata " +
         JSON.stringify({ packs: Object.keys(man.packs || {}).length, uniqueFiles: uniqFiles.size, allNormalizedMeta }),
         allNormalizedMeta);
 
