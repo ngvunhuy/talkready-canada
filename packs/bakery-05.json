@@ -1,0 +1,495 @@
+{
+ "schemaVersion": 1,
+ "id": "bakery-05",
+ "version": 1,
+ "status": "complete",
+ "icon": "🔥",
+ "title": {
+  "en": "Bakery 5 · Baking and the oven",
+  "vi": "Tiệm bánh 5 · Nướng bánh và lò nướng"
+ },
+ "canDo": {
+  "en": "I can use the oven safely, set the timer, check when items are ready, and let trays cool.",
+  "vi": "Tôi có thể dùng lò nướng an toàn, bấm hẹn giờ, kiểm tra bánh chín chưa và để khay nguội."
+ },
+ "taskOutcome": {
+  "en": "You loaded the hot oven safely, set the timer, checked the bake and moved trays to cool.",
+  "vi": "Bạn đã cho bánh vào lò nóng an toàn, bấm hẹn giờ, kiểm tra bánh chín và chuyển khay ra để nguội.",
+  "can": {
+   "en": "Bake safely and track oven timers",
+   "vi": "Nướng bánh an toàn và theo dõi hẹn giờ lò"
+  }
+ },
+ "missions": [
+  {
+   "id": "bakery-oven",
+   "en": "Next time you use an oven or timer at home, say “Hot tray! Set the timer. Let it cool.” Tap Done when you did it.",
+   "vi": "Lần tới khi dùng lò nướng hoặc đồng hồ hẹn giờ ở nhà, đọc to: “Hot tray! Set the timer. Let it cool.” Làm xong thì chạm Xong."
+  }
+ ],
+ "hero": {
+  "character": "tom",
+  "scene": "cafe",
+  "hookEn": "The oven is hot! Watch the timer and call out “Hot tray!” with Tom.",
+  "hookVi": "Lò đã nóng! Canh hẹn giờ và hô “Hot tray!” cùng Tom nhé."
+ },
+ "sceneCard": {
+  "place": {
+   "vi": "Khu lò nướng tiệm bánh"
+  },
+  "goal": {
+   "vi": "Hôm nay: cho khay vào lò an toàn, bấm hẹn giờ và để bánh nguội."
+  }
+ },
+ "words": [
+  {
+   "word": "oven",
+   "vi": "lò nướng",
+   "picture": "🔥",
+   "stress": "OVen",
+   "lineRef": "1"
+  },
+  {
+   "word": "bake",
+   "vi": "nướng bánh",
+   "picture": "🥐",
+   "stress": "BAKE",
+   "lineRef": "2"
+  },
+  {
+   "word": "hot",
+   "vi": "nóng",
+   "picture": "🌡️",
+   "stress": "HOT",
+   "lineRef": "4"
+  },
+  {
+   "word": "timer",
+   "vi": "đồng hồ hẹn giờ",
+   "picture": "⏲️",
+   "stress": "TIMer",
+   "lineRef": "3"
+  },
+  {
+   "word": "ready",
+   "vi": "sẵn sàng / chín rồi",
+   "picture": "✅",
+   "stress": "READy",
+   "lineRef": "5"
+  },
+  {
+   "word": "cool",
+   "vi": "nguội / làm nguội",
+   "picture": "❄️",
+   "stress": "COOL",
+   "lineRef": "6"
+  }
+ ],
+ "soundFocus": {
+  "target": "ed-endings",
+  "titleVi": "Đuôi -ed cuối",
+  "titleEn": "Final -ed",
+  "tipVi": "Đuôi -ed đọc là t trong baked và checked, đọc là d trong cooled.",
+  "items": [
+   "baked",
+   "checked",
+   "cooled"
+  ],
+  "endings": {
+   "baked": "t",
+   "checked": "t",
+   "cooled": "d"
+  }
+ },
+ "roles": {
+  "you": {
+   "en": "Bakery helper",
+   "vi": "Phụ bếp tiệm bánh"
+  },
+  "other": {
+   "en": "Baker",
+   "vi": "Thợ làm bánh"
+  }
+ },
+ "phrases": [
+  {
+   "id": "1",
+   "n": 1,
+   "en": "Is the oven hot and ready?",
+   "vi": "Lò nướng đã nóng và sẵn sàng chưa ạ?",
+   "keywords": [
+    "oven",
+    "hot",
+    "ready"
+   ]
+  },
+  {
+   "id": "2",
+   "n": 2,
+   "en": "I will put the tray in the oven to bake.",
+   "vi": "Tôi sẽ cho khay vào lò nướng ạ.",
+   "keywords": [
+    "tray",
+    "oven",
+    "bake"
+   ]
+  },
+  {
+   "id": "3",
+   "n": 3,
+   "en": "I set the timer for twenty minutes.",
+   "vi": "Tôi đã bấm hẹn giờ hai mươi phút rồi ạ.",
+   "keywords": [
+    "set",
+    "timer",
+    "twenty"
+   ]
+  },
+  {
+   "id": "4",
+   "n": 4,
+   "en": "Careful! Hot tray coming out!",
+   "vi": "Cẩn thận! Khay nóng vừa ra lò!",
+   "keywords": [
+    "careful",
+    "hot",
+    "tray"
+   ]
+  },
+  {
+   "id": "5",
+   "n": 5,
+   "en": "The timer went off. Is the bread ready?",
+   "vi": "Hẹn giờ reo rồi. Bánh mì đã chín chưa ạ?",
+   "keywords": [
+    "timer",
+    "bread",
+    "ready"
+   ]
+  },
+  {
+   "id": "6",
+   "n": 6,
+   "en": "Put the hot tray on the rack to cool.",
+   "vi": "Đặt khay nóng lên giá cho nguội ạ.",
+   "keywords": [
+    "hot",
+    "tray",
+    "rack",
+    "cool"
+   ]
+  },
+  {
+   "id": "7",
+   "n": 7,
+   "en": "Do not pack the bread until it is cool.",
+   "vi": "Đừng đóng gói bánh mì khi chưa nguội ạ.",
+   "keywords": [
+    "pack",
+    "bread",
+    "cool"
+   ]
+  },
+  {
+   "id": "8",
+   "n": 8,
+   "en": "How long should we bake this tray?",
+   "vi": "Mình nướng khay này bao lâu ạ?",
+   "keywords": [
+    "how",
+    "long",
+    "bake",
+    "tray"
+   ]
+  },
+  {
+   "id": "9",
+   "n": 9,
+   "en": "I checked the oven — it needs five more minutes.",
+   "vi": "Tôi kiểm tra lò rồi — cần thêm năm phút nữa ạ.",
+   "keywords": [
+    "checked",
+    "oven",
+    "five"
+   ]
+  },
+  {
+   "id": "10",
+   "n": 10,
+   "en": "The muffins are baked and cooled.",
+   "vi": "Bánh muffin đã nướng chín và nguội rồi ạ.",
+   "keywords": [
+    "muffins",
+    "baked",
+    "cooled"
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "en": "Always wear thick oven mitts and shout “Hot tray!” before turning away from the oven.",
+   "vi": "Luôn đeo găng tay cách nhiệt dày và hô “Hot tray!” trước khi xoay người khỏi lò nướng."
+  },
+  {
+   "en": "Let bread and cakes cool on a wire rack before slicing or packing so they do not get soggy.",
+   "vi": "Để bánh mì và bánh kem nguội trên giá lưới trước khi cắt hoặc đóng gói để bánh không bị ỉu."
+  }
+ ],
+ "dialogue": {
+  "title": {
+   "en": "Watching the oven",
+   "vi": "Canh lò nướng"
+  },
+  "character": "tom",
+  "lines": [
+   {
+    "speaker": "other",
+    "en": "The dough had its rest and finished its rise after we roll the buns! Check if the oven is hot so we can bake.",
+    "vi": "Bột đã nghỉ và nở xong sau khi mình vo tròn bánh rồi! Kiểm tra xem lò nóng chưa để mình nướng nhé."
+   },
+   {
+    "speaker": "you",
+    "phrase": "1"
+   },
+   {
+    "speaker": "other",
+    "en": "Yes, the oven is at three hundred fifty degrees. Put the tray in to bake.",
+    "vi": "Rồi, lò đang ở ba trăm năm mươi độ. Cho khay vào nướng nhé."
+   },
+   {
+    "speaker": "you",
+    "phrase": "2"
+   },
+   {
+    "speaker": "other",
+    "en": "Good! Always set the timer right away so nothing burns.",
+    "vi": "Tốt! Luôn bấm hẹn giờ ngay để không bị cháy nhé."
+   },
+   {
+    "speaker": "you",
+    "phrase": "3"
+   },
+   {
+    "speaker": "other",
+    "en": "Great! Twenty minutes later... beep, beep! The timer is ringing.",
+    "vi": "Tuyệt! Hai mươi phút sau... bíp, bíp! Hẹn giờ reo rồi."
+   },
+   {
+    "speaker": "you",
+    "phrase": "5"
+   },
+   {
+    "speaker": "other",
+    "en": "I checked it — golden brown and baked! Put on oven mitts. It is very hot.",
+    "vi": "Tôi kiểm tra rồi — vàng ươm và chín rồi! Đeo găng tay lò vào nhé. Rất nóng đấy."
+   },
+   {
+    "speaker": "you",
+    "phrase": "4"
+   },
+   {
+    "speaker": "other",
+    "en": "Nice call! Now where does the hot tray go to cool?",
+    "vi": "Hô rõ lắm! Giờ đặt khay nóng ở đâu cho nguội?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "6"
+   },
+   {
+    "speaker": "other",
+    "en": "Right! Once it is cool, we can slice or pack it. Wait until it has cooled.",
+    "vi": "Đúng! Khi nguội hẳn rồi mình mới cắt hoặc đóng gói. Chờ nguội đã nhé."
+   },
+   {
+    "speaker": "you",
+    "phrase": "7"
+   }
+  ],
+  "gist": {
+   "line": 2,
+   "question": {
+    "vi": "Nhiệt độ lò nướng Tom báo là bao nhiêu?"
+   },
+   "options": [
+    {
+     "vi": "350 độ."
+    },
+    {
+     "vi": "200 độ."
+    },
+    {
+     "vi": "450 độ."
+    }
+   ],
+   "answer": 0
+  }
+ },
+ "chunks": [
+  "1",
+  "2",
+  "3",
+  "4",
+  "6"
+ ],
+ "listenPick": [
+  {
+   "phrase": "1",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Lò nướng đã nóng và sẵn sàng chưa ạ?"
+    },
+    {
+     "vi": "Cẩn thận! Khay nóng vừa ra lò!"
+    },
+    {
+     "vi": "Mình nướng khay này bao lâu ạ?"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "3",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Tôi đã bấm hẹn giờ hai mươi phút rồi ạ."
+    },
+    {
+     "vi": "Đặt khay nóng lên giá cho nguội ạ."
+    },
+    {
+     "vi": "Tôi kiểm tra lò rồi — cần thêm năm phút nữa ạ."
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "5",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Hẹn giờ reo rồi. Bánh mì đã chín chưa ạ?"
+    },
+    {
+     "vi": "Tôi sẽ cho khay vào lò nướng ạ."
+    },
+    {
+     "vi": "Đừng đóng gói bánh mì khi chưa nguội ạ."
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "4",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "6",
+   "kind": "meaning"
+  }
+ ],
+ "roleplays": [
+  {
+   "id": "bakery-oven",
+   "icon": "🔥",
+   "title": {
+    "en": "Bake trays with Tom",
+    "vi": "Nướng bánh cùng Tom"
+   },
+   "goal": {
+    "en": "Check the oven, load the tray, set the timer, warn hot tray, and cool it.",
+    "vi": "Kiểm tra lò, cho khay vào, bấm hẹn giờ, hô khay nóng và để nguội."
+   },
+   "character": "tom",
+   "mood": "listening",
+   "turns": [
+    {
+     "other": {
+      "en": "The dough finished its rise, so we are ready to bake the buns. Check the oven first.",
+      "vi": "Bột nở xong rồi nên mình sẵn sàng nướng bánh tròn. Kiểm tra lò trước nhé."
+     },
+     "you": [
+      "1"
+     ],
+     "hint": {
+      "vi": "Hỏi lò nướng nóng và sẵn sàng chưa"
+     },
+     "reply": {
+      "en": "Yes, the oven is hot and ready!",
+      "vi": "Rồi, lò đã nóng và sẵn sàng!"
+     }
+    },
+    {
+     "other": {
+      "en": "Go ahead and load the tray to bake.",
+      "vi": "Cho khay vào nướng đi nhé."
+     },
+     "you": [
+      "2"
+     ],
+     "hint": {
+      "vi": "Nói sẽ cho khay vào lò nướng"
+     }
+    },
+    {
+     "other": {
+      "en": "Did you set the timer?",
+      "vi": "Bạn bấm hẹn giờ chưa?"
+     },
+     "you": [
+      "3"
+     ],
+     "hint": {
+      "vi": "Nói đã bấm hẹn giờ hai mươi phút"
+     },
+     "reply": {
+      "en": "Good! Twenty minutes on the timer.",
+      "vi": "Tốt! Hẹn giờ hai mươi phút."
+     }
+    },
+    {
+     "other": {
+      "en": "The timer is beeping and the bread is ready. Take the hot tray out!",
+      "vi": "Hẹn giờ reo và bánh chín rồi. Lấy khay nóng ra nhé!"
+     },
+     "you": [
+      "4"
+     ],
+     "hint": {
+      "vi": "Hô cẩn thận khay nóng ra lò"
+     }
+    },
+    {
+     "other": {
+      "en": "Where should we put the hot tray so it can cool?",
+      "vi": "Mình đặt khay nóng ở đâu cho nguội?"
+     },
+     "you": [
+      "6"
+     ],
+     "hint": {
+      "vi": "Nói đặt khay nóng lên giá cho nguội"
+     },
+     "reply": {
+      "en": "Right! Let it cool completely on the rack.",
+      "vi": "Đúng! Để nguội hẳn trên giá nhé."
+     },
+     "mood": "happy"
+    }
+   ]
+  }
+ ],
+ "sos": {
+  "title": {
+   "en": "When you are unsure about baking time",
+   "vi": "Khi không chắc thời gian nướng"
+  },
+  "phrases": [
+   "8",
+   "9",
+   "4"
+  ]
+ }
+}

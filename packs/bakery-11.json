@@ -1,0 +1,526 @@
+{
+ "schemaVersion": 1,
+ "id": "bakery-11",
+ "version": 1,
+ "status": "complete",
+ "icon": "📞",
+ "title": {
+  "en": "Bakery 11 · Orders and pickup",
+  "vi": "Tiệm bánh 11 · Đơn đặt và đến lấy"
+ },
+ "canDo": {
+  "en": "I can take and confirm a bakery pickup order with name, phone number, date, time, and total.",
+  "vi": "Tôi có thể nhận và xác nhận đơn đặt bánh đến lấy gồm tên, số điện thoại, ngày, giờ và tổng tiền."
+ },
+ "taskOutcome": {
+  "en": "You confirmed David's pickup order, phone number digit-by-digit, date, time and $44 total.",
+  "vi": "Bạn đã xác nhận đơn đến lấy của David, đọc từng chữ số điện thoại, ngày, giờ và tổng $44.",
+  "can": {
+   "en": "Take and confirm cake pickup orders",
+   "vi": "Nhận và xác nhận đơn đặt bánh đến lấy"
+  }
+ },
+ "missions": [
+  {
+   "id": "bakery-orders",
+   "en": "Say your own phone number aloud in English digit by digit (e.g., “three zero six...”). Tap Done when you did it.",
+   "vi": "Đọc to số điện thoại của bạn bằng tiếng Anh từng chữ số một (vd: “three zero six...”). Làm xong thì chạm Xong."
+  }
+ ],
+ "hero": {
+  "character": "david",
+  "scene": "phone",
+  "hookEn": "David is ordering a birthday cake for pickup! Confirm his name, phone, date, and time.",
+  "hookVi": "David đặt bánh sinh nhật đến lấy! Xác nhận tên, số điện thoại, ngày và giờ cùng David nhé."
+ },
+ "sceneCard": {
+  "place": {
+   "vi": "Quầy nhận đơn đặt bánh"
+  },
+  "goal": {
+   "vi": "Hôm nay: ghi nhận tên, số điện thoại, ngày giờ đến lấy và tổng tiền đơn đặt."
+  }
+ },
+ "words": [
+  {
+   "word": "order",
+   "vi": "đơn đặt hàng",
+   "picture": "📝",
+   "stress": "ORder",
+   "lineRef": "1"
+  },
+  {
+   "word": "pickup",
+   "vi": "đến lấy",
+   "picture": "🛍️",
+   "stress": "PICKup",
+   "lineRef": "2"
+  },
+  {
+   "word": "name",
+   "vi": "tên",
+   "picture": "🪪",
+   "stress": "NAME",
+   "lineRef": "3"
+  },
+  {
+   "word": "phone",
+   "vi": "điện thoại / số điện thoại",
+   "picture": "📞",
+   "stress": "PHONE",
+   "lineRef": "4"
+  },
+  {
+   "word": "time",
+   "vi": "giờ / thời gian",
+   "picture": "🕒",
+   "stress": "TIME",
+   "lineRef": "5"
+  },
+  {
+   "word": "date",
+   "vi": "ngày (lịch)",
+   "picture": "📅",
+   "stress": "DATE",
+   "lineRef": "5"
+  }
+ ],
+ "soundFocus": {
+  "target": "final-consonants",
+  "titleVi": "Âm cuối -t và -k",
+  "titleEn": "Final -t and -k",
+  "tipVi": "Chốt gọn âm t cuối trong date, eight và âm k trong check.",
+  "items": [
+   "date",
+   "eight",
+   "check"
+  ],
+  "endings": {
+   "date": "t",
+   "eight": "t",
+   "check": "k"
+  }
+ },
+ "roles": {
+  "you": {
+   "en": "Counter helper",
+   "vi": "Nhân viên quầy bánh"
+  },
+  "other": {
+   "en": "Customer",
+   "vi": "Khách hàng"
+  }
+ },
+ "phrases": [
+  {
+   "id": "1",
+   "n": 1,
+   "en": "Good morning! Are you calling to place an order?",
+   "vi": "Chào buổi sáng! Bạn muốn đặt đơn bánh phải không ạ?",
+   "keywords": [
+    "place",
+    "order"
+   ]
+  },
+  {
+   "id": "2",
+   "n": 2,
+   "en": "I have your pickup order right here.",
+   "vi": "Đơn đến lấy của bạn có ngay đây ạ.",
+   "keywords": [
+    "pickup",
+    "order"
+   ]
+  },
+  {
+   "id": "3",
+   "n": 3,
+   "en": "What is the name on the order, please?",
+   "vi": "Cho tôi xin tên trên đơn đặt ạ?",
+   "keywords": [
+    "name",
+    "order"
+   ]
+  },
+  {
+   "id": "4",
+   "n": 4,
+   "en": "Can I get your phone number, please?",
+   "vi": "Cho tôi xin số điện thoại của bạn được không ạ?",
+   "keywords": [
+    "phone",
+    "number"
+   ]
+  },
+  {
+   "id": "5",
+   "n": 5,
+   "en": "What date and pickup time would you like?",
+   "vi": "Bạn muốn lấy vào ngày nào và mấy giờ ạ?",
+   "keywords": [
+    "date",
+    "pickup",
+    "time"
+   ]
+  },
+  {
+   "id": "6",
+   "n": 6,
+   "en": "Let me repeat your phone number: three zero six, five five five, zero one four eight.",
+   "vi": "Để tôi đọc lại số điện thoại: 3-0-6, 5-5-5, 0-1-4-8 ạ.",
+   "keywords": [
+    "phone",
+    [
+     "306 555 0148",
+     "3065550148",
+     "306 5550148",
+     "three zero six five five five zero one four eight",
+     "three oh six five five five oh one four eight",
+     "three zero six five five five oh one four eight",
+     "three oh six five five five zero one four eight"
+    ]
+   ]
+  },
+  {
+   "id": "7",
+   "n": 7,
+   "en": "One birthday cake is thirty-two dollars, and a box of six muffins is twelve dollars — your total is forty-four dollars.",
+   "vi": "Một bánh sinh nhật là 32 đô, một hộp sáu muffin là 12 đô — tổng cộng là 44 đô ạ.",
+   "keywords": [
+    [
+     "thirty-two",
+     "32"
+    ],
+    [
+     "twelve",
+     "12"
+    ],
+    "total",
+    [
+     "forty-four",
+     "44"
+    ]
+   ]
+  },
+  {
+   "id": "8",
+   "n": 8,
+   "en": "Your order will be baked, packed, and ready at three thirty on Saturday.",
+   "vi": "Đơn của bạn sẽ được nướng, đóng hộp và sẵn sàng lúc 3 giờ 30 thứ Bảy ạ.",
+   "keywords": [
+    "order",
+    "ready",
+    [
+     "three",
+     "3"
+    ],
+    [
+     "thirty",
+     "30"
+    ],
+    "saturday"
+   ]
+  },
+  {
+   "id": "9",
+   "n": 9,
+   "en": "One moment, please. Let me check the pickup list.",
+   "vi": "Xin chờ một chút ạ. Để tôi kiểm tra danh sách đơn đến lấy.",
+   "keywords": [
+    "moment",
+    "check",
+    "pickup"
+   ]
+  },
+  {
+   "id": "10",
+   "n": 10,
+   "en": "Can you spell your name slowly, please?",
+   "vi": "Bạn đánh vần tên chậm lại giúp tôi được không ạ?",
+   "keywords": [
+    "spell",
+    "name",
+    "slowly"
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "en": "In Regina (Saskatchewan), local phone numbers start with area code 306 or 639. Always read them digit by digit: “three zero six, five five five, zero one four eight.”",
+   "vi": "Ở Regina (Saskatchewan), số điện thoại địa phương bắt đầu bằng mã vùng 306 hoặc 639. Luôn đọc từng chữ số: “three zero six, five five five, zero one four eight.”"
+  },
+  {
+   "en": "Arithmetic check: $32.00 cake + $12.00 box of 6 muffins = $44.00 total. Write the name, phone, date, and pickup time clearly on the box label.",
+   "vi": "Kiểm tra cộng: $32.00 bánh kem + $12.00 hộp 6 muffin = $44.00 tổng cộng. Ghi rõ tên, số điện thoại, ngày và giờ lấy lên nhãn hộp."
+  }
+ ],
+ "dialogue": {
+  "title": {
+   "en": "Taking a cake pickup order",
+   "vi": "Nhận đơn đặt bánh đến lấy"
+  },
+  "character": "david",
+  "lines": [
+   {
+    "speaker": "other",
+    "en": "Hi! I want to order a birthday cake with cream filling and fruit on top, plus a box of six muffins for pickup. Quick allergy check: no nuts, right? Dairy and gluten are fine.",
+    "vi": "Chào bạn! Mình muốn đặt một bánh sinh nhật nhân kem có trái cây trên mặt và một hộp sáu muffin đến lấy. Hỏi nhanh về dị ứng: không có hạt đúng không? Sữa và gluten thì không sao."
+   },
+   {
+    "speaker": "you",
+    "phrase": "3"
+   },
+   {
+    "speaker": "other",
+    "en": "The name is David Chen. Write my name clearly so nothing is wrong or missing.",
+    "vi": "Tên là David Chen. Ghi rõ tên mình để không bị nhầm hay thiếu nhé."
+   },
+   {
+    "speaker": "you",
+    "phrase": "4"
+   },
+   {
+    "speaker": "other",
+    "en": "My phone number is three zero six, five five five, zero one four eight. Call my phone if you need to fix the date or time.",
+    "vi": "Số điện thoại của mình là 3-0-6, 5-5-5, 0-1-4-8. Gọi số mình nếu cần chỉnh ngày hay giờ nhé."
+   },
+   {
+    "speaker": "you",
+    "phrase": "6"
+   },
+   {
+    "speaker": "other",
+    "en": "Yes, that phone number is right!",
+    "vi": "Đúng rồi, số điện thoại đó chính xác!"
+   },
+   {
+    "speaker": "you",
+    "phrase": "5"
+   },
+   {
+    "speaker": "other",
+    "en": "Pickup date is Saturday, May tenth, and pickup time is three thirty. What is the price?",
+    "vi": "Ngày lấy là thứ Bảy, ngày mười tháng Năm, giờ lấy là ba giờ rưỡi. Giá bao nhiêu vậy?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "7"
+   },
+   {
+    "speaker": "other",
+    "en": "Forty-four dollars total — I can pay by card or fifty dollars cash for six dollars change, and get my receipt.",
+    "vi": "Tổng cộng bốn mươi bốn đô — mình trả thẻ hoặc đưa năm mươi đô tiền mặt lấy sáu đô tiền thối và hóa đơn nhé."
+   },
+   {
+    "speaker": "you",
+    "phrase": "8"
+   },
+   {
+    "speaker": "other",
+    "en": "Perfect! Thanks for taking my order and date. See you at pickup time!",
+    "vi": "Tuyệt vời! Cảm ơn đã nhận đơn và ghi ngày nhé. Hẹn gặp vào giờ đến lấy!"
+   }
+  ],
+  "gist": {
+   "line": 8,
+   "question": {
+    "vi": "David hẹn đến lấy bánh vào ngày nào?"
+   },
+   "options": [
+    {
+     "vi": "Thứ Bảy, ngày 10 tháng 5."
+    },
+    {
+     "vi": "Chủ Nhật, ngày 12 tháng 5."
+    },
+    {
+     "vi": "Thứ Sáu, ngày 9 tháng 5."
+    }
+   ],
+   "answer": 0
+  }
+ },
+ "chunks": [
+  "2",
+  "3",
+  "4",
+  "5",
+  "8"
+ ],
+ "listenPick": [
+  {
+   "phrase": "3",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Cho tôi xin tên trên đơn đặt ạ?"
+    },
+    {
+     "vi": "Cho tôi xin số điện thoại của bạn được không ạ?"
+    },
+    {
+     "vi": "Bạn đánh vần tên chậm lại giúp tôi được không ạ?"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "5",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Bạn muốn lấy vào ngày nào và mấy giờ ạ?"
+    },
+    {
+     "vi": "Đơn đến lấy của bạn có ngay đây ạ."
+    },
+    {
+     "vi": "Xin chờ một chút ạ. Để tôi kiểm tra danh sách đơn đến lấy."
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "8",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Đơn của bạn sẽ được nướng, đóng hộp và sẵn sàng lúc 3 giờ 30 thứ Bảy ạ."
+    },
+    {
+     "vi": "Chào buổi sáng! Bạn muốn đặt đơn bánh phải không ạ?"
+    },
+    {
+     "vi": "Để tôi đọc lại số điện thoại: 3-0-6, 5-5-5, 0-1-4-8 ạ."
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "2",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "4",
+   "kind": "meaning"
+  }
+ ],
+ "roleplays": [
+  {
+   "id": "bakery-orders",
+   "icon": "📞",
+   "title": {
+    "en": "Confirm David's pickup order",
+    "vi": "Xác nhận đơn đến lấy của David"
+   },
+   "goal": {
+    "en": "Ask for name, phone number, date, and pickup time, and state the $44 total.",
+    "vi": "Hỏi tên, số điện thoại, ngày giờ đến lấy và báo tổng $44."
+   },
+   "character": "david",
+   "mood": "listening",
+   "turns": [
+    {
+     "other": {
+      "en": "Hi! I want to place a pickup order for a birthday cake and a box of six muffins.",
+      "vi": "Chào bạn! Mình muốn đặt đơn đến lấy gồm một bánh sinh nhật và một hộp sáu muffin."
+     },
+     "you": [
+      "3"
+     ],
+     "hint": {
+      "vi": "Hỏi tên trên đơn đặt"
+     },
+     "reply": {
+      "en": "My name is David Chen — please put that name on the box.",
+      "vi": "Tên mình là David Chen — ghi tên đó lên hộp nhé."
+     }
+    },
+    {
+     "other": {
+      "en": "What else do you need for the order?",
+      "vi": "Bạn cần thêm thông tin gì cho đơn đặt?"
+     },
+     "you": [
+      "4"
+     ],
+     "hint": {
+      "vi": "Hỏi số điện thoại"
+     },
+     "reply": {
+      "en": "My phone number is three zero six, five five five, zero one four eight.",
+      "vi": "Số điện thoại là 3-0-6, 5-5-5, 0-1-4-8."
+     }
+    },
+    {
+     "other": {
+      "en": "Did you get my phone number?",
+      "vi": "Bạn ghi kịp số điện thoại chưa?"
+     },
+     "you": [
+      "6"
+     ],
+     "hint": {
+      "vi": "Đọc lại số điện thoại từng chữ số 3-0-6, 5-5-5, 0-1-4-8"
+     }
+    },
+    {
+     "other": {
+      "en": "That is right! What about pickup details?",
+      "vi": "Đúng rồi! Còn thông tin đến lấy thì sao?"
+     },
+     "you": [
+      "5"
+     ],
+     "hint": {
+      "vi": "Hỏi ngày và giờ đến lấy"
+     },
+     "reply": {
+      "en": "Date is Saturday, pickup time is three thirty.",
+      "vi": "Ngày thứ Bảy, giờ lấy ba giờ rưỡi."
+     }
+    },
+    {
+     "other": {
+      "en": "What is the price and total for the cake and muffin box?",
+      "vi": "Giá và tổng tiền cho bánh kem và hộp muffin là bao nhiêu?"
+     },
+     "you": [
+      "7"
+     ],
+     "hint": {
+      "vi": "Báo bánh $32, hộp 6 muffin $12, tổng $44"
+     }
+    },
+    {
+     "other": {
+      "en": "Great! Will my order be ready at three thirty on that date?",
+      "vi": "Tuyệt! Đơn của mình sẽ sẵn sàng lúc ba giờ rưỡi ngày hôm đó chứ?"
+     },
+     "you": [
+      "8"
+     ],
+     "hint": {
+      "vi": "Xác nhận đơn sẽ nướng, đóng hộp và sẵn sàng lúc 3:30 thứ Bảy"
+     },
+     "reply": {
+      "en": "Thanks! I will pay by card or cash at pickup time on that date.",
+      "vi": "Cảm ơn! Mình sẽ trả thẻ hoặc tiền mặt vào giờ đến lấy ngày hôm đó nhé."
+     },
+     "mood": "happy"
+    }
+   ]
+  }
+ ],
+ "sos": {
+  "title": {
+   "en": "When you need to double-check an order",
+   "vi": "Khi cần kiểm tra lại đơn đặt"
+  },
+  "phrases": [
+   "9",
+   "10",
+   "6"
+  ]
+ }
+}

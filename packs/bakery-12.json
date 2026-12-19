@@ -1,0 +1,500 @@
+{
+ "schemaVersion": 1,
+ "id": "bakery-12",
+ "version": 1,
+ "status": "complete",
+ "icon": "⚠️",
+ "title": {
+  "en": "Bakery 12 · Allergy and ingredients",
+  "vi": "Tiệm bánh 12 · Dị ứng và thành phần"
+ },
+ "canDo": {
+  "en": "I can listen to an allergy question about nuts, dairy, or gluten and check with manager Anna before any reassurance.",
+  "vi": "Tôi có thể lắng nghe câu hỏi dị ứng về hạt, sữa hoặc gluten và hỏi quản lý Anna trước khi khẳng định an toàn."
+ },
+ "taskOutcome": {
+  "en": "You paused for Mark's nut, dairy and gluten allergy questions and checked with manager Anna first.",
+  "vi": "Bạn đã xử lý cẩn thận câu hỏi dị ứng hạt, sữa và gluten của Mark và hỏi quản lý Anna trước.",
+  "can": {
+   "en": "Handle allergy questions safely with your manager",
+   "vi": "Xử lý câu hỏi dị ứng an toàn cùng quản lý"
+  }
+ },
+ "missions": [
+  {
+   "id": "bakery-allergy",
+   "en": "Practise saying aloud three times: “One moment, please. Let me check with my manager.” Tap Done when you did it.",
+   "vi": "Tập nói to ba lần câu: “One moment, please. Let me check with my manager.” Làm xong thì chạm Xong."
+  }
+ ],
+ "hero": {
+  "character": "mark",
+  "scene": "cafe",
+  "hookEn": "Mark has a food allergy! Never guess — check with manager Anna first.",
+  "hookVi": "Mark bị dị ứng thực phẩm! Đừng bao giờ đoán — hãy hỏi quản lý Anna trước."
+ },
+ "sceneCard": {
+  "place": {
+   "vi": "Quầy bánh — an toàn dị ứng"
+  },
+  "goal": {
+   "vi": "Hôm nay: nghe câu hỏi dị ứng và luôn hỏi quản lý trước khi trả lời."
+  }
+ },
+ "words": [
+  {
+   "word": "allergy",
+   "vi": "dị ứng",
+   "picture": "⚠️",
+   "stress": "ALlergy",
+   "lineRef": "1"
+  },
+  {
+   "word": "nuts",
+   "vi": "các loại hạt",
+   "picture": "🥜",
+   "stress": "NUTS",
+   "lineRef": "2"
+  },
+  {
+   "word": "dairy",
+   "vi": "sữa / chế phẩm sữa",
+   "picture": "🥛",
+   "stress": "DAIRy",
+   "lineRef": "3"
+  },
+  {
+   "word": "gluten",
+   "vi": "gluten (đạm lúa mì)",
+   "picture": "🌾",
+   "stress": "GLUten",
+   "lineRef": "4"
+  },
+  {
+   "word": "manager",
+   "vi": "quản lý",
+   "picture": "👩‍💼",
+   "stress": "MANager",
+   "lineRef": "5"
+  },
+  {
+   "word": "check",
+   "vi": "kiểm tra",
+   "picture": "🔍",
+   "stress": "CHECK",
+   "lineRef": "5"
+  }
+ ],
+ "soundFocus": {
+  "target": "word-stress",
+  "titleVi": "Trọng âm từ",
+  "titleEn": "Word stress",
+  "tipVi": "Nhấn mạnh âm tiết đầu tiên: AL-ler-gy, DAIR-y, MAN-a-ger.",
+  "items": [
+   "allergy",
+   "dairy",
+   "manager"
+  ]
+ },
+ "roles": {
+  "you": {
+   "en": "Counter helper",
+   "vi": "Nhân viên quầy bánh"
+  },
+  "other": {
+   "en": "Customer",
+   "vi": "Khách hàng"
+  }
+ },
+ "phrases": [
+  {
+   "id": "1",
+   "n": 1,
+   "en": "Thank you for telling me about your allergy.",
+   "vi": "Cảm ơn bạn đã báo cho tôi biết về dị ứng của bạn ạ.",
+   "keywords": [
+    "thank",
+    "telling",
+    "allergy"
+   ]
+  },
+  {
+   "id": "2",
+   "n": 2,
+   "en": "We use nuts in our bakery, so I cannot guess.",
+   "vi": "Tiệm bánh có dùng các loại hạt, nên tôi không thể đoán ạ.",
+   "keywords": [
+    "nuts",
+    "bakery",
+    "guess"
+   ]
+  },
+  {
+   "id": "3",
+   "n": 3,
+   "en": "Most cakes and pastries have dairy like milk, butter, or cream.",
+   "vi": "Hầu hết bánh kem và bánh ngọt có chế phẩm sữa như sữa, bơ hoặc kem tươi ạ.",
+   "keywords": [
+    "dairy",
+    "milk",
+    "butter",
+    "cream"
+   ]
+  },
+  {
+   "id": "4",
+   "n": 4,
+   "en": "Our regular bread and flour have gluten.",
+   "vi": "Bánh mì và bột mì thường của tiệm có chứa gluten ạ.",
+   "keywords": [
+    "bread",
+    "flour",
+    "gluten"
+   ]
+  },
+  {
+   "id": "5",
+   "n": 5,
+   "en": "One moment, please. Let me check with my manager.",
+   "vi": "Xin chờ một chút ạ. Để tôi hỏi quản lý của tôi.",
+   "keywords": [
+    "moment",
+    "check",
+    "manager"
+   ]
+  },
+  {
+   "id": "6",
+   "n": 6,
+   "en": "I want to check the ingredient label with Anna first.",
+   "vi": "Tôi muốn kiểm tra nhãn thành phần cùng chị Anna trước ạ.",
+   "keywords": [
+    "check",
+    "label",
+    "anna"
+   ]
+  },
+  {
+   "id": "7",
+   "n": 7,
+   "en": "My manager Anna will check if we can make a safe item.",
+   "vi": "Quản lý Anna của tôi sẽ kiểm tra xem tiệm có làm món an toàn được không ạ.",
+   "keywords": [
+    "manager",
+    "anna",
+    "check",
+    "safe"
+   ]
+  },
+  {
+   "id": "8",
+   "n": 8,
+   "en": "Do you have a nuts allergy, a dairy allergy, or a gluten allergy?",
+   "vi": "Bạn bị dị ứng hạt, dị ứng sữa hay dị ứng gluten ạ?",
+   "keywords": [
+    "nuts",
+    "dairy",
+    "gluten",
+    "allergy"
+   ]
+  },
+  {
+   "id": "9",
+   "n": 9,
+   "en": "I will wash my hands and ask my manager before any remake.",
+   "vi": "Tôi sẽ rửa tay và hỏi quản lý trước khi làm lại bất cứ món nào ạ.",
+   "keywords": [
+    "wash",
+    "hands",
+    "manager",
+    "remake"
+   ]
+  },
+  {
+   "id": "10",
+   "n": 10,
+   "en": "Please wait one moment while my manager checks the kitchen.",
+   "vi": "Xin vui lòng chờ một chút để quản lý tôi kiểm tra trong bếp ạ.",
+   "keywords": [
+    "wait",
+    "moment",
+    "manager",
+    "checks"
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "en": "GOLDEN SAFETY RULE: Never say “It is safe” or promise a remake for an allergy without checking with manager Anna first. Even one crumb of nuts, dairy, or gluten can cause a serious reaction.",
+   "vi": "QUY TẮC VÀNG AN TOÀN: Không bao giờ tự nói “An toàn rồi” hay hứa làm lại cho khách dị ứng khi chưa hỏi quản lý Anna. Chỉ một vụn hạt, sữa hay gluten cũng có thể gây phản ứng nặng."
+  },
+  {
+   "en": "Dairy includes milk, butter, cream, and many icings. Gluten is in wheat flour, regular bread, cake, muffin, cookie, and pie crust.",
+   "vi": "Dairy (chế phẩm sữa) gồm sữa, bơ, kem tươi và nhiều loại kem phủ. Gluten có trong bột lúa mì, bánh mì thường, bánh kem, muffin, bánh quy và vỏ bánh pie."
+  }
+ ],
+ "dialogue": {
+  "title": {
+   "en": "Checking an allergy safely",
+   "vi": "Kiểm tra dị ứng an toàn"
+  },
+  "character": "mark",
+  "lines": [
+   {
+    "speaker": "other",
+    "en": "Good morning! Before I buy a cookie or muffin, I have a serious allergy.",
+    "vi": "Chào buổi sáng! Trước khi mua bánh quy hay muffin, mình bị dị ứng nặng."
+   },
+   {
+    "speaker": "you",
+    "phrase": "1"
+   },
+   {
+    "speaker": "other",
+    "en": "I am allergic to peanuts and tree nuts, and my wife avoids dairy and gluten.",
+    "vi": "Mình dị ứng đậu phộng và các loại hạt, còn vợ mình tránh sữa và gluten."
+   },
+   {
+    "speaker": "you",
+    "phrase": "2"
+   },
+   {
+    "speaker": "other",
+    "en": "Does this sweet pastry have dairy or gluten?",
+    "vi": "Chiếc bánh ngọt này có sữa hay gluten không?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "3"
+   },
+   {
+    "speaker": "other",
+    "en": "Got it — butter, milk, and cream are dairy. What about your bread?",
+    "vi": "Hiểu rồi — bơ, sữa và kem tươi đều là chế phẩm sữa. Còn bánh mì của tiệm thì sao?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "4"
+   },
+   {
+    "speaker": "other",
+    "en": "Can you tell me if the plain fruit cup is safe, or remake a box without nuts?",
+    "vi": "Bạn có thể nói ly trái cây có an toàn không, hoặc làm lại một hộp không hạt không?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "5"
+   },
+   {
+    "speaker": "other",
+    "en": "Thank you for checking with your manager first! Safety matters a lot to us.",
+    "vi": "Cảm ơn bạn đã hỏi quản lý trước! An toàn rất quan trọng với chúng mình."
+   },
+   {
+    "speaker": "you",
+    "phrase": "6"
+   },
+   {
+    "speaker": "other",
+    "en": "Sure, I will wait by the glass case while you check with Anna. Write my name and date on the allergy note, and I can pay by card or cash once Anna checks.",
+    "vi": "Được chứ, mình sẽ chờ cạnh tủ kính trong lúc bạn hỏi chị Anna. Ghi tên và ngày của mình vào giấy lưu ý dị ứng nhé, chị Anna kiểm tra xong mình trả thẻ hoặc tiền mặt."
+   },
+   {
+    "speaker": "you",
+    "phrase": "7"
+   }
+  ],
+  "gist": {
+   "line": 12,
+   "question": {
+    "vi": "Mark nói sẽ đứng chờ ở đâu trong lúc bạn hỏi chị Anna?"
+   },
+   "options": [
+    {
+     "vi": "Cạnh tủ kính."
+    },
+    {
+     "vi": "Ngoài cửa sau."
+    },
+    {
+     "vi": "Gần bồn rửa."
+    }
+   ],
+   "answer": 0
+  }
+ },
+ "chunks": [
+  "1",
+  "2",
+  "3",
+  "4",
+  "5"
+ ],
+ "listenPick": [
+  {
+   "phrase": "1",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Cảm ơn bạn đã báo cho tôi biết về dị ứng của bạn ạ."
+    },
+    {
+     "vi": "Tiệm bánh có dùng các loại hạt, nên tôi không thể đoán ạ."
+    },
+    {
+     "vi": "Tôi sẽ rửa tay và hỏi quản lý trước khi làm lại bất cứ món nào ạ."
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "5",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Xin chờ một chút ạ. Để tôi hỏi quản lý của tôi."
+    },
+    {
+     "vi": "Bánh mì và bột mì thường của tiệm có chứa gluten ạ."
+    },
+    {
+     "vi": "Bạn bị dị ứng hạt, dị ứng sữa hay dị ứng gluten ạ?"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "3",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Hầu hết bánh kem và bánh ngọt có chế phẩm sữa như sữa, bơ hoặc kem tươi ạ."
+    },
+    {
+     "vi": "Tôi muốn kiểm tra nhãn thành phần cùng chị Anna trước ạ."
+    },
+    {
+     "vi": "Xin vui lòng chờ một chút để quản lý tôi kiểm tra trong bếp ạ."
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "2",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "4",
+   "kind": "meaning"
+  }
+ ],
+ "roleplays": [
+  {
+   "id": "bakery-allergy",
+   "icon": "⚠️",
+   "title": {
+    "en": "Handle Mark's allergy safely",
+    "vi": "Xử lý câu hỏi dị ứng của Mark an toàn"
+   },
+   "goal": {
+    "en": "Thank Mark, never guess about nuts/dairy/gluten, and check with manager Anna first.",
+    "vi": "Cảm ơn Mark, không đoán về hạt/sữa/gluten và hỏi quản lý Anna trước."
+   },
+   "character": "mark",
+   "mood": "listening",
+   "turns": [
+    {
+     "other": {
+      "en": "Hi! I have a serious food allergy before I order.",
+      "vi": "Chào bạn! Trước khi đặt, mình bị dị ứng thực phẩm nặng."
+     },
+     "you": [
+      "1"
+     ],
+     "hint": {
+      "vi": "Cảm ơn khách đã báo về dị ứng"
+     }
+    },
+    {
+     "other": {
+      "en": "Is this cookie safe? I have a nuts allergy.",
+      "vi": "Bánh quy này có an toàn không? Mình bị dị ứng hạt."
+     },
+     "you": [
+      "2",
+      "5"
+     ],
+     "hint": {
+      "vi": "Nói tiệm có dùng hạt nên không đoán, và xin chờ để hỏi quản lý"
+     },
+     "reply": {
+      "en": "Good to know you do not guess about nuts!",
+      "vi": "Tốt quá vì bạn không đoán bừa về hạt!"
+     }
+    },
+    {
+     "other": {
+      "en": "What about dairy and gluten in your cakes and bread?",
+      "vi": "Còn sữa và gluten trong bánh kem và bánh mì thì sao?"
+     },
+     "you": [
+      "3",
+      "4"
+     ],
+     "hint": {
+      "vi": "Nói bánh kem/bánh ngọt thường có sữa (milk, butter, cream) và bánh mì có gluten"
+     },
+     "reply": {
+      "en": "Thanks for checking dairy and gluten for our allergy!",
+      "vi": "Cảm ơn đã kiểm tra sữa và gluten cho dị ứng của nhà mình!"
+     }
+    },
+    {
+     "other": {
+      "en": "Can you reassure me this box is safe, or remake it for my nuts allergy?",
+      "vi": "Bạn có thể đảm bảo hộp này an toàn, hoặc làm lại cho dị ứng hạt của mình không?"
+     },
+     "you": [
+      "5"
+     ],
+     "hint": {
+      "vi": "Nói xin chờ một chút, để tôi hỏi quản lý"
+     },
+     "reply": {
+      "en": "Thank you! Please check nuts, dairy, and gluten with your manager first.",
+      "vi": "Cảm ơn! Nhờ bạn kiểm tra hạt, sữa và gluten với quản lý trước nhé."
+     }
+    },
+    {
+     "other": {
+      "en": "Will Anna check the label and kitchen?",
+      "vi": "Chị Anna sẽ kiểm tra nhãn và trong bếp chứ?"
+     },
+     "you": [
+      "6",
+      "7"
+     ],
+     "hint": {
+      "vi": "Nói sẽ kiểm tra nhãn với Anna và quản lý Anna sẽ kiểm tra"
+     },
+     "reply": {
+      "en": "Great! I will wait while you and your manager check.",
+      "vi": "Tuyệt! Mình sẽ chờ bạn và quản lý kiểm tra."
+     },
+     "mood": "happy"
+    }
+   ]
+  }
+ ],
+ "sos": {
+  "title": {
+   "en": "When a customer mentions an allergy",
+   "vi": "Khi khách nhắc đến dị ứng"
+  },
+  "phrases": [
+   "5",
+   "8",
+   "10"
+  ]
+ }
+}
