@@ -4206,6 +4206,33 @@ async function main() {
         check("FIX-speech (10 - Me diagnostics parity + Words First 0.75x help): diag recorded, Full/Simple/Guest Me panel, slow replay + sound-focus hint " +
           JSON.stringify({ diagShape, meGuestFull, meGuestSimple, wfHelped, wfRates, wfHintTxt }),
           diagShape && meGuestFull && meGuestSimple && wfHelped);
+
+        // 11. Interim settle calls r.stop() and accepts a corrected isFinal result delivered before onend.
+        starts = [];
+        script = [r => {
+          r.onstart && r.onstart();
+          r.onresult({ results: [mkRes(["mint"], false)] });
+          const origStop = r.stop;
+          r.stop = () => {
+            origStop && origStop.call(r);
+            setTimeout(() => {
+              r.onresult({ results: [mkRes(["milk"], true)] });
+              r.onend && r.onend();
+            }, 15);
+          };
+        }];
+        const res11 = await rec.listen();
+        check("FIX-speech (11 - interim stop delivers corrected final): r.stop() waits for final result before settling " + JSON.stringify(res11.transcripts),
+          Array.isArray(res11.transcripts) && res11.transcripts[0] === "milk");
+
+        // 12. Diagnostics are isolated per profile/Guest session and device writes never overwrite talkready.v2.
+        const v2Before = localStorage.getItem("talkready.v2");
+        const hadDiag = !!rec.getLastDiag();
+        storage.startGuest();
+        const guestFreshDiag = rec.getLastDiag();
+        const v2After = localStorage.getItem("talkready.v2");
+        check("FIX-speech (12 - diag isolation + no talkready.v2 overwrite): fresh guest sees null, v2 untouched " + JSON.stringify({ hadDiag, guestFreshDiag, v2Same: v2Before === v2After }),
+          hadDiag && guestFreshDiag === null && v2Before === v2After);
       }
     } finally {
       tts.release.settleMs = prevSettle;
