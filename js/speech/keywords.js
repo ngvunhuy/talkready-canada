@@ -168,6 +168,7 @@ function extractSizes(text, exact) {
 
 const NEG_SKIP = new Set(["problem", "worries", "worry", "thanks", "thank", "that", "that's", "thats", "i", "it", "it's", "we", "you", "one", "way", "need"]);
 const NEG_WORDS = new Set(["no", "not", "without", "don't", "dont", "isn't", "isnt", "aren't", "arent", "wasn't", "wasnt", "weren't", "werent", "hasn't", "hasnt", "haven't", "havent", "doesn't", "doesnt", "didn't", "didnt", "can't", "cant", "won't", "wont", "never", "hold", "none", "zero"]);
+const VERBAL_NEG = new Set(["not", "don't", "dont", "doesn't", "doesnt", "haven't", "havent", "hasn't", "hasnt", "didn't", "didnt"]);
 function extractNegations(text) {
   const toks = normalize(text).split(" ").filter(Boolean);
   const out = [];
@@ -251,7 +252,7 @@ function checkCritical(targetText, heardText, exact, keywords = []) {
       const alts = altsFor(item);
       for (let i = 0; i < hToks.length; i++) {
         if (!alts.some(a => tokenMatches(hToks[i], a, exact))) continue;
-        if ((i > 0 && NEG_WORDS.has(hToks[i - 1])) || (i > 1 && NEG_WORDS.has(hToks[i - 2]))) return true;
+        if ((i > 0 && NEG_WORDS.has(hToks[i - 1])) || (i > 1 && NEG_WORDS.has(hToks[i - 2])) || (i > 2 && VERBAL_NEG.has(hToks[i - 3]))) return true;
       }
       return false;
     };
