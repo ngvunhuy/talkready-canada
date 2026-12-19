@@ -13,11 +13,10 @@ export default {
   render(body, ctx) {
     const candidates = ctx.pack.chunkPhrases.filter(p => { const n = words(p.en).length; return n >= 3 && n <= 9; });
     const items = shuffle(candidates.length ? candidates : ctx.pack.chunkPhrases).slice(0, 3);
-    let i = Math.min(Math.max(0, ctx.initialSub || 0), Math.max(0, items.length - 1));
+    let i = 0; // shuffled quiz restarts at question 1 on step resume so no item is skipped or repeated
     ctx.setCleanup(() => stop());
     function show() {
       ctx.sub(i, items.length);
-      ctx.saveSub && ctx.saveSub(i);
       const p = items[i];
       const correct = words(p.en);
       let tiles = shuffle(correct.map((w, k) => ({ w, k })));

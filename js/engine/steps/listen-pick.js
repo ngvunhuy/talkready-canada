@@ -46,14 +46,13 @@ export default {
   render(body, ctx) {
     const { pack } = ctx;
     const items = shuffle(listenItems(pack)).slice(0, 4);
-    let i = Math.min(Math.max(0, ctx.initialSub || 0), Math.max(0, items.length - 1));
+    let i = 0; // shuffled quiz restarts at question 1 on step resume so no item is skipped or repeated
     let sayTimer = 0;
     const clearSay = () => { if (sayTimer) { clearTimeout(sayTimer); sayTimer = 0; } };
     ctx.setCleanup(() => { clearSay(); stop(); });
     function show() {
       clearSay();
       ctx.sub(i, items.length);
-      ctx.saveSub && ctx.saveSub(i);
       const item = items[i], target = item.target;
       const options = listenOptions(pack, item);
       const say = () => speak(target.en, { line: phraseLine(pack, target) });
