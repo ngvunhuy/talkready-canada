@@ -1,0 +1,519 @@
+{
+ "schemaVersion": 1,
+ "id": "bella-10",
+ "version": 1,
+ "status": "complete",
+ "icon": "🍔",
+ "title": {
+  "en": "Bella 10 · Burgers, subs and sandwiches",
+  "vi": "Bella 10 · Burger, bánh mì sub và sandwich"
+ },
+ "canDo": {
+  "en": "I can name Bella burgers, sandwiches and oven-toasted subs, ask the side choice (fries, rice or salad) and add gravy.",
+  "vi": "Tôi có thể gọi tên burger, sandwich và bánh mì sub nướng lò, hỏi món ăn kèm (khoai chiên, cơm hay salad) và thêm nước sốt gravy."
+ },
+ "taskOutcome": {
+  "en": "You took burger, sandwich and sub orders with side choices and gravy.",
+  "vi": "Bạn đã xử lý đúng đơn burger, sandwich và bánh mì sub cùng món ăn kèm và nước sốt gravy.",
+  "can": {
+   "en": "Handle burgers, subs and side choices",
+   "vi": "Xử lý đơn burger, bánh mì sub và món ăn kèm"
+  }
+ },
+ "missions": [
+  {
+   "id": "burgers-subs",
+   "en": "At work, when you see a burger on a ticket, check the side: fries, rice, or Caesar/Garden salad. Tap Done when you did it.",
+   "vi": "Ở chỗ làm, khi thấy burger trên phiếu, kiểm tra món kèm: fries, rice hay salad. Làm xong thì chạm Xong."
+  }
+ ],
+ "hero": {
+  "character": "mike",
+  "scene": "cafe",
+  "hookEn": "Charbroiled burgers, Club House, BLT, The Brute and The Porker subs!",
+  "hookVi": "Burger nướng than, Club House, BLT, bánh mì sub The Brute và The Porker!"
+ },
+ "sceneCard": {
+  "place": {
+   "vi": "Quầy nướng Bella"
+  },
+  "goal": {
+   "vi": "Hôm nay: học burger, sandwich, bánh mì sub và hỏi món ăn kèm."
+  }
+ },
+ "words": [
+  {
+   "word": "burger",
+   "vi": "bánh burger",
+   "picture": "🍔",
+   "stress": "BURger",
+   "lineRef": "1"
+  },
+  {
+   "word": "cheeseburger",
+   "vi": "burger phô mai",
+   "picture": "🧀",
+   "stress": "CHEESEburger",
+   "lineRef": "2"
+  },
+  {
+   "word": "sandwich",
+   "vi": "bánh mì kẹp sandwich",
+   "picture": "🥪",
+   "stress": "SANDwich",
+   "lineRef": "4"
+  },
+  {
+   "word": "sub",
+   "vi": "bánh mì kẹp dài (submarine)",
+   "picture": "🥖",
+   "stress": "SUB",
+   "lineRef": "5"
+  },
+  {
+   "word": "club",
+   "vi": "bánh Club House",
+   "picture": "🥪",
+   "stress": "CLUB",
+   "lineRef": "4"
+  },
+  {
+   "word": "rice",
+   "vi": "cơm",
+   "picture": "🍚",
+   "stress": "RICE",
+   "lineRef": "3"
+  }
+ ],
+ "soundFocus": {
+  "target": "final-consonants",
+  "titleVi": "Âm cuối",
+  "titleEn": "Final sounds",
+  "tipVi": "Giữ rõ âm cuối của từ: b trong sub và club, f trong beef.",
+  "items": [
+   "sub",
+   "club",
+   "beef"
+  ],
+  "endings": {
+   "sub": "b",
+   "club": "b",
+   "beef": "f"
+  }
+ },
+ "roles": {
+  "you": {
+   "en": "Kitchen helper",
+   "vi": "Phụ bếp"
+  },
+  "other": {
+   "en": "Manager",
+   "vi": "Quản lý"
+  }
+ },
+ "phrases": [
+  {
+   "id": "1",
+   "n": 1,
+   "en": "Bella burger is thirteen ninety-nine.",
+   "vi": "Bella Burger giá 13 đô 99.",
+   "keywords": [
+    "bella",
+    "burger",
+    [
+     "thirteen",
+     "13"
+    ]
+   ]
+  },
+  {
+   "id": "2",
+   "n": 2,
+   "en": "Cheeseburger is twelve ninety-nine; Swiss and mushroom burger is fourteen ninety-nine.",
+   "vi": "Cheeseburger 12 đô 99; burger phô mai Thụy Sĩ và nấm 14 đô 99.",
+   "keywords": [
+    "cheeseburger",
+    [
+     "twelve",
+     "12"
+    ],
+    "mushroom",
+    "burger"
+   ]
+  },
+  {
+   "id": "3",
+   "n": 3,
+   "en": "Burgers come with fries, rice, or Caesar or garden salad.",
+   "vi": "Burger kèm khoai tây chiên, cơm, hoặc salad Caesar hay salad vườn.",
+   "keywords": [
+    "burger",
+    "fries",
+    "rice",
+    "salad"
+   ]
+  },
+  {
+   "id": "4",
+   "n": 4,
+   "en": "Club House sandwich is fourteen ninety-nine; BLT sandwich is eight ninety-nine.",
+   "vi": "Sandwich Club House 14 đô 99; sandwich BLT 8 đô 99.",
+   "keywords": [
+    "club",
+    "sandwich",
+    [
+     "fourteen",
+     "14"
+    ],
+    "blt"
+   ]
+  },
+  {
+   "id": "5",
+   "n": 5,
+   "en": "The Brute sub and The Porker sub are thirteen ninety-nine each.",
+   "vi": "Bánh mì sub The Brute và The Porker đồng giá 13 đô 99.",
+   "keywords": [
+    "brute",
+    "porker",
+    "sub",
+    [
+     "thirteen",
+     "13"
+    ]
+   ]
+  },
+  {
+   "id": "6",
+   "n": 6,
+   "en": "Would you like fries, rice, or salad? Add gravy for one forty-nine.",
+   "vi": "Bạn muốn khoai chiên, cơm hay salad? Thêm nước sốt gravy 1 đô 49.",
+   "keywords": [
+    "fries",
+    "rice",
+    "salad",
+    "gravy"
+   ]
+  },
+  {
+   "id": "7",
+   "n": 7,
+   "en": "Hot beef sandwich is thirteen ninety-nine; hot hamburger is twelve ninety-five.",
+   "vi": "Sandwich thịt bò nóng 13 đô 99; hot hamburger 12 đô 95.",
+   "keywords": [
+    "hot",
+    "beef",
+    "sandwich",
+    [
+     "thirteen",
+     "13"
+    ]
+   ]
+  },
+  {
+   "id": "8",
+   "n": 8,
+   "en": "Extra bacon or extra mushroom is one ninety-nine; extra beef patty is four ninety-five.",
+   "vi": "Thêm thịt xông khói hoặc nấm 1 đô 99; thêm miếng thịt bò 4 đô 95.",
+   "keywords": [
+    "extra",
+    "bacon",
+    "mushroom",
+    "beef"
+   ]
+  },
+  {
+   "id": "9",
+   "n": 9,
+   "en": "Chicken sandwich is eleven ninety-five; chicken deluxe club is thirteen ninety-nine.",
+   "vi": "Sandwich gà 11 đô 95; Chicken Deluxe Club 13 đô 99.",
+   "keywords": [
+    "chicken",
+    "sandwich",
+    "club"
+   ]
+  },
+  {
+   "id": "10",
+   "n": 10,
+   "en": "Sorry, burger, sandwich, or oven-toasted sub?",
+   "vi": "Xin lỗi, burger, sandwich hay bánh mì sub nướng lò ạ?",
+   "keywords": [
+    "burger",
+    "sandwich",
+    "sub"
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "en": "Charbroiled burgers (with fries, rice, or Caesar/Garden salad; add gravy $1.49): Bella Burger $13.99, Cheeseburger $12.99, Swiss & Mushroom $14.99, Smokehouse $14.99, Bison $15.99.",
+   "vi": "Burger nướng than (kèm fries, rice hoặc salad; thêm gravy $1.49): Bella $13.99, Cheeseburger $12.99, Swiss & Mushroom $14.99, Smokehouse $14.99, Bison $15.99."
+  },
+  {
+   "en": "Oven toasted subs: The Brute $13.99, The Porker $13.99, Turkey Ranch & Swiss $13.99, Double Cheese Melt $12.95, Chicken with Bacon $14.99, Roast Chicken $13.99, Veggie $9.45.",
+   "vi": "Bánh mì sub nướng lò: The Brute $13.99, The Porker $13.99, Turkey Ranch & Swiss $13.99, Double Cheese Melt $12.95, Chicken with Bacon $14.99, Roast Chicken $13.99, Veggie $9.45."
+  }
+ ],
+ "dialogue": {
+  "title": {
+   "en": "Burgers, subs and side choices",
+   "vi": "Burger, bánh mì sub và món ăn kèm"
+  },
+  "lines": [
+   {
+    "speaker": "other",
+    "en": "Let us review the grill menu! First, a Bella burger and a cheeseburger.",
+    "vi": "Mình ôn thực đơn quầy nướng nhé! Trước tiên, Bella Burger và Cheeseburger."
+   },
+   {
+    "speaker": "you",
+    "phrase": "1"
+   },
+   {
+    "speaker": "other",
+    "en": "Thirteen ninety-nine for Bella burger. And cheeseburger?",
+    "vi": "$13.99 cho Bella Burger. Còn Cheeseburger?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "2"
+   },
+   {
+    "speaker": "other",
+    "en": "Twelve ninety-nine for a cheeseburger! What is the side choice for a burger or cheeseburger?",
+    "vi": "$12.99 cho Cheeseburger! Món kèm tùy chọn cho burger hay cheeseburger là gì?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "3"
+   },
+   {
+    "speaker": "other",
+    "en": "Your choice of fries, rice, or salad! What if they pick rice and want gravy?",
+    "vi": "Tùy chọn khoai chiên, cơm hoặc salad! Nếu họ chọn cơm và muốn thêm gravy?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "6"
+   },
+   {
+    "speaker": "other",
+    "en": "Great! Now sandwiches: Club House sandwich, BLT sandwich, and hot beef sandwich.",
+    "vi": "Tuyệt! Giờ đến sandwich: Club House sandwich, BLT sandwich và sandwich thịt bò nóng."
+   },
+   {
+    "speaker": "you",
+    "phrase": "4"
+   },
+   {
+    "speaker": "other",
+    "en": "Club House sandwich is fourteen ninety-nine, and hot beef sandwich is thirteen ninety-nine! Now our oven-toasted subs: The Brute sub and The Porker sub.",
+    "vi": "Club House sandwich $14.99 và sandwich thịt bò nóng $13.99! Giờ đến sub nướng lò: The Brute sub và The Porker sub."
+   },
+   {
+    "speaker": "you",
+    "phrase": "5"
+   },
+   {
+    "speaker": "other",
+    "en": "Right! The Brute sub and The Porker sub are thirteen ninety-nine, and Chicken Deluxe Club is thirteen ninety-nine.",
+    "vi": "Đúng rồi! Sub The Brute và The Porker đồng giá $13.99, và Chicken Deluxe Club là $13.99."
+   }
+  ],
+  "character": "mike",
+  "gist": {
+   "line": 2,
+   "options": [
+    {
+     "vi": "13 đô 99."
+    },
+    {
+     "vi": "12 đô 99."
+    },
+    {
+     "vi": "14 đô 99."
+    }
+   ],
+   "answer": 0,
+   "question": {
+    "vi": "Tony nhắc lại giá Bella Burger là bao nhiêu?"
+   }
+  }
+ },
+ "chunks": [
+  "1",
+  "2",
+  "3",
+  "4",
+  "5"
+ ],
+ "listenPick": [
+  {
+   "phrase": "1",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Bella Burger giá 13 đô 99."
+    },
+    {
+     "vi": "Sandwich thịt bò nóng 13 đô 99; hot hamburger 12 đô 95."
+    },
+    {
+     "vi": "Xin lỗi, burger, sandwich hay bánh mì sub nướng lò ạ?"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "3",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Burger kèm khoai tây chiên, cơm, hoặc salad Caesar hay salad vườn."
+    },
+    {
+     "vi": "Sandwich Club House 14 đô 99; sandwich BLT 8 đô 99."
+    },
+    {
+     "vi": "Thêm thịt xông khói hoặc nấm 1 đô 99; thêm miếng thịt bò 4 đô 95."
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "5",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Bánh mì sub The Brute và The Porker đồng giá 13 đô 99."
+    },
+    {
+     "vi": "Cheeseburger 12 đô 99; burger phô mai Thụy Sĩ và nấm 14 đô 99."
+    },
+    {
+     "vi": "Sandwich gà 11 đô 95; Chicken Deluxe Club 13 đô 99."
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "4",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "6",
+   "kind": "meaning"
+  }
+ ],
+ "roleplays": [
+  {
+   "id": "grill-orders",
+   "icon": "🍔",
+   "title": {
+    "en": "Check burger, sandwich and sub orders",
+    "vi": "Kiểm tra đơn burger, sandwich và sub"
+   },
+   "goal": {
+    "en": "Name burger, Club House, BLT, The Brute and The Porker subs, plus fries, rice or salad.",
+    "vi": "Gọi tên burger, Club House, BLT, The Brute, The Porker và hỏi món kèm."
+   },
+   "character": "mike",
+   "mood": "listening",
+   "turns": [
+    {
+     "other": {
+      "en": "How much is a Bella burger?",
+      "vi": "Bella Burger giá bao nhiêu?"
+     },
+     "you": [
+      "1"
+     ],
+     "hint": {
+      "vi": "Nói $13.99"
+     },
+     "reply": {
+      "en": "Bella burger is thirteen ninety-nine, with fries, rice, or salad.",
+      "vi": "Bella Burger $13.99, kèm khoai chiên, cơm hoặc salad."
+     }
+    },
+    {
+     "other": {
+      "en": "And a cheeseburger?",
+      "vi": "Còn Cheeseburger?"
+     },
+     "you": [
+      "2"
+     ],
+     "hint": {
+      "vi": "Cheeseburger $12.99, Swiss & Mushroom $14.99"
+     },
+     "reply": {
+      "en": "Right, cheeseburger is twelve ninety-nine with fries, rice, or salad.",
+      "vi": "Đúng, cheeseburger $12.99 kèm khoai chiên, cơm hoặc salad."
+     }
+    },
+    {
+     "other": {
+      "en": "They ordered a burger — ask about their side and gravy!",
+      "vi": "Họ gọi burger — hỏi món ăn kèm và gravy nhé!"
+     },
+     "you": [
+      "6"
+     ],
+     "hint": {
+      "vi": "Hỏi fries, rice hay salad và mời thêm gravy $1.49"
+     },
+     "reply": {
+      "en": "They picked rice with gravy for their cheeseburger!",
+      "vi": "Họ chọn cơm với sốt gravy cho phần cheeseburger!"
+     }
+    },
+    {
+     "other": {
+      "en": "How much is the Club House sandwich and the BLT?",
+      "vi": "Club House sandwich và BLT giá bao nhiêu?"
+     },
+     "you": [
+      "4"
+     ],
+     "hint": {
+      "vi": "Club House $14.99, BLT $8.99"
+     },
+     "reply": {
+      "en": "Club House sandwich is fourteen ninety-nine, and BLT sandwich is eight ninety-nine.",
+      "vi": "Club House sandwich $14.99 và BLT sandwich $8.99."
+     }
+    },
+    {
+     "other": {
+      "en": "And The Brute sub and The Porker sub?",
+      "vi": "Còn sub The Brute và The Porker?"
+     },
+     "you": [
+      "5"
+     ],
+     "hint": {
+      "vi": "Đồng giá $13.99"
+     },
+     "mood": "happy",
+     "reply": {
+      "en": "The Brute sub, The Porker sub, and Club House sandwich are all set!",
+      "vi": "Sub The Brute, sub The Porker và Club House sandwich đều sẵn sàng rồi!"
+     }
+    }
+   ]
+  }
+ ],
+ "sos": {
+  "title": {
+   "en": "When you miss a grill item",
+   "vi": "Khi nghe không rõ món nướng"
+  },
+  "phrases": [
+   "10",
+   "3",
+   "6"
+  ]
+ }
+}
