@@ -354,6 +354,7 @@ export function wipeAllData() {
   try { sessionStorage.removeItem(SESSION); } catch (e) { /* ignore */ }
   localStorage.removeItem(V1);
   localStorage.removeItem(KEY);
+  localStorage.removeItem(DEVICE_KEY);
 }
 
 // ---- migration v1 -> v2 (runs once; the completion flag and the data are written together) ----
