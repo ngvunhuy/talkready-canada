@@ -1,0 +1,521 @@
+{
+ "schemaVersion": 1,
+ "id": "bella-03",
+ "version": 1,
+ "status": "complete",
+ "icon": "🍄",
+ "title": {
+  "en": "Bella 3 · Veg, feta and shrimp",
+  "vi": "Bella 3 · Rau củ, phô mai feta và tôm"
+ },
+ "canDo": {
+  "en": "I can name and prep mushroom, onion, green pepper, pineapple, green olive, spinach, feta cheese and shrimp.",
+  "vi": "Tôi có thể gọi tên và chuẩn bị nấm, hành tây, ớt chuông xanh, thơm (dứa), ô-liu xanh, rau chân vịt, phô mai feta và tôm."
+ },
+ "taskOutcome": {
+  "en": "You prepped and passed all eight veg, feta and shrimp toppings with Jess.",
+  "vi": "Bạn đã chuẩn bị và đưa đúng cả tám loại rau củ, phô mai feta và tôm cùng Jess.",
+  "can": {
+   "en": "Prep veg, feta and shrimp toppings",
+   "vi": "Chuẩn bị rau củ, phô mai feta và tôm"
+  }
+ },
+ "missions": [
+  {
+   "id": "veg-toppings",
+   "en": "In the kitchen, wash your hands and name the veg bins: mushroom, onion, green pepper, pineapple, green olive, spinach, feta, shrimp. Tap Done when you did it.",
+   "vi": "Trong bếp, rửa tay và gọi tên các khay rau củ: mushroom, onion, green pepper, pineapple, green olive, spinach, feta, shrimp. Làm xong thì chạm Xong."
+  }
+ ],
+ "hero": {
+  "character": "jess",
+  "scene": "cafe",
+  "hookEn": "Jess is prepping the cold table. Learn every veg, cheese and shrimp bin.",
+  "hookVi": "Jess đang chuẩn bị quầy rau củ. Học từng khay rau củ, phô mai và tôm."
+ },
+ "sceneCard": {
+  "place": {
+   "vi": "Quầy rau củ Bella"
+  },
+  "goal": {
+   "vi": "Hôm nay: học 8 loại nhân rau củ, phô mai feta và tôm cùng Jess."
+  }
+ },
+ "words": [
+  {
+   "word": "mushroom",
+   "vi": "nấm",
+   "picture": "🍄",
+   "stress": "MUSHroom",
+   "lineRef": "1"
+  },
+  {
+   "word": "onion",
+   "vi": "hành tây",
+   "picture": "🧅",
+   "stress": "ONion",
+   "lineRef": "1"
+  },
+  {
+   "word": "pepper",
+   "vi": "ớt chuông",
+   "picture": "🫑",
+   "stress": "PEPper",
+   "lineRef": "2"
+  },
+  {
+   "word": "pineapple",
+   "vi": "thơm (dứa)",
+   "picture": "🍍",
+   "stress": "PINEapple",
+   "lineRef": "3"
+  },
+  {
+   "word": "olive",
+   "vi": "ô-liu",
+   "picture": "🫒",
+   "stress": "OLive",
+   "lineRef": "4"
+  },
+  {
+   "word": "spinach",
+   "vi": "rau chân vịt",
+   "picture": "🥬",
+   "stress": "SPINach",
+   "lineRef": "5"
+  },
+  {
+   "word": "feta",
+   "vi": "phô mai feta",
+   "picture": "🧀",
+   "stress": "FEta",
+   "lineRef": "6"
+  },
+  {
+   "word": "shrimp",
+   "vi": "tôm",
+   "picture": "🦐",
+   "stress": "SHRIMP",
+   "lineRef": "7"
+  }
+ ],
+ "soundFocus": {
+  "target": "sh-ch-j",
+  "titleVi": "Âm sh và ch",
+  "titleEn": "sh and ch sounds",
+  "tipVi": "Chu môi và thổi hơi cho âm sh trong mushroom, shrimp và âm ch cuối trong spinach.",
+  "items": [
+   "mushroom",
+   "shrimp",
+   "spinach"
+  ],
+  "tryEn": "Round your lips and push the air: {tail}",
+  "tryVi": "Chu môi và thổi hơi nhé: {tail}",
+  "passEn": "I can hear the sound.",
+  "passVi": "Nghe rõ âm rồi!"
+ },
+ "roles": {
+  "you": {
+   "en": "Kitchen helper",
+   "vi": "Phụ bếp"
+  },
+  "other": {
+   "en": "Coworker",
+   "vi": "Đồng nghiệp"
+  }
+ },
+ "phrases": [
+  {
+   "id": "1",
+   "n": 1,
+   "en": "Here are the mushroom and onion bins.",
+   "vi": "Đây là khay nấm và hành tây ạ.",
+   "keywords": [
+    "mushroom",
+    "onion"
+   ]
+  },
+  {
+   "id": "2",
+   "n": 2,
+   "en": "Green pepper or hot banana peppers?",
+   "vi": "Ớt chuông xanh hay ớt chuối cay ạ?",
+   "keywords": [
+    "green",
+    "pepper",
+    "banana"
+   ]
+  },
+  {
+   "id": "3",
+   "n": 3,
+   "en": "I put the pineapple next to the ham.",
+   "vi": "Tôi để thơm cạnh giăm bông ạ.",
+   "keywords": [
+    "pineapple",
+    "ham"
+   ]
+  },
+  {
+   "id": "4",
+   "n": 4,
+   "en": "Here is the green olive bin.",
+   "vi": "Khay ô-liu xanh đây ạ.",
+   "keywords": [
+    "green",
+    "olive"
+   ]
+  },
+  {
+   "id": "5",
+   "n": 5,
+   "en": "I washed the spinach at the sink.",
+   "vi": "Tôi đã rửa rau chân vịt ở bồn rửa.",
+   "keywords": [
+    "wash",
+    "spinach",
+    "sink"
+   ]
+  },
+  {
+   "id": "6",
+   "n": 6,
+   "en": "Feta cheese is a double topping.",
+   "vi": "Phô mai feta tính là hai phần nhân.",
+   "keywords": [
+    "feta",
+    "double"
+   ]
+  },
+  {
+   "id": "7",
+   "n": 7,
+   "en": "Keep the shrimp cold, right?",
+   "vi": "Giữ tôm lạnh phải không ạ?",
+   "keywords": [
+    "shrimp",
+    "cold"
+   ]
+  },
+  {
+   "id": "8",
+   "n": 8,
+   "en": "Do you want tomato hot or cold?",
+   "vi": "Bạn muốn cà chua nóng hay lạnh ạ?",
+   "keywords": [
+    "tomato",
+    "hot",
+    "cold"
+   ]
+  },
+  {
+   "id": "9",
+   "n": 9,
+   "en": "Sorry, which topping do you need?",
+   "vi": "Xin lỗi, bạn cần loại nhân nào ạ?",
+   "keywords": [
+    "which",
+    "topping"
+   ]
+  },
+  {
+   "id": "10",
+   "n": 10,
+   "en": "Can you help me check the spinach and feta?",
+   "vi": "Bạn giúp tôi kiểm tra rau chân vịt và feta được không?",
+   "keywords": [
+    "help",
+    "spinach",
+    "feta"
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "en": "On the Bella menu, #14 Tomato can be hot or cold, #15 is Hot Banana Peppers, and #16 Feta Cheese counts as a double topping.",
+   "vi": "Trên menu Bella, số 14 Cà chua có thể để nóng hoặc lạnh, số 15 là ớt chuối cay (Hot Banana Peppers), và số 16 Feta Cheese tính là 2 phần nhân."
+  },
+  {
+   "en": "Keep shrimp cold and wash your hands at the sink after touching seafood.",
+   "vi": "Giữ tôm lạnh và rửa tay ở bồn sau khi chạm vào hải sản."
+  }
+ ],
+ "dialogue": {
+  "title": {
+   "en": "Prepping the veg and cheese line",
+   "vi": "Chuẩn bị quầy rau củ và phô mai"
+  },
+  "lines": [
+   {
+    "speaker": "other",
+    "en": "Hi! Apron on? Let us wash our hands and fill the mushroom, onion, and green pepper bins.",
+    "vi": "Chào bạn! Đeo tạp dề chưa? Mình rửa tay rồi đổ đầy khay nấm, hành tây và ớt chuông xanh nhé."
+   },
+   {
+    "speaker": "you",
+    "phrase": "1"
+   },
+   {
+    "speaker": "other",
+    "en": "Great! Now grab the pepper bin.",
+    "vi": "Tuyệt! Giờ lấy khay ớt nhé."
+   },
+   {
+    "speaker": "you",
+    "phrase": "2"
+   },
+   {
+    "speaker": "other",
+    "en": "Green pepper first, then hot banana peppers. Where did you put the pineapple?",
+    "vi": "Ớt chuông xanh trước, rồi ớt chuối cay. Bạn để thơm ở đâu rồi?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "3"
+   },
+   {
+    "speaker": "other",
+    "en": "Smart! Pineapple goes with ham. Do we have green olive?",
+    "vi": "Thông minh! Thơm đi chung với giăm bông. Mình có ô-liu xanh không?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "4"
+   },
+   {
+    "speaker": "other",
+    "en": "Did you wash the spinach at the sink?",
+    "vi": "Bạn rửa rau chân vịt ở bồn rửa chưa?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "5"
+   },
+   {
+    "speaker": "other",
+    "en": "Awesome. Remember: feta goes in the cold tray.",
+    "vi": "Tuyệt vời. Nhớ nhé: feta để ở khay lạnh."
+   },
+   {
+    "speaker": "you",
+    "phrase": "6"
+   },
+   {
+    "speaker": "other",
+    "en": "Yes, feta is a double topping. And put the shrimp in the cold tray too.",
+    "vi": "Đúng rồi, feta tính là hai phần nhân. Và để tôm vào khay lạnh luôn nhé."
+   },
+   {
+    "speaker": "you",
+    "phrase": "7"
+   }
+  ],
+  "character": "jess",
+  "gist": {
+   "line": 6,
+   "options": [
+    {
+     "vi": "Đi kèm với giăm bông."
+    },
+    {
+     "vi": "Đi kèm với thịt bò."
+    },
+    {
+     "vi": "Đi kèm với nấm."
+    }
+   ],
+   "answer": 0,
+   "question": {
+    "vi": "Jess nói dứa thường đi kèm với món nào?"
+   }
+  }
+ },
+ "chunks": [
+  "1",
+  "3",
+  "4",
+  "5",
+  "6"
+ ],
+ "listenPick": [
+  {
+   "phrase": "1",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Đây là khay nấm và hành tây ạ."
+    },
+    {
+     "vi": "Khay ô-liu xanh đây ạ."
+    },
+    {
+     "vi": "Giữ tôm lạnh phải không ạ?"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "2",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Ớt chuông xanh hay ớt chuối cay ạ?"
+    },
+    {
+     "vi": "Tôi để thơm cạnh giăm bông ạ."
+    },
+    {
+     "vi": "Bạn muốn cà chua nóng hay lạnh ạ?"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "5",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Tôi đã rửa rau chân vịt ở bồn rửa."
+    },
+    {
+     "vi": "Phô mai feta tính là hai phần nhân."
+    },
+    {
+     "vi": "Xin lỗi, bạn cần loại nhân nào ạ?"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "6",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "7",
+   "kind": "meaning"
+  }
+ ],
+ "roleplays": [
+  {
+   "id": "veg-line",
+   "icon": "🍄",
+   "title": {
+    "en": "Fill the veg and cheese bins",
+    "vi": "Chuẩn bị khay rau củ và phô mai"
+   },
+   "goal": {
+    "en": "Pass mushroom, onion, green pepper, pineapple, green olive, spinach, feta and shrimp.",
+    "vi": "Đưa nấm, hành tây, ớt chuông xanh, thơm, ô-liu xanh, rau chân vịt, feta và tôm."
+   },
+   "character": "jess",
+   "mood": "greeting",
+   "turns": [
+    {
+     "other": {
+      "en": "Can you pass the mushroom and onion bins?",
+      "vi": "Bạn đưa giúp khay nấm và hành tây nhé?"
+     },
+     "you": [
+      "1"
+     ],
+     "hint": {
+      "vi": "Đưa khay nấm và hành tây"
+     },
+     "reply": {
+      "en": "Thanks, mushroom and onion are full.",
+      "vi": "Cảm ơn, nấm và hành tây đầy rồi."
+     }
+    },
+    {
+     "other": {
+      "en": "Next, grab the pepper bin.",
+      "vi": "Tiếp theo, lấy khay ớt nhé."
+     },
+     "you": [
+      "2"
+     ],
+     "hint": {
+      "vi": "Hỏi ớt chuông xanh hay ớt chuối cay"
+     },
+     "reply": {
+      "en": "Green pepper, please.",
+      "vi": "Ớt chuông xanh nhé."
+     }
+    },
+    {
+     "other": {
+      "en": "Where is the pineapple?",
+      "vi": "Thơm ở đâu rồi?"
+     },
+     "you": [
+      "3"
+     ],
+     "hint": {
+      "vi": "Nói đã để thơm cạnh giăm bông"
+     }
+    },
+    {
+     "other": {
+      "en": "Do you have the green olive bin?",
+      "vi": "Bạn có khay ô-liu xanh không?"
+     },
+     "you": [
+      "4"
+     ],
+     "hint": {
+      "vi": "Đưa khay ô-liu xanh"
+     },
+     "reply": {
+      "en": "Thanks, green olive is full.",
+      "vi": "Cảm ơn, ô-liu xanh đầy rồi."
+     }
+    },
+    {
+     "other": {
+      "en": "Is the spinach clean?",
+      "vi": "Rau chân vịt sạch chưa?"
+     },
+     "you": [
+      "5"
+     ],
+     "hint": {
+      "vi": "Nói đã rửa rau chân vịt ở bồn rửa"
+     },
+     "reply": {
+      "en": "Nice, clean spinach goes right in the cold tray.",
+      "vi": "Tốt, rau chân vịt sạch để ngay vào khay lạnh."
+     }
+    },
+    {
+     "other": {
+      "en": "Remember feta and shrimp go in the cold bin.",
+      "vi": "Nhớ feta và tôm để khay lạnh nhé."
+     },
+     "you": [
+      "6",
+      "7"
+     ],
+     "hint": {
+      "vi": "Nói feta là double topping và hỏi giữ tôm lạnh"
+     },
+     "mood": "happy",
+     "reply": {
+      "en": "Yes, feta is a double topping and shrimp stays cold.",
+      "vi": "Đúng, feta là hai phần nhân và tôm để lạnh."
+     }
+    }
+   ]
+  }
+ ],
+ "sos": {
+  "title": {
+   "en": "When you miss a veg topping",
+   "vi": "Khi nghe không rõ tên rau củ"
+  },
+  "phrases": [
+   "9",
+   "10",
+   "2"
+  ]
+ }
+}

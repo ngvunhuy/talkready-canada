@@ -1,0 +1,518 @@
+{
+ "schemaVersion": 1,
+ "id": "bella-05",
+ "version": 1,
+ "status": "complete",
+ "icon": "👑",
+ "title": {
+  "en": "Bella 5 · Famous pizzas",
+  "vi": "Bella 5 · Các loại pizza nổi tiếng"
+ },
+ "canDo": {
+  "en": "I can name the Bella Royal, Veggie Royal, Cooks Special, Hawaiian and All Meat pizzas and list their toppings.",
+  "vi": "Tôi có thể gọi tên và kể nhân của Bella Royal, Veggie Royal, Cooks Special, Hawaiian và All Meat."
+ },
+ "taskOutcome": {
+  "en": "You named every famous Bella pizza and told Tony what toppings go on each.",
+  "vi": "Bạn đã gọi tên đúng các loại pizza nổi tiếng của Bella và kể đúng nhân từng loại.",
+  "can": {
+   "en": "Name famous Bella pizzas and toppings",
+   "vi": "Gọi tên và kể nhân các pizza nổi tiếng"
+  }
+ },
+ "missions": [
+  {
+   "id": "famous-pizzas",
+   "en": "At work, check the wall menu and list the 7 toppings on the Bella Royal. Tap Done when you did it.",
+   "vi": "Ở chỗ làm, xem menu trên tường và kể 7 loại nhân trên bánh Bella Royal. Làm xong thì chạm Xong."
+  }
+ ],
+ "hero": {
+  "character": "tony",
+  "scene": "cafe",
+  "hookEn": "Tony tests you on the famous Bella pizzas: Royal, Veggie Royal, Cooks Special, Hawaiian, All Meat.",
+  "hookVi": "Tony kiểm tra bạn các món pizza nổi tiếng: Royal, Veggie Royal, Cooks Special, Hawaiian, All Meat."
+ },
+ "sceneCard": {
+  "place": {
+   "vi": "Bàn làm bánh Bella"
+  },
+  "goal": {
+   "vi": "Hôm nay: nhớ nhân của Bella Royal, Veggie Royal, Cooks Special, Hawaiian và All Meat."
+  }
+ },
+ "words": [
+  {
+   "word": "royal",
+   "vi": "bánh Royal (đặc biệt)",
+   "picture": "👑",
+   "stress": "ROYal",
+   "lineRef": "1"
+  },
+  {
+   "word": "veggie",
+   "vi": "rau củ (chay)",
+   "picture": "🥦",
+   "stress": "VEGgie",
+   "lineRef": "2"
+  },
+  {
+   "word": "special",
+   "vi": "đặc biệt (Cooks Special)",
+   "picture": "⭐",
+   "stress": "SPEcial",
+   "lineRef": "3"
+  },
+  {
+   "word": "hawaiian",
+   "vi": "kiểu Hawaii (giăm bông & thơm)",
+   "picture": "🍍",
+   "stress": "haWAIian",
+   "lineRef": "4"
+  },
+  {
+   "word": "cheese",
+   "vi": "phô mai",
+   "picture": "🧀",
+   "stress": "CHEESE",
+   "lineRef": "6"
+  },
+  {
+   "word": "pizza",
+   "vi": "bánh pizza",
+   "picture": "🍕",
+   "stress": "PIZza",
+   "lineRef": "5"
+  }
+ ],
+ "soundFocus": {
+  "target": "final-l",
+  "titleVi": "Âm l cuối",
+  "titleEn": "Final l",
+  "tipVi": "Đầu lưỡi chạm sau răng trên ở cuối từ: royal, special, all. Đừng bỏ âm l.",
+  "items": [
+   "royal",
+   "special",
+   "all"
+  ],
+  "endings": {
+   "royal": "l",
+   "special": "l",
+   "all": "l"
+  }
+ },
+ "roles": {
+  "you": {
+   "en": "Kitchen helper",
+   "vi": "Phụ bếp"
+  },
+  "other": {
+   "en": "Cook",
+   "vi": "Đầu bếp"
+  }
+ },
+ "phrases": [
+  {
+   "id": "1",
+   "n": 1,
+   "en": "Bella Royal has mushroom, pepperoni, salami, sausage, ham, onion, and green pepper.",
+   "vi": "Bella Royal có nấm, pepperoni, salami, xúc xích, giăm bông, hành tây và ớt chuông xanh.",
+   "keywords": [
+    "royal",
+    "mushroom",
+    "pepperoni",
+    "salami",
+    "sausage",
+    "ham",
+    "onion",
+    "pepper"
+   ]
+  },
+  {
+   "id": "2",
+   "n": 2,
+   "en": "Veggie Royal has mushroom, onion, green pepper, green olive, pineapple, and spinach.",
+   "vi": "Veggie Royal có nấm, hành tây, ớt chuông xanh, ô-liu xanh, thơm và rau chân vịt.",
+   "keywords": [
+    "veggie",
+    "royal",
+    "mushroom",
+    "onion",
+    "pepper"
+   ]
+  },
+  {
+   "id": "3",
+   "n": 3,
+   "en": "Cooks Special has mushroom, pepperoni, and bacon.",
+   "vi": "Cooks Special có nấm, pepperoni và thịt xông khói.",
+   "keywords": [
+    "cooks",
+    "special",
+    "mushroom",
+    "pepperoni",
+    "bacon"
+   ]
+  },
+  {
+   "id": "4",
+   "n": 4,
+   "en": "Hawaiian pizza has ham and pineapple.",
+   "vi": "Pizza Hawaiian có giăm bông và thơm.",
+   "keywords": [
+    "hawaiian",
+    "ham",
+    "pineapple"
+   ]
+  },
+  {
+   "id": "5",
+   "n": 5,
+   "en": "All Meat pizza is fifty-one seventy-five.",
+   "vi": "Pizza All Meat giá 51 đô 75.",
+   "keywords": [
+    "meat",
+    "pizza",
+    [
+     "fifty-one",
+     "51"
+    ],
+    [
+     "seventy-five",
+     "75"
+    ]
+   ]
+  },
+  {
+   "id": "6",
+   "n": 6,
+   "en": "All pizzas have mozzarella cheese and tomato sauce.",
+   "vi": "Tất cả pizza đều có phô mai mozzarella và sốt cà chua.",
+   "keywords": [
+    "cheese",
+    "sauce"
+   ]
+  },
+  {
+   "id": "7",
+   "n": 7,
+   "en": "What is on the Bella Royal?",
+   "vi": "Bánh Bella Royal có nhân gì ạ?",
+   "keywords": [
+    "what",
+    "royal"
+   ]
+  },
+  {
+   "id": "8",
+   "n": 8,
+   "en": "Eight inch Royal is twenty-six seventy-five. Ten inch is thirty-two seventy-five.",
+   "vi": "Royal 8 inch là 26 đô 75. 10 inch là 32 đô 75.",
+   "keywords": [
+    [
+     "eight",
+     "8"
+    ],
+    "royal",
+    [
+     "twenty-six",
+     "26"
+    ],
+    [
+     "ten",
+     "10"
+    ],
+    [
+     "thirty-two",
+     "32"
+    ]
+   ]
+  },
+  {
+   "id": "9",
+   "n": 9,
+   "en": "Twelve inch Veggie Royal is thirty-three ninety-five.",
+   "vi": "Veggie Royal 12 inch là 33 đô 95.",
+   "keywords": [
+    [
+     "twelve",
+     "12"
+    ],
+    "veggie",
+    "royal",
+    [
+     "thirty-three",
+     "33"
+    ]
+   ]
+  },
+  {
+   "id": "10",
+   "n": 10,
+   "en": "Sorry, let me check the topping list.",
+   "vi": "Xin lỗi, để tôi xem lại bảng nhân bánh.",
+   "keywords": [
+    "check",
+    "topping"
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "en": "2-for-1 prices: Bella Royal 26.75 / 32.75 / 42.75 / 51.75; Veggie Royal 21.95 / 26.95 / 33.95 / 39.95; Cooks Special 22.95 / 29.85 / 36.85 / 43.95; All Meat 51.75.",
+   "vi": "Giá 2-for-1 (8/10/12/14 inch): Bella Royal 26.75 / 32.75 / 42.75 / 51.75; Veggie Royal 21.95 / 26.95 / 33.95 / 39.95; Cooks Special 22.95 / 29.85 / 36.85 / 43.95; All Meat 51.75."
+  }
+ ],
+ "dialogue": {
+  "title": {
+   "en": "What is on the Royal?",
+   "vi": "Bánh Royal có nhân gì?"
+  },
+  "lines": [
+   {
+    "speaker": "other",
+    "en": "Quick quiz in the kitchen! What is on the Bella Royal pizza?",
+    "vi": "Kiểm tra nhanh trong bếp nhé! Bánh Bella Royal có nhân gì?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "1"
+   },
+   {
+    "speaker": "other",
+    "en": "Seven toppings, all right! Remember every pizza starts with cheese and tomato sauce.",
+    "vi": "Đúng đủ 7 nhân! Nhớ mọi pizza đều có phô mai và sốt cà chua trước."
+   },
+   {
+    "speaker": "you",
+    "phrase": "6"
+   },
+   {
+    "speaker": "other",
+    "en": "Good. Now what is on the Cooks Special pizza?",
+    "vi": "Tốt. Giờ bánh Cooks Special có gì?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "3"
+   },
+   {
+    "speaker": "other",
+    "en": "Mushroom, pepperoni, and bacon! And what is on a Hawaiian pizza?",
+    "vi": "Nấm, pepperoni và thịt xông khói! Còn pizza Hawaiian có gì?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "4"
+   },
+   {
+    "speaker": "other",
+    "en": "Ham and pineapple. What about the Veggie Royal?",
+    "vi": "Giăm bông và thơm. Thế còn Veggie Royal?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "2"
+   },
+   {
+    "speaker": "other",
+    "en": "Awesome! Veggie Royal gets spinach and green olive too. Now, All Meat has pepperoni, bacon, ham, salami, sausage, and beef — how much is it?",
+    "vi": "Tuyệt! Veggie Royal có cả rau chân vịt và ô-liu xanh. Giờ All Meat có pepperoni, bacon, ham, salami, sausage và thịt bò — giá bao nhiêu?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "5"
+   }
+  ],
+  "character": "tony",
+  "gist": {
+   "line": 2,
+   "options": [
+    {
+     "vi": "Phô mai và sốt cà chua."
+    },
+    {
+     "vi": "Sốt tỏi và rau thơm."
+    },
+    {
+     "vi": "Thịt xông khói và hành tây."
+    }
+   ],
+   "answer": 0,
+   "question": {
+    "vi": "Tony nói mỗi chiếc pizza đều bắt đầu bằng gì?"
+   }
+  }
+ },
+ "chunks": [
+  "1",
+  "2",
+  "3",
+  "4",
+  "6"
+ ],
+ "listenPick": [
+  {
+   "phrase": "1",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Bella Royal có nấm, pepperoni, salami, xúc xích, giăm bông, hành tây và ớt chuông xanh."
+    },
+    {
+     "vi": "Cooks Special có nấm, pepperoni và thịt xông khói."
+    },
+    {
+     "vi": "Pizza Hawaiian có giăm bông và thơm."
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "3",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Cooks Special có nấm, pepperoni và thịt xông khói."
+    },
+    {
+     "vi": "Pizza All Meat giá 51 đô 75."
+    },
+    {
+     "vi": "Bánh Bella Royal có nhân gì ạ?"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "4",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Pizza Hawaiian có giăm bông và thơm."
+    },
+    {
+     "vi": "Tất cả pizza đều có phô mai mozzarella và sốt cà chua."
+    },
+    {
+     "vi": "Xin lỗi, để tôi xem lại bảng nhân bánh."
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "2",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "5",
+   "kind": "meaning"
+  }
+ ],
+ "roleplays": [
+  {
+   "id": "famous-quiz",
+   "icon": "👑",
+   "title": {
+    "en": "Call out the famous pizzas",
+    "vi": "Gọi tên nhân các pizza nổi tiếng"
+   },
+   "goal": {
+    "en": "Tell Tony the toppings for Bella Royal, Veggie Royal, Cooks Special and Hawaiian.",
+    "vi": "Nói cho Tony biết nhân của Bella Royal, Veggie Royal, Cooks Special và Hawaiian."
+   },
+   "character": "tony",
+   "mood": "listening",
+   "turns": [
+    {
+     "other": {
+      "en": "Order coming in! What goes on a Bella Royal pizza?",
+      "vi": "Có đơn tới! Bánh Bella Royal có những nhân gì?"
+     },
+     "you": [
+      "1"
+     ],
+     "hint": {
+      "vi": "Kể 7 nhân của Bella Royal"
+     },
+     "reply": {
+      "en": "Right, Royal gets all seven plus mozzarella cheese.",
+      "vi": "Đúng, Royal có đủ 7 nhân và phô mai mozzarella."
+     }
+    },
+    {
+     "other": {
+      "en": "Next ticket: Cooks Special pizza.",
+      "vi": "Phiếu tiếp: Cooks Special."
+     },
+     "you": [
+      "3"
+     ],
+     "hint": {
+      "vi": "Nấm, pepperoni và thịt xông khói"
+     },
+     "reply": {
+      "en": "Cooks Special: mushroom, pepperoni, bacon.",
+      "vi": "Cooks Special: nấm, pepperoni, thịt xông khói."
+     }
+    },
+    {
+     "other": {
+      "en": "What goes on a Hawaiian pizza?",
+      "vi": "Hawaiian có gì?"
+     },
+     "you": [
+      "4"
+     ],
+     "hint": {
+      "vi": "Giăm bông và thơm"
+     },
+     "reply": {
+      "en": "Right, Hawaiian is ham and pineapple — popular in medium and large.",
+      "vi": "Đúng, Hawaiian có giăm bông và thơm — rất chạy ở cỡ vừa và lớn."
+     }
+    },
+    {
+     "other": {
+      "en": "And a Veggie Royal pizza?",
+      "vi": "Còn Veggie Royal?"
+     },
+     "you": [
+      "2"
+     ],
+     "hint": {
+      "vi": "Kể các nhân rau củ của Veggie Royal"
+     },
+     "reply": {
+      "en": "Veggie Royal gets mushroom, onion, green pepper, green olive, pineapple, and spinach.",
+      "vi": "Veggie Royal có nấm, hành tây, ớt chuông xanh, ô-liu xanh, thơm và rau chân vịt."
+     }
+    },
+    {
+     "other": {
+      "en": "All Meat has pepperoni, bacon, ham, salami, sausage, and beef. How much is All Meat pizza?",
+      "vi": "All Meat có pepperoni, thịt xông khói, giăm bông, salami, xúc xích và thịt bò. Giá bao nhiêu?"
+     },
+     "you": [
+      "5"
+     ],
+     "hint": {
+      "vi": "Nói fifty-one seventy-five ($51.75)"
+     },
+     "mood": "happy"
+    }
+   ]
+  }
+ ],
+ "sos": {
+  "title": {
+   "en": "When you forget a pizza recipe",
+   "vi": "Khi quên công thức một loại pizza"
+  },
+  "phrases": [
+   "7",
+   "10",
+   "6"
+  ]
+ }
+}

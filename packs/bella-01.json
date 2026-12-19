@@ -1,0 +1,504 @@
+{
+ "schemaVersion": 1,
+ "id": "bella-01",
+ "version": 1,
+ "status": "complete",
+ "icon": "🍕",
+ "title": {
+  "en": "Bella 1 · First shift",
+  "vi": "Bella 1 · Ca làm đầu tiên"
+ },
+ "canDo": {
+  "en": "I can greet the manager and cook, put on my apron, wash my hands at the sink, and ask for help.",
+  "vi": "Tôi có thể chào quản lý và đầu bếp, đeo tạp dề, rửa tay ở bồn rửa và nhờ giúp đỡ."
+ },
+ "taskOutcome": {
+  "en": "You greeted Mike, washed your hands at the sink, put on your apron and asked for help in the kitchen.",
+  "vi": "Bạn đã chào Mike, rửa tay ở bồn rửa, đeo tạp dề và biết nhờ giúp đỡ trong bếp.",
+  "can": {
+   "en": "Start your first kitchen shift",
+   "vi": "Bắt đầu ca làm đầu tiên trong bếp"
+  }
+ },
+ "missions": [
+  {
+   "id": "first-shift",
+   "en": "On your first shift, greet the manager and ask “Where is the sink?” or “Can you help me?” Tap Done when you did it.",
+   "vi": "Trong ca làm đầu tiên, hãy chào quản lý và hỏi “Where is the sink?” hoặc “Can you help me?”. Làm xong thì chạm Xong."
+  }
+ ],
+ "hero": {
+  "character": "mike",
+  "scene": "cafe",
+  "hookEn": "Day one at Bella Pizza on Main Street. Mike shows you the kitchen.",
+  "hookVi": "Ngày đầu tiên ở Bella Pizza trên đường Albert. Mike dẫn bạn vào bếp."
+ },
+ "sceneCard": {
+  "place": {
+   "vi": "Bếp Bella Pizza"
+  },
+  "goal": {
+   "vi": "Hôm nay: chào Mike, đeo tạp dề, rửa tay ở bồn rửa và hỏi đường trong bếp."
+  }
+ },
+ "words": [
+  {
+   "word": "kitchen",
+   "vi": "nhà bếp",
+   "picture": "🍳",
+   "stress": "KITCHen",
+   "lineRef": "2"
+  },
+  {
+   "word": "apron",
+   "vi": "tạp dề",
+   "picture": "🦺",
+   "stress": "Apron",
+   "lineRef": "3"
+  },
+  {
+   "word": "wash",
+   "vi": "rửa",
+   "picture": "🧼",
+   "stress": "WASH",
+   "lineRef": "4"
+  },
+  {
+   "word": "hands",
+   "vi": "hai bàn tay",
+   "picture": "🙌",
+   "stress": "HANDS",
+   "lineRef": "4"
+  },
+  {
+   "word": "sink",
+   "vi": "bồn rửa",
+   "picture": "🚰",
+   "stress": "SINK",
+   "lineRef": "5"
+  },
+  {
+   "word": "help",
+   "vi": "giúp đỡ",
+   "picture": "🤝",
+   "stress": "HELP",
+   "lineRef": "7"
+  }
+ ],
+ "soundFocus": {
+  "target": "final-consonants",
+  "titleVi": "Âm cuối",
+  "titleEn": "Final sounds",
+  "tipVi": "Giữ rõ âm cuối của từ: k trong sink và cook, p trong help.",
+  "items": [
+   "sink",
+   "cook",
+   "help"
+  ],
+  "endings": {
+   "sink": "k",
+   "cook": "k",
+   "help": "p"
+  }
+ },
+ "roles": {
+  "you": {
+   "en": "Kitchen helper",
+   "vi": "Phụ bếp"
+  },
+  "other": {
+   "en": "Manager",
+   "vi": "Quản lý"
+  }
+ },
+ "phrases": [
+  {
+   "id": "1",
+   "n": 1,
+   "en": "Hi Mike! Nice to meet you.",
+   "vi": "Chào Mike! Rất vui được gặp anh.",
+   "keywords": [
+    "mike",
+    "meet"
+   ]
+  },
+  {
+   "id": "2",
+   "n": 2,
+   "en": "I am ready to help in the kitchen.",
+   "vi": "Tôi sẵn sàng phụ giúp trong bếp.",
+   "keywords": [
+    "ready",
+    "help",
+    "kitchen"
+   ]
+  },
+  {
+   "id": "3",
+   "n": 3,
+   "en": "Where is my apron?",
+   "vi": "Tạp dề của tôi ở đâu ạ?",
+   "keywords": [
+    "where",
+    "apron"
+   ]
+  },
+  {
+   "id": "4",
+   "n": 4,
+   "en": "I will wash my hands first.",
+   "vi": "Tôi sẽ rửa tay trước ạ.",
+   "keywords": [
+    "wash",
+    "hands"
+   ]
+  },
+  {
+   "id": "5",
+   "n": 5,
+   "en": "Where is the sink?",
+   "vi": "Bồn rửa ở đâu ạ?",
+   "keywords": [
+    "where",
+    "sink"
+   ]
+  },
+  {
+   "id": "6",
+   "n": 6,
+   "en": "Hi Tony! I am the new kitchen helper.",
+   "vi": "Chào Tony! Tôi là phụ bếp mới.",
+   "keywords": [
+    "tony",
+    "kitchen",
+    "helper"
+   ]
+  },
+  {
+   "id": "7",
+   "n": 7,
+   "en": "Can you help me, please?",
+   "vi": "Bạn giúp tôi với được không?",
+   "keywords": [
+    "help"
+   ]
+  },
+  {
+   "id": "8",
+   "n": 8,
+   "en": "Got it! Thank you.",
+   "vi": "Tôi hiểu rồi! Cảm ơn.",
+   "keywords": [
+    "got",
+    "thank"
+   ]
+  },
+  {
+   "id": "9",
+   "n": 9,
+   "en": "Sorry, can you say that again?",
+   "vi": "Xin lỗi, bạn nói lại được không?",
+   "keywords": [
+    "say",
+    "again"
+   ]
+  },
+  {
+   "id": "10",
+   "n": 10,
+   "en": "Can you show me where the sink is?",
+   "vi": "Bạn chỉ cho tôi bồn rửa ở đâu được không?",
+   "keywords": [
+    "show",
+    "sink"
+   ]
+  },
+  {
+   "id": "11",
+   "n": 11,
+   "en": "Yes, I will wash my hands at the sink.",
+   "vi": "Vâng, tôi sẽ rửa tay ở bồn rửa.",
+   "keywords": [
+    "wash",
+    "hands",
+    "sink"
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "en": "Bella Pizza & Pasta is at 123 Main Street, Regina. Always wash your hands at the hand sink before touching food.",
+   "vi": "Bella Pizza & Pasta ở số 439 đường Albert, Regina. Luôn rửa tay ở bồn rửa tay trước khi chạm vào thức ăn."
+  },
+  {
+   "en": "Short answers like “Got it!” and “Right away!” sound natural in a busy kitchen.",
+   "vi": "Câu trả lời ngắn như “Got it!” (Hiểu rồi!) rất tự nhiên trong bếp bận rộn."
+  }
+ ],
+ "dialogue": {
+  "title": {
+   "en": "Welcome to the Bella kitchen",
+   "vi": "Chào mừng đến bếp Bella"
+  },
+  "lines": [
+   {
+    "speaker": "other",
+    "en": "Hi! Welcome to Bella Pizza. I am Mike, the manager.",
+    "vi": "Chào bạn! Chào mừng đến Bella Pizza. Tôi là Mike, quản lý."
+   },
+   {
+    "speaker": "you",
+    "phrase": "1"
+   },
+   {
+    "speaker": "other",
+    "en": "Let us go into the kitchen. Tony is our cook.",
+    "vi": "Mình vào bếp nhé. Tony là đầu bếp của quán."
+   },
+   {
+    "speaker": "you",
+    "phrase": "2"
+   },
+   {
+    "speaker": "other",
+    "en": "First, put on a clean apron and wash your hands.",
+    "vi": "Trước tiên, đeo tạp dề sạch và rửa tay nhé."
+   },
+   {
+    "speaker": "you",
+    "phrase": "3"
+   },
+   {
+    "speaker": "other",
+    "en": "Your apron is on the hook by the kitchen door.",
+    "vi": "Tạp dề của bạn treo trên móc gần cửa bếp."
+   },
+   {
+    "speaker": "you",
+    "phrase": "4"
+   },
+   {
+    "speaker": "other",
+    "en": "Good! Always wash your hands before you help the cook.",
+    "vi": "Tốt! Luôn rửa tay trước khi phụ đầu bếp."
+   },
+   {
+    "speaker": "you",
+    "phrase": "5"
+   },
+   {
+    "speaker": "other",
+    "en": "The sink is right by the kitchen wall. Ask if you need help.",
+    "vi": "Bồn rửa ở ngay cạnh tường bếp. Cứ hỏi nếu cần giúp nhé."
+   },
+   {
+    "speaker": "you",
+    "phrase": "7"
+   },
+   {
+    "speaker": "other",
+    "en": "Of course! Tony and I will help you in the kitchen.",
+    "vi": "Chắc chắn rồi! Tony và tôi sẽ giúp bạn trong bếp."
+   },
+   {
+    "speaker": "you",
+    "phrase": "8"
+   }
+  ],
+  "character": "mike",
+  "gist": {
+   "line": 6,
+   "options": [
+    {
+     "vi": "Treo trên móc cạnh cửa."
+    },
+    {
+     "vi": "Để trong tủ cạnh quầy."
+    },
+    {
+     "vi": "Để trên bàn cạnh lò."
+    }
+   ],
+   "answer": 0,
+   "question": {
+    "vi": "Tạp dề của bạn đang ở đâu?"
+   }
+  }
+ },
+ "chunks": [
+  "2",
+  "3",
+  "4",
+  "5",
+  "7"
+ ],
+ "listenPick": [
+  {
+   "phrase": "2",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Tôi sẵn sàng phụ giúp trong bếp."
+    },
+    {
+     "vi": "Tạp dề của tôi ở đâu ạ?"
+    },
+    {
+     "vi": "Chào Mike! Rất vui được gặp anh."
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "3",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Tạp dề của tôi ở đâu ạ?"
+    },
+    {
+     "vi": "Bồn rửa ở đâu ạ?"
+    },
+    {
+     "vi": "Tôi hiểu rồi! Cảm ơn."
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "4",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Tôi sẽ rửa tay trước ạ."
+    },
+    {
+     "vi": "Bạn giúp tôi với được không?"
+    },
+    {
+     "vi": "Xin lỗi, bạn nói lại được không?"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "5",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "7",
+   "kind": "meaning"
+  }
+ ],
+ "roleplays": [
+  {
+   "id": "first-shift",
+   "icon": "🍕",
+   "title": {
+    "en": "Meet Mike in the kitchen",
+    "vi": "Gặp Mike trong bếp"
+   },
+   "goal": {
+    "en": "Greet Mike, find your apron and the sink, and wash your hands.",
+    "vi": "Chào Mike, tìm tạp dề và bồn rửa, và rửa tay."
+   },
+   "character": "mike",
+   "mood": "greeting",
+   "turns": [
+    {
+     "other": {
+      "en": "Hi! Welcome to the Bella kitchen. I am Mike.",
+      "vi": "Chào bạn! Chào mừng đến bếp Bella. Tôi là Mike."
+     },
+     "you": [
+      "1"
+     ],
+     "hint": {
+      "vi": "Chào Mike và nói rất vui được gặp"
+     },
+     "mood": "greeting"
+    },
+    {
+     "other": {
+      "en": "Ready to start in the kitchen? You will help Tony the cook.",
+      "vi": "Sẵn sàng bắt đầu trong bếp chưa? Bạn sẽ phụ Tony đầu bếp."
+     },
+     "you": [
+      "2"
+     ],
+     "hint": {
+      "vi": "Nói bạn sẵn sàng phụ giúp trong bếp"
+     }
+    },
+    {
+     "other": {
+      "en": "Great. Put on your apron first.",
+      "vi": "Tuyệt. Đeo tạp dề trước nhé."
+     },
+     "you": [
+      "3"
+     ],
+     "hint": {
+      "vi": "Hỏi tạp dề ở đâu"
+     },
+     "reply": {
+      "en": "Your apron is on the hook right there.",
+      "vi": "Tạp dề của bạn trên móc ngay kia."
+     }
+    },
+    {
+     "other": {
+      "en": "Now wash your hands at the sink before you touch food.",
+      "vi": "Giờ rửa tay ở bồn rửa trước khi chạm đồ ăn nhé."
+     },
+     "you": [
+      "5"
+     ],
+     "hint": {
+      "vi": "Hỏi bồn rửa ở đâu"
+     },
+     "reply": {
+      "en": "The sink is next to the kitchen door.",
+      "vi": "Bồn rửa ở cạnh cửa bếp."
+     }
+    },
+    {
+     "other": {
+      "en": "Got your apron and washed your hands?",
+      "vi": "Đeo tạp dề và rửa tay xong chưa?"
+     },
+     "you": [
+      "11"
+     ],
+     "hint": {
+      "vi": "Nói vâng, tôi sẽ rửa tay ở bồn rửa"
+     }
+    },
+    {
+     "other": {
+      "en": "Ask me anytime if you need help in the kitchen.",
+      "vi": "Cần giúp gì trong bếp thì cứ hỏi tôi nhé."
+     },
+     "you": [
+      "8"
+     ],
+     "hint": {
+      "vi": "Nói hiểu rồi và cảm ơn"
+     },
+     "mood": "happy"
+    }
+   ]
+  }
+ ],
+ "sos": {
+  "title": {
+   "en": "When you need help on shift",
+   "vi": "Khi cần giúp trong ca làm"
+  },
+  "phrases": [
+   "9",
+   "7",
+   "10"
+  ]
+ }
+}
