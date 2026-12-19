@@ -388,6 +388,9 @@ export const wordsFirst = {
       ctx.sub(i, words.length);
       ctx.saveSub && ctx.saveSub(i);
       const w = words[i], line = wordLine(pack, w);
+      const sf = pack.soundFocus || null;
+      const sfEnd = sf && sf.endings ? (sf.endings[w.word] || sf.endings[wordId(w)] || "") : "";
+      let firstFailHelped = false;
       body.innerHTML = '<div class="words-first" data-word="' + esc(wordId(w)) + '">' +
         '<div class="wf-dots" role="img" aria-label="' + (i + 1) + " / " + words.length + '">' +
           words.map((_, j) => '<i class="' + (j < i ? "done" : j === i ? "on" : "") + '"></i>').join("") + "</div>" +
@@ -396,12 +399,29 @@ export const wordsFirst = {
         '<p class="wf-vi" lang="vi">' + esc(w.vi) + "</p>" +
         listenRow(w.word, "you", { line }) +
         '<h2 class="wf-say" lang="vi">' + biVi("Say it after me", "Nói theo") + "</h2>" +
+        '<div id="wf-hint" class="card wf-hint" role="status" hidden></div>' +
         '<div id="wf-box"></div>' +
         '<button class="link wf-known" id="wf-known">' + biVi("I know this word", "Đã biết") + "</button>" +
         '<div class="action-bar" id="wf-bar"></div></div>';
+      const showSingleWordHelp = () => {
+        if (firstFailHelped) return;
+        firstFailHelped = true;
+        const hintEl = body.querySelector("#wf-hint");
+        if (hintEl) {
+          hintEl.innerHTML = sfEnd
+            ? biVi("🐢 Slow replay (0.75×) — hold the ending sound “-" + sfEnd + "” in " + w.word + ".",
+              "🐢 Nghe chậm (0.75×) — giữ rõ âm cuối “-" + sfEnd + "” trong từ " + w.word + ".")
+            : biVi("🐢 Slow replay (0.75×) — stress the bold part: " + (w.stress || w.word) + ".",
+              "🐢 Nghe chậm (0.75×) — nhấn mạnh phần in đậm: " + (w.stress || w.word) + ".");
+          hintEl.hidden = false;
+        }
+        speak(w.word, { line, rate: 0.75 });
+      };
       speak(w.word, { line });
       widget = mountSpeakCheck(body.querySelector("#wf-box"), {
         phrases: [{ en: w.word, keywords: [w.word] }], line, bar: body.querySelector("#wf-bar"),
+        onAttempt: r => { if (r && !r.pass && !r.self) showSingleWordHelp(); },
+        onFail: code => { if (code && code !== "unsupported") showSingleWordHelp(); },
         onDone: () => { i++; show(); },
       });
       body.querySelector("#wf-known").onclick = () => { ctx.markWord && ctx.markWord(wordId(w)); i++; show(); };

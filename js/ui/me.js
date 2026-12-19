@@ -4,8 +4,8 @@ import { backupControls, wireBackup } from "./backup.js";
 import { profileAvatar } from "./profiles.js";
 import * as srs from "../srs.js";
 import { recheckGoal, toMinutes, totalPracticeSeconds } from "../retention.js";
-import { supported as recSupported } from "../speech/recognition.js";
-import { supported as ttsSupported } from "../speech/tts.js";
+import { supported as recSupported, listen as listenRec, stop as stopRec, getLastDiag } from "../speech/recognition.js";
+import { supported as ttsSupported, releaseAudio } from "../speech/tts.js";
 import { goalRing, weekStrip } from "./home.js";
 import { goalProgress } from "../retention.js";
 import { esc, bi, biVi, button, confirmBi } from "./dom.js";
@@ -47,6 +47,7 @@ export function renderMe(root, go) {
       : recSupported ? bi("Your browser sends speech to its own service to turn it into text. Turn off to self-check.", "Trình duyệt gửi giọng nói tới dịch vụ của nó để chuyển thành chữ. Tắt để tự kiểm tra.")
       : bi("Not available in this browser. You will self-check instead.", "Trình duyệt này không hỗ trợ. Bạn sẽ tự kiểm tra.")) + "</p>" +
     (ttsSupported ? "" : '<p class="feedback try">' + bi("This browser cannot speak. Try Chrome or Safari.", "Trình duyệt này không đọc được. Hãy dùng Chrome hoặc Safari.") + "</p>") +
+    speechCheckCard(false) +
     button({ en: "Help", vi: "Trợ giúp", icon: "❓", kind: "secondary", id: "me-help" }) +
     button({ en: "About TalkReady Canada", vi: "Giới thiệu ứng dụng", icon: "ℹ️", kind: "secondary", id: "me-about" }) +
     '<h3 class="section-h">' + bi("Privacy", "Quyền riêng tư") + "</h3>" +
@@ -78,6 +79,7 @@ export function renderMe(root, go) {
   });
   const rec = root.querySelector("#me-rec");
   rec.onchange = () => { state.settings.recognition = rec.checked; save(); };
+  wireSpeechCheck(root, false);
   root.querySelector("#me-about").onclick = () => go("#/about");
   root.querySelector("#me-help").onclick = () => go("#/help");
   root.querySelector("#me-place").onclick = () => go("#/placement");
@@ -110,11 +112,13 @@ async function renderSimpleMe(root, go) {
       '<p id="me-streak"><span aria-hidden="true">🔥</span> <b>' + n + "</b> " + biVi("day streak", "ngày liên tiếp") + "</p>" +
       '<p id="me-done"><span aria-hidden="true">🏆</span> <b>' + done + "</b> " + biVi(done === 1 ? "situation completed" : "situations completed", "tình huống đã hoàn thành") + "</p>" +
     "</section>" + canDoHTML(canDoList(packs)) +
+    speechCheckCard(true) +
     button({ en: "Help", vi: "Trợ giúp", icon: "❓", kind: "secondary", id: "me-help", viFirst: true }) +
     (isGuest() ? button({ en: "Switch to Full mode", vi: "Chuyển sang chế độ đầy đủ", icon: "↩️", kind: "secondary", id: "me-full", viFirst: true }) : "") +
     "</div>";
   root.querySelector("#me-switch").onclick = () => go("#/profiles");
   root.querySelector("#me-review").onclick = () => go("#/review");
+  wireSpeechCheck(root, true);
   root.querySelector("#me-help").onclick = () => go("#/help");
   const full = root.querySelector("#me-full");
   if (full) full.onclick = () => { setProfile(GUEST, "simple_mode", false); go("#/me"); }; // this session only; its progress stays. Re-routed, so Full's first-run rules apply
@@ -137,4 +141,73 @@ function profileCard(p, { simple = false } = {}) {
 
 function stat(icon, n, en, vi) {
   return '<div class="stat"><span class="stat-ico" aria-hidden="true">' + icon + "</span><b>" + n + "</b><span>" + bi(en, vi) + "</span></div>";
+}
+
+function diagHTML(d, viFirst) {
+  const t = viFirst ? biVi : bi;
+  if (!d) return '<p class="tiny muted" id="me-diag-empty">' + t("No speech check recorded yet.", "Chưa có kết quả kiểm tra mic nào.") + "</p>";
+  const tm = d.timing || {};
+  const ms = v => (typeof v === "number" ? v + "ms" : "—");
+  const list = arr => (Array.isArray(arr) && arr.length ? arr.map(esc).join(" · ") : "—");
+  const status = d.ok
+    ? '<span class="diag-ok">✓ OK</span>'
+    : '<span class="diag-err">⚠ ' + esc(d.error || "error") + "</span>";
+  return '<dl class="diag-list">' +
+    "<div><dt>" + t("Status", "Trạng thái") + "</dt><dd>" + status + " · <code>" + esc(d.lang || "—") + "</code></dd></div>" +
+    "<div><dt>" + t("Final", "Kết quả cuối") + "</dt><dd>" + list(d.final) + "</dd></div>" +
+    "<div><dt>" + t("Interim", "Tạm nghe") + "</dt><dd>" + list(d.interim) + "</dd></div>" +
+    "<div><dt>" + t("Alternatives", "Các phương án") + "</dt><dd>" + list(d.alternatives) + "</dd></div>" +
+    "<div><dt>" + t("Timing", "Thời gian") + "</dt><dd>open " + ms(tm.startToOpenMs) + " · 1st " + ms(tm.openToFirstResultMs) + " · total " + ms(tm.totalMs) + "</dd></div>" +
+    "</dl>";
+}
+
+function speechCheckCard(viFirst) {
+  const t = viFirst ? biVi : bi;
+  return '<section class="card speech-diag" id="me-speech-diag">' +
+    '<div class="label">🎤 ' + t("Speech check", "Kiểm tra mic") + "</div>" +
+    '<div id="me-diag-body" aria-live="polite">' + diagHTML(getLastDiag(), viFirst) + "</div>" +
+    button({ en: "Test mic (5s)", vi: "Thử mic (5 giây)", icon: "🎤", kind: "secondary", id: "me-mic-test", viFirst }) +
+    '<p class="tiny muted">' + t("Results stay on this device. TalkReady uploads nothing (your browser may process live mic audio).", "Kết quả chỉ lưu trên máy này. TalkReady không gửi dữ liệu (trình duyệt có thể xử lý âm thanh trực tiếp).") + "</p>" +
+    "</section>";
+}
+
+function wireSpeechCheck(root, viFirst) {
+  const btn = root.querySelector("#me-mic-test");
+  const out = root.querySelector("#me-diag-body");
+  if (!btn || !out) return;
+  const t = viFirst ? biVi : bi;
+  let running = false;
+  const setLabel = active => {
+    const txt = btn.querySelector(".btn-txt");
+    if (txt) txt.innerHTML = active ? t("Stop test", "Dừng thử") : t("Test mic (5s)", "Thử mic (5 giây)");
+  };
+  btn.onclick = async () => {
+    if (running) { stopRec(); return; }
+    if (!recSupported) {
+      out.innerHTML = '<p class="feedback try">' + t("Speech recognition is not supported in this browser.", "Trình duyệt này không hỗ trợ nhận diện giọng nói.") + "</p>";
+      return;
+    }
+    running = true;
+    setLabel(true);
+    out.innerHTML = '<p class="tiny muted">' + t("Getting ready…", "Đang chuẩn bị…") + "</p>";
+    await releaseAudio();
+    if (!root.contains(btn)) { running = false; return; }
+    try {
+      await listenRec({
+        maxMs: 5000,
+        onOpen: lang => {
+          if (!root.contains(out)) return;
+          out.innerHTML = '<p class="feedback">' + t("Listening (5s)… speak now (" + esc(lang) + ")", "Đang nghe (5 giây)… hãy nói (" + esc(lang) + ")") + "</p>";
+        },
+        onInterim: text => {
+          if (!root.contains(out)) return;
+          out.innerHTML = '<p class="feedback">' + t("I heard:", "Mình nghe được:") + " “" + esc(text) + "”</p>";
+        },
+      });
+    } catch (e) { /* diagnostic already recorded in recognition.js */ }
+    running = false;
+    if (!root.contains(btn)) return;
+    setLabel(false);
+    out.innerHTML = diagHTML(getLastDiag(), viFirst);
+  };
 }

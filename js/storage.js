@@ -3,6 +3,7 @@
 // `state` is always the ACTIVE profile's data; engine modules read and write it as before.
 const V1 = "talkready.v1";
 const KEY = "talkready.v2";
+const DEVICE_KEY = "talkready.device.v1";
 const SESSION = "talkready.session"; // active profile for this app session (PIN already entered)
 export const SCHEMA = 2;
 export const MAX_PROFILES = 6;
@@ -94,6 +95,7 @@ if (db) {
 
 let active = null; // { id, guest }
 let guestConfig = {}; // admin overrides for the guest session (e.g. Simple mode): memory only, dropped with the session
+let deviceMem = {}; // device-local state (e.g. working speech lang, last speech diag) during Guest session: memory only
 export const state = defaults();
 
 function replaceState(next) {
@@ -152,6 +154,56 @@ export function clearLessonResume(packId) {
   save();
 }
 
+// ---- device-local preferences & per-profile diagnostics (stored outside talkready.v2 so writes never clobber progress; Guest stays in memory) ----
+function readDeviceStore() {
+  try {
+    const d = parse(localStorage.getItem(DEVICE_KEY));
+    return isObj(d) ? d : {};
+  } catch (e) { return {}; }
+}
+function writeDeviceStore(d) {
+  try { localStorage.setItem(DEVICE_KEY, JSON.stringify(d)); } catch (e) { /* storage full or private mode */ }
+}
+export function getDevice(key) {
+  if (isGuest()) return key in deviceMem ? clone(deviceMem[key]) : null;
+  const d = readDeviceStore();
+  return key in d ? clone(d[key]) : null;
+}
+export function setDevice(key, val) {
+  const drop = val === undefined || val === null;
+  if (isGuest()) {
+    if (drop) delete deviceMem[key]; else deviceMem[key] = clone(val);
+    return;
+  }
+  const d = readDeviceStore();
+  if (drop) delete d[key]; else d[key] = clone(val);
+  writeDeviceStore(d);
+}
+export function getProfileDevice(key) {
+  if (!active) return null;
+  if (active.guest) {
+    const gk = "p:" + key;
+    return gk in deviceMem ? clone(deviceMem[gk]) : null;
+  }
+  const d = readDeviceStore();
+  const bag = isObj(d.byProfile) && isObj(d.byProfile[active.id]) ? d.byProfile[active.id] : null;
+  return bag && key in bag ? clone(bag[key]) : null;
+}
+export function setProfileDevice(key, val) {
+  if (!active) return;
+  const drop = val === undefined || val === null;
+  if (active.guest) {
+    const gk = "p:" + key;
+    if (drop) delete deviceMem[gk]; else deviceMem[gk] = clone(val);
+    return;
+  }
+  const d = readDeviceStore();
+  if (!isObj(d.byProfile)) d.byProfile = {};
+  if (!isObj(d.byProfile[active.id])) d.byProfile[active.id] = {};
+  if (drop) delete d.byProfile[active.id][key]; else d.byProfile[active.id][key] = clone(val);
+  writeDeviceStore(d);
+}
+
 // ---- saving ----
 let timer = null;
 export function save() {
@@ -184,6 +236,7 @@ function leave() {
   if (active && !active.guest) db.data[active.id] = clone(state);
   active = null;
   guestConfig = {};
+  deviceMem = {};
   replaceState(defaults());
   try { sessionStorage.removeItem(SESSION); } catch (e) { /* ignore */ }
 }
@@ -253,6 +306,8 @@ export function deleteProfile(id) {
   delete db.data[id];
   delete db.admin.profiles[id];
   if (db.lastId === id) db.lastId = null;
+  const d = readDeviceStore();
+  if (isObj(d.byProfile) && id in d.byProfile) { delete d.byProfile[id]; writeDeviceStore(d); }
   save();
   writeDb(db);
 }
@@ -293,11 +348,13 @@ export function wipeAllData() {
   clearTimeout(timer); timer = null;
   active = null;
   pendingV1 = null;
+  deviceMem = {};
   replaceState(defaults());
   db = emptyDb();
   try { sessionStorage.removeItem(SESSION); } catch (e) { /* ignore */ }
   localStorage.removeItem(V1);
   localStorage.removeItem(KEY);
+  localStorage.removeItem(DEVICE_KEY);
 }
 
 // ---- migration v1 -> v2 (runs once; the completion flag and the data are written together) ----
