@@ -31,12 +31,14 @@ let playingEl = null;
 let playingDone = null;
 
 export function stopPlayback() {
-  if (playingDone) { const d = playingDone; playingDone = null; d(false); }
-  if (!playingEl) return;
-  const a = playingEl;
+  const a = playingEl, d = playingDone;
   playingEl = null;
-  a.onended = a.onerror = null;
-  try { a.pause(); } catch (e) { /* ignore */ }
+  playingDone = null;
+  if (a) {
+    a.onended = a.onerror = null;
+    try { a.pause(); } catch (e) { /* ignore */ }
+  }
+  if (d) d(false);
 }
 
 export function play(url) {
