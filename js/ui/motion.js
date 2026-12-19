@@ -40,6 +40,7 @@ export function goodSay(packId) {
   const id = packId || (location.hash.match(/^#\/(?:lesson|roleplay)\/([\w-]+)/) || [])[1] || "";
   const mid = /^cafe-/.test(id) ? ["Perfect – just like a real café.", "Tuyệt – y như ở quán thật."]
     : /^westos-/.test(id) ? ["Perfect – just like a real shift at Westos.", "Tuyệt – y như một ca làm thật ở Westos."]
+    : /^market-/.test(id) ? ["Perfect – just like a real shift at the store.", "Tuyệt – y như một ca làm thật ở siêu thị."]
     : SAY.good[1];
   return [SAY.good[0], mid, SAY.good[2]];
 }

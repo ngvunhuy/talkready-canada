@@ -1,0 +1,519 @@
+{
+ "schemaVersion": 1,
+ "id": "market-14",
+ "version": 1,
+ "status": "complete",
+ "icon": "💳",
+ "title": {
+  "en": "Market 14 · Checkout basics",
+  "vi": "Market 14 · Cơ bản ở quầy tính tiền"
+ },
+ "canDo": {
+  "en": "I can greet a customer at checkout, scan items, tell the exact total, take tap card or cash, give exact change, and hand over the receipt.",
+  "vi": "Tôi có thể chào khách ở quầy tính tiền, quét mã hàng, báo tổng tiền chính xác, nhận thẻ chạm hoặc tiền mặt, thối tiền lẻ đúng và đưa hóa đơn."
+ },
+ "taskOutcome": {
+  "en": "You ran a smooth checkout for customer Lisa — scanned items, gave the exact total, handled tap card and cash change, and handed over the receipt.",
+  "vi": "Bạn đã tính tiền trôi chảy cho khách Lisa — quét hàng, báo đúng tổng, nhận thẻ chạm và tiền mặt, thối tiền đúng và đưa hóa đơn.",
+  "can": {
+   "en": "Run a basic supermarket checkout",
+   "vi": "Tính tiền cơ bản ở quầy siêu thị"
+  }
+ },
+ "missions": [
+  {
+   "id": "market-checkout",
+   "en": "Practice the full checkout line aloud: “Your total is nine twenty-five. Card or cash? You can tap your card here. Here is your receipt.” Tap Done when you did it.",
+   "vi": "Tập nói to trọn câu tính tiền: “Your total is nine twenty-five. Card or cash? You can tap your card here. Here is your receipt.” Làm xong thì chạm Xong."
+  }
+ ],
+ "hero": {
+  "character": "lisa",
+  "scene": "store",
+  "hookEn": "Checkout lane two is open! Customer Lisa puts milk, bread, and a bag on the belt.",
+  "hookVi": "Quầy tính tiền số hai đã mở! Khách Lisa đặt sữa, bánh mì và túi lên băng chuyền."
+ },
+ "sceneCard": {
+  "place": {
+   "vi": "Quầy tính tiền số 2 (Checkout)"
+  },
+  "goal": {
+   "vi": "Hôm nay: quét mã, báo tổng chính xác, nhận thẻ chạm/tiền mặt, thối tiền lẻ và đưa hóa đơn."
+  }
+ },
+ "words": [
+  {
+   "word": "checkout",
+   "vi": "quầy tính tiền",
+   "picture": "🛒",
+   "stress": "CHECKout",
+   "lineRef": "1"
+  },
+  {
+   "word": "scan",
+   "vi": "quét mã vạch",
+   "picture": "📟",
+   "stress": "SCAN",
+   "lineRef": "2"
+  },
+  {
+   "word": "card",
+   "vi": "thẻ thanh toán",
+   "picture": "💳",
+   "stress": "CARD",
+   "lineRef": "4"
+  },
+  {
+   "word": "cash",
+   "vi": "tiền mặt",
+   "picture": "💵",
+   "stress": "CASH",
+   "lineRef": "4"
+  },
+  {
+   "word": "change",
+   "vi": "tiền thối lại",
+   "picture": "🪙",
+   "stress": "CHANGE",
+   "lineRef": "6"
+  },
+  {
+   "word": "tap",
+   "vi": "chạm thẻ",
+   "picture": "📲",
+   "stress": "TAP",
+   "lineRef": "5"
+  }
+ ],
+ "soundFocus": {
+  "target": "final-consonants",
+  "titleVi": "Âm cuối",
+  "titleEn": "Final sounds",
+  "tipVi": "Đọc rõ âm cuối: p trong tap, d trong card, sh trong cash, n trong scan.",
+  "items": [
+   "tap",
+   "card",
+   "cash",
+   "scan"
+  ],
+  "endings": {
+   "tap": "p",
+   "card": "d",
+   "cash": "sh",
+   "scan": "n"
+  }
+ },
+ "roles": {
+  "you": {
+   "en": "Cashier",
+   "vi": "Thu ngân"
+  },
+  "other": {
+   "en": "Customer",
+   "vi": "Khách hàng"
+  }
+ },
+ "phrases": [
+  {
+   "id": "1",
+   "n": 1,
+   "en": "Hi! Welcome to checkout lane two.",
+   "vi": "Chào bạn! Chào mừng đến quầy tính tiền số hai.",
+   "keywords": [
+    "welcome",
+    "checkout",
+    "two"
+   ]
+  },
+  {
+   "id": "2",
+   "n": 2,
+   "en": "I will scan your items now.",
+   "vi": "Tôi sẽ quét hàng của bạn ngay.",
+   "keywords": [
+    "scan",
+    "items"
+   ]
+  },
+  {
+   "id": "3",
+   "n": 3,
+   "en": "Your total is nine dollars and twenty-five cents.",
+   "vi": "Tổng tiền của bạn là 9 đô 25 xu ạ.",
+   "keywords": [
+    "total",
+    [
+     "nine",
+     "9"
+    ],
+    "dollars",
+    [
+     "twenty-five",
+     "25"
+    ],
+    "cents"
+   ]
+  },
+  {
+   "id": "4",
+   "n": 4,
+   "en": "Are you paying by card or cash?",
+   "vi": "Bạn thanh toán bằng thẻ hay tiền mặt ạ?",
+   "keywords": [
+    "card",
+    "cash"
+   ]
+  },
+  {
+   "id": "5",
+   "n": 5,
+   "en": "You can tap your card right here.",
+   "vi": "Bạn có thể chạm thẻ ngay đây ạ.",
+   "keywords": [
+    "tap",
+    "card"
+   ]
+  },
+  {
+   "id": "6",
+   "n": 6,
+   "en": "Out of ten cash, your change is seventy-five cents.",
+   "vi": "Nhận 10 đô tiền mặt, tiền thối là 75 xu ạ.",
+   "keywords": [
+    [
+     "ten",
+     "10"
+    ],
+    "cash",
+    "change",
+    [
+     "seventy-five",
+     "75"
+    ],
+    "cents"
+   ]
+  },
+  {
+   "id": "7",
+   "n": 7,
+   "en": "Would you like your receipt?",
+   "vi": "Bạn có lấy hóa đơn không ạ?",
+   "keywords": [
+    "receipt"
+   ]
+  },
+  {
+   "id": "8",
+   "n": 8,
+   "en": "Here is your receipt. Have a great day!",
+   "vi": "Hóa đơn của bạn đây. Chúc bạn một ngày tốt lành!",
+   "keywords": [
+    "receipt",
+    "great",
+    "day"
+   ]
+  },
+  {
+   "id": "9",
+   "n": 9,
+   "en": "One moment, please. Let me scan that again.",
+   "vi": "Xin chờ một chút ạ. Để tôi quét lại món đó.",
+   "keywords": [
+    "moment",
+    "scan",
+    "again"
+   ]
+  },
+  {
+   "id": "10",
+   "n": 10,
+   "en": "Sorry, the card did not tap. Please try again.",
+   "vi": "Xin lỗi, thẻ chưa chạm được. Bạn thử lại giúp tôi nhé.",
+   "keywords": [
+    "card",
+    "tap",
+    "again"
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "en": "Quick math check: milk $5.50 + bread $3.50 + reusable bag $0.25 = $9.25 total. From a $10.00 bill in cash, change is $0.75 (seventy-five cents).",
+   "vi": "Kiểm tra nhanh phép tính: sữa $5.50 + bánh mì $3.50 + túi $0.25 = $9.25. Khách đưa $10.00 tiền mặt thì thối lại đúng $0.75 (75 xu)."
+  },
+  {
+   "en": "In Canada, “tap” means contactless debit or credit card payment — customers just tap their card or phone on the screen.",
+   "vi": "Ở Canada, “tap” là thanh toán không chạm — khách chỉ cần chạm thẻ hoặc điện thoại lên màn hình máy quẹt."
+  }
+ ],
+ "dialogue": {
+  "title": {
+   "en": "Checkout with Lisa",
+   "vi": "Tính tiền cho khách Lisa"
+  },
+  "character": "lisa",
+  "lines": [
+   {
+    "speaker": "other",
+    "en": "Hi! Is this checkout open? I have milk and fresh bread to scan.",
+    "vi": "Chào bạn! Quầy tính tiền này mở chưa? Tôi có sữa và bánh mì tươi cần quét."
+   },
+   {
+    "speaker": "you",
+    "phrase": "1"
+   },
+   {
+    "speaker": "other",
+    "en": "Great! Go ahead and scan my milk, bread, soup, and bag. Sometimes the barcode will not scan right away!",
+    "vi": "Tuyệt! Bạn cứ quét sữa, bánh mì, súp và túi của tôi nhé. Đôi khi mã vạch không quét được ngay!"
+   },
+   {
+    "speaker": "you",
+    "phrase": "2"
+   },
+   {
+    "speaker": "other",
+    "en": "Yes, one bag for twenty-five cents, please! Milk is five fifty and bread is three fifty.",
+    "vi": "Vâng, cho tôi một túi 25 xu nhé! Sữa 5 đô 50 và bánh mì 3 đô 50."
+   },
+   {
+    "speaker": "you",
+    "phrase": "3"
+   },
+   {
+    "speaker": "other",
+    "en": "Nine dollars and twenty-five cents total — can I tap my card or pay cash?",
+    "vi": "Tổng cộng 9 đô 25 xu — tôi chạm thẻ hay trả tiền mặt được?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "4"
+   },
+   {
+    "speaker": "other",
+    "en": "Where do I tap my card? Let me tap first — oh, my card tap did not work!",
+    "vi": "Chạm thẻ ở đâu? Để tôi chạm thử — ồ, chạm thẻ chưa được!"
+   },
+   {
+    "speaker": "you",
+    "phrase": "5"
+   },
+   {
+    "speaker": "other",
+    "en": "Actually, I have ten dollars cash! Here is ten cash — can you count my change, please? I need exact change.",
+    "vi": "Thôi, tôi có 10 đô tiền mặt đây! Gửi bạn 10 đô tiền mặt — đếm tiền thối giúp tôi nhé? Tôi cần đúng tiền thối."
+   },
+   {
+    "speaker": "you",
+    "phrase": "6"
+   },
+   {
+    "speaker": "other",
+    "en": "Seventy-five cents change, exact change! Thanks for a smooth checkout — may I have my receipt?",
+    "vi": "75 xu tiền thối, thối chính xác quá! Cảm ơn bạn tính tiền nhanh — cho tôi xin hóa đơn nhé?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "8"
+   }
+  ],
+  "gist": {
+   "line": 10,
+   "question": {
+    "vi": "Cuối cùng Lisa thanh toán bằng gì?"
+   },
+   "options": [
+    {
+     "vi": "10 đô tiền mặt (cash)."
+    },
+    {
+     "vi": "Chạm thẻ (tap card)."
+    },
+    {
+     "vi": "Trả bằng xu lẻ."
+    }
+   ],
+   "answer": 0
+  }
+ },
+ "chunks": [
+  "2",
+  "4",
+  "5",
+  "6",
+  "9"
+ ],
+ "listenPick": [
+  {
+   "phrase": "2",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Tôi sẽ quét hàng của bạn ngay."
+    },
+    {
+     "vi": "Chào bạn! Chào mừng đến quầy tính tiền số hai."
+    },
+    {
+     "vi": "Bạn có lấy hóa đơn không ạ?"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "5",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Bạn có thể chạm thẻ ngay đây ạ."
+    },
+    {
+     "vi": "Tổng tiền của bạn là 9 đô 25 xu ạ."
+    },
+    {
+     "vi": "Xin lỗi, thẻ chưa chạm được. Bạn thử lại giúp tôi nhé."
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "6",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Nhận 10 đô tiền mặt, tiền thối là 75 xu ạ."
+    },
+    {
+     "vi": "Hóa đơn của bạn đây. Chúc bạn một ngày tốt lành!"
+    },
+    {
+     "vi": "Xin chờ một chút ạ. Để tôi quét lại món đó."
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "4",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "9",
+   "kind": "meaning"
+  }
+ ],
+ "roleplays": [
+  {
+   "id": "market-checkout",
+   "icon": "💳",
+   "title": {
+    "en": "Run checkout for Lisa",
+    "vi": "Tính tiền ở quầy cho Lisa"
+   },
+   "goal": {
+    "en": "Greet Lisa at checkout, scan items, tell the $9.25 total, offer tap card or cash, give 75 cents change, and hand over the receipt.",
+    "vi": "Chào Lisa ở quầy tính tiền, quét hàng, báo tổng $9.25, hỏi thẻ/tiền mặt, thối 75 xu và đưa hóa đơn."
+   },
+   "character": "lisa",
+   "mood": "greeting",
+   "turns": [
+    {
+     "other": {
+      "en": "Hi! Is checkout lane two open?",
+      "vi": "Chào bạn! Quầy tính tiền số hai mở rồi phải không?"
+     },
+     "you": [
+      "1"
+     ],
+     "hint": {
+      "vi": "Chào mừng đến quầy tính tiền số hai"
+     },
+     "mood": "greeting"
+    },
+    {
+     "other": {
+      "en": "Here are my milk and bread to scan at checkout.",
+      "vi": "Sữa và bánh mì của tôi để quét ở quầy đây."
+     },
+     "you": [
+      "2"
+     ],
+     "hint": {
+      "vi": "Nói sẽ quét hàng ngay"
+     },
+     "reply": {
+      "en": "Thanks for the fast scan! Ready for my total.",
+      "vi": "Cảm ơn bạn quét nhanh! Báo tổng cho tôi luôn."
+     }
+    },
+    {
+     "other": {
+      "en": "How much is my total?",
+      "vi": "Tổng tiền của tôi bao nhiêu?"
+     },
+     "you": [
+      "3"
+     ],
+     "hint": {
+      "vi": "Nói tổng cộng 9 đô 25 xu"
+     }
+    },
+    {
+     "other": {
+      "en": "Okay, nine twenty-five. Can I tap my card or pay cash?",
+      "vi": "Được, 9 đô 25. Tôi chạm thẻ hay trả tiền mặt được?"
+     },
+     "you": [
+      "4"
+     ],
+     "hint": {
+      "vi": "Hỏi trả bằng thẻ hay tiền mặt"
+     },
+     "reply": {
+      "en": "Where do I tap my card?",
+      "vi": "Tôi chạm thẻ ở đâu?"
+     }
+    },
+    {
+     "other": {
+      "en": "Let me tap — wait, I have ten dollars cash instead! Can you give me change?",
+      "vi": "Để tôi chạm thẻ — khoan, tôi trả 10 đô tiền mặt nhé! Bạn thối tiền cho tôi nhé?"
+     },
+     "you": [
+      "6"
+     ],
+     "hint": {
+      "vi": "Nói nhận 10 đô tiền mặt, thối 75 xu"
+     },
+     "reply": {
+      "en": "Seventy-five cents change, exact change! May I have my receipt?",
+      "vi": "75 xu tiền thối, đúng tiền thối luôn! Cho tôi xin hóa đơn nhé?"
+     }
+    },
+    {
+     "other": {
+      "en": "Thanks for a fast checkout with tap, cash, and exact change!",
+      "vi": "Cảm ơn bạn tính tiền nhanh bằng chạm thẻ, tiền mặt và thối tiền chính xác!"
+     },
+     "you": [
+      "8"
+     ],
+     "hint": {
+      "vi": "Đưa hóa đơn và chúc ngày tốt lành"
+     },
+     "mood": "happy"
+    }
+   ]
+  }
+ ],
+ "sos": {
+  "title": {
+   "en": "When checkout needs a moment",
+   "vi": "Khi quầy tính tiền cần xử lý nhanh"
+  },
+  "phrases": [
+   "9",
+   "10",
+   "7"
+  ]
+ }
+}

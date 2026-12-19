@@ -1,0 +1,490 @@
+{
+ "schemaVersion": 1,
+ "id": "market-03",
+ "version": 1,
+ "status": "complete",
+ "icon": "📦",
+ "title": {
+  "en": "Market 3 · Stocking shelves",
+  "vi": "Market 3 · Sắp hàng lên kệ"
+ },
+ "canDo": {
+  "en": "I can push a stock cart, fill an empty shelf, pull items neat to the front, and say when a shelf is full.",
+  "vi": "Tôi có thể đẩy xe hàng, châm đầy kệ trống, kéo hàng ngay ngắn ra phía trước và báo khi kệ đã đầy."
+ },
+ "taskOutcome": {
+  "en": "You stocked the empty shelf from the cart, made the front neat, and told Sara when the shelf was full.",
+  "vi": "Bạn đã sắp hàng từ xe đẩy lên kệ trống, chỉnh mặt hàng ngay ngắn và báo cho Sara khi kệ đầy.",
+  "can": {
+   "en": "Stock shelves neatly from a cart",
+   "vi": "Sắp hàng lên kệ gọn gàng"
+  }
+ },
+ "missions": [
+  {
+   "id": "market-stocking",
+   "en": "At home or work, pull three items neat to the front edge of a shelf and say “This shelf is full and neat.” Tap Done when you did it.",
+   "vi": "Ở nhà hay chỗ làm, kéo 3 món ra sát mép trước kệ cho ngay ngắn và nói “This shelf is full and neat.” Làm xong thì chạm Xong."
+  }
+ ],
+ "hero": {
+  "character": "sara",
+  "scene": "store",
+  "hookEn": "Aisle four has an empty shelf. Sara brings out a full stock cart.",
+  "hookVi": "Dãy bốn có một kệ trống. Sara đẩy ra một xe hàng đầy."
+ },
+ "sceneCard": {
+  "place": {
+   "vi": "Dãy kệ số 4 siêu thị"
+  },
+  "goal": {
+   "vi": "Hôm nay: đẩy xe hàng, châm kệ trống, xếp hàng ngay ngắn và báo khi kệ đầy."
+  }
+ },
+ "words": [
+  {
+   "word": "shelf",
+   "vi": "kệ hàng",
+   "picture": "🗄️",
+   "stress": "SHELF",
+   "lineRef": "1"
+  },
+  {
+   "word": "stock",
+   "vi": "châm hàng, sắp hàng",
+   "picture": "📥",
+   "stress": "STOCK",
+   "lineRef": "2"
+  },
+  {
+   "word": "cart",
+   "vi": "xe đẩy hàng",
+   "picture": "🛒",
+   "stress": "CART",
+   "lineRef": "3"
+  },
+  {
+   "word": "empty",
+   "vi": "trống, hết hàng",
+   "picture": "⬜",
+   "stress": "EMPty",
+   "lineRef": "1"
+  },
+  {
+   "word": "full",
+   "vi": "đầy",
+   "picture": "🟩",
+   "stress": "FULL",
+   "lineRef": "4"
+  },
+  {
+   "word": "neat",
+   "vi": "ngay ngắn, gọn gàng",
+   "picture": "✨",
+   "stress": "NEAT",
+   "lineRef": "5"
+  }
+ ],
+ "soundFocus": {
+  "target": "final-consonants",
+  "titleVi": "Âm cuối",
+  "titleEn": "Final sounds",
+  "tipVi": "Đọc rõ âm cuối: k trong stock, f trong shelf, t trong cart và neat.",
+  "items": [
+   "stock",
+   "shelf",
+   "cart",
+   "neat"
+  ],
+  "endings": {
+   "stock": "k",
+   "shelf": "f",
+   "cart": "t",
+   "neat": "t"
+  }
+ },
+ "roles": {
+  "you": {
+   "en": "Stocker",
+   "vi": "Nhân viên sắp hàng"
+  },
+  "other": {
+   "en": "Coworker",
+   "vi": "Đồng nghiệp"
+  }
+ },
+ "phrases": [
+  {
+   "id": "1",
+   "n": 1,
+   "en": "This shelf in aisle four is empty.",
+   "vi": "Kệ này ở dãy bốn bị trống rồi.",
+   "keywords": [
+    "shelf",
+    "aisle",
+    "empty"
+   ]
+  },
+  {
+   "id": "2",
+   "n": 2,
+   "en": "I will stock the empty shelf now.",
+   "vi": "Tôi sẽ châm hàng lên kệ trống ngay.",
+   "keywords": [
+    "stock",
+    "empty",
+    "shelf"
+   ]
+  },
+  {
+   "id": "3",
+   "n": 3,
+   "en": "I have the stock cart right here.",
+   "vi": "Tôi có xe đẩy hàng ở ngay đây.",
+   "keywords": [
+    "stock",
+    "cart"
+   ]
+  },
+  {
+   "id": "4",
+   "n": 4,
+   "en": "This shelf is full now.",
+   "vi": "Kệ này đã đầy rồi ạ.",
+   "keywords": [
+    "shelf",
+    "full"
+   ]
+  },
+  {
+   "id": "5",
+   "n": 5,
+   "en": "I pulled the front row neat.",
+   "vi": "Tôi đã kéo hàng phía trước ngay ngắn.",
+   "keywords": [
+    "pulled",
+    "front",
+    "neat"
+   ]
+  },
+  {
+   "id": "6",
+   "n": 6,
+   "en": "Where does this box go on the shelf?",
+   "vi": "Thùng này xếp lên chỗ nào trên kệ ạ?",
+   "keywords": [
+    "where",
+    "box",
+    "shelf"
+   ]
+  },
+  {
+   "id": "7",
+   "n": 7,
+   "en": "The cart is empty. I need more stock.",
+   "vi": "Xe đẩy hết hàng rồi. Tôi cần thêm hàng.",
+   "keywords": [
+    "cart",
+    "empty",
+    "stock"
+   ]
+  },
+  {
+   "id": "8",
+   "n": 8,
+   "en": "Got it! Thank you.",
+   "vi": "Tôi hiểu rồi! Cảm ơn.",
+   "keywords": [
+    "got",
+    "thank"
+   ]
+  },
+  {
+   "id": "9",
+   "n": 9,
+   "en": "Sorry, can you say that again?",
+   "vi": "Xin lỗi, bạn nói lại được không?",
+   "keywords": [
+    "say",
+    "again"
+   ]
+  },
+  {
+   "id": "10",
+   "n": 10,
+   "en": "Can you help me move this cart?",
+   "vi": "Bạn giúp tôi đẩy xe hàng này được không?",
+   "keywords": [
+    "help",
+    "move",
+    "cart"
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "en": "Pulling items to the front edge of the shelf so they look neat and full is called “facing” in grocery stores.",
+   "vi": "Kéo hàng ra sát mép trước của kệ cho gọn và đầy mắt trong siêu thị gọi là “facing”."
+  },
+  {
+   "en": "Keep your stock cart close to one side of the aisle so customers can walk past easily.",
+   "vi": "Để xe đẩy hàng sát một bên lối đi để khách dễ đi qua."
+  }
+ ],
+ "dialogue": {
+  "title": {
+   "en": "Stocking aisle four",
+   "vi": "Sắp hàng ở dãy bốn"
+  },
+  "character": "sara",
+  "lines": [
+   {
+    "speaker": "other",
+    "en": "Let us stock pasta and rice in aisle four first. Bring the stock cart over.",
+    "vi": "Mình sắp mì Ý và gạo ở dãy bốn trước nhé. Đẩy xe hàng lại đây."
+   },
+   {
+    "speaker": "you",
+    "phrase": "3"
+   },
+   {
+    "speaker": "other",
+    "en": "Look at the rice shelf — it is almost empty, and pull any damaged box off the shelf.",
+    "vi": "Nhìn kệ gạo kìa — gần trống rồi, và lấy bất kỳ hộp nào bị móp hỏng ra khỏi kệ nhé."
+   },
+   {
+    "speaker": "you",
+    "phrase": "1"
+   },
+   {
+    "speaker": "other",
+    "en": "Yes! Stock the empty shelf until it is full, and check the sale tag on the front.",
+    "vi": "Đúng! Châm hàng lên kệ trống cho đến khi đầy, và kiểm tra thẻ giảm giá phía trước nhé."
+   },
+   {
+    "speaker": "you",
+    "phrase": "2"
+   },
+   {
+    "speaker": "other",
+    "en": "Remember to pull the front row neat so every customer can find the rice easily.",
+    "vi": "Nhớ kéo hàng phía trước ngay ngắn để khách dễ tìm gạo nhé."
+   },
+   {
+    "speaker": "you",
+    "phrase": "5"
+   },
+   {
+    "speaker": "other",
+    "en": "Great! Is the shelf full now?",
+    "vi": "Tuyệt! Kệ đã đầy chưa?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "4"
+   },
+   {
+    "speaker": "other",
+    "en": "Awesome! Now our cart is empty — let us get more rice and pasta stock before lunch.",
+    "vi": "Tuyệt vời! Giờ xe đẩy trống rồi — mình lấy thêm gạo và mì Ý trước giờ ăn trưa nhé."
+   },
+   {
+    "speaker": "you",
+    "phrase": "7"
+   }
+  ],
+  "gist": {
+   "line": 6,
+   "question": {
+    "vi": "Sara nhắc bạn làm gì với hàng phía trước?"
+   },
+   "options": [
+    {
+     "vi": "Kéo hàng phía trước ngay ngắn để khách dễ tìm."
+    },
+    {
+     "vi": "Bỏ hàng vào thùng dưới sàn."
+    },
+    {
+     "vi": "Đẩy xe hàng ra cửa trước."
+    }
+   ],
+   "answer": 0
+  }
+ },
+ "chunks": [
+  "1",
+  "2",
+  "3",
+  "4",
+  "5"
+ ],
+ "listenPick": [
+  {
+   "phrase": "1",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Kệ này ở dãy bốn bị trống rồi."
+    },
+    {
+     "vi": "Kệ này đã đầy rồi ạ."
+    },
+    {
+     "vi": "Thùng này xếp lên chỗ nào trên kệ ạ?"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "3",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Tôi có xe đẩy hàng ở ngay đây."
+    },
+    {
+     "vi": "Xe đẩy hết hàng rồi. Tôi cần thêm hàng."
+    },
+    {
+     "vi": "Bạn giúp tôi đẩy xe hàng này được không?"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "5",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Tôi đã kéo hàng phía trước ngay ngắn."
+    },
+    {
+     "vi": "Tôi sẽ châm hàng lên kệ trống ngay."
+    },
+    {
+     "vi": "Tôi hiểu rồi! Cảm ơn."
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "2",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "4",
+   "kind": "meaning"
+  }
+ ],
+ "roleplays": [
+  {
+   "id": "market-stocking",
+   "icon": "📦",
+   "title": {
+    "en": "Stock aisle four with Sara",
+    "vi": "Sắp hàng dãy bốn cùng Sara"
+   },
+   "goal": {
+    "en": "Bring the cart, stock the empty shelf, make it neat, and report when full.",
+    "vi": "Đẩy xe hàng, châm kệ trống, chỉnh ngay ngắn và báo khi kệ đầy."
+   },
+   "character": "sara",
+   "mood": "listening",
+   "turns": [
+    {
+     "other": {
+      "en": "Did you bring the stock cart to aisle four?",
+      "vi": "Bạn đẩy xe hàng ra dãy bốn chưa?"
+     },
+     "you": [
+      "3"
+     ],
+     "hint": {
+      "vi": "Nói tôi có xe đẩy hàng ở ngay đây"
+     }
+    },
+    {
+     "other": {
+      "en": "Which shelf needs rice stock first?",
+      "vi": "Kệ nào cần châm gạo trước?"
+     },
+     "you": [
+      "1"
+     ],
+     "hint": {
+      "vi": "Nói kệ này ở dãy bốn bị trống"
+     }
+    },
+    {
+     "other": {
+      "en": "Go ahead and stock that empty shelf. Watch for any damaged box.",
+      "vi": "Bạn cứ châm hàng lên kệ trống đó nhé. Để ý hộp nào bị hỏng."
+     },
+     "you": [
+      "2"
+     ],
+     "hint": {
+      "vi": "Nói tôi sẽ châm hàng lên kệ trống ngay"
+     },
+     "reply": {
+      "en": "Keep the front neat as you stock.",
+      "vi": "Sắp đến đâu chỉnh mặt trước ngay ngắn đến đó nhé."
+     }
+    },
+    {
+     "other": {
+      "en": "How does the front row look?",
+      "vi": "Hàng phía trước trông thế nào rồi?"
+     },
+     "you": [
+      "5"
+     ],
+     "hint": {
+      "vi": "Nói tôi đã kéo hàng phía trước ngay ngắn"
+     }
+    },
+    {
+     "other": {
+      "en": "Is the shelf full now?",
+      "vi": "Kệ đã đầy chưa?"
+     },
+     "you": [
+      "4"
+     ],
+     "hint": {
+      "vi": "Nói kệ này đã đầy rồi"
+     },
+     "reply": {
+      "en": "Looks full and neat! Check the cart.",
+      "vi": "Đầy và ngay ngắn lắm! Xem xe đẩy nhé."
+     }
+    },
+    {
+     "other": {
+      "en": "Is there more stock on the cart?",
+      "vi": "Trên xe đẩy còn hàng không?"
+     },
+     "you": [
+      "7"
+     ],
+     "hint": {
+      "vi": "Nói xe đẩy hết hàng, cần thêm hàng"
+     },
+     "mood": "happy"
+    }
+   ]
+  }
+ ],
+ "sos": {
+  "title": {
+   "en": "When you are not sure where stock goes",
+   "vi": "Khi không chắc hàng để đâu"
+  },
+  "phrases": [
+   "6",
+   "10",
+   "9"
+  ]
+ }
+}

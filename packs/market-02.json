@@ -1,0 +1,495 @@
+{
+ "schemaVersion": 1,
+ "id": "market-02",
+ "version": 1,
+ "status": "complete",
+ "icon": "🧭",
+ "title": {
+  "en": "Market 2 · Departments and aisles",
+  "vi": "Market 2 · Các khu hàng và dãy kệ"
+ },
+ "canDo": {
+  "en": "I can name store departments, read aisle signs, and find produce, dairy, bakery, and the front.",
+  "vi": "Tôi có thể gọi tên các khu hàng trong siêu thị, đọc bảng chỉ dẫn dãy kệ và tìm khu rau củ, sữa, bánh mì và khu trước."
+ },
+ "taskOutcome": {
+  "en": "You walked the store with Sara and named the aisles, signs, produce, dairy, and front section.",
+  "vi": "Bạn đã đi xem siêu thị cùng Sara và gọi đúng các dãy kệ, bảng chỉ dẫn, khu rau củ, sữa và khu phía trước.",
+  "can": {
+   "en": "Know store departments and aisles",
+   "vi": "Nhận biết các khu hàng và dãy kệ"
+  }
+ },
+ "missions": [
+  {
+   "id": "market-aisles",
+   "en": "Next time you walk into a supermarket, read three aisle signs aloud: produce, dairy, bakery. Tap Done when you did it.",
+   "vi": "Lần tới vào siêu thị, hãy đọc to 3 bảng chỉ dẫn khu hàng: produce, dairy, bakery. Làm xong thì chạm Xong."
+  }
+ ],
+ "hero": {
+  "character": "sara",
+  "scene": "store",
+  "hookEn": "Sara gives you a quick walk around the aisles and sections.",
+  "hookVi": "Sara dẫn bạn đi một vòng quanh các dãy kệ và khu hàng."
+ },
+ "sceneCard": {
+  "place": {
+   "vi": "Các dãy kệ siêu thị"
+  },
+  "goal": {
+   "vi": "Hôm nay: nhớ tên các khu hàng, dãy kệ, bảng chỉ dẫn, khu rau củ và khu sữa."
+  }
+ },
+ "words": [
+  {
+   "word": "aisle",
+   "vi": "dãy kệ, lối đi giữa kệ",
+   "picture": "🛤️",
+   "stress": "AISLE",
+   "lineRef": "2"
+  },
+  {
+   "word": "section",
+   "vi": "khu hàng",
+   "picture": "🗂️",
+   "stress": "SECtion",
+   "lineRef": "1"
+  },
+  {
+   "word": "sign",
+   "vi": "bảng chỉ dẫn",
+   "picture": "🪧",
+   "stress": "SIGN",
+   "lineRef": "3"
+  },
+  {
+   "word": "front",
+   "vi": "phía trước cửa hàng",
+   "picture": "🚪",
+   "stress": "FRONT",
+   "lineRef": "1"
+  },
+  {
+   "word": "produce",
+   "vi": "khu rau củ trái cây",
+   "picture": "🥦",
+   "stress": "PROduce",
+   "lineRef": "1"
+  },
+  {
+   "word": "dairy",
+   "vi": "khu sữa và trứng",
+   "picture": "🥛",
+   "stress": "DAIRy",
+   "lineRef": "4"
+  }
+ ],
+ "soundFocus": {
+  "target": "final-consonants",
+  "titleVi": "Âm cuối",
+  "titleEn": "Final sounds",
+  "tipVi": "Đọc rõ âm cuối: l trong aisle, t trong front, n trong sign.",
+  "items": [
+   "aisle",
+   "front",
+   "sign"
+  ],
+  "endings": {
+   "aisle": "l",
+   "front": "t",
+   "sign": "n"
+  }
+ },
+ "roles": {
+  "you": {
+   "en": "Store helper",
+   "vi": "Nhân viên siêu thị"
+  },
+  "other": {
+   "en": "Coworker",
+   "vi": "Đồng nghiệp"
+  }
+ },
+ "phrases": [
+  {
+   "id": "1",
+   "n": 1,
+   "en": "The produce section is at the front.",
+   "vi": "Khu rau củ ở ngay phía trước.",
+   "keywords": [
+    "produce",
+    "section",
+    "front"
+   ]
+  },
+  {
+   "id": "2",
+   "n": 2,
+   "en": "Which aisle is bread and cereal?",
+   "vi": "Bánh mì và ngũ cốc ở dãy mấy ạ?",
+   "keywords": [
+    "aisle",
+    "bread",
+    "cereal"
+   ]
+  },
+  {
+   "id": "3",
+   "n": 3,
+   "en": "I see the sign for aisle three.",
+   "vi": "Tôi thấy bảng chỉ dẫn dãy số ba rồi.",
+   "keywords": [
+    "sign",
+    "aisle",
+    "three"
+   ]
+  },
+  {
+   "id": "4",
+   "n": 4,
+   "en": "The dairy section is at the back.",
+   "vi": "Khu sữa ở phía cuối siêu thị.",
+   "keywords": [
+    "dairy",
+    "section",
+    "back"
+   ]
+  },
+  {
+   "id": "5",
+   "n": 5,
+   "en": "Aisle five is next to aisle four.",
+   "vi": "Dãy năm ở ngay cạnh dãy bốn.",
+   "keywords": [
+    "aisle",
+    "five",
+    "next",
+    "four"
+   ]
+  },
+  {
+   "id": "6",
+   "n": 6,
+   "en": "Where is the bakery section?",
+   "vi": "Khu bánh mì ở đâu ạ?",
+   "keywords": [
+    "where",
+    "bakery",
+    "section"
+   ]
+  },
+  {
+   "id": "7",
+   "n": 7,
+   "en": "Check the aisle sign above the shelf.",
+   "vi": "Xem bảng chỉ dẫn dãy phía trên kệ.",
+   "keywords": [
+    "check",
+    "aisle",
+    "sign"
+   ]
+  },
+  {
+   "id": "8",
+   "n": 8,
+   "en": "Got it! Thank you.",
+   "vi": "Tôi hiểu rồi! Cảm ơn.",
+   "keywords": [
+    "got",
+    "thank"
+   ]
+  },
+  {
+   "id": "9",
+   "n": 9,
+   "en": "Sorry, can you say that again?",
+   "vi": "Xin lỗi, bạn nói lại được không?",
+   "keywords": [
+    "say",
+    "again"
+   ]
+  },
+  {
+   "id": "10",
+   "n": 10,
+   "en": "Can you show me the dairy section?",
+   "vi": "Bạn chỉ cho tôi khu sữa được không?",
+   "keywords": [
+    "show",
+    "dairy",
+    "section"
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "en": "Notice the spelling of “aisle” — the “s” is silent, so it sounds like “eye-l”.",
+   "vi": "Chú ý cách đọc từ “aisle” — chữ “s” câm, đọc là /ail/."
+  },
+  {
+   "en": "Most supermarkets put produce near the front entrance and dairy at the back wall.",
+   "vi": "Hầu hết siêu thị đặt khu rau củ (produce) gần cửa trước và khu sữa (dairy) ở tường phía sau."
+  }
+ ],
+ "dialogue": {
+  "title": {
+   "en": "Walking the aisles with Sara",
+   "vi": "Đi xem các dãy kệ cùng Sara"
+  },
+  "character": "sara",
+  "lines": [
+   {
+    "speaker": "other",
+    "en": "Hi! I am Sara. Let us walk the store sections so any customer can find what they need.",
+    "vi": "Chào bạn! Tôi là Sara. Mình đi xem các khu hàng để giúp khách tìm đúng món nhé."
+   },
+   {
+    "speaker": "you",
+    "phrase": "1"
+   },
+   {
+    "speaker": "other",
+    "en": "Right! The produce section is at the front near checkout, and look up at each sign over the aisles.",
+    "vi": "Đúng rồi! Khu rau củ ở phía trước gần quầy tính tiền, và nhìn lên bảng chỉ dẫn trên các dãy nhé."
+   },
+   {
+    "speaker": "you",
+    "phrase": "2"
+   },
+   {
+    "speaker": "other",
+    "en": "Bread and cereal are in aisle three. Read the sign at the front of the aisle.",
+    "vi": "Bánh mì và ngũ cốc ở dãy ba. Đọc bảng ở đầu dãy nhé."
+   },
+   {
+    "speaker": "you",
+    "phrase": "3"
+   },
+   {
+    "speaker": "other",
+    "en": "Good! Aisle four is pasta and rice, and soup is in aisle five. That helps every customer find rice fast.",
+    "vi": "Tốt! Dãy bốn là mì Ý và gạo, còn súp ở dãy năm. Nhờ vậy khách tìm gạo rất nhanh."
+   },
+   {
+    "speaker": "you",
+    "phrase": "5"
+   },
+   {
+    "speaker": "other",
+    "en": "Yes! And where is the cold dairy section? Look for the big dairy sign at the back.",
+    "vi": "Đúng! Còn khu sữa lạnh ở đâu? Nhìn bảng dairy lớn ở phía cuối nhé."
+   },
+   {
+    "speaker": "you",
+    "phrase": "4"
+   },
+   {
+    "speaker": "other",
+    "en": "You got it! The bakery and deli section is on the left near produce and checkout.",
+    "vi": "Bạn nhớ rồi đó! Khu bánh mì và thịt nguội ở bên trái gần khu rau củ và quầy tính tiền."
+   },
+   {
+    "speaker": "you",
+    "phrase": "8"
+   }
+  ],
+  "gist": {
+   "line": 4,
+   "question": {
+    "vi": "Bánh mì và ngũ cốc nằm ở dãy nào?"
+   },
+   "options": [
+    {
+     "vi": "Dãy số 3."
+    },
+    {
+     "vi": "Dãy số 6."
+    },
+    {
+     "vi": "Ở tường phía sau."
+    }
+   ],
+   "answer": 0
+  }
+ },
+ "chunks": [
+  "1",
+  "2",
+  "3",
+  "4",
+  "5"
+ ],
+ "listenPick": [
+  {
+   "phrase": "1",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Khu rau củ ở ngay phía trước."
+    },
+    {
+     "vi": "Khu sữa ở phía cuối siêu thị."
+    },
+    {
+     "vi": "Khu bánh mì ở đâu ạ?"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "3",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Tôi thấy bảng chỉ dẫn dãy số ba rồi."
+    },
+    {
+     "vi": "Bánh mì và ngũ cốc ở dãy mấy ạ?"
+    },
+    {
+     "vi": "Xem bảng chỉ dẫn dãy phía trên kệ."
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "4",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Khu sữa ở phía cuối siêu thị."
+    },
+    {
+     "vi": "Dãy năm ở ngay cạnh dãy bốn."
+    },
+    {
+     "vi": "Bạn chỉ cho tôi khu sữa được không?"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "2",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "5",
+   "kind": "meaning"
+  }
+ ],
+ "roleplays": [
+  {
+   "id": "market-aisles",
+   "icon": "🧭",
+   "title": {
+    "en": "Learn the store map with Sara",
+    "vi": "Học sơ đồ siêu thị cùng Sara"
+   },
+   "goal": {
+    "en": "Name the produce section, aisle signs, aisle numbers, and dairy section.",
+    "vi": "Gọi đúng khu rau củ, bảng chỉ dẫn, số dãy và khu sữa."
+   },
+   "character": "sara",
+   "mood": "listening",
+   "turns": [
+    {
+     "other": {
+      "en": "Let us check the store map! Where is the produce section?",
+      "vi": "Mình kiểm tra sơ đồ siêu thị nhé! Khu rau củ ở đâu?"
+     },
+     "you": [
+      "1"
+     ],
+     "hint": {
+      "vi": "Nói khu rau củ ở ngay phía trước"
+     },
+     "reply": {
+      "en": "Yes, produce is right at the front near checkout.",
+      "vi": "Đúng, rau củ ở ngay phía trước gần quầy tính tiền."
+     }
+    },
+    {
+     "other": {
+      "en": "Ask me which aisle has bread and cereal.",
+      "vi": "Hỏi tôi dãy nào bán bánh mì và ngũ cốc nhé."
+     },
+     "you": [
+      "2"
+     ],
+     "hint": {
+      "vi": "Hỏi bánh mì và ngũ cốc ở dãy mấy"
+     },
+     "reply": {
+      "en": "Aisle three! Look for the sign.",
+      "vi": "Dãy ba! Nhìn bảng chỉ dẫn nhé."
+     }
+    },
+    {
+     "other": {
+      "en": "Can you see the aisle sign?",
+      "vi": "Bạn thấy bảng chỉ dẫn dãy không?"
+     },
+     "you": [
+      "3"
+     ],
+     "hint": {
+      "vi": "Nói tôi thấy bảng dãy số ba"
+     }
+    },
+    {
+     "other": {
+      "en": "Where is aisle five? Pasta and rice are in aisle four.",
+      "vi": "Dãy năm ở đâu? Mì Ý và gạo ở dãy bốn."
+     },
+     "you": [
+      "5"
+     ],
+     "hint": {
+      "vi": "Nói dãy năm ở cạnh dãy bốn"
+     }
+    },
+    {
+     "other": {
+      "en": "And where is the cold dairy section?",
+      "vi": "Còn khu sữa lạnh ở đâu?"
+     },
+     "you": [
+      "4"
+     ],
+     "hint": {
+      "vi": "Nói khu sữa ở phía cuối siêu thị"
+     },
+     "reply": {
+      "en": "Right! The dairy sign is at the back wall.",
+      "vi": "Đúng! Bảng khu sữa ở tường phía sau."
+     }
+    },
+    {
+     "other": {
+      "en": "Nice work! You know produce, dairy, and every aisle sign now.",
+      "vi": "Làm tốt lắm! Bạn đã thuộc khu rau củ, khu sữa và bảng dãy rồi."
+     },
+     "you": [
+      "8"
+     ],
+     "hint": {
+      "vi": "Nói hiểu rồi và cảm ơn"
+     },
+     "mood": "happy"
+    }
+   ]
+  }
+ ],
+ "sos": {
+  "title": {
+   "en": "When you forget an aisle",
+   "vi": "Khi quên số dãy kệ"
+  },
+  "phrases": [
+   "9",
+   "10",
+   "6"
+  ]
+ }
+}

@@ -1,0 +1,499 @@
+{
+ "schemaVersion": 1,
+ "id": "market-06",
+ "version": 1,
+ "status": "complete",
+ "icon": "🥛",
+ "title": {
+  "en": "Market 6 · Dairy and eggs",
+  "vi": "Market 6 · Sữa, phô mai và trứng"
+ },
+ "canDo": {
+  "en": "I can stock milk, eggs, cheese, yogurt, and butter, check dates, and keep dairy cold.",
+  "vi": "Tôi có thể sắp sữa, trứng, phô mai, sữa chua và bơ, kiểm tra hạn dùng và giữ hàng khu sữa luôn lạnh."
+ },
+ "taskOutcome": {
+  "en": "You stocked milk, eggs, cheese, yogurt, and butter in the cold dairy case and checked every date.",
+  "vi": "Bạn đã sắp sữa, trứng, phô mai, sữa chua và bơ vào tủ lạnh khu sữa và kiểm tra kỹ hạn dùng.",
+  "can": {
+   "en": "Stock dairy and eggs safely",
+   "vi": "Sắp xếp khu sữa và trứng an toàn"
+  }
+ },
+ "missions": [
+  {
+   "id": "market-dairy",
+   "en": "Open your fridge at home and name five dairy items aloud: milk, eggs, cheese, yogurt, butter. Tap Done when you did it.",
+   "vi": "Mở tủ lạnh ở nhà và đọc to 5 món: milk, eggs, cheese, yogurt, butter. Làm xong thì chạm Xong."
+  }
+ ],
+ "hero": {
+  "character": "dave",
+  "scene": "store",
+  "hookEn": "The dairy wall at the back is busy. Dave checks the cold case with you.",
+  "hookVi": "Tủ lạnh khu sữa ở cuối siêu thị rất bận. Dave kiểm tra tủ lạnh cùng bạn."
+ },
+ "sceneCard": {
+  "place": {
+   "vi": "Khu sữa và trứng (tường phía sau)"
+  },
+  "goal": {
+   "vi": "Hôm nay: sắp sữa, trứng, phô mai, sữa chua, bơ và giữ tủ lạnh luôn đóng kín."
+  }
+ },
+ "words": [
+  {
+   "word": "milk",
+   "vi": "sữa",
+   "picture": "🥛",
+   "stress": "MILK",
+   "lineRef": "1"
+  },
+  {
+   "word": "eggs",
+   "vi": "trứng",
+   "picture": "🥚",
+   "stress": "EGGS",
+   "lineRef": "2"
+  },
+  {
+   "word": "cheese",
+   "vi": "phô mai",
+   "picture": "🧀",
+   "stress": "CHEESE",
+   "lineRef": "3"
+  },
+  {
+   "word": "yogurt",
+   "vi": "sữa chua",
+   "picture": "🥣",
+   "stress": "YOgurt",
+   "lineRef": "4"
+  },
+  {
+   "word": "butter",
+   "vi": "bơ",
+   "picture": "🧈",
+   "stress": "BUTter",
+   "lineRef": "5"
+  },
+  {
+   "word": "cold",
+   "vi": "lạnh",
+   "picture": "❄️",
+   "stress": "COLD",
+   "lineRef": "6"
+  }
+ ],
+ "soundFocus": {
+  "target": "final-consonants",
+  "titleVi": "Âm cuối",
+  "titleEn": "Final sounds",
+  "tipVi": "Đọc rõ âm cuối: k trong milk, z trong eggs và cheese, d trong cold.",
+  "items": [
+   "milk",
+   "eggs",
+   "cold"
+  ],
+  "endings": {
+   "milk": "k",
+   "eggs": "z",
+   "cold": "d"
+  }
+ },
+ "roles": {
+  "you": {
+   "en": "Dairy stocker",
+   "vi": "Nhân viên khu sữa"
+  },
+  "other": {
+   "en": "Manager",
+   "vi": "Quản lý"
+  }
+ },
+ "phrases": [
+  {
+   "id": "1",
+   "n": 1,
+   "en": "I will rotate the fresh milk to the back.",
+   "vi": "Tôi sẽ xoay sữa tươi mới ra phía sau.",
+   "keywords": [
+    "rotate",
+    "fresh",
+    "milk"
+   ]
+  },
+  {
+   "id": "2",
+   "n": 2,
+   "en": "Check the eggs so none are cracked.",
+   "vi": "Kiểm tra trứng để không quả nào bị nứt.",
+   "keywords": [
+    "check",
+    "eggs",
+    "cracked"
+   ]
+  },
+  {
+   "id": "3",
+   "n": 3,
+   "en": "The cheese shelf is full and neat.",
+   "vi": "Kệ phô mai đã đầy và ngay ngắn.",
+   "keywords": [
+    "cheese",
+    "shelf",
+    "full"
+   ]
+  },
+  {
+   "id": "4",
+   "n": 4,
+   "en": "I checked the date on the yogurt.",
+   "vi": "Tôi đã kiểm tra hạn dùng trên sữa chua.",
+   "keywords": [
+    "checked",
+    "date",
+    "yogurt"
+   ]
+  },
+  {
+   "id": "5",
+   "n": 5,
+   "en": "The butter goes next to the cheese.",
+   "vi": "Bơ xếp ngay cạnh phô mai.",
+   "keywords": [
+    "butter",
+    "next",
+    "cheese"
+   ]
+  },
+  {
+   "id": "6",
+   "n": 6,
+   "en": "Keep the milk and yogurt cold.",
+   "vi": "Giữ sữa và sữa chua luôn lạnh.",
+   "keywords": [
+    "keep",
+    "milk",
+    "yogurt",
+    "cold"
+   ]
+  },
+  {
+   "id": "7",
+   "n": 7,
+   "en": "Close the cold door right away.",
+   "vi": "Đóng cửa tủ lạnh ngay nhé.",
+   "keywords": [
+    "close",
+    "cold",
+    "door"
+   ]
+  },
+  {
+   "id": "8",
+   "n": 8,
+   "en": "This yogurt is expired. I will pull it.",
+   "vi": "Sữa chua này hết hạn rồi. Tôi sẽ lấy ra.",
+   "keywords": [
+    "yogurt",
+    "expired",
+    "pull"
+   ]
+  },
+  {
+   "id": "9",
+   "n": 9,
+   "en": "Where does the butter go?",
+   "vi": "Bơ xếp ở đâu ạ?",
+   "keywords": [
+    "where",
+    "butter"
+   ]
+  },
+  {
+   "id": "10",
+   "n": 10,
+   "en": "Got it! Thank you.",
+   "vi": "Tôi hiểu rồi! Cảm ơn.",
+   "keywords": [
+    "got",
+    "thank"
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "en": "Dairy food (milk, yogurt, cheese, butter, eggs) must stay cold. Never leave a dairy cart sitting out warm for long.",
+   "vi": "Đồ khu sữa (milk, yogurt, cheese, butter, eggs) phải giữ lạnh. Đừng để xe hàng sữa ở ngoài nóng quá lâu."
+  },
+  {
+   "en": "In Canada, milk is often sold in 4-litre jugs (1%, 2%, skim, or homo / whole milk) and eggs in cartons of 12 (a dozen).",
+   "vi": "Ở Canada, sữa thường bán bình 4 lít (1%, 2%, skim hoặc whole/homo) và trứng bán vỉ 12 quả (a dozen)."
+  }
+ ],
+ "dialogue": {
+  "title": {
+   "en": "Stocking the cold dairy wall",
+   "vi": "Sắp hàng ở tủ lạnh khu sữa"
+  },
+  "character": "dave",
+  "lines": [
+   {
+    "speaker": "other",
+    "en": "Let us stock the cold dairy section at the back. Keep the milk, eggs, cheese, yogurt, and butter cold.",
+    "vi": "Mình sắp khu sữa lạnh ở cuối cửa hàng nhé. Giữ sữa, trứng, phô mai, sữa chua và bơ luôn lạnh."
+   },
+   {
+    "speaker": "you",
+    "phrase": "6"
+   },
+   {
+    "speaker": "other",
+    "en": "Right! Stock the milk first, and rotate the old date to the front. Watch for any milk spill on the floor.",
+    "vi": "Đúng! Châm sữa trước, và xoay hạn cũ ra phía trước nhé. Để ý xem có sữa tràn đổ ra sàn không."
+   },
+   {
+    "speaker": "you",
+    "phrase": "1"
+   },
+   {
+    "speaker": "other",
+    "en": "Good! Next, check the cold yogurt dates and pull any expired cups.",
+    "vi": "Tốt! Tiếp theo, xem hạn sữa chua lạnh và lấy hết hộp hết hạn ra."
+   },
+   {
+    "speaker": "you",
+    "phrase": "4"
+   },
+   {
+    "speaker": "other",
+    "en": "Great! Now stock the cheese and butter in the cold case. Keep butter cold too!",
+    "vi": "Tuyệt! Giờ xếp phô mai và bơ vào tủ lạnh nhé. Giữ bơ luôn lạnh nữa!"
+   },
+   {
+    "speaker": "you",
+    "phrase": "5"
+   },
+   {
+    "speaker": "other",
+    "en": "Is the cheese and butter shelf full?",
+    "vi": "Kệ phô mai và bơ đã đầy chưa?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "3"
+   },
+   {
+    "speaker": "other",
+    "en": "Last, handle the fragile eggs carefully and keep the cold door closed.",
+    "vi": "Cuối cùng, cẩn thận với trứng dễ vỡ và giữ cửa tủ lạnh đóng kín nhé."
+   },
+   {
+    "speaker": "you",
+    "phrase": "2"
+   }
+  ],
+  "gist": {
+   "line": 2,
+   "question": {
+    "vi": "Dave bảo bạn sắp món nào đầu tiên?"
+   },
+   "options": [
+    {
+     "vi": "Sữa (milk)."
+    },
+    {
+     "vi": "Trứng (eggs)."
+    },
+    {
+     "vi": "Bơ (butter)."
+    }
+   ],
+   "answer": 0
+  }
+ },
+ "chunks": [
+  "1",
+  "2",
+  "4",
+  "5",
+  "6"
+ ],
+ "listenPick": [
+  {
+   "phrase": "1",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Tôi sẽ xoay sữa tươi mới ra phía sau."
+    },
+    {
+     "vi": "Đóng cửa tủ lạnh ngay nhé."
+    },
+    {
+     "vi": "Tôi hiểu rồi! Cảm ơn."
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "6",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Giữ sữa và sữa chua luôn lạnh."
+    },
+    {
+     "vi": "Kệ phô mai đã đầy và ngay ngắn."
+    },
+    {
+     "vi": "Sữa chua này hết hạn rồi. Tôi sẽ lấy ra."
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "5",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Bơ xếp ngay cạnh phô mai."
+    },
+    {
+     "vi": "Kiểm tra trứng để không quả nào bị nứt."
+    },
+    {
+     "vi": "Bơ xếp ở đâu ạ?"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "2",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "4",
+   "kind": "meaning"
+  }
+ ],
+ "roleplays": [
+  {
+   "id": "market-dairy",
+   "icon": "🥛",
+   "title": {
+    "en": "Stock dairy with manager Dave",
+    "vi": "Sắp khu sữa cùng quản lý Dave"
+   },
+   "goal": {
+    "en": "Keep dairy cold, rotate milk, check yogurt dates, place cheese and butter, and check eggs.",
+    "vi": "Giữ lạnh khu sữa, xoay vòng sữa, xem hạn sữa chua, xếp phô mai/bơ và kiểm tra trứng."
+   },
+   "character": "dave",
+   "mood": "listening",
+   "turns": [
+    {
+     "other": {
+      "en": "What is the main cold rule for dairy — milk, cheese, yogurt, butter, and eggs?",
+      "vi": "Quy tắc giữ lạnh chính cho khu sữa — sữa, phô mai, sữa chua, bơ và trứng là gì?"
+     },
+     "you": [
+      "6"
+     ],
+     "hint": {
+      "vi": "Nói giữ sữa và sữa chua luôn lạnh"
+     },
+     "reply": {
+      "en": "Yes, keep dairy cold at all times.",
+      "vi": "Đúng, luôn giữ lạnh đồ khu sữa."
+     }
+    },
+    {
+     "other": {
+      "en": "How do you stock the fresh milk? Put old milk in front.",
+      "vi": "Bạn sắp sữa tươi mới thế nào? Đặt sữa cũ ra trước nhé."
+     },
+     "you": [
+      "1"
+     ],
+     "hint": {
+      "vi": "Nói sẽ xoay sữa tươi mới ra phía sau"
+     },
+     "reply": {
+      "en": "Yes, rotate fresh milk to the back.",
+      "vi": "Đúng, xoay sữa mới ra phía sau."
+     }
+    },
+    {
+     "other": {
+      "en": "Did you check the cold yogurt dates and pull expired cups?",
+      "vi": "Bạn đã kiểm tra hạn sữa chua lạnh và gỡ hộp hết hạn chưa?"
+     },
+     "you": [
+      "4"
+     ],
+     "hint": {
+      "vi": "Nói đã kiểm tra hạn dùng trên sữa chua"
+     }
+    },
+    {
+     "other": {
+      "en": "Where does the cold butter go?",
+      "vi": "Bơ lạnh xếp ở đâu?"
+     },
+     "you": [
+      "5"
+     ],
+     "hint": {
+      "vi": "Nói bơ xếp ngay cạnh phô mai"
+     },
+     "reply": {
+      "en": "Right — butter next to cheese in the cold case.",
+      "vi": "Đúng — bơ cạnh phô mai trong tủ lạnh."
+     }
+    },
+    {
+     "other": {
+      "en": "How does the cheese shelf look?",
+      "vi": "Kệ phô mai trông thế nào rồi?"
+     },
+     "you": [
+      "3"
+     ],
+     "hint": {
+      "vi": "Nói kệ phô mai đã đầy và ngay ngắn"
+     },
+     "reply": {
+      "en": "Nice! And remember to check the fragile eggs.",
+      "vi": "Tốt! Và nhớ kiểm tra trứng dễ vỡ nhé."
+     }
+    },
+    {
+     "other": {
+      "en": "What do you check on the eggs?",
+      "vi": "Bạn kiểm tra gì trên trứng?"
+     },
+     "you": [
+      "2"
+     ],
+     "hint": {
+      "vi": "Nói kiểm tra trứng để không quả nào nứt"
+     },
+     "mood": "happy"
+    }
+   ]
+  }
+ ],
+ "sos": {
+  "title": {
+   "en": "When you need help in dairy",
+   "vi": "Khi cần giúp ở khu sữa"
+  },
+  "phrases": [
+   "9",
+   "7",
+   "10"
+  ]
+ }
+}
