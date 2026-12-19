@@ -21,6 +21,10 @@ import { wordsOf, wordId } from "./steps/dialogue.js";
 // Visual register per step (styling only): listening is quiet, speaking is character-forward, building is a table-top.
 const REGISTER = { words: "listen", dialogue: "listen", listenPick: "listen", chunks: "speak", shadow: "speak", speechCheck: "speak", roleplay: "speak", wordOrder: "build", sos: "calm" };
 export const LESSON_LOOP = ["dialogue", "chunks", "listenPick", "wordOrder", "shadow", "speechCheck", "roleplay", "sos"];
+export function lessonSteps(pack, base = LESSON_LOOP) {
+  const full = base.length > 1 && base[0] === "dialogue";
+  return (full && wordsOf(pack).length ? ["words"] : []).concat(base);
+}
 
 export function packProgress(packId) {
   if (!state.packs[packId]) state.packs[packId] = { lessons: 0, roleplays: [], last: null };
@@ -30,13 +34,15 @@ export function packProgress(packId) {
 // opts: { steps?: string[], roleplayId?: string, onExit(), mode?: "lesson"|"roleplay" }
 export function runLesson(root, pack, opts = {}) {
   // A full lesson opens with the scene card; beginner packs (with `words`) then teach the words before the dialogue.
-  const full = !!opts.steps ? opts.steps.length > 1 && opts.steps[0] === "dialogue" : true;
-  const steps = (full && wordsOf(pack).length ? ["words"] : []).concat(opts.steps || LESSON_LOOP);
+  const base = opts.steps || LESSON_LOOP;
+  const full = base.length > 1 && base[0] === "dialogue";
+  const steps = lessonSteps(pack, base);
   const repair = getRepairCard();
   let index = 0;
   let lastRp = null, lastReached = null;
   const knownNow = new Set(); // words tapped "Đã biết" in this run
   let cleanup = null;
+  let sosHook = null;
 
   root.innerHTML =
     '<div class="lesson">' +
@@ -66,6 +72,7 @@ export function runLesson(root, pack, opts = {}) {
     const on = b === btn && open;
     p.hidden = !on;
     b.setAttribute("aria-expanded", String(on));
+    if (on && b.id === "lesson-sos" && sosHook) sosHook();
   });
   panels.forEach(([b, p]) => { b.onclick = () => togglePanel(b, p.hidden); });
   const repairClose = root.querySelector("#lesson-repair-close");
@@ -75,7 +82,7 @@ export function runLesson(root, pack, opts = {}) {
     if (index === 0 || confirmBi("Leave this lesson?", "Rời bài học này?")) { teardown(); opts.onExit && opts.onExit(); }
   };
 
-  function teardown() { stopSpeech(); stopRec(); if (cleanup) { try { cleanup(); } catch (e) { /* ignore */ } cleanup = null; } }
+  function teardown() { stopSpeech(); stopRec(); sosHook = null; if (cleanup) { try { cleanup(); } catch (e) { /* ignore */ } cleanup = null; } }
 
   function setSub(done, total) {
     const frac = (index + (total ? done / total : 0)) / steps.length;
@@ -88,6 +95,7 @@ export function runLesson(root, pack, opts = {}) {
     sub: setSub,
     next() { teardown(); index++; index < steps.length ? show() : finish(); },
     setCleanup(fn) { cleanup = fn; },
+    onSos(fn) { sosHook = fn; },
     pickRoleplay() {
       if (opts.roleplayId) return pack.roleplays.find(r => r.id === opts.roleplayId) || pack.roleplays[0];
       return nextRoleplay(pack, packProgress(pack.id), rpLevel(pack.id));
@@ -128,7 +136,7 @@ export function runLesson(root, pack, opts = {}) {
     setRegister("scene", "scene");
     stepName.innerHTML = "";
     bar.style.width = "0%";
-    body.innerHTML = sceneCardHTML(pack);
+    body.innerHTML = sceneCardHTML(pack, steps.length);
     loadManifest(); // usually loaded at app start; started here at the latest, so it is ready when the dialogue plays
     // The tap that starts the lesson also unlocks audio (iOS), because the dialogue auto-plays right after it.
     body.querySelector("#scene-go").onclick = () => { unlockAudio(); show(); };

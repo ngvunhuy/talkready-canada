@@ -20,7 +20,7 @@ export function sceneInfo(pack) {
   };
 }
 
-export function sceneCardHTML(pack) {
+export function sceneCardHTML(pack, stepCount) {
   const s = sceneInfo(pack);
   return '<div class="scene-card" id="scene-card" lang="vi">' +
     (s.scene ? sceneHTML(s.scene, s.charId, "greeting", { cls: "scn-art" }) : s.charId ? avatar(s.charId, "greeting", { cls: "center lg" }) : "") +
@@ -30,6 +30,7 @@ export function sceneCardHTML(pack) {
       '<div><dt>Gặp</dt><dd>' + esc(s.other) + "</dd></div>" +
     "</dl>" +
     (s.goal ? '<p class="scn-goal">' + esc(s.goal) + "</p>" : "") +
+    (stepCount ? '<p class="scn-steps tiny muted" id="scn-steps" data-steps="' + stepCount + '">' + stepCount + " bước · ≈10 phút</p>" : "") +
     '<div class="action-bar" id="scene-bar"><button class="btn primary scn-go" id="scene-go"><span class="btn-txt">Bắt đầu</span></button></div>' +
   "</div>";
 }

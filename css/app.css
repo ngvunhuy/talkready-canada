@@ -704,9 +704,31 @@ html.vi-minimal .tabs .tab-txt > .vi:not(.en-sub) { display: none; }
 
 /* Sticky action bar: the step's primary controls (speak / ways to go on) stay on screen at 375×667 while the cards
    above scroll under it. Must be a direct child of the scrolling lesson body. */
-.action-bar { position: sticky; bottom: 0; z-index: 6; margin: 14px -4px 0; padding: 10px 4px calc(10px + var(--safe-b));
-  background: var(--bg); box-shadow: 0 -10px 12px -6px var(--bg); }
+.action-bar { position: sticky; bottom: 0; z-index: 6; margin: 24px -4px 0; padding: 12px 4px calc(12px + var(--safe-b));
+  background: var(--bg); border-top: 1px solid var(--line); }
 body:not(.in-lesson):not(.no-tabs) .action-bar { bottom: calc(74px + var(--safe-b)); }
+.lesson-body { padding-bottom: 12px; scroll-padding-bottom: 120px; }
+.lesson-body > *:not(.action-bar), .finish > *:not(.action-bar), .rp-intro > *:not(.action-bar) { scroll-margin-bottom: 120px; }
+.track-group { margin-top: 18px; }
+.track-h { margin: 0 0 10px; font-size: var(--t-md); font-weight: 800; color: var(--ink); }
+.track-h .vi { font-weight: 600; color: var(--muted); }
+.scn-steps { text-align: center; margin: 4px 0 8px; }
+/* Anticipation pause (Say it) + One-takeaway micro-drill + Ready-to-review strip */
+.anticipation { display: block; width: 100%; min-height: 60px; margin: 10px 0; padding: 12px 14px; border-radius: var(--r);
+  border: 1.5px solid var(--line); background: var(--sky-soft); color: var(--sky-ink); text-align: left; cursor: pointer; }
+.anticipation[hidden] { display: none; }
+.anticipation .ant-txt { display: block; font-weight: 800; font-size: .98rem; }
+.anticipation .ant-txt .vi { font-weight: 600; }
+.anticipation .ant-skip { display: block; margin-top: 2px; font-size: var(--t-xs); color: var(--muted); }
+.anticipation .ant-bar { display: block; height: 6px; margin-top: 8px; border-radius: 99px; background: rgba(0,0,0,.08); overflow: hidden; }
+.anticipation .ant-bar i { display: block; height: 100%; background: var(--sky); border-radius: 99px; transition: width .9s linear; }
+.card.takeaway { border: 2px solid color-mix(in srgb, var(--primary) 30%, transparent); background: var(--surface); }
+.card.takeaway.good { border-color: color-mix(in srgb, var(--success) 35%, transparent); background: var(--success-soft); color: var(--success-ink); }
+.card.takeaway .tk-why { margin: 6px 0 10px; font-weight: 600; }
+.ready-queue { margin-bottom: 14px; border-left: 4px solid var(--primary); }
+.ready-queue .rq-list { margin: 8px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.ready-queue .rq-list li { font-size: .95rem; font-weight: 600; }
+.ready-queue .rq-list .vi { font-size: .85rem; font-weight: 500; }
 .action-bar:empty { display: none; }
 .action-bar .btn, .action-bar .paths { margin-top: 0; }
 .action-bar .btn + .btn, .action-bar .btn + .link, .action-bar .link + .btn, .action-bar .btn + .paths, .action-bar .paths + .btn { margin-top: 8px; }

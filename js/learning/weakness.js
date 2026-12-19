@@ -89,3 +89,24 @@ export function whyDue(cardKey, card, s = state) {
   const gap = !card ? 1 : card.last && card.last.d && card.due ? Math.max(1, daysBetween(card.last.d, card.due)) : card.int;
   return { en: "Due again " + gap + " day(s) after your last review", vi: "Đến lịch ôn lại sau " + gap + " ngày kể từ lần ôn trước" };
 }
+
+// Positive "ready to review" queue: words/lines missed or practised with help, reusing existing weakness/SRS data.
+// Uses the same first-per-type + weakness order as drill.pickItems so "Review these now" drills these exact items.
+// Read-only surfacing — never alters SRS scheduling, caps or ordering.
+export function readyToReview(s = state, limit = 5) {
+  const open = openItems({}, s);
+  const first = [];
+  const seenType = new Set();
+  for (const it of open) if (!seenType.has(it.type)) { seenType.add(it.type); first.push(it); }
+  const ordered = first.concat(open.filter(it => !first.includes(it)));
+  const seen = new Set();
+  const out = [];
+  for (const it of ordered) {
+    const id = it.packId && it.phraseId ? it.packId + "/" + it.phraseId : it.expected || it.key;
+    if (!id || seen.has(id)) continue;
+    seen.add(id);
+    out.push({ key: id, packId: it.packId, phraseId: it.phraseId, en: it.expected || "", vi: it.meaning || "", count: it.misses || 1, item: it });
+    if (out.length >= limit) break;
+  }
+  return out;
+}

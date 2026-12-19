@@ -5,9 +5,9 @@
 import { state, save } from "../storage.js";
 import { loadAllPacks } from "../content-loader.js";
 import { packVisible, isSimple } from "../admin-config.js";
-import { tracks, tracksHTML } from "../learning/tracks.js";
+import { tracks, tracksHTML, isCafe, isBella } from "../learning/tracks.js";
 import { packLevel } from "../levels.js";
-import { esc, bi } from "./dom.js";
+import { esc, bi, biVi } from "./dom.js";
 import { earnedRoleplays } from "../learning/real-world.js";
 import { scriptLink } from "./home.js";
 
@@ -17,7 +17,7 @@ const ZONES = [
   { band: "a2", icon: "🕘", name: { en: "The full shift", vi: "Trọn một ca làm" }, sub: { en: "A2 · open to close", vi: "A2 · từ mở cửa đến đóng cửa" } },
 ];
 
-export const isCafe = p => /^cafe-/.test(p.id);
+export { isCafe, isBella };
 export function nodeDone(p, s = state) {
   const r = s.packs[p.id];
   if (!r) return false;
@@ -53,17 +53,20 @@ export async function renderMap(root, go) {
   const seen = new Set(Array.isArray(state.mapLit) ? state.mapLit : []);
   const fresh = packs.filter(p => nodeDone(p) && !seen.has(p.id)).map(p => p.id);
   const n = p => node(p, fresh.includes(p.id));
-  const cafe = packs.filter(isCafe), life = packs.filter(p => !isCafe(p));
+  const cafe = packs.filter(isCafe), bella = packs.filter(isBella), life = packs.filter(p => !isCafe(p) && !isBella(p));
   const zones = ZONES.map(z => ({ ...z, packs: cafe.filter(p => packLevel(p) === z.band) })).filter(z => z.packs.length);
+  const head = isSimple() ? biVi : bi;
   root.innerHTML = '<div class="screen map-screen">' +
-    "<h1>" + bi("My map", "Bản đồ của tôi") + "</h1>" +
-    '<p class="muted">' + bi("Every place you can handle lights up. Tap a place to open it.", "Mỗi nơi bạn làm được sẽ sáng lên. Chạm vào một nơi để mở.") + "</p>" +
+    "<h1>" + head("My map", "Bản đồ của tôi") + "</h1>" +
+    '<p class="muted">' + head("Every place you can handle lights up. Tap a place to open it.", "Mỗi nơi bạn làm được sẽ sáng lên. Chạm vào một nơi để mở.") + "</p>" +
     tracksHTML(tracks(all), { id: "map-tracks", all: true, simple: isSimple() }) +
-    (cafe.length ? '<section class="map-cafe" id="map-cafe"><h3 class="section-h">☕ ' + bi("The café", "Quán cà phê") + "</h3>" +
+    (cafe.length ? '<section class="map-cafe" id="map-cafe"><h3 class="section-h">☕ ' + head("The café", "Quán cà phê") + "</h3>" +
       zones.map(z => '<section class="map-zone" data-zone="' + z.band + '"><header class="mz-head"><span class="mz-ico" aria-hidden="true">' + z.icon + "</span>" +
         '<span class="mz-txt"><b>' + esc(z.name.en) + '</b><span class="vi">' + esc(z.name.vi) + '</span><span class="mz-sub">' + bi(z.sub) + "</span></span></header>" +
         '<ol class="map-path">' + z.packs.map(n).join("") + "</ol></section>").join("") + "</section>" : "") +
-    (life.length ? '<section class="map-street" id="map-street"><h3 class="section-h">🍁 ' + bi("Around Regina", "Quanh thành phố Regina") + "</h3>" +
+    (bella.length ? '<section class="map-bella" id="map-bella"><h3 class="section-h">🍕 ' + head("Bella Pizza", "Quán pizza Bella") + "</h3>" +
+      '<ol class="map-path street">' + bella.map(n).join("") + "</ol></section>" : "") +
+    (life.length ? '<section class="map-street" id="map-street"><h3 class="section-h">🍁 ' + head("Around Regina", "Quanh thành phố Regina") + "</h3>" +
       '<ol class="map-path street">' + life.map(n).join("") + "</ol></section>" : "") +
     "</div>";
   root.querySelectorAll(".mn-btn[data-pack], .tr-tasks [data-pack]").forEach(b => b.onclick = () => go("#/pack/" + b.dataset.pack));

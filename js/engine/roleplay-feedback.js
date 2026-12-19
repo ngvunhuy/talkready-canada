@@ -40,8 +40,10 @@ export function buildFeedback(rp, results, level = 1) {
   if (recTurns.length && firstTry) well.push({ en: "You said the key words first time in " + firstTry + " of " + n + " replies.", vi: "Bạn nói đúng từ khóa ngay lần đầu ở " + firstTry + " trên " + n + " câu." });
   else if (results.some(r => r && r.typed)) well.push({ en: "You answered all " + n + " replies.", vi: "Bạn đã trả lời cả " + n + " câu." });
   else well.push({ en: "You answered all " + n + " replies out loud.", vi: "Bạn đã trả lời thành tiếng cả " + n + " câu." });
-  if (!hints) well.push({ en: "You didn't need any hints.", vi: "Bạn không cần gợi ý nào." });
+  const helped = hints + sos + assisted;
+  if (!helped) well.push({ en: "You didn't need any hints or SOS help.", vi: "Bạn không cần gợi ý hay thẻ cứu nguy nào." });
   else if (recTurns.some(r => r.attempts > 1 && r.pass)) well.push({ en: "You tried again and got it.", vi: "Bạn đã thử lại và làm được." });
+  else if (sos) well.push({ en: "You used SOS help when you needed it and finished the scene.", vi: "Bạn đã dùng thẻ cứu nguy khi cần và hoàn thành cảnh." });
 
   const practice = [];
   results.forEach((r, i) => {
@@ -50,6 +52,7 @@ export function buildFeedback(rp, results, level = 1) {
     let reason = null;
     if (!r.self && !r.pass) reason = { en: "Key words to say: " + r.missing.join(", "), vi: "Từ khóa cần nói: " + r.missing.join(", ") };
     else if (spoken(r) && !r.firstPass) reason = { en: "It took more than one try.", vi: "Bạn cần thử hơn một lần." };
+    else if (r.sos) reason = { en: "You used the SOS card here.", vi: "Bạn đã dùng thẻ cứu nguy ở câu này." };
     else if (r.hint) reason = { en: "You used a hint here.", vi: "Bạn đã dùng gợi ý ở câu này." };
     if (reason) practice.push({ phrase, reason, weight: !r.pass ? 3 : !r.firstPass ? 2 : 1 });
   });
@@ -63,4 +66,54 @@ export function buildFeedback(rp, results, level = 1) {
     rp.turns[i].youPhrases.forEach(phrase => missed.push({ phrase, reason }));
   });
   return { well: well.slice(0, 3), practice: practice.slice(0, MAX_PRACTICE), missed, firstTry, turns: n, hints, sos, assisted, verified: verifiedN, reached };
+}
+
+const NUM_WORD = /^(?:\d[\d.,:$]*|zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|hundred|dollar|dollars|cents|minutes|hour|hours)$/i;
+
+// Pick exactly ONE focus point for the 30-second micro-drill after a role-play (or null if nothing needs fixing).
+// Priority: missed critical number > final-sound word > missed line > line practised with SOS/hint.
+export function pickTakeaway(rp, results, pack = null) {
+  const sfWords = new Set(((pack && pack.soundFocus && pack.soundFocus.items) || []).map(w => String(w).toLowerCase()));
+  const candidates = [];
+  results.forEach((r, i) => {
+    if (!r || !rp.turns[i]) return;
+    const phrase = rp.turns[i].youPhrases[0];
+    if (!phrase) return;
+    const missing = Array.isArray(r.missing) ? r.missing : [];
+    const missedNum = !r.self && !r.pass && missing.find(w => NUM_WORD.test(String(w)));
+    if (missedNum) {
+      candidates.push({
+        priority: 4, kind: "number", focus: missedNum, phrase,
+        en: 'Say the number "' + missedNum + '" clearly in this line.',
+        vi: 'Nói rõ số "' + missedNum + '" trong câu này nhé.',
+      });
+      return;
+    }
+    const missedSound = !r.self && !r.pass && missing.find(w => sfWords.has(String(w).toLowerCase()) || /[a-z]{3,}(?:s|ed|t|k|d)$/i.test(String(w)));
+    if (missedSound) {
+      candidates.push({
+        priority: 3, kind: "sound", focus: missedSound, phrase,
+        en: 'Hold the ending sound in "' + missedSound + '".',
+        vi: 'Giữ rõ âm cuối của từ "' + missedSound + '" nhé.',
+      });
+      return;
+    }
+    if ((!r.self && !r.pass) || (!r.self && !r.typed && !r.firstPass)) {
+      candidates.push({
+        priority: 2, kind: "phrase", focus: missing[0] || "", phrase,
+        en: "Say this line once more with the model.",
+        vi: "Nói lại câu này một lần nữa cùng mẫu nhé.",
+      });
+      return;
+    }
+    if (r.sos || r.hint || r.assisted) {
+      candidates.push({
+        priority: 1, kind: "help", focus: r.sos ? "sos" : "hint", phrase,
+        en: r.sos ? "You opened SOS here — say this line once with the model." : "You checked a hint here — say this line once with the model.",
+        vi: r.sos ? "Bạn đã mở thẻ cứu nguy ở câu này — nói lại một lần cùng mẫu nhé." : "Bạn đã xem gợi ý ở câu này — nói lại một lần cùng mẫu nhé.",
+      });
+    }
+  });
+  candidates.sort((a, b) => b.priority - a.priority);
+  return candidates[0] || null;
 }
