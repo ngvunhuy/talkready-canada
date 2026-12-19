@@ -324,7 +324,7 @@ async function main() {
     if (hadPk) storage.state.packs["cafe-counter"] = pkCopy; else delete storage.state.packs["cafe-counter"];
     storage.save();
     check("simple situations: compact rows (icon, EN + VI title), ✓ when completed, no counts/bars/tags; all visible packs shown " + JSON.stringify({ rows: rows.length, all: all.length }),
-      compact && allShown && all.length === 67 && !!counter.querySelector(".tick") && rows.filter(r => r.querySelector(".tick")).length >= 1);
+      compact && allShown && all.length === 81 && !!counter.querySelector(".tick") && rows.filter(r => r.querySelector(".tick")).length >= 1);
     check("simple situations: packs above the admin cap hidden (full mode keeps them locked with reason); admin-hidden packs hidden " + JSON.stringify(capped),
       capped.length > 0 && !capped.some(id => cappedRows.includes(id)) && fullLocked && hiddenGone);
     check("simple pack detail: exactly Start / Role-play / SOS big buttons, tools + tips collapsed at the bottom, Start opens the lesson in 1 tap " + JSON.stringify({ bigs, went }),
@@ -877,7 +877,7 @@ async function main() {
     }
     const cc = await loadPack("cafe-counter"), food = await loadPack("cafe-08-food");
     check("audio: every pack in audio/casting.json (" + casting.packs.join(", ") + ") has a file for every dialogue, phrase, role-play and SOS line; non-pilot packs have none",
-      casting.packs.length === 19 && !missing.length && !audio.hasLine(audio.phraseLine(food, food.phrases[0])) && !Object.keys(audio.loadManifest && (await audio.loadManifest()).packs).some(id => !casting.packs.includes(id)), missing.join(" "));
+      casting.packs.length === 33 && !missing.length && !audio.hasLine(audio.phraseLine(food, food.phrases[0])) && !Object.keys(audio.loadManifest && (await audio.loadManifest()).packs).some(id => !casting.packs.includes(id)), missing.join(" "));
     const proto = HTMLMediaElement.prototype, realPlay = proto.play, played = [];
     const synth = window.speechSynthesis, realSpeak = synth && synth.speak, spoken = [];
     proto.play = function () { played.push({ src: this.src, rate: this.playbackRate }); setTimeout(() => this.onended && this.onended(), 5); return Promise.resolve(); };
@@ -1037,7 +1037,7 @@ async function main() {
     for (const pk of all) {
       const g = gistFor(pk);
       if (!g) { noGist.push(pk.id); continue; }
-      if ((PILOTS.includes(pk.id) || pk.id.startsWith("bella-")) ? g.generated : !g.generated) dishonest.push(pk.id + " authored/generated mismatch");
+      if ((PILOTS.includes(pk.id) || pk.id.startsWith("bella-") || pk.id.startsWith("market-")) ? g.generated : !g.generated) dishonest.push(pk.id + " authored/generated mismatch");
       if (g.generated) {
         const heard = pk.dialogue.lines.map(l => l.vi), phraseVi = pk.phrases.map(p => p.vi);
         const [right, ...wrong] = g.options.map(o => o.vi);
@@ -1907,6 +1907,24 @@ async function main() {
       const badWFull = opensW("full");
       check("Bella Pizza track: all 16 lessons have words + soundFocus and open on Words First in Simple mode and as Guest in Full mode " + JSON.stringify({ count: bella.length, badWSimple, badWFull }),
         bella.length === 16 && bella.every(p => (p.words || []).length >= 5 && !!p.soundFocus) && !badWSimple.length && !badWFull.length);
+
+      // Supermarket track (14 lessons): every market-01..market-14 opens on Words First in Simple mode and as Guest in Full mode.
+      const market = (await (await import("../js/content-loader.js")).loadAllPacks()).filter(p => /^market-/.test(p.id));
+      const opensM = mode => market.map(p => {
+        const r = runLesson(view, p, { steps: LESSON_LOOP, onExit() {} });
+        const go = view.querySelector("#scene-go"); if (go) go.click();
+        const wf = view.querySelector(".words-first"), res = view.querySelector(".lesson").dataset.step === "words" && !!wf && wf.dataset.word === wordsOf(p)[0].word;
+        r.destroy();
+        return res ? null : mode + ":" + p.id;
+      }).filter(Boolean);
+      storage.activate(a); config.setProfile(a, "simple_mode", true);
+      const badMSimple = opensM("simple");
+      config.setProfile(a, "simple_mode", undefined);
+      storage.startGuest();
+      state.settings.recognition = false;
+      const badMFull = opensM("full");
+      check("Supermarket track: all 14 lessons have words + soundFocus and open on Words First in Simple mode and as Guest in Full mode " + JSON.stringify({ count: market.length, badMSimple, badMFull }),
+        market.length === 14 && market.every(p => (p.words || []).length >= 6 && !!p.soundFocus) && !badMSimple.length && !badMFull.length);
 
       // Lesson 15 (cafe-18): Words First (system TTS) → exchanges heard with the English hidden, auto-revealed → whole dialogue → gist → chunks.
       const P = packs[0], pw = wordsOf(P), pl = P.dialogue.lines, pex = exchangesOf(pl), g = gistFor(P);
@@ -3380,36 +3398,44 @@ async function main() {
       proto.play = () => Promise.resolve();
       if (synth) synth.speak = () => {};
 
-      // Fix 1: Bella track heading on Home, Situations (Full + Simple), and Map (Full + Simple), consistent order: cafe, bella, regina.
+      // Fix 1: Track headings on Home, Situations (Full + Simple), and Map (Full + Simple), consistent order: cafe, bella, market, regina.
       config.setProfile(prevId, "simple_mode", undefined);
       await renderHome(view, () => {});
       const homeOrder = [...view.querySelectorAll("[data-track]")].map(s => s.dataset.track).join(",");
       const homeW = view.querySelectorAll("#home-track-bella [data-pack]").length;
       const homeWHead = (view.querySelector("#home-track-bella .track-h") || {}).textContent || "";
+      const homeM = view.querySelectorAll("#home-track-market [data-pack]").length;
+      const homeMHead = (view.querySelector("#home-track-market .track-h") || {}).textContent || "";
       await renderMap(view, () => {});
-      const mapOrder = [...view.querySelectorAll("#map-cafe, #map-bella, #map-street")].map(s => s.id).join(",");
+      const mapOrder = [...view.querySelectorAll("#map-cafe, #map-bella, #map-market, #map-street")].map(s => s.id).join(",");
       const mapW = view.querySelectorAll("#map-bella [data-pack]").length;
+      const mapM = view.querySelectorAll("#map-market [data-pack]").length;
       const mapStreetHasW = [...view.querySelectorAll("#map-street [data-pack]")].some(b => /^bella-/.test(b.dataset.pack));
+      const mapStreetHasM = [...view.querySelectorAll("#map-street [data-pack]")].some(b => /^market-/.test(b.dataset.pack));
       config.setProfile(prevId, "simple_mode", true);
       await renderMap(view, () => {});
       const mapSimpleW = view.querySelectorAll("#map-bella [data-pack]").length;
+      const mapSimpleM = view.querySelectorAll("#map-market [data-pack]").length;
       await renderPacks(view, () => {});
       const packsSimpleOrder = [...view.querySelectorAll("[data-track]")].map(s => s.dataset.track).join(",");
       const packsSimpleW = view.querySelectorAll("#packs-track-bella [data-id]").length;
+      const packsSimpleM = view.querySelectorAll("#packs-track-market [data-id]").length;
       config.setProfile(prevId, "simple_mode", undefined);
-      check("ENH-1 Fix 1 (Bella track heading): Home, Map (Full+Simple), and Situations group Bella 1–16 under its own labelled section consistently " +
-        JSON.stringify({ homeOrder, homeW, mapOrder, mapW, mapStreetHasW, mapSimpleW, packsSimpleOrder, packsSimpleW }),
-        homeOrder === "cafe,bella,regina" && homeW === 16 && /Bella Pizza/.test(homeWHead) &&
-        mapOrder === "map-cafe,map-bella,map-street" && mapW === 16 && !mapStreetHasW && mapSimpleW === 16 &&
-        packsSimpleOrder === "cafe,bella,regina" && packsSimpleW === 16);
+      check("ENH-1 Fix 1 (Bella + Supermarket track headings): Home, Map (Full+Simple), and Situations group Bella 1–16 and Supermarket 1–14 under labelled sections consistently " +
+        JSON.stringify({ homeOrder, homeW, homeM, mapOrder, mapW, mapM, mapStreetHasW, mapStreetHasM, mapSimpleW, mapSimpleM, packsSimpleOrder, packsSimpleW, packsSimpleM }),
+        homeOrder === "cafe,bella,market,regina" && homeW === 16 && /Bella Pizza/.test(homeWHead) &&
+        homeM === 14 && /Supermarket/.test(homeMHead) &&
+        mapOrder === "map-cafe,map-bella,map-market,map-street" && mapW === 16 && mapM === 14 && !mapStreetHasW && !mapStreetHasM && mapSimpleW === 16 && mapSimpleM === 14 &&
+        packsSimpleOrder === "cafe,bella,market,regina" && packsSimpleW === 16 && packsSimpleM === 14);
 
-      // Fix 2: Track-aware success copy (no café copy in Bella or Around Regina).
+      // Fix 2: Track-aware success copy (no café copy in Bella, Supermarket, or Around Regina).
       const sayCafe = goodSay("cafe-counter").map(x => x[0]).join(" | ");
       const sayBella = goodSay("bella-01").map(x => x[0]).join(" | ");
+      const sayMarket = goodSay("market-01").map(x => x[0]).join(" | ");
       const sayLife = goodSay("life-bus").map(x => x[0]).join(" | ");
-      check("ENH-1 Fix 2 (track-aware success copy): café copy only in café packs, never in Bella or Around Regina " +
-        JSON.stringify({ sayCafe, sayBella, sayLife }),
-        /caf[eé]/i.test(sayCafe) && !/caf[eé]/i.test(sayBella) && !/caf[eé]/i.test(sayLife) && /Bella/.test(sayBella));
+      check("ENH-1 Fix 2 (track-aware success copy): café copy only in café packs, never in Bella, Supermarket, or Around Regina " +
+        JSON.stringify({ sayCafe, sayBella, sayMarket, sayLife }),
+        /caf[eé]/i.test(sayCafe) && !/caf[eé]/i.test(sayBella) && !/caf[eé]/i.test(sayMarket) && !/caf[eé]/i.test(sayLife) && /Bella/.test(sayBella) && /store/i.test(sayMarket));
 
       // Fix 3: Honest role-play feedback when SOS is used; self-pass counts at Supported only.
       const w01 = await loadPack("bella-01");
@@ -3879,12 +3905,12 @@ async function main() {
         JSON.stringify({ hasBackupVi, guestNoBackup }),
         hasBackupVi && guestNoBackup);
 
-      // 8. Audio manifest integrity: all 678 unique MP3 files across 19 packs have v/bytes/seconds/kbps metadata.
+      // 8. Audio manifest integrity: all 1126 unique MP3 files across 33 packs have v/bytes/seconds/kbps metadata.
       const man = await (await fetch("../audio/manifest.json", { cache: "no-cache" })).json();
       const lines = Object.values(man.packs || {}).flatMap(p => Object.values(p.lines || {}));
       const uniqFiles = new Set(lines.map(e => e.file));
-      const allNormalizedMeta = uniqFiles.size === 678 && lines.every(e => e.v && e.bytes > 0 && e.seconds > 0 && e.kbps >= 32);
-      check("FIX-audio-progress (audio manifest): 678 normalized MP3 files with v/bytes/seconds/kbps metadata " +
+      const allNormalizedMeta = uniqFiles.size === 1126 && lines.every(e => e.v && e.bytes > 0 && e.seconds > 0 && e.kbps >= 32);
+      check("FIX-audio-progress (audio manifest): 1126 normalized MP3 files across 33 packs with v/bytes/seconds/kbps metadata " +
         JSON.stringify({ packs: Object.keys(man.packs || {}).length, uniqueFiles: uniqFiles.size, allNormalizedMeta }),
         allNormalizedMeta);
 

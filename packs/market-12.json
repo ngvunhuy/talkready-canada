@@ -1,0 +1,515 @@
+{
+ "schemaVersion": 1,
+ "id": "market-12",
+ "version": 1,
+ "status": "complete",
+ "icon": "⏰",
+ "title": {
+  "en": "Market 12 · Schedule and breaks",
+  "vi": "Market 12 · Lịch làm việc và giờ nghỉ"
+ },
+ "canDo": {
+  "en": "I can read my work schedule, ask about my break and lunch time, say if I am early or late, and ask a coworker to cover.",
+  "vi": "Tôi có thể xem lịch làm việc, hỏi giờ nghỉ giải lao và giờ ăn trưa, báo đi sớm hay trễ, và nhờ đồng nghiệp đứng thay."
+ },
+ "taskOutcome": {
+  "en": "You checked your schedule with Dave, confirmed your break and lunch, and asked Sara to cover.",
+  "vi": "Bạn đã xem lịch làm với Dave, xác nhận giờ nghỉ và giờ ăn trưa, và nhờ Sara đứng thay.",
+  "can": {
+   "en": "Check your schedule and take breaks",
+   "vi": "Xem lịch làm và sắp xếp giờ nghỉ"
+  }
+ },
+ "missions": [
+  {
+   "id": "market-schedule",
+   "en": "Practice asking aloud: “When is my break?” and “Can you cover for me while I take lunch?” Tap Done when you did it.",
+   "vi": "Tập hỏi to: “When is my break?” và “Can you cover for me while I take lunch?” Làm xong thì chạm Xong."
+  }
+ ],
+ "hero": {
+  "character": "dave",
+  "scene": "store",
+  "hookEn": "Manager Dave posts next week’s schedule. Check your shift, break, and lunch time.",
+  "hookVi": "Quản lý Dave dán lịch làm tuần tới. Xem ca làm, giờ nghỉ và giờ ăn trưa của bạn nhé."
+ },
+ "sceneCard": {
+  "place": {
+   "vi": "Phòng nghỉ nhân viên — bảng lịch làm"
+  },
+  "goal": {
+   "vi": "Hôm nay: hỏi lịch làm, giờ nghỉ, giờ ăn trưa, báo sớm/trễ và nhờ đồng nghiệp đứng thay."
+  }
+ },
+ "words": [
+  {
+   "word": "schedule",
+   "vi": "lịch làm việc",
+   "picture": "🗓️",
+   "stress": "SCHEdule",
+   "lineRef": "1"
+  },
+  {
+   "word": "break",
+   "vi": "giờ nghỉ giải lao",
+   "picture": "☕",
+   "stress": "BREAK",
+   "lineRef": "2"
+  },
+  {
+   "word": "lunch",
+   "vi": "giờ ăn trưa",
+   "picture": "🥪",
+   "stress": "LUNCH",
+   "lineRef": "3"
+  },
+  {
+   "word": "early",
+   "vi": "sớm",
+   "picture": "🌅",
+   "stress": "EARly",
+   "lineRef": "4"
+  },
+  {
+   "word": "late",
+   "vi": "trễ, muộn",
+   "picture": "⏱️",
+   "stress": "LATE",
+   "lineRef": "5"
+  },
+  {
+   "word": "cover",
+   "vi": "đứng thay, trực thay",
+   "picture": "🤝",
+   "stress": "COver",
+   "lineRef": "6"
+  }
+ ],
+ "soundFocus": {
+  "target": "final-consonants",
+  "titleVi": "Âm cuối",
+  "titleEn": "Final sounds",
+  "tipVi": "Đọc rõ âm cuối: k trong break, t trong late và shift, ch trong lunch.",
+  "items": [
+   "break",
+   "late",
+   "lunch"
+  ],
+  "endings": {
+   "break": "k",
+   "late": "t",
+   "lunch": "ch"
+  }
+ },
+ "roles": {
+  "you": {
+   "en": "Store helper",
+   "vi": "Nhân viên siêu thị"
+  },
+  "other": {
+   "en": "Manager",
+   "vi": "Quản lý"
+  }
+ },
+ "phrases": [
+  {
+   "id": "1",
+   "n": 1,
+   "en": "Where can I check my schedule?",
+   "vi": "Tôi xem lịch làm việc ở đâu ạ?",
+   "keywords": [
+    "check",
+    "schedule"
+   ]
+  },
+  {
+   "id": "2",
+   "n": 2,
+   "en": "When is my break today?",
+   "vi": "Hôm nay giờ nghỉ giải lao của tôi lúc mấy giờ ạ?",
+   "keywords": [
+    "when",
+    "break"
+   ]
+  },
+  {
+   "id": "3",
+   "n": 3,
+   "en": "My lunch break is at twelve thirty.",
+   "vi": "Giờ nghỉ trưa của tôi lúc 12 giờ 30.",
+   "keywords": [
+    "lunch",
+    "break",
+    [
+     "twelve",
+     "12"
+    ],
+    [
+     "thirty",
+     "30"
+    ]
+   ]
+  },
+  {
+   "id": "4",
+   "n": 4,
+   "en": "I came early for my shift.",
+   "vi": "Tôi đến sớm cho ca làm.",
+   "keywords": [
+    "early",
+    "shift"
+   ]
+  },
+  {
+   "id": "5",
+   "n": 5,
+   "en": "Sorry, my bus is late. I will be late.",
+   "vi": "Xin lỗi, xe buýt bị trễ. Tôi sẽ đến trễ.",
+   "keywords": [
+    "bus",
+    "late"
+   ]
+  },
+  {
+   "id": "6",
+   "n": 6,
+   "en": "Sara will cover for me on my break.",
+   "vi": "Sara sẽ đứng thay cho tôi lúc tôi nghỉ giải lao.",
+   "keywords": [
+    "sara",
+    "cover",
+    "break"
+   ]
+  },
+  {
+   "id": "7",
+   "n": 7,
+   "en": "Can you cover for me during lunch?",
+   "vi": "Bạn đứng thay cho tôi lúc tôi ăn trưa được không?",
+   "keywords": [
+    "cover",
+    "lunch"
+   ]
+  },
+  {
+   "id": "8",
+   "n": 8,
+   "en": "I am back from my break and ready to work.",
+   "vi": "Tôi đã nghỉ xong và sẵn sàng làm việc lại.",
+   "keywords": [
+    "back",
+    "break",
+    "ready"
+   ]
+  },
+  {
+   "id": "9",
+   "n": 9,
+   "en": "Can I take an early shift on Saturday?",
+   "vi": "Thứ Bảy tôi làm ca sớm được không ạ?",
+   "keywords": [
+    "early",
+    "shift",
+    "saturday"
+   ]
+  },
+  {
+   "id": "10",
+   "n": 10,
+   "en": "Got it! Thank you.",
+   "vi": "Tôi hiểu rồi! Cảm ơn.",
+   "keywords": [
+    "got",
+    "thank"
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "en": "In Saskatchewan, shifts over 5 hours include an unpaid 30-minute meal break (lunch), and most stores also give paid 15-minute breaks.",
+   "vi": "Ở Saskatchewan, ca làm trên 5 tiếng có 30 phút nghỉ trưa (lunch), và hầu hết siêu thị có thêm giờ nghỉ 15 phút (break)."
+  },
+  {
+   "en": "If your Regina bus is late in winter, call the store early before your shift starts — managers appreciate early notice.",
+   "vi": "Nếu xe buýt Regina bị trễ vào mùa đông, gọi báo siêu thị sớm trước giờ vào ca — quản lý rất đánh giá cao việc báo trước."
+  }
+ ],
+ "dialogue": {
+  "title": {
+   "en": "Checking the schedule and breaks",
+   "vi": "Xem lịch làm việc và giờ nghỉ"
+  },
+  "character": "dave",
+  "lines": [
+   {
+    "speaker": "other",
+    "en": "Good morning! Thanks for coming early today — you are early and never late.",
+    "vi": "Chào buổi sáng! Cảm ơn bạn hôm nay đến sớm — bạn luôn đi sớm và không bao giờ trễ."
+   },
+   {
+    "speaker": "you",
+    "phrase": "4"
+   },
+   {
+    "speaker": "other",
+    "en": "Love that! Next week’s schedule is on the wall. Check the schedule before lunch.",
+    "vi": "Rất tốt! Lịch làm tuần tới dán trên tường. Nhớ xem lịch trước giờ ăn trưa nhé."
+   },
+   {
+    "speaker": "you",
+    "phrase": "1"
+   },
+   {
+    "speaker": "other",
+    "en": "Right by the manager desk! Your schedule today has a break at eleven and lunch at twelve thirty.",
+    "vi": "Ngay cạnh bàn quản lý! Lịch hôm nay của bạn nghỉ giải lao lúc 11 giờ và ăn trưa lúc 12 giờ 30."
+   },
+   {
+    "speaker": "you",
+    "phrase": "2"
+   },
+   {
+    "speaker": "other",
+    "en": "Eleven for break, twelve thirty for lunch! Ask Sara to cover your aisle while you take lunch.",
+    "vi": "11 giờ nghỉ giải lao, 12 giờ 30 ăn trưa! Nhờ Sara đứng thay dãy của bạn lúc ăn trưa nhé."
+   },
+   {
+    "speaker": "you",
+    "phrase": "3"
+   },
+   {
+    "speaker": "other",
+    "en": "Yes! Never leave the deli or checkout empty — always ask someone to cover for you.",
+    "vi": "Đúng! Đừng bao giờ bỏ trống quầy deli hay quầy tính tiền — luôn nhờ người đứng thay nhé."
+   },
+   {
+    "speaker": "you",
+    "phrase": "6"
+   },
+   {
+    "speaker": "other",
+    "en": "And if your bus is late in winter, call early so we can cover if you are late.",
+    "vi": "Và nếu mùa đông xe buýt bị trễ, gọi báo sớm để tụi tôi sắp người đứng thay nếu bạn đến trễ nhé."
+   },
+   {
+    "speaker": "you",
+    "phrase": "5"
+   },
+   {
+    "speaker": "other",
+    "en": "Perfect! Enjoy your break and lunch later, and check the schedule for your early shift.",
+    "vi": "Hoàn hảo! Chút nữa nghỉ giải lao và ăn trưa vui vẻ, nhớ xem lịch cho ca sớm của bạn nhé."
+   },
+   {
+    "speaker": "you",
+    "phrase": "10"
+   }
+  ],
+  "gist": {
+   "line": 6,
+   "question": {
+    "vi": "Giờ nghỉ giải lao (break) và giờ ăn trưa (lunch) của bạn lúc mấy giờ?"
+   },
+   "options": [
+    {
+     "vi": "Nghỉ giải lao lúc 11 giờ, ăn trưa lúc 12 giờ 30."
+    },
+    {
+     "vi": "Nghỉ giải lao lúc 10 giờ, ăn trưa lúc 1 giờ."
+    },
+    {
+     "vi": "Nghỉ giải lao lúc 2 giờ, ăn trưa lúc 3 giờ."
+    }
+   ],
+   "answer": 0
+  }
+ },
+ "chunks": [
+  "1",
+  "4",
+  "5",
+  "6",
+  "7"
+ ],
+ "listenPick": [
+  {
+   "phrase": "1",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Tôi xem lịch làm việc ở đâu ạ?"
+    },
+    {
+     "vi": "Thứ Bảy tôi làm ca sớm được không ạ?"
+    },
+    {
+     "vi": "Tôi đã nghỉ xong và sẵn sàng làm việc lại."
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "4",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Tôi đến sớm cho ca làm."
+    },
+    {
+     "vi": "Hôm nay giờ nghỉ giải lao của tôi lúc mấy giờ ạ?"
+    },
+    {
+     "vi": "Giờ nghỉ trưa của tôi lúc 12 giờ 30."
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "5",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Xin lỗi, xe buýt bị trễ. Tôi sẽ đến trễ."
+    },
+    {
+     "vi": "Sara sẽ đứng thay cho tôi lúc tôi nghỉ giải lao."
+    },
+    {
+     "vi": "Bạn đứng thay cho tôi lúc tôi ăn trưa được không?"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "6",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "7",
+   "kind": "meaning"
+  }
+ ],
+ "roleplays": [
+  {
+   "id": "market-schedule",
+   "icon": "⏰",
+   "title": {
+    "en": "Check your schedule with Dave",
+    "vi": "Xem lịch làm cùng Dave"
+   },
+   "goal": {
+    "en": "Confirm coming early, check your schedule, break, lunch, and who will cover.",
+    "vi": "Nói đến sớm, hỏi lịch làm, giờ nghỉ, giờ ăn trưa và người đứng thay."
+   },
+   "character": "dave",
+   "mood": "greeting",
+   "turns": [
+    {
+     "other": {
+      "en": "Morning! You are here early before your shift.",
+      "vi": "Chào buổi sáng! Bạn đến sớm trước ca làm đấy."
+     },
+     "you": [
+      "4"
+     ],
+     "hint": {
+      "vi": "Nói tôi đến sớm cho ca làm"
+     },
+     "mood": "greeting",
+     "reply": {
+      "en": "Great to see you early, never late!",
+      "vi": "Tuyệt lắm, lúc nào cũng sớm, không bao giờ trễ!"
+     }
+    },
+    {
+     "other": {
+      "en": "Ask me where to see next week’s schedule.",
+      "vi": "Hỏi tôi chỗ xem lịch làm tuần tới nhé."
+     },
+     "you": [
+      "1"
+     ],
+     "hint": {
+      "vi": "Hỏi xem lịch làm ở đâu"
+     },
+     "reply": {
+      "en": "The schedule is posted in the break room.",
+      "vi": "Lịch làm dán trong phòng nghỉ."
+     }
+    },
+    {
+     "other": {
+      "en": "Do you know when your break is?",
+      "vi": "Bạn biết mấy giờ nghỉ giải lao chưa?"
+     },
+     "you": [
+      "2"
+     ],
+     "hint": {
+      "vi": "Hỏi giờ nghỉ lúc mấy giờ"
+     },
+     "reply": {
+      "en": "Your break is at eleven, and lunch is at twelve thirty.",
+      "vi": "Nghỉ giải lao lúc 11 giờ, ăn trưa lúc 12 giờ 30."
+     }
+    },
+    {
+     "other": {
+      "en": "Repeat your lunch time so you remember.",
+      "vi": "Nhắc lại giờ ăn trưa để nhớ nhé."
+     },
+     "you": [
+      "3"
+     ],
+     "hint": {
+      "vi": "Nói giờ nghỉ trưa lúc 12 giờ 30"
+     }
+    },
+    {
+     "other": {
+      "en": "Who will cover your aisle during your break and lunch?",
+      "vi": "Ai sẽ đứng thay dãy của bạn lúc nghỉ và ăn trưa?"
+     },
+     "you": [
+      "6"
+     ],
+     "hint": {
+      "vi": "Nói Sara sẽ đứng thay cho tôi"
+     },
+     "reply": {
+      "en": "Good, Sara can cover for you.",
+      "vi": "Tốt, Sara có thể đứng thay cho bạn."
+     }
+    },
+    {
+     "other": {
+      "en": "What do you say on the phone if your bus is late?",
+      "vi": "Nếu xe buýt bị trễ thì gọi điện báo thế nào?"
+     },
+     "you": [
+      "5"
+     ],
+     "hint": {
+      "vi": "Xin lỗi xe buýt trễ, sẽ đến trễ"
+     },
+     "reply": {
+      "en": "Thanks for calling early if you are late!",
+      "vi": "Cảm ơn bạn đã gọi báo sớm nếu bị trễ!"
+     },
+     "mood": "happy"
+    }
+   ]
+  }
+ ],
+ "sos": {
+  "title": {
+   "en": "About breaks and shifts",
+   "vi": "Về giờ nghỉ và ca làm"
+  },
+  "phrases": [
+   "7",
+   "8",
+   "9"
+  ]
+ }
+}

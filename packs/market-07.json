@@ -1,0 +1,497 @@
+{
+ "schemaVersion": 1,
+ "id": "market-07",
+ "version": 1,
+ "status": "complete",
+ "icon": "🗺️",
+ "title": {
+  "en": "Market 7 · Helping a customer find it",
+  "vi": "Market 7 · Chỉ đường cho khách tìm hàng"
+ },
+ "canDo": {
+  "en": "I can give clear aisle directions for cereal, pasta, rice, soup, milk, and produce, or walk a customer there.",
+  "vi": "Tôi có thể chỉ rõ số dãy cho ngũ cốc, mì Ý, gạo, súp, sữa và rau củ, hoặc dẫn khách tới tận nơi."
+ },
+ "taskOutcome": {
+  "en": "You helped customer Paul find cereal, pasta, rice, and soup with clear aisle numbers.",
+  "vi": "Bạn đã chỉ đường rõ số dãy giúp khách Paul tìm ngũ cốc, mì Ý, gạo và súp.",
+  "can": {
+   "en": "Help customers find items by aisle",
+   "vi": "Chỉ đường giúp khách tìm hàng theo dãy"
+  }
+ },
+ "missions": [
+  {
+   "id": "market-directions",
+   "en": "Practice giving two concrete directions aloud: “Cereal is in aisle three” and “Milk is at the back.” Tap Done when you did it.",
+   "vi": "Tập nói to hai câu chỉ đường cụ thể: “Cereal is in aisle three” và “Milk is at the back.” Làm xong thì chạm Xong."
+  }
+ ],
+ "hero": {
+  "character": "paul",
+  "scene": "store",
+  "hookEn": "Customer Paul is looking for cereal, pasta, rice, and soup. Give clear aisle directions!",
+  "hookVi": "Khách Paul đang tìm ngũ cốc, mì Ý, gạo và súp. Hãy chỉ rõ số dãy nhé!"
+ },
+ "sceneCard": {
+  "place": {
+   "vi": "Lối đi giữa các dãy kệ"
+  },
+  "goal": {
+   "vi": "Hôm nay: giúp khách tìm ngũ cốc (dãy 3), mì Ý và gạo (dãy 4), súp (dãy 5), sữa (cuối cửa hàng)."
+  }
+ },
+ "words": [
+  {
+   "word": "customer",
+   "vi": "khách hàng",
+   "picture": "🧑",
+   "stress": "CUStomer",
+   "lineRef": "10"
+  },
+  {
+   "word": "find",
+   "vi": "tìm thấy",
+   "picture": "🔎",
+   "stress": "FIND",
+   "lineRef": "1"
+  },
+  {
+   "word": "cereal",
+   "vi": "ngũ cốc ăn sáng",
+   "picture": "🥣",
+   "stress": "CEreal",
+   "lineRef": "2"
+  },
+  {
+   "word": "pasta",
+   "vi": "mì Ý",
+   "picture": "🍝",
+   "stress": "PASta",
+   "lineRef": "3"
+  },
+  {
+   "word": "rice",
+   "vi": "gạo",
+   "picture": "🍚",
+   "stress": "RICE",
+   "lineRef": "3"
+  },
+  {
+   "word": "soup",
+   "vi": "súp đóng hộp",
+   "picture": "🥫",
+   "stress": "SOUP",
+   "lineRef": "4"
+  }
+ ],
+ "soundFocus": {
+  "target": "final-l",
+  "titleVi": "Âm cuối -l",
+  "titleEn": "Final -l sound",
+  "tipVi": "Đưa đầu lưỡi chạm nhẹ lên lợi trên ở cuối từ: aisle, cereal, wall.",
+  "items": [
+   "aisle",
+   "cereal",
+   "wall"
+  ],
+  "endings": {
+   "aisle": "l",
+   "cereal": "l",
+   "wall": "l"
+  }
+ },
+ "roles": {
+  "you": {
+   "en": "Store helper",
+   "vi": "Nhân viên siêu thị"
+  },
+  "other": {
+   "en": "Customer",
+   "vi": "Khách hàng"
+  }
+ },
+ "phrases": [
+  {
+   "id": "1",
+   "n": 1,
+   "en": "Hi! Can I help you find something?",
+   "vi": "Chào bạn! Tôi có thể giúp bạn tìm gì không?",
+   "keywords": [
+    "help",
+    "find"
+   ]
+  },
+  {
+   "id": "2",
+   "n": 2,
+   "en": "Cereal is in aisle three, on the left.",
+   "vi": "Ngũ cốc ở dãy ba, bên tay trái ạ.",
+   "keywords": [
+    "cereal",
+    "aisle",
+    "three",
+    "left"
+   ]
+  },
+  {
+   "id": "3",
+   "n": 3,
+   "en": "Pasta and rice are in aisle four.",
+   "vi": "Mì Ý và gạo ở dãy bốn ạ.",
+   "keywords": [
+    "pasta",
+    "rice",
+    "aisle",
+    "four"
+   ]
+  },
+  {
+   "id": "4",
+   "n": 4,
+   "en": "Soup is in aisle five, next to pasta.",
+   "vi": "Súp ở dãy năm, ngay cạnh dãy mì Ý ạ.",
+   "keywords": [
+    "soup",
+    "aisle",
+    "five",
+    "next"
+   ]
+  },
+  {
+   "id": "5",
+   "n": 5,
+   "en": "Milk and eggs are at the back wall.",
+   "vi": "Sữa và trứng ở tường phía cuối siêu thị ạ.",
+   "keywords": [
+    "milk",
+    "eggs",
+    "back"
+   ]
+  },
+  {
+   "id": "6",
+   "n": 6,
+   "en": "Follow me — I will show you.",
+   "vi": "Đi theo tôi — tôi dẫn bạn tới đó.",
+   "keywords": [
+    "follow",
+    "show"
+   ]
+  },
+  {
+   "id": "7",
+   "n": 7,
+   "en": "One moment, please. Let me check.",
+   "vi": "Xin chờ một chút ạ. Để tôi kiểm tra.",
+   "keywords": [
+    "moment",
+    "check"
+   ]
+  },
+  {
+   "id": "8",
+   "n": 8,
+   "en": "You are welcome! Have a good day.",
+   "vi": "Không có gì ạ! Chúc bạn một ngày tốt lành.",
+   "keywords": [
+    "welcome",
+    "good",
+    "day"
+   ]
+  },
+  {
+   "id": "9",
+   "n": 9,
+   "en": "Sorry, can you say that again?",
+   "vi": "Xin lỗi, bạn nói lại được không?",
+   "keywords": [
+    "say",
+    "again"
+   ]
+  },
+  {
+   "id": "10",
+   "n": 10,
+   "en": "Let me help this customer find the rice.",
+   "vi": "Để tôi giúp vị khách này tìm gạo.",
+   "keywords": [
+    "help",
+    "customer",
+    "find",
+    "rice"
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "en": "Give concrete directions: an aisle number + a landmark (“in aisle three, on the left”, “at the back wall”, “next to produce”).",
+   "vi": "Chỉ đường thật cụ thể: số dãy + mốc dễ thấy (“in aisle three, on the left”, “at the back wall”, “next to produce”)."
+  },
+  {
+   "en": "If you are not sure where an item is, say “One moment, please. Let me check.” or ask Sara or manager Dave.",
+   "vi": "Nếu không chắc món đó ở đâu, nói “One moment, please. Let me check.” rồi hỏi Sara hoặc quản lý Dave."
+  }
+ ],
+ "dialogue": {
+  "title": {
+   "en": "Helping Paul find groceries",
+   "vi": "Giúp Paul tìm hàng trong siêu thị"
+  },
+  "character": "paul",
+  "lines": [
+   {
+    "speaker": "other",
+    "en": "Excuse me! I am a new customer here. Can you help me find a few things?",
+    "vi": "Xin lỗi! Tôi là khách mới ở đây. Bạn giúp tôi tìm vài món được không?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "1"
+   },
+   {
+    "speaker": "other",
+    "en": "First, where can I find cereal? I already got apples, carrots, and onions in produce.",
+    "vi": "Trước tiên, tôi tìm ngũ cốc ở đâu? Tôi đã lấy táo, cà rốt và hành tây ở khu rau củ rồi."
+   },
+   {
+    "speaker": "you",
+    "phrase": "2"
+   },
+   {
+    "speaker": "other",
+    "en": "Aisle three, on the left — thanks! What about pasta and rice?",
+    "vi": "Dãy ba, bên trái — cảm ơn! Còn mì Ý và gạo thì sao?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "3"
+   },
+   {
+    "speaker": "other",
+    "en": "Great, pasta and rice in aisle four! And where is the canned soup?",
+    "vi": "Tuyệt, mì Ý và gạo ở dãy bốn! Còn súp đóng hộp ở đâu?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "4"
+   },
+   {
+    "speaker": "other",
+    "en": "Soup in aisle five, easy to find! One last thing: where are cold milk, butter, and eggs?",
+    "vi": "Súp ở dãy năm, dễ tìm quá! Một món cuối: sữa lạnh, bơ và trứng ở đâu?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "5"
+   },
+   {
+    "speaker": "other",
+    "en": "Thank you so much! You helped this customer find everything before checkout.",
+    "vi": "Cảm ơn bạn nhiều lắm! Bạn giúp khách tìm mọi thứ trước khi ra quầy tính tiền."
+   },
+   {
+    "speaker": "you",
+    "phrase": "8"
+   }
+  ],
+  "gist": {
+   "line": 6,
+   "question": {
+    "vi": "Paul hỏi tìm món nào sau mì Ý và gạo?"
+   },
+   "options": [
+    {
+     "vi": "Súp đóng hộp (canned soup)."
+    },
+    {
+     "vi": "Táo và chuối."
+    },
+    {
+     "vi": "Phô mai và bơ."
+    }
+   ],
+   "answer": 0
+  }
+ },
+ "chunks": [
+  "1",
+  "2",
+  "3",
+  "4",
+  "10"
+ ],
+ "listenPick": [
+  {
+   "phrase": "2",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Ngũ cốc ở dãy ba, bên tay trái ạ."
+    },
+    {
+     "vi": "Sữa và trứng ở tường phía cuối siêu thị ạ."
+    },
+    {
+     "vi": "Đi theo tôi — tôi dẫn bạn tới đó."
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "3",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Mì Ý và gạo ở dãy bốn ạ."
+    },
+    {
+     "vi": "Xin chờ một chút ạ. Để tôi kiểm tra."
+    },
+    {
+     "vi": "Không có gì ạ! Chúc bạn một ngày tốt lành."
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "4",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Súp ở dãy năm, ngay cạnh dãy mì Ý ạ."
+    },
+    {
+     "vi": "Chào bạn! Tôi có thể giúp bạn tìm gì không?"
+    },
+    {
+     "vi": "Xin lỗi, bạn nói lại được không?"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "1",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "10",
+   "kind": "meaning"
+  }
+ ],
+ "roleplays": [
+  {
+   "id": "market-find-it",
+   "icon": "🗺️",
+   "title": {
+    "en": "Help customer Paul find items",
+    "vi": "Giúp khách Paul tìm hàng"
+   },
+   "goal": {
+    "en": "Greet Paul and give clear aisle directions for cereal, pasta, rice, soup, and milk.",
+    "vi": "Chào Paul và chỉ rõ số dãy cho ngũ cốc, mì Ý, gạo, súp và sữa."
+   },
+   "character": "paul",
+   "mood": "greeting",
+   "turns": [
+    {
+     "other": {
+      "en": "Excuse me, do you work here? I need help to find a few items.",
+      "vi": "Xin lỗi, bạn làm ở đây phải không? Tôi cần tìm vài món."
+     },
+     "you": [
+      "1"
+     ],
+     "hint": {
+      "vi": "Chào và hỏi tôi có thể giúp bạn tìm gì"
+     },
+     "mood": "greeting"
+    },
+    {
+     "other": {
+      "en": "Where can I find cereal?",
+      "vi": "Tôi tìm ngũ cốc ở đâu?"
+     },
+     "you": [
+      "2"
+     ],
+     "hint": {
+      "vi": "Chỉ dãy 3, bên tay trái"
+     },
+     "reply": {
+      "en": "Aisle three for cereal, got it.",
+      "vi": "Dãy ba cho ngũ cốc, rõ rồi."
+     }
+    },
+    {
+     "other": {
+      "en": "How about pasta and rice?",
+      "vi": "Còn mì Ý và gạo thì sao?"
+     },
+     "you": [
+      "3"
+     ],
+     "hint": {
+      "vi": "Chỉ dãy 4"
+     },
+     "reply": {
+      "en": "Pasta and rice in aisle four.",
+      "vi": "Mì Ý và gạo ở dãy bốn."
+     }
+    },
+    {
+     "other": {
+      "en": "And where is soup?",
+      "vi": "Còn súp ở đâu?"
+     },
+     "you": [
+      "4"
+     ],
+     "hint": {
+      "vi": "Chỉ dãy 5, cạnh dãy mì Ý"
+     }
+    },
+    {
+     "other": {
+      "en": "Where are cold milk, butter, and eggs?",
+      "vi": "Sữa lạnh, bơ và trứng ở đâu?"
+     },
+     "you": [
+      "5"
+     ],
+     "hint": {
+      "vi": "Chỉ tường phía cuối cửa hàng"
+     },
+     "reply": {
+      "en": "Milk and eggs at the back — thank you!",
+      "vi": "Sữa và trứng ở phía sau — cảm ơn bạn!"
+     }
+    },
+    {
+     "other": {
+      "en": "Thanks for helping a customer find everything!",
+      "vi": "Cảm ơn bạn đã giúp khách tìm đủ mọi thứ!"
+     },
+     "you": [
+      "8"
+     ],
+     "hint": {
+      "vi": "Nói không có gì và chúc ngày tốt lành"
+     },
+     "mood": "happy"
+    }
+   ]
+  }
+ ],
+ "sos": {
+  "title": {
+   "en": "When you are not sure where an item is",
+   "vi": "Khi không chắc món hàng ở đâu"
+  },
+  "phrases": [
+   "7",
+   "6",
+   "9"
+  ]
+ }
+}

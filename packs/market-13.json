@@ -1,0 +1,494 @@
+{
+ "schemaVersion": 1,
+ "id": "market-13",
+ "version": 1,
+ "status": "complete",
+ "icon": "🔄",
+ "title": {
+  "en": "Market 13 · Returns and problems",
+  "vi": "Market 13 · Đổi trả và xử lý sự cố"
+ },
+ "canDo": {
+  "en": "I can apologize politely, check a receipt for a return, offer an exchange for a damaged or wrong item, or call manager Dave for a refund.",
+  "vi": "Tôi có thể xin lỗi lịch sự, kiểm tra hóa đơn khi khách trả hàng, đề nghị đổi món bị hỏng hoặc sai, hoặc gọi quản lý Dave để hoàn tiền."
+ },
+ "taskOutcome": {
+  "en": "You stayed calm, checked customer Paul’s receipt, handled a damaged item return, and called manager Dave for the refund.",
+  "vi": "Bạn đã giữ bình tĩnh, kiểm tra hóa đơn của khách Paul, xử lý đổi món bị hỏng và gọi quản lý Dave hoàn tiền.",
+  "can": {
+   "en": "Handle returns, exchanges, and refunds",
+   "vi": "Xử lý đổi trả và hoàn tiền"
+  }
+ },
+ "missions": [
+  {
+   "id": "market-returns",
+   "en": "Practice saying calmly: “I am sorry about that. Do you have your receipt? Let me get my manager for the refund.” Tap Done when you did it.",
+   "vi": "Tập nói bình tĩnh: “I am sorry about that. Do you have your receipt? Let me get my manager for the refund.” Làm xong thì chạm Xong."
+  }
+ ],
+ "hero": {
+  "character": "paul",
+  "scene": "store",
+  "hookEn": "Customer Paul has a damaged box and a wrong price on his receipt. Stay calm and help!",
+  "hookVi": "Khách Paul có hộp hàng bị móp hỏng và sai giá trên hóa đơn. Bình tĩnh xử lý nhé!"
+ },
+ "sceneCard": {
+  "place": {
+   "vi": "Quầy dịch vụ khách hàng (Customer Service)"
+  },
+  "goal": {
+   "vi": "Hôm nay: xin lỗi, xem hóa đơn, đổi hàng bị hỏng/sai và gọi quản lý Dave hoàn tiền."
+  }
+ },
+ "words": [
+  {
+   "word": "receipt",
+   "vi": "hóa đơn",
+   "picture": "🧾",
+   "stress": "reCEIPT",
+   "lineRef": "2"
+  },
+  {
+   "word": "return",
+   "vi": "trả hàng",
+   "picture": "↩️",
+   "stress": "reTURN",
+   "lineRef": "2"
+  },
+  {
+   "word": "refund",
+   "vi": "hoàn tiền",
+   "picture": "💵",
+   "stress": "REfund",
+   "lineRef": "5"
+  },
+  {
+   "word": "damaged",
+   "vi": "bị hỏng, móp vỡ",
+   "picture": "📦",
+   "stress": "DAmaged",
+   "lineRef": "3"
+  },
+  {
+   "word": "wrong",
+   "vi": "sai, nhầm",
+   "picture": "❌",
+   "stress": "WRONG",
+   "lineRef": "4"
+  },
+  {
+   "word": "exchange",
+   "vi": "đổi món khác",
+   "picture": "🔄",
+   "stress": "exCHANGE",
+   "lineRef": "3"
+  }
+ ],
+ "soundFocus": {
+  "target": "word-stress",
+  "titleVi": "Trọng âm",
+  "titleEn": "Word stress",
+  "tipVi": "Nhấn mạnh phần chữ in đậm: reCEIPT, reTURN, exCHANGE.",
+  "items": [
+   "receipt",
+   "return",
+   "exchange"
+  ],
+  "tryEn": "Make the strong part strong: {tail}",
+  "tryVi": "Nói mạnh phần in đậm nhé: {tail}",
+  "passEn": "Clear word stress!",
+  "passVi": "Trọng âm rõ lắm!"
+ },
+ "roles": {
+  "you": {
+   "en": "Customer service helper",
+   "vi": "Nhân viên dịch vụ khách hàng"
+  },
+  "other": {
+   "en": "Customer",
+   "vi": "Khách hàng"
+  }
+ },
+ "phrases": [
+  {
+   "id": "1",
+   "n": 1,
+   "en": "I am very sorry about that problem.",
+   "vi": "Tôi rất xin lỗi về sự cố đó ạ.",
+   "keywords": [
+    "very",
+    "problem"
+   ]
+  },
+  {
+   "id": "2",
+   "n": 2,
+   "en": "Do you have your receipt for this return?",
+   "vi": "Bạn có mang hóa đơn cho món trả này không ạ?",
+   "keywords": [
+    "receipt",
+    "return"
+   ]
+  },
+  {
+   "id": "3",
+   "n": 3,
+   "en": "This box is damaged. Would you like an exchange?",
+   "vi": "Hộp này bị hỏng rồi. Bạn muốn đổi hộp khác không ạ?",
+   "keywords": [
+    "box",
+    "damaged",
+    "exchange"
+   ]
+  },
+  {
+   "id": "4",
+   "n": 4,
+   "en": "Sorry, the price on the receipt is wrong.",
+   "vi": "Xin lỗi, giá trên hóa đơn bị sai rồi ạ.",
+   "keywords": [
+    "price",
+    "receipt",
+    "wrong"
+   ]
+  },
+  {
+   "id": "5",
+   "n": 5,
+   "en": "I will get manager Dave for your refund.",
+   "vi": "Tôi sẽ gọi quản lý Dave để hoàn tiền cho bạn.",
+   "keywords": [
+    "manager",
+    "dave",
+    "refund"
+   ]
+  },
+  {
+   "id": "6",
+   "n": 6,
+   "en": "We can do a return or an exchange today.",
+   "vi": "Hôm nay chúng tôi có thể trả hàng hoặc đổi hàng cho bạn ạ.",
+   "keywords": [
+    "return",
+    "exchange"
+   ]
+  },
+  {
+   "id": "7",
+   "n": 7,
+   "en": "I will get a fresh box for your exchange.",
+   "vi": "Tôi sẽ lấy một hộp mới để đổi cho bạn.",
+   "keywords": [
+    "fresh",
+    "box",
+    "exchange"
+   ]
+  },
+  {
+   "id": "8",
+   "n": 8,
+   "en": "Here is your refund and your receipt.",
+   "vi": "Tiền hoàn và hóa đơn của bạn đây ạ.",
+   "keywords": [
+    "refund",
+    "receipt"
+   ]
+  },
+  {
+   "id": "9",
+   "n": 9,
+   "en": "One moment, please. Let me check with my manager.",
+   "vi": "Xin chờ một chút ạ. Để tôi hỏi quản lý.",
+   "keywords": [
+    "moment",
+    "check",
+    "manager"
+   ]
+  },
+  {
+   "id": "10",
+   "n": 10,
+   "en": "Thank you for your patience!",
+   "vi": "Cảm ơn bạn đã kiên nhẫn chờ đợi!",
+   "keywords": [
+    "thank",
+    "patience"
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "en": "Notice the silent “p” in “receipt” — it sounds like “re-SEET”.",
+   "vi": "Chú ý chữ “p” câm trong từ “receipt” — đọc là /ri-si:t/."
+  },
+  {
+   "en": "When a customer is upset about a damaged or wrong item, stay calm, apologize first, ask for the receipt, and call manager Dave for any refund.",
+   "vi": "Khi khách bực vì hàng hỏng hay tính sai giá, hãy bình tĩnh, xin lỗi trước, hỏi hóa đơn và gọi quản lý Dave xử lý hoàn tiền."
+  }
+ ],
+ "dialogue": {
+  "title": {
+   "en": "Handling Paul’s return and wrong price",
+   "vi": "Xử lý đổi trả và sai giá cho Paul"
+  },
+  "character": "paul",
+  "lines": [
+   {
+    "speaker": "other",
+    "en": "Excuse me! I want to make a return — this cereal box is damaged, and the price was wrong!",
+    "vi": "Xin lỗi! Tôi muốn trả hàng — hộp ngũ cốc này bị hỏng, mà giá cũng bị sai nữa!"
+   },
+   {
+    "speaker": "you",
+    "phrase": "1"
+   },
+   {
+    "speaker": "other",
+    "en": "Thanks. I paid by card at checkout ten minutes ago, and I want a return or exchange.",
+    "vi": "Cảm ơn. Tôi trả thẻ ở quầy tính tiền 10 phút trước, và tôi muốn trả hoặc đổi hàng."
+   },
+   {
+    "speaker": "you",
+    "phrase": "2"
+   },
+   {
+    "speaker": "other",
+    "en": "Yes, here is my receipt for the return. Look, this box is really damaged — I know you never sell a damaged box.",
+    "vi": "Có, hóa đơn trả hàng của tôi đây. Nhìn kìa, hộp này bị móp hỏng nặng — tôi biết cửa hàng không bán hộp hỏng."
+   },
+   {
+    "speaker": "you",
+    "phrase": "3"
+   },
+   {
+    "speaker": "other",
+    "en": "Yes, an exchange for a good box is great! And can you check this wrong price on the receipt?",
+    "vi": "Vâng, đổi một hộp nguyên vẹn là tốt quá! Còn bạn xem giúp giá sai trên hóa đơn này nhé?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "4"
+   },
+   {
+    "speaker": "other",
+    "en": "Right, the sale tag was one ninety-nine, not two ninety-nine! That wrong price needs a refund.",
+    "vi": "Đúng, thẻ giảm giá ghi 1 đô 99 chứ không phải 2 đô 99! Giá sai này cần hoàn tiền."
+   },
+   {
+    "speaker": "you",
+    "phrase": "5"
+   },
+   {
+    "speaker": "other",
+    "en": "Manager Dave fixed the refund fast! Thank you for the return, exchange, and refund.",
+    "vi": "Quản lý Dave hoàn tiền nhanh quá! Cảm ơn bạn đã xử lý trả hàng, đổi hàng và hoàn tiền."
+   },
+   {
+    "speaker": "you",
+    "phrase": "8"
+   }
+  ],
+  "gist": {
+   "line": 8,
+   "question": {
+    "vi": "Giá khuyến mãi trên thẻ của món hàng là bao nhiêu?"
+   },
+   "options": [
+    {
+     "vi": "1 đô 99 ($1.99)."
+    },
+    {
+     "vi": "2 đô 99 ($2.99)."
+    },
+    {
+     "vi": "3 đô 50 ($3.50)."
+    }
+   ],
+   "answer": 0
+  }
+ },
+ "chunks": [
+  "2",
+  "3",
+  "4",
+  "5",
+  "6"
+ ],
+ "listenPick": [
+  {
+   "phrase": "2",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Bạn có mang hóa đơn cho món trả này không ạ?"
+    },
+    {
+     "vi": "Tôi rất xin lỗi về sự cố đó ạ."
+    },
+    {
+     "vi": "Tiền hoàn và hóa đơn của bạn đây ạ."
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "3",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Hộp này bị hỏng rồi. Bạn muốn đổi hộp khác không ạ?"
+    },
+    {
+     "vi": "Tôi sẽ lấy một hộp mới để đổi cho bạn."
+    },
+    {
+     "vi": "Cảm ơn bạn đã kiên nhẫn chờ đợi!"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "5",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Tôi sẽ gọi quản lý Dave để hoàn tiền cho bạn."
+    },
+    {
+     "vi": "Xin lỗi, giá trên hóa đơn bị sai rồi ạ."
+    },
+    {
+     "vi": "Xin chờ một chút ạ. Để tôi hỏi quản lý."
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "4",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "6",
+   "kind": "meaning"
+  }
+ ],
+ "roleplays": [
+  {
+   "id": "market-returns",
+   "icon": "🔄",
+   "title": {
+    "en": "Handle Paul’s return and refund",
+    "vi": "Xử lý trả hàng và hoàn tiền cho Paul"
+   },
+   "goal": {
+    "en": "Apologize, ask for the receipt, offer an exchange for the damaged box, and call Dave for a refund.",
+    "vi": "Xin lỗi, hỏi hóa đơn, đề nghị đổi hộp hỏng và gọi Dave hoàn tiền."
+   },
+   "character": "paul",
+   "mood": "sorry",
+   "turns": [
+    {
+     "other": {
+      "en": "Excuse me! My box is damaged and the price was wrong!",
+      "vi": "Xin lỗi! Hộp của tôi bị hỏng mà giá cũng bị sai!"
+     },
+     "you": [
+      "1"
+     ],
+     "hint": {
+      "vi": "Xin lỗi lịch sự về sự cố"
+     }
+    },
+    {
+     "other": {
+      "en": "I want to do a return for this damaged box.",
+      "vi": "Tôi muốn trả hàng hộp bị hỏng này."
+     },
+     "you": [
+      "2"
+     ],
+     "hint": {
+      "vi": "Hỏi khách có hóa đơn cho món trả không"
+     },
+     "reply": {
+      "en": "Yes, here is my receipt for the return.",
+      "vi": "Có, hóa đơn trả hàng của tôi đây."
+     }
+    },
+    {
+     "other": {
+      "en": "See how damaged the box is? Can I do an exchange?",
+      "vi": "Bạn thấy hộp bị hỏng thế nào chưa? Tôi đổi hộp khác được không?"
+     },
+     "you": [
+      "3"
+     ],
+     "hint": {
+      "vi": "Nói hộp bị hỏng và hỏi có muốn đổi không"
+     },
+     "reply": {
+      "en": "Yes, an exchange is fine.",
+      "vi": "Vâng, đổi hộp khác cũng được."
+     }
+    },
+    {
+     "other": {
+      "en": "And look at this wrong price on the receipt — it is wrong!",
+      "vi": "Và nhìn giá sai trên hóa đơn này kìa — bị tính sai rồi!"
+     },
+     "you": [
+      "4"
+     ],
+     "hint": {
+      "vi": "Xin lỗi, xác nhận giá trên hóa đơn bị sai"
+     },
+     "reply": {
+      "en": "Thanks for fixing that wrong price with a refund.",
+      "vi": "Cảm ơn bạn đã sửa giá sai đó bằng cách hoàn tiền."
+     }
+    },
+    {
+     "other": {
+      "en": "Can I get a refund for the wrong price?",
+      "vi": "Tôi có được hoàn tiền cho giá sai đó không?"
+     },
+     "you": [
+      "5"
+     ],
+     "hint": {
+      "vi": "Nói sẽ gọi quản lý Dave hoàn tiền"
+     },
+     "reply": {
+      "en": "Dave approved the refund right away. Fast refund!",
+      "vi": "Dave đã duyệt hoàn tiền ngay rồi. Hoàn tiền nhanh thật!"
+     }
+    },
+    {
+     "other": {
+      "en": "Thanks for helping with my return and exchange!",
+      "vi": "Cảm ơn bạn đã giúp tôi trả và đổi hàng!"
+     },
+     "you": [
+      "8"
+     ],
+     "hint": {
+      "vi": "Đưa tiền hoàn và hóa đơn cho khách"
+     },
+     "mood": "happy"
+    }
+   ]
+  }
+ ],
+ "sos": {
+  "title": {
+   "en": "When a customer has a return or problem",
+   "vi": "Khi khách cần đổi trả hoặc gặp sự cố"
+  },
+  "phrases": [
+   "9",
+   "6",
+   "10"
+  ]
+ }
+}
