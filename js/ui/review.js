@@ -276,7 +276,7 @@ export async function renderReview(root, go) {
     const d = root.querySelector("#rv-drill");
     if (d) d.onclick = () => go("#/drill");
     const rq = root.querySelector("#rv-ready-go");
-    if (rq) rq.onclick = () => go("#/drill");
+    if (rq) rq.onclick = () => go("#/drill/ready");
     root.querySelectorAll("[data-numbers]").forEach(b => b.onclick = () => go("#/numbers"));
   }
   if (simple) hub(); else show();

@@ -8,7 +8,7 @@ import { mountSpeakCheck } from "../ui/speak-check.js";
 import { avatar } from "../ui/characters.js";
 import { esc, bi, button, shuffle, listenRow } from "../ui/dom.js";
 import { learn, noteDrillResult } from "./mistakes.js";
-import { openItems } from "./weakness.js";
+import { openItems, readyToReview } from "./weakness.js";
 import { loadExplanations, typeInfo, templateId } from "./explanations.js";
 import { shortCard } from "./card.js";
 import { loadVariants, vary, otherCustomer, sessionSize, sessionMinutes } from "./variants.js";
@@ -94,15 +94,16 @@ async function question(it) {
 export async function renderDrill(root, go, type = null) {
   await Promise.all([loadExplanations(), loadVariants(), loadRepairCard().catch(() => null)]);
   const l = learn();
-  const open = openItems({ type });
+  const isReady = type === "ready";
+  const picked = isReady ? readyToReview(state, 5).map(r => r.item) : pickItems(openItems({ type }), sessionSize());
   const sessionId = "d" + Date.now().toString(36);
   const qs = [];
-  for (const it of pickItems(open, sessionSize())) {
+  for (const it of picked) {
     const q = await question(it);
     if (q) qs.push(q);
   }
-  const t = type && typeInfo(type);
-  const history = Object.values(l.items).filter(x => x.resolved && (!type || x.type === type));
+  const t = !isReady && type && typeInfo(type);
+  const history = Object.values(l.items).filter(x => x.resolved && (isReady || !type || x.type === type));
 
   if (!qs.length) {
     root.innerHTML = '<div class="screen center-screen"><div class="big-emoji" aria-hidden="true">🧹</div>' +
