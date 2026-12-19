@@ -138,10 +138,16 @@
    "en": "That is two-one-five Main Street, and your phone number is three-zero-six, five-five-five, zero-one-nine-eight.",
    "vi": "Địa chỉ là 215 đường Albert, và số điện thoại là 3-0-6, 5-5-5, 0-1-9-8.",
    "keywords": [
-    "albert",
-    "street",
-    "phone",
-    "number"
+    [
+     "two one five",
+     "215",
+     "2 1 5"
+    ],
+    [
+     "zero one nine eight",
+     "0198",
+     "0 1 9 8"
+    ]
    ]
   },
   {
