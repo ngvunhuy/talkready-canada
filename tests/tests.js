@@ -4212,9 +4212,7 @@ async function main() {
         script = [r => {
           r.onstart && r.onstart();
           r.onresult({ results: [mkRes(["mint"], false)] });
-          const origStop = r.stop;
           r.stop = () => {
-            origStop && origStop.call(r);
             setTimeout(() => {
               r.onresult({ results: [mkRes(["milk"], true)] });
               r.onend && r.onend();
