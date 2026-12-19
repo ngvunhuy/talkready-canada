@@ -3685,6 +3685,21 @@ async function main() {
       check("FIX-onboarding Fix 4 (Simple Review tab parity): Review tab visible in html.simple-mode (4-col bar) and navigates to #/review " +
         JSON.stringify({ display: revTabCs.display, w: Math.round(revTabRect.width), h: Math.round(revTabRect.height), simpleRevReached }),
         simpleReviewTabVis && simpleRevReached);
+
+      // Devin Review guards: practiceCounts after placement skip, and renderOnboarding returns destroy() handle.
+      const { practiceCounts } = await import("../js/practice-clock.js");
+      const { renderOnboarding } = await import("../js/ui/onboarding.js");
+      storage.startGuest();
+      const countsBeforeSkip = practiceCounts();
+      storage.state.learn = { ...(storage.state.learn || {}), placementOffered: true };
+      const countsAfterSkip = practiceCounts();
+      const obEl = document.createElement("div");
+      const obHandle = await renderOnboarding(obEl, () => {});
+      const hasDestroy = !!obHandle && typeof obHandle.destroy === "function";
+      if (hasDestroy) obHandle.destroy();
+      check("FIX-onboarding review guards: practiceCounts true after placement skip (Full mode), renderOnboarding returns destroy() handle " +
+        JSON.stringify({ countsBeforeSkip, countsAfterSkip, hasDestroy }),
+        !countsBeforeSkip && countsAfterSkip && hasDestroy);
     } finally {
       frame.remove();
       if (snap !== null) localStorage.setItem("talkready.v2", snap); else localStorage.removeItem("talkready.v2");
