@@ -3,6 +3,7 @@ import { speak } from "../../speech/tts.js";
 import { phraseLine } from "../../speech/audio.js";
 import { noteEvent } from "../../learning/mistakes.js";
 import { shortCard } from "../../learning/card.js";
+import { isSimple } from "../../admin-config.js";
 
 const words = s => s.split(/\s+/).map(w => w.replace(/^[^\w'$]+|[^\w'$.]+$/g, "").replace(/\.$/, "")).filter(Boolean);
 
@@ -21,6 +22,7 @@ export default {
       if (tiles.every((t, k) => t.k === k) && tiles.length > 1) tiles.reverse();
       const answer = [];
       let logged = false;
+      const viFirst = isSimple();
       function render(state) {
         body.innerHTML =
           '<p class="counter">' + (i + 1) + " / " + items.length + "</p>" +
@@ -31,7 +33,8 @@ export default {
               : '<span class="placeholder">' + bi("Tap the words below", "Chạm vào các từ bên dưới") + "</span>") + "</div>" +
           '<div class="tiles">' + tiles.map((t, k) =>
             '<button class="tile" data-t="' + k + '"' + (answer.includes(t) ? " disabled" : "") + ">" + esc(t.w) + "</button>").join("") + "</div>" +
-          '<div id="wo-after"></div>';
+          '<div id="wo-after"></div>' +
+          '<div class="action-bar" id="wo-bar"></div>';
         body.querySelectorAll("[data-t]").forEach(b => b.onclick = () => {
           answer.push(tiles[+b.dataset.t]);
           if (answer.length === tiles.length) checkAnswer(); else render();
@@ -45,20 +48,21 @@ export default {
         const ok = answer.map(t => t.w.toLowerCase()).join(" ") === correct.map(w => w.toLowerCase()).join(" ");
         render(ok ? "right" : "wrong");
         const after = body.querySelector("#wo-after");
+        const bar = body.querySelector("#wo-bar");
         if (ok) {
-          after.innerHTML = '<p class="feedback good">' + bi("Perfect!", "Hoàn hảo!") + "</p>" +
-            button({ en: "Next", vi: "Tiếp theo", kind: "primary sticky", id: "wo-next" });
-          body.querySelector("#wo-next").onclick = () => { i++; i < items.length ? show() : ctx.next(); };
+          after.innerHTML = '<p class="feedback good">' + bi("Perfect!", "Hoàn hảo!") + "</p>";
+          bar.innerHTML = button({ en: "Next", vi: "Tiếp theo", kind: "primary", id: "wo-next", viFirst });
+          bar.querySelector("#wo-next").onclick = () => { i++; i < items.length ? show() : ctx.next(); };
           speak(p.en, { line: phraseLine(ctx.pack, p) });
         } else {
           const miss = logged ? null : noteEvent({ kind: "wordOrder", packId: ctx.pack.id, phraseId: p.id, expected: p.en, got: answer.map(t => t.w).join(" "), meaning: p.vi, correct: false });
           logged = true;
           after.innerHTML = '<p class="feedback try">' + bi("Not yet. Correct order:", "Chưa đúng. Thứ tự đúng là:") + "</p>" +
-            (miss ? shortCard(miss) : '<p class="model">' + esc(p.en) + "</p>") +
-            '<div class="row2">' + button({ en: "Try again", vi: "Thử lại", kind: "secondary", id: "wo-retry" }) +
-            button({ en: "Next", vi: "Tiếp theo", kind: "primary", id: "wo-next" }) + "</div>";
-          body.querySelector("#wo-retry").onclick = () => { answer.length = 0; render(); };
-          body.querySelector("#wo-next").onclick = () => { i++; i < items.length ? show() : ctx.next(); };
+            (miss ? shortCard(miss) : '<p class="model">' + esc(p.en) + "</p>");
+          bar.innerHTML = '<div class="row2">' + button({ en: "Try again", vi: "Thử lại", kind: "secondary", id: "wo-retry", viFirst }) +
+            button({ en: "Next", vi: "Tiếp theo", kind: "primary", id: "wo-next", viFirst }) + "</div>";
+          bar.querySelector("#wo-retry").onclick = () => { answer.length = 0; render(); };
+          bar.querySelector("#wo-next").onclick = () => { i++; i < items.length ? show() : ctx.next(); };
           speak(p.en, { line: phraseLine(ctx.pack, p) });
         }
       }

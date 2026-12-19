@@ -1,8 +1,9 @@
-import { bi, button, phraseCard } from "../../ui/dom.js";
+import { bi, biVi, button, phraseCard } from "../../ui/dom.js";
 import { speak } from "../../speech/tts.js";
 import { phraseLine } from "../../speech/audio.js";
 import * as recorder from "../../speech/recorder.js";
 import { mountFallback, speechStepsOff } from "../../ui/speak-check.js";
+import { isSimple } from "../../admin-config.js";
 
 // Shadowing: listen, record yourself, compare with the model.
 // The microphone never blocks progress: if recording fails (or speech steps are off) the learner gets
@@ -28,40 +29,46 @@ export default {
       let myUrl = null;
       const nextBtn = () => { i++; i < items.length ? show() : ctx.next(); };
 
-      const skipLink = '<button class="link" id="sh-skip">' + bi("Can't record now? Self-check or type", "Không ghi âm được? Tự kiểm tra hoặc gõ") + "</button>";
+      const viFirst = isSimple();
+      const skipLink = '<button class="link" id="sh-skip">' + (viFirst ? biVi("Can't record now? Self-check or type", "Không ghi âm được? Tự kiểm tra hoặc gõ") : bi("Can't record now? Self-check or type", "Không ghi âm được? Tự kiểm tra hoặc gõ")) + "</button>";
 
       function render(phase, code) {
         if (phase === "fallback") {
           body.innerHTML = '<p class="counter">' + (i + 1) + " / " + items.length + "</p>" +
             phraseCard(p, { listen: false, cls: "hero" }) +
-            '<p class="feedback">' + bi("Listen, then say it aloud 3 times.", "Nghe rồi nói to 3 lần.") + "</p>" + '<div id="sh-box"></div>';
+            '<p class="feedback">' + bi("Listen, then say it aloud 3 times.", "Nghe rồi nói to 3 lần.") + "</p>" +
+            '<div id="sh-box"></div><div class="action-bar" id="sh-bar"></div>';
           const forced = speechStepsOff();
           mountFallback(body.querySelector("#sh-box"), {
-            phrases: [p], line: phraseLine(ctx.pack, p), code: forced ? null : code, forced,
+            phrases: [p], line: phraseLine(ctx.pack, p), code: forced ? null : code, forced, bar: body.querySelector("#sh-bar"),
             retry: forced || !recorder.supported ? null : () => render("ready"), onDone: nextBtn,
           });
           return;
         }
         let actions = "";
         if (phase === "listen") {
-          actions = button({ en: "Listen first", vi: "Nghe trước", icon: "🔊", kind: "primary", id: "sh-listen" }) + skipLink;
+          actions = button({ en: "Listen first", vi: "Nghe trước", icon: "🔊", kind: "primary", id: "sh-listen", viFirst }) + skipLink;
         } else if (phase === "ready") {
-          actions = button({ en: "Listen again", vi: "Nghe lại", icon: "🔊", kind: "secondary", id: "sh-listen" }) +
-            button({ en: "Record yourself", vi: "Ghi âm giọng bạn", icon: "🎙️", kind: "primary", id: "sh-rec" }) + skipLink;
+          actions = button({ en: "Record yourself", vi: "Ghi âm giọng bạn", icon: "🎙️", kind: "primary", id: "sh-rec", viFirst }) +
+            '<div class="paths paths-2">' +
+              button({ en: "Listen again", vi: "Nghe lại", icon: "🔊", kind: "path", id: "sh-listen", viFirst }) +
+              button({ en: "I said it ✓", vi: "Tôi đã nói", kind: "path", id: "sh-skip", viFirst }) +
+            "</div>";
         } else if (phase === "recording") {
           actions = '<button class="btn primary recording" id="sh-stop"><span class="btn-ico pulse">⏹</span><span class="btn-txt">' +
-            bi("Recording… tap to stop", "Đang ghi âm… chạm để dừng") + "</span></button>";
+            (viFirst ? biVi("Recording… tap to stop", "Đang ghi âm… chạm để dừng") : bi("Recording… tap to stop", "Đang ghi âm… chạm để dừng")) + "</span></button>";
         } else if (phase === "compare") {
           actions = '<div class="row2">' +
-            button({ en: "Model", vi: "Giọng mẫu", icon: "🔊", kind: "secondary", id: "sh-listen" }) +
-            button({ en: "Me", vi: "Giọng tôi", icon: "▶", kind: "secondary", id: "sh-mine" }) + "</div>" +
-            '<button class="link" id="sh-rec">' + bi("Record again", "Ghi âm lại") + "</button>" +
-            button({ en: "Next", vi: "Tiếp theo", kind: "primary sticky", id: "sh-next" });
+            button({ en: "Model", vi: "Giọng mẫu", icon: "🔊", kind: "secondary", id: "sh-listen", viFirst }) +
+            button({ en: "Me", vi: "Giọng tôi", icon: "▶", kind: "secondary", id: "sh-mine", viFirst }) + "</div>" +
+            '<button class="link" id="sh-rec">' + (viFirst ? biVi("Record again", "Ghi âm lại") : bi("Record again", "Ghi âm lại")) + "</button>" +
+            button({ en: "Next", vi: "Tiếp theo", kind: "primary", id: "sh-next", viFirst });
         }
         body.innerHTML =
           '<p class="counter">' + (i + 1) + " / " + items.length + "</p>" +
-          phraseCard(p, { listen: false, cls: "hero" }) + '<div class="actions">' + actions + "</div>" +
-          '<p class="tiny muted center">' + bi("Your recording stays on this phone.", "Bản ghi âm chỉ ở trên điện thoại này.") + "</p>";
+          phraseCard(p, { listen: false, cls: "hero" }) +
+          '<p class="tiny muted center">' + bi("Your recording stays on this phone.", "Bản ghi âm chỉ ở trên điện thoại này.") + "</p>" +
+          '<div class="action-bar" id="sh-bar">' + actions + "</div>";
 
         const $ = id => body.querySelector(id);
         if ($("#sh-listen")) $("#sh-listen").onclick = async () => {

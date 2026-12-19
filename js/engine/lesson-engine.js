@@ -8,7 +8,7 @@ import { stop as stopSpeech, unlockAudio } from "../speech/tts.js";
 import { loadManifest } from "../speech/audio.js";
 import { abort as stopRec } from "../speech/recognition.js";
 import { esc, bi, button, confirmBi, phraseCard } from "../ui/dom.js";
-import { cfg } from "../admin-config.js";
+import { cfg, isSimple } from "../admin-config.js";
 import { today, addDays } from "../date.js";
 import { avatar, guideId, getCharacter } from "../ui/characters.js";
 import { getRepairCard, repairCardHTML } from "../ui/repair-card.js";
@@ -181,8 +181,10 @@ export function runLesson(root, pack, opts = {}) {
           '<p class="muted center" id="lesson-review-line">' + bi("New phrases were added to your review.", "Cụm từ mới đã được thêm vào phần ôn tập.") + "</p>" +
           missionCardHTML(pack, missionFor(pack, lastRp))
         : "") +
-      (wordsOf(pack).length ? button({ en: "Study script", vi: "Đọc lại bài", icon: "📖", kind: "secondary", id: "lesson-script", viFirst: true }) : "") +
-      button({ en: "Back to Home", vi: "Về trang chính", kind: "primary", id: "lesson-done" }) + "</div>";
+      '<div class="action-bar" id="finish-bar">' +
+        (wordsOf(pack).length ? button({ en: "Study script", vi: "Đọc lại bài", icon: "📖", kind: "secondary", id: "lesson-script", viFirst: true }) : "") +
+        button({ en: "Back to Home", vi: "Về trang chính", kind: "primary", id: "lesson-done", viFirst: isSimple() }) +
+      "</div></div>";
     wireMissions(body, pack);
     body.querySelector("#lesson-done").onclick = () => { teardown(); opts.onExit && opts.onExit(); };
     const script = body.querySelector("#lesson-script");
