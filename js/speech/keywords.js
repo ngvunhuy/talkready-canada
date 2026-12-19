@@ -190,9 +190,12 @@ function checkCritical(targetText, heardText, exact, keywords = []) {
     const hNums = extractNumbers(heardText, !exact && wantsThree);
     const tSeq = tNums.map(n => n.digits || n.val).join("");
     const hSeq = hNums.map(n => n.digits || n.val).join("");
-    const isPhoneOrTime = (tSeq.length >= 7 && hSeq.length >= 7) || /\d:\d\d/.test(targetText) || /\d:\d\d/.test(heardText);
-    if (isPhoneOrTime && tSeq && hSeq === tSeq) {
-      // Exact digit-sequence match for phone numbers (>=7 digits) or colon times ("3:30" vs "330" / "half past three", "8:05" vs "eight oh five")
+    const hasPlainDollar = /\$\d+(?!\.\d)/.test(heardText) || /\$\d+(?!\.\d)/.test(targetText);
+    const isCodeOrTime = (!hasPlainDollar && tSeq.length >= 3 &&
+      (tNums.some(n => n.digits && n.digits.length >= 3) || hNums.some(n => n.digits && n.digits.length >= 3))) ||
+      /\d:\d\d/.test(targetText) || /\d:\d\d/.test(heardText);
+    if (isCodeOrTime && tSeq && hSeq === tSeq) {
+      // Exact digit-sequence match for codes/years/phones (472, 4217, 1990, 306-555-0142) or colon times (3:30, 8:05)
     } else {
       const tVals = new Set(tNums.map(n => n.val));
       const hVals = new Set(hNums.map(n => n.val));
