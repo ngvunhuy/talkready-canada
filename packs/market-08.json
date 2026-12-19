@@ -1,0 +1,536 @@
+{
+ "schemaVersion": 1,
+ "id": "market-08",
+ "version": 1,
+ "status": "complete",
+ "icon": "🏷️",
+ "title": {
+  "en": "Market 8 · Price questions",
+  "vi": "Market 8 · Câu hỏi về giá cả"
+ },
+ "canDo": {
+  "en": "I can read price tags, say Regina grocery prices in dollars and cents, explain a sale price, and give a simple total.",
+  "vi": "Tôi có thể đọc thẻ giá, nói giá siêu thị bằng đô-la và xu, giải thích giá khuyến mãi và tính tổng đơn giản."
+ },
+ "taskOutcome": {
+  "en": "You checked the price tag, explained the sale price in dollars and cents, and gave customer Lisa the right total.",
+  "vi": "Bạn đã kiểm tra thẻ giá, giải thích giá giảm theo đô và xu và báo tổng tiền đúng cho khách Lisa.",
+  "can": {
+   "en": "Answer customer price questions",
+   "vi": "Trả lời câu hỏi về giá của khách"
+  }
+ },
+ "missions": [
+  {
+   "id": "market-prices",
+   "en": "Read three grocery price tags aloud in natural English (e.g. “three fifty”, “four ninety-nine”). Tap Done when you did it.",
+   "vi": "Đọc to 3 thẻ giá siêu thị bằng tiếng Anh tự nhiên (vd: “three fifty”, “four ninety-nine”). Làm xong thì chạm Xong."
+  }
+ ],
+ "hero": {
+  "character": "lisa",
+  "scene": "store",
+  "hookEn": "Customer Lisa asks about a sale tag and the price of bread and eggs.",
+  "hookVi": "Khách Lisa hỏi về thẻ giảm giá và giá của bánh mì và trứng."
+ },
+ "sceneCard": {
+  "place": {
+   "vi": "Kệ hàng có thẻ giá"
+  },
+  "goal": {
+   "vi": "Hôm nay: đọc thẻ giá, giá khuyến mãi, đô-la, xu và tổng tiền chính xác."
+  }
+ },
+ "words": [
+  {
+   "word": "price",
+   "vi": "giá tiền",
+   "picture": "💲",
+   "stress": "PRICE",
+   "lineRef": "1"
+  },
+  {
+   "word": "sale",
+   "vi": "giảm giá, khuyến mãi",
+   "picture": "🏷️",
+   "stress": "SALE",
+   "lineRef": "2"
+  },
+  {
+   "word": "tag",
+   "vi": "thẻ giá",
+   "picture": "🔖",
+   "stress": "TAG",
+   "lineRef": "1"
+  },
+  {
+   "word": "dollars",
+   "vi": "đô-la",
+   "picture": "💵",
+   "stress": "DOLlars",
+   "lineRef": "4"
+  },
+  {
+   "word": "cents",
+   "vi": "xu",
+   "picture": "🪙",
+   "stress": "CENTS",
+   "lineRef": "3"
+  },
+  {
+   "word": "total",
+   "vi": "tổng cộng",
+   "picture": "🧾",
+   "stress": "TOtal",
+   "lineRef": "5"
+  }
+ ],
+ "soundFocus": {
+  "target": "s-endings",
+  "titleVi": "Âm cuối -s",
+  "titleEn": "Final -s sounds",
+  "tipVi": "Đọc rõ âm cuối -s/-z trong dollars, cents và tags.",
+  "items": [
+   "dollars",
+   "cents",
+   "tags"
+  ],
+  "endings": {
+   "dollars": "z",
+   "cents": "s",
+   "tags": "z"
+  }
+ },
+ "roles": {
+  "you": {
+   "en": "Store helper",
+   "vi": "Nhân viên siêu thị"
+  },
+  "other": {
+   "en": "Customer",
+   "vi": "Khách hàng"
+  }
+ },
+ "phrases": [
+  {
+   "id": "1",
+   "n": 1,
+   "en": "Let me check the price tag for you.",
+   "vi": "Để tôi kiểm tra thẻ giá cho bạn ạ.",
+   "keywords": [
+    "check",
+    "price",
+    "tag"
+   ]
+  },
+  {
+   "id": "2",
+   "n": 2,
+   "en": "This pasta is on sale for one ninety-nine.",
+   "vi": "Mì Ý này đang giảm giá còn 1 đô 99.",
+   "keywords": [
+    "pasta",
+    "sale",
+    [
+     "one",
+     "1"
+    ],
+    [
+     "ninety-nine",
+     "99"
+    ]
+   ]
+  },
+  {
+   "id": "3",
+   "n": 3,
+   "en": "Apples are two dollars and ninety-nine cents.",
+   "vi": "Táo giá 2 đô 99 xu.",
+   "keywords": [
+    "apples",
+    [
+     "two",
+     "2"
+    ],
+    "dollars",
+    [
+     "ninety-nine",
+     "99"
+    ],
+    "cents"
+   ]
+  },
+  {
+   "id": "4",
+   "n": 4,
+   "en": "Bread is three dollars and fifty cents, and eggs are four fifty.",
+   "vi": "Bánh mì 3 đô 50 xu, còn trứng là 4 đô 50.",
+   "keywords": [
+    "bread",
+    [
+     "three",
+     "3"
+    ],
+    "fifty",
+    "eggs",
+    [
+     "four",
+     "4"
+    ]
+   ]
+  },
+  {
+   "id": "5",
+   "n": 5,
+   "en": "Your total for bread and eggs is eight dollars.",
+   "vi": "Tổng tiền bánh mì và trứng của bạn là 8 đô.",
+   "keywords": [
+    "total",
+    "bread",
+    "eggs",
+    [
+     "eight",
+     "8"
+    ],
+    "dollars"
+   ]
+  },
+  {
+   "id": "6",
+   "n": 6,
+   "en": "The yellow tag shows the sale price.",
+   "vi": "Thẻ màu vàng ghi giá khuyến mãi ạ.",
+   "keywords": [
+    "yellow",
+    "tag",
+    "sale",
+    "price"
+   ]
+  },
+  {
+   "id": "7",
+   "n": 7,
+   "en": "That is fifty cents off today.",
+   "vi": "Hôm nay món đó được giảm 50 xu.",
+   "keywords": [
+    [
+     "fifty",
+     "50"
+    ],
+    "cents",
+    "off"
+   ]
+  },
+  {
+   "id": "8",
+   "n": 8,
+   "en": "One moment, please. Let me check the price.",
+   "vi": "Xin chờ một chút ạ. Để tôi kiểm tra giá.",
+   "keywords": [
+    "moment",
+    "check",
+    "price"
+   ]
+  },
+  {
+   "id": "9",
+   "n": 9,
+   "en": "Sorry, can you say that again?",
+   "vi": "Xin lỗi, bạn nói lại được không?",
+   "keywords": [
+    "say",
+    "again"
+   ]
+  },
+  {
+   "id": "10",
+   "n": 10,
+   "en": "You are welcome! Have a good day.",
+   "vi": "Không có gì ạ! Chúc bạn một ngày tốt lành.",
+   "keywords": [
+    "welcome",
+    "good",
+    "day"
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "en": "In Canada, basic groceries (bread, eggs, milk, apples, pasta) have no GST/PST tax, so $3.50 + $4.50 = $8.00 total.",
+   "vi": "Ở Canada, thực phẩm cơ bản (bánh mì, trứng, sữa, táo, mì Ý) không tính thuế GST/PST, nên $3.50 + $4.50 = đúng $8.00."
+  },
+  {
+   "en": "You can say $2.99 two ways: “two ninety-nine” (fast, everyday) or “two dollars and ninety-nine cents” (full, clear).",
+   "vi": "Giá $2.99 nói được 2 cách: “two ninety-nine” (nhanh, thông dụng) hoặc “two dollars and ninety-nine cents” (đầy đủ, rõ ràng)."
+  }
+ ],
+ "dialogue": {
+  "title": {
+   "en": "Answering Lisa’s price questions",
+   "vi": "Trả lời câu hỏi giá của Lisa"
+  },
+  "character": "lisa",
+  "lines": [
+   {
+    "speaker": "other",
+    "en": "Excuse me! There is no price tag here. Can you check the price of this pasta?",
+    "vi": "Xin lỗi! Ở đây không có thẻ giá. Bạn kiểm tra giá mì Ý này giúp tôi được không?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "1"
+   },
+   {
+    "speaker": "other",
+    "en": "Thanks! Is it on sale? I saw yellow sale tags on the carrots, tomatoes, and bananas too.",
+    "vi": "Cảm ơn! Nó có giảm giá không? Tôi cũng thấy thẻ giảm giá vàng trên cà rốt, cà chua và chuối nữa."
+   },
+   {
+    "speaker": "you",
+    "phrase": "6"
+   },
+   {
+    "speaker": "other",
+    "en": "Nice! What is the sale price on the pasta?",
+    "vi": "Thích quá! Giá giảm của mì Ý là bao nhiêu?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "2"
+   },
+   {
+    "speaker": "other",
+    "en": "One ninety-nine is a great sale! How much are the apples and onions?",
+    "vi": "1 đô 99 giảm tốt quá! Táo và hành tây giá bao nhiêu?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "3"
+   },
+   {
+    "speaker": "other",
+    "en": "Two dollars and ninety-nine cents for apples! And how much are bread and eggs?",
+    "vi": "2 đô 99 xu cho táo! Còn bánh mì và trứng giá bao nhiêu?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "4"
+   },
+   {
+    "speaker": "other",
+    "en": "Three fifty plus four fifty — what is the total in dollars when I scan at checkout?",
+    "vi": "3 đô 50 cộng 4 đô 50 — tổng cộng bao nhiêu đô khi tôi quét ở quầy tính tiền?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "5"
+   },
+   {
+    "speaker": "other",
+    "en": "Eight dollars total! I can tap my card or pay cash at checkout. Thank you!",
+    "vi": "Tổng 8 đô! Tôi có thể chạm thẻ hoặc trả tiền mặt ở quầy tính tiền. Cảm ơn bạn!"
+   },
+   {
+    "speaker": "you",
+    "phrase": "10"
+   }
+  ],
+  "gist": {
+   "line": 12,
+   "question": {
+    "vi": "Tổng tiền bánh mì ($3.50) và trứng ($4.50) là bao nhiêu?"
+   },
+   "options": [
+    {
+     "vi": "8 đô ($8.00)."
+    },
+    {
+     "vi": "7 đô 50 ($7.50)."
+    },
+    {
+     "vi": "9 đô ($9.00)."
+    }
+   ],
+   "answer": 0
+  }
+ },
+ "chunks": [
+  "1",
+  "2",
+  "3",
+  "5",
+  "6"
+ ],
+ "listenPick": [
+  {
+   "phrase": "1",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Để tôi kiểm tra thẻ giá cho bạn ạ."
+    },
+    {
+     "vi": "Bánh mì 3 đô 50 xu, còn trứng là 4 đô 50."
+    },
+    {
+     "vi": "Xin chờ một chút ạ. Để tôi kiểm tra giá."
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "2",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Mì Ý này đang giảm giá còn 1 đô 99."
+    },
+    {
+     "vi": "Táo giá 2 đô 99 xu."
+    },
+    {
+     "vi": "Hôm nay món đó được giảm 50 xu."
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "6",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Thẻ màu vàng ghi giá khuyến mãi ạ."
+    },
+    {
+     "vi": "Tổng tiền bánh mì và trứng của bạn là 8 đô."
+    },
+    {
+     "vi": "Không có gì ạ! Chúc bạn một ngày tốt lành."
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "3",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "5",
+   "kind": "meaning"
+  }
+ ],
+ "roleplays": [
+  {
+   "id": "market-prices",
+   "icon": "🏷️",
+   "title": {
+    "en": "Answer Lisa’s price questions",
+    "vi": "Trả lời câu hỏi giá của Lisa"
+   },
+   "goal": {
+    "en": "Check the price tag, explain the sale price, say dollars and cents, and give the $8 total.",
+    "vi": "Kiểm tra thẻ giá, nói giá giảm, nói đô và xu, và báo tổng 8 đô."
+   },
+   "character": "lisa",
+   "mood": "listening",
+   "turns": [
+    {
+     "other": {
+      "en": "Excuse me, can you check the price tag on this shelf?",
+      "vi": "Xin lỗi, bạn kiểm tra thẻ giá trên kệ này giúp tôi được không?"
+     },
+     "you": [
+      "1"
+     ],
+     "hint": {
+      "vi": "Nói để tôi kiểm tra thẻ giá cho bạn"
+     },
+     "reply": {
+      "en": "Thanks for checking the tag!",
+      "vi": "Cảm ơn bạn đã xem thẻ giá!"
+     }
+    },
+    {
+     "other": {
+      "en": "What does the yellow sale tag mean?",
+      "vi": "Thẻ giảm giá màu vàng nghĩa là gì?"
+     },
+     "you": [
+      "6"
+     ],
+     "hint": {
+      "vi": "Nói thẻ vàng ghi giá khuyến mãi"
+     }
+    },
+    {
+     "other": {
+      "en": "How much is this pasta on sale?",
+      "vi": "Mì Ý này giảm giá còn bao nhiêu?"
+     },
+     "you": [
+      "2"
+     ],
+     "hint": {
+      "vi": "Nói mì Ý đang giảm giá còn 1 đô 99"
+     },
+     "reply": {
+      "en": "Great sale tag on pasta! Is soup on sale too?",
+      "vi": "Thẻ giảm giá mì Ý tốt quá! Súp có giảm giá không?"
+     }
+    },
+    {
+     "other": {
+      "en": "How much are the apples?",
+      "vi": "Táo giá bao nhiêu?"
+     },
+     "you": [
+      "3"
+     ],
+     "hint": {
+      "vi": "Nói táo giá 2 đô 99 xu"
+     },
+     "reply": {
+      "en": "Two dollars and ninety-nine cents, good price.",
+      "vi": "2 đô 99 xu, giá tốt đấy."
+     }
+    },
+    {
+     "other": {
+      "en": "How much are bread and eggs?",
+      "vi": "Bánh mì và trứng bao nhiêu?"
+     },
+     "you": [
+      "4"
+     ],
+     "hint": {
+      "vi": "Nói bánh mì 3 đô 50 xu, trứng 4 đô 50"
+     }
+    },
+    {
+     "other": {
+      "en": "So what is my total for bread and eggs?",
+      "vi": "Vậy tổng bánh mì và trứng của tôi là bao nhiêu?"
+     },
+     "you": [
+      "5"
+     ],
+     "hint": {
+      "vi": "Nói tổng cộng là 8 đô"
+     },
+     "mood": "happy"
+    }
+   ]
+  }
+ ],
+ "sos": {
+  "title": {
+   "en": "When you need to check a price",
+   "vi": "Khi cần kiểm tra lại giá"
+  },
+  "phrases": [
+   "8",
+   "6",
+   "9"
+  ]
+ }
+}

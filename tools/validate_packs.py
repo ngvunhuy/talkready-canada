@@ -517,6 +517,17 @@ if bella:
     print(f"bella recycling: {len(_wtot)} words of bella lessons 1-{BELLA_RECYCLE_FROM} across {len(bella)} bella lessons (practised encounters only), "
           f"min {min(_wtot.values())} (need {RECYCLE_MIN}), lowest: " + ", ".join(f"{w} {n}" for w, n in sorted(_wtot.items(), key=lambda x: x[1])[:6]))
 
+MARKET_RECYCLE_FROM = 14
+market = [pid for pid in idx["packs"] if pid.startswith("market-")]
+if market:
+    market_packs = [json.loads((ROOT / f"{pid}.json").read_text()) for pid in market]
+    m_words = [(i + 1, w["word"]) for i, p in enumerate(market_packs[:MARKET_RECYCLE_FROM]) for w in p.get("words") or []]
+    m_counts, m_errs = recycling_errors(market_packs, m_words)
+    errors.extend(f"market recycling: {e}" for e in m_errs)
+    _mtot = {w: sum(c.values()) for w, c in m_counts.items()}
+    print(f"market recycling: {len(_mtot)} words of market lessons 1-{MARKET_RECYCLE_FROM} across {len(market)} market lessons (practised encounters only), "
+          f"min {min(_mtot.values())} (need {RECYCLE_MIN}), lowest: " + ", ".join(f"{w} {n}" for w, n in sorted(_mtot.items(), key=lambda x: x[1])[:6]))
+
 BAKERY_RECYCLE_FROM = 14
 bakery = [pid for pid in idx["packs"] if pid.startswith("bakery-")]
 if bakery:
@@ -527,7 +538,6 @@ if bakery:
     _btot = {w: sum(c.values()) for w, c in b_counts.items()}
     print(f"bakery recycling: {len(_btot)} words of bakery lessons 1-{BAKERY_RECYCLE_FROM} across {len(bakery)} bakery lessons (practised encounters only), "
           f"min {min(_btot.values())} (need {RECYCLE_MIN}), lowest: " + ", ".join(f"{w} {n}" for w, n in sorted(_btot.items(), key=lambda x: x[1])[:6]))
-
 hook = idx.get("hook", {})
 need(hook.get("pack") in idx["packs"], "index", "hook.pack must be a listed pack")
 if errors:

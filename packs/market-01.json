@@ -1,0 +1,495 @@
+{
+ "schemaVersion": 1,
+ "id": "market-01",
+ "version": 1,
+ "status": "complete",
+ "icon": "🛒",
+ "title": {
+  "en": "Market 1 · First shift at the store",
+  "vi": "Market 1 · Ca làm đầu tiên ở siêu thị"
+ },
+ "canDo": {
+  "en": "I can greet the store manager, put on my vest and name badge, and ask for help on my first shift.",
+  "vi": "Tôi có thể chào quản lý siêu thị, mặc áo gile, đeo bảng tên và nhờ giúp đỡ trong ca làm đầu tiên."
+ },
+ "taskOutcome": {
+  "en": "You greeted manager Dave, got your vest and badge, and asked for help on your first shift.",
+  "vi": "Bạn đã chào quản lý Dave, nhận áo gile và bảng tên, và biết nhờ giúp đỡ trong ca làm đầu tiên.",
+  "can": {
+   "en": "Start your first store shift",
+   "vi": "Bắt đầu ca làm đầu tiên ở siêu thị"
+  }
+ },
+ "missions": [
+  {
+   "id": "market-first-shift",
+   "en": "On your first shift at a store, greet your manager and ask “Where is my vest?” or “Can you help me, please?” Tap Done when you did it.",
+   "vi": "Trong ca làm đầu tiên ở siêu thị, hãy chào quản lý và hỏi “Where is my vest?” hoặc “Can you help me, please?”. Làm xong thì chạm Xong."
+  }
+ ],
+ "hero": {
+  "character": "dave",
+  "scene": "store",
+  "hookEn": "Day one at the supermarket. Manager Dave welcomes you to the store.",
+  "hookVi": "Ngày đầu tiên ở siêu thị. Quản lý Dave chào đón bạn đến cửa hàng."
+ },
+ "sceneCard": {
+  "place": {
+   "vi": "Cửa vào khu nhân viên siêu thị"
+  },
+  "goal": {
+   "vi": "Hôm nay: chào quản lý Dave, nhận áo gile, bảng tên và hỏi khi cần giúp."
+  }
+ },
+ "words": [
+  {
+   "word": "store",
+   "vi": "cửa hàng, siêu thị",
+   "picture": "🏪",
+   "stress": "STORE",
+   "lineRef": "2"
+  },
+  {
+   "word": "shift",
+   "vi": "ca làm việc",
+   "picture": "🕒",
+   "stress": "SHIFT",
+   "lineRef": "2"
+  },
+  {
+   "word": "badge",
+   "vi": "bảng tên",
+   "picture": "🪪",
+   "stress": "BADGE",
+   "lineRef": "3"
+  },
+  {
+   "word": "vest",
+   "vi": "áo gile đồng phục",
+   "picture": "🦺",
+   "stress": "VEST",
+   "lineRef": "3"
+  },
+  {
+   "word": "manager",
+   "vi": "quản lý",
+   "picture": "👔",
+   "stress": "MANager",
+   "lineRef": "1"
+  },
+  {
+   "word": "help",
+   "vi": "giúp đỡ",
+   "picture": "🤝",
+   "stress": "HELP",
+   "lineRef": "5"
+  }
+ ],
+ "soundFocus": {
+  "target": "final-consonants",
+  "titleVi": "Âm cuối",
+  "titleEn": "Final sounds",
+  "tipVi": "Giữ rõ âm cuối của từ: t trong vest và shift, p trong help.",
+  "items": [
+   "vest",
+   "shift",
+   "help"
+  ],
+  "endings": {
+   "vest": "t",
+   "shift": "t",
+   "help": "p"
+  }
+ },
+ "roles": {
+  "you": {
+   "en": "Store helper",
+   "vi": "Nhân viên siêu thị"
+  },
+  "other": {
+   "en": "Manager",
+   "vi": "Quản lý"
+  }
+ },
+ "phrases": [
+  {
+   "id": "1",
+   "n": 1,
+   "en": "Hi Dave! Nice to meet you, manager.",
+   "vi": "Chào Dave! Rất vui được gặp anh quản lý.",
+   "keywords": [
+    "dave",
+    "meet",
+    "manager"
+   ]
+  },
+  {
+   "id": "2",
+   "n": 2,
+   "en": "I am ready for my first shift at the store.",
+   "vi": "Tôi sẵn sàng cho ca làm đầu tiên ở siêu thị.",
+   "keywords": [
+    "ready",
+    "shift",
+    "store"
+   ]
+  },
+  {
+   "id": "3",
+   "n": 3,
+   "en": "Where is my vest and name badge?",
+   "vi": "Áo gile và bảng tên của tôi ở đâu ạ?",
+   "keywords": [
+    "where",
+    "vest",
+    "badge"
+   ]
+  },
+  {
+   "id": "4",
+   "n": 4,
+   "en": "I have my vest and badge on now.",
+   "vi": "Tôi đã mặc áo gile và đeo bảng tên rồi ạ.",
+   "keywords": [
+    "vest",
+    "badge"
+   ]
+  },
+  {
+   "id": "5",
+   "n": 5,
+   "en": "Can you help me, please?",
+   "vi": "Bạn giúp tôi với được không?",
+   "keywords": [
+    "help"
+   ]
+  },
+  {
+   "id": "6",
+   "n": 6,
+   "en": "Got it! Thank you.",
+   "vi": "Tôi hiểu rồi! Cảm ơn.",
+   "keywords": [
+    "got",
+    "thank"
+   ]
+  },
+  {
+   "id": "7",
+   "n": 7,
+   "en": "Sorry, can you say that again?",
+   "vi": "Xin lỗi, bạn nói lại được không?",
+   "keywords": [
+    "say",
+    "again"
+   ]
+  },
+  {
+   "id": "8",
+   "n": 8,
+   "en": "One moment, please.",
+   "vi": "Xin chờ một chút ạ.",
+   "keywords": [
+    "moment"
+   ]
+  },
+  {
+   "id": "9",
+   "n": 9,
+   "en": "Where do I start my shift today?",
+   "vi": "Hôm nay tôi bắt đầu ca làm ở đâu ạ?",
+   "keywords": [
+    "where",
+    "start",
+    "shift"
+   ]
+  },
+  {
+   "id": "10",
+   "n": 10,
+   "en": "Sara will help me in the store.",
+   "vi": "Sara sẽ giúp tôi trong siêu thị.",
+   "keywords": [
+    "sara",
+    "help",
+    "store"
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "en": "In Canadian grocery stores, staff wear a store vest and a name badge so customers can spot them easily.",
+   "vi": "Ở siêu thị Canada, nhân viên mặc áo gile đồng phục và đeo bảng tên để khách dễ nhận ra."
+  },
+  {
+   "en": "Short lines like “Got it! Thank you.” and “Can you help me, please?” work on every shift.",
+   "vi": "Những câu ngắn như “Got it! Thank you.” và “Can you help me, please?” dùng được trong mọi ca làm."
+  }
+ ],
+ "dialogue": {
+  "title": {
+   "en": "Welcome to the store",
+   "vi": "Chào mừng đến siêu thị"
+  },
+  "character": "dave",
+  "lines": [
+   {
+    "speaker": "other",
+    "en": "Hi! Welcome to the store. I am Dave, the store manager. Thanks for coming early!",
+    "vi": "Chào bạn! Chào mừng đến siêu thị. Tôi là Dave, quản lý cửa hàng. Cảm ơn bạn đã đến sớm!"
+   },
+   {
+    "speaker": "you",
+    "phrase": "1"
+   },
+   {
+    "speaker": "other",
+    "en": "Are you ready for your first shift today? Your schedule is on the wall.",
+    "vi": "Bạn sẵn sàng cho ca làm đầu tiên hôm nay chưa? Lịch làm việc của bạn dán trên tường đó."
+   },
+   {
+    "speaker": "you",
+    "phrase": "2"
+   },
+   {
+    "speaker": "other",
+    "en": "Great! First, put on your store vest and your name badge.",
+    "vi": "Tuyệt! Trước tiên, mặc áo gile cửa hàng và đeo bảng tên nhé."
+   },
+   {
+    "speaker": "you",
+    "phrase": "3"
+   },
+   {
+    "speaker": "other",
+    "en": "Your vest and badge are in the back room by the manager desk and schedule board.",
+    "vi": "Áo gile và bảng tên của bạn ở phòng sau, cạnh bàn quản lý và bảng lịch làm."
+   },
+   {
+    "speaker": "you",
+    "phrase": "4"
+   },
+   {
+    "speaker": "other",
+    "en": "Good! Sara works this shift too, and she will help you in the store and cover during lunch.",
+    "vi": "Tốt! Sara cũng làm ca này, cô ấy sẽ giúp bạn trong cửa hàng và đứng thay lúc ăn trưa."
+   },
+   {
+    "speaker": "you",
+    "phrase": "9"
+   },
+   {
+    "speaker": "other",
+    "en": "Start near the produce section by the front checkout, and ask the manager or Sara if you need help.",
+    "vi": "Bắt đầu gần khu rau củ cạnh quầy tính tiền phía trước, cần giúp thì cứ hỏi quản lý hoặc Sara nhé."
+   },
+   {
+    "speaker": "you",
+    "phrase": "5"
+   },
+   {
+    "speaker": "other",
+    "en": "Of course! We always help each other on shift.",
+    "vi": "Chắc chắn rồi! Chúng tôi luôn giúp nhau trong ca làm."
+   },
+   {
+    "speaker": "you",
+    "phrase": "6"
+   }
+  ],
+  "gist": {
+   "line": 6,
+   "question": {
+    "vi": "Áo gile và bảng tên đang ở đâu?"
+   },
+   "options": [
+    {
+     "vi": "Ở phòng sau, cạnh bàn quản lý."
+    },
+    {
+     "vi": "Ở quầy thu ngân phía trước."
+    },
+    {
+     "vi": "Ở ngoài bãi đậu xe."
+    }
+   ],
+   "answer": 0
+  }
+ },
+ "chunks": [
+  "2",
+  "3",
+  "4",
+  "5",
+  "9"
+ ],
+ "listenPick": [
+  {
+   "phrase": "2",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Tôi sẵn sàng cho ca làm đầu tiên ở siêu thị."
+    },
+    {
+     "vi": "Áo gile và bảng tên của tôi ở đâu ạ?"
+    },
+    {
+     "vi": "Xin lỗi, bạn nói lại được không?"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "3",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Áo gile và bảng tên của tôi ở đâu ạ?"
+    },
+    {
+     "vi": "Hôm nay tôi bắt đầu ca làm ở đâu ạ?"
+    },
+    {
+     "vi": "Tôi hiểu rồi! Cảm ơn."
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "4",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Tôi đã mặc áo gile và đeo bảng tên rồi ạ."
+    },
+    {
+     "vi": "Bạn giúp tôi với được không?"
+    },
+    {
+     "vi": "Xin chờ một chút ạ."
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "5",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "9",
+   "kind": "meaning"
+  }
+ ],
+ "roleplays": [
+  {
+   "id": "market-first-shift",
+   "icon": "🛒",
+   "title": {
+    "en": "Meet manager Dave",
+    "vi": "Gặp quản lý Dave"
+   },
+   "goal": {
+    "en": "Greet Dave, get your vest and badge, and ask where to start your shift.",
+    "vi": "Chào Dave, lấy áo gile và bảng tên, và hỏi chỗ bắt đầu ca làm."
+   },
+   "character": "dave",
+   "mood": "greeting",
+   "turns": [
+    {
+     "other": {
+      "en": "Hi! Welcome to the store. I am Dave, the store manager.",
+      "vi": "Chào bạn! Chào mừng đến siêu thị. Tôi là Dave, quản lý."
+     },
+     "you": [
+      "1"
+     ],
+     "hint": {
+      "vi": "Chào Dave và nói rất vui được gặp"
+     },
+     "mood": "greeting"
+    },
+    {
+     "other": {
+      "en": "Are you ready for your first shift at the store?",
+      "vi": "Bạn sẵn sàng cho ca làm đầu tiên ở siêu thị chưa?"
+     },
+     "you": [
+      "2"
+     ],
+     "hint": {
+      "vi": "Nói bạn sẵn sàng cho ca làm đầu tiên ở siêu thị"
+     }
+    },
+    {
+     "other": {
+      "en": "Put on your vest and badge before your shift starts.",
+      "vi": "Mặc áo gile và đeo bảng tên trước khi bắt đầu ca nhé."
+     },
+     "you": [
+      "3"
+     ],
+     "hint": {
+      "vi": "Hỏi áo gile và bảng tên ở đâu"
+     },
+     "reply": {
+      "en": "Your vest and badge are right on the hook.",
+      "vi": "Áo gile và bảng tên ở ngay trên móc đó."
+     }
+    },
+    {
+     "other": {
+      "en": "Did you put on your vest and badge?",
+      "vi": "Bạn đã mặc áo gile và đeo bảng tên chưa?"
+     },
+     "you": [
+      "4"
+     ],
+     "hint": {
+      "vi": "Nói đã mặc áo gile và đeo bảng tên rồi"
+     }
+    },
+    {
+     "other": {
+      "en": "Great! Ask me where to start your shift.",
+      "vi": "Tuyệt! Hỏi tôi xem bắt đầu ca làm ở đâu nhé."
+     },
+     "you": [
+      "9"
+     ],
+     "hint": {
+      "vi": "Hỏi hôm nay bắt đầu ca làm ở đâu"
+     },
+     "reply": {
+      "en": "Start with Sara by the produce section. Ask for help anytime.",
+      "vi": "Bắt đầu với Sara ở khu rau củ. Cần giúp cứ hỏi nhé."
+     }
+    },
+    {
+     "other": {
+      "en": "Good luck on your first shift!",
+      "vi": "Chúc bạn ca làm đầu tiên thuận lợi!"
+     },
+     "you": [
+      "6"
+     ],
+     "hint": {
+      "vi": "Nói hiểu rồi và cảm ơn"
+     },
+     "mood": "happy"
+    }
+   ]
+  }
+ ],
+ "sos": {
+  "title": {
+   "en": "When you need help on shift",
+   "vi": "Khi cần giúp trong ca làm"
+  },
+  "phrases": [
+   "7",
+   "5",
+   "8"
+  ]
+ }
+}

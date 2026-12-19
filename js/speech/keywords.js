@@ -344,7 +344,7 @@ export function check(keywords, transcripts, exact, opts = {}) {
   if (!best) best = { heard: "", matched: [], missing: keywords.map(label), critical: null, pass: false };
   delete best._score;
   const ratio = n ? best.matched.length / n : 1;
-  best.heard = transcripts[0] || best.heard; // always show what was actually heard first
+  best.heard = best.heard || transcripts[0] || ""; // show the best-matching alternative
   best.nearMiss = !best.pass && !best.critical && best.matched.length > 0 && ratio >= 0.4;
   best.partial = best.nearMiss;
   return best;
