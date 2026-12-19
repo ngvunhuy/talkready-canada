@@ -189,7 +189,8 @@ function checkCritical(targetText, heardText, exact, keywords = []) {
     const wantsThree = tNums.some(n => n.val === "3" || (n.digits && n.digits.includes("3")));
     const wantsZero = /0|\bzero\b/i.test(targetText);
     const hNums = extractNumbers(heardText, !exact && wantsThree, wantsZero);
-    const isCodeOrTime = tNums.some(n => n.digits && n.digits.length >= 3) || /\d:\d\d/.test(targetText);
+    const isCodeOrTime = tNums.some(n => n.digits && n.digits.length >= 3) ||
+      hNums.some(n => n.digits && n.digits.length >= 3) || /\d:\d\d/.test(targetText);
     const tSeq = tNums.map(n => n.digits || n.val).join("");
     const hSeq = hNums.map(n => n.digits || n.val).join("");
     if (isCodeOrTime && tSeq && hSeq === tSeq) {
