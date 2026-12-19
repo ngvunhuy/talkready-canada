@@ -230,9 +230,11 @@ function once(Rec, lang, maxMs, onInterim, onOpen) {
         }, timing.finalGraceMs);
       } else if (interimAlts.length) {
         interimTimer = setTimeout(() => {
-          const alts = heardAlts();
           try { r.stop(); } catch (err) { /* ignore */ }
-          if (alts.length) settle(true, { transcripts: alts });
+          finalTimer = setTimeout(() => {
+            const alts = heardAlts();
+            if (alts.length) settle(true, { transcripts: alts });
+          }, timing.finalGraceMs);
         }, timing.interimSettleMs);
       }
     };
