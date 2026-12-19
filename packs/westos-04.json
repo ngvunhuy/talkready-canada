@@ -1,0 +1,552 @@
+{
+ "schemaVersion": 1,
+ "id": "westos-04",
+ "version": 1,
+ "status": "complete",
+ "icon": "📏",
+ "title": {
+  "en": "Westos 4 · Sizes and 2-for-1",
+  "vi": "Westos 4 · Cỡ bánh và 2-for-1"
+ },
+ "canDo": {
+  "en": "I can name all four pizza sizes (8, 10, 12, 14 inch), explain 2-for-1, and say one-topping prices.",
+  "vi": "Tôi có thể gọi tên cả 4 cỡ pizza (8, 10, 12, 14 inch), hiểu mua 2 tính tiền 1 và đọc giá bánh 1 nhân."
+ },
+ "taskOutcome": {
+  "en": "You named all four Westos pizza sizes and read the 2-for-1 one-topping prices.",
+  "vi": "Bạn đã gọi đúng 4 cỡ pizza Westos và đọc đúng giá 2-for-1 loại 1 nhân.",
+  "can": {
+   "en": "Name pizza sizes and 2-for-1 prices",
+   "vi": "Gọi tên cỡ pizza và giá 2-for-1"
+  }
+ },
+ "missions": [
+  {
+   "id": "pizza-sizes",
+   "en": "Look at the Westos pizza boxes and say the four sizes aloud: eight inch, ten inch, twelve inch, fourteen inch. Tap Done when you did it.",
+   "vi": "Nhìn các hộp pizza Westos và đọc to 4 cỡ bánh: eight inch, ten inch, twelve inch, fourteen inch. Làm xong thì chạm Xong."
+  }
+ ],
+ "hero": {
+  "character": "mike",
+  "scene": "cafe",
+  "hookEn": "Westos pizzas are 2-for-1 in four sizes: 8, 10, 12, and 14 inch.",
+  "hookVi": "Pizza Westos bán theo kiểu 2-for-1 với 4 cỡ: 8, 10, 12 và 14 inch."
+ },
+ "sceneCard": {
+  "place": {
+   "vi": "Quầy hộp pizza Westos"
+  },
+  "goal": {
+   "vi": "Hôm nay: học 4 cỡ bánh 8, 10, 12, 14 inch và giá 2-for-1."
+  }
+ },
+ "words": [
+  {
+   "word": "eight",
+   "vi": "tám (8 inch - nhỏ)",
+   "picture": "8️⃣",
+   "stress": "EIGHT",
+   "lineRef": "2"
+  },
+  {
+   "word": "ten",
+   "vi": "mười (10 inch - vừa)",
+   "picture": "🔟",
+   "stress": "TEN",
+   "lineRef": "3"
+  },
+  {
+   "word": "twelve",
+   "vi": "mười hai (12 inch - lớn)",
+   "picture": "📏",
+   "stress": "TWELVE",
+   "lineRef": "4"
+  },
+  {
+   "word": "fourteen",
+   "vi": "mười bốn (14 inch - đại)",
+   "picture": "📐",
+   "stress": "fourTEEN",
+   "lineRef": "5"
+  },
+  {
+   "word": "inch",
+   "vi": "inch (đơn vị cỡ bánh)",
+   "picture": "🍕",
+   "stress": "INCH",
+   "lineRef": "1"
+  },
+  {
+   "word": "topping",
+   "vi": "nhân phủ pizza",
+   "picture": "🧀",
+   "stress": "TOPping",
+   "lineRef": "2"
+  }
+ ],
+ "soundFocus": {
+  "target": "final-clusters",
+  "titleVi": "Cụm âm cuối",
+  "titleEn": "Final clusters",
+  "tipVi": "Nói đủ cả hai phụ âm cuối, không nuốt âm t: first, next, crust.",
+  "items": [
+   "first",
+   "next",
+   "crust"
+  ],
+  "endings": {
+   "first": "st",
+   "next": "st",
+   "crust": "st"
+  }
+ },
+ "roles": {
+  "you": {
+   "en": "Kitchen helper",
+   "vi": "Phụ bếp"
+  },
+  "other": {
+   "en": "Manager",
+   "vi": "Quản lý"
+  }
+ },
+ "phrases": [
+  {
+   "id": "1",
+   "n": 1,
+   "en": "We have eight, ten, twelve, and fourteen inch pizzas.",
+   "vi": "Chúng tôi có pizza cỡ 8, 10, 12 và 14 inch.",
+   "keywords": [
+    [
+     "eight",
+     "8"
+    ],
+    [
+     "ten",
+     "10"
+    ],
+    [
+     "twelve",
+     "12"
+    ],
+    [
+     "fourteen",
+     "14"
+    ],
+    "inch"
+   ]
+  },
+  {
+   "id": "2",
+   "n": 2,
+   "en": "Eight inch one topping is twenty ninety-five.",
+   "vi": "Cỡ 8 inch một nhân là 20 đô 95.",
+   "keywords": [
+    [
+     "eight",
+     "8"
+    ],
+    "inch",
+    "topping",
+    [
+     "twenty",
+     "20"
+    ],
+    [
+     "ninety-five",
+     "95"
+    ]
+   ]
+  },
+  {
+   "id": "3",
+   "n": 3,
+   "en": "Ten inch one topping is twenty-five ninety-five.",
+   "vi": "Cỡ 10 inch một nhân là 25 đô 95.",
+   "keywords": [
+    [
+     "ten",
+     "10"
+    ],
+    "inch",
+    "topping",
+    [
+     "twenty-five",
+     "25"
+    ],
+    [
+     "ninety-five",
+     "95"
+    ]
+   ]
+  },
+  {
+   "id": "4",
+   "n": 4,
+   "en": "Twelve inch one topping is thirty ninety-five.",
+   "vi": "Cỡ 12 inch một nhân là 30 đô 95.",
+   "keywords": [
+    [
+     "twelve",
+     "12"
+    ],
+    "inch",
+    "topping",
+    [
+     "thirty",
+     "30"
+    ],
+    [
+     "ninety-five",
+     "95"
+    ]
+   ]
+  },
+  {
+   "id": "5",
+   "n": 5,
+   "en": "Fourteen inch one topping is thirty-five ninety-five.",
+   "vi": "Cỡ 14 inch một nhân là 35 đô 95.",
+   "keywords": [
+    [
+     "fourteen",
+     "14"
+    ],
+    "inch",
+    "topping",
+    [
+     "thirty-five",
+     "35"
+    ],
+    [
+     "ninety-five",
+     "95"
+    ]
+   ]
+  },
+  {
+   "id": "6",
+   "n": 6,
+   "en": "All pizzas are two for one with mozzarella and tomato sauce.",
+   "vi": "Tất cả pizza đều là 2-for-1 với phô mai mozzarella và sốt cà chua.",
+   "keywords": [
+    [
+     "two",
+     "2"
+    ],
+    "mozzarella",
+    "sauce"
+   ]
+  },
+  {
+   "id": "7",
+   "n": 7,
+   "en": "First the crust, next the sauce, then the topping.",
+   "vi": "Đầu tiên là đế bánh, tiếp theo là sốt, rồi đến nhân.",
+   "keywords": [
+    "first",
+    "crust",
+    "next",
+    "topping"
+   ]
+  },
+  {
+   "id": "8",
+   "n": 8,
+   "en": "Six inch dinner pizza is from eleven to three.",
+   "vi": "Pizza bữa trưa 6 inch bán từ 11 giờ đến 3 giờ.",
+   "keywords": [
+    [
+     "six",
+     "6"
+    ],
+    "inch",
+    "dinner"
+   ]
+  },
+  {
+   "id": "9",
+   "n": 9,
+   "en": "Sorry, what inch size?",
+   "vi": "Xin lỗi, cỡ mấy inch ạ?",
+   "keywords": [
+    "inch",
+    "size"
+   ]
+  },
+  {
+   "id": "10",
+   "n": 10,
+   "en": "Can you repeat the price, please?",
+   "vi": "Anh đọc lại giá giúp tôi được không?",
+   "keywords": [
+    "repeat",
+    "price"
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "en": "2-for-1 One Topping prices: 8\" $20.95 (twenty ninety-five), 10\" $25.95, 12\" $30.95, 14\" $35.95.",
+   "vi": "Giá 2-for-1 loại 1 nhân: 8\" $20.95, 10\" $25.95, 12\" $30.95, 14\" $35.95."
+  },
+  {
+   "en": "Every pizza comes with mozzarella and Original Tomato Sauce. 6\" Dinner Pizza (11am–3pm) has any two toppings with Greek or Caesar salad.",
+   "vi": "Mọi pizza đều có phô mai mozzarella và sốt cà chua nguyên bản. Pizza 6\" (11h–15h) có 2 nhân tùy chọn kèm salad Greek hoặc Caesar."
+  }
+ ],
+ "dialogue": {
+  "title": {
+   "en": "Four pizza sizes and 2-for-1",
+   "vi": "Bốn cỡ pizza và giá 2-for-1"
+  },
+  "lines": [
+   {
+    "speaker": "other",
+    "en": "Let us learn our four pizza sizes in the kitchen: eight, ten, twelve, and fourteen inch.",
+    "vi": "Mình học bốn cỡ pizza trong bếp nhé: 8, 10, 12 và 14 inch."
+   },
+   {
+    "speaker": "you",
+    "phrase": "1"
+   },
+   {
+    "speaker": "other",
+    "en": "Good! First the crust, next the sauce, then the topping. Remember all pizzas are two for one.",
+    "vi": "Tốt! Đầu tiên đế bánh, tiếp theo sốt, rồi nhân. Nhớ tất cả pizza đều là 2-for-1."
+   },
+   {
+    "speaker": "you",
+    "phrase": "7"
+   },
+   {
+    "speaker": "other",
+    "en": "What is the price for an eight inch one topping?",
+    "vi": "Cỡ 8 inch một nhân giá bao nhiêu?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "2"
+   },
+   {
+    "speaker": "other",
+    "en": "Right, twenty ninety-five for two eight inch small pizzas! Ten inch is medium — what is ten inch one topping?",
+    "vi": "Đúng, $20.95 cho hai bánh 8 inch nhỏ! 10 inch là cỡ vừa — giá 10 inch một nhân là bao nhiêu?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "3"
+   },
+   {
+    "speaker": "other",
+    "en": "Twenty-five ninety-five. Now twelve inch and fourteen inch one topping?",
+    "vi": "25 đô 95. Giờ cỡ 12 inch và 14 inch một nhân?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "4"
+   },
+   {
+    "speaker": "other",
+    "en": "And fourteen inch?",
+    "vi": "Và 14 inch?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "5"
+   },
+   {
+    "speaker": "other",
+    "en": "Thirty-five ninety-five. You know every size and price!",
+    "vi": "35 đô 95. Bạn thuộc hết cỡ và giá rồi!"
+   },
+   {
+    "speaker": "you",
+    "phrase": "6"
+   }
+  ],
+  "character": "mike",
+  "gist": {
+   "line": 12,
+   "options": [
+    {
+     "vi": "35 đô 95."
+    },
+    {
+     "vi": "25 đô 95."
+    },
+    {
+     "vi": "20 đô 95."
+    }
+   ],
+   "answer": 0,
+   "question": {
+    "vi": "Mike nhắc lại giá pizza 14 inch một nhân là bao nhiêu?"
+   }
+  }
+ },
+ "chunks": [
+  "1",
+  "2",
+  "3",
+  "4",
+  "5"
+ ],
+ "listenPick": [
+  {
+   "phrase": "1",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Chúng tôi có pizza cỡ 8, 10, 12 và 14 inch."
+    },
+    {
+     "vi": "Cỡ 8 inch một nhân là 20 đô 95."
+    },
+    {
+     "vi": "Pizza bữa trưa 6 inch bán từ 11 giờ đến 3 giờ."
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "2",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Cỡ 8 inch một nhân là 20 đô 95."
+    },
+    {
+     "vi": "Cỡ 10 inch một nhân là 25 đô 95."
+    },
+    {
+     "vi": "Cỡ 14 inch một nhân là 35 đô 95."
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "3",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Cỡ 10 inch một nhân là 25 đô 95."
+    },
+    {
+     "vi": "Cỡ 12 inch một nhân là 30 đô 95."
+    },
+    {
+     "vi": "Xin lỗi, cỡ mấy inch ạ?"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "4",
+   "kind": "meaning"
+  },
+  {
+   "phrase": "5",
+   "kind": "meaning"
+  }
+ ],
+ "roleplays": [
+  {
+   "id": "sizes-prices",
+   "icon": "📏",
+   "title": {
+    "en": "Quiz on sizes and prices",
+    "vi": "Kiểm tra cỡ bánh và giá"
+   },
+   "goal": {
+    "en": "Say the four inch sizes and the 2-for-1 one-topping prices.",
+    "vi": "Đọc đúng 4 cỡ inch và giá 2-for-1 loại 1 nhân."
+   },
+   "character": "mike",
+   "mood": "listening",
+   "turns": [
+    {
+     "other": {
+      "en": "What pizza sizes do we have?",
+      "vi": "Quán mình có những cỡ pizza nào?"
+     },
+     "you": [
+      "1"
+     ],
+     "hint": {
+      "vi": "Nói 8, 10, 12 và 14 inch"
+     }
+    },
+    {
+     "other": {
+      "en": "How much is an eight inch one topping?",
+      "vi": "Cỡ 8 inch một nhân bao nhiêu tiền?"
+     },
+     "you": [
+      "2"
+     ],
+     "hint": {
+      "vi": "Nói twenty ninety-five ($20.95)"
+     },
+     "reply": {
+      "en": "Right, eight inch is twenty ninety-five.",
+      "vi": "Đúng, 8 inch là $20.95."
+     }
+    },
+    {
+     "other": {
+      "en": "Ten inch is our medium pizza. How much is ten inch one topping?",
+      "vi": "10 inch là cỡ vừa. Giá 10 inch một nhân bao nhiêu?"
+     },
+     "you": [
+      "3"
+     ],
+     "hint": {
+      "vi": "Nói twenty-five ninety-five ($25.95)"
+     },
+     "reply": {
+      "en": "Good, medium ten inch is twenty-five ninety-five.",
+      "vi": "Tốt, cỡ vừa 10 inch là $25.95."
+     }
+    },
+    {
+     "other": {
+      "en": "How much is twelve inch one topping?",
+      "vi": "Cỡ 12 inch một nhân giá sao?"
+     },
+     "you": [
+      "4"
+     ],
+     "hint": {
+      "vi": "Nói thirty ninety-five ($30.95)"
+     }
+    },
+    {
+     "other": {
+      "en": "Last one: fourteen inch one topping?",
+      "vi": "Cỡ cuối: 14 inch một nhân?"
+     },
+     "you": [
+      "5"
+     ],
+     "hint": {
+      "vi": "Nói thirty-five ninety-five ($35.95)"
+     },
+     "mood": "happy"
+    }
+   ]
+  }
+ ],
+ "sos": {
+  "title": {
+   "en": "When you miss a size or price",
+   "vi": "Khi không nghe rõ cỡ bánh hoặc giá"
+  },
+  "phrases": [
+   "9",
+   "10",
+   "1"
+  ]
+ }
+}
