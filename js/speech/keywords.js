@@ -127,11 +127,11 @@ export function extractNumbers(text, allowTree = false) {
         continue;
       }
     }
-    if (t === "oh") {
+    if (t === "oh" || t === "o") {
       const prev = toks[i - 1], nxt = toks[i + 1];
-      const isNum = x => x && (/^\d+$/.test(x) || x in NUM_WORDS || x === "oh");
+      const isNum = x => x && (/^\d+$/.test(x) || x in NUM_WORDS || x === "oh" || x === "o");
       if (isNum(prev) && isNum(nxt)) {
-        out.push({ val: "0", digits: "0", label: "oh" });
+        out.push({ val: "0", digits: "0", label: t });
         continue;
       }
     }
@@ -187,12 +187,11 @@ function checkCritical(targetText, heardText, exact, keywords = []) {
   if (tNums.length) {
     const wantsThree = tNums.some(n => n.val === "3" || (n.digits && n.digits.includes("3")));
     const hNums = extractNumbers(heardText, !exact && wantsThree);
-    const isCodeOrTime = tNums.some(n => n.digits && n.digits.length >= 3) ||
-      hNums.some(n => n.digits && n.digits.length >= 3) || /\d:\d\d/.test(targetText);
     const tSeq = tNums.map(n => n.digits || n.val).join("");
     const hSeq = hNums.map(n => n.digits || n.val).join("");
-    if (isCodeOrTime && tSeq && hSeq === tSeq) {
-      // Exact digit-sequence match for phone/code numbers ("306-555-0142") or colon times ("3:30" vs "330" / "half past three")
+    const isPhoneOrTime = (tSeq.length >= 7 && hSeq.length >= 7) || /\d:\d\d/.test(targetText) || /\d:\d\d/.test(heardText);
+    if (isPhoneOrTime && tSeq && hSeq === tSeq) {
+      // Exact digit-sequence match for phone numbers (>=7 digits) or colon times ("3:30" vs "330" / "half past three", "8:05" vs "eight oh five")
     } else {
       const tVals = new Set(tNums.map(n => n.val));
       const hVals = new Set(hNums.map(n => n.val));
