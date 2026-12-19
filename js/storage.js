@@ -94,6 +94,7 @@ if (db) {
 
 let active = null; // { id, guest }
 let guestConfig = {}; // admin overrides for the guest session (e.g. Simple mode): memory only, dropped with the session
+let deviceMem = {}; // device-local state (e.g. working speech lang, last speech diag) during Guest session: memory only
 export const state = defaults();
 
 function replaceState(next) {
@@ -152,6 +153,22 @@ export function clearLessonResume(packId) {
   save();
 }
 
+// ---- device-local preferences & diagnostics (never uploaded; Guest keeps them in memory only) ----
+export function getDevice(key) {
+  if (isGuest()) return key in deviceMem ? clone(deviceMem[key]) : null;
+  return isObj(db.device) && key in db.device ? clone(db.device[key]) : null;
+}
+export function setDevice(key, val) {
+  const drop = val === undefined || val === null;
+  if (isGuest()) {
+    if (drop) delete deviceMem[key]; else deviceMem[key] = clone(val);
+    return;
+  }
+  if (!isObj(db.device)) db.device = {};
+  if (drop) delete db.device[key]; else db.device[key] = clone(val);
+  try { writeDb(db); } catch (e) { /* storage full or private mode */ }
+}
+
 // ---- saving ----
 let timer = null;
 export function save() {
@@ -184,6 +201,7 @@ function leave() {
   if (active && !active.guest) db.data[active.id] = clone(state);
   active = null;
   guestConfig = {};
+  deviceMem = {};
   replaceState(defaults());
   try { sessionStorage.removeItem(SESSION); } catch (e) { /* ignore */ }
 }
@@ -293,6 +311,7 @@ export function wipeAllData() {
   clearTimeout(timer); timer = null;
   active = null;
   pendingV1 = null;
+  deviceMem = {};
   replaceState(defaults());
   db = emptyDb();
   try { sessionStorage.removeItem(SESSION); } catch (e) { /* ignore */ }
@@ -357,6 +376,7 @@ export function importBackup(b) {
   }
   // Older backups have no admin config: keep this device's one.
   next.admin = cleanAdmin(clone(b.adminConfig || db.admin));
+  if (isObj(db.device)) next.device = clone(db.device);
   for (const id of Object.keys(next.admin.profiles)) if (!next.data[id]) delete next.admin.profiles[id];
   clearTimeout(timer); timer = null;
   writeDb(next); // throws on failure, before anything in memory changes
