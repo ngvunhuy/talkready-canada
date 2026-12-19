@@ -40,4 +40,5 @@ export async function renderOnboarding(root, go) {
     root.querySelector("#hook-go").onclick = () => go("#/lesson/" + pack.id);
     speak("Great job!");
   }
+  return { destroy() { if (widget) { widget.destroy(); widget = null; } } };
 }
