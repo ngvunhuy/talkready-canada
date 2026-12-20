@@ -46,6 +46,7 @@ export default {
       const stepEl = body.querySelector("#pattern-step");
       widget = mountSpeakCheck(body.querySelector("#pat-box"), {
         phrases: [ex], line, bar: body.querySelector("#pat-bar"),
+        requireAll: true,
         autoAdvanceMs: 1200,
         onResult: st => {
           if (!stepEl) return;

@@ -116,6 +116,10 @@
    "en": "I am ready.",
    "vi": "Tôi sẵn sàng rồi.",
    "keywords": [
+    [
+     "i am",
+     "i'm"
+    ],
     "ready"
    ]
   },
@@ -126,6 +130,10 @@
    "en": "I am new here.",
    "vi": "Tôi mới tới đây.",
    "keywords": [
+    [
+     "i am",
+     "i'm"
+    ],
     "new",
     "here"
    ]
@@ -137,6 +145,10 @@
    "en": "I am good, thank you.",
    "vi": "Tôi khoẻ, cảm ơn bạn.",
    "keywords": [
+    [
+     "i am",
+     "i'm"
+    ],
     "good",
     "thank"
    ]
@@ -148,6 +160,10 @@
    "en": "I am okay.",
    "vi": "Tôi ổn.",
    "keywords": [
+    [
+     "i am",
+     "i'm"
+    ],
     "okay"
    ]
   },

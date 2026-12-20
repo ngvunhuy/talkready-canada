@@ -137,7 +137,12 @@
    "en": "My name is Mai.",
    "vi": "Tên tôi là Mai.",
    "keywords": [
-    "name"
+    "name",
+    [
+     "is",
+     "name's"
+    ],
+    "mai"
    ]
   },
   {

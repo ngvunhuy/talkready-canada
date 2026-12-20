@@ -65,8 +65,9 @@ export const heardBox = (r, typed) => '<div class="heard"><div class="heard-labe
   '<div class="heard-text">“' + esc(r.heard || "…") + "”</div>" + chips(r) + "</div>";
 
 // opts.accept: extra keyword sets that also count as a pass (e.g. repair + confirm on off-script turns).
-export function judge(keywords, transcripts, accept, exact, target) {
-  const r = check(keywords, transcripts, exact, target ? { target } : {});
+export function judge(keywords, transcripts, accept, exact, target, requireAll) {
+  const checkOpts = Object.assign({}, target ? { target } : {}, requireAll ? { requireAll: true } : {});
+  const r = check(keywords, transcripts, exact, checkOpts);
   if (r.pass || !accept) return r;
   for (const ks of accept) {
     const a = check(ks, transcripts, exact);
@@ -139,7 +140,7 @@ export function mountFallback(el, opts) {
       const text = input.value.trim();
       if (!text) { $("#sc-type-msg").innerHTML = lbl("Type a few words first.", "Hãy gõ vài từ trước."); return; }
       unlockTing();
-      renderTyped(judge(keywords, [text], opts.accept, opts.exact, modelText));
+      renderTyped(judge(keywords, [text], opts.accept, opts.exact, modelText, opts.requireAll));
     };
     $("#sc-check").onclick = submit;
     input.onkeydown = e => { if (e.key === "Enter") submit(); };
@@ -230,7 +231,7 @@ export function mountSpeakCheck(el, opts) {
   }
 
   function handleTranscripts(clean, lang, engine) {
-    const r = judge(keywords, clean, opts.accept, opts.exact, modelText);
+    const r = judge(keywords, clean, opts.accept, opts.exact, modelText, opts.requireAll);
     r.transcripts = clean;
     r.lang = lang || "en";
     r.engine = engine || "whisper";

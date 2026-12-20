@@ -134,7 +134,8 @@
    "en": "Yes, please.",
    "vi": "Vâng, làm ơn.",
    "keywords": [
-    "yes"
+    "yes",
+    "please"
    ]
   },
   {
@@ -167,6 +168,7 @@
    "vi": "Vâng, nó nóng.",
    "keywords": [
     "yes",
+    "is",
     "hot"
    ]
   },

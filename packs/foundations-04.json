@@ -116,7 +116,8 @@
    "en": "One, please.",
    "vi": "Một cái, làm ơn.",
    "keywords": [
-    "one"
+    "one",
+    "please"
    ]
   },
   {
@@ -127,7 +128,8 @@
    "vi": "Hai cái ly, làm ơn.",
    "keywords": [
     "two",
-    "cups"
+    "cups",
+    "please"
    ]
   },
   {
@@ -137,7 +139,8 @@
    "en": "Three, please.",
    "vi": "Ba cái, làm ơn.",
    "keywords": [
-    "three"
+    "three",
+    "please"
    ]
   },
   {
