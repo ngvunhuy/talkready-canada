@@ -4,8 +4,8 @@ import { backupControls, wireBackup } from "./backup.js";
 import { profileAvatar } from "./profiles.js";
 import * as srs from "../srs.js";
 import { recheckGoal, toMinutes, totalPracticeSeconds } from "../retention.js";
-import { supported as recSupported, listen as listenRec, stop as stopRec, getLastDiag } from "../speech/recognition.js";
-import { supported as ttsSupported, releaseAudio } from "../speech/tts.js";
+import { supported as recSupported, listen as listenRec, stop as stopRec, getLastDiag, getDiagHistory } from "../speech/recognition.js";
+import { supported as ttsSupported, releaseAudio, isAudioReadyForMic, prepareAudioForMic } from "../speech/tts.js";
 import { goalRing, weekStrip } from "./home.js";
 import { goalProgress } from "../retention.js";
 import { esc, bi, biVi, button, confirmBi } from "./dom.js";
@@ -143,22 +143,56 @@ function stat(icon, n, en, vi) {
   return '<div class="stat"><span class="stat-ico" aria-hidden="true">' + icon + "</span><b>" + n + "</b><span>" + bi(en, vi) + "</span></div>";
 }
 
+function shortTime(iso) {
+  if (!iso || typeof iso !== "string") return "—";
+  const m = /T(\d\d:\d\d:\d\d)/.exec(iso);
+  return m ? m[1] : iso.slice(0, 19);
+}
+
+function statusBadge(d, t) {
+  if (d.ok) return '<span class="diag-ok">✓ OK</span>';
+  if (d.callerAborted || d.error === "caller-aborted") {
+    return '<span class="diag-abort">⏹ ' + t("caller-aborted", "đã huỷ") + "</span>";
+  }
+  return '<span class="diag-err">⚠ ' + esc(d.error || "error") + "</span>";
+}
+
+function diagHistoryHTML(hist, viFirst) {
+  if (!Array.isArray(hist) || !hist.length) return "";
+  const t = viFirst ? biVi : bi;
+  const ms = v => (typeof v === "number" ? v + "ms" : "—");
+  const rows = hist.map(e => {
+    const tm = e.timing || {};
+    const gap = typeof e.gapSincePrevOnendMs === "number" ? e.gapSincePrevOnendMs : tm.gapSincePrevOnendMs;
+    const text = (e.final && e.final[0]) || (e.alternatives && e.alternatives[0]) || (e.interim && e.interim[0]) || "—";
+    const retryTag = e.retry ? ' <span class="diag-tag">' + t("retry", "thử lại") + "</span>" : "";
+    return '<li class="diag-hist-item" data-attempt="' + esc(String(e.attempt || "")) + '">' +
+      '<div class="diag-hist-top"><b>#' + esc(String(e.attempt || "?")) + "</b> " + statusBadge(e, t) + retryTag +
+        ' <span class="diag-meta">' + esc(shortTime(e.at)) + " · <code>" + esc(e.lang || "—") + "</code> · gap " + ms(gap) + " · " + ms(tm.totalMs) + "</span></div>" +
+      '<div class="diag-hist-txt">' + esc(text) + "</div></li>";
+  }).join("");
+  return '<div class="diag-history" id="me-diag-history">' +
+    '<div class="diag-hist-head">' + t("Recent attempts (" + hist.length + "/10)", "Các lần thử gần nhất (" + hist.length + "/10)") + "</div>" +
+    '<ol class="diag-hist-list">' + rows + "</ol></div>";
+}
+
 function diagHTML(d, viFirst) {
   const t = viFirst ? biVi : bi;
-  if (!d) return '<p class="tiny muted" id="me-diag-empty">' + t("No speech check recorded yet.", "Chưa có kết quả kiểm tra mic nào.") + "</p>";
-  const tm = d.timing || {};
+  const hist = getDiagHistory();
+  if (!d && !hist.length) return '<p class="tiny muted" id="me-diag-empty">' + t("No speech check recorded yet.", "Chưa có kết quả kiểm tra mic nào.") + "</p>";
+  const cur = d || hist[hist.length - 1];
+  const tm = cur.timing || {};
+  const gap = typeof cur.gapSincePrevOnendMs === "number" ? cur.gapSincePrevOnendMs : tm.gapSincePrevOnendMs;
   const ms = v => (typeof v === "number" ? v + "ms" : "—");
   const list = arr => (Array.isArray(arr) && arr.length ? arr.map(esc).join(" · ") : "—");
-  const status = d.ok
-    ? '<span class="diag-ok">✓ OK</span>'
-    : '<span class="diag-err">⚠ ' + esc(d.error || "error") + "</span>";
+  const retryTag = cur.retry ? ' <span class="diag-tag">' + t("retry", "thử lại") + "</span>" : "";
   return '<dl class="diag-list">' +
-    "<div><dt>" + t("Status", "Trạng thái") + "</dt><dd>" + status + " · <code>" + esc(d.lang || "—") + "</code></dd></div>" +
-    "<div><dt>" + t("Final", "Kết quả cuối") + "</dt><dd>" + list(d.final) + "</dd></div>" +
-    "<div><dt>" + t("Interim", "Tạm nghe") + "</dt><dd>" + list(d.interim) + "</dd></div>" +
-    "<div><dt>" + t("Alternatives", "Các phương án") + "</dt><dd>" + list(d.alternatives) + "</dd></div>" +
-    "<div><dt>" + t("Timing", "Thời gian") + "</dt><dd>open " + ms(tm.startToOpenMs) + " · 1st " + ms(tm.openToFirstResultMs) + " · total " + ms(tm.totalMs) + "</dd></div>" +
-    "</dl>";
+    "<div><dt>" + t("Status", "Trạng thái") + "</dt><dd>" + statusBadge(cur, t) + retryTag + " · <code>" + esc(cur.lang || "—") + "</code></dd></div>" +
+    "<div><dt>" + t("Final", "Kết quả cuối") + "</dt><dd>" + list(cur.final) + "</dd></div>" +
+    "<div><dt>" + t("Interim", "Tạm nghe") + "</dt><dd>" + list(cur.interim) + "</dd></div>" +
+    "<div><dt>" + t("Alternatives", "Các phương án") + "</dt><dd>" + list(cur.alternatives) + "</dd></div>" +
+    "<div><dt>" + t("Timing", "Thời gian") + "</dt><dd>gap " + ms(gap) + " · open " + ms(tm.startToOpenMs) + " · 1st " + ms(tm.openToFirstResultMs) + " · total " + ms(tm.totalMs) + "</dd></div>" +
+    "</dl>" + diagHistoryHTML(hist, viFirst);
 }
 
 function speechCheckCard(viFirst) {
@@ -181,6 +215,7 @@ function wireSpeechCheck(root, viFirst) {
     const txt = btn.querySelector(".btn-txt");
     if (txt) txt.innerHTML = active ? t("Stop test", "Dừng thử") : t("Test mic (5s)", "Thử mic (5 giây)");
   };
+  prepareAudioForMic();
   btn.onclick = async () => {
     if (running) { stopRec(); return; }
     if (!recSupported) {
@@ -190,8 +225,10 @@ function wireSpeechCheck(root, viFirst) {
     running = true;
     setLabel(true);
     out.innerHTML = '<p class="tiny muted">' + t("Getting ready…", "Đang chuẩn bị…") + "</p>";
-    await releaseAudio();
-    if (!root.contains(btn)) { running = false; return; }
+    if (!isAudioReadyForMic()) {
+      await releaseAudio();
+      if (!root.contains(btn)) { running = false; return; }
+    }
     try {
       await listenRec({
         maxMs: 5000,
