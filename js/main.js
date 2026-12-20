@@ -8,6 +8,7 @@ import { renderStudyScript } from "./engine/steps/dialogue.js";
 import { speak, stop as stopSpeech } from "./speech/tts.js";
 import { warmPack } from "./speech/audio.js";
 import { abort as stopRec } from "./speech/recognition.js";
+import { abort as stopWhisper } from "./speech/whisper.js";
 import { renderOnboarding } from "./ui/onboarding.js";
 import { renderHome } from "./ui/home.js";
 import { renderLanding } from "./ui/landing.js";
@@ -72,7 +73,7 @@ let mapKept = false;
 async function route() {
   if (appUpdated) { save(); location.reload(); return; }
   if (current) { current.destroy(); current = null; }
-  stopSpeech(); stopRec();
+  stopSpeech(); stopWhisper(); stopRec();
   autoStart();
   let hash = location.hash || "#/";
   if (needsMigration()) hash = "#/migrate";

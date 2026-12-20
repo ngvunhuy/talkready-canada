@@ -1,16 +1,40 @@
 // Pre-recorded neural audio (audio/manifest.json, made by tools/generate_audio.py).
+// Prefers WebAudio (fetch + decodeAudioData + AudioBufferSourceNode) to avoid WebKit Bug 321436
+// (HTMLAudioElement playback wedging iOS SpeechRecognition), with automatic fallback to HTMLAudioElement.
 // speak() in tts.js plays a file first when the line has one; anything else falls back to speechSynthesis.
 import { controlled, keepOffline } from "../content-loader.js";
 const BASE = "audio/";
 let manifest = null, loading = null, el = null, token = 0, stopper = null, busy = false;
+let audioCtx = null, activeSource = null, lastUsedEngine = null;
+const decodedCache = new Map();
+const DECODED_MAX = 24;
 const quiet = new Set();
+
 // Watchdog for a file that never ends or errors: grace after the expected end, then re-checked while it still progresses.
 export const watchdog = { graceMs: 4000, pollMs: 2000 };
+// Runtime switch (default true: WebAudio primary, HTMLAudioElement fallback). Tests can toggle to exercise either path.
+export const playbackMode = { preferWebAudio: true };
+export const lastEngine = () => lastUsedEngine;
 
 // The player is detached from the DOM, so other modules ask here whether a recording is playing.
 export const playing = () => busy;
 // fn runs once when the current recording ends (or is stopped / fails). Runs at once if nothing is playing.
 export function afterLine(fn) { if (busy) quiet.add(fn); else fn(); }
+
+function getAudioContext() {
+  if (typeof window === "undefined") return null;
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return null;
+  if (!audioCtx || audioCtx.state === "closed") {
+    try { audioCtx = new AC(); } catch (e) { return null; }
+  }
+  return audioCtx;
+}
+
+function canUseWebAudio() {
+  return !!(playbackMode.preferWebAudio && typeof fetch === "function" &&
+    typeof window !== "undefined" && (window.AudioContext || window.webkitAudioContext));
+}
 
 // fresh: refetch even if loaded (an update may have regenerated lines). A failed refetch (HTTP error, network error or
 // bad JSON) keeps the manifest it had, and the next call tries again.
@@ -26,6 +50,7 @@ if (typeof window !== "undefined" && typeof fetch === "function") loadManifest()
 // current recording, not a pruned one (playLine waits for the refetch).
 let refreshing = null;
 export function manifestChanged() {
+  decodedCache.clear();
   const p = refreshing = loadManifest(true).finally(() => { if (refreshing === p) refreshing = null; });
   return p;
 }
@@ -47,10 +72,24 @@ export function entryFor(line) {
 }
 export const hasLine = line => !!entryFor(line);
 export const manifestReady = () => !!manifest;
-// Call inside a tap. iOS lets a media element play without a gesture only after a play() call made inside one; this
-// shared element then plays every later line, even after async work (waiting for the manifest, the voice check).
+
+// Call inside a tap. Unlocks WebAudio (preferred) or the shared HTMLAudioElement (fallback) on iOS.
 const SILENCE = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=";
 export function primeAudio() {
+  if (canUseWebAudio()) {
+    const ctx = getAudioContext();
+    if (ctx) {
+      try {
+        if (ctx.state === "suspended" && typeof ctx.resume === "function") ctx.resume().catch(() => {});
+        const buf = ctx.createBuffer(1, 1, 22050);
+        const src = ctx.createBufferSource();
+        src.buffer = buf;
+        src.connect(ctx.destination);
+        src.start(0);
+      } catch (e) { /* ignore */ }
+      return;
+    }
+  }
   if (typeof Audio === "undefined") return;
   el = el || new Audio();
   if (busy || !el.paused) return;
@@ -58,20 +97,92 @@ export function primeAudio() {
   const p = el.play();
   if (p && p.catch) p.catch(() => {});
 }
+
 // v: hash of the file's bytes (a re-render with new bytes gets a new URL); hash (synthesis inputs) for older manifests.
 export const urlFor = e => BASE + e.file + "?h=" + (e.v || e.hash);
 export const phraseLine = (pack, p) => (pack && p && p.id != null ? { pack: pack.id || pack, ref: "p-" + p.id } : null);
 
-// Resolves true when the file played to the end, false if it was stopped, null if it could not play (caller falls back).
-export function playLine(line, rate = 1) {
-  if (refreshing) {
-    const waitToken = ++token;
-    return refreshing.then(() => (waitToken === token ? playLine(line, rate) : false));
+function cacheDecoded(url, buf) {
+  if (decodedCache.has(url)) decodedCache.delete(url);
+  decodedCache.set(url, buf);
+  if (decodedCache.size > DECODED_MAX) {
+    const oldest = decodedCache.keys().next().value;
+    decodedCache.delete(oldest);
   }
-  const e = entryFor(line);
-  if (!e || typeof Audio === "undefined") return Promise.resolve(null);
-  stopAudio();
-  const my = ++token;
+}
+
+async function decodeUrl(ctx, url) {
+  if (decodedCache.has(url)) {
+    const hit = decodedCache.get(url);
+    decodedCache.delete(url);
+    decodedCache.set(url, hit);
+    return hit;
+  }
+  const res = await fetch(url);
+  if (!res.ok) throw new Error("audio " + res.status);
+  const raw = await res.arrayBuffer();
+  const decoded = await ctx.decodeAudioData(raw.slice(0));
+  cacheDecoded(url, decoded);
+  return decoded;
+}
+
+function playViaWebAudio(e, rate, my) {
+  const ctx = getAudioContext();
+  if (!ctx) return Promise.resolve(null);
+  const url = urlFor(e);
+  busy = true;
+  return new Promise(resolve => {
+    let done = false, timer = 0, src = null;
+    const finish = v => {
+      if (done) return;
+      done = true;
+      clearTimeout(timer);
+      if (src) {
+        src.onended = null;
+        try { src.stop(); } catch (err) { /* ignore */ }
+        try { src.disconnect(); } catch (err) { /* ignore */ }
+        if (activeSource === src) activeSource = null;
+        src = null;
+      }
+      if (my === token) {
+        busy = false;
+        stopper = null;
+        const fns = [...quiet];
+        quiet.clear();
+        fns.forEach(fn => fn());
+      }
+      resolve(my === token ? v : false);
+    };
+    stopper = () => finish(false);
+
+    (async () => {
+      try {
+        if (ctx.state === "suspended" && typeof ctx.resume === "function") {
+          await Promise.race([ctx.resume().catch(() => {}), new Promise(r => setTimeout(r, 300))]);
+          if (ctx.state !== "running") return finish(null);
+        }
+        if (done || my !== token) return finish(false);
+        const buf = await decodeUrl(ctx, url);
+        if (done || my !== token) return finish(false);
+        src = ctx.createBufferSource();
+        src.buffer = buf;
+        src.playbackRate.value = rate;
+        src.connect(ctx.destination);
+        activeSource = src;
+        lastUsedEngine = "webaudio";
+        src.onended = () => finish(true);
+        const durMs = ((buf.duration || e.seconds || 6) / rate) * 1000;
+        timer = setTimeout(() => finish(true), durMs + watchdog.graceMs);
+        src.start(0);
+      } catch (err) {
+        finish(null);
+      }
+    })();
+  });
+}
+
+function playViaElement(e, rate, my) {
+  if (typeof Audio === "undefined") return Promise.resolve(null);
   // One shared element: once a tap has started it, iOS lets it keep playing the following lines.
   el = el || new Audio();
   el.src = urlFor(e);
@@ -79,6 +190,7 @@ export function playLine(line, rate = 1) {
   el.defaultPlaybackRate = rate;
   if ("preservesPitch" in el) el.preservesPitch = true;
   busy = true;
+  lastUsedEngine = "element";
   return new Promise(resolve => {
     let done = false, timer = 0, last = 0; // stalled at 0 (unpaused, never started) is not progress
     const finish = v => {
@@ -104,11 +216,37 @@ export function playLine(line, rate = 1) {
   });
 }
 
+// Resolves true when the file played to the end, false if it was stopped, null if it could not play (caller falls back).
+export function playLine(line, rate = 1) {
+  if (refreshing) {
+    const waitToken = ++token;
+    return refreshing.then(() => (waitToken === token ? playLine(line, rate) : false));
+  }
+  const e = entryFor(line);
+  if (!e) return Promise.resolve(null);
+  stopAudio();
+  const my = ++token;
+  if (canUseWebAudio()) {
+    return playViaWebAudio(e, rate, my).then(res => {
+      if (res !== null || my !== token) return res;
+      return playViaElement(e, rate, my);
+    });
+  }
+  return playViaElement(e, rate, my);
+}
+
 export const audioElement = () => el;
 
 export function stopAudio() {
   if (stopper) { const s = stopper; stopper = null; s(); }
   token++;
+  if (activeSource) {
+    const src = activeSource;
+    activeSource = null;
+    src.onended = null;
+    try { src.stop(); } catch (e) { /* ignore */ }
+    try { src.disconnect(); } catch (e) { /* ignore */ }
+  }
   if (el) {
     el.onended = el.onerror = null;
     try { el.pause(); } catch (e) { /* ignore */ }
