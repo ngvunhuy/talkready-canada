@@ -1,0 +1,319 @@
+{
+ "schemaVersion": 1,
+ "id": "foundations-01",
+ "version": 1,
+ "stage": "A",
+ "status": "complete",
+ "icon": "🔊",
+ "title": {
+  "en": "Foundations 1 · Clear endings",
+  "vi": "Nền tảng 1 · Âm cuối rõ ràng"
+ },
+ "canDo": {
+  "en": "I can say short everyday words with clear ending sounds (yes, cup, sink, hot).",
+  "vi": "Tôi có thể nói các từ ngắn hằng ngày với âm cuối rõ ràng (yes, cup, sink, hot)."
+ },
+ "taskOutcome": {
+  "en": "You practiced clear ending sounds in yes, cup, sink, and hot.",
+  "vi": "Bạn đã luyện âm cuối rõ ràng trong các từ yes, cup, sink và hot.",
+  "can": {
+   "en": "Say clear ending sounds in short words",
+   "vi": "Nói rõ âm cuối trong các từ ngắn"
+  }
+ },
+ "hero": {
+  "character": "mai",
+  "scene": "cafe",
+  "hookEn": "Start slow: hear and repeat 4 short words with clear ending sounds.",
+  "hookVi": "Bắt đầu thật chậm: nghe và lặp lại 4 từ ngắn có âm cuối rõ ràng."
+ },
+ "sceneCard": {
+  "place": {
+   "vi": "Góc luyện phát âm"
+  },
+  "goal": {
+   "vi": "Hôm nay: nghe và lặp lại 4 từ ngắn rõ âm cuối (s, p, k, t)."
+  }
+ },
+ "roles": {
+  "you": {
+   "en": "Learner",
+   "vi": "Người học"
+  },
+  "other": {
+   "en": "Partner",
+   "vi": "Bạn luyện nói"
+  }
+ },
+ "sections": [
+  {
+   "id": "core",
+   "en": "Key phrases",
+   "vi": "Câu mẫu chính"
+  },
+  {
+   "id": "sos",
+   "en": "When you're stuck",
+   "vi": "Khi bạn bị kẹt"
+  }
+ ],
+ "words": [
+  {
+   "word": "yes",
+   "vi": "vâng / có",
+   "picture": "✅",
+   "stress": "YES",
+   "lineRef": "1"
+  },
+  {
+   "word": "cup",
+   "vi": "cái ly",
+   "picture": "🥤",
+   "stress": "CUP",
+   "lineRef": "2"
+  },
+  {
+   "word": "sink",
+   "vi": "bồn rửa",
+   "picture": "🚰",
+   "stress": "SINK",
+   "lineRef": "3"
+  },
+  {
+   "word": "hot",
+   "vi": "nóng",
+   "picture": "🔥",
+   "stress": "HOT",
+   "lineRef": "4"
+  }
+ ],
+ "soundFocus": {
+  "target": "final-consonants",
+  "titleVi": "Âm cuối",
+  "titleEn": "Final sounds",
+  "tipVi": "Giữ nhẹ âm cuối ở cuối từ: s trong yes, p trong cup, k trong sink, t trong hot.",
+  "items": [
+   "yes",
+   "cup",
+   "sink",
+   "hot"
+  ],
+  "endings": {
+   "yes": "s",
+   "cup": "p",
+   "sink": "k",
+   "hot": "t"
+  }
+ },
+ "patternCard": {
+  "pattern": {
+   "en": "Yes, ___.",
+   "vi": "Vâng, ___."
+  },
+  "tip": {
+   "en": "Say “Yes” clearly with the -s sound, then one short word.",
+   "vi": "Nói rõ âm -s cuối từ “Yes”, rồi thêm một từ ngắn."
+  },
+  "examples": [
+   {
+    "phrase": "1"
+   },
+   {
+    "phrase": "2"
+   },
+   {
+    "phrase": "4"
+   }
+  ]
+ },
+ "phrases": [
+  {
+   "id": "1",
+   "n": 1,
+   "section": "core",
+   "en": "Yes, please.",
+   "vi": "Vâng, làm ơn.",
+   "keywords": [
+    "yes",
+    "please"
+   ]
+  },
+  {
+   "id": "2",
+   "n": 2,
+   "section": "core",
+   "en": "Yes, one cup.",
+   "vi": "Vâng, một cái ly.",
+   "keywords": [
+    "yes",
+    "cup"
+   ]
+  },
+  {
+   "id": "3",
+   "n": 3,
+   "section": "core",
+   "en": "The sink is here.",
+   "vi": "Bồn rửa ở đây.",
+   "keywords": [
+    "sink",
+    "here"
+   ]
+  },
+  {
+   "id": "4",
+   "n": 4,
+   "section": "core",
+   "en": "Yes, it is hot.",
+   "vi": "Vâng, nó nóng.",
+   "keywords": [
+    "yes",
+    [
+     "it is",
+     "it's"
+    ],
+    "hot"
+   ]
+  },
+  {
+   "id": "5",
+   "n": 5,
+   "section": "sos",
+   "en": "Again, please.",
+   "vi": "Nói lại giúp tôi nhé.",
+   "keywords": [
+    "again"
+   ]
+  },
+  {
+   "id": "6",
+   "n": 6,
+   "section": "sos",
+   "en": "Slower, please.",
+   "vi": "Chậm hơn giúp tôi nhé.",
+   "keywords": [
+    "slower"
+   ]
+  }
+ ],
+ "dialogue": {
+  "title": {
+   "en": "Clear endings",
+   "vi": "Nghe âm cuối rõ"
+  },
+  "character": "ben",
+  "lines": [
+   {
+    "speaker": "other",
+    "en": "Do you want a cup?",
+    "vi": "Bạn có muốn một cái ly không?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "2"
+   },
+   {
+    "speaker": "other",
+    "en": "Careful, it is hot.",
+    "vi": "Cẩn thận, nó nóng đấy."
+   },
+   {
+    "speaker": "you",
+    "phrase": "4"
+   }
+  ],
+  "gist": {
+   "question": {
+    "vi": "Trong đoạn nghe có nhắc tới vật nào?"
+   },
+   "options": [
+    {
+     "vi": "Một cái ly nóng",
+     "icon": "🥤"
+    },
+    {
+     "vi": "Một chiếc xe buýt",
+     "icon": "🚌"
+    }
+   ],
+   "answer": 0,
+   "line": 0
+  }
+ },
+ "chunks": [
+  "1",
+  "2",
+  "3",
+  "4"
+ ],
+ "listenPick": [
+  {
+   "phrase": "1",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Vâng, làm ơn.",
+     "icon": "✅"
+    },
+    {
+     "vi": "Không, cảm ơn.",
+     "icon": "🙅"
+    },
+    {
+     "vi": "Chào buổi sáng.",
+     "icon": "🌅"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "2",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Vâng, một cái ly.",
+     "icon": "🥤"
+    },
+    {
+     "vi": "Một cái túi lớn.",
+     "icon": "🛍️"
+    },
+    {
+     "vi": "Hai đô la.",
+     "icon": "💵"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "3",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Bồn rửa ở đây.",
+     "icon": "🚰"
+    },
+    {
+     "vi": "Cửa ra ở kia.",
+     "icon": "🚪"
+    },
+    {
+     "vi": "Hẹn gặp lại.",
+     "icon": "👋"
+    }
+   ],
+   "answer": 0
+  }
+ ],
+ "roleplays": [],
+ "sos": {
+  "title": {
+   "en": "When you're stuck",
+   "vi": "Khi bạn bị kẹt"
+  },
+  "phrases": [
+   "5",
+   "6"
+  ]
+ }
+}

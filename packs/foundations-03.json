@@ -1,0 +1,295 @@
+{
+ "schemaVersion": 1,
+ "id": "foundations-03",
+ "version": 1,
+ "stage": "A",
+ "status": "complete",
+ "icon": "🙏",
+ "title": {
+  "en": "Foundations 3 · Please & thank you",
+  "vi": "Nền tảng 3 · Làm ơn & cảm ơn"
+ },
+ "canDo": {
+  "en": "I can say please, thank you, sorry, and you are welcome.",
+  "vi": "Tôi có thể nói làm ơn, cảm ơn, xin lỗi và không có gì."
+ },
+ "taskOutcome": {
+  "en": "You practiced Canada's four everyday polite words.",
+  "vi": "Bạn đã luyện bốn từ lịch sự hằng ngày ở Canada.",
+  "can": {
+   "en": "Use everyday polite words",
+   "vi": "Dùng các từ lịch sự hằng ngày"
+  }
+ },
+ "hero": {
+  "character": "mai",
+  "scene": "cafe",
+  "hookEn": "In Canada, “please”, “thank you”, and “sorry” open every door.",
+  "hookVi": "Ở Canada, “please”, “thank you” và “sorry” được dùng khắp mọi nơi."
+ },
+ "sceneCard": {
+  "place": {
+   "vi": "Giao tiếp lịch sự"
+  },
+  "goal": {
+   "vi": "Hôm nay: nghe và lặp lại 4 từ lịch sự quen thuộc nhất."
+  }
+ },
+ "roles": {
+  "you": {
+   "en": "Learner",
+   "vi": "Người học"
+  },
+  "other": {
+   "en": "Partner",
+   "vi": "Bạn luyện nói"
+  }
+ },
+ "sections": [
+  {
+   "id": "core",
+   "en": "Key phrases",
+   "vi": "Câu mẫu chính"
+  },
+  {
+   "id": "sos",
+   "en": "When you're stuck",
+   "vi": "Khi bạn bị kẹt"
+  }
+ ],
+ "words": [
+  {
+   "word": "please",
+   "vi": "làm ơn",
+   "picture": "🙏",
+   "stress": "PLEASE",
+   "lineRef": "1"
+  },
+  {
+   "word": "thank",
+   "vi": "cảm ơn",
+   "picture": "💐",
+   "stress": "THANK",
+   "lineRef": "2"
+  },
+  {
+   "word": "sorry",
+   "vi": "xin lỗi",
+   "picture": "🙇",
+   "stress": "SORry",
+   "lineRef": "3"
+  },
+  {
+   "word": "welcome",
+   "vi": "không có gì / chào đón",
+   "picture": "🤗",
+   "stress": "WELcome",
+   "lineRef": "4"
+  }
+ ],
+ "patternCard": {
+  "pattern": {
+   "en": "___, please. / Thank you!",
+   "vi": "___, làm ơn. / Cảm ơn bạn!"
+  },
+  "tip": {
+   "en": "Put “please” at the end of a request to sound warm and polite.",
+   "vi": "Đặt “please” ở cuối câu để lời nhờ nghe thật nhẹ nhàng và lịch sự."
+  },
+  "examples": [
+   {
+    "phrase": "1"
+   },
+   {
+    "phrase": "2"
+   },
+   {
+    "phrase": "4"
+   }
+  ]
+ },
+ "phrases": [
+  {
+   "id": "1",
+   "n": 1,
+   "section": "core",
+   "en": "One cup, please.",
+   "vi": "Một cái ly, làm ơn.",
+   "keywords": [
+    "cup",
+    "please"
+   ]
+  },
+  {
+   "id": "2",
+   "n": 2,
+   "section": "core",
+   "en": "Thank you!",
+   "vi": "Cảm ơn bạn!",
+   "keywords": [
+    "thank"
+   ]
+  },
+  {
+   "id": "3",
+   "n": 3,
+   "section": "core",
+   "en": "Sorry!",
+   "vi": "Xin lỗi!",
+   "keywords": [
+    "sorry"
+   ]
+  },
+  {
+   "id": "4",
+   "n": 4,
+   "section": "core",
+   "en": "You are welcome.",
+   "vi": "Không có gì đâu.",
+   "keywords": [
+    "welcome"
+   ]
+  },
+  {
+   "id": "5",
+   "n": 5,
+   "section": "sos",
+   "en": "Sorry, again please.",
+   "vi": "Xin lỗi, nói lại giúp tôi nhé.",
+   "keywords": [
+    "sorry",
+    "again"
+   ]
+  },
+  {
+   "id": "6",
+   "n": 6,
+   "section": "sos",
+   "en": "Slower, please.",
+   "vi": "Chậm hơn giúp tôi nhé.",
+   "keywords": [
+    "slower"
+   ]
+  }
+ ],
+ "dialogue": {
+  "title": {
+   "en": "Polite exchange",
+   "vi": "Trao đổi lịch sự"
+  },
+  "character": "ben",
+  "lines": [
+   {
+    "speaker": "you",
+    "phrase": "1"
+   },
+   {
+    "speaker": "other",
+    "en": "Here you go.",
+    "vi": "Của bạn đây."
+   },
+   {
+    "speaker": "you",
+    "phrase": "2"
+   },
+   {
+    "speaker": "other",
+    "en": "You are welcome.",
+    "vi": "Không có gì đâu."
+   }
+  ],
+  "gist": {
+   "question": {
+    "vi": "Người nói vừa xin gì một cách lịch sự?"
+   },
+   "options": [
+    {
+     "vi": "Một cái ly",
+     "icon": "🥤"
+    },
+    {
+     "vi": "Một tờ hoá đơn",
+     "icon": "🧾"
+    }
+   ],
+   "answer": 0,
+   "line": 0
+  }
+ },
+ "chunks": [
+  "1",
+  "2",
+  "3",
+  "4"
+ ],
+ "listenPick": [
+  {
+   "phrase": "2",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Cảm ơn bạn!",
+     "icon": "💐"
+    },
+    {
+     "vi": "Chào buổi sáng!",
+     "icon": "🌅"
+    },
+    {
+     "vi": "Một cái ly.",
+     "icon": "🥤"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "3",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Xin lỗi!",
+     "icon": "🙇"
+    },
+    {
+     "vi": "Tôi sẵn sàng.",
+     "icon": "🟢"
+    },
+    {
+     "vi": "Tên tôi là Mai.",
+     "icon": "🏷️"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "4",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Không có gì đâu.",
+     "icon": "🤗"
+    },
+    {
+     "vi": "Năm đô la.",
+     "icon": "💵"
+    },
+    {
+     "vi": "Tôi cần giúp đỡ.",
+     "icon": "🤝"
+    }
+   ],
+   "answer": 0
+  }
+ ],
+ "roleplays": [],
+ "sos": {
+  "title": {
+   "en": "When you're stuck",
+   "vi": "Khi bạn bị kẹt"
+  },
+  "phrases": [
+   "5",
+   "6"
+  ]
+ }
+}

@@ -142,7 +142,17 @@ for pid in idx["packs"]:
     for e in listen_pick_errors(p, pmap): errors.append(f"{pid}: {e}")
     lp_kinds = [(x.get("kind") or "meaning") if isinstance(x, dict) else "?" for x in (p.get("listenPick") or [])]
     lp_count["meaning"] += lp_kinds.count("meaning"); lp_count["discrimination"] += lp_kinds.count("discrimination"); lp_count["packs"] += bool(lp_kinds)
-    need(p.get("roleplays"), pid, "no roleplays")
+    if p.get("stage") == "A":
+        need(not p.get("roleplays"), pid, "Stage A micro-lessons must have no roleplays")
+        need(len(p.get("words") or []) == 4, pid, "Stage A micro-lessons must have 4 words")
+        pc = p.get("patternCard")
+        need(isinstance(pc, dict) and isinstance(pc.get("pattern"), dict) and pc["pattern"].get("en") and pc["pattern"].get("vi"), pid, "Stage A patternCard.pattern needs en + vi")
+        if isinstance(pc, dict):
+            if pc.get("tip") is not None: need(isinstance(pc["tip"], dict) and pc["tip"].get("en") and pc["tip"].get("vi"), pid, "patternCard.tip needs en + vi")
+            need(isinstance(pc.get("examples"), list) and pc["examples"], pid, "Stage A patternCard.examples missing")
+            for ex in pc.get("examples") or []: need(ref_ok(pmap, ex), pid, f"bad patternCard example {ex}")
+    else:
+        need(p.get("roleplays"), pid, "no roleplays")
     for rp in p.get("roleplays", []):
         need(rp.get("id") and rp.get("goal") and rp.get("turns"), pid, f"roleplay {rp.get('id')} needs id, goal, turns")
         if rp.get("role") is not None: need(isinstance(rp["role"], dict) and rp["role"].get("en") and rp["role"].get("vi"), pid, f"roleplay {rp.get('id')}: role needs en + vi")
@@ -538,6 +548,19 @@ if bakery:
     _btot = {w: sum(c.values()) for w, c in b_counts.items()}
     print(f"bakery recycling: {len(_btot)} words of bakery lessons 1-{BAKERY_RECYCLE_FROM} across {len(bakery)} bakery lessons (practised encounters only), "
           f"min {min(_btot.values())} (need {RECYCLE_MIN}), lowest: " + ", ".join(f"{w} {n}" for w, n in sorted(_btot.items(), key=lambda x: x[1])[:6]))
+foundations = [pid for pid in idx["packs"] if pid.startswith("foundations-")]
+if foundations:
+    f_packs = [json.loads((ROOT / f"{pid}.json").read_text()) for pid in foundations]
+    other_packs = [json.loads((ROOT / f"{pid}.json").read_text()) for pid in idx["packs"] if not pid.startswith("foundations-")]
+    f_words = [(i + 1, w["word"]) for i, p in enumerate(f_packs) for w in p.get("words") or []]
+    f_counts, f_errs = recycling_errors(f_packs + other_packs, f_words, minimum=RECYCLE_MIN)
+    errors.extend(f"foundations recycling: {e}" for e in f_errs)
+    for _, w in f_words:
+        in_other = sum(sum(practised(p, w).values()) for p in other_packs)
+        need(in_other >= 1, "foundations recycling", f"word {w!r} must recycle into at least one existing track pack")
+    _ftot = {w: sum(c.values()) for w, c in f_counts.items()}
+    print(f"foundations recycling: {len(_ftot)} words of foundations 1-{len(foundations)} across all tracks (practised encounters only), "
+          f"min {min(_ftot.values())} (need {RECYCLE_MIN}), lowest: " + ", ".join(f"{w} {n}" for w, n in sorted(_ftot.items(), key=lambda x: x[1])[:6]))
 hook = idx.get("hook", {})
 need(hook.get("pack") in idx["packs"], "index", "hook.pack must be a listed pack")
 if errors:
