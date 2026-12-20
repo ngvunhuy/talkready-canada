@@ -5,13 +5,17 @@
 import { state, save } from "../storage.js";
 import { cfg, isSimple } from "../admin-config.js";
 import * as rec from "../speech/recognition.js";
+import * as whisper from "../speech/whisper.js";
 import { releaseAudio, isAudioReadyForMic, prepareAudioForMic } from "../speech/tts.js";
 import { keywordsFor, check } from "../speech/keywords.js";
 import { esc, bi, biVi, button, listenRow } from "./dom.js";
 
+// Runtime switch: Whisper record+transcribe is primary; tests exercising Web Speech specifically can toggle preferWhisper.
+export const engineMode = { preferWhisper: true };
+
 // "Speech steps off": the learner's own setting or the admin switch forces self-check / type mode.
 export const speechStepsOff = () => !state.settings.recognition || !cfg("speech_recognition_enabled");
-export function canRecognize() { return rec.supported && !speechStepsOff(); }
+export function canRecognize() { return (whisper.isSupported() || rec.supported) && !speechStepsOff(); }
 
 const FAIL = {
   "no-speech": ["I didn't hear anything. Wait for “Listening…”, hold the phone closer, or choose how to continue.",
@@ -22,8 +26,12 @@ const FAIL = {
     "Chạm nút micro bên dưới để nói, hoặc chọn cách tiếp tục."],
   "audio-capture": ["No microphone was found. Say it aloud and tap “I said it”, or type your answer.",
     "Không tìm thấy micro. Hãy nói to rồi chạm “Tôi đã nói”, hoặc gõ câu trả lời."],
-  network: ["The speech check needs the internet right now. Say it aloud and tap “I said it”, or type your answer.",
-    "Kiểm tra giọng nói đang cần mạng. Hãy nói to rồi chạm “Tôi đã nói”, hoặc gõ câu trả lời."],
+  network: ["Online speech check is unavailable right now. Say it aloud and tap “I said it”, or type your answer.",
+    "Kiểm tra giọng nói trực tuyến hiện chưa dùng được. Hãy nói to rồi chạm “Tôi đã nói”, hoặc gõ câu trả lời."],
+  offline: ["You are offline. Lessons still work — say it aloud and tap “I said it”, or type your answer.",
+    "Bạn đang ngoại tuyến. Bài học vẫn hoạt động — hãy nói to rồi chạm “Tôi đã nói”, hoặc gõ câu trả lời."],
+  quota: ["Online speech check is busy right now. Say it aloud and tap “I said it”, or type your answer.",
+    "Kiểm tra giọng nói trực tuyến đang bận. Hãy nói to rồi chạm “Tôi đã nói”, hoặc gõ câu trả lời."],
   unsupported: ["The speech check doesn't work in this browser. Say it aloud and tap “I said it”, or type your answer.",
     "Trình duyệt này không kiểm tra giọng nói được. Hãy nói to rồi chạm “Tôi đã nói”, hoặc gõ câu trả lời."],
   nomatch: ["I heard you, but not the key words yet. Listen to the model, then choose how to continue.",
@@ -172,7 +180,7 @@ export function mountSpeakCheck(el, opts) {
   const viFirst = isSimple();
   let alive = true, run = 0;
 
-  function finish(result) { rec.abort(); opts.onDone && opts.onDone(result); }
+  function finish(result) { whisper.abort(); rec.abort(); opts.onDone && opts.onDone(result); }
   const selfPass = () => {
     const r = { self: true, pass: true, heard: "", matched: [], missing: [] };
     opts.onAttempt && opts.onAttempt(r);
@@ -209,43 +217,136 @@ export function mountSpeakCheck(el, opts) {
     $("#sc-type").onclick = () => fallback({ retry: () => startListening(), startType: true });
   }
 
-  // Iterative listen loop: at most one retry on an empty/no-speech result (after full teardown + cooldown
-  // with a visible "Listening again" state). Never retries on aborted; never recurses immediately.
-  // Gesture note: when prepareAudioForMic() has already released playback + elapsed settleMs and rec.isReady(),
-  // r.start() executes synchronously inside the tap handler. Remaining awaits occur only when:
-  // (1) model playback is still running at tap time (kept from v70 so model words are never truncated),
-  // (2) the post-playback audio settle window has not elapsed yet, or
-  // (3) a previous native SpeechRecognition session's onend + 500ms cooldown is still completing.
+  function handleTranscripts(clean, lang, engine) {
+    const r = judge(keywords, clean, opts.accept, opts.exact, modelText);
+    r.transcripts = clean;
+    r.lang = lang || "en";
+    r.engine = engine || "whisper";
+    r.partial = !!r.nearMiss;
+    if (r.critical) { opts.onAttempt && opts.onAttempt(r); return fallback({ code: "critical", heard: r, retry: () => startListening() }); }
+    if (!r.pass && !r.nearMiss) { opts.onAttempt && opts.onAttempt(r); return fallback({ code: "nomatch", heard: r, retry: () => startListening() }); }
+    opts.onAttempt && opts.onAttempt(r);
+    if (r.pass && opts.doneOnPass) return finish(r);
+    return renderResult(r);
+  }
+
+  async function runWhisper(my) {
+    const paintPrep = withSelfCheck => {
+      paint("speak", "preparing", "",
+        '<button class="btn primary mic preparing" id="sc-prep" disabled><span class="btn-ico" aria-hidden="true">⏳</span>' +
+          '<span class="btn-txt">' + lbl("Getting ready…", "Đang chuẩn bị…") + '</span><span class="mic-done tiny">' + lbl("Wait a moment", "Chờ một chút") + "</span></button>" +
+        (withSelfCheck ? '<div class="paths paths-1">' + button({ en: "I said it ✓", vi: "Tôi đã nói", kind: "path", id: "sc-done", viFirst }) + "</div>" : ""));
+      if (withSelfCheck) $("#sc-done").onclick = () => { run++; selfPass(); };
+    };
+    if (!isAudioReadyForMic()) {
+      paintPrep(false);
+      await releaseAudio();
+      if (!alive || my !== run) return { done: true };
+    }
+    paintPrep(true);
+    const onOpen = () => {
+      if (!alive || my !== run) return;
+      paint("speak", "listening", "",
+        '<button class="btn primary mic listening" id="sc-stop"><span class="btn-ico pulse" aria-hidden="true">🎤</span>' +
+          '<span class="btn-txt">' + lbl("Listening… speak now", "Đang nghe… hãy nói") + '</span><span class="mic-done tiny">' + lbl("Tap when you finish", "Nói xong thì chạm") + "</span></button>" +
+        '<div class="level-wrap"><div class="level-meter" id="sc-meter" role="meter" aria-label="Microphone level" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">' +
+          '<div class="level-bar" id="sc-meter-bar"></div></div></div>' +
+        '<div class="paths paths-1">' + button({ en: "I said it ✓", vi: "Tôi đã nói", kind: "path", id: "sc-done", viFirst }) + "</div>");
+      $("#sc-stop").onclick = () => whisper.stop();
+      $("#sc-done").onclick = () => { run++; selfPass(); };
+    };
+    const onLevel = level => {
+      if (!alive || my !== run) return;
+      const pct = Math.max(4, Math.min(100, Math.round(level * 100)));
+      const meter = $("#sc-meter"), barEl = $("#sc-meter-bar");
+      if (meter) meter.setAttribute("aria-valuenow", String(pct));
+      if (barEl) barEl.style.width = pct + "%";
+    };
+    const onTranscribing = () => {
+      if (!alive || my !== run) return;
+      paint("speak", "transcribing", "",
+        '<button class="btn primary mic preparing" id="sc-prep" disabled><span class="btn-ico" aria-hidden="true">⏳</span>' +
+          '<span class="btn-txt">' + lbl("Checking what you said…", "Đang kiểm tra câu nói…") + '</span><span class="mic-done tiny">' + lbl("Just a moment", "Chờ một chút") + "</span></button>" +
+        '<div class="paths paths-1">' + button({ en: "I said it ✓", vi: "Tôi đã nói", kind: "path", id: "sc-done", viFirst }) + "</div>");
+      $("#sc-done").onclick = () => { run++; selfPass(); };
+    };
+
+    try {
+      const listenOpts = {
+        prompt: modelText,
+        onOpen,
+        onLevel,
+        onTranscribing,
+      };
+      // Long multi-sentence role-play turns allow brief pauses between clauses without cutting off early.
+      if (opts.continuous) listenOpts.silenceMs = Math.max(whisper.timing.silenceMs, 2400);
+      const out = await whisper.listen(listenOpts);
+      if (!alive || my !== run) return { done: true };
+      const clean = (out.transcripts || []).filter(t => t && String(t).trim());
+      if (!clean.length) {
+        fallback({ code: "no-speech", retry: () => startListening() });
+        return { done: true };
+      }
+      handleTranscripts(clean, out.lang, "whisper");
+      return { done: true };
+    } catch (err) {
+      if (!alive || my !== run) return { done: true };
+      if (err && err.callerAborted) return { done: true };
+      const code = (err && err.code) || "other";
+      if (code === "not-allowed") {
+        renderTapToTalk(code);
+        return { done: true };
+      }
+      if (err && err.fallbackable) {
+        return { done: false, fallbackErr: err };
+      }
+      fallback({ code, retry: () => startListening() });
+      return { done: true };
+    }
+  }
+
+  // Iterative listen loop: Whisper primary when supported, falling back to Web Speech (if available) then 3-path fallback.
   async function startListening() {
     const my = ++run;
     opts.onStart && opts.onStart();
+
+    let degradedNote = "";
+    if (engineMode.preferWhisper && whisper.isSupported()) {
+      const wRes = await runWhisper(my);
+      if (wRes.done || !alive || my !== run) return;
+      const fe = wRes.fallbackErr || {};
+      const failKey = fe.offline ? "offline" : (fe.code === "quota" ? "quota" : "network");
+      if (!rec.supported) {
+        return fallback({ code: failKey, retry: () => startListening() });
+      }
+      degradedNote = '<p class="tiny muted" id="sc-degraded">' + (fe.offline
+        ? lbl("Offline: using device speech check.", "Ngoại tuyến: đang dùng kiểm tra giọng nói trên máy.")
+        : lbl("Online check unavailable: using device speech check.", "Kiểm tra trực tuyến tạm gián đoạn: đang dùng kiểm tra trên máy.")) + "</p>";
+    }
+
     for (let attempt = 0; attempt < 2; attempt++) {
       if (!alive || my !== run) return;
       const isRetry = attempt > 0;
       let stopped = false;
-      // Until the mic is really open (audio released AND recognition started) nothing invites speech: words said in
-      // that window would be lost. On retry, show visible "Listening again…" while teardown/cooldown finishes.
       const missed = isRetry ? '<p class="tiny muted" id="sc-missed">' + lbl("I didn't catch that.", "Mình chưa nghe rõ.") + "</p>" : "";
       const again = isRetry ? '<p class="tiny muted" id="sc-again">' + lbl("I didn't catch that. Say it once more.", "Mình chưa nghe rõ. Nói lại một lần nữa nhé.") + "</p>" : "";
       const prepLabel = isRetry ? lbl("Listening again…", "Đang nghe lại…") : lbl("Getting ready…", "Đang chuẩn bị…");
       paint("speak", isRetry ? "retrying" : "preparing", "",
         '<button class="btn primary mic preparing" id="sc-prep" disabled><span class="btn-ico" aria-hidden="true">⏳</span>' +
-          '<span class="btn-txt">' + prepLabel + '</span><span class="mic-done tiny">' + lbl("Wait a moment", "Chờ một chút") + "</span></button>" + missed);
-      // The live words sit next to the pulsing button (in the action bar when there is one): never below the fold.
+          '<span class="btn-txt">' + prepLabel + '</span><span class="mic-done tiny">' + lbl("Wait a moment", "Chờ một chút") + "</span></button>" + degradedNote + missed);
       const onOpen = () => {
         if (!alive || my !== run) return;
         paint("speak", "listening", "",
           '<button class="btn primary mic listening" id="sc-stop"><span class="btn-ico pulse" aria-hidden="true">🎤</span>' +
             '<span class="btn-txt">' + lbl("Listening… speak now", "Đang nghe… hãy nói") + '</span><span class="mic-done tiny">' + lbl("Tap when you finish", "Nói xong thì chạm") + "</span></button>" +
           '<div class="heard live"><div class="heard-label">' + lbl("I heard:", "Mình nghe được:") + "</div>" +
-            '<div class="heard-text" id="sc-live" aria-live="polite">…</div>' + again + "</div>" +
+            '<div class="heard-text" id="sc-live" aria-live="polite">…</div>' + degradedNote + again + "</div>" +
           '<div class="paths paths-1">' + button({ en: "I said it ✓", vi: "Tôi đã nói", kind: "path", id: "sc-done", viFirst }) + "</div>");
-        // Tapping the pulsing button ends the session but KEEPS what was heard (abort would throw it away).
         $("#sc-stop").onclick = () => { stopped = true; rec.stop(); };
         $("#sc-done").onclick = () => { run++; selfPass(); };
       };
       if (!isAudioReadyForMic()) {
-        await releaseAudio(); // wait for model playback to finish + settle before opening the mic (iOS)
+        await releaseAudio();
         if (!alive || my !== run) return;
       }
       let out = null, err = null;
@@ -264,26 +365,18 @@ export function mountSpeakCheck(el, opts) {
       if (!err) {
         const clean = (out.transcripts || []).filter(t => t && String(t).trim());
         if (!clean.length) {
-          if (!isRetry && !stopped) continue; // one retry after full teardown + cooldown (enforced by rec.listen)
+          if (!isRetry && !stopped) continue;
           return fallback({ code: "no-speech", retry: () => startListening() });
         }
-        const r = judge(keywords, clean, opts.accept, opts.exact, modelText);
-        r.transcripts = clean; r.lang = out.lang;
-        r.partial = !!r.nearMiss;
-        if (r.critical) { opts.onAttempt && opts.onAttempt(r); return fallback({ code: "critical", heard: r, retry: () => startListening() }); }
-        if (!r.pass && !r.nearMiss) { opts.onAttempt && opts.onAttempt(r); return fallback({ code: "nomatch", heard: r, retry: () => startListening() }); }
-        opts.onAttempt && opts.onAttempt(r);
-        if (r.pass && opts.doneOnPass) return finish(r);
-        return renderResult(r);
+        return handleTranscripts(clean, out.lang, "webspeech");
       }
 
       const code = (err && err.code) || "other";
-      // Never auto-retry on aborted (immediate or after-open) or permission errors: retry only on explicit user tap.
       if (code === "not-allowed" || code === "service-not-allowed" || code === "aborted") {
         return renderTapToTalk(code);
       }
       if (!isRetry && !stopped && failCode(code) === "no-speech") {
-        continue; // one retry after full teardown + cooldown (enforced by rec.listen)
+        continue;
       }
       return fallback({ code, retry: () => startListening() });
     }
@@ -311,8 +404,8 @@ export function mountSpeakCheck(el, opts) {
   }
 
   if (speechStepsOff()) fallback({ forced: true });
-  else if (!rec.supported) fallback({ code: "unsupported" });
+  else if (!canRecognize()) fallback({ code: "unsupported" });
   else if (opts.autoStart) startListening();
   else { renderIdle(); prepareAudioForMic(); }
-  return { destroy() { alive = false; run++; rec.abort(); } };
+  return { destroy() { alive = false; run++; whisper.abort(); rec.abort(); } };
 }

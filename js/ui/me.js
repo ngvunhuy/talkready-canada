@@ -5,6 +5,7 @@ import { profileAvatar } from "./profiles.js";
 import * as srs from "../srs.js";
 import { recheckGoal, toMinutes, totalPracticeSeconds } from "../retention.js";
 import { supported as recSupported, listen as listenRec, stop as stopRec, getLastDiag, getDiagHistory } from "../speech/recognition.js";
+import * as whisper from "../speech/whisper.js";
 import { supported as ttsSupported, releaseAudio, isAudioReadyForMic, prepareAudioForMic } from "../speech/tts.js";
 import { goalRing, weekStrip } from "./home.js";
 import { goalProgress } from "../retention.js";
@@ -18,7 +19,8 @@ import { openItems } from "../learning/weakness.js";
 
 export function renderMe(root, go) {
   if (isSimple()) return renderSimpleMe(root, go);
-  const recOn = recSupported && cfg("speech_recognition_enabled");
+  const speechCapable = whisper.isSupported() || recSupported;
+  const recOn = speechCapable && cfg("speech_recognition_enabled");
   const lessons = Object.values(state.packs).reduce((n, p) => n + (p.lessons || 0), 0);
   const me = activeProfile();
   root.innerHTML = '<div class="screen">' + profileCard(me) + '<h1>' + bi("My progress", "Tiến độ của tôi") + "</h1>" +
@@ -44,7 +46,7 @@ export function renderMe(root, go) {
       "<span>" + bi("Use speech recognition", "Dùng nhận diện giọng nói") + "</span></label>" +
     '<p class="tiny muted">' + (!cfg("speech_recognition_enabled")
       ? bi("Turned off in admin mode. You will self-check.", "Đã tắt trong chế độ quản trị. Bạn sẽ tự kiểm tra.")
-      : recSupported ? bi("Your browser sends speech to its own service to turn it into text. Turn off to self-check.", "Trình duyệt gửi giọng nói tới dịch vụ của nó để chuyển thành chữ. Tắt để tự kiểm tra.")
+      : speechCapable ? bi("Your voice clip is sent to Cloudflare to turn into text and is never stored. Turn off to self-check.", "Đoạn giọng nói của bạn được gửi tới Cloudflare để chuyển thành chữ và không bao giờ được lưu lại. Tắt để tự kiểm tra.")
       : bi("Not available in this browser. You will self-check instead.", "Trình duyệt này không hỗ trợ. Bạn sẽ tự kiểm tra.")) + "</p>" +
     (ttsSupported ? "" : '<p class="feedback try">' + bi("This browser cannot speak. Try Chrome or Safari.", "Trình duyệt này không đọc được. Hãy dùng Chrome hoặc Safari.") + "</p>") +
     speechCheckCard(false) +
@@ -157,18 +159,30 @@ function statusBadge(d, t) {
   return '<span class="diag-err">⚠ ' + esc(d.error || "error") + "</span>";
 }
 
+function fmtRms(v) {
+  return typeof v === "number" ? v.toFixed(3) : "—";
+}
+
+function fmtHttp(v) {
+  if (typeof v !== "number") return "—";
+  return v === 0 ? "offline/net" : "HTTP " + v;
+}
+
 function diagHistoryHTML(hist, viFirst) {
   if (!Array.isArray(hist) || !hist.length) return "";
   const t = viFirst ? biVi : bi;
   const ms = v => (typeof v === "number" ? v + "ms" : "—");
   const rows = hist.map(e => {
+    const eng = e.engine || "webspeech";
     const tm = e.timing || {};
-    const gap = typeof e.gapSincePrevOnendMs === "number" ? e.gapSincePrevOnendMs : tm.gapSincePrevOnendMs;
-    const text = (e.final && e.final[0]) || (e.alternatives && e.alternatives[0]) || (e.interim && e.interim[0]) || "—";
+    const text = e.transcript || (e.final && e.final[0]) || (e.alternatives && e.alternatives[0]) || (e.interim && e.interim[0]) || "—";
     const retryTag = e.retry ? ' <span class="diag-tag">' + t("retry", "thử lại") + "</span>" : "";
-    return '<li class="diag-hist-item" data-attempt="' + esc(String(e.attempt || "")) + '">' +
-      '<div class="diag-hist-top"><b>#' + esc(String(e.attempt || "?")) + "</b> " + statusBadge(e, t) + retryTag +
-        ' <span class="diag-meta">' + esc(shortTime(e.at)) + " · <code>" + esc(e.lang || "—") + "</code> · gap " + ms(gap) + " · " + ms(tm.totalMs) + "</span></div>" +
+    const meta = eng === "whisper"
+      ? esc(shortTime(e.at)) + " · rec " + ms(e.recordDurationMs) + " · rms " + fmtRms(e.rmsPeak) + " · lat " + ms(e.latencyMs) + " · " + esc(fmtHttp(e.httpStatus))
+      : esc(shortTime(e.at)) + " · <code>" + esc(e.lang || "—") + "</code> · gap " + ms(typeof e.gapSincePrevOnendMs === "number" ? e.gapSincePrevOnendMs : tm.gapSincePrevOnendMs) + " · " + ms(tm.totalMs);
+    return '<li class="diag-hist-item" data-attempt="' + esc(String(e.attempt || "")) + '" data-engine="' + esc(eng) + '">' +
+      '<div class="diag-hist-top"><b>#' + esc(String(e.attempt || "?")) + '</b> <span class="diag-eng">' + esc(eng) + "</span> " + statusBadge(e, t) + retryTag +
+        ' <span class="diag-meta">' + meta + "</span></div>" +
       '<div class="diag-hist-txt">' + esc(text) + "</div></li>";
   }).join("");
   return '<div class="diag-history" id="me-diag-history">' +
@@ -181,13 +195,21 @@ function diagHTML(d, viFirst) {
   const hist = getDiagHistory();
   if (!d && !hist.length) return '<p class="tiny muted" id="me-diag-empty">' + t("No speech check recorded yet.", "Chưa có kết quả kiểm tra mic nào.") + "</p>";
   const cur = d || hist[hist.length - 1];
+  const eng = cur.engine || "webspeech";
   const tm = cur.timing || {};
   const gap = typeof cur.gapSincePrevOnendMs === "number" ? cur.gapSincePrevOnendMs : tm.gapSincePrevOnendMs;
   const ms = v => (typeof v === "number" ? v + "ms" : "—");
   const list = arr => (Array.isArray(arr) && arr.length ? arr.map(esc).join(" · ") : "—");
   const retryTag = cur.retry ? ' <span class="diag-tag">' + t("retry", "thử lại") + "</span>" : "";
+  if (eng === "whisper") {
+    return '<dl class="diag-list">' +
+      "<div><dt>" + t("Engine", "Bộ nhận diện") + '</dt><dd><span class="diag-eng">whisper</span> ' + statusBadge(cur, t) + " · " + esc(fmtHttp(cur.httpStatus)) + "</dd></div>" +
+      "<div><dt>" + t("Transcript", "Nội dung nghe") + "</dt><dd>" + esc(cur.transcript || (cur.final && cur.final[0]) || "—") + "</dd></div>" +
+      "<div><dt>" + t("Audio", "Âm thanh") + "</dt><dd>rec " + ms(cur.recordDurationMs) + " · rms " + fmtRms(cur.rmsPeak) + " · lat " + ms(cur.latencyMs) + "</dd></div>" +
+      "</dl>" + diagHistoryHTML(hist, viFirst);
+  }
   return '<dl class="diag-list">' +
-    "<div><dt>" + t("Status", "Trạng thái") + "</dt><dd>" + statusBadge(cur, t) + retryTag + " · <code>" + esc(cur.lang || "—") + "</code></dd></div>" +
+    "<div><dt>" + t("Status", "Trạng thái") + '</dt><dd><span class="diag-eng">' + esc(eng) + "</span> " + statusBadge(cur, t) + retryTag + " · <code>" + esc(cur.lang || "—") + "</code></dd></div>" +
     "<div><dt>" + t("Final", "Kết quả cuối") + "</dt><dd>" + list(cur.final) + "</dd></div>" +
     "<div><dt>" + t("Interim", "Tạm nghe") + "</dt><dd>" + list(cur.interim) + "</dd></div>" +
     "<div><dt>" + t("Alternatives", "Các phương án") + "</dt><dd>" + list(cur.alternatives) + "</dd></div>" +
@@ -201,7 +223,7 @@ function speechCheckCard(viFirst) {
     '<div class="label">🎤 ' + t("Speech check", "Kiểm tra mic") + "</div>" +
     '<div id="me-diag-body" aria-live="polite">' + diagHTML(getLastDiag(), viFirst) + "</div>" +
     button({ en: "Test mic (5s)", vi: "Thử mic (5 giây)", icon: "🎤", kind: "secondary", id: "me-mic-test", viFirst }) +
-    '<p class="tiny muted">' + t("Results stay on this device. TalkReady uploads nothing (your browser may process live mic audio).", "Kết quả chỉ lưu trên máy này. TalkReady không gửi dữ liệu (trình duyệt có thể xử lý âm thanh trực tiếp).") + "</p>" +
+    '<p class="tiny muted" id="me-speech-privacy">' + t("Voice is sent to Cloudflare to transcribe and is not stored. Progress stays on this phone.", "Giọng nói được gửi tới Cloudflare để chuyển thành chữ và không được lưu lại. Tiến độ chỉ lưu trên điện thoại này.") + "</p>" +
     "</section>";
 }
 
@@ -217,8 +239,9 @@ function wireSpeechCheck(root, viFirst) {
   };
   prepareAudioForMic();
   btn.onclick = async () => {
-    if (running) { testRun++; stopRec(); return; }
-    if (!recSupported) {
+    if (running) { testRun++; whisper.stop(); stopRec(); return; }
+    const hasWhisper = whisper.isSupported();
+    if (!hasWhisper && !recSupported) {
       out.innerHTML = '<p class="feedback try">' + t("Speech recognition is not supported in this browser.", "Trình duyệt này không hỗ trợ nhận diện giọng nói.") + "</p>";
       return;
     }
@@ -234,19 +257,47 @@ function wireSpeechCheck(root, viFirst) {
         return;
       }
     }
-    try {
-      await listenRec({
-        maxMs: 5000,
-        onOpen: lang => {
-          if (!root.contains(out) || my !== testRun) return;
-          out.innerHTML = '<p class="feedback">' + t("Listening (5s)… speak now (" + esc(lang) + ")", "Đang nghe (5 giây)… hãy nói (" + esc(lang) + ")") + "</p>";
-        },
-        onInterim: text => {
-          if (!root.contains(out) || my !== testRun) return;
-          out.innerHTML = '<p class="feedback">' + t("I heard:", "Mình nghe được:") + " “" + esc(text) + "”</p>";
-        },
-      });
-    } catch (e) { /* diagnostic already recorded in recognition.js */ }
+    let needFallback = !hasWhisper;
+    if (hasWhisper) {
+      try {
+        await whisper.listen({
+          maxMs: 5000,
+          onOpen: () => {
+            if (!root.contains(out) || my !== testRun) return;
+            out.innerHTML = '<p class="feedback">' + t("Listening (5s)… speak now", "Đang nghe (5 giây)… hãy nói") + "</p>" +
+              '<div class="level-wrap"><div class="level-meter" id="me-meter" role="meter" aria-label="Microphone level" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="level-bar" id="me-meter-bar"></div></div></div>';
+          },
+          onLevel: level => {
+            if (!root.contains(out) || my !== testRun) return;
+            const pct = Math.max(4, Math.min(100, Math.round(level * 100)));
+            const m = out.querySelector("#me-meter"), b = out.querySelector("#me-meter-bar");
+            if (m) m.setAttribute("aria-valuenow", String(pct));
+            if (b) b.style.width = pct + "%";
+          },
+          onTranscribing: () => {
+            if (!root.contains(out) || my !== testRun) return;
+            out.innerHTML = '<p class="tiny muted">' + t("Checking what you said…", "Đang kiểm tra câu nói…") + "</p>";
+          },
+        });
+      } catch (e) {
+        if (e && e.fallbackable && recSupported) needFallback = true;
+      }
+    }
+    if (needFallback && recSupported && root.contains(btn) && my === testRun) {
+      try {
+        await listenRec({
+          maxMs: 5000,
+          onOpen: lang => {
+            if (!root.contains(out) || my !== testRun) return;
+            out.innerHTML = '<p class="feedback">' + t("Listening (5s)… speak now (" + esc(lang) + ")", "Đang nghe (5 giây)… hãy nói (" + esc(lang) + ")") + "</p>";
+          },
+          onInterim: text => {
+            if (!root.contains(out) || my !== testRun) return;
+            out.innerHTML = '<p class="feedback">' + t("I heard:", "Mình nghe được:") + " “" + esc(text) + "”</p>";
+          },
+        });
+      } catch (e) { /* diagnostic already recorded in recognition.js */ }
+    }
     if (my !== testRun) {
       running = false;
       if (root.contains(btn)) { setLabel(false); out.innerHTML = diagHTML(getLastDiag(), viFirst); }

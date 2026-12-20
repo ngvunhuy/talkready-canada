@@ -5,12 +5,12 @@
 // Pre-recorded audio (audio/*.mp3) is never precached: a pack's files are cached when the pack is opened.
 // The progress map (js/ui/map.js) is not precached: a page with an active learner asks for it in the background.
 // Bump VERSION whenever app files or packs change.
-const VERSION = "talkready-v73";
+const VERSION = "talkready-v74";
 const APP = [
   "./", "index.html", "manifest.webmanifest", "css/app.css",
   "css/motion.css", "css/learning.css", "fonts/bvp-Regular.woff2", "fonts/bvp-SemiBold.woff2", "fonts/bvp-ExtraBold.woff2", "icons/icon.svg", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png",
   "js/main.js", "js/practice-clock.js", "js/admin-config.js", "js/levels.js", "js/date.js", "js/storage.js", "js/retention.js", "js/srs.js", "js/content-loader.js",
-  "js/speech/tts.js", "js/speech/audio.js", "js/speech/recognition.js", "js/speech/keywords.js", "js/speech/recorder.js",
+  "js/speech/tts.js", "js/speech/audio.js", "js/speech/recognition.js", "js/speech/whisper.js", "js/speech/keywords.js", "js/speech/recorder.js",
   "js/ui/dom.js", "js/ui/speak-check.js", "js/ui/onboarding.js", "js/ui/home.js", "js/ui/packs.js", "js/ui/review.js", "js/ui/me.js", "js/ui/help.js", "js/ui/admin.js", "js/ui/profiles.js", "js/ui/backup.js", "js/ui/landing.js", "js/ui/characters.js", "js/ui/motion.js", "js/ui/hero.js", "js/ui/scenes.js", "js/ui/net-status.js", "js/ui/hero-demo.js", "js/ui/repair-card.js", "js/ui/sfx.js", "js/engine/roleplay-feedback.js",
   "js/engine/lesson-engine.js", "js/engine/gist.js", "js/engine/scene-card.js", "js/engine/steps/index.js", "js/engine/steps/dialogue.js", "js/engine/steps/chunks.js",
   "js/engine/steps/listen-pick.js", "js/engine/steps/word-order.js", "js/engine/steps/shadow.js",
@@ -134,8 +134,9 @@ async function ranged(req, res) {
 // Everything else: cache first.
 self.addEventListener("fetch", event => {
   const req = event.request;
-  if (req.method !== "GET" || new URL(req.url).origin !== self.location.origin) return;
+  if (req.method !== "GET") return;
   const url = new URL(req.url);
+  if (url.origin !== self.location.origin || url.pathname.startsWith("/api/")) return;
   const isPack = url.pathname.includes("/packs/") || url.pathname.endsWith("/audio/manifest.json");
   const isAudio = !isPack && isAudioUrl(url);
   event.respondWith((async () => {
