@@ -268,12 +268,15 @@ export function mountSpeakCheck(el, opts) {
     };
 
     try {
-      const out = await whisper.listen({
+      const listenOpts = {
         prompt: modelText,
         onOpen,
         onLevel,
         onTranscribing,
-      });
+      };
+      // Long multi-sentence role-play turns allow brief pauses between clauses without cutting off early.
+      if (opts.continuous) listenOpts.silenceMs = Math.max(whisper.timing.silenceMs, 2400);
+      const out = await whisper.listen(listenOpts);
       if (!alive || my !== run) return { done: true };
       const clean = (out.transcripts || []).filter(t => t && String(t).trim());
       if (!clean.length) {
