@@ -144,8 +144,14 @@ export default {
         body.querySelector("#rp-model-btn").setAttribute("aria-expanded", String(open));
       };
       for (const el of body.querySelectorAll("#rp-box, #rp-model")) el.addEventListener("click", e => { if (e.target.closest(".listen")) res.shown = true; });
+      speak(line.en, line.natural ? { who: who || "other", rate: 1, line: ref } : { who: who || "other", line: ref });
+      // continuous=true only for multi-phrase or long (>=8 word) role-play answers where a learner may pause
+      // mid-sentence; short lines keep continuous=false so WebKit ends cleanly without fixed-timer stop races.
+      const answerWords = tr.youPhrases.map(p => p.en).join(" ").trim().split(/\s+/).filter(Boolean).length;
+      const longAnswer = tr.youPhrases.length > 1 || answerWords >= 8;
       widget = mountSpeakCheck(body.querySelector("#rp-box"), {
         phrases: tr.youPhrases, line: modelRef, bar: body.querySelector("#rp-bar"),
+        continuous: longAnswer,
         accept: acceptFor(tr),
         listen: tapModel ? () => res.hint : true,
         onStart: () => showMiss(""),
@@ -166,7 +172,6 @@ export default {
         onFail: () => { if (!tapModel) showModel(); },
         onDone: () => (tr.reply ? reply(tr, turnIndex) : nextTurn()),
       });
-      speak(line.en, line.natural ? { who: who || "other", rate: 1, line: ref } : { who: who || "other", line: ref });
     }
 
     function nextTurn() { t++; t < turns.length ? turn() : done(); }

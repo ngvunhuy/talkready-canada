@@ -5,7 +5,7 @@
 import { state, save } from "../storage.js";
 import { cfg, isSimple } from "../admin-config.js";
 import * as rec from "../speech/recognition.js";
-import { releaseAudio } from "../speech/tts.js";
+import { releaseAudio, isAudioReadyForMic, prepareAudioForMic } from "../speech/tts.js";
 import { keywordsFor, check } from "../speech/keywords.js";
 import { esc, bi, biVi, button, listenRow } from "./dom.js";
 
@@ -209,61 +209,84 @@ export function mountSpeakCheck(el, opts) {
     $("#sc-type").onclick = () => fallback({ retry: () => startListening(), startType: true });
   }
 
-  // auto: the one automatic retry after an empty result (nothing heard), before the "I didn't hear anything" card.
-  async function startListening(auto = false) {
+  // Iterative listen loop: at most one retry on an empty/no-speech result (after full teardown + cooldown
+  // with a visible "Listening again" state). Never retries on aborted; never recurses immediately.
+  // Gesture note: when prepareAudioForMic() has already released playback + elapsed settleMs and rec.isReady(),
+  // r.start() executes synchronously inside the tap handler. Remaining awaits occur only when:
+  // (1) model playback is still running at tap time (kept from v70 so model words are never truncated),
+  // (2) the post-playback audio settle window has not elapsed yet, or
+  // (3) a previous native SpeechRecognition session's onend + 500ms cooldown is still completing.
+  async function startListening() {
     const my = ++run;
-    if (!auto) opts.onStart && opts.onStart();
-    let stopped = false;
-    // Until the mic is really open (audio released AND recognition started) nothing invites speech: words said in
-    // that window would be lost. On the automatic retry the "say it once more" prompt also waits for the open mic.
-    const missed = auto ? '<p class="tiny muted" id="sc-missed">' + lbl("I didn't catch that.", "Mình chưa nghe rõ.") + "</p>" : "";
-    const again = auto ? '<p class="tiny muted" id="sc-again">' + lbl("I didn't catch that. Say it once more.", "Mình chưa nghe rõ. Nói lại một lần nữa nhé.") + "</p>" : "";
-    paint("speak", "preparing", "",
-      '<button class="btn primary mic preparing" id="sc-prep" disabled><span class="btn-ico" aria-hidden="true">⏳</span>' +
-        '<span class="btn-txt">' + lbl("Getting ready…", "Đang chuẩn bị…") + '</span><span class="mic-done tiny">' + lbl("Wait a moment", "Chờ một chút") + "</span></button>" + missed);
-    // The live words sit next to the pulsing button (in the action bar when there is one): never below the fold.
-    const onOpen = () => {
+    opts.onStart && opts.onStart();
+    for (let attempt = 0; attempt < 2; attempt++) {
       if (!alive || my !== run) return;
-      paint("speak", "listening", "",
-        '<button class="btn primary mic listening" id="sc-stop"><span class="btn-ico pulse" aria-hidden="true">🎤</span>' +
-          '<span class="btn-txt">' + lbl("Listening… speak now", "Đang nghe… hãy nói") + '</span><span class="mic-done tiny">' + lbl("Tap when you finish", "Nói xong thì chạm") + "</span></button>" +
-        '<div class="heard live"><div class="heard-label">' + lbl("I heard:", "Mình nghe được:") + "</div>" +
-          '<div class="heard-text" id="sc-live" aria-live="polite">…</div>' + again + "</div>" +
-        '<div class="paths paths-1">' + button({ en: "I said it ✓", vi: "Tôi đã nói", kind: "path", id: "sc-done", viFirst }) + "</div>");
-      // Tapping the pulsing button ends the session but KEEPS what was heard (abort would throw it away).
-      $("#sc-stop").onclick = () => { stopped = true; rec.stop(); };
-      $("#sc-done").onclick = () => { run++; selfPass(); };
-    };
-    await releaseAudio(); // wait for model playback to finish + settle before opening the mic (iOS)
-    if (!alive || my !== run) return;
-    rec.listen({ onOpen, onInterim: t => { const l = $("#sc-live"); if (l) l.textContent = "“" + t + "”"; } })
-      .then(({ transcripts, lang }) => {
+      const isRetry = attempt > 0;
+      let stopped = false;
+      // Until the mic is really open (audio released AND recognition started) nothing invites speech: words said in
+      // that window would be lost. On retry, show visible "Listening again…" while teardown/cooldown finishes.
+      const missed = isRetry ? '<p class="tiny muted" id="sc-missed">' + lbl("I didn't catch that.", "Mình chưa nghe rõ.") + "</p>" : "";
+      const again = isRetry ? '<p class="tiny muted" id="sc-again">' + lbl("I didn't catch that. Say it once more.", "Mình chưa nghe rõ. Nói lại một lần nữa nhé.") + "</p>" : "";
+      const prepLabel = isRetry ? lbl("Listening again…", "Đang nghe lại…") : lbl("Getting ready…", "Đang chuẩn bị…");
+      paint("speak", isRetry ? "retrying" : "preparing", "",
+        '<button class="btn primary mic preparing" id="sc-prep" disabled><span class="btn-ico" aria-hidden="true">⏳</span>' +
+          '<span class="btn-txt">' + prepLabel + '</span><span class="mic-done tiny">' + lbl("Wait a moment", "Chờ một chút") + "</span></button>" + missed);
+      // The live words sit next to the pulsing button (in the action bar when there is one): never below the fold.
+      const onOpen = () => {
         if (!alive || my !== run) return;
-        const clean = (transcripts || []).filter(t => t && String(t).trim());
+        paint("speak", "listening", "",
+          '<button class="btn primary mic listening" id="sc-stop"><span class="btn-ico pulse" aria-hidden="true">🎤</span>' +
+            '<span class="btn-txt">' + lbl("Listening… speak now", "Đang nghe… hãy nói") + '</span><span class="mic-done tiny">' + lbl("Tap when you finish", "Nói xong thì chạm") + "</span></button>" +
+          '<div class="heard live"><div class="heard-label">' + lbl("I heard:", "Mình nghe được:") + "</div>" +
+            '<div class="heard-text" id="sc-live" aria-live="polite">…</div>' + again + "</div>" +
+          '<div class="paths paths-1">' + button({ en: "I said it ✓", vi: "Tôi đã nói", kind: "path", id: "sc-done", viFirst }) + "</div>");
+        // Tapping the pulsing button ends the session but KEEPS what was heard (abort would throw it away).
+        $("#sc-stop").onclick = () => { stopped = true; rec.stop(); };
+        $("#sc-done").onclick = () => { run++; selfPass(); };
+      };
+      if (!isAudioReadyForMic()) {
+        await releaseAudio(); // wait for model playback to finish + settle before opening the mic (iOS)
+        if (!alive || my !== run) return;
+      }
+      let out = null, err = null;
+      try {
+        out = await rec.listen({
+          continuous: !!opts.continuous,
+          retry: isRetry,
+          onOpen,
+          onInterim: t => { const l = $("#sc-live"); if (l) l.textContent = "“" + t + "”"; },
+        });
+      } catch (e) {
+        err = e;
+      }
+      if (!alive || my !== run) return;
+
+      if (!err) {
+        const clean = (out.transcripts || []).filter(t => t && String(t).trim());
         if (!clean.length) {
-          if (!auto && !stopped) return startListening(true);
+          if (!isRetry && !stopped) continue; // one retry after full teardown + cooldown (enforced by rec.listen)
           return fallback({ code: "no-speech", retry: () => startListening() });
         }
         const r = judge(keywords, clean, opts.accept, opts.exact, modelText);
-        r.transcripts = clean; r.lang = lang;
+        r.transcripts = clean; r.lang = out.lang;
         r.partial = !!r.nearMiss;
         if (r.critical) { opts.onAttempt && opts.onAttempt(r); return fallback({ code: "critical", heard: r, retry: () => startListening() }); }
         if (!r.pass && !r.nearMiss) { opts.onAttempt && opts.onAttempt(r); return fallback({ code: "nomatch", heard: r, retry: () => startListening() }); }
         opts.onAttempt && opts.onAttempt(r);
         if (r.pass && opts.doneOnPass) return finish(r);
-        renderResult(r);
-      })
-      .catch(err => {
-        if (!alive || my !== run) return;
-        const code = (err && err.code) || "other";
-        if (code === "not-allowed" || code === "service-not-allowed" || (code === "aborted" && err && err.immediate)) {
-          return renderTapToTalk(code);
-        }
-        if (!auto && !stopped && (failCode(code) === "no-speech" || (code === "aborted" && !(err && err.immediate)))) {
-          return startListening(true);
-        }
-        fallback({ code, retry: () => startListening() });
-      });
+        return renderResult(r);
+      }
+
+      const code = (err && err.code) || "other";
+      // Never auto-retry on aborted (immediate or after-open) or permission errors: retry only on explicit user tap.
+      if (code === "not-allowed" || code === "service-not-allowed" || code === "aborted") {
+        return renderTapToTalk(code);
+      }
+      if (!isRetry && !stopped && failCode(code) === "no-speech") {
+        continue; // one retry after full teardown + cooldown (enforced by rec.listen)
+      }
+      return fallback({ code, retry: () => startListening() });
+    }
   }
 
   function renderResult(r) {
@@ -289,7 +312,7 @@ export function mountSpeakCheck(el, opts) {
 
   if (speechStepsOff()) fallback({ forced: true });
   else if (!rec.supported) fallback({ code: "unsupported" });
-  else if (opts.autoStart) startListening(false);
-  else renderIdle();
+  else if (opts.autoStart) startListening();
+  else { renderIdle(); prepareAudioForMic(); }
   return { destroy() { alive = false; run++; rec.abort(); } };
 }
