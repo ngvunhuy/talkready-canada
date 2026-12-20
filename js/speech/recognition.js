@@ -77,10 +77,10 @@ export function clearLastDiag() {
   clearDiagHistory();
 }
 
-function appendDiag(entry) {
+export function appendDiag(entry) {
   const hist = getDiagHistory();
   const prevAttempt = hist.length ? (hist[hist.length - 1].attempt || 0) : 0;
-  const full = Object.assign({ attempt: prevAttempt + 1 }, entry);
+  const full = Object.assign({ attempt: prevAttempt + 1, engine: "webspeech" }, entry);
   const next = hist.concat(full).slice(-DIAG_HISTORY_MAX);
   setProfileDevice("speechDiagHistory", next);
   setProfileDevice("lastSpeechDiag", full);
@@ -190,6 +190,7 @@ export function listen({ langs = LANGS, maxMs = timing.maxMs, continuous = false
       if (myToken !== queueToken) {
         const nowMs = performance.now();
         const diag = appendDiag({
+          engine: "webspeech",
           retry: !!isRetryFlag,
           callerAborted: true,
           at: new Date().toISOString(),
@@ -201,6 +202,7 @@ export function listen({ langs = LANGS, maxMs = timing.maxMs, continuous = false
           continuous: !!continuous,
           ok: false,
           error: "caller-aborted",
+          transcript: "",
           interim: [],
           final: [],
           alternatives: [],
@@ -304,6 +306,7 @@ function once(Rec, lang, maxMs, continuous, retry, onInterim, onOpen) {
     const recordDiag = (ok, code, transcripts) => {
       const nowMs = performance.now();
       return appendDiag({
+        engine: "webspeech",
         retry: !!retry,
         callerAborted: !!abortedByCaller,
         at: new Date().toISOString(),
@@ -315,6 +318,7 @@ function once(Rec, lang, maxMs, continuous, retry, onInterim, onOpen) {
         continuous: !!continuous,
         ok,
         error: ok ? null : (abortedByCaller ? "caller-aborted" : (code || "error")),
+        transcript: (transcripts && transcripts[0]) || "",
         interim: diagInterim.slice(-5),
         final: diagFinal.slice(-5),
         alternatives: (transcripts || []).slice(0, 5),

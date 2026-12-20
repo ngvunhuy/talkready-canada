@@ -760,3 +760,10 @@ body:not(.in-lesson):not(.no-tabs) .action-bar { bottom: calc(74px + var(--safe-
 .card.hint.clamp[aria-expanded="true"] { white-space: normal; }
 .model-toggle { display: block; min-height: 56px; margin: 6px 0; }
 .model-toggle::after { content: " ▾"; } .model-toggle[aria-expanded="true"]::after { content: " ▴"; }
+
+/* Live microphone level meter (Whisper recording) + diagnostics engine badge */
+.level-wrap { margin: 8px 0; }
+.level-meter { height: 10px; width: 100%; border-radius: 99px; background: color-mix(in srgb, var(--ink) 12%, transparent); overflow: hidden; }
+.level-bar { height: 100%; width: 6%; border-radius: 99px; background: var(--primary); transition: width 60ms linear; }
+.diag-eng { display: inline-block; padding: 1px 6px; border-radius: 99px; font-size: var(--t-xs); font-weight: 700; background: var(--sky-soft); color: var(--sky-ink); }
+
