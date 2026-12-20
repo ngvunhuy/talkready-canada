@@ -4,6 +4,7 @@ import { phraseLine } from "../../speech/audio.js";
 import { noteEvent } from "../../learning/mistakes.js";
 import { shortCard } from "../../learning/card.js";
 import { isSimple } from "../../admin-config.js";
+import { playTing, unlockTing } from "../../ui/sfx.js";
 
 const words = s => s.split(/\s+/).map(w => w.replace(/^[^\w'$]+|[^\w'$.]+$/g, "").replace(/\.$/, "")).filter(Boolean);
 
@@ -37,6 +38,7 @@ export default {
           '<div id="wo-after"></div>' +
           '<div class="action-bar" id="wo-bar"></div>';
         body.querySelectorAll("[data-t]").forEach(b => b.onclick = () => {
+          unlockTing();
           answer.push(tiles[+b.dataset.t]);
           if (answer.length === tiles.length) checkAnswer(); else render();
         });
@@ -51,6 +53,7 @@ export default {
         const after = body.querySelector("#wo-after");
         const bar = body.querySelector("#wo-bar");
         if (ok) {
+          playTing();
           after.innerHTML = '<p class="feedback good">' + bi("Perfect!", "Hoàn hảo!") + "</p>";
           bar.innerHTML = button({ en: "Next", vi: "Tiếp theo", kind: "primary", id: "wo-next", viFirst });
           bar.querySelector("#wo-next").onclick = () => { stop(); i++; i < items.length ? show() : ctx.next(); };

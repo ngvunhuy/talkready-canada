@@ -157,7 +157,8 @@ export function soundFocus(body, ctx) {
         if (!(r && r.pass && !r.self && !r.typed)) { i++; return show(); } // self-pass, typed or moved on: done
         widget.destroy(); widget = null;
         const box = body.querySelector("#sf-box");
-        box.innerHTML = heardBox(r) + '<p class="feedback good" lang="vi">' + biVi(copy("passEn", "I can hear the ending."), copy("passVi", "Nghe rõ âm cuối rồi!")) + "</p>";
+        box.innerHTML = '<div class="result-banner good"><p class="feedback good" lang="vi">✓ ' + biVi(copy("passEn", "I can hear the ending."), copy("passVi", "Nghe rõ âm cuối rồi!")) +
+          (r.heard ? ' <span class="heard-label">' + biVi("I heard:", "Mình nghe:") + '</span> <span class="heard-text rb-heard">“' + esc(r.heard) + "”</span>" : "") + "</p></div>";
         bar.innerHTML = button({ en: "Next", vi: "Tiếp theo", kind: "primary", id: "sf-next", viFirst: true });
         bar.querySelector("#sf-next").onclick = () => { i++; show(); };
       },
