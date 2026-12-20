@@ -45,7 +45,7 @@ function encodeWav16k(mono, srcRate) {
 
 export async function trimSilenceBlob(blob, {
   threshold = timing.speechThreshold * 0.75, padMs = timing.trimPadMs,
-  minSaveMs = timing.trimMinSaveMs, maxMs = timing.trimMaxMs, maxWavBytes = 512 * 1024, ctx: providedCtx = null,
+  minSaveMs = timing.trimMinSaveMs, maxMs = timing.trimMaxMs, maxWavBytes = 64 * 1024, ctx: providedCtx = null,
 } = {}) {
   const fb = { blob, mimeType: (blob && blob.type) || "", trimmed: false };
   if (!blob || !blob.size || typeof blob.arrayBuffer !== "function") return fb;
