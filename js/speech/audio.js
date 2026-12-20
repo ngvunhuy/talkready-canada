@@ -219,6 +219,7 @@ function playViaWebAudio(e, rate, my) {
         if (done || my !== token) return finish(false);
         // Re-verify running right before start (iOS can interrupt during async fetch/decode).
         if (!(await ensureRunning())) return finish(null);
+        if (done || my !== token) return finish(false);
         clearTimeout(timer);
         src = ctx.createBufferSource();
         src.buffer = buf;
