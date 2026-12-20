@@ -25,6 +25,14 @@ async function main() {
   const { addPracticeSeconds } = await import("../js/retention.js");
   const { today } = await import("../js/date.js");
   const { bi } = await import("../js/ui/dom.js");
+  // Legacy regression tests below mock HTMLMediaElement.prototype.play and SR.prototype.start directly;
+  // FIX-speech-3 tests at the end re-enable both production defaults (preferWebAudio=true, preferWhisper=true).
+  const _audioMod = await import("../js/speech/audio.js");
+  const _speakCheckMod = await import("../js/ui/speak-check.js");
+  const _defaultPreferWebAudio = _audioMod.playbackMode.preferWebAudio;
+  const _defaultPreferWhisper = _speakCheckMod.engineMode.preferWhisper;
+  _audioMod.playbackMode.preferWebAudio = false;
+  _speakCheckMod.engineMode.preferWhisper = false;
   await Promise.all([loadExplanations(), loadVariants()]);
 
   // ---- Drill: for every generated item, the key equals the source exercise's correct answer ----
@@ -4572,6 +4580,406 @@ async function main() {
       if (realSR) Object.assign(SR.prototype, realSR);
       storage.state.settings.recognition = recWas;
       tts.stop();
+      view.remove();
+    }
+  }
+
+  // ---- FIX-speech-3: Record + server Whisper primary engine, silence auto-stop, live level meter, fallback chain, WebAudio playback, diagnostics, /api/transcribe integration ----
+  {
+    const audio = await import("../js/speech/audio.js");
+    const tts = await import("../js/speech/tts.js");
+    const rec = await import("../js/speech/recognition.js");
+    const whisper = await import("../js/speech/whisper.js");
+    const kw = await import("../js/speech/keywords.js");
+    const config = await import("../js/admin-config.js");
+    const { mountSpeakCheck, engineMode } = await import("../js/ui/speak-check.js");
+    const { renderMe } = await import("../js/ui/me.js");
+    const transcribeFn = await import("../functions/api/transcribe.js");
+
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+    const until = async (fn, ms = 5000) => { const t0 = performance.now(); while (!fn() && performance.now() - t0 < ms) await wait(15); return fn(); };
+
+    // Restore real production defaults for FIX-speech-3 tests.
+    audio.playbackMode.preferWebAudio = true;
+    engineMode.preferWhisper = true;
+
+    const realMediaDevices = navigator.mediaDevices;
+    const realMR = window.MediaRecorder;
+    const realAC = window.AudioContext;
+    const realWebkitAC = window.webkitAudioContext;
+    const realFetch = window.fetch;
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    const realSR = SR && { start: SR.prototype.start, stop: SR.prototype.stop, abort: SR.prototype.abort };
+    const prevSettle = tts.release.settleMs;
+    const prevWhisperTiming = Object.assign({}, whisper.timing);
+    const recWas = storage.state.settings.recognition;
+    const view = Object.assign(document.createElement("div"), { id: "fix-speech-3-view" });
+    document.body.appendChild(view);
+
+    // Helper: install controllable mocks for getUserMedia, MediaRecorder, AudioContext analyser RMS.
+    let rmsLevel = 0;
+    let tracksStopped = 0;
+    let ctxClosed = 0;
+    let mrStarts = 0;
+    class FakeMediaRecorder {
+      static isTypeSupported(t) { return /audio\/(webm|mp4)/.test(t); }
+      constructor(stream, opts = {}) {
+        this.stream = stream;
+        this.mimeType = opts.mimeType || "audio/webm";
+        this.state = "inactive";
+        this.ondataavailable = null;
+        this.onstop = null;
+        this.onerror = null;
+      }
+      start() { mrStarts++; this.state = "recording"; }
+      stop() {
+        if (this.state !== "recording") return;
+        this.state = "inactive";
+        setTimeout(() => {
+          if (this.ondataavailable) this.ondataavailable({ data: new Blob([new Uint8Array([1, 2, 3, 4, 5, 6, 7, 8])], { type: this.mimeType }) });
+          if (this.onstop) this.onstop();
+        }, 5);
+      }
+    }
+    class FakeAnalyser {
+      constructor() { this.fftSize = 1024; }
+      getFloatTimeDomainData(buf) { buf.fill(rmsLevel); }
+    }
+    class FakeAudioContext {
+      constructor() { this.state = "running"; this.destination = {}; }
+      resume() { this.state = "running"; return Promise.resolve(); }
+      close() { this.state = "closed"; ctxClosed++; return Promise.resolve(); }
+      createMediaStreamSource() { return { connect() {}, disconnect() {} }; }
+      createAnalyser() { return new FakeAnalyser(); }
+      createBuffer(ch, len, sr) { return { duration: 0.05, numberOfChannels: ch, length: len, sampleRate: sr }; }
+      createBufferSource() {
+        const self = this;
+        return {
+          buffer: null,
+          playbackRate: { value: 1 },
+          connect() {},
+          disconnect() {},
+          start() {
+            if (self._onBufStart) self._onBufStart(this);
+            setTimeout(() => { if (this.onended) this.onended(); }, 15);
+          },
+          stop() {},
+        };
+      }
+      decodeAudioData() { return Promise.resolve({ duration: 0.05 }); }
+    }
+    const installMicMocks = () => {
+      const fakeStream = () => ({
+        getTracks: () => [{ stop() { tracksStopped++; } }],
+      });
+      Object.defineProperty(navigator, "mediaDevices", {
+        configurable: true,
+        value: { getUserMedia: () => Promise.resolve(fakeStream()) },
+      });
+      window.MediaRecorder = FakeMediaRecorder;
+      window.AudioContext = FakeAudioContext;
+      window.webkitAudioContext = FakeAudioContext;
+    };
+
+    try {
+      check("FIX-speech-3 (0 - production defaults preferWebAudio=true and preferWhisper=true): " +
+        JSON.stringify({ _defaultPreferWebAudio, _defaultPreferWhisper }),
+        _defaultPreferWebAudio === true && _defaultPreferWhisper === true);
+
+      storage.startGuest();
+      storage.state.settings.recognition = true;
+      tts.release.settleMs = 10;
+      rec.clearDiagHistory();
+
+      // 1. Recorder state machine (idle -> preparing -> recording -> transcribing -> idle), level meter, tap-to-stop, track & AudioContext release.
+      installMicMocks();
+      whisper.timing.meterPollMs = 15;
+      whisper.timing.silenceMs = 120;
+      whisper.timing.minSpeechMs = 40;
+      whisper.timing.noSpeechMs = 200;
+      whisper.timing.maxMs = 600;
+      const states1 = [];
+      const levels1 = [];
+      let fetchBodies = [];
+      window.fetch = (u, o) => {
+        if (String(u).includes("/api/transcribe")) {
+          fetchBodies.push({ url: String(u), method: o && o.method, hasForm: o && o.body instanceof FormData, prompt: o && o.body instanceof FormData ? o.body.get("prompt") : null });
+          return Promise.resolve(new Response(JSON.stringify({ text: "apron" }), { status: 200, headers: { "Content-Type": "application/json" } }));
+        }
+        return realFetch(u, o);
+      };
+      rmsLevel = 0.09;
+      tracksStopped = 0; ctxClosed = 0;
+      const p1 = whisper.listen({
+        prompt: "apron",
+        onState: s => states1.push(s),
+        onLevel: lvl => levels1.push(lvl),
+      });
+      await until(() => whisper.getState() === "recording" && levels1.length >= 2, 1000);
+      whisper.stop();
+      const res1 = await p1;
+      check("FIX-speech-3 (1 - recorder state machine, level meter, tap-to-stop, track & AudioContext release): " +
+        JSON.stringify({ states1, levelsLen: levels1.length, maxLvl: Math.max(0, ...levels1), tracksStopped, ctxClosed, text: res1.text, diag: res1.diag }),
+        states1.join(">") === "preparing>recording>transcribing>idle" &&
+        whisper.getState() === "idle" &&
+        levels1.length >= 2 && Math.max(...levels1) > 0.3 &&
+        tracksStopped === 1 && ctxClosed === 1 &&
+        res1.text === "apron" && res1.engine === "whisper" &&
+        fetchBodies.length === 1 && fetchBodies[0].method === "POST" && fetchBodies[0].hasForm && fetchBodies[0].prompt === "apron" &&
+        res1.diag.engine === "whisper" && res1.diag.httpStatus === 200 && res1.diag.rmsPeak >= 0.08);
+
+      // 2. Silence auto-stop: speech RMS above threshold then drops to 0 -> auto-stops after silenceMs with stopReason='silence'.
+      rmsLevel = 0.10;
+      tracksStopped = 0;
+      const p2 = whisper.listen({ prompt: "wash your hands", silenceMs: 100 });
+      await until(() => whisper.getState() === "recording", 1000);
+      await wait(55);
+      rmsLevel = 0.0; // silence begins -> should auto-stop ~100ms later
+      const res2 = await p2;
+      check("FIX-speech-3 (2 - silence auto-stop triggers after speech drops to 0 and releases mic): " +
+        JSON.stringify({ stopReason: res2.diag.stopReason, recMs: res2.diag.recordDurationMs, rmsPeak: res2.diag.rmsPeak, tracksStopped }),
+        res2.diag.stopReason === "silence" && res2.diag.rmsPeak >= 0.09 && res2.diag.recordDurationMs >= 130 && res2.diag.recordDurationMs < 550 && tracksStopped === 1);
+
+      // 3. Matcher (keywords.js) on Whisper transcripts incl. Vietnamese-accent variants (apron/wash/hands/milk) + no % score.
+      const vCases = [
+        { kws: ["apron"], target: "apron", transcripts: ["apron", "aplon", "put on your apron"], expectPass: true },
+        { kws: ["wash"], target: "wash", transcripts: ["wash", "was", "wash your hands"], expectPass: true },
+        { kws: ["hands"], target: "hands", transcripts: ["hands", "hand", "wash your hand"], expectPass: true },
+        { kws: ["milk"], target: "milk", transcripts: ["milk", "mil", "oat milk please"], expectPass: true },
+        { kws: ["milk"], target: "milk", transcripts: ["coffee"], expectPass: false },
+      ];
+      const vResults = vCases.map(c => c.transcripts.map(t => kw.check(c.kws, [t], false, { target: c.target }).pass === c.expectPass));
+      const vAllOk = vResults.every(arr => arr.every(Boolean));
+      check("FIX-speech-3 (3 - matcher passes Whisper transcripts incl. Vietnamese-accent variants apron/wash/hands/milk): " +
+        JSON.stringify({ vResults }), vAllOk);
+
+      // 4. Fallback chain on fetch failure (500 / 429 / network error) -> Web Speech fallback -> never blocks; also 3-path fallback when Web Speech unavailable/fails.
+      const box4 = document.createElement("div");
+      const bar4 = document.createElement("div");
+      bar4.className = "action-bar";
+      view.appendChild(box4); view.appendChild(bar4);
+      window.fetch = (u, o) => {
+        if (String(u).includes("/api/transcribe")) {
+          return Promise.resolve(new Response(JSON.stringify({ error: "server_err" }), { status: 503 }));
+        }
+        return realFetch(u, o);
+      };
+      let fbWebSpeechUsed = false;
+      if (SR) {
+        SR.prototype.start = function () {
+          fbWebSpeechUsed = true;
+          setTimeout(() => {
+            this.onstart && this.onstart();
+            const r = [{ transcript: "wash your hands" }]; r.isFinal = true;
+            this.onresult({ results: [r] });
+            this.onend && this.onend();
+          }, 10);
+        };
+        SR.prototype.stop = function () { setTimeout(() => this.onend && this.onend(), 5); };
+        SR.prototype.abort = function () {};
+      }
+      rmsLevel = 0.08;
+      let done4 = null;
+      const w4 = mountSpeakCheck(box4, { phrases: [{ en: "Wash your hands", keywords: ["wash", "hands"] }], bar: bar4, onDone: r => { done4 = r; } });
+      bar4.querySelector("#sc-mic").click();
+      await until(() => whisper.getState() === "recording", 1000);
+      await wait(45);
+      rmsLevel = 0; // silence auto-stop -> POST /api/transcribe returns 503 -> falls back to Web Speech
+      if (SR) {
+        await until(() => box4.querySelector('[data-state="pass"]'), 4000);
+        const passedViaFb = !!box4.querySelector('[data-state="pass"]') && /wash your hands/i.test(box4.textContent);
+        const noPct4 = !/%/.test(box4.textContent + bar4.textContent);
+        w4.destroy();
+        // Now test when BOTH Whisper (network reject) AND Web Speech fail -> 3-path fallback (never blocks).
+        window.fetch = (u, o) => (String(u).includes("/api/transcribe") ? Promise.reject(new TypeError("offline")) : realFetch(u, o));
+        SR.prototype.start = function () { setTimeout(() => { this.onerror && this.onerror({ error: "network" }); this.onend && this.onend(); }, 10); };
+        box4.innerHTML = ""; bar4.innerHTML = "";
+        const w4b = mountSpeakCheck(box4, { phrases: [{ en: "milk", keywords: ["milk"] }], bar: bar4, onDone: r => { done4 = r; } });
+        rmsLevel = 0.08;
+        bar4.querySelector("#sc-mic").click();
+        await until(() => whisper.getState() === "recording", 1000);
+        await wait(45);
+        rmsLevel = 0;
+        await until(() => bar4.querySelector("#sc-done") && bar4.querySelector("#sc-type") && bar4.querySelector("#sc-retry"), 4000);
+        const has3Paths = !!(bar4.querySelector("#sc-retry") && bar4.querySelector("#sc-done") && bar4.querySelector("#sc-type"));
+        bar4.querySelector("#sc-done").click();
+        w4b.destroy();
+        check("FIX-speech-3 (4 - fallback chain: 503 -> Web Speech passes; fetch+WebSpeech fail -> 3-path fallback never blocks, no %): " +
+          JSON.stringify({ fbWebSpeechUsed, passedViaFb, noPct4, has3Paths, selfDone: !!(done4 && done4.self) }),
+          fbWebSpeechUsed && passedViaFb && noPct4 && has3Paths && !!(done4 && done4.self));
+      } else {
+        await until(() => bar4.querySelector("#sc-done") && bar4.querySelector("#sc-type"), 4000);
+        const hasPaths = !!(bar4.querySelector("#sc-done") && bar4.querySelector("#sc-type"));
+        w4.destroy();
+        check("FIX-speech-3 (4 - fallback chain without native Web Speech -> 3-path fallback never blocks): " + JSON.stringify({ hasPaths }), hasPaths);
+      }
+
+      // 5. 10 consecutive Whisper attempts sequence mock + Me diagnostics (Full & Simple) + EN+VI Cloudflare privacy copy.
+      rec.clearDiagHistory();
+      const seq10 = ["apron", "wash", "hands", "milk", "coffee", "sugar", "medium", "large", "hot", "iced"];
+      let seqIdx = 0;
+      window.fetch = (u, o) => {
+        if (String(u).includes("/api/transcribe")) {
+          const word = seq10[seqIdx++];
+          return Promise.resolve(new Response(JSON.stringify({ text: word }), { status: 200, headers: { "Content-Type": "application/json" } }));
+        }
+        return realFetch(u, o);
+      };
+      tracksStopped = 0; ctxClosed = 0;
+      let seqPassed = 0;
+      for (let i = 0; i < 10; i++) {
+        rmsLevel = 0.08 + i * 0.005;
+        const p = whisper.listen({ prompt: seq10[i], silenceMs: 40 });
+        await until(() => whisper.getState() === "recording", 1000);
+        await wait(45);
+        rmsLevel = 0;
+        const r = await p;
+        if (r && r.text === seq10[i]) seqPassed++;
+      }
+      const hist5 = rec.getDiagHistory();
+      const histOk = hist5.length === 10 && hist5.every((e, i) =>
+        e.engine === "whisper" && e.ok === true && e.transcript === seq10[i] &&
+        typeof e.recordDurationMs === "number" && typeof e.rmsPeak === "number" && e.rmsPeak > 0 &&
+        typeof e.latencyMs === "number" && e.httpStatus === 200);
+      const meBox5 = document.createElement("div");
+      view.appendChild(meBox5);
+      renderMe(meBox5, () => {});
+      const meFullOk = meBox5.querySelectorAll("#me-diag-history .diag-hist-item").length === 10 &&
+        /whisper/.test(meBox5.textContent) && /HTTP 200/.test(meBox5.textContent) &&
+        /Cloudflare/.test(meBox5.textContent) && /không được lưu lại|không bao giờ được lưu lại/.test(meBox5.textContent);
+      config.setProfile(config.GUEST, "simple_mode", true);
+      await renderMe(meBox5, () => {});
+      const meSimpleOk = meBox5.querySelectorAll("#me-diag-history .diag-hist-item").length === 10 &&
+        /whisper/.test(meBox5.textContent) && /Cloudflare/.test(meBox5.textContent) && /không được lưu lại/.test(meBox5.textContent);
+      config.setProfile(config.GUEST, "simple_mode", undefined);
+      check("FIX-speech-3 (5 - 10 consecutive Whisper attempts all succeed, release tracks, Me Full+Simple show 10-event diagnostics + EN+VI privacy): " +
+        JSON.stringify({ seqPassed, tracksStopped, ctxClosed, histOk, meFullOk, meSimpleOk }),
+        seqPassed === 10 && tracksStopped === 10 && ctxClosed === 10 && histOk && meFullOk && meSimpleOk);
+
+      // 6. WebAudio playback migration: plays via decodeAudioData + BufferSource without HTMLAudioElement, and falls back to HTMLAudioElement if decode fails.
+      let waStarted = 0, waRate = 0, elPlayCalls = 0;
+      const proto = HTMLMediaElement.prototype, realElPlay = proto.play;
+      proto.play = function () { elPlayCalls++; setTimeout(() => this.onended && this.onended(), 5); return Promise.resolve(); };
+      let failDecode = false;
+      class TestPlaybackAC extends FakeAudioContext {
+        createBufferSource() {
+          const s = super.createBufferSource();
+          const origStart = s.start.bind(s);
+          s.start = function () { waStarted++; waRate = s.playbackRate.value; return origStart(); };
+          return s;
+        }
+        decodeAudioData() {
+          if (failDecode) return Promise.reject(new Error("decode-failed"));
+          return Promise.resolve({ duration: 0.05 });
+        }
+      }
+      window.AudioContext = TestPlaybackAC;
+      window.webkitAudioContext = TestPlaybackAC;
+      window.fetch = (u, o) => (/\.mp3/.test(String(u)) ? Promise.resolve(new Response(new Uint8Array([0, 1, 2, 3]), { status: 200 })) : realFetch(u, o));
+      await audio.loadManifest();
+      audio.manifestChanged(); // clear decoded cache
+      await audio.loadManifest();
+      const waOk1 = await audio.playLine({ pack: "cafe-counter", ref: "d-0" }, 0.75);
+      const eng1 = audio.lastEngine();
+      // Now force decodeAudioData failure -> falls back to HTMLAudioElement.
+      failDecode = true;
+      const waOk2 = await audio.playLine({ pack: "cafe-counter", ref: "d-1" }, 1);
+      const eng2 = audio.lastEngine();
+      proto.play = realElPlay;
+      check("FIX-speech-3 (6 - WebAudio playback via decodeAudioData + BufferSource with playbackRate, HTMLAudioElement fallback on decode error): " +
+        JSON.stringify({ waOk1, eng1, waStarted, waRate, waOk2, eng2, elPlayCalls }),
+        waOk1 === true && eng1 === "webaudio" && waStarted >= 1 && waRate === 0.75 &&
+        waOk2 === true && eng2 === "element" && elPlayCalls === 1);
+
+      // 7. Integration test: functions/api/transcribe.js with mocked env.AI (success, AI error, oversize, wrong type, missing AI, rate-limit, non-POST).
+      transcribeFn.resetRateLimit();
+      const mkFormReq = (blob, prompt, extraHeaders = {}) => {
+        const fd = new FormData();
+        if (blob !== undefined) fd.append("audio", blob, "clip.mp4");
+        if (prompt !== undefined) fd.append("prompt", prompt);
+        return new Request("https://talkready.example/api/transcribe", {
+          method: "POST",
+          body: fd,
+          headers: Object.assign({ "CF-Connecting-IP": "203.0.113.10" }, extraHeaders),
+        });
+      };
+      let aiCalls = [];
+      const goodEnv = {
+        AI: {
+          run: async (model, input) => {
+            aiCalls.push({ model, input });
+            return { text: "  wash your hands  " };
+          },
+        },
+      };
+      // 7a. Success
+      const rOk = await transcribeFn.onRequestPost({ request: mkFormReq(new Blob([new Uint8Array([10, 20, 30, 40])], { type: "audio/mp4" }), "wash your hands"), env: goodEnv });
+      const bOk = await rOk.json();
+      const ok7a = rOk.status === 200 && bOk.text === "wash your hands" &&
+        rOk.headers.get("Cache-Control") === "no-store" &&
+        aiCalls.length === 1 && aiCalls[0].model === "@cf/openai/whisper-large-v3-turbo" &&
+        aiCalls[0].input.language === "en" && aiCalls[0].input.initial_prompt === "wash your hands" &&
+        typeof aiCalls[0].input.audio === "string" && aiCalls[0].input.audio.length > 0;
+      // 7b. env.AI error -> 502; quota error -> 429; missing binding -> 503
+      const rErr = await transcribeFn.onRequestPost({
+        request: mkFormReq(new Blob([new Uint8Array([1, 2])], { type: "audio/webm" }), "milk"),
+        env: { AI: { run: async () => { throw new Error("upstream boom"); } } },
+      });
+      const rQuota = await transcribeFn.onRequestPost({
+        request: mkFormReq(new Blob([new Uint8Array([1, 2])], { type: "audio/webm" }), "milk"),
+        env: { AI: { run: async () => { throw new Error("429 daily neuron quota exceeded"); } } },
+      });
+      const rNoAi = await transcribeFn.onRequestPost({
+        request: mkFormReq(new Blob([new Uint8Array([1, 2])], { type: "audio/webm" }), "milk"),
+        env: {},
+      });
+      // 7c. Oversize (> 2MB) -> 413
+      const bigBuf = new Uint8Array(transcribeFn.MAX_BYTES + 16);
+      const rBig = await transcribeFn.onRequestPost({
+        request: mkFormReq(new Blob([bigBuf], { type: "audio/mp4" }), "apron"),
+        env: goodEnv,
+      });
+      // 7d. Wrong MIME type (text/plain) & wrong request content-type (application/json) -> 415
+      const rBadMime = await transcribeFn.onRequestPost({
+        request: mkFormReq(new Blob(["hello"], { type: "text/plain" }), "apron"),
+        env: goodEnv,
+      });
+      const rBadCt = await transcribeFn.onRequestPost({
+        request: new Request("https://talkready.example/api/transcribe", { method: "POST", body: "{}", headers: { "Content-Type": "application/json", "CF-Connecting-IP": "203.0.113.11" } }),
+        env: goodEnv,
+      });
+      // 7e. Non-POST -> 405
+      const rGet = transcribeFn.onRequest({ request: new Request("https://talkready.example/api/transcribe", { method: "GET" }), env: goodEnv });
+      // 7f. Rate-limit per-IP cap -> 429 with Retry-After
+      transcribeFn.resetRateLimit();
+      let rlStatus = 200, rlRetryAfter = null;
+      for (let i = 0; i <= transcribeFn.RATE_LIMIT_MAX; i++) {
+        const rr = await transcribeFn.onRequestPost({
+          request: mkFormReq(new Blob([new Uint8Array([1, 2])], { type: "audio/mp4" }), "milk", { "CF-Connecting-IP": "198.51.100.77" }),
+          env: goodEnv,
+        });
+        rlStatus = rr.status;
+        rlRetryAfter = rr.headers.get("Retry-After");
+      }
+      transcribeFn.resetRateLimit();
+      check("FIX-speech-3 (7 - /api/transcribe integration: 200 success, 502 error, 429 quota, 503 missing AI, 413 oversize, 415 wrong type, 405 GET, 429 rate-limit): " +
+        JSON.stringify({ ok7a, err: rErr.status, quota: rQuota.status, noAi: rNoAi.status, big: rBig.status, badMime: rBadMime.status, badCt: rBadCt.status, get: rGet.status, rlStatus, rlRetryAfter }),
+        ok7a && rErr.status === 502 && rQuota.status === 429 && rNoAi.status === 503 &&
+        rBig.status === 413 && rBadMime.status === 415 && rBadCt.status === 415 &&
+        rGet.status === 405 && rlStatus === 429 && Number(rlRetryAfter) >= 1);
+    } finally {
+      whisper.abort();
+      rec.abort();
+      tts.stop();
+      tts.release.settleMs = prevSettle;
+      Object.assign(whisper.timing, prevWhisperTiming);
+      Object.defineProperty(navigator, "mediaDevices", { configurable: true, value: realMediaDevices });
+      window.MediaRecorder = realMR;
+      window.AudioContext = realAC;
+      window.webkitAudioContext = realWebkitAC;
+      window.fetch = realFetch;
+      if (realSR) Object.assign(SR.prototype, realSR);
+      storage.state.settings.recognition = recWas;
       view.remove();
     }
   }
