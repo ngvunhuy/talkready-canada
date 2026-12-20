@@ -111,14 +111,14 @@ function cacheDecoded(url, buf) {
   }
 }
 
-async function decodeUrl(ctx, url) {
+async function decodeUrl(ctx, url, signal) {
   if (decodedCache.has(url)) {
     const hit = decodedCache.get(url);
     decodedCache.delete(url);
     decodedCache.set(url, hit);
     return hit;
   }
-  const res = await fetch(url);
+  const res = await fetch(url, signal ? { signal } : undefined);
   if (!res.ok) throw new Error("audio " + res.status);
   const raw = await res.arrayBuffer();
   const decoded = await ctx.decodeAudioData(raw.slice(0));
@@ -133,10 +133,12 @@ function playViaWebAudio(e, rate, my) {
   busy = true;
   return new Promise(resolve => {
     let done = false, timer = 0, src = null;
+    const ctrl = typeof AbortController === "function" ? new AbortController() : null;
     const finish = v => {
       if (done) return;
       done = true;
       clearTimeout(timer);
+      if (ctrl && !ctrl.signal.aborted) { try { ctrl.abort(); } catch (err) { /* ignore */ } }
       if (src) {
         src.onended = null;
         try { src.stop(); } catch (err) { /* ignore */ }
@@ -155,6 +157,9 @@ function playViaWebAudio(e, rate, my) {
     };
     stopper = () => finish(false);
 
+    // Watchdog covers stalled fetch/decode as well as playback so callers fall back cleanly.
+    timer = setTimeout(() => finish(null), ((e.seconds || 6) / rate) * 1000 + watchdog.graceMs);
+
     (async () => {
       try {
         if (ctx.state === "suspended" && typeof ctx.resume === "function") {
@@ -162,8 +167,9 @@ function playViaWebAudio(e, rate, my) {
           if (ctx.state !== "running") return finish(null);
         }
         if (done || my !== token) return finish(false);
-        const buf = await decodeUrl(ctx, url);
+        const buf = await decodeUrl(ctx, url, ctrl ? ctrl.signal : undefined);
         if (done || my !== token) return finish(false);
+        clearTimeout(timer);
         src = ctx.createBufferSource();
         src.buffer = buf;
         src.playbackRate.value = rate;
