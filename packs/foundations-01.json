@@ -168,7 +168,10 @@
    "vi": "Vâng, nó nóng.",
    "keywords": [
     "yes",
-    "is",
+    [
+     "it is",
+     "it's"
+    ],
     "hot"
    ]
   },
