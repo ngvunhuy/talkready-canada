@@ -9,7 +9,7 @@ const SECTIONS = [
     ["Open it once with internet. After that it works offline.", "Mở một lần khi có mạng. Sau đó dùng được khi không có mạng."],
   ] },
   { id: "help-speech", icon: "🎙️", title: ["Speaking and the microphone", "Nói và micrô"], list: [
-    ["Speech recognition works in Chrome and Edge. In other browsers it may not work well.", "Nhận diện giọng nói chạy trên Chrome và Edge. Trên trình duyệt khác có thể không chạy tốt."],
+    ["When online, your voice clip is sent to Cloudflare to transcribe and is never stored. Offline, lessons still work and you can self-check or type.", "Khi có mạng, đoạn giọng nói của bạn được gửi tới Cloudflare để chuyển thành chữ và không bao giờ lưu lại. Khi ngoại tuyến, bài học vẫn hoạt động và bạn có thể tự kiểm tra hoặc gõ chữ."],
     ["It never blocks you: after any try you can tap Try again, I said it, or Type it.", "Nó không bao giờ chặn bạn: sau mỗi lần thử, bạn có thể chọn Thử lại, Tôi đã nói, hoặc Gõ chữ."],
     ["It only listens for the key words. There is no pronunciation score.", "Ứng dụng chỉ nghe các từ chính. Không có điểm phát âm."],
   ] },

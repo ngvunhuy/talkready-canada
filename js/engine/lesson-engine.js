@@ -7,6 +7,7 @@ import { countLesson } from "../retention.js";
 import { stop as stopSpeech, unlockAudio } from "../speech/tts.js";
 import { loadManifest } from "../speech/audio.js";
 import { abort as stopRec } from "../speech/recognition.js";
+import { abort as stopWhisper } from "../speech/whisper.js";
 import { esc, bi, button, phraseCard } from "../ui/dom.js";
 import { cfg, isSimple } from "../admin-config.js";
 import { today, addDays } from "../date.js";
@@ -108,7 +109,7 @@ export function runLesson(root, pack, opts = {}) {
     opts.onExit && opts.onExit();
   };
 
-  function teardown() { stopSpeech(); stopRec(); sosHook = null; if (cleanup) { try { cleanup(); } catch (e) { /* ignore */ } cleanup = null; } }
+  function teardown() { stopSpeech(); stopWhisper(); stopRec(); sosHook = null; if (cleanup) { try { cleanup(); } catch (e) { /* ignore */ } cleanup = null; } }
 
   function setSub(done, total) {
     const frac = (index + (total ? done / total : 0)) / steps.length;
