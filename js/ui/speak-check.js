@@ -231,15 +231,19 @@ export function mountSpeakCheck(el, opts) {
   }
 
   async function runWhisper(my) {
-    paint("speak", "preparing", "",
-      '<button class="btn primary mic preparing" id="sc-prep" disabled><span class="btn-ico" aria-hidden="true">⏳</span>' +
-        '<span class="btn-txt">' + lbl("Getting ready…", "Đang chuẩn bị…") + '</span><span class="mic-done tiny">' + lbl("Wait a moment", "Chờ một chút") + "</span></button>" +
-      '<div class="paths paths-1">' + button({ en: "I said it ✓", vi: "Tôi đã nói", kind: "path", id: "sc-done", viFirst }) + "</div>");
-    $("#sc-done").onclick = () => { run++; selfPass(); };
+    const paintPrep = withSelfCheck => {
+      paint("speak", "preparing", "",
+        '<button class="btn primary mic preparing" id="sc-prep" disabled><span class="btn-ico" aria-hidden="true">⏳</span>' +
+          '<span class="btn-txt">' + lbl("Getting ready…", "Đang chuẩn bị…") + '</span><span class="mic-done tiny">' + lbl("Wait a moment", "Chờ một chút") + "</span></button>" +
+        (withSelfCheck ? '<div class="paths paths-1">' + button({ en: "I said it ✓", vi: "Tôi đã nói", kind: "path", id: "sc-done", viFirst }) + "</div>" : ""));
+      if (withSelfCheck) $("#sc-done").onclick = () => { run++; selfPass(); };
+    };
     if (!isAudioReadyForMic()) {
+      paintPrep(false);
       await releaseAudio();
       if (!alive || my !== run) return { done: true };
     }
+    paintPrep(true);
     const onOpen = () => {
       if (!alive || my !== run) return;
       paint("speak", "listening", "",
