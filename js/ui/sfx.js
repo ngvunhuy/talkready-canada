@@ -43,6 +43,7 @@ export const lastCue = () => last;
 // and the tones have started (a suspended context is resumed first), so `played` means actually played.
 export function play(kind) {
   if (!TONES[kind] || !cfg("sound_fx") || document.hidden || listening()) return false;
+  if (kind === "success" && Date.now() - lastTingAt < 600) return false;
   const AC = window.AudioContext || window.webkitAudioContext;
   if (!AC) return false;
   try {
@@ -71,7 +72,7 @@ export function play(kind) {
 
 // Gentle "Ting" pass chime (on by default; mute toggle in Me). Never plays on wrong answers.
 export const tingPlayed = [];
-let lastTingPromise = Promise.resolve(false);
+let lastTingPromise = Promise.resolve(false), lastTingAt = 0;
 export const lastTing = () => lastTingPromise;
 export const tingEnabled = () => !(state && state.settings && state.settings.ting === false);
 
@@ -115,6 +116,7 @@ export function playTing() {
       o.connect(g).connect(meter);
       o.start(t0); o.stop(t0 + dur + 0.02);
     }
+    lastTingAt = Date.now();
     tingPlayed.push("ting");
     return true;
   }).catch(() => false);
