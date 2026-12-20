@@ -4879,17 +4879,21 @@ async function main() {
       await audio.loadManifest();
       audio.manifestChanged(); // clear decoded cache
       await audio.loadManifest();
-      const waOk1 = await audio.playLine({ pack: "cafe-counter", ref: "d-0" }, 0.75);
+      const waOk1 = await audio.playLine({ pack: "cafe-counter", ref: "d-0" }, 1);
       const eng1 = audio.lastEngine();
-      // Now force decodeAudioData failure -> falls back to HTMLAudioElement.
+      // Slow replay (0.75x) uses HTMLAudioElement so preservesPitch keeps natural speaker voice pitch.
+      const waSlowOk = await audio.playLine({ pack: "cafe-counter", ref: "d-0" }, 0.75);
+      const engSlow = audio.lastEngine();
+      // Now force decodeAudioData failure on 1x -> falls back to HTMLAudioElement.
       failDecode = true;
       const waOk2 = await audio.playLine({ pack: "cafe-counter", ref: "d-1" }, 1);
       const eng2 = audio.lastEngine();
       proto.play = realElPlay;
-      check("FIX-speech-3 (6 - WebAudio playback via decodeAudioData + BufferSource with playbackRate, HTMLAudioElement fallback on decode error): " +
-        JSON.stringify({ waOk1, eng1, waStarted, waRate, waOk2, eng2, elPlayCalls }),
-        waOk1 === true && eng1 === "webaudio" && waStarted >= 1 && waRate === 0.75 &&
-        waOk2 === true && eng2 === "element" && elPlayCalls === 1);
+      check("FIX-speech-3 (6 - WebAudio playback at 1x, pitch-preserving element at 0.75x, HTMLAudioElement fallback on decode error): " +
+        JSON.stringify({ waOk1, eng1, waStarted, waRate, waSlowOk, engSlow, waOk2, eng2, elPlayCalls }),
+        waOk1 === true && eng1 === "webaudio" && waStarted >= 1 && waRate === 1 &&
+        waSlowOk === true && engSlow === "element" &&
+        waOk2 === true && eng2 === "element" && elPlayCalls === 2);
 
       // 7. Integration test: functions/api/transcribe.js with mocked env.AI (success, AI error, oversize, wrong type, missing AI, rate-limit, non-POST).
       transcribeFn.resetRateLimit();
