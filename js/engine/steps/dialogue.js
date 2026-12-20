@@ -424,6 +424,7 @@ export const wordsFirst = {
       const wfEl = body.querySelector(".words-first");
       widget = mountSpeakCheck(body.querySelector("#wf-box"), {
         phrases: [{ en: w.word, keywords: [w.word] }], line, bar: body.querySelector("#wf-bar"),
+        exact: !!(pack.stage === "A" && sfEnd),
         autoAdvanceMs: 1200,
         onResult: st => {
           if (!wfEl) return;
