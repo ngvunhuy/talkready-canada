@@ -83,6 +83,48 @@ function cleanPrompt(raw) {
   return raw.replace(/[\r\n\t]+/g, " ").replace(/\s+/g, " ").trim().slice(0, 240);
 }
 
+const MAX_BODY_BYTES = MAX_BYTES + 65536;
+
+async function readCappedFormData(request) {
+  if (!request.body || typeof request.body.getReader !== "function") {
+    try { return { ok: true, form: await request.formData() }; }
+    catch (e) { return { ok: false, status: 400, error: "invalid_form_data" }; }
+  }
+  const reader = request.body.getReader();
+  const chunks = [];
+  let total = 0;
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      if (!value) continue;
+      total += value.byteLength;
+      if (total > MAX_BODY_BYTES) {
+        try { await reader.cancel(); } catch (e) { /* ignore */ }
+        return { ok: false, status: 413, error: "payload_too_large" };
+      }
+      chunks.push(value);
+    }
+  } catch (e) {
+    return { ok: false, status: 400, error: "invalid_form_data" };
+  }
+  const combined = new Uint8Array(total);
+  let offset = 0;
+  for (const c of chunks) {
+    combined.set(c, offset);
+    offset += c.byteLength;
+  }
+  const headers = new Headers();
+  const ct = request.headers.get("Content-Type");
+  if (ct) headers.set("Content-Type", ct);
+  try {
+    const form = await new Response(combined, { headers }).formData();
+    return { ok: true, form };
+  } catch (e) {
+    return { ok: false, status: 400, error: "invalid_form_data" };
+  }
+}
+
 export async function onRequestPost(context) {
   const { request, env } = context || {};
   if (!request) return json({ error: "bad_request" }, 400);
@@ -102,16 +144,15 @@ export async function onRequestPost(context) {
   }
 
   const cl = Number(request.headers.get("Content-Length") || 0);
-  if (cl > MAX_BYTES + 65536) {
+  if (cl > MAX_BODY_BYTES) {
     return json({ error: "payload_too_large" }, 413);
   }
 
-  let form;
-  try {
-    form = await request.formData();
-  } catch (e) {
-    return json({ error: "invalid_form_data" }, 400);
+  const parsed = await readCappedFormData(request);
+  if (!parsed.ok) {
+    return json({ error: parsed.error }, parsed.status);
   }
+  const form = parsed.form;
 
   const audio = form.get("audio");
   if (!audio || typeof audio === "string" || typeof audio.arrayBuffer !== "function") {
