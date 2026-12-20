@@ -104,6 +104,8 @@ export function playLine(line, rate = 1) {
   });
 }
 
+export const audioElement = () => el;
+
 export function stopAudio() {
   if (stopper) { const s = stopper; stopper = null; s(); }
   token++;
@@ -111,6 +113,11 @@ export function stopAudio() {
     el.onended = el.onerror = null;
     try { el.pause(); } catch (e) { /* ignore */ }
     try { el.currentTime = 0; } catch (e) { /* ignore */ }
+    try {
+      if (el.getAttribute && el.getAttribute("src")) el.removeAttribute("src");
+      el.src = "";
+    } catch (e) { /* ignore */ }
+    try { if (typeof el.load === "function") el.load(); } catch (e) { /* ignore */ }
   }
 }
 
