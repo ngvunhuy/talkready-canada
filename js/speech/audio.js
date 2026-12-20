@@ -232,14 +232,18 @@ export function playLine(line, rate = 1) {
   if (!e) return Promise.resolve(null);
   stopAudio();
   const my = ++token;
-  // WebAudio AudioBufferSourceNode.playbackRate shifts pitch; use HTMLAudioElement (preservesPitch=true) for slow/fast replay.
+  // WebAudio AudioBufferSourceNode.playbackRate shifts pitch; prefer HTMLAudioElement (preservesPitch=true) for slow/fast replay,
+  // falling back to unlocked WebAudio if autoplay blocks the element (e.g. automatic slow replay on iOS Safari).
   if (canUseWebAudio() && Math.abs(rate - 1) < 0.01) {
     return playViaWebAudio(e, rate, my).then(res => {
       if (res !== null || my !== token) return res;
       return playViaElement(e, rate, my);
     });
   }
-  return playViaElement(e, rate, my);
+  return playViaElement(e, rate, my).then(res => {
+    if (res !== null || my !== token || !canUseWebAudio()) return res;
+    return playViaWebAudio(e, rate, my);
+  });
 }
 
 export const audioElement = () => el;
