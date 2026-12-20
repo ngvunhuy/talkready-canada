@@ -210,38 +210,48 @@ function wireSpeechCheck(root, viFirst) {
   const out = root.querySelector("#me-diag-body");
   if (!btn || !out) return;
   const t = viFirst ? biVi : bi;
-  let running = false;
+  let running = false, testRun = 0;
   const setLabel = active => {
     const txt = btn.querySelector(".btn-txt");
     if (txt) txt.innerHTML = active ? t("Stop test", "Dừng thử") : t("Test mic (5s)", "Thử mic (5 giây)");
   };
   prepareAudioForMic();
   btn.onclick = async () => {
-    if (running) { stopRec(); return; }
+    if (running) { testRun++; stopRec(); return; }
     if (!recSupported) {
       out.innerHTML = '<p class="feedback try">' + t("Speech recognition is not supported in this browser.", "Trình duyệt này không hỗ trợ nhận diện giọng nói.") + "</p>";
       return;
     }
+    const my = ++testRun;
     running = true;
     setLabel(true);
     out.innerHTML = '<p class="tiny muted">' + t("Getting ready…", "Đang chuẩn bị…") + "</p>";
     if (!isAudioReadyForMic()) {
       await releaseAudio();
-      if (!root.contains(btn)) { running = false; return; }
+      if (!root.contains(btn) || my !== testRun) {
+        if (my === testRun) running = false;
+        if (root.contains(btn) && my !== testRun) { running = false; setLabel(false); out.innerHTML = diagHTML(getLastDiag(), viFirst); }
+        return;
+      }
     }
     try {
       await listenRec({
         maxMs: 5000,
         onOpen: lang => {
-          if (!root.contains(out)) return;
+          if (!root.contains(out) || my !== testRun) return;
           out.innerHTML = '<p class="feedback">' + t("Listening (5s)… speak now (" + esc(lang) + ")", "Đang nghe (5 giây)… hãy nói (" + esc(lang) + ")") + "</p>";
         },
         onInterim: text => {
-          if (!root.contains(out)) return;
+          if (!root.contains(out) || my !== testRun) return;
           out.innerHTML = '<p class="feedback">' + t("I heard:", "Mình nghe được:") + " “" + esc(text) + "”</p>";
         },
       });
     } catch (e) { /* diagnostic already recorded in recognition.js */ }
+    if (my !== testRun) {
+      running = false;
+      if (root.contains(btn)) { setLabel(false); out.innerHTML = diagHTML(getLastDiag(), viFirst); }
+      return;
+    }
     running = false;
     if (!root.contains(btn)) return;
     setLabel(false);

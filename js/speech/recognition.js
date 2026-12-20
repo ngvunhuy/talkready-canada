@@ -457,9 +457,13 @@ function once(Rec, lang, maxMs, continuous, retry, onInterim, onOpen) {
   });
 }
 
-// The learner is done speaking: end the session but keep (and deliver) what was heard.
+// The learner is done speaking: end the active session keeping what was heard, or cancel a queued start before it opens.
 export function stop() {
-  if (active) { try { active.stop(); } catch (e) { /* ignore */ } }
+  if (active) {
+    try { active.stop(); } catch (e) { /* ignore */ }
+  } else {
+    queueToken++;
+  }
 }
 
 // Leaving the screen: drop any queued or active session and its result; native teardown still completes before next start().
