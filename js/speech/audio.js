@@ -25,7 +25,7 @@ function getAudioContext() {
   if (typeof window === "undefined") return null;
   const AC = window.AudioContext || window.webkitAudioContext;
   if (!AC) return null;
-  if (!audioCtx || audioCtx.state === "closed") {
+  if (!audioCtx || audioCtx.state === "closed" || !(audioCtx instanceof AC)) {
     try { audioCtx = new AC(); } catch (e) { return null; }
   }
   return audioCtx;
@@ -34,6 +34,26 @@ function getAudioContext() {
 function canUseWebAudio() {
   return !!(playbackMode.preferWebAudio && typeof fetch === "function" &&
     typeof window !== "undefined" && (window.AudioContext || window.webkitAudioContext));
+}
+
+export function resumeAudioContext() {
+  if (!canUseWebAudio()) return null;
+  const ctx = getAudioContext();
+  if (ctx && ctx.state !== "running" && ctx.resume) { try { return ctx.resume().catch(() => {}); } catch (e) {} }
+  return null;
+}
+
+export function resetAudioContext() { audioCtx = null; }
+
+let gestureUnlocked = false;
+function onUserGesture() {
+  if (!canUseWebAudio()) return;
+  if (!gestureUnlocked) { gestureUnlocked = true; primeAudio(); }
+  else if (audioCtx && audioCtx.state !== "running" && audioCtx.state !== "closed") resumeAudioContext();
+}
+if (typeof window !== "undefined" && window.addEventListener) {
+  ["pointerdown", "touchstart", "click", "keydown"].forEach(ev =>
+    window.addEventListener(ev, onUserGesture, { capture: true, passive: true }));
 }
 
 // fresh: refetch even if loaded (an update may have regenerated lines). A failed refetch (HTTP error, network error or
@@ -80,7 +100,7 @@ export function primeAudio() {
     const ctx = getAudioContext();
     if (ctx) {
       try {
-        if (ctx.state === "suspended" && typeof ctx.resume === "function") ctx.resume().catch(() => {});
+        if (ctx.state !== "running" && typeof ctx.resume === "function") ctx.resume().catch(() => {});
         const buf = ctx.createBuffer(1, 1, 22050);
         const src = ctx.createBufferSource();
         src.buffer = buf;
@@ -111,6 +131,20 @@ function cacheDecoded(url, buf) {
   }
 }
 
+function decodeBuffer(ctx, arrayBuf) {
+  return new Promise((resolve, reject) => {
+    let settled = false;
+    const ok = b => { if (!settled) { settled = true; resolve(b); } };
+    const fail = e => { if (!settled) { settled = true; reject(e || new Error("decode failed")); } };
+    try {
+      const p = ctx.decodeAudioData(arrayBuf, ok, fail);
+      if (p && typeof p.then === "function") p.then(ok, fail);
+    } catch (e) {
+      fail(e);
+    }
+  });
+}
+
 async function decodeUrl(ctx, url, signal) {
   if (decodedCache.has(url)) {
     const hit = decodedCache.get(url);
@@ -121,7 +155,8 @@ async function decodeUrl(ctx, url, signal) {
   const res = await fetch(url, signal ? { signal } : undefined);
   if (!res.ok) throw new Error("audio " + res.status);
   const raw = await res.arrayBuffer();
-  const decoded = await ctx.decodeAudioData(raw.slice(0));
+  const decoded = await decodeBuffer(ctx, raw.slice(0));
+  if (!decoded) throw new Error("decode empty");
   cacheDecoded(url, decoded);
   return decoded;
 }
@@ -129,6 +164,11 @@ async function decodeUrl(ctx, url, signal) {
 function playViaWebAudio(e, rate, my) {
   const ctx = getAudioContext();
   if (!ctx) return Promise.resolve(null);
+  // Synchronously initiate resume inside the caller's tap/gesture stack (critical on iOS Safari for suspended/interrupted states).
+  let resumeP = null;
+  if (ctx.state !== "running" && typeof ctx.resume === "function") {
+    try { resumeP = ctx.resume().catch(() => {}); } catch (err) { resumeP = null; }
+  }
   const url = urlFor(e);
   busy = true;
   return new Promise(resolve => {
@@ -160,15 +200,25 @@ function playViaWebAudio(e, rate, my) {
     // Watchdog covers stalled fetch/decode as well as playback so callers fall back cleanly.
     timer = setTimeout(() => finish(null), ((e.seconds || 6) / rate) * 1000 + watchdog.graceMs);
 
+    const ensureRunning = async () => {
+      if (ctx.state === "running") return true;
+      if (typeof ctx.resume === "function") {
+        let p = resumeP;
+        resumeP = null;
+        if (!p) { try { p = ctx.resume().catch(() => {}); } catch (err) { p = Promise.resolve(); } }
+        await Promise.race([p, new Promise(r => setTimeout(r, 300))]);
+      }
+      return ctx.state === "running";
+    };
+
     (async () => {
       try {
-        if (ctx.state === "suspended" && typeof ctx.resume === "function") {
-          await Promise.race([ctx.resume().catch(() => {}), new Promise(r => setTimeout(r, 300))]);
-          if (ctx.state !== "running") return finish(null);
-        }
+        if (!(await ensureRunning())) return finish(null);
         if (done || my !== token) return finish(false);
         const buf = await decodeUrl(ctx, url, ctrl ? ctrl.signal : undefined);
         if (done || my !== token) return finish(false);
+        // Re-verify running right before start (iOS can interrupt during async fetch/decode).
+        if (!(await ensureRunning())) return finish(null);
         clearTimeout(timer);
         src = ctx.createBufferSource();
         src.buffer = buf;
@@ -176,9 +226,14 @@ function playViaWebAudio(e, rate, my) {
         src.connect(ctx.destination);
         activeSource = src;
         lastUsedEngine = "webaudio";
+        const startTime = typeof ctx.currentTime === "number" ? ctx.currentTime : 0;
         src.onended = () => finish(true);
         const durMs = ((buf.duration || e.seconds || 6) / rate) * 1000;
-        timer = setTimeout(() => finish(true), durMs + watchdog.graceMs);
+        // If onended never fires, only treat as played if the context actually ran and advanced time; otherwise fall back.
+        timer = setTimeout(() => {
+          const progressed = ctx.state === "running" && typeof ctx.currentTime === "number" && ctx.currentTime > startTime;
+          finish(progressed ? true : null);
+        }, durMs + watchdog.graceMs);
         src.start(0);
       } catch (err) {
         finish(null);

@@ -245,8 +245,8 @@ async function main() {
     renderPicker(el, go);
     const fullPick = !!el.querySelector("#pk-add") && !!el.querySelector("#pk-guest");
     storage.save();
-    check("simple me: only Switch user, Review, Speech check mic test, Help; no stats/goal/placement/speaking-toggle/backup/edit/admin/reset " + JSON.stringify({ meIds, meBad }),
-      meIds === "me-switch,me-review,me-mic-test,me-help" && !meBad.length);
+    check("simple me: only Switch user, Review, Ting toggle, Speech check mic test, Help; no stats/goal/placement/speaking-toggle/backup/edit/admin/reset " + JSON.stringify({ meIds, meBad }),
+      meIds === "me-switch,me-review,me-ting,me-mic-test,me-help" && !meBad.length);
     check("simple me: streak line = real streak, situations completed shown, rendering writes no data " + JSON.stringify(lines),
       lines[0] === String(storage.state.streak.count) && /^\d+$/.test(lines[1]) && meUntouched);
     check("simple picker: avatar + name, Add someone, no import, Guest shown by default (Guest parity) and hideable by admin " + JSON.stringify({ pick, guestOff }),
@@ -4984,6 +4984,275 @@ async function main() {
       window.fetch = realFetch;
       if (realSR) Object.assign(SR.prototype, realSR);
       storage.state.settings.recognition = recWas;
+      view.remove();
+    }
+  }
+
+  // ---- FIX-audio-speed-ux: P0 audio fallback, Whisper speed, Ting chime, one-screen Words First ----
+  {
+    const audio = await import("../js/speech/audio.js");
+    const whisper = await import("../js/speech/whisper.js");
+    const sfx = await import("../js/ui/sfx.js");
+    const storage = await import("../js/storage.js");
+    const meMod = await import("../js/ui/me.js");
+    const adminCfg = await import("../js/admin-config.js");
+    const { mountSpeakCheck } = await import("../js/ui/speak-check.js");
+    const transcribeFn = await import("../functions/api/transcribe.js");
+
+    const realAC = window.AudioContext;
+    const realWebkitAC = window.webkitAudioContext;
+    const realFetch = window.fetch;
+    const realElPlay = HTMLMediaElement.prototype.play;
+    const realTing = storage.state.settings.ting;
+    const pid = storage.activeId();
+    const realSimple = adminCfg.getOverride(pid, "simple_mode");
+    const view = document.createElement("div");
+    view.id = "fix-aux-view";
+    document.body.appendChild(view);
+
+    try {
+      // 1. P0 audio: mocked AudioContext states (running, stuck suspended >300ms, decode-error) all pick an audible path.
+      let waStartCount = 0, elPlayCount = 0;
+      let ctxMode = "running"; // "running" | "stuck-suspended" | "decode-error"
+      class MockAudioCtx {
+        constructor() {
+          this.state = ctxMode === "stuck-suspended" ? "suspended" : "running";
+          this.currentTime = 0;
+          this.destination = {};
+        }
+        resume() {
+          if (ctxMode === "stuck-suspended") return new Promise(() => {}); // stays suspended >300ms
+          this.state = "running";
+          return Promise.resolve();
+        }
+        decodeAudioData(_ab, ok, fail) {
+          if (ctxMode === "decode-error") {
+            if (fail) fail(new Error("mock decode fail"));
+            return Promise.reject(new Error("mock decode fail"));
+          }
+          const buf = { duration: 0.05, numberOfChannels: 1, sampleRate: 16000, length: 800, getChannelData: () => new Float32Array(800) };
+          if (ok) ok(buf);
+          return Promise.resolve(buf);
+        }
+        createBufferSource() {
+          const s = {
+            buffer: null, playbackRate: { value: 1 }, onended: null,
+            connect() {}, disconnect() {}, stop() {},
+            start() { waStartCount++; setTimeout(() => { if (s.onended) s.onended(); }, 8); },
+          };
+          return s;
+        }
+        createBuffer(_ch, len, sr) { return { duration: len / sr, numberOfChannels: 1, sampleRate: sr, length: len }; }
+      }
+      window.AudioContext = MockAudioCtx;
+      window.webkitAudioContext = MockAudioCtx;
+      window.fetch = async url => {
+        if (String(url).includes("/audio/")) {
+          return new Response(new Uint8Array([0xff, 0xfb, 0x90, 0x00, 0x01, 0x02]).buffer, { status: 200 });
+        }
+        return realFetch(url);
+      };
+      HTMLMediaElement.prototype.play = function () {
+        elPlayCount++;
+        setTimeout(() => { this.onended && this.onended(); }, 8);
+        return Promise.resolve();
+      };
+
+      // 1a. Running context -> WebAudio audible path
+      audio.manifestChanged();
+      await audio.loadManifest();
+      ctxMode = "running";
+      audio.resetAudioContext();
+      const okRun = await audio.playLine({ pack: "cafe-counter", ref: "d-0" }, 1);
+      const engRun = audio.lastEngine();
+
+      // 1b. Stuck suspended (>300ms) -> automatic HTMLAudioElement fallback (audible)
+      ctxMode = "stuck-suspended";
+      audio.resetAudioContext();
+      const elBeforeSusp = elPlayCount;
+      const okSusp = await audio.playLine({ pack: "cafe-counter", ref: "d-1" }, 1);
+      const engSusp = audio.lastEngine();
+      const suspFellBack = elPlayCount > elBeforeSusp;
+
+      // 1c. Decode error -> automatic HTMLAudioElement fallback (audible)
+      ctxMode = "decode-error";
+      audio.resetAudioContext();
+      const elBeforeDec = elPlayCount;
+      const okDec = await audio.playLine({ pack: "cafe-counter", ref: "d-2" }, 1);
+      const engDec = audio.lastEngine();
+      const decFellBack = elPlayCount > elBeforeDec;
+
+      check("FIX-audio-speed-ux (1 - P0 audio: running->WebAudio, stuck-suspended->HTMLAudioElement, decode-error->HTMLAudioElement): " +
+        JSON.stringify({ okRun, engRun, waStartCount, okSusp, engSusp, suspFellBack, okDec, engDec, decFellBack }),
+        okRun === true && engRun === "webaudio" && waStartCount >= 1 &&
+        okSusp === true && engSusp === "element" && suspFellBack &&
+        okDec === true && engDec === "element" && decFellBack);
+
+      // 2. P0 speed: 600ms silence auto-stop, low bitrate mono, HEAD warm endpoint, client-side silence trimming.
+      const headRes = transcribeFn.onRequest({ request: new Request("https://talkready.example/api/transcribe", { method: "HEAD" }), env: {} });
+      // Build a mock decoded buffer: 0.6s silence + 0.3s voice (0.25 amplitude) + 0.6s silence at 16kHz -> should trim to ~0.54s WAV.
+      const sr = 16000;
+      const pcm = new Float32Array(sr * 1.5);
+      for (let k = Math.floor(sr * 0.6); k < Math.floor(sr * 0.9); k++) pcm[k] = 0.25 * Math.sin(k * 0.1);
+      const trimCtx = {
+        decodeAudioData: async () => ({ numberOfChannels: 1, sampleRate: sr, length: pcm.length, getChannelData: () => pcm }),
+      };
+      const origBlob = new Blob([new Uint8Array(64)], { type: "audio/webm" });
+      const trimmed = await whisper.trimSilenceBlob(origBlob, { ctx: trimCtx });
+      const savedMs = trimmed.trimmed ? (trimmed.origMs - trimmed.trimmedMs) : 0;
+      const trimmedOk = trimmed.trimmed === true && trimmed.blob.type === "audio/wav" && savedMs >= 400 && trimmed.blob.size > 44;
+      const failCtx = { decodeAudioData: async () => { throw new Error("cannot decode"); } };
+      const fallbackTrim = await whisper.trimSilenceBlob(origBlob, { ctx: failCtx });
+      const fallbackTrimOk = fallbackTrim.trimmed === false && fallbackTrim.blob === origBlob;
+
+      check("FIX-audio-speed-ux (2 - P0 speed: silenceMs=600, low bitrate, HEAD 204 warm, client-side silence trim + fallback): " +
+        JSON.stringify({ silenceMs: whisper.timing.silenceMs, bps: whisper.timing.audioBitsPerSecond, headStatus: headRes.status, trimmedOk, savedMs, fallbackTrimOk }),
+        whisper.timing.silenceMs === 600 && whisper.timing.audioBitsPerSecond <= 32000 &&
+        headRes.status === 204 && trimmedOk && fallbackTrimOk);
+
+      // 3. P0 Ting: gentle oscillator chime on pass, mute toggle in Full + Simple Me, silent when muted.
+      let tingOscStarted = 0;
+      class TingMockAC {
+        constructor() { this.state = "running"; this.currentTime = 0; this.destination = {}; }
+        resume() { this.state = "running"; return Promise.resolve(); }
+        createAnalyser() { return { connect() {} }; }
+        createOscillator() {
+          return {
+            type: "sine", frequency: { value: 0 },
+            connect() { return { connect() {} }; },
+            start() { tingOscStarted++; }, stop() {},
+          };
+        }
+        createGain() {
+          return {
+            gain: { setValueAtTime() {}, linearRampToValueAtTime() {}, exponentialRampToValueAtTime() {} },
+            connect() {},
+          };
+        }
+      }
+      window.AudioContext = TingMockAC;
+      window.webkitAudioContext = TingMockAC;
+      storage.state.settings.ting = true;
+      const tBefore = sfx.tingPlayed.length;
+      const tAccepted = sfx.playTing();
+      const tPlayed = await sfx.lastTing();
+      const tAfter = sfx.tingPlayed.length;
+      storage.state.settings.ting = false;
+      const tMuted = sfx.playTing();
+      const tMutedPlayed = await sfx.lastTing();
+      storage.state.settings.ting = true;
+
+      // Full Me + Simple Me both expose #me-ting toggle and update state.settings.ting.
+      adminCfg.setProfile(pid, "simple_mode", false);
+      meMod.renderMe(view, () => {});
+      const fullTingEl = view.querySelector("#me-ting");
+      let fullToggleOk = false;
+      if (fullTingEl) {
+        fullTingEl.checked = false;
+        fullTingEl.onchange();
+        fullToggleOk = storage.state.settings.ting === false;
+        fullTingEl.checked = true;
+        fullTingEl.onchange();
+      }
+      adminCfg.setProfile(pid, "simple_mode", true);
+      meMod.renderMe(view, () => {});
+      const simpleTingEl = view.querySelector("#me-ting");
+      let simpleToggleOk = false;
+      if (simpleTingEl) {
+        simpleTingEl.checked = false;
+        simpleTingEl.onchange();
+        simpleToggleOk = storage.state.settings.ting === false;
+        simpleTingEl.checked = true;
+        simpleTingEl.onchange();
+      }
+      adminCfg.setProfile(pid, "simple_mode", realSimple);
+
+      check("FIX-audio-speed-ux (3 - P0 Ting: plays when enabled, silent when muted, Full+Simple Me toggle parity): " +
+        JSON.stringify({ tAccepted, tPlayed, tingOscStarted, delta: tAfter - tBefore, tMuted, tMutedPlayed, fullToggleOk, simpleToggleOk }),
+        tAccepted === true && tPlayed === true && tingOscStarted >= 2 && (tAfter - tBefore) === 1 &&
+        tMuted === false && tMutedPlayed === false && fullToggleOk && simpleToggleOk);
+
+      // 4. P0 one-screen Words First: compact pass banner, sticky Continue+Stay (>=56px), 1.2s auto-advance + tap-to-stay.
+      const realMR = window.MediaRecorder;
+      const realMD = navigator.mediaDevices;
+      const cssLink = document.createElement("link");
+      cssLink.rel = "stylesheet";
+      cssLink.href = "../css/app.css";
+      await new Promise(res => { cssLink.onload = cssLink.onerror = res; document.head.appendChild(cssLink); });
+      try {
+        Object.defineProperty(navigator, "mediaDevices", {
+          configurable: true,
+          value: { getUserMedia: async () => ({ getTracks: () => [{ stop() {} }] }) },
+        });
+        window.MediaRecorder = class {
+          static isTypeSupported() { return true; }
+          constructor() { this.state = "inactive"; this.mimeType = "audio/webm"; }
+          start() {
+            this.state = "recording";
+            setTimeout(() => {
+              if (this.ondataavailable) this.ondataavailable({ data: new Blob([new Uint8Array([1, 2, 3, 4])], { type: "audio/webm" }) });
+              this.state = "inactive";
+              if (this.onstop) this.onstop();
+            }, 20);
+          }
+          stop() { this.state = "inactive"; }
+        };
+        window.fetch = async url => {
+          if (String(url).includes("/api/transcribe")) {
+            return new Response(JSON.stringify({ text: "sink" }), { status: 200, headers: { "Content-Type": "application/json" } });
+          }
+          return realFetch(url);
+        };
+        // 4a. Tap-to-stay cancels auto-advance
+        view.innerHTML = '<div id="wf-t-box"></div><div class="action-bar" id="wf-t-bar"></div>';
+        let stayedDone = false;
+        const w1 = mountSpeakCheck(view.querySelector("#wf-t-box"), {
+          phrases: [{ en: "sink", keywords: ["sink"] }],
+          bar: view.querySelector("#wf-t-bar"),
+          autoAdvanceMs: 300,
+          autoStart: true,
+          onDone: () => { stayedDone = true; },
+        });
+        for (let k = 0; k < 40 && !view.querySelector("#sc-stay"); k++) await new Promise(r => setTimeout(r, 25));
+        const banner1 = !!view.querySelector("#wf-t-box .result-banner.good");
+        const stayBtn = view.querySelector("#sc-stay");
+        const nextBtn = view.querySelector("#sc-next");
+        const stayH = stayBtn ? stayBtn.getBoundingClientRect().height : 0;
+        const nextH = nextBtn ? nextBtn.getBoundingClientRect().height : 0;
+        if (stayBtn) stayBtn.click();
+        await new Promise(r => setTimeout(r, 400));
+        const stayedOk = !stayedDone && view.querySelector("#wf-t-box").dataset.stayed === "1";
+        w1.destroy();
+
+        // 4b. Auto-advance fires when user does not tap Stay
+        view.innerHTML = '<div id="wf-a-box"></div><div class="action-bar" id="wf-a-bar"></div>';
+        let autoDone = false;
+        const w2 = mountSpeakCheck(view.querySelector("#wf-a-box"), {
+          phrases: [{ en: "sink", keywords: ["sink"] }],
+          bar: view.querySelector("#wf-a-bar"),
+          autoAdvanceMs: 80,
+          autoStart: true,
+          onDone: () => { autoDone = true; },
+        });
+        for (let k = 0; k < 40 && !autoDone; k++) await new Promise(r => setTimeout(r, 25));
+        w2.destroy();
+
+        check("FIX-audio-speed-ux (4 - P0 one-screen Words First: compact pass banner, >=56px Continue+Stay, tap-to-stay, auto-advance): " +
+          JSON.stringify({ banner1, stayH, nextH, stayedOk, autoDone }),
+          banner1 && stayH >= 56 && nextH >= 56 && stayedOk && autoDone);
+      } finally {
+        cssLink.remove();
+        window.MediaRecorder = realMR;
+        Object.defineProperty(navigator, "mediaDevices", { configurable: true, value: realMD });
+      }
+    } finally {
+      window.AudioContext = realAC;
+      window.webkitAudioContext = realWebkitAC;
+      window.fetch = realFetch;
+      HTMLMediaElement.prototype.play = realElPlay;
+      audio.resetAudioContext();
+      storage.state.settings.ting = realTing;
+      adminCfg.setProfile(pid, "simple_mode", realSimple);
       view.remove();
     }
   }

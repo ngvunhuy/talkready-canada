@@ -767,3 +767,13 @@ body:not(.in-lesson):not(.no-tabs) .action-bar { bottom: calc(74px + var(--safe-
 .level-bar { height: 100%; width: 6%; border-radius: 99px; background: var(--primary); transition: width 60ms linear; }
 .diag-eng { display: inline-block; padding: 1px 6px; border-radius: 99px; font-size: var(--t-xs); font-weight: 700; background: var(--sky-soft); color: var(--sky-ink); }
 
+/* Compact pass result banner + auto-advance Continue/Stay bar (one-screen fit at 375x667) */
+.result-banner { border-radius: var(--r); padding: 10px 14px; margin: 8px 0; text-align: left; }
+.result-banner.good { background: var(--success-soft); border: 1.5px solid color-mix(in srgb, var(--success) 35%, transparent); }
+.result-banner .feedback { margin: 0 0 6px; font-size: 1rem; }
+.result-banner .rb-heard { font-weight: 800; }
+.result-banner .chips { margin-top: 2px; }
+.action-bar .auto-acts { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: stretch; }
+.action-bar .auto-acts .btn { min-height: 56px; margin: 0; }
+.action-bar .auto-acts .stay-btn { padding: 8px 14px; white-space: nowrap; }
+

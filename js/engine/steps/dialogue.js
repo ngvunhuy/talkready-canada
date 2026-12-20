@@ -9,6 +9,7 @@ import { characterSVG, getCharacter } from "../../ui/characters.js";
 import { gistFor } from "../gist.js";
 import { manifestReady } from "../../speech/audio.js";
 import { mountSpeakCheck } from "../../ui/speak-check.js";
+import { playTing, unlockTing } from "../../ui/sfx.js";
 
 const lineRef = (pack, i) => ({ pack: pack.id, ref: "d-" + i });
 const smooth = () => (matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth");
@@ -277,7 +278,9 @@ export default {
           '<div id="dlg-gist-after" aria-live="polite"></div>';
         const after = box.querySelector("#dlg-gist-after");
         box.querySelectorAll(".gist-opt").forEach(b => b.onclick = () => {
+          unlockTing();
           if (+b.dataset.k === gist.answer) {
+            playTing();
             token++; stop(); speaking(-1);
             box.querySelectorAll(".gist-opt").forEach(x => { x.disabled = true; });
             b.classList.add("correct");
@@ -418,12 +421,21 @@ export const wordsFirst = {
         speak(w.word, { line, rate: 0.75 });
       };
       speak(w.word, { line });
+      const wfEl = body.querySelector(".words-first");
       widget = mountSpeakCheck(body.querySelector("#wf-box"), {
         phrases: [{ en: w.word, keywords: [w.word] }], line, bar: body.querySelector("#wf-bar"),
+        autoAdvanceMs: 1200,
+        onResult: st => {
+          if (!wfEl) return;
+          if (st) wfEl.dataset.result = st; else delete wfEl.dataset.result;
+        },
         onAttempt: r => { if (r && !r.pass && !r.self) showSingleWordHelp(); },
         onFail: code => { if (code && code !== "unsupported") showSingleWordHelp(); },
         onDone: () => { i++; show(); },
       });
+      wfEl.querySelectorAll("[data-say]").forEach(b => b.addEventListener("click", () => {
+        if (widget && widget.cancelAutoAdvance) widget.cancelAutoAdvance();
+      }));
       body.querySelector("#wf-known").onclick = () => { ctx.markWord && ctx.markWord(wordId(w)); i++; show(); };
     }
     show();
