@@ -2,7 +2,7 @@
 // Voices are ranked by quality tier first (A: enhanced/premium/neural, B: plain, C: compact), region second
 // (en-CA, en-US, en-GB, other English). Every character in packs/characters.json gets a cast voice + pitch/rate.
 import { cfg, onConfigChange } from "../admin-config.js";
-import { hasLine, playLine, stopAudio, loadManifest, primeAudio, playing, afterLine } from "./audio.js";
+import { hasLine, playLine, stopAudio, loadManifest, primeAudio, playing, afterLine, audioElement } from "./audio.js";
 import { stopPlayback } from "./recorder.js";
 const synth = typeof window !== "undefined" ? window.speechSynthesis : null;
 const listeners = new Set();
@@ -12,6 +12,9 @@ let cast = { you: null, other: null, chars: {} };
 let castData = { order: [], profiles: {} };
 let ttsToken = 0;
 let currentPlayback = null;
+let audioReleasedAt = 0;
+let audioCleanlyReleased = false;
+let prepToken = 0;
 
 export function isIOS() {
   if (typeof navigator === "undefined") return false;
@@ -141,6 +144,8 @@ export function onSpeak(fn) { listeners.add(fn); }
 // line: { pack, ref } of a pre-recorded file (js/speech/audio.js); played first, system TTS is the fallback.
 export function speak(text, opts = {}) {
   const { rate = cfg("tts_rate_default"), line = null } = opts;
+  audioCleanlyReleased = false;
+  prepToken++;
   let p;
   if (line && hasLine(line)) {
     listeners.forEach(fn => fn());
@@ -184,6 +189,7 @@ function speakTTS(text, { rate = cfg("tts_rate_default"), who = "you", voiceName
 // Call inside a tap (the scene card's start button): unlocks the shared audio element and, on iOS, speech synthesis,
 // so the dialogue can auto-play right after the tap.
 export function unlockAudio() {
+  audioCleanlyReleased = false;
   primeAudio();
   if (!supported) return;
   const u = new SpeechSynthesisUtterance("");
@@ -202,11 +208,37 @@ export async function canHear(lines = []) {
   });
   return synth.getVoices().length > 0;
 }
-export function stop() { ttsToken++; currentPlayback = null; stopAudio(); stopPlayback(); if (supported) synth.cancel(); }
+export function stop() { ttsToken++; prepToken++; currentPlayback = null; stopAudio(); stopPlayback(); if (supported) synth.cancel(); }
 // Before the microphone opens: wait for any active model playback to finish cleanly (real ended / TTS onend)
 // so the model word is never truncated, then release the audio session and settle (700ms on iOS, 300ms elsewhere).
 export const release = { settleMs: isIOS() ? 700 : 300, iosSettleMs: 700, otherSettleMs: 300, maxMs: 800, playbackMaxMs: 15000 };
+const isPlaybackBusy = () => !!currentPlayback || playing() || (supported && (synth.speaking || synth.pending));
+const hasAudioSrc = () => { const a = audioElement(); return !!(a && a.getAttribute && a.getAttribute("src")); };
+// True when playback has already ended, the shared audio element has been cleared, and the settle window elapsed.
+// Lets tap handlers start recognition synchronously without an extra await when the learner taps after the model finishes.
+export function isAudioReadyForMic() {
+  return !isPlaybackBusy() && !hasAudioSrc() && audioCleanlyReleased && (performance.now() - audioReleasedAt >= release.settleMs);
+}
+// Proactively release the shared audio element once any active model playback finishes, before the user taps the mic.
+export function prepareAudioForMic() {
+  const my = ++prepToken;
+  const finishPrep = () => {
+    if (my !== prepToken || isPlaybackBusy()) return;
+    stopAudio();
+    stopPlayback();
+    audioReleasedAt = performance.now();
+    audioCleanlyReleased = true;
+  };
+  if (currentPlayback) {
+    currentPlayback.finally(finishPrep);
+  } else if (playing()) {
+    afterLine(finishPrep);
+  } else if (hasAudioSrc()) {
+    finishPrep();
+  }
+}
 export async function releaseAudio({ waitForPlayback = true } = {}) {
+  if (isAudioReadyForMic()) return;
   if (waitForPlayback) {
     if (currentPlayback) {
       await Promise.race([currentPlayback, new Promise(r => setTimeout(r, release.playbackMaxMs))]);
@@ -217,8 +249,15 @@ export async function releaseAudio({ waitForPlayback = true } = {}) {
       });
     }
   }
+  if (!isPlaybackBusy() && !hasAudioSrc() && audioCleanlyReleased) {
+    const rem = release.settleMs - (performance.now() - audioReleasedAt);
+    if (rem > 0) await new Promise(r => setTimeout(r, rem));
+    return;
+  }
   stop();
   const busy = () => playing() || (supported && (synth.speaking || synth.pending));
   for (let t = 0; busy() && t < release.maxMs; t += 50) await new Promise(r => setTimeout(r, 50));
+  audioReleasedAt = performance.now();
+  audioCleanlyReleased = true;
   if (release.settleMs) await new Promise(r => setTimeout(r, release.settleMs));
 }
