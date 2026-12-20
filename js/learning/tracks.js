@@ -14,16 +14,18 @@ import { taskFor, rpEarned, earnedRoleplays } from "./real-world.js";
 import { esc, bi, biVi } from "../ui/dom.js";
 
 export const KNOWN_RECALLS = 2;
+export const isFoundations = p => /^foundations-/.test(p.id);
 export const isCafe = p => /^cafe-/.test(p.id);
 export const isWestos = p => /^westos-/.test(p.id);
 export const isMarket = p => /^market-/.test(p.id);
 export const isBakery = p => /^bakery-/.test(p.id);
 export const TRACK_SECTIONS = [
+  { id: "foundations", icon: "🌱", en: "Foundations · Stage A", vi: "Nền tảng · Giai đoạn A", test: isFoundations },
   { id: "cafe", icon: "☕", en: "The café", vi: "Quán cà phê", test: isCafe },
   { id: "westos", icon: "🍕", en: "Westos Pizza", vi: "Quán pizza Westos", test: isWestos },
   { id: "market", icon: "🛒", en: "Supermarket", vi: "Siêu thị", test: isMarket },
   { id: "bakery", icon: "🥐", en: "Bakery", vi: "Tiệm bánh", test: isBakery },
-  { id: "regina", icon: "🍁", en: "Around Regina", vi: "Quanh thành phố Regina", test: p => !isCafe(p) && !isWestos(p) && !isMarket(p) && !isBakery(p) },
+  { id: "regina", icon: "🍁", en: "Around Regina", vi: "Quanh thành phố Regina", test: p => !isFoundations(p) && !isCafe(p) && !isWestos(p) && !isMarket(p) && !isBakery(p) },
 ];
 
 export const cardKnown = c => !!c && (+c.reps || 0) >= KNOWN_RECALLS;

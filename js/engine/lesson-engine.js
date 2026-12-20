@@ -20,10 +20,13 @@ import { unaided, nextTaskSeq } from "../learning/tracks.js";
 import { wordsOf, wordId } from "./steps/dialogue.js";
 
 // Visual register per step (styling only): listening is quiet, speaking is character-forward, building is a table-top.
-const REGISTER = { words: "listen", dialogue: "listen", listenPick: "listen", chunks: "speak", shadow: "speak", speechCheck: "speak", roleplay: "speak", wordOrder: "build", sos: "calm" };
+const REGISTER = { words: "listen", pattern: "listen", dialogue: "listen", listenPick: "listen", chunks: "speak", shadow: "speak", speechCheck: "speak", roleplay: "speak", wordOrder: "build", sos: "calm" };
 export const LESSON_LOOP = ["dialogue", "chunks", "listenPick", "wordOrder", "shadow", "speechCheck", "roleplay", "sos"];
 export function lessonSteps(pack, base = LESSON_LOOP) {
   const full = base.length > 1 && base[0] === "dialogue";
+  if (full && pack && pack.stage === "A") {
+    return (wordsOf(pack).length ? ["words"] : []).concat(pack.patternCard ? ["pattern"] : [], ["chunks", "listenPick"]);
+  }
   return (full && wordsOf(pack).length ? ["words"] : []).concat(base);
 }
 

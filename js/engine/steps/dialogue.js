@@ -404,7 +404,7 @@ export const wordsFirst = {
         '<h2 class="wf-say" lang="vi">' + biVi("Say it after me", "Nói theo") + "</h2>" +
         '<div id="wf-hint" class="card wf-hint" role="status" hidden></div>' +
         '<div id="wf-box"></div>' +
-        '<button class="link wf-known" id="wf-known">' + biVi("I know this word", "Đã biết") + "</button>" +
+        (pack.stage === "A" ? "" : '<button class="link wf-known" id="wf-known">' + biVi("I know this word", "Đã biết") + "</button>") +
         '<div class="action-bar" id="wf-bar"></div></div>';
       const showSingleWordHelp = () => {
         if (firstFailHelped) return;
@@ -436,7 +436,8 @@ export const wordsFirst = {
       wfEl.querySelectorAll("[data-say]").forEach(b => b.addEventListener("click", () => {
         if (widget && widget.cancelAutoAdvance) widget.cancelAutoAdvance();
       }));
-      body.querySelector("#wf-known").onclick = () => { ctx.markWord && ctx.markWord(wordId(w)); i++; show(); };
+      const knownBtn = body.querySelector("#wf-known");
+      if (knownBtn) knownBtn.onclick = () => { ctx.markWord && ctx.markWord(wordId(w)); i++; show(); };
     }
     show();
   },

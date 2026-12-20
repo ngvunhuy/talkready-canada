@@ -1,0 +1,296 @@
+{
+ "schemaVersion": 1,
+ "id": "foundations-05",
+ "version": 1,
+ "stage": "A",
+ "status": "complete",
+ "icon": "👉",
+ "title": {
+  "en": "Foundations 5 · This & that",
+  "vi": "Nền tảng 5 · Cái này & cái kia"
+ },
+ "canDo": {
+  "en": "I can point and say this, that, here, and bag.",
+  "vi": "Tôi có thể chỉ và nói cái này, cái kia, ở đây và cái túi."
+ },
+ "taskOutcome": {
+  "en": "You practiced pointing to things with this, that, here, and bag.",
+  "vi": "Bạn đã luyện chỉ đồ vật bằng this, that, here và bag.",
+  "can": {
+   "en": "Point to items with this and that",
+   "vi": "Chỉ đồ vật với this và that"
+  }
+ },
+ "hero": {
+  "character": "mai",
+  "scene": "store",
+  "hookEn": "Point near (“this”) or far (“that”) so you never get stuck for a word.",
+  "hookVi": "Chỉ gần (“this”) hoặc chỉ xa (“that”) để không bao giờ bị bí từ."
+ },
+ "sceneCard": {
+  "place": {
+   "vi": "Chỉ đồ vật gần và xa"
+  },
+  "goal": {
+   "vi": "Hôm nay: dùng this (gần), that (xa) và here (ở đây)."
+  }
+ },
+ "roles": {
+  "you": {
+   "en": "Learner",
+   "vi": "Người học"
+  },
+  "other": {
+   "en": "Partner",
+   "vi": "Bạn luyện nói"
+  }
+ },
+ "sections": [
+  {
+   "id": "core",
+   "en": "Key phrases",
+   "vi": "Câu mẫu chính"
+  },
+  {
+   "id": "sos",
+   "en": "When you're stuck",
+   "vi": "Khi bạn bị kẹt"
+  }
+ ],
+ "words": [
+  {
+   "word": "this",
+   "vi": "cái này (gần)",
+   "picture": "👇",
+   "stress": "THIS",
+   "lineRef": "1"
+  },
+  {
+   "word": "that",
+   "vi": "cái kia (xa)",
+   "picture": "👉",
+   "stress": "THAT",
+   "lineRef": "2"
+  },
+  {
+   "word": "here",
+   "vi": "ở đây",
+   "picture": "📍",
+   "stress": "HERE",
+   "lineRef": "3"
+  },
+  {
+   "word": "bag",
+   "vi": "cái túi",
+   "picture": "🛍️",
+   "stress": "BAG",
+   "lineRef": "4"
+  }
+ ],
+ "patternCard": {
+  "pattern": {
+   "en": "This ___, please. / That ___, please.",
+   "vi": "Cái ___ này, làm ơn. / Cái ___ kia, làm ơn."
+  },
+  "tip": {
+   "en": "Use “this” for something close to you, and “that” for something farther away.",
+   "vi": "Dùng “this” cho đồ ở gần bạn, và “that” cho đồ ở xa hơn."
+  },
+  "examples": [
+   {
+    "phrase": "1"
+   },
+   {
+    "phrase": "2"
+   },
+   {
+    "phrase": "4"
+   }
+  ]
+ },
+ "phrases": [
+  {
+   "id": "1",
+   "n": 1,
+   "section": "core",
+   "en": "This one, please.",
+   "vi": "Cái này, làm ơn.",
+   "keywords": [
+    "this",
+    "one"
+   ]
+  },
+  {
+   "id": "2",
+   "n": 2,
+   "section": "core",
+   "en": "That cup, please.",
+   "vi": "Cái ly kia, làm ơn.",
+   "keywords": [
+    "that",
+    "cup"
+   ]
+  },
+  {
+   "id": "3",
+   "n": 3,
+   "section": "core",
+   "en": "Here you go.",
+   "vi": "Của bạn đây.",
+   "keywords": [
+    "here"
+   ]
+  },
+  {
+   "id": "4",
+   "n": 4,
+   "section": "core",
+   "en": "This bag, please.",
+   "vi": "Cái túi này, làm ơn.",
+   "keywords": [
+    "this",
+    "bag"
+   ]
+  },
+  {
+   "id": "5",
+   "n": 5,
+   "section": "sos",
+   "en": "Again, please.",
+   "vi": "Nói lại giúp tôi nhé.",
+   "keywords": [
+    "again"
+   ]
+  },
+  {
+   "id": "6",
+   "n": 6,
+   "section": "sos",
+   "en": "Slower, please.",
+   "vi": "Chậm hơn giúp tôi nhé.",
+   "keywords": [
+    "slower"
+   ]
+  }
+ ],
+ "dialogue": {
+  "title": {
+   "en": "Choosing an item",
+   "vi": "Chọn đồ"
+  },
+  "character": "sara",
+  "lines": [
+   {
+    "speaker": "other",
+    "en": "Which bag?",
+    "vi": "Cái túi nào vậy bạn?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "4"
+   },
+   {
+    "speaker": "other",
+    "en": "Here you go.",
+    "vi": "Của bạn đây."
+   },
+   {
+    "speaker": "you",
+    "phrase": "1"
+   }
+  ],
+  "gist": {
+   "question": {
+    "vi": "Người mua đang chọn món đồ nào?"
+   },
+   "options": [
+    {
+     "vi": "Cái túi này",
+     "icon": "🛍️"
+    },
+    {
+     "vi": "Đôi giày kia",
+     "icon": "👟"
+    }
+   ],
+   "answer": 0,
+   "line": 0
+  }
+ },
+ "chunks": [
+  "1",
+  "2",
+  "3",
+  "4"
+ ],
+ "listenPick": [
+  {
+   "phrase": "1",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Cái này, làm ơn.",
+     "icon": "👇"
+    },
+    {
+     "vi": "Hôm nay nắng đẹp.",
+     "icon": "☀️"
+    },
+    {
+     "vi": "Tôi trả tiền mặt.",
+     "icon": "💵"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "2",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Cái ly kia, làm ơn.",
+     "icon": "👉"
+    },
+    {
+     "vi": "Cái bàn ở đây.",
+     "icon": "🪑"
+    },
+    {
+     "vi": "Chào buổi sáng.",
+     "icon": "🌅"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "4",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Cái túi này, làm ơn.",
+     "icon": "🛍️"
+    },
+    {
+     "vi": "Bồn rửa ở kia.",
+     "icon": "🚰"
+    },
+    {
+     "vi": "Xin lỗi bạn.",
+     "icon": "🙇"
+    }
+   ],
+   "answer": 0
+  }
+ ],
+ "roleplays": [],
+ "sos": {
+  "title": {
+   "en": "When you're stuck",
+   "vi": "Khi bạn bị kẹt"
+  },
+  "phrases": [
+   "5",
+   "6"
+  ]
+ }
+}

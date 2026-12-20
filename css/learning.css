@@ -56,6 +56,26 @@
 .words-first[data-result="pass"] .wf-word { font-size: 1.65rem; margin: 0; }
 .words-first[data-result="pass"] .wf-vi { font-size: 1.05rem; margin: 0 0 4px; }
 .words-first[data-result="pass"] .action-bar { margin-top: 12px; }
+.pattern-step { padding: 2px 0; }
+.pattern-card { border-left: 4px solid var(--accent); padding: 10px 14px; margin: 6px 0 10px; }
+.pattern-card .pat-en { font-size: 1.25rem; font-weight: 800; margin: 2px 0; color: var(--ink); }
+.pattern-card .pat-slot { display: inline-block; padding: 0 6px; border-bottom: 2.5px solid var(--accent); color: var(--accent); }
+.pattern-card .pat-vi { font-size: 1rem; font-weight: 700; color: var(--ink-2); margin: 0; }
+.pattern-card .pat-tip { margin: 6px 0 0; }
+.pattern-step .pat-ex { padding: 10px 14px; margin: 0 0 8px; }
+.pattern-step .pat-ex .en { font-size: 1.15rem; font-weight: 700; }
+.pattern-step .pat-ex .vi { font-size: .95rem; color: var(--ink-2); margin-bottom: 6px; }
+.pattern-step[data-result="pass"] .pat-tip { display: none; }
+@media (max-height: 700px) {
+  .pattern-step .wf-dots { margin: 2px 0 4px; }
+  .pattern-card { padding: 7px 12px; margin: 4px 0 6px; }
+  .pattern-card .pat-en { font-size: 1.12rem; }
+  .pattern-card .pat-vi { font-size: .9rem; }
+  .pattern-card .pat-tip { margin: 3px 0 0; font-size: .8rem; line-height: 1.25; }
+  .pattern-step .pat-ex { padding: 7px 12px; margin: 0 0 6px; }
+  .pattern-step .pat-ex .en { font-size: 1.05rem; }
+  .pattern-step .pat-ex .vi { font-size: .88rem; margin-bottom: 4px; }
+}
 .tw { position: relative; display: inline; padding: 0 2px; margin: 0; border: 0; background: none; font: inherit; font-weight: 900; color: inherit; cursor: pointer;
   text-decoration: underline dotted; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .tw::after { content: ""; position: absolute; inset: -14px -6px; } /* ≥56px tall hit area around an inline word */

@@ -1,0 +1,298 @@
+{
+ "schemaVersion": 1,
+ "id": "foundations-08",
+ "version": 1,
+ "stage": "A",
+ "status": "complete",
+ "icon": "🆘",
+ "title": {
+  "en": "Foundations 8 · I need…",
+  "vi": "Nền tảng 8 · Tôi cần…"
+ },
+ "canDo": {
+  "en": "I can ask for help, water, and where something is.",
+  "vi": "Tôi có thể nhờ giúp đỡ, xin nước và hỏi đồ vật ở đâu."
+ },
+ "taskOutcome": {
+  "en": "You practiced asking for help and finding things with “I need ___” and “Where is ___?”.",
+  "vi": "Bạn đã luyện nhờ giúp đỡ và hỏi đường với “I need ___” và “Where is ___?”.",
+  "can": {
+   "en": "Ask for help and find things",
+   "vi": "Nhờ giúp đỡ và hỏi đồ vật ở đâu"
+  }
+ },
+ "hero": {
+  "character": "mai",
+  "scene": "cafe",
+  "hookEn": "The most useful survival pattern in English: “I need ___, please.”",
+  "hookVi": "Mẫu câu sinh tồn hữu ích nhất: “I need ___, please.”"
+ },
+ "sceneCard": {
+  "place": {
+   "vi": "Mẫu câu “I need ___”"
+  },
+  "goal": {
+   "vi": "Hôm nay: nhờ giúp đỡ, xin nước và hỏi bồn rửa ở đâu."
+  }
+ },
+ "roles": {
+  "you": {
+   "en": "Learner",
+   "vi": "Người học"
+  },
+  "other": {
+   "en": "Partner",
+   "vi": "Bạn luyện nói"
+  }
+ },
+ "sections": [
+  {
+   "id": "core",
+   "en": "Key phrases",
+   "vi": "Câu mẫu chính"
+  },
+  {
+   "id": "sos",
+   "en": "When you're stuck",
+   "vi": "Khi bạn bị kẹt"
+  }
+ ],
+ "words": [
+  {
+   "word": "need",
+   "vi": "cần",
+   "picture": "⭐",
+   "stress": "NEED",
+   "lineRef": "1"
+  },
+  {
+   "word": "help",
+   "vi": "giúp đỡ",
+   "picture": "🤝",
+   "stress": "HELP",
+   "lineRef": "1"
+  },
+  {
+   "word": "water",
+   "vi": "nước",
+   "picture": "💧",
+   "stress": "WAter",
+   "lineRef": "2"
+  },
+  {
+   "word": "where",
+   "vi": "ở đâu",
+   "picture": "🧭",
+   "stress": "WHERE",
+   "lineRef": "3"
+  }
+ ],
+ "patternCard": {
+  "pattern": {
+   "en": "I need ___, please.",
+   "vi": "Tôi cần ___, làm ơn."
+  },
+  "tip": {
+   "en": "Say “I need” + what you want + “please”. Use “Where is …?” to find a place.",
+   "vi": "Nói “I need” + thứ bạn cần + “please”. Dùng “Where is …?” để hỏi vị trí."
+  },
+  "examples": [
+   {
+    "phrase": "1"
+   },
+   {
+    "phrase": "2"
+   },
+   {
+    "phrase": "3"
+   }
+  ]
+ },
+ "phrases": [
+  {
+   "id": "1",
+   "n": 1,
+   "section": "core",
+   "en": "I need help, please.",
+   "vi": "Tôi cần giúp đỡ, làm ơn.",
+   "keywords": [
+    "need",
+    "help"
+   ]
+  },
+  {
+   "id": "2",
+   "n": 2,
+   "section": "core",
+   "en": "I need water, please.",
+   "vi": "Tôi cần nước, làm ơn.",
+   "keywords": [
+    "need",
+    "water"
+   ]
+  },
+  {
+   "id": "3",
+   "n": 3,
+   "section": "core",
+   "en": "Where is the sink?",
+   "vi": "Bồn rửa ở đâu ạ?",
+   "keywords": [
+    "where",
+    "sink"
+   ]
+  },
+  {
+   "id": "4",
+   "n": 4,
+   "section": "core",
+   "en": "I need a bag, please.",
+   "vi": "Tôi cần một cái túi, làm ơn.",
+   "keywords": [
+    "need",
+    "bag"
+   ]
+  },
+  {
+   "id": "5",
+   "n": 5,
+   "section": "sos",
+   "en": "I need help, please.",
+   "vi": "Tôi cần giúp đỡ, làm ơn.",
+   "keywords": [
+    "need",
+    "help"
+   ]
+  },
+  {
+   "id": "6",
+   "n": 6,
+   "section": "sos",
+   "en": "Slower, please.",
+   "vi": "Chậm hơn giúp tôi nhé.",
+   "keywords": [
+    "slower"
+   ]
+  }
+ ],
+ "dialogue": {
+  "title": {
+   "en": "Asking for help",
+   "vi": "Nhờ giúp đỡ"
+  },
+  "character": "anna",
+  "lines": [
+   {
+    "speaker": "you",
+    "phrase": "1"
+   },
+   {
+    "speaker": "other",
+    "en": "Sure! What do you need?",
+    "vi": "Được chứ! Bạn cần gì nào?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "3"
+   },
+   {
+    "speaker": "other",
+    "en": "The sink is right here.",
+    "vi": "Bồn rửa ở ngay đây nè."
+   }
+  ],
+  "gist": {
+   "question": {
+    "vi": "Người học đang tìm gì?"
+   },
+   "options": [
+    {
+     "vi": "Bồn rửa tay",
+     "icon": "🚰"
+    },
+    {
+     "vi": "Trạm xe buýt",
+     "icon": "🚌"
+    }
+   ],
+   "answer": 0,
+   "line": 2
+  }
+ },
+ "chunks": [
+  "1",
+  "2",
+  "3",
+  "4"
+ ],
+ "listenPick": [
+  {
+   "phrase": "1",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Tôi cần giúp đỡ, làm ơn.",
+     "icon": "🤝"
+    },
+    {
+     "vi": "Tôi có tiền lẻ.",
+     "icon": "🪙"
+    },
+    {
+     "vi": "Chào buổi sáng.",
+     "icon": "🌅"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "2",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Tôi cần nước, làm ơn.",
+     "icon": "💧"
+    },
+    {
+     "vi": "Tôi trả bằng thẻ.",
+     "icon": "💳"
+    },
+    {
+     "vi": "Tên tôi là Mai.",
+     "icon": "🏷️"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "3",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Bồn rửa ở đâu ạ?",
+     "icon": "🚰"
+    },
+    {
+     "vi": "Cái túi này, làm ơn.",
+     "icon": "🛍️"
+    },
+    {
+     "vi": "Không có gì đâu.",
+     "icon": "🤗"
+    }
+   ],
+   "answer": 0
+  }
+ ],
+ "roleplays": [],
+ "sos": {
+  "title": {
+   "en": "When you're stuck",
+   "vi": "Khi bạn bị kẹt"
+  },
+  "phrases": [
+   "5",
+   "6"
+  ]
+ }
+}

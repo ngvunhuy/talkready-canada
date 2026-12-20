@@ -81,7 +81,11 @@ function normalize(p) {
   p.dialogue.lines = p.dialogue.lines.map(l => ({ speaker: l.speaker === "you" ? "you" : "other", ...r(l) }));
   need(Array.isArray(p.chunks) && p.chunks.length >= 3 && p.chunks.length <= 5, "chunks must have 3-5 items", p);
   p.chunkPhrases = p.chunks.map(r);
-  need(Array.isArray(p.roleplays) && p.roleplays.length, "missing roleplays", p);
+  if (p.patternCard && Array.isArray(p.patternCard.examples)) {
+    p.patternCard.examplePhrases = p.patternCard.examples.map(r);
+  }
+  p.roleplays = Array.isArray(p.roleplays) ? p.roleplays : [];
+  if (p.stage !== "A") need(p.roleplays.length, "missing roleplays", p);
   p.roleplays.forEach(rp => {
     need(rp.id && rp.goal && Array.isArray(rp.turns) && rp.turns.length, "bad roleplay " + rp.id, p);
     rp.turns.forEach(t => { t.youPhrases = [].concat(t.you).map(r); });

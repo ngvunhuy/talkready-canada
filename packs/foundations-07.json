@@ -1,0 +1,297 @@
+{
+ "schemaVersion": 1,
+ "id": "foundations-07",
+ "version": 1,
+ "stage": "A",
+ "status": "complete",
+ "icon": "💳",
+ "title": {
+  "en": "Foundations 7 · I have…",
+  "vi": "Nền tảng 7 · Tôi có…"
+ },
+ "canDo": {
+  "en": "I can say I have cash, a card, change, or a bag.",
+  "vi": "Tôi có thể nói tôi có tiền mặt, thẻ, tiền lẻ hoặc túi."
+ },
+ "taskOutcome": {
+  "en": "You practiced the “I have ___” pattern for paying and carrying items.",
+  "vi": "Bạn đã luyện mẫu câu “I have ___” khi trả tiền và mang đồ.",
+  "can": {
+   "en": "Say what you have with “I have ___”",
+   "vi": "Nói mình có gì với “I have ___”"
+  }
+ },
+ "hero": {
+  "character": "mai",
+  "scene": "store",
+  "hookEn": "Use “I have ___” at any counter to say how you will pay.",
+  "hookVi": "Dùng “I have ___” ở bất kỳ quầy nào để nói bạn có gì hoặc trả bằng gì."
+ },
+ "sceneCard": {
+  "place": {
+   "vi": "Mẫu câu “I have ___”"
+  },
+  "goal": {
+   "vi": "Hôm nay: nói mình có tiền mặt, thẻ, tiền lẻ hoặc túi."
+  }
+ },
+ "roles": {
+  "you": {
+   "en": "Learner",
+   "vi": "Người học"
+  },
+  "other": {
+   "en": "Partner",
+   "vi": "Bạn luyện nói"
+  }
+ },
+ "sections": [
+  {
+   "id": "core",
+   "en": "Key phrases",
+   "vi": "Câu mẫu chính"
+  },
+  {
+   "id": "sos",
+   "en": "When you're stuck",
+   "vi": "Khi bạn bị kẹt"
+  }
+ ],
+ "words": [
+  {
+   "word": "have",
+   "vi": "có",
+   "picture": "🤲",
+   "stress": "HAVE",
+   "lineRef": "1"
+  },
+  {
+   "word": "cash",
+   "vi": "tiền mặt",
+   "picture": "💵",
+   "stress": "CASH",
+   "lineRef": "1"
+  },
+  {
+   "word": "card",
+   "vi": "thẻ",
+   "picture": "💳",
+   "stress": "CARD",
+   "lineRef": "2"
+  },
+  {
+   "word": "change",
+   "vi": "tiền lẻ / tiền thối",
+   "picture": "🪙",
+   "stress": "CHANGE",
+   "lineRef": "3"
+  }
+ ],
+ "patternCard": {
+  "pattern": {
+   "en": "I have ___.",
+   "vi": "Tôi có ___."
+  },
+  "tip": {
+   "en": "Say “I have” + what is in your hand: “I have cash”, “I have a card”.",
+   "vi": "Nói “I have” + thứ bạn đang có: “I have cash”, “I have a card”."
+  },
+  "examples": [
+   {
+    "phrase": "1"
+   },
+   {
+    "phrase": "2"
+   },
+   {
+    "phrase": "3"
+   }
+  ]
+ },
+ "phrases": [
+  {
+   "id": "1",
+   "n": 1,
+   "section": "core",
+   "en": "I have cash.",
+   "vi": "Tôi có tiền mặt.",
+   "keywords": [
+    "have",
+    "cash"
+   ]
+  },
+  {
+   "id": "2",
+   "n": 2,
+   "section": "core",
+   "en": "I have a card.",
+   "vi": "Tôi có thẻ.",
+   "keywords": [
+    "have",
+    "card"
+   ]
+  },
+  {
+   "id": "3",
+   "n": 3,
+   "section": "core",
+   "en": "I have change.",
+   "vi": "Tôi có tiền lẻ.",
+   "keywords": [
+    "have",
+    "change"
+   ]
+  },
+  {
+   "id": "4",
+   "n": 4,
+   "section": "core",
+   "en": "I have a bag.",
+   "vi": "Tôi có túi rồi.",
+   "keywords": [
+    "have",
+    "bag"
+   ]
+  },
+  {
+   "id": "5",
+   "n": 5,
+   "section": "sos",
+   "en": "Again, please.",
+   "vi": "Nói lại giúp tôi nhé.",
+   "keywords": [
+    "again"
+   ]
+  },
+  {
+   "id": "6",
+   "n": 6,
+   "section": "sos",
+   "en": "Slower, please.",
+   "vi": "Chậm hơn giúp tôi nhé.",
+   "keywords": [
+    "slower"
+   ]
+  }
+ ],
+ "dialogue": {
+  "title": {
+   "en": "At the counter",
+   "vi": "Ở quầy thanh toán"
+  },
+  "character": "ben",
+  "lines": [
+   {
+    "speaker": "other",
+    "en": "Cash or card?",
+    "vi": "Tiền mặt hay thẻ ạ?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "2"
+   },
+   {
+    "speaker": "other",
+    "en": "Do you need a bag?",
+    "vi": "Bạn có cần túi không?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "4"
+   }
+  ],
+  "gist": {
+   "question": {
+    "vi": "Khách trả tiền bằng cách nào?"
+   },
+   "options": [
+    {
+     "vi": "Bằng thẻ",
+     "icon": "💳"
+    },
+    {
+     "vi": "Chưa trả hôm nay",
+     "icon": "📅"
+    }
+   ],
+   "answer": 0,
+   "line": 1
+  }
+ },
+ "chunks": [
+  "1",
+  "2",
+  "3",
+  "4"
+ ],
+ "listenPick": [
+  {
+   "phrase": "1",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Tôi có tiền mặt.",
+     "icon": "💵"
+    },
+    {
+     "vi": "Tôi cần nước.",
+     "icon": "💧"
+    },
+    {
+     "vi": "Chào buổi sáng.",
+     "icon": "🌅"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "2",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Tôi có thẻ.",
+     "icon": "💳"
+    },
+    {
+     "vi": "Tôi mới tới đây.",
+     "icon": "✨"
+    },
+    {
+     "vi": "Cái ly kia.",
+     "icon": "🥤"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "3",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Tôi có tiền lẻ.",
+     "icon": "🪙"
+    },
+    {
+     "vi": "Bồn rửa ở đây.",
+     "icon": "🚰"
+    },
+    {
+     "vi": "Rất vui được gặp bạn.",
+     "icon": "😊"
+    }
+   ],
+   "answer": 0
+  }
+ ],
+ "roleplays": [],
+ "sos": {
+  "title": {
+   "en": "When you're stuck",
+   "vi": "Khi bạn bị kẹt"
+  },
+  "phrases": [
+   "5",
+   "6"
+  ]
+ }
+}

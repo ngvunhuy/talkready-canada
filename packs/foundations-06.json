@@ -1,0 +1,296 @@
+{
+ "schemaVersion": 1,
+ "id": "foundations-06",
+ "version": 1,
+ "stage": "A",
+ "status": "complete",
+ "icon": "🙋",
+ "title": {
+  "en": "Foundations 6 · I am…",
+  "vi": "Nền tảng 6 · Tôi là / Tôi đang…"
+ },
+ "canDo": {
+  "en": "I can say I am ready, I am new here, I am good, and I am okay.",
+  "vi": "Tôi có thể nói tôi sẵn sàng, tôi là người mới, tôi ổn và tôi khoẻ."
+ },
+ "taskOutcome": {
+  "en": "You practiced the “I am ___” pattern with four everyday words.",
+  "vi": "Bạn đã luyện mẫu câu “I am ___” với bốn từ quen thuộc.",
+  "can": {
+   "en": "Describe how you are with “I am ___”",
+   "vi": "Nói trạng thái của mình bằng “I am ___”"
+  }
+ },
+ "hero": {
+  "character": "mai",
+  "scene": "cafe",
+  "hookEn": "One tiny pattern — “I am ___” — lets you answer greetings and start work.",
+  "hookVi": "Chỉ một mẫu câu ngắn — “I am ___” — giúp bạn đáp lời hỏi thăm và bắt đầu ca làm."
+ },
+ "sceneCard": {
+  "place": {
+   "vi": "Mẫu câu “I am ___”"
+  },
+  "goal": {
+   "vi": "Hôm nay: nói về bản thân với mẫu câu “I am ___”."
+  }
+ },
+ "roles": {
+  "you": {
+   "en": "Learner",
+   "vi": "Người học"
+  },
+  "other": {
+   "en": "Partner",
+   "vi": "Bạn luyện nói"
+  }
+ },
+ "sections": [
+  {
+   "id": "core",
+   "en": "Key phrases",
+   "vi": "Câu mẫu chính"
+  },
+  {
+   "id": "sos",
+   "en": "When you're stuck",
+   "vi": "Khi bạn bị kẹt"
+  }
+ ],
+ "words": [
+  {
+   "word": "ready",
+   "vi": "sẵn sàng",
+   "picture": "🟢",
+   "stress": "REAdy",
+   "lineRef": "1"
+  },
+  {
+   "word": "new",
+   "vi": "mới",
+   "picture": "✨",
+   "stress": "NEW",
+   "lineRef": "2"
+  },
+  {
+   "word": "good",
+   "vi": "tốt / khoẻ",
+   "picture": "👍",
+   "stress": "GOOD",
+   "lineRef": "3"
+  },
+  {
+   "word": "okay",
+   "vi": "ổn",
+   "picture": "👌",
+   "stress": "oKAY",
+   "lineRef": "4"
+  }
+ ],
+ "patternCard": {
+  "pattern": {
+   "en": "I am ___.",
+   "vi": "Tôi ___."
+  },
+  "tip": {
+   "en": "Always keep “am” after “I”: “I am ready”, “I am new here”.",
+   "vi": "Luôn giữ chữ “am” sau “I”: “I am ready”, “I am new here”."
+  },
+  "examples": [
+   {
+    "phrase": "1"
+   },
+   {
+    "phrase": "2"
+   },
+   {
+    "phrase": "3"
+   }
+  ]
+ },
+ "phrases": [
+  {
+   "id": "1",
+   "n": 1,
+   "section": "core",
+   "en": "I am ready.",
+   "vi": "Tôi sẵn sàng rồi.",
+   "keywords": [
+    "ready"
+   ]
+  },
+  {
+   "id": "2",
+   "n": 2,
+   "section": "core",
+   "en": "I am new here.",
+   "vi": "Tôi mới tới đây.",
+   "keywords": [
+    "new",
+    "here"
+   ]
+  },
+  {
+   "id": "3",
+   "n": 3,
+   "section": "core",
+   "en": "I am good, thank you.",
+   "vi": "Tôi khoẻ, cảm ơn bạn.",
+   "keywords": [
+    "good",
+    "thank"
+   ]
+  },
+  {
+   "id": "4",
+   "n": 4,
+   "section": "core",
+   "en": "I am okay.",
+   "vi": "Tôi ổn.",
+   "keywords": [
+    "okay"
+   ]
+  },
+  {
+   "id": "5",
+   "n": 5,
+   "section": "sos",
+   "en": "Sorry, I am new here.",
+   "vi": "Xin lỗi, tôi mới tới đây.",
+   "keywords": [
+    "sorry",
+    "new"
+   ]
+  },
+  {
+   "id": "6",
+   "n": 6,
+   "section": "sos",
+   "en": "Slower, please.",
+   "vi": "Chậm hơn giúp tôi nhé.",
+   "keywords": [
+    "slower"
+   ]
+  }
+ ],
+ "dialogue": {
+  "title": {
+   "en": "Starting out",
+   "vi": "Bắt đầu ngày mới"
+  },
+  "character": "anna",
+  "lines": [
+   {
+    "speaker": "other",
+    "en": "Hi! How are you?",
+    "vi": "Chào bạn! Bạn khoẻ không?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "3"
+   },
+   {
+    "speaker": "other",
+    "en": "Are you ready?",
+    "vi": "Bạn sẵn sàng chưa?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "1"
+   }
+  ],
+  "gist": {
+   "question": {
+    "vi": "Người học trả lời thế nào?"
+   },
+   "options": [
+    {
+     "vi": "Khoẻ và đã sẵn sàng",
+     "icon": "🟢"
+    },
+    {
+     "vi": "Muốn về nhà",
+     "icon": "🏠"
+    }
+   ],
+   "answer": 0,
+   "line": 1
+  }
+ },
+ "chunks": [
+  "1",
+  "2",
+  "3",
+  "4"
+ ],
+ "listenPick": [
+  {
+   "phrase": "1",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Tôi sẵn sàng rồi.",
+     "icon": "🟢"
+    },
+    {
+     "vi": "Tôi đang đói bụng.",
+     "icon": "🍽️"
+    },
+    {
+     "vi": "Tôi cần cái túi.",
+     "icon": "🛍️"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "2",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Tôi mới tới đây.",
+     "icon": "✨"
+    },
+    {
+     "vi": "Tôi có tiền mặt.",
+     "icon": "💵"
+    },
+    {
+     "vi": "Chào buổi sáng.",
+     "icon": "🌅"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "3",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Tôi khoẻ, cảm ơn bạn.",
+     "icon": "👍"
+    },
+    {
+     "vi": "Nói chậm hơn nhé.",
+     "icon": "🐢"
+    },
+    {
+     "vi": "Năm đô la.",
+     "icon": "5️⃣"
+    }
+   ],
+   "answer": 0
+  }
+ ],
+ "roleplays": [],
+ "sos": {
+  "title": {
+   "en": "When you're stuck",
+   "vi": "Khi bạn bị kẹt"
+  },
+  "phrases": [
+   "5",
+   "6"
+  ]
+ }
+}

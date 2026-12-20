@@ -1,6 +1,14 @@
 {
  "schemaVersion": 1,
  "packs": [
+  "foundations-01",
+  "foundations-02",
+  "foundations-03",
+  "foundations-04",
+  "foundations-05",
+  "foundations-06",
+  "foundations-07",
+  "foundations-08",
   "cafe-counter",
   "cafe-06-sizes-milk",
   "cafe-07-tea-drinks",

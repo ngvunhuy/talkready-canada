@@ -5,7 +5,7 @@
 import { state, save } from "../storage.js";
 import { loadAllPacks } from "../content-loader.js";
 import { packVisible, isSimple } from "../admin-config.js";
-import { tracks, tracksHTML, isCafe, isWestos, isMarket, isBakery } from "../learning/tracks.js";
+import { tracks, tracksHTML, isFoundations, isCafe, isWestos, isMarket, isBakery } from "../learning/tracks.js";
 import { packLevel } from "../levels.js";
 import { esc, bi, biVi } from "./dom.js";
 import { earnedRoleplays } from "../learning/real-world.js";
@@ -17,7 +17,7 @@ const ZONES = [
   { band: "a2", icon: "🕘", name: { en: "The full shift", vi: "Trọn một ca làm" }, sub: { en: "A2 · open to close", vi: "A2 · từ mở cửa đến đóng cửa" } },
 ];
 
-export { isCafe, isWestos, isMarket, isBakery };
+export { isFoundations, isCafe, isWestos, isMarket, isBakery };
 export function nodeDone(p, s = state) {
   const r = s.packs[p.id];
   if (!r) return false;
@@ -53,13 +53,15 @@ export async function renderMap(root, go) {
   const seen = new Set(Array.isArray(state.mapLit) ? state.mapLit : []);
   const fresh = packs.filter(p => nodeDone(p) && !seen.has(p.id)).map(p => p.id);
   const n = p => node(p, fresh.includes(p.id));
-  const cafe = packs.filter(isCafe), westos = packs.filter(isWestos), market = packs.filter(isMarket), bakery = packs.filter(isBakery), life = packs.filter(p => !isCafe(p) && !isWestos(p) && !isMarket(p) && !isBakery(p));
+  const foundations = packs.filter(isFoundations), cafe = packs.filter(isCafe), westos = packs.filter(isWestos), market = packs.filter(isMarket), bakery = packs.filter(isBakery), life = packs.filter(p => !isFoundations(p) && !isCafe(p) && !isWestos(p) && !isMarket(p) && !isBakery(p));
   const zones = ZONES.map(z => ({ ...z, packs: cafe.filter(p => packLevel(p) === z.band) })).filter(z => z.packs.length);
   const head = isSimple() ? biVi : bi;
   root.innerHTML = '<div class="screen map-screen">' +
     "<h1>" + head("My map", "Bản đồ của tôi") + "</h1>" +
     '<p class="muted">' + head("Every place you can handle lights up. Tap a place to open it.", "Mỗi nơi bạn làm được sẽ sáng lên. Chạm vào một nơi để mở.") + "</p>" +
     tracksHTML(tracks(all), { id: "map-tracks", all: true, simple: isSimple() }) +
+    (foundations.length ? '<section class="map-foundations" id="map-foundations"><h3 class="section-h">🌱 ' + head("Foundations · Stage A", "Nền tảng · Giai đoạn A") + "</h3>" +
+      '<ol class="map-path street">' + foundations.map(n).join("") + "</ol></section>" : "") +
     (cafe.length ? '<section class="map-cafe" id="map-cafe"><h3 class="section-h">☕ ' + head("The café", "Quán cà phê") + "</h3>" +
       zones.map(z => '<section class="map-zone" data-zone="' + z.band + '"><header class="mz-head"><span class="mz-ico" aria-hidden="true">' + z.icon + "</span>" +
         '<span class="mz-txt"><b>' + esc(z.name.en) + '</b><span class="vi">' + esc(z.name.vi) + '</span><span class="mz-sub">' + bi(z.sub) + "</span></span></header>" +
