@@ -15,7 +15,8 @@ export const timing = {
   maxMs: 12000,          // listening timeout, measured from onstart/onOpen (not listen() call)
   interimSettleMs: 800,  // settle after last non-empty interim if no newer result or isFinal arrives
   errorGraceMs: 1000,    // rescue if onerror fires and onend never follows
-  finalGraceMs: 300,     // rescue if isFinal arrives and onend never follows
+  finalGraceMs: 300,     // rescue if isFinal arrives and onend never follows (non-continuous)
+  continuousSettleMs: 1800, // pause grace after isFinal in continuous mode so multi-phrase answers are not cut short
   startGuardMs: 8000,    // rescue if onstart never fires at all
   teardownGuardMs: 2000, // max wait for previous native session's onend before proceeding and logging
   cooldownMs: 500,       // cooldown after previous native onend before calling next r.start()
@@ -401,10 +402,12 @@ function once(Rec, lang, maxMs, continuous, retry, onInterim, onOpen) {
       clearTimeout(interimTimer);
       clearTimeout(finalTimer);
       if (hasFinal && !hasInterim && finalAlts.length) {
+        // In continuous mode (multi-phrase role-play answers), allow a mid-sentence pause before stopping.
+        const grace = continuous ? timing.continuousSettleMs : timing.finalGraceMs;
         finalTimer = setTimeout(() => {
           try { r.stop(); } catch (err) { /* ignore */ }
           settle(true, { transcripts: finalAlts });
-        }, timing.finalGraceMs);
+        }, grace);
       } else if (interimAlts.length) {
         interimTimer = setTimeout(() => {
           try { r.stop(); } catch (err) { /* ignore */ }
