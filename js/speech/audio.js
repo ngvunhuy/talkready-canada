@@ -232,7 +232,8 @@ export function playLine(line, rate = 1) {
   if (!e) return Promise.resolve(null);
   stopAudio();
   const my = ++token;
-  if (canUseWebAudio()) {
+  // WebAudio AudioBufferSourceNode.playbackRate shifts pitch; use HTMLAudioElement (preservesPitch=true) for slow/fast replay.
+  if (canUseWebAudio() && Math.abs(rate - 1) < 0.01) {
     return playViaWebAudio(e, rate, my).then(res => {
       if (res !== null || my !== token) return res;
       return playViaElement(e, rate, my);
