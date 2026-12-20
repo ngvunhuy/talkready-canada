@@ -7,7 +7,7 @@ import { countLesson } from "../retention.js";
 import { stop as stopSpeech, unlockAudio } from "../speech/tts.js";
 import { loadManifest } from "../speech/audio.js";
 import { abort as stopRec } from "../speech/recognition.js";
-import { abort as stopWhisper } from "../speech/whisper.js";
+import { abort as stopWhisper, warmEndpoint as warmTranscribe } from "../speech/whisper.js";
 import { esc, bi, button, phraseCard } from "../ui/dom.js";
 import { cfg, isSimple } from "../admin-config.js";
 import { today, addDays } from "../date.js";
@@ -34,6 +34,8 @@ export function packProgress(packId) {
 
 // opts: { steps?: string[], roleplayId?: string, onExit(), mode?: "lesson"|"roleplay" }
 export function runLesson(root, pack, opts = {}) {
+  // Preconnect / warm /api/transcribe isolate on lesson mount so first speaking check has low latency.
+  warmTranscribe();
   // A full lesson opens with the scene card; beginner packs (with `words`) then teach the words before the dialogue.
   const base = opts.steps || LESSON_LOOP;
   const full = base.length > 1 && base[0] === "dialogue";

@@ -196,9 +196,20 @@ export async function onRequestPost(context) {
   }
 }
 
+export function onRequestHead() {
+  return new Response(null, {
+    status: 204,
+    headers: { "Cache-Control": "no-store" },
+  });
+}
+
 export function onRequest(context) {
-  if (context && context.request && context.request.method === "POST") {
+  const method = context && context.request && context.request.method;
+  if (method === "POST") {
     return onRequestPost(context);
   }
-  return json({ error: "method_not_allowed" }, 405, { Allow: "POST" });
+  if (method === "HEAD") {
+    return onRequestHead();
+  }
+  return json({ error: "method_not_allowed" }, 405, { Allow: "POST, HEAD" });
 }

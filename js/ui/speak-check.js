@@ -9,6 +9,7 @@ import * as whisper from "../speech/whisper.js";
 import { releaseAudio, isAudioReadyForMic, prepareAudioForMic } from "../speech/tts.js";
 import { keywordsFor, check } from "../speech/keywords.js";
 import { esc, bi, biVi, button, listenRow } from "./dom.js";
+import { playTing, unlockTing } from "./sfx.js";
 
 // Runtime switch: Whisper record+transcribe is primary; tests exercising Web Speech specifically can toggle preferWhisper.
 export const engineMode = { preferWhisper: true };
@@ -137,6 +138,7 @@ export function mountFallback(el, opts) {
     const submit = () => {
       const text = input.value.trim();
       if (!text) { $("#sc-type-msg").innerHTML = lbl("Type a few words first.", "Hãy gõ vài từ trước."); return; }
+      unlockTing();
       renderTyped(judge(keywords, [text], opts.accept, opts.exact, modelText));
     };
     $("#sc-check").onclick = submit;
@@ -148,6 +150,7 @@ export function mountFallback(el, opts) {
   function renderTyped(r) {
     r.typed = true;
     const partial = !!r.nearMiss;
+    if (r.pass) playTing();
     opts.onAttempt && opts.onAttempt(Object.assign({ partial }, r));
     if (r.pass && opts.doneOnPass) return opts.onDone && opts.onDone(r);
     const fb = r.pass
@@ -178,30 +181,39 @@ export function mountSpeakCheck(el, opts) {
   el.dataset.model = modelText;
   const { paint, $ } = painter(el, opts.bar);
   const viFirst = isSimple();
-  let alive = true, run = 0;
+  let alive = true, run = 0, advanceTimer = 0;
+  const clearAdvance = () => { if (advanceTimer) { clearTimeout(advanceTimer); advanceTimer = 0; } };
 
-  function finish(result) { whisper.abort(); rec.abort(); opts.onDone && opts.onDone(result); }
+  function finish(result) { clearAdvance(); whisper.abort(); rec.abort(); opts.onDone && opts.onDone(result); }
   const selfPass = () => {
     const r = { self: true, pass: true, heard: "", matched: [], missing: [] };
     opts.onAttempt && opts.onAttempt(r);
     finish(r);
   };
-  const fallback = extra => mountFallback(el, Object.assign({ phrases: opts.phrases, line: opts.line, accept: opts.accept, exact: opts.exact, tryMsg: opts.tryMsg, doneOnPass: opts.doneOnPass, who: opts.who, listen: opts.listen, bar: opts.bar, onStart: opts.onStart, onAttempt: opts.onAttempt, onDone: finish, onFail: opts.onFail }, extra));
+  const fallback = extra => {
+    clearAdvance();
+    opts.onResult && opts.onResult(extra && extra.code ? "fail" : "");
+    return mountFallback(el, Object.assign({ phrases: opts.phrases, line: opts.line, accept: opts.accept, exact: opts.exact, tryMsg: opts.tryMsg, doneOnPass: opts.doneOnPass, who: opts.who, listen: opts.listen, bar: opts.bar, onStart: opts.onStart, onAttempt: opts.onAttempt, onDone: finish, onFail: opts.onFail }, extra));
+  };
 
   function renderIdle() {
+    clearAdvance();
+    opts.onResult && opts.onResult("");
     paint("speak", "idle", "",
       button({ en: "Tap and speak", vi: "Chạm rồi nói", icon: "🎤", kind: "primary mic", id: "sc-mic", viFirst }) +
       '<div class="paths paths-2">' +
         button({ en: "I said it ✓", vi: "Tôi đã nói", kind: "path", id: "sc-done", viFirst }) +
         button({ en: "Type it", vi: "Gõ câu trả lời", icon: "⌨️", kind: "path", id: "sc-type", viFirst }) +
       "</div>");
-    $("#sc-mic").onclick = () => startListening();
+    $("#sc-mic").onclick = () => { unlockTing(); startListening(); };
     $("#sc-done").onclick = selfPass;
     $("#sc-type").onclick = () => fallback({ retry: () => startListening(), startType: true });
   }
 
   // Prominent tap-to-talk recovery for not-allowed / service-not-allowed / immediate aborted (iOS Safari).
   function renderTapToTalk(rawCode) {
+    clearAdvance();
+    opts.onResult && opts.onResult("fail");
     const c = failCode(rawCode);
     opts.onFail && opts.onFail(c);
     const msg = '<p class="feedback try" role="status" data-code="' + c + '">' + lbl(FAIL[c][0], FAIL[c][1]) + "</p>";
@@ -212,7 +224,7 @@ export function mountSpeakCheck(el, opts) {
         button({ en: "I said it ✓", vi: "Tôi đã nói", kind: "path", id: "sc-done", viFirst }) +
         button({ en: "Type it", vi: "Gõ câu trả lời", icon: "⌨️", kind: "path", id: "sc-type", viFirst }) +
       "</div>");
-    $("#sc-mic").onclick = () => startListening();
+    $("#sc-mic").onclick = () => { unlockTing(); startListening(); };
     $("#sc-done").onclick = selfPass;
     $("#sc-type").onclick = () => fallback({ retry: () => startListening(), startType: true });
   }
@@ -225,6 +237,7 @@ export function mountSpeakCheck(el, opts) {
     r.partial = !!r.nearMiss;
     if (r.critical) { opts.onAttempt && opts.onAttempt(r); return fallback({ code: "critical", heard: r, retry: () => startListening() }); }
     if (!r.pass && !r.nearMiss) { opts.onAttempt && opts.onAttempt(r); return fallback({ code: "nomatch", heard: r, retry: () => startListening() }); }
+    if (r.pass) playTing();
     opts.onAttempt && opts.onAttempt(r);
     if (r.pass && opts.doneOnPass) return finish(r);
     return renderResult(r);
@@ -307,6 +320,8 @@ export function mountSpeakCheck(el, opts) {
 
   // Iterative listen loop: Whisper primary when supported, falling back to Web Speech (if available) then 3-path fallback.
   async function startListening() {
+    clearAdvance();
+    opts.onResult && opts.onResult("");
     const my = ++run;
     opts.onStart && opts.onStart();
 
@@ -383,22 +398,51 @@ export function mountSpeakCheck(el, opts) {
   }
 
   function renderResult(r) {
-    paint("speak", r.pass ? "pass" : "partial", heardBox(r) +
-      (r.pass
-        ? '<p class="feedback good">' + lbl("Nice! You said the key words.", "Tốt lắm! Bạn đã nói đủ từ khóa.") + "</p>"
-        : '<p class="feedback good">' + lbl("Almost there! Listen to the model line and try once more, or continue.", "Gần được rồi! Nghe câu mẫu rồi thử thêm một lần, hoặc tiếp tục nhé.") + "</p>" +
-          '<div class="card model-line"><div class="label">' + lbl("Model line", "Câu mẫu") + '</div><div class="en">' + esc(modelText) + "</div>" +
-          listenRow(modelText, opts.who || "you", { line: opts.line }) + "</div>"),
+    clearAdvance();
+    opts.onResult && opts.onResult(r.pass ? "pass" : "partial");
+    const autoMs = r.pass && typeof opts.autoAdvanceMs === "number" && opts.autoAdvanceMs > 0 ? opts.autoAdvanceMs : 0;
+    const passInfo = '<div class="result-banner good" id="sc-result">' +
+      '<p class="feedback good">✓ ' + lbl("Nice! You said", "Tốt lắm! Bạn nói") + ' <span class="heard-text rb-heard">“' + esc(r.heard || "…") + "”</span></p>" +
+      chips(r) + "</div>";
+    const partialInfo = heardBox(r) +
+      '<p class="feedback good">' + lbl("Almost there! Listen to the model line and try once more, or continue.", "Gần được rồi! Nghe câu mẫu rồi thử thêm một lần, hoặc tiếp tục nhé.") + "</p>" +
+      '<div class="card model-line"><div class="label">' + lbl("Model line", "Câu mẫu") + '</div><div class="en">' + esc(modelText) + "</div>" +
+      listenRow(modelText, opts.who || "you", { line: opts.line }) + "</div>";
+    const passActs = autoMs
+      ? '<div class="auto-acts">' +
+          button({ en: "Continue", vi: "Tiếp tục", kind: "primary", id: "sc-next", viFirst }) +
+          button({ en: "Stay", vi: "Ở lại", kind: "secondary stay-btn", id: "sc-stay", viFirst }) +
+        "</div>"
+      : button({ en: "Continue", vi: "Tiếp tục", kind: "primary", id: "sc-next", viFirst });
+    paint("speak", r.pass ? "pass" : "partial", r.pass ? passInfo : partialInfo,
       r.pass
-        ? button({ en: "Continue", vi: "Tiếp tục", kind: "primary", id: "sc-next", viFirst })
+        ? passActs
         : '<div class="paths paths-2">' +
             button({ en: "Try again", vi: "Thử lại", icon: "🎤", kind: "path", id: "sc-mic", viFirst }) +
             button({ en: "I said it ✓", vi: "Tôi đã nói", kind: "path", id: "sc-done", viFirst }) +
           "</div>" +
           button({ en: "Continue", vi: "Tiếp tục", kind: "primary", id: "sc-next", viFirst }));
+    const stay = () => {
+      if (!advanceTimer) return;
+      clearAdvance();
+      el.dataset.stayed = "1";
+      const sb = $("#sc-stay");
+      if (sb) sb.remove();
+    };
     $("#sc-next").onclick = () => finish(r);
+    const sb = $("#sc-stay");
+    if (sb) sb.onclick = stay;
+    const rb = $("#sc-result");
+    if (rb && autoMs) rb.onclick = stay;
+    if (autoMs) {
+      delete el.dataset.stayed;
+      advanceTimer = setTimeout(() => {
+        advanceTimer = 0;
+        if (alive) finish(r);
+      }, autoMs);
+    }
     const m = $("#sc-mic");
-    if (m) m.onclick = () => startListening();
+    if (m) m.onclick = () => { unlockTing(); startListening(); };
     const d = $("#sc-done");
     if (d) d.onclick = selfPass;
   }
@@ -407,5 +451,8 @@ export function mountSpeakCheck(el, opts) {
   else if (!canRecognize()) fallback({ code: "unsupported" });
   else if (opts.autoStart) startListening();
   else { renderIdle(); prepareAudioForMic(); }
-  return { destroy() { alive = false; run++; whisper.abort(); rec.abort(); } };
+  return {
+    cancelAutoAdvance: clearAdvance,
+    destroy() { alive = false; run++; clearAdvance(); whisper.abort(); rec.abort(); },
+  };
 }

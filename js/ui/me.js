@@ -44,6 +44,8 @@ export function renderMe(root, go) {
     '<h3 class="section-h">' + bi("Speaking check", "Kiểm tra nói") + "</h3>" +
     '<label class="toggle"><input type="checkbox" id="me-rec"' + (state.settings.recognition && recOn ? " checked" : "") + (recOn ? "" : " disabled") + ">" +
       "<span>" + bi("Use speech recognition", "Dùng nhận diện giọng nói") + "</span></label>" +
+    '<label class="toggle" style="margin-top:8px"><input type="checkbox" id="me-ting"' + (state.settings.ting !== false ? " checked" : "") + ">" +
+      "<span>" + bi("Correct-answer chime (“Ting”)", "Âm báo “Ting” khi nói đúng") + "</span></label>" +
     '<p class="tiny muted">' + (!cfg("speech_recognition_enabled")
       ? bi("Turned off in admin mode. You will self-check.", "Đã tắt trong chế độ quản trị. Bạn sẽ tự kiểm tra.")
       : speechCapable ? bi("Your voice clip is sent to Cloudflare to turn into text and is never stored. Turn off to self-check.", "Đoạn giọng nói của bạn được gửi tới Cloudflare để chuyển thành chữ và không bao giờ được lưu lại. Tắt để tự kiểm tra.")
@@ -81,6 +83,8 @@ export function renderMe(root, go) {
   });
   const rec = root.querySelector("#me-rec");
   rec.onchange = () => { state.settings.recognition = rec.checked; save(); };
+  const ting = root.querySelector("#me-ting");
+  if (ting) ting.onchange = () => { state.settings.ting = ting.checked; save(); };
   wireSpeechCheck(root, false);
   root.querySelector("#me-about").onclick = () => go("#/about");
   root.querySelector("#me-help").onclick = () => go("#/help");
@@ -114,12 +118,16 @@ async function renderSimpleMe(root, go) {
       '<p id="me-streak"><span aria-hidden="true">🔥</span> <b>' + n + "</b> " + biVi("day streak", "ngày liên tiếp") + "</p>" +
       '<p id="me-done"><span aria-hidden="true">🏆</span> <b>' + done + "</b> " + biVi(done === 1 ? "situation completed" : "situations completed", "tình huống đã hoàn thành") + "</p>" +
     "</section>" + canDoHTML(canDoList(packs)) +
+    '<label class="toggle" style="margin:12px 0"><input type="checkbox" id="me-ting"' + (state.settings.ting !== false ? " checked" : "") + ">" +
+      "<span>" + biVi("Correct-answer chime (“Ting”)", "Âm báo “Ting” khi nói đúng") + "</span></label>" +
     speechCheckCard(true) +
     button({ en: "Help", vi: "Trợ giúp", icon: "❓", kind: "secondary", id: "me-help", viFirst: true }) +
     (isGuest() ? button({ en: "Switch to Full mode", vi: "Chuyển sang chế độ đầy đủ", icon: "↩️", kind: "secondary", id: "me-full", viFirst: true }) : "") +
     "</div>";
   root.querySelector("#me-switch").onclick = () => go("#/profiles");
   root.querySelector("#me-review").onclick = () => go("#/review");
+  const ting = root.querySelector("#me-ting");
+  if (ting) ting.onchange = () => { state.settings.ting = ting.checked; save(); };
   wireSpeechCheck(root, true);
   root.querySelector("#me-help").onclick = () => go("#/help");
   const full = root.querySelector("#me-full");

@@ -5,6 +5,7 @@ import { noteEvent } from "../../learning/mistakes.js";
 import { shortCard } from "../../learning/card.js";
 import { resolve } from "../../content-loader.js";
 import { isSimple } from "../../admin-config.js";
+import { playTing, unlockTing } from "../../ui/sfx.js";
 
 // Hear a phrase, pick an answer. Options are rendered strictly by the item's kind (pack `listenPick`):
 // meaning = pictures / Vietnamese only, never English; discrimination = two English lines from this pack's dialogue.
@@ -71,12 +72,14 @@ export default {
       body.querySelector("#lp-play").onclick = () => { replayed = true; say(); };
       const btns = body.querySelectorAll(".option");
       btns.forEach(b => b.onclick = () => {
+        unlockTing();
         const chosen = options[+b.dataset.k];
         btns.forEach(x => {
           x.disabled = true;
           if (options[+x.dataset.k].ok) x.classList.add("correct");
         });
         if (!chosen.ok) b.classList.add("wrong");
+        else playTing();
         const got = chosen.phrase ? chosen.phrase.en : chosen.vi;
         const miss = chosen.ok ? null : noteEvent({ kind: "listenPick", packId: pack.id, phraseId: target.id, expected: target.en, got, meaning: target.vi, replayed, meta: { lpKind: item.kind } });
         body.querySelector("#lp-after").innerHTML =
