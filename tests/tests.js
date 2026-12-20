@@ -4109,7 +4109,7 @@ async function main() {
 
         // 5. not-allowed shows prominent tap-to-talk mic button (>=56px), no retry loop, plus I said it / Type it.
         starts = [];
-        script = [r => { r.onerror({ error: "not-allowed" }); }];
+        script = [r => { r.onerror({ error: "not-allowed" }); r.onend && r.onend(); }];
         w = mountMilk();
         bar.querySelector("#sc-mic").click();
         await until(() => bar.querySelector('[data-state="tap-to-talk"], [data-state="fail"]'), 3000);
@@ -4129,7 +4129,7 @@ async function main() {
         if (rec.resetLangPreference) rec.resetLangPreference();
         starts = [];
         script = [
-          r => { r.onerror({ error: "language-not-supported" }); },
+          r => { r.onerror({ error: "language-not-supported" }); r.onend && r.onend(); },
           r => { r.onstart && r.onstart(); r.onresult({ results: [mkRes(["milk"], true)] }); r.onend && r.onend(); },
           r => { r.onstart && r.onstart(); r.onresult({ results: [mkRes(["milk"], true)] }); r.onend && r.onend(); },
         ];
@@ -4288,6 +4288,286 @@ async function main() {
       if (rec.timing && prevTiming) Object.assign(rec.timing, prevTiming);
       if (rec.resetLangPreference) rec.resetLangPreference();
       proto.play = realPlay; proto.pause = realPause;
+      if (synth) { synth.speak = realSpeak; synth.cancel = realCancel; }
+      if (realSR) Object.assign(SR.prototype, realSR);
+      storage.state.settings.recognition = recWas;
+      tts.stop();
+      view.remove();
+    }
+  }
+
+  // ---- FIX-speech-2: serialized sessions (onend + 500ms cooldown), no auto-retry on aborted, audio src cleared + audioSession, continuous gating, 10-event diagnostics history ----
+  {
+    const config = await import("../js/admin-config.js");
+    const rec = await import("../js/speech/recognition.js");
+    const tts = await import("../js/speech/tts.js");
+    const audio = await import("../js/speech/audio.js");
+    const { mountSpeakCheck } = await import("../js/ui/speak-check.js");
+    const { renderMe } = await import("../js/ui/me.js");
+    const { runLesson } = await import("../js/engine/lesson-engine.js");
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+    const until = async (fn, ms = 6000) => { const t0 = performance.now(); while (!fn() && performance.now() - t0 < ms) await wait(20); return fn(); };
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    const realSR = SR && { start: SR.prototype.start, stop: SR.prototype.stop, abort: SR.prototype.abort };
+    const proto = HTMLMediaElement.prototype, realPlay = proto.play, realPause = proto.pause, realLoad = proto.load;
+    const synth = window.speechSynthesis, realSpeak = synth && synth.speak, realCancel = synth && synth.cancel;
+    const prevSettle = tts.release.settleMs;
+    const prevTiming = rec.timing ? Object.assign({}, rec.timing) : null;
+    const recWas = storage.state.settings.recognition;
+    const view = Object.assign(document.createElement("div"), { id: "fix-speech-2-view" });
+    document.body.appendChild(view);
+    const cc = await loadPack("cafe-counter");
+    try {
+      storage.startGuest();
+      storage.state.settings.recognition = true;
+      tts.release.settleMs = 30;
+      if (rec.resetLangPreference) rec.resetLangPreference();
+      if (rec.clearDiagHistory) rec.clearDiagHistory();
+
+      if (SR) {
+        const box = document.createElement("div");
+        const bar = document.createElement("div");
+        bar.className = "action-bar";
+        view.appendChild(box);
+        view.appendChild(bar);
+        const mkRes = (alts, isFinal) => {
+          const arr = alts.map(t => ({ transcript: t, confidence: 0.9 }));
+          arr.isFinal = !!isFinal;
+          return arr;
+        };
+
+        // 1. Delayed onend (1.5s) blocks next start until onend + 500ms cooldown (testing real defaults: 2000ms guard, 500ms cooldown).
+        const defGuard = rec.timing ? rec.timing.teardownGuardMs : null;
+        const defCooldown = rec.timing ? rec.timing.cooldownMs : null;
+        let onendAt1 = 0, startAt2 = 0, callNum = 0;
+        SR.prototype.start = function () {
+          const n = ++callNum;
+          if (n === 1) {
+            setTimeout(() => {
+              this.onstart && this.onstart();
+              this.onresult({ results: [mkRes(["milk"], true)] });
+              // Delayed native onend: arrives 1.5s after isFinal (long after 300ms finalGraceMs settled session 1).
+              setTimeout(() => { onendAt1 = performance.now(); this.onend && this.onend(); }, 1500);
+            }, 10);
+          } else {
+            startAt2 = performance.now();
+            setTimeout(() => {
+              this.onstart && this.onstart();
+              this.onresult({ results: [mkRes(["coffee"], true)] });
+              this.onend && this.onend();
+            }, 10);
+          }
+        };
+        SR.prototype.stop = function () { /* onend is intentionally delayed 1.5s */ };
+        SR.prototype.abort = function () {};
+        if (rec.waitForIdle) await rec.waitForIdle();
+        const r1 = await rec.listen();
+        const r2 = await rec.listen();
+        const gapAfterOnend = startAt2 && onendAt1 ? Math.round(startAt2 - onendAt1) : -1;
+        const t2_1 = { defGuard, defCooldown, r1: r1.transcripts[0], r2: r2.transcripts[0], gapAfterOnend, diagGap: r2.diag && r2.diag.gapSincePrevOnendMs };
+        check("FIX-speech-2 (1 - delayed onend 1.5s blocks next start until onend+500ms cooldown): " + JSON.stringify(t2_1),
+          defGuard === 2000 && defCooldown === 500 && r1.transcripts[0] === "milk" && r2.transcripts[0] === "coffee" &&
+          gapAfterOnend >= 470 && typeof t2_1.diagGap === "number" && t2_1.diagGap >= 470);
+
+        // Speed up cooldown for multi-iteration tests below (still non-zero so overlap is caught).
+        if (rec.timing) rec.timing.cooldownMs = 50;
+
+        // 2. 10 consecutive sessions all succeed under strict iOS-WebKit overlap simulation (overlapping start before prev onend or cooldown aborts).
+        let nativeBusy = false, prevEnd = 0, overlapAborts = 0, passed10 = 0;
+        const words10 = ["coffee", "milk", "sugar", "medium", "large", "small", "hot", "iced", "here", "go"];
+        SR.prototype.start = function () {
+          const now = performance.now();
+          if (nativeBusy || (prevEnd > 0 && now - prevEnd < 40)) {
+            overlapAborts++;
+            setTimeout(() => { this.onerror && this.onerror({ error: "aborted" }); this.onend && this.onend(); }, 5);
+            return;
+          }
+          nativeBusy = true;
+          const idx = passed10;
+          setTimeout(() => {
+            this.onstart && this.onstart();
+            this.onresult({ results: [mkRes([words10[idx]], true)] });
+            // Simulate delayed native onend after finalGraceMs.
+            setTimeout(() => { nativeBusy = false; prevEnd = performance.now(); this.onend && this.onend(); }, 60);
+          }, 5);
+        };
+        SR.prototype.stop = function () {};
+        SR.prototype.abort = function () { setTimeout(() => { nativeBusy = false; prevEnd = performance.now(); this.onend && this.onend(); }, 20); };
+        if (rec.waitForIdle) await rec.waitForIdle();
+        if (rec.timing) rec.timing.finalGraceMs = 20;
+        for (let k = 0; k < 10; k++) {
+          const res = await rec.listen().catch(() => null);
+          if (res && res.transcripts && res.transcripts[0] === words10[k]) passed10++;
+        }
+        if (rec.timing && prevTiming) rec.timing.finalGraceMs = prevTiming.finalGraceMs;
+        check("FIX-speech-2 (2 - 10 consecutive sessions all succeed without native overlap): " + JSON.stringify({ passed10, overlapAborts }),
+          passed10 === 10 && overlapAborts === 0);
+
+        // 3. Aborted-after-open does NOT auto-retry loop (stops after 1 start and shows tap-to-talk).
+        let starts3 = 0;
+        SR.prototype.start = function () {
+          starts3++;
+          setTimeout(() => {
+            this.onstart && this.onstart();
+            setTimeout(() => {
+              this.onerror && this.onerror({ error: "aborted" });
+              this.onend && this.onend();
+            }, 25);
+          }, 10);
+        };
+        SR.prototype.stop = function () { setTimeout(() => this.onend && this.onend(), 10); };
+        SR.prototype.abort = function () { setTimeout(() => this.onend && this.onend(), 10); };
+        box.innerHTML = ""; bar.innerHTML = "";
+        let w = mountSpeakCheck(box, { phrases: [{ en: "milk", keywords: ["milk"] }], bar, onDone() {} });
+        bar.querySelector("#sc-mic").click();
+        await until(() => bar.querySelector('[data-state="tap-to-talk"], [data-state="fail"]'), 3000);
+        await wait(150);
+        const st3 = (bar.querySelector("[data-state]") || {}).dataset?.state;
+        const mic3 = bar.querySelector("#sc-mic");
+        w.destroy();
+        check("FIX-speech-2 (3 - aborted-after-open does not auto-retry loop): " + JSON.stringify({ starts3, st3, hasMic: !!mic3 }),
+          starts3 === 1 && st3 === "tap-to-talk" && !!mic3);
+
+        // 4. destroy() during active session then immediate next listen() serializes after teardown + cooldown, and records caller-aborted.
+        let s1EndAt = 0, s2StartAt = 0, seq4 = 0;
+        SR.prototype.start = function () {
+          const n = ++seq4;
+          if (n === 1) {
+            setTimeout(() => { this.onstart && this.onstart(); }, 10);
+          } else {
+            s2StartAt = performance.now();
+            setTimeout(() => {
+              this.onstart && this.onstart();
+              this.onresult({ results: [mkRes(["milk"], true)] });
+              this.onend && this.onend();
+            }, 10);
+          }
+        };
+        SR.prototype.abort = function () {
+          setTimeout(() => { s1EndAt = performance.now(); this.onend && this.onend(); }, 200);
+        };
+        if (rec.waitForIdle) await rec.waitForIdle();
+        if (rec.clearDiagHistory) rec.clearDiagHistory();
+        box.innerHTML = ""; bar.innerHTML = "";
+        w = mountSpeakCheck(box, { phrases: [{ en: "coffee", keywords: ["coffee"] }], bar, onDone() {} });
+        bar.querySelector("#sc-mic").click();
+        await until(() => bar.querySelector('[data-state="listening"]'), 2000);
+        w.destroy();
+        // Immediately start next session (simulating finish() -> onDone() -> next word).
+        const r4 = await rec.listen();
+        const hist4 = rec.getDiagHistory ? rec.getDiagHistory() : [];
+        const callerAbortedLogged = hist4.some(e => e.callerAborted && e.error === "caller-aborted");
+        const gap4 = s2StartAt && s1EndAt ? Math.round(s2StartAt - s1EndAt) : -1;
+        check("FIX-speech-2 (4 - destroy during active session then immediate next listen serializes + logs caller-aborted): " +
+          JSON.stringify({ gap4, ok2: r4 && r4.transcripts[0], callerAbortedLogged, histLen: hist4.length }),
+          gap4 >= 35 && r4 && r4.transcripts[0] === "milk" && callerAbortedLogged);
+
+        // 5. Audio element src cleared + load() called before r.start(), and navigator.audioSession set play-and-record -> playback.
+        let loadCalls = 0, srcAtStart = "UNSET", sessionAtStart = null, sessionAfterEnd = null;
+        const fakeAudioSession = { type: "playback" };
+        const realAudioSessionDesc = Object.getOwnPropertyDescriptor(navigator, "audioSession");
+        let audioSessionPatched = false;
+        try {
+          Object.defineProperty(navigator, "audioSession", { configurable: true, get: () => fakeAudioSession });
+          audioSessionPatched = true;
+        } catch (e) { /* read-only in some environments */ }
+        proto.play = function () { setTimeout(() => this.onended && this.onended(), 25); return Promise.resolve(); };
+        proto.load = function () { loadCalls++; return realLoad.apply(this, arguments); };
+        SR.prototype.start = function () {
+          const el = audio.audioElement ? audio.audioElement() : null;
+          srcAtStart = el ? (el.getAttribute("src") || "") : "NO_GETTER";
+          sessionAtStart = audioSessionPatched ? fakeAudioSession.type : "unpatched";
+          setTimeout(() => {
+            this.onstart && this.onstart();
+            this.onresult({ results: [mkRes(["milk"], true)] });
+            this.onend && this.onend();
+            sessionAfterEnd = audioSessionPatched ? fakeAudioSession.type : "unpatched";
+          }, 15);
+        };
+        await audio.loadManifest();
+        await audio.playLine({ pack: "cafe-counter", ref: "d-0" });
+        const elBefore = audio.audioElement ? audio.audioElement() : null;
+        const hadSrcBefore = !!elBefore && !!elBefore.getAttribute("src");
+        loadCalls = 0;
+        box.innerHTML = ""; bar.innerHTML = "";
+        w = mountSpeakCheck(box, { phrases: [{ en: "milk", keywords: ["milk"] }], bar, onDone() {} });
+        bar.querySelector("#sc-mic").click();
+        await until(() => box.querySelector('[data-state="pass"]'), 3000);
+        w.destroy();
+        proto.play = realPlay; proto.load = realLoad;
+        if (audioSessionPatched) {
+          if (realAudioSessionDesc) Object.defineProperty(navigator, "audioSession", realAudioSessionDesc);
+          else delete navigator.audioSession;
+        }
+        check("FIX-speech-2 (5 - audio src cleared + load() before r.start + audioSession play-and-record/playback): " +
+          JSON.stringify({ hadSrcBefore, srcAtStart, loadCalls, sessionAtStart, sessionAfterEnd }),
+          hadSrcBefore && srcAtStart === "" && loadCalls >= 1 &&
+          (!audioSessionPatched || (sessionAtStart === "play-and-record" && sessionAfterEnd === "playback")));
+
+        // 6. Diagnostics history records last 10 events in order, Me panel lists them compactly EN+VI (Full & Simple), and continuous gating.
+        if (rec.waitForIdle) await rec.waitForIdle();
+        if (rec.clearDiagHistory) rec.clearDiagHistory();
+        if (rec.timing) rec.timing.cooldownMs = 15;
+        let contLog = [];
+        SR.prototype.start = function () {
+          contLog.push(this.continuous);
+          const n = contLog.length;
+          setTimeout(() => {
+            this.onstart && this.onstart();
+            this.onresult({ results: [mkRes(["word" + n], true)] });
+            this.onend && this.onend();
+          }, 5);
+        };
+        for (let k = 0; k < 12; k++) await rec.listen();
+        const hist6 = rec.getDiagHistory ? rec.getDiagHistory() : [];
+        const attempts6 = hist6.map(e => e.attempt);
+        const ordered10 = hist6.length === 10 && attempts6.join(",") === "3,4,5,6,7,8,9,10,11,12" &&
+          hist6.every((e, idx) => typeof e.at === "string" && typeof e.retry === "boolean" &&
+            typeof e.gapSincePrevOnendMs === "number" && e.final[0] === "word" + (idx + 3));
+        const meBox = document.createElement("div");
+        view.appendChild(meBox);
+        renderMe(meBox, () => {});
+        const meFullHist = meBox.querySelectorAll("#me-diag-history .diag-hist-item").length === 10 &&
+          /Recent attempts/.test(meBox.textContent) && /Các lần thử gần nhất/.test(meBox.textContent);
+        config.setProfile(config.GUEST, "simple_mode", true);
+        await renderMe(meBox, () => {});
+        const meSimpleHist = meBox.querySelectorAll("#me-diag-history .diag-hist-item").length === 10 &&
+          /Recent attempts/.test(meBox.textContent) && /Các lần thử gần nhất/.test(meBox.textContent);
+        config.setProfile(config.GUEST, "simple_mode", undefined);
+
+        // continuous=false for Words First, continuous=true for long role-play turn.
+        contLog = [];
+        proto.play = function () { setTimeout(() => this.onended && this.onended(), 5); return Promise.resolve(); };
+        if (synth) synth.speak = u => setTimeout(() => u.onend && u.onend(), 5);
+        const wfView = document.createElement("div");
+        view.appendChild(wfView);
+        const wfRun = runLesson(wfView, cc, { steps: ["words"], onExit() {} });
+        await until(() => wfView.querySelector("#wf-bar #sc-mic"), 2000);
+        wfView.querySelector("#wf-bar #sc-mic").click();
+        await until(() => contLog.length >= 1, 2000);
+        const wfContinuous = contLog[0];
+        wfRun.destroy();
+        if (rec.waitForIdle) await rec.waitForIdle();
+        contLog = [];
+        const rpView = document.createElement("div");
+        view.appendChild(rpView);
+        const rpRun = runLesson(rpView, cc, { steps: ["roleplay"], roleplayId: "regular", onExit() {} });
+        await until(() => rpView.querySelector("#rp-start"), 2000);
+        rpView.querySelector("#rp-start").click();
+        await until(() => rpView.querySelector("#rp-bar #sc-mic"), 2000);
+        rpView.querySelector("#rp-bar #sc-mic").click();
+        await until(() => contLog.length >= 1, 2000);
+        const rpContinuous = contLog[0];
+        rpRun.destroy();
+        check("FIX-speech-2 (6 - 10-event diag history in order + Me Full/Simple EN+VI + continuous gating): " +
+          JSON.stringify({ ordered10, len: hist6.length, attempts6, meFullHist, meSimpleHist, wfContinuous, rpContinuous }),
+          ordered10 && meFullHist && meSimpleHist && wfContinuous === false && rpContinuous === true);
+      }
+    } finally {
+      tts.release.settleMs = prevSettle;
+      if (rec.timing && prevTiming) Object.assign(rec.timing, prevTiming);
+      if (rec.resetLangPreference) rec.resetLangPreference();
+      proto.play = realPlay; proto.pause = realPause; proto.load = realLoad;
       if (synth) { synth.speak = realSpeak; synth.cancel = realCancel; }
       if (realSR) Object.assign(SR.prototype, realSR);
       storage.state.settings.recognition = recWas;
