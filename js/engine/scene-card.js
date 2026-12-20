@@ -30,7 +30,7 @@ export function sceneCardHTML(pack, stepCount) {
       '<div><dt>Gặp</dt><dd>' + esc(s.other) + "</dd></div>" +
     "</dl>" +
     (s.goal ? '<p class="scn-goal">' + esc(s.goal) + "</p>" : "") +
-    (stepCount ? '<p class="scn-steps tiny muted" id="scn-steps" data-steps="' + stepCount + '">' + stepCount + " bước · ≈10 phút</p>" : "") +
+    (stepCount ? '<p class="scn-steps tiny muted" id="scn-steps" data-steps="' + stepCount + '">' + stepCount + " bước · " + (pack.stage === "A" ? "≈3–5 phút" : "≈10 phút") + "</p>" : "") +
     '<div class="action-bar" id="scene-bar"><button class="btn primary scn-go" id="scene-go"><span class="btn-txt">Bắt đầu</span></button></div>' +
   "</div>";
 }

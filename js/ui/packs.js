@@ -127,10 +127,9 @@ export async function renderPack(root, go, id) {
       : (hasResume
           ? button({ en: "Continue", vi: "Học tiếp (bước " + (res.step + 1) + "/" + stepN + ")", icon: "▶", kind: "primary", id: "pk-start", attrs: 'data-steps="' + stepN + '" data-resume="1"' }) +
             button({ en: "Start from the beginning", vi: "Học lại từ đầu", icon: "↺", kind: "secondary", id: "pk-restart" })
-          : button({ en: pp.lessons ? "Start lesson again" : "Start lesson", vi: "Bắt đầu học (" + stepN + " bước · ≈10 phút)", icon: "▶", kind: "primary", id: "pk-start", attrs: 'data-steps="' + stepN + '"' }))) +
-    '<h3 class="section-h">' + bi("Role-plays", "Đóng vai") + "</h3>" +
-    (lk ? "" : levelCard(p)) +
-    rpList(p, pp, lk) +
+          : button({ en: pp.lessons ? "Start lesson again" : "Start lesson", vi: "Bắt đầu học (" + stepN + " bước · " + (p.stage === "A" ? "≈3–5 phút" : "≈10 phút") + ")", icon: "▶", kind: "primary", id: "pk-start", attrs: 'data-steps="' + stepN + '"' }))) +
+    patternPreviewHTML(p) +
+    ((p.roleplays || []).length ? '<h3 class="section-h">' + bi("Role-plays", "Đóng vai") + "</h3>" + (lk ? "" : levelCard(p)) + rpList(p, pp, lk) : "") +
     ((p.missions || []).length ? '<div class="pack-missions" id="pk-missions">' + p.missions.map(m => missionCardHTML(p, m)).join("") + "</div>" : "") +
     '<h3 class="section-h">' + bi("Tools", "Công cụ") + "</h3>" + scriptBtn(p) +
     '<div class="row2">' +
@@ -148,6 +147,8 @@ const packHeroHTML = p => packHero(p) || '<div class="pack-hero"><span class="pa
 const packTop = p => packHeroHTML(p) + canDoCard(p);
 const canDoCard = p => '<div class="card cando"><div class="label">' + bi("Can-do goal", "Mục tiêu") + "</div>" +
     '<div class="en">' + esc(p.canDo.en) + '</div><div class="vi">' + esc(p.canDo.vi) + "</div></div>";
+const patternPreviewHTML = p => p.patternCard ? '<div class="card pattern-card" id="pk-pattern"><div class="label">🧩 ' + (isSimple() ? biVi("Pattern", "Mẫu câu") : bi("Pattern", "Mẫu câu")) + "</div>" +
+    '<div class="pat-en">' + esc(p.patternCard.pattern.en) + '</div><div class="pat-vi" lang="vi">' + esc(p.patternCard.pattern.vi) + "</div></div>" : "";
 const lockCard = p => '<div class="card lock-card" id="pk-lock"><div class="label">🔒 ' + bi("Locked", "Đã khoá") + '</div><p class="why">' + bi(lockReason(p)) + "</p></div>";
 const notesHTML = p => p.notes.map(n => '<div class="card note"><div class="en">' + esc(n.en) + '</div><div class="vi">' + esc(n.vi) + "</div>" + listenRow(n.en, "you", { slow: false }) + "</div>").join("");
 const rpList = (p, pp, lk) => '<div class="pack-list">' + p.roleplays.map(r =>
@@ -191,11 +192,11 @@ function renderSimplePack(root, go, p, lk) {
           button({ en: "Start from the beginning", vi: "Học lại từ đầu", icon: "↺", kind: "secondary", id: "pk-restart", viFirst: true })
         : big("Start lesson", "Bắt đầu học", "▶", "primary", "pk-start")) +
       (next ? big("Role-play", "Đóng vai", "🎭", "secondary", "pk-rp", 'data-next="' + esc(next.id) + '"') : "")) +
-    big("SOS card", "Thẻ cứu nguy", "🆘", "sos", "pk-sos") + scriptBtn(p) + canDoCard(p) +
-    '<details class="s-more" id="pk-tools"><summary>🧰 ' + biVi("More: role-plays & tools", "Thêm: đóng vai & công cụ") + "</summary>" +
+    big("SOS card", "Thẻ cứu nguy", "🆘", "sos", "pk-sos") + scriptBtn(p) + patternPreviewHTML(p) + canDoCard(p) +
+    '<details class="s-more" id="pk-tools"><summary>🧰 ' + biVi((p.roleplays || []).length ? "More: role-plays & tools" : "More tools", (p.roleplays || []).length ? "Thêm: đóng vai & công cụ" : "Thêm công cụ") + "</summary>" +
       button({ en: "Phrasebook", vi: p.phrases.length + " cụm từ", icon: "📖", kind: "secondary", id: "pk-phrases", viFirst: true }) +
       button({ en: "When you don't understand", vi: "Khi bạn không hiểu", icon: "❓", kind: "secondary", id: "pk-repair", viFirst: true }) +
-      rpList(p, pp, lk) +
+      ((p.roleplays || []).length ? rpList(p, pp, lk) : "") +
       ((p.missions || []).length ? '<div class="pack-missions" id="pk-missions">' + p.missions.map(m => missionCardHTML(p, m)).join("") + "</div>" : "") + "</details>" +
     (p.notes.length ? '<details class="s-more" id="pk-tips"><summary>🍁 ' + biVi("Canada tips", "Lưu ý ở Canada") + "</summary>" + notesHTML(p) + "</details>" : "") +
     "</div>";

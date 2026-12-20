@@ -328,7 +328,7 @@ export function check(keywords, transcripts, exact, opts = {}) {
   const targetWords = target ? normalize(target).split(" ").filter(Boolean).length : 0;
   const shortLine = (targetWords > 0 && targetWords <= 3) || (!target && keywords.length === 1);
   const n = keywords.length;
-  const need = shortLine ? 1 : (n <= 1 ? 1 : Math.ceil(n * 0.6));
+  const need = opts && opts.requireAll ? n : (shortLine ? 1 : (n <= 1 ? 1 : Math.ceil(n * 0.6)));
 
   let best = null;
   transcripts.forEach((tr, i) => {

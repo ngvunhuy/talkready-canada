@@ -228,10 +228,11 @@ async def main():
         for e in lines.values():                 # shared-file lines copy the owner's size/duration
             o = files[e["file"]]
             e.update({"bytes": o["bytes"], "v": o["v"], "seconds": o["seconds"], "kbps": o.get("kbps")})
+        compact = {ref: {k: e[k] for k in ("file", "hash", "v", "seconds", "bytes", "kbps") if e.get(k) is not None} for ref, e in lines.items()}
         seconds = round(sum(e["seconds"] or 0 for e in files.values()), 1)
         manifest["packs"][pid] = {"kbps": kbps, "files": len(files), "bytes": total, "seconds": seconds,
                                   **({"bytesBeforeTranscode": before} if before else old.get("bytesBeforeTranscode") and {"bytesBeforeTranscode": old["bytesBeforeTranscode"]} or {}),
-                                  "lines": lines}
+                                  "lines": compact}
         report.append((pid, len(files), len(lines), total, seconds, before, kbps or 48))
 
     if args.dry_run: return

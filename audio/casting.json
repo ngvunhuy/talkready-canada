@@ -2,6 +2,8 @@
  "schemaVersion": 1,
  "about": "Voice casting for pre-recorded neural audio (tools/generate_audio.py, edge-tts). One voice per character id from packs/characters.json; the learner's model lines use the narrator.",
  "packs": [
+  "foundations-01", "foundations-02", "foundations-03", "foundations-04",
+  "foundations-05", "foundations-06", "foundations-07", "foundations-08",
   "cafe-counter", "cafe-06-sizes-milk", "cafe-07-tea-drinks",
   "bella-01", "bella-02", "bella-03", "bella-04",
   "bella-05", "bella-06", "bella-07", "bella-08",

@@ -109,7 +109,8 @@ async function renderSimpleMe(root, go) {
   const packs = await loadAllPacks();
   const done = packs.filter(p => {
     const rec = state.packs[p.id];
-    return rec && p.roleplays.length && (rec.roleplays || []).length >= p.roleplays.length; // same rule as the ✓ on Home
+    if (!rec) return false;
+    return p.roleplays.length ? (rec.roleplays || []).length >= p.roleplays.length : rec.lessons > 0; // same rule as the ✓ on Home
   }).length;
   const n = state.streak.count;
   root.innerHTML = '<div class="screen simple-me">' + profileCard(activeProfile(), { simple: true }) +

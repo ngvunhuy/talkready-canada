@@ -1,0 +1,299 @@
+{
+ "schemaVersion": 1,
+ "id": "foundations-02",
+ "version": 1,
+ "stage": "A",
+ "status": "complete",
+ "icon": "👋",
+ "title": {
+  "en": "Foundations 2 · Greetings",
+  "vi": "Nền tảng 2 · Chào hỏi"
+ },
+ "canDo": {
+  "en": "I can say hi, good morning, and share my name.",
+  "vi": "Tôi có thể chào buổi sáng và giới thiệu tên của mình."
+ },
+ "taskOutcome": {
+  "en": "You practiced greeting someone and sharing your name.",
+  "vi": "Bạn đã luyện chào hỏi và giới thiệu tên mình.",
+  "can": {
+   "en": "Greet someone and share your name",
+   "vi": "Chào hỏi và giới thiệu tên"
+  }
+ },
+ "hero": {
+  "character": "mai",
+  "scene": "cafe",
+  "hookEn": "Four warm greeting words you will use every single day in Canada.",
+  "hookVi": "Bốn từ chào hỏi thân thiện bạn sẽ dùng mỗi ngày ở Canada."
+ },
+ "sceneCard": {
+  "place": {
+   "vi": "Gặp gỡ đầu ngày"
+  },
+  "goal": {
+   "vi": "Hôm nay: chào buổi sáng và nói tên mình một cách tự nhiên."
+  }
+ },
+ "roles": {
+  "you": {
+   "en": "Learner",
+   "vi": "Người học"
+  },
+  "other": {
+   "en": "Partner",
+   "vi": "Bạn luyện nói"
+  }
+ },
+ "sections": [
+  {
+   "id": "core",
+   "en": "Key phrases",
+   "vi": "Câu mẫu chính"
+  },
+  {
+   "id": "sos",
+   "en": "When you're stuck",
+   "vi": "Khi bạn bị kẹt"
+  }
+ ],
+ "words": [
+  {
+   "word": "hi",
+   "vi": "chào",
+   "picture": "👋",
+   "stress": "HI",
+   "lineRef": "1"
+  },
+  {
+   "word": "morning",
+   "vi": "buổi sáng",
+   "picture": "🌅",
+   "stress": "MORning",
+   "lineRef": "2"
+  },
+  {
+   "word": "name",
+   "vi": "tên",
+   "picture": "🏷️",
+   "stress": "NAME",
+   "lineRef": "3"
+  },
+  {
+   "word": "nice",
+   "vi": "vui / tốt đẹp",
+   "picture": "😊",
+   "stress": "NICE",
+   "lineRef": "4"
+  }
+ ],
+ "patternCard": {
+  "pattern": {
+   "en": "Hi! My name is ___.",
+   "vi": "Chào! Tên tôi là ___."
+  },
+  "tip": {
+   "en": "Smile and say “Hi” or “Good morning”, then “My name is …”.",
+   "vi": "Cười nhẹ và nói “Hi” hoặc “Good morning”, rồi nói “My name is …”."
+  },
+  "examples": [
+   {
+    "phrase": "1"
+   },
+   {
+    "phrase": "2"
+   },
+   {
+    "phrase": "3"
+   }
+  ]
+ },
+ "phrases": [
+  {
+   "id": "1",
+   "n": 1,
+   "section": "core",
+   "en": "Hi! Good morning.",
+   "vi": "Chào! Chào buổi sáng.",
+   "keywords": [
+    "hi",
+    "morning"
+   ]
+  },
+  {
+   "id": "2",
+   "n": 2,
+   "section": "core",
+   "en": "Good morning!",
+   "vi": "Chào buổi sáng!",
+   "keywords": [
+    "morning"
+   ]
+  },
+  {
+   "id": "3",
+   "n": 3,
+   "section": "core",
+   "en": "My name is Mai.",
+   "vi": "Tên tôi là Mai.",
+   "keywords": [
+    [
+     "name is",
+     "name's"
+    ],
+    "mai"
+   ]
+  },
+  {
+   "id": "4",
+   "n": 4,
+   "section": "core",
+   "en": "Nice to meet you.",
+   "vi": "Rất vui được gặp bạn.",
+   "keywords": [
+    "nice",
+    "meet"
+   ]
+  },
+  {
+   "id": "5",
+   "n": 5,
+   "section": "sos",
+   "en": "Again, please.",
+   "vi": "Nói lại giúp tôi nhé.",
+   "keywords": [
+    "again"
+   ]
+  },
+  {
+   "id": "6",
+   "n": 6,
+   "section": "sos",
+   "en": "Slower, please.",
+   "vi": "Chậm hơn giúp tôi nhé.",
+   "keywords": [
+    "slower"
+   ]
+  }
+ ],
+ "dialogue": {
+  "title": {
+   "en": "Saying hello",
+   "vi": "Chào hỏi nhau"
+  },
+  "character": "anna",
+  "lines": [
+   {
+    "speaker": "other",
+    "en": "Good morning!",
+    "vi": "Chào buổi sáng!"
+   },
+   {
+    "speaker": "you",
+    "phrase": "3"
+   },
+   {
+    "speaker": "other",
+    "en": "Nice to meet you, Mai.",
+    "vi": "Rất vui được gặp bạn, Mai."
+   },
+   {
+    "speaker": "you",
+    "phrase": "4"
+   }
+  ],
+  "gist": {
+   "question": {
+    "vi": "Hai người đang làm gì?"
+   },
+   "options": [
+    {
+     "vi": "Mới gặp mặt lần đầu và làm quen",
+     "icon": "👋"
+    },
+    {
+     "vi": "Tính tiền ở quầy",
+     "icon": "💳"
+    }
+   ],
+   "answer": 0,
+   "line": 0
+  }
+ },
+ "chunks": [
+  "1",
+  "2",
+  "3",
+  "4"
+ ],
+ "listenPick": [
+  {
+   "phrase": "2",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Chào buổi sáng!",
+     "icon": "🌅"
+    },
+    {
+     "vi": "Chúc ngủ ngon!",
+     "icon": "🌙"
+    },
+    {
+     "vi": "Cảm ơn nhiều!",
+     "icon": "💐"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "3",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Tên tôi là Mai.",
+     "icon": "🏷️"
+    },
+    {
+     "vi": "Tôi cần nước.",
+     "icon": "💧"
+    },
+    {
+     "vi": "Bồn rửa ở đây.",
+     "icon": "🚰"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "4",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Rất vui được gặp bạn.",
+     "icon": "😊"
+    },
+    {
+     "vi": "Hẹn gặp ngày mai.",
+     "icon": "📅"
+    },
+    {
+     "vi": "Tôi trả bằng thẻ.",
+     "icon": "💳"
+    }
+   ],
+   "answer": 0
+  }
+ ],
+ "roleplays": [],
+ "sos": {
+  "title": {
+   "en": "When you're stuck",
+   "vi": "Khi bạn bị kẹt"
+  },
+  "phrases": [
+   "5",
+   "6"
+  ]
+ }
+}

@@ -332,7 +332,7 @@ async function main() {
     if (hadPk) storage.state.packs["cafe-counter"] = pkCopy; else delete storage.state.packs["cafe-counter"];
     storage.save();
     check("simple situations: compact rows (icon, EN + VI title), ✓ when completed, no counts/bars/tags; all visible packs shown " + JSON.stringify({ rows: rows.length, all: all.length }),
-      compact && allShown && all.length === 95 && !!counter.querySelector(".tick") && rows.filter(r => r.querySelector(".tick")).length >= 1);
+      compact && allShown && all.length === 103 && !!counter.querySelector(".tick") && rows.filter(r => r.querySelector(".tick")).length >= 1);
     check("simple situations: packs above the admin cap hidden (full mode keeps them locked with reason); admin-hidden packs hidden " + JSON.stringify(capped),
       capped.length > 0 && !capped.some(id => cappedRows.includes(id)) && fullLocked && hiddenGone);
     check("simple pack detail: exactly Start / Role-play / SOS big buttons, tools + tips collapsed at the bottom, Start opens the lesson in 1 tap " + JSON.stringify({ bigs, went }),
@@ -622,7 +622,7 @@ async function main() {
     const fullHost = document.createElement("div"); fullHost.innerHTML = T.tracksHTML(T.tracks(all));
     check("words known: packs that did not load (offline) keep their known words; the café total is hidden instead of shrinking " + JSON.stringify({ known: off.known, partial: off.partial, allPartial: T.wordsKnown(all).partial }),
       off.known === fk.known + 1 && off.partial === true && T.wordsKnown(all).partial === false &&
-      !/\b(of|trong) \d+ (words|từ)/.test(offHost.textContent) && /of 421 words/.test(fullHost.textContent));
+      !/\b(of|trong) \d+ (words|từ)/.test(offHost.textContent) && /of 436 words/.test(fullHost.textContent));
 
     // Survival: only role-plays whose task was reached. Lessons finished, opened, or a role-play played without reaching
     // its goal list nothing; the level line never counts lessons.
@@ -885,7 +885,7 @@ async function main() {
     }
     const cc = await loadPack("cafe-counter"), food = await loadPack("cafe-08-food");
     check("audio: every pack in audio/casting.json (" + casting.packs.join(", ") + ") has a file for every dialogue, phrase, role-play and SOS line; non-pilot packs have none",
-      casting.packs.length === 47 && !missing.length && !audio.hasLine(audio.phraseLine(food, food.phrases[0])) && !Object.keys(audio.loadManifest && (await audio.loadManifest()).packs).some(id => !casting.packs.includes(id)), missing.join(" "));
+      casting.packs.length === 55 && !missing.length && !audio.hasLine(audio.phraseLine(food, food.phrases[0])) && !Object.keys(audio.loadManifest && (await audio.loadManifest()).packs).some(id => !casting.packs.includes(id)), missing.join(" "));
     const proto = HTMLMediaElement.prototype, realPlay = proto.play, played = [];
     const synth = window.speechSynthesis, realSpeak = synth && synth.speak, spoken = [];
     proto.play = function () { played.push({ src: this.src, rate: this.playbackRate }); setTimeout(() => this.onended && this.onended(), 5); return Promise.resolve(); };
@@ -1045,7 +1045,7 @@ async function main() {
     for (const pk of all) {
       const g = gistFor(pk);
       if (!g) { noGist.push(pk.id); continue; }
-      if ((PILOTS.includes(pk.id) || pk.id.startsWith("bella-") || pk.id.startsWith("market-") || pk.id.startsWith("bakery-")) ? g.generated : !g.generated) dishonest.push(pk.id + " authored/generated mismatch");
+      if ((PILOTS.includes(pk.id) || pk.id.startsWith("bella-") || pk.id.startsWith("market-") || pk.id.startsWith("bakery-") || pk.id.startsWith("foundations-")) ? g.generated : !g.generated) dishonest.push(pk.id + " authored/generated mismatch");
       if (g.generated) {
         const heard = pk.dialogue.lines.map(l => l.vi), phraseVi = pk.phrases.map(p => p.vi);
         const [right, ...wrong] = g.options.map(o => o.vi);
@@ -3434,7 +3434,7 @@ async function main() {
       const homeB = view.querySelectorAll("#home-track-bakery [data-pack]").length;
       const homeBHead = (view.querySelector("#home-track-bakery .track-h") || {}).textContent || "";
       await renderMap(view, () => {});
-      const mapOrder = [...view.querySelectorAll("#map-cafe, #map-bella, #map-market, #map-bakery, #map-street")].map(s => s.id).join(",");
+      const mapOrder = [...view.querySelectorAll("#map-foundations, #map-cafe, #map-bella, #map-market, #map-bakery, #map-street")].map(s => s.id).join(",");
       const mapW = view.querySelectorAll("#map-bella [data-pack]").length;
       const mapM = view.querySelectorAll("#map-market [data-pack]").length;
       const mapB = view.querySelectorAll("#map-bakery [data-pack]").length;
@@ -3454,11 +3454,11 @@ async function main() {
       config.setProfile(prevId, "simple_mode", undefined);
       check("ENH-1 Fix 1 (Bella + Supermarket + Bakery track headings): Home, Map (Full+Simple), and Situations group Bella 1–16, Supermarket 1–14, and Bakery 1–14 under labelled sections consistently " +
         JSON.stringify({ homeOrder, homeW, homeM, homeB, mapOrder, mapW, mapM, mapB, mapStreetHasW, mapStreetHasM, mapStreetHasB, mapSimpleW, mapSimpleM, mapSimpleB, packsSimpleOrder, packsSimpleW, packsSimpleM, packsSimpleB }),
-        homeOrder === "cafe,bella,market,bakery,regina" && homeW === 16 && /Bella Pizza/.test(homeWHead) &&
+        homeOrder === "foundations,cafe,bella,market,bakery,regina" && homeW === 16 && /Bella Pizza/.test(homeWHead) &&
         homeM === 14 && /Supermarket/.test(homeMHead) &&
         homeB === 14 && /Bakery/.test(homeBHead) && /Tiệm bánh/.test(homeBHead) &&
-        mapOrder === "map-cafe,map-bella,map-market,map-bakery,map-street" && mapW === 16 && mapM === 14 && mapB === 14 && !mapStreetHasW && !mapStreetHasM && !mapStreetHasB && mapSimpleW === 16 && mapSimpleM === 14 && mapSimpleB === 14 &&
-        packsSimpleOrder === "cafe,bella,market,bakery,regina" && packsSimpleW === 16 && packsSimpleM === 14 && packsSimpleB === 14);
+        mapOrder === "map-foundations,map-cafe,map-bella,map-market,map-bakery,map-street" && mapW === 16 && mapM === 14 && mapB === 14 && !mapStreetHasW && !mapStreetHasM && !mapStreetHasB && mapSimpleW === 16 && mapSimpleM === 14 && mapSimpleB === 14 &&
+        packsSimpleOrder === "foundations,cafe,bella,market,bakery,regina" && packsSimpleW === 16 && packsSimpleM === 14 && packsSimpleB === 14);
 
       // Fix 2: Track-aware success copy (no café copy in Bella, Supermarket, Bakery, or Around Regina).
       const sayCafe = goodSay("cafe-counter").map(x => x[0]).join(" | ");
@@ -3942,8 +3942,8 @@ async function main() {
       const man = await (await fetch("../audio/manifest.json", { cache: "no-cache" })).json();
       const lines = Object.values(man.packs || {}).flatMap(p => Object.values(p.lines || {}));
       const uniqFiles = new Set(lines.map(e => e.file));
-      const allNormalizedMeta = uniqFiles.size === 1593 && lines.every(e => e.v && e.bytes > 0 && e.seconds > 0 && e.kbps >= 32);
-      check("FIX-audio-progress (audio manifest): 1593 normalized MP3 files across 47 packs with v/bytes/seconds/kbps metadata " +
+      const allNormalizedMeta = uniqFiles.size === 1688 && lines.every(e => e.v && e.bytes > 0 && e.seconds > 0 && e.kbps >= 32);
+      check("FIX-audio-progress (audio manifest): 1688 normalized MP3 files across 55 packs with v/bytes/seconds/kbps metadata " +
         JSON.stringify({ packs: Object.keys(man.packs || {}).length, uniqueFiles: uniqFiles.size, allNormalizedMeta }),
         allNormalizedMeta);
 
@@ -5252,6 +5252,95 @@ async function main() {
       HTMLMediaElement.prototype.play = realElPlay;
       audio.resetAudioContext();
       storage.state.settings.ting = realTing;
+      adminCfg.setProfile(pid, "simple_mode", realSimple);
+      view.remove();
+    }
+  }
+
+  // ---- Stage A Foundations: foundations-01..08 micro-lessons ----
+  {
+    const { loadAllPacks, loadPack } = await import("../js/content-loader.js");
+    const { runLesson, lessonSteps } = await import("../js/engine/lesson-engine.js");
+    const { renderHome } = await import("../js/ui/home.js");
+    const { renderPacks, renderPack } = await import("../js/ui/packs.js");
+    const mapMod = await import("../js/ui/map.js");
+    const { TRACK_SECTIONS } = await import("../js/learning/tracks.js");
+    const audio = await import("../js/speech/audio.js");
+    const adminCfg = await import("../js/admin-config.js");
+    const storage = await import("../js/storage.js");
+    const pid = storage.activeId();
+    const realSimple = adminCfg.isSimple();
+    const view = document.createElement("div");
+    view.style.width = "375px";
+    document.body.appendChild(view);
+    const cssA = document.createElement("link"); cssA.rel = "stylesheet"; cssA.href = "../css/app.css";
+    const cssL = document.createElement("link"); cssL.rel = "stylesheet"; cssL.href = "../css/learning.css";
+    document.head.append(cssA, cssL);
+    await Promise.all([cssA, cssL].map(l => new Promise(r => { l.onload = r; l.onerror = r; setTimeout(r, 400); })));
+    try {
+      await audio.loadManifest();
+      const all = await loadAllPacks();
+      const fPacks = all.filter(p => /^foundations-/.test(p.id));
+      const specOk = fPacks.length === 8 && fPacks.every(p =>
+        p.stage === "A" && (p.words || []).length === 4 && (p.roleplays || []).length === 0 &&
+        p.patternCard && p.patternCard.pattern && p.patternCard.pattern.en && p.patternCard.pattern.vi &&
+        lessonSteps(p).join(",") === "words,pattern,chunks,listenPick" &&
+        p.words.every(w => audio.hasLine({ pack: p.id, ref: "w-" + w.word.toLowerCase() })) &&
+        p.phrases.every(ph => audio.hasLine({ pack: p.id, ref: "p-" + ph.id }))
+      );
+      check("Stage A Foundations (1 - 8 micro-lessons: 4 words each, patternCard EN+VI, no role-play, normalized audio): " + JSON.stringify({ count: fPacks.length, specOk }), specOk);
+
+      const firstTrack = TRACK_SECTIONS[0] && TRACK_SECTIONS[0].id === "foundations";
+      adminCfg.setProfile(pid, "simple_mode", false);
+      await renderHome(view, () => {});
+      const fullHomeFirst = view.querySelector(".track-group") && view.querySelector(".track-group").dataset.track === "foundations";
+      await renderPacks(view, () => {});
+      const fullPacksFirst = view.querySelector(".track-group") && view.querySelector(".track-group").dataset.track === "foundations";
+      await mapMod.renderMap(view, () => {});
+      const mapSecs = [...view.querySelectorAll(".map-screen > section[id^='map-']")].map(s => s.id);
+      const mapFirst = mapSecs.indexOf("map-foundations") >= 0 && mapSecs.indexOf("map-foundations") < mapSecs.indexOf("map-cafe");
+      adminCfg.setProfile(pid, "simple_mode", true);
+      await renderPacks(view, () => {});
+      const simplePacksFirst = view.querySelector(".track-group") && view.querySelector(".track-group").dataset.track === "foundations";
+      await renderPack(view, () => {}, "foundations-01");
+      const simpleNoRp = !view.querySelector("#pk-rp") && !!view.querySelector("#pk-pattern");
+      adminCfg.setProfile(pid, "simple_mode", false);
+      check("Stage A Foundations (2 - Foundations track heading placed first in Home, Situations, Map, Full + Simple parity): " +
+        JSON.stringify({ firstTrack, fullHomeFirst, fullPacksFirst, mapFirst, simplePacksFirst, simpleNoRp }),
+        firstTrack && fullHomeFirst && fullPacksFirst && mapFirst && simplePacksFirst && simpleNoRp);
+
+      const p1 = await loadPack("foundations-01");
+      let finished = false;
+      const run = runLesson(view, p1, { noScene: true, onExit: () => { finished = true; } });
+      await new Promise(r => setTimeout(r, 30));
+      const noDaBiet = !view.querySelector("#wf-known") && !/Đã biết/.test(view.textContent);
+      const hasISaidIt = !!view.querySelector("#sc-done");
+      const saidH = view.querySelector("#sc-done") ? view.querySelector("#sc-done").getBoundingClientRect().height : 0;
+      const noPercent = !/%/.test(view.textContent);
+      // Step 1: 4 words via "I said it"
+      for (let k = 0; k < 4; k++) { view.querySelector("#sc-done").click(); await new Promise(r => setTimeout(r, 20)); }
+      // Step 2: Pattern card EN+VI
+      const hasPatternCard = !!view.querySelector("#pattern-card") && view.querySelector("#pattern-card").textContent.includes(p1.patternCard.pattern.en) && view.querySelector("#pattern-card").textContent.includes(p1.patternCard.pattern.vi);
+      const patBtnH = view.querySelector("#sc-done") ? view.querySelector("#sc-done").getBoundingClientRect().height : 0;
+      for (let k = 0; k < p1.patternCard.examplePhrases.length; k++) { view.querySelector("#sc-done").click(); await new Promise(r => setTimeout(r, 20)); }
+      // Step 3: Chunks (4)
+      for (let k = 0; k < p1.chunkPhrases.length; k++) { view.querySelector("#ch-next").click(); await new Promise(r => setTimeout(r, 20)); }
+      // Step 4: ListenPick (3)
+      for (let k = 0; k < p1.listenPick.length; k++) {
+        const opt = view.querySelector(".option");
+        if (opt) opt.click();
+        await new Promise(r => setTimeout(r, 20));
+        const nxt = view.querySelector("#lp-next") || view.querySelector(".action-bar .btn.primary");
+        if (nxt) nxt.click();
+        await new Promise(r => setTimeout(r, 20));
+      }
+      const reachedFinish = !!view.querySelector(".finish") && !view.querySelector(".rp-turn");
+      run.destroy();
+      check("Stage A Foundations (3 - micro-lesson walkthrough: I said it not Đã biết, EN+VI pattern card, >=56px targets, no %, no role-play): " +
+        JSON.stringify({ noDaBiet, hasISaidIt, saidH, noPercent, hasPatternCard, patBtnH, reachedFinish }),
+        noDaBiet && hasISaidIt && saidH >= 56 && noPercent && hasPatternCard && patBtnH >= 56 && reachedFinish);
+    } finally {
+      cssA.remove(); cssL.remove();
       adminCfg.setProfile(pid, "simple_mode", realSimple);
       view.remove();
     }

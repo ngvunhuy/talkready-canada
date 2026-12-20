@@ -33,15 +33,18 @@ export function weekStrip() {
   return out + "</div>";
 }
 
-// Continue: the first pack whose role-plays are not all done yet, else the least recently practised.
+// Continue: the first pack whose role-plays are not all done yet (or lesson not done for no-roleplay Stage A packs), else the least recently practised.
 export function nextPack(packs) {
-  const todo = p => packProgress(p.id).roleplays.length < p.roleplays.length;
+  const todo = p => p.roleplays.length
+    ? packProgress(p.id).roleplays.length < p.roleplays.length
+    : packProgress(p.id).lessons < 1;
   return packs.slice(startIndex(packs)).find(todo) || packs.find(todo) ||
     packs.slice().sort((a, b) => (packProgress(a.id).last || "").localeCompare(packProgress(b.id).last || ""))[0];
 }
 
 export function packPercent(p) {
   const pp = packProgress(p.id);
+  if (!p.roleplays.length) return { rp: pp.lessons ? 1 : 0, total: 1, lessons: pp.lessons, frac: pp.lessons ? 1 : 0 };
   const rp = Math.min(pp.roleplays.length, p.roleplays.length);
   return { rp, total: p.roleplays.length, lessons: pp.lessons, frac: rp / p.roleplays.length };
 }

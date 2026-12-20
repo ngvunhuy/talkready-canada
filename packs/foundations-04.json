@@ -1,0 +1,298 @@
+{
+ "schemaVersion": 1,
+ "id": "foundations-04",
+ "version": 1,
+ "stage": "A",
+ "status": "complete",
+ "icon": "🔢",
+ "title": {
+  "en": "Foundations 4 · Numbers 1–5",
+  "vi": "Nền tảng 4 · Số đếm 1–5"
+ },
+ "canDo": {
+  "en": "I can hear and say the numbers one, two, three, and five.",
+  "vi": "Tôi có thể nghe và nói các số một, hai, ba và năm."
+ },
+ "taskOutcome": {
+  "en": "You practiced saying one, two, three, and five clearly.",
+  "vi": "Bạn đã luyện nói rõ các số one, two, three và five.",
+  "can": {
+   "en": "Count small quantities in English",
+   "vi": "Đếm số lượng nhỏ bằng tiếng Anh"
+  }
+ },
+ "hero": {
+  "character": "mai",
+  "scene": "store",
+  "hookEn": "Count items and dollars with four core numbers.",
+  "hookVi": "Đếm đồ và đếm tiền với bốn con số cơ bản nhất."
+ },
+ "sceneCard": {
+  "place": {
+   "vi": "Đếm số lượng"
+  },
+  "goal": {
+   "vi": "Hôm nay: nghe và nói rõ các số 1, 2, 3 và 5."
+  }
+ },
+ "roles": {
+  "you": {
+   "en": "Learner",
+   "vi": "Người học"
+  },
+  "other": {
+   "en": "Partner",
+   "vi": "Bạn luyện nói"
+  }
+ },
+ "sections": [
+  {
+   "id": "core",
+   "en": "Key phrases",
+   "vi": "Câu mẫu chính"
+  },
+  {
+   "id": "sos",
+   "en": "When you're stuck",
+   "vi": "Khi bạn bị kẹt"
+  }
+ ],
+ "words": [
+  {
+   "word": "one",
+   "vi": "một (1)",
+   "picture": "1️⃣",
+   "stress": "ONE",
+   "lineRef": "1"
+  },
+  {
+   "word": "two",
+   "vi": "hai (2)",
+   "picture": "2️⃣",
+   "stress": "TWO",
+   "lineRef": "2"
+  },
+  {
+   "word": "three",
+   "vi": "ba (3)",
+   "picture": "3️⃣",
+   "stress": "THREE",
+   "lineRef": "3"
+  },
+  {
+   "word": "five",
+   "vi": "năm (5)",
+   "picture": "5️⃣",
+   "stress": "FIVE",
+   "lineRef": "4"
+  }
+ ],
+ "patternCard": {
+  "pattern": {
+   "en": "___, please.",
+   "vi": "Cho tôi ___, làm ơn."
+  },
+  "tip": {
+   "en": "Say the number first, then the item, then “please”.",
+   "vi": "Nói số trước, rồi tới món đồ, rồi thêm “please”."
+  },
+  "examples": [
+   {
+    "phrase": "1"
+   },
+   {
+    "phrase": "2"
+   },
+   {
+    "phrase": "3"
+   }
+  ]
+ },
+ "phrases": [
+  {
+   "id": "1",
+   "n": 1,
+   "section": "core",
+   "en": "One, please.",
+   "vi": "Một cái, làm ơn.",
+   "keywords": [
+    "one",
+    "please"
+   ]
+  },
+  {
+   "id": "2",
+   "n": 2,
+   "section": "core",
+   "en": "Two cups, please.",
+   "vi": "Hai cái ly, làm ơn.",
+   "keywords": [
+    "two",
+    "cups",
+    "please"
+   ]
+  },
+  {
+   "id": "3",
+   "n": 3,
+   "section": "core",
+   "en": "Three, please.",
+   "vi": "Ba cái, làm ơn.",
+   "keywords": [
+    "three",
+    "please"
+   ]
+  },
+  {
+   "id": "4",
+   "n": 4,
+   "section": "core",
+   "en": "Five dollars.",
+   "vi": "Năm đô la.",
+   "keywords": [
+    "five",
+    "dollars"
+   ]
+  },
+  {
+   "id": "5",
+   "n": 5,
+   "section": "sos",
+   "en": "Again, please.",
+   "vi": "Nói lại giúp tôi nhé.",
+   "keywords": [
+    "again"
+   ]
+  },
+  {
+   "id": "6",
+   "n": 6,
+   "section": "sos",
+   "en": "Slower, please.",
+   "vi": "Chậm hơn giúp tôi nhé.",
+   "keywords": [
+    "slower"
+   ]
+  }
+ ],
+ "dialogue": {
+  "title": {
+   "en": "Counting cups",
+   "vi": "Đếm số lượng"
+  },
+  "character": "ben",
+  "lines": [
+   {
+    "speaker": "other",
+    "en": "How many cups?",
+    "vi": "Mấy cái ly vậy bạn?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "2"
+   },
+   {
+    "speaker": "other",
+    "en": "Five dollars, please.",
+    "vi": "Năm đô la, làm ơn."
+   },
+   {
+    "speaker": "you",
+    "phrase": "4"
+   }
+  ],
+  "gist": {
+   "question": {
+    "vi": "Tổng tiền là bao nhiêu?"
+   },
+   "options": [
+    {
+     "vi": "Năm đô la",
+     "icon": "💵"
+    },
+    {
+     "vi": "Mười đô la",
+     "icon": "💰"
+    }
+   ],
+   "answer": 0,
+   "line": 2
+  }
+ },
+ "chunks": [
+  "1",
+  "2",
+  "3",
+  "4"
+ ],
+ "listenPick": [
+  {
+   "phrase": "1",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Một cái, làm ơn.",
+     "icon": "1️⃣"
+    },
+    {
+     "vi": "Bốn cái, làm ơn.",
+     "icon": "4️⃣"
+    },
+    {
+     "vi": "Mười cái, làm ơn.",
+     "icon": "🔟"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "2",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Hai cái ly, làm ơn.",
+     "icon": "2️⃣"
+    },
+    {
+     "vi": "Sáu cái túi.",
+     "icon": "🛍️"
+    },
+    {
+     "vi": "Chín giờ rồi.",
+     "icon": "🕘"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "4",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Năm đô la.",
+     "icon": "5️⃣"
+    },
+    {
+     "vi": "Tám đô la.",
+     "icon": "💵"
+    },
+    {
+     "vi": "Bảy phút nữa.",
+     "icon": "⏱️"
+    }
+   ],
+   "answer": 0
+  }
+ ],
+ "roleplays": [],
+ "sos": {
+  "title": {
+   "en": "When you're stuck",
+   "vi": "Khi bạn bị kẹt"
+  },
+  "phrases": [
+   "5",
+   "6"
+  ]
+ }
+}
