@@ -194,7 +194,7 @@ export function mountSpeakCheck(el, opts) {
   const fallback = extra => {
     clearAdvance();
     opts.onResult && opts.onResult(extra && extra.code ? "fail" : "");
-    return mountFallback(el, Object.assign({ phrases: opts.phrases, line: opts.line, accept: opts.accept, exact: opts.exact, tryMsg: opts.tryMsg, doneOnPass: opts.doneOnPass, who: opts.who, listen: opts.listen, bar: opts.bar, onStart: opts.onStart, onAttempt: opts.onAttempt, onDone: finish, onFail: opts.onFail }, extra));
+    return mountFallback(el, Object.assign({ phrases: opts.phrases, line: opts.line, accept: opts.accept, exact: opts.exact, requireAll: opts.requireAll, tryMsg: opts.tryMsg, doneOnPass: opts.doneOnPass, who: opts.who, listen: opts.listen, bar: opts.bar, onStart: opts.onStart, onAttempt: opts.onAttempt, onDone: finish, onFail: opts.onFail }, extra));
   };
 
   function renderIdle() {
