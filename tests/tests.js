@@ -332,7 +332,7 @@ async function main() {
     if (hadPk) storage.state.packs["cafe-counter"] = pkCopy; else delete storage.state.packs["cafe-counter"];
     storage.save();
     check("simple situations: compact rows (icon, EN + VI title), ✓ when completed, no counts/bars/tags; all visible packs shown " + JSON.stringify({ rows: rows.length, all: all.length }),
-      compact && allShown && all.length === 103 && !!counter.querySelector(".tick") && rows.filter(r => r.querySelector(".tick")).length >= 1);
+      compact && allShown && all.length === 119 && !!counter.querySelector(".tick") && rows.filter(r => r.querySelector(".tick")).length >= 1);
     check("simple situations: packs above the admin cap hidden (full mode keeps them locked with reason); admin-hidden packs hidden " + JSON.stringify(capped),
       capped.length > 0 && !capped.some(id => cappedRows.includes(id)) && fullLocked && hiddenGone);
     check("simple pack detail: exactly Start / Role-play / SOS big buttons, tools + tips collapsed at the bottom, Start opens the lesson in 1 tap " + JSON.stringify({ bigs, went }),
@@ -5257,7 +5257,7 @@ async function main() {
     }
   }
 
-  // ---- Stage A Foundations: foundations-01..08 micro-lessons ----
+  // ---- Stage A Foundations: foundations-01..24 micro-lessons ----
   {
     const { loadAllPacks, loadPack } = await import("../js/content-loader.js");
     const { runLesson, lessonSteps } = await import("../js/engine/lesson-engine.js");
@@ -5281,14 +5281,15 @@ async function main() {
       await audio.loadManifest();
       const all = await loadAllPacks();
       const fPacks = all.filter(p => /^foundations-/.test(p.id));
-      const specOk = fPacks.length === 8 && fPacks.every(p =>
-        p.stage === "A" && (p.words || []).length === 4 && (p.roleplays || []).length === 0 &&
+      const specOk = fPacks.length === 24 && fPacks.every(p =>
+        p.stage === "A" && (p.words || []).length >= 4 && (p.words || []).length <= 6 && (p.roleplays || []).length === 0 &&
         p.patternCard && p.patternCard.pattern && p.patternCard.pattern.en && p.patternCard.pattern.vi &&
+        (p.patternCard.examples || []).length >= 5 && !!p.soundFocus &&
         lessonSteps(p).join(",") === "words,pattern,chunks,listenPick" &&
         p.words.every(w => audio.hasLine({ pack: p.id, ref: "w-" + w.word.toLowerCase() })) &&
         p.phrases.every(ph => audio.hasLine({ pack: p.id, ref: "p-" + ph.id }))
       );
-      check("Stage A Foundations (1 - 8 micro-lessons: 4 words each, patternCard EN+VI, no role-play, normalized audio): " + JSON.stringify({ count: fPacks.length, specOk }), specOk);
+      check("Stage A Foundations (1 - 24 micro-lessons: 4-6 words each, soundFocus, 5-sentence patternCard EN+VI, no role-play, normalized audio): " + JSON.stringify({ count: fPacks.length, specOk }), specOk);
 
       const firstTrack = TRACK_SECTIONS[0] && TRACK_SECTIONS[0].id === "foundations";
       adminCfg.setProfile(pid, "simple_mode", false);
