@@ -255,16 +255,16 @@
   ],
   "gist": {
    "question": {
-    "vi": "Cuộc hội thoại diễn ra ở đâu?"
+    "vi": "Người kia đang cần vật gì?"
    },
    "options": [
     {
-     "vi": "Trong nhà bếp",
-     "icon": "🍳"
+     "vi": "Cái đĩa và cái muỗng",
+     "icon": "🍽️"
     },
     {
-     "vi": "Ngoài trạm xe buýt",
-     "icon": "🚏"
+     "vi": "Chiếc chìa khoá",
+     "icon": "🔑"
     }
    ],
    "answer": 0,
