@@ -1,0 +1,342 @@
+{
+ "schemaVersion": 1,
+ "id": "foundations-10",
+ "version": 1,
+ "stage": "A",
+ "status": "complete",
+ "icon": "🍚",
+ "title": {
+  "en": "Foundations 10 · Food & drink",
+  "vi": "Nền tảng 10 · Đồ ăn & thức uống"
+ },
+ "canDo": {
+  "en": "I can ask for everyday food and drinks using 'I want ___, please.'",
+  "vi": "Tôi có thể gọi đồ ăn và thức uống quen thuộc bằng mẫu 'I want ___, please.'"
+ },
+ "taskOutcome": {
+  "en": "You practiced asking for food and drinks with 'I want ___, please.'",
+  "vi": "Bạn đã luyện gọi đồ ăn và thức uống với mẫu 'I want ___, please.'",
+  "can": {
+   "en": "Ask for basic food and drinks",
+   "vi": "Gọi đồ ăn và thức uống cơ bản"
+  }
+ },
+ "hero": {
+  "character": "mai",
+  "scene": "cafe",
+  "hookEn": "Five everyday food words and one polite pattern: I want ___, please.",
+  "hookVi": "Năm từ đồ ăn quen thuộc và một mẫu câu lịch sự: I want ___, please."
+ },
+ "sceneCard": {
+  "place": {
+   "vi": "Bàn ăn & quán nước"
+  },
+  "goal": {
+   "vi": "Hôm nay: học 5 từ đồ ăn (food, bread, milk, rice, tea) và mẫu 'I want ___, please.'"
+  }
+ },
+ "roles": {
+  "you": {
+   "en": "Learner",
+   "vi": "Người học"
+  },
+  "other": {
+   "en": "Partner",
+   "vi": "Bạn luyện nói"
+  }
+ },
+ "sections": [
+  {
+   "id": "core",
+   "en": "Key phrases",
+   "vi": "Câu mẫu chính"
+  },
+  {
+   "id": "sos",
+   "en": "When you're stuck",
+   "vi": "Khi bạn bị kẹt"
+  }
+ ],
+ "words": [
+  {
+   "word": "food",
+   "vi": "đồ ăn",
+   "picture": "🍽️",
+   "stress": "FOOD",
+   "lineRef": "1"
+  },
+  {
+   "word": "bread",
+   "vi": "bánh mì",
+   "picture": "🍞",
+   "stress": "BREAD",
+   "lineRef": "2"
+  },
+  {
+   "word": "milk",
+   "vi": "sữa",
+   "picture": "🥛",
+   "stress": "MILK",
+   "lineRef": "3"
+  },
+  {
+   "word": "rice",
+   "vi": "cơm / gạo",
+   "picture": "🍚",
+   "stress": "RICE",
+   "lineRef": "4"
+  },
+  {
+   "word": "tea",
+   "vi": "trà",
+   "picture": "🍵",
+   "stress": "TEA",
+   "lineRef": "5"
+  }
+ ],
+ "soundFocus": {
+  "target": "final-consonants",
+  "titleVi": "Âm cuối tên món ăn",
+  "titleEn": "Food word endings",
+  "tipVi": "Giữ rõ âm -d trong food và bread, âm -k trong milk, và âm -s trong rice.",
+  "items": [
+   "food",
+   "bread",
+   "milk",
+   "rice",
+   "tea"
+  ],
+  "endings": {
+   "food": "d",
+   "bread": "d",
+   "milk": "k",
+   "rice": "s"
+  }
+ },
+ "patternCard": {
+  "pattern": {
+   "en": "I want ___, please.",
+   "vi": "Tôi muốn ___, làm ơn."
+  },
+  "tip": {
+   "en": "Add 'please' at the end so 'I want' always sounds friendly.",
+   "vi": "Thêm 'please' ở cuối để câu 'I want' luôn nghe lịch sự."
+  },
+  "examples": [
+   {
+    "phrase": "1"
+   },
+   {
+    "phrase": "2"
+   },
+   {
+    "phrase": "3"
+   },
+   {
+    "phrase": "4"
+   },
+   {
+    "phrase": "5"
+   }
+  ]
+ },
+ "phrases": [
+  {
+   "id": "1",
+   "n": 1,
+   "section": "core",
+   "en": "I want hot food, please.",
+   "vi": "Tôi muốn đồ ăn nóng, làm ơn.",
+   "keywords": [
+    "want",
+    "hot",
+    "food"
+   ]
+  },
+  {
+   "id": "2",
+   "n": 2,
+   "section": "core",
+   "en": "I want fresh bread, please.",
+   "vi": "Tôi muốn bánh mì mới, làm ơn.",
+   "keywords": [
+    "want",
+    "bread"
+   ]
+  },
+  {
+   "id": "3",
+   "n": 3,
+   "section": "core",
+   "en": "I want cold milk, please.",
+   "vi": "Tôi muốn sữa lạnh, làm ơn.",
+   "keywords": [
+    "want",
+    "milk"
+   ]
+  },
+  {
+   "id": "4",
+   "n": 4,
+   "section": "core",
+   "en": "I want warm rice, please.",
+   "vi": "Tôi muốn cơm ấm, làm ơn.",
+   "keywords": [
+    "want",
+    "rice"
+   ]
+  },
+  {
+   "id": "5",
+   "n": 5,
+   "section": "core",
+   "en": "I want hot tea, please.",
+   "vi": "Tôi muốn trà nóng, làm ơn.",
+   "keywords": [
+    "want",
+    "tea"
+   ]
+  },
+  {
+   "id": "6",
+   "n": 6,
+   "section": "sos",
+   "en": "Water, please.",
+   "vi": "Cho tôi nước nhé.",
+   "keywords": [
+    "water"
+   ]
+  },
+  {
+   "id": "7",
+   "n": 7,
+   "section": "sos",
+   "en": "Again, please.",
+   "vi": "Nói lại giúp tôi nhé.",
+   "keywords": [
+    "again"
+   ]
+  }
+ ],
+ "dialogue": {
+  "title": {
+   "en": "Ordering a meal",
+   "vi": "Gọi bữa ăn"
+  },
+  "character": "chloe",
+  "lines": [
+   {
+    "speaker": "other",
+    "en": "Hi! What food do you want today?",
+    "vi": "Chào bạn! Hôm nay bạn muốn ăn gì?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "4"
+   },
+   {
+    "speaker": "other",
+    "en": "And do you want milk or tea?",
+    "vi": "Và bạn muốn sữa hay trà?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "5"
+   }
+  ],
+  "gist": {
+   "question": {
+    "vi": "Người nói chọn món uống nào?"
+   },
+   "options": [
+    {
+     "vi": "Trà nóng",
+     "icon": "🍵"
+    },
+    {
+     "vi": "Sữa lạnh",
+     "icon": "🥛"
+    }
+   ],
+   "answer": 0,
+   "line": 3
+  }
+ },
+ "chunks": [
+  "1",
+  "2",
+  "3",
+  "4",
+  "5"
+ ],
+ "listenPick": [
+  {
+   "phrase": "2",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Tôi muốn bánh mì mới, làm ơn.",
+     "icon": "🍞"
+    },
+    {
+     "vi": "Tôi muốn trà nóng, làm ơn.",
+     "icon": "🍵"
+    },
+    {
+     "vi": "Chìa khoá ở trên bàn.",
+     "icon": "🔑"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "3",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Tôi muốn sữa lạnh, làm ơn.",
+     "icon": "🥛"
+    },
+    {
+     "vi": "Tôi muốn cơm ấm, làm ơn.",
+     "icon": "🍚"
+    },
+    {
+     "vi": "Tôi đang ở nhà.",
+     "icon": "🏠"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "4",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Tôi muốn cơm ấm, làm ơn.",
+     "icon": "🍚"
+    },
+    {
+     "vi": "Tôi có một chiếc thẻ.",
+     "icon": "💳"
+    },
+    {
+     "vi": "Chậm hơn giúp tôi nhé.",
+     "icon": "🐢"
+    }
+   ],
+   "answer": 0
+  }
+ ],
+ "roleplays": [],
+ "sos": {
+  "title": {
+   "en": "When you're stuck",
+   "vi": "Khi bạn bị kẹt"
+  },
+  "phrases": [
+   "6",
+   "7"
+  ]
+ }
+}

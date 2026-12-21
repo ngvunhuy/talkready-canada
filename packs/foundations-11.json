@@ -1,0 +1,348 @@
+{
+ "schemaVersion": 1,
+ "id": "foundations-11",
+ "version": 1,
+ "stage": "A",
+ "status": "complete",
+ "icon": "🩺",
+ "title": {
+  "en": "Foundations 11 · Body & health",
+  "vi": "Nền tảng 11 · Cơ thể & sức khoẻ"
+ },
+ "canDo": {
+  "en": "I can tell a doctor or coworker when I feel sick using 'My ___ / Your ___.'",
+  "vi": "Tôi có thể nói với bác sĩ hoặc đồng nghiệp khi bị mệt bằng mẫu 'My ___ / Your ___.'"
+ },
+ "taskOutcome": {
+  "en": "You practiced health words with 'my' and 'your'.",
+  "vi": "Bạn đã luyện từ về sức khoẻ với 'my' và 'your'.",
+  "can": {
+   "en": "Say I feel sick and need a doctor or rest",
+   "vi": "Nói mình bị ốm và cần gặp bác sĩ hoặc nghỉ ngơi"
+  }
+ },
+ "hero": {
+  "character": "mai",
+  "scene": "clinic",
+  "hookEn": "Five health words so you can speak up when you feel sick.",
+  "hookVi": "Năm từ sức khoẻ giúp bạn nói rõ khi thấy không khoẻ."
+ },
+ "sceneCard": {
+  "place": {
+   "vi": "Phòng khám ở Regina"
+  },
+  "goal": {
+   "vi": "Hôm nay: học 5 từ sức khoẻ (hands, doctor, rest, fever, sick) và mẫu 'My ___ / I am ___.'"
+  }
+ },
+ "roles": {
+  "you": {
+   "en": "Learner",
+   "vi": "Người học"
+  },
+  "other": {
+   "en": "Partner",
+   "vi": "Bạn luyện nói"
+  }
+ },
+ "sections": [
+  {
+   "id": "core",
+   "en": "Key phrases",
+   "vi": "Câu mẫu chính"
+  },
+  {
+   "id": "sos",
+   "en": "When you're stuck",
+   "vi": "Khi bạn bị kẹt"
+  }
+ ],
+ "words": [
+  {
+   "word": "hands",
+   "vi": "đôi tay",
+   "picture": "🤲",
+   "stress": "HANDS",
+   "lineRef": "1"
+  },
+  {
+   "word": "sick",
+   "vi": "ốm / bệnh",
+   "picture": "🤒",
+   "stress": "SICK",
+   "lineRef": "2"
+  },
+  {
+   "word": "fever",
+   "vi": "sốt",
+   "picture": "🌡️",
+   "stress": "FEver",
+   "lineRef": "3"
+  },
+  {
+   "word": "doctor",
+   "vi": "bác sĩ",
+   "picture": "👩‍⚕️",
+   "stress": "DOCtor",
+   "lineRef": "4"
+  },
+  {
+   "word": "rest",
+   "vi": "nghỉ ngơi",
+   "picture": "🛌",
+   "stress": "REST",
+   "lineRef": "5"
+  }
+ ],
+ "soundFocus": {
+  "target": "final-consonants",
+  "titleVi": "Âm cuối từ sức khoẻ",
+  "titleEn": "Health word endings",
+  "tipVi": "Giữ rõ âm -s trong hands, âm -k trong sick, và âm -st trong rest.",
+  "items": [
+   "hands",
+   "sick",
+   "fever",
+   "doctor",
+   "rest"
+  ],
+  "endings": {
+   "hands": "s",
+   "sick": "k",
+   "rest": "t"
+  }
+ },
+ "patternCard": {
+  "pattern": {
+   "en": "My ___ / I am ___.",
+   "vi": "___ của tôi / Tôi bị ___."
+  },
+  "tip": {
+   "en": "Use 'my' for yourself and 'your' for the other person.",
+   "vi": "Dùng 'my' (của tôi) và 'your' (của bạn) trước danh từ."
+  },
+  "examples": [
+   {
+    "phrase": "1"
+   },
+   {
+    "phrase": "2"
+   },
+   {
+    "phrase": "3"
+   },
+   {
+    "phrase": "4"
+   },
+   {
+    "phrase": "5"
+   }
+  ]
+ },
+ "phrases": [
+  {
+   "id": "1",
+   "n": 1,
+   "section": "core",
+   "en": "My hands are cold.",
+   "vi": "Tay tôi bị lạnh.",
+   "keywords": [
+    "my",
+    "hands",
+    "cold"
+   ]
+  },
+  {
+   "id": "2",
+   "n": 2,
+   "section": "core",
+   "en": "I am sick today.",
+   "vi": "Hôm nay tôi bị ốm.",
+   "keywords": [
+    [
+     "i am",
+     "i'm"
+    ],
+    "sick",
+    "today"
+   ]
+  },
+  {
+   "id": "3",
+   "n": 3,
+   "section": "core",
+   "en": "I have a fever.",
+   "vi": "Tôi bị sốt.",
+   "keywords": [
+    "have",
+    "fever"
+   ]
+  },
+  {
+   "id": "4",
+   "n": 4,
+   "section": "core",
+   "en": "I have a fever. I need a doctor, please.",
+   "vi": "Tôi bị sốt. Tôi cần gặp bác sĩ, làm ơn.",
+   "keywords": [
+    "fever",
+    "need",
+    "doctor"
+   ]
+  },
+  {
+   "id": "5",
+   "n": 5,
+   "section": "core",
+   "en": "I need rest at home.",
+   "vi": "Tôi cần nghỉ ngơi ở nhà.",
+   "keywords": [
+    "need",
+    "rest",
+    "home"
+   ]
+  },
+  {
+   "id": "6",
+   "n": 6,
+   "section": "sos",
+   "en": "I am sick. I need a doctor.",
+   "vi": "Tôi bị ốm. Tôi cần bác sĩ.",
+   "keywords": [
+    "sick",
+    "doctor"
+   ]
+  },
+  {
+   "id": "7",
+   "n": 7,
+   "section": "sos",
+   "en": "Slower, please.",
+   "vi": "Chậm hơn giúp tôi nhé.",
+   "keywords": [
+    "slower"
+   ]
+  }
+ ],
+ "dialogue": {
+  "title": {
+   "en": "At the clinic",
+   "vi": "Tại phòng khám"
+  },
+  "character": "dana",
+  "lines": [
+   {
+    "speaker": "other",
+    "en": "Hi! Are you sick today? Do you have a fever?",
+    "vi": "Chào bạn! Hôm nay bạn bị ốm à? Bạn có sốt không?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "3"
+   },
+   {
+    "speaker": "other",
+    "en": "Okay, the doctor is here. When you are sick, please rest at home.",
+    "vi": "Được rồi, bác sĩ ở đây. Khi bạn bị ốm, nhớ nghỉ ngơi ở nhà nhé."
+   },
+   {
+    "speaker": "you",
+    "phrase": "5"
+   }
+  ],
+  "gist": {
+   "question": {
+    "vi": "Người học đang bị triệu chứng gì?"
+   },
+   "options": [
+    {
+     "vi": "Sốt cao",
+     "icon": "🌡️"
+    },
+    {
+     "vi": "Quên chìa khoá",
+     "icon": "🔑"
+    }
+   ],
+   "answer": 0,
+   "line": 1
+  }
+ },
+ "chunks": [
+  "1",
+  "2",
+  "3",
+  "4",
+  "5"
+ ],
+ "listenPick": [
+  {
+   "phrase": "2",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Hôm nay tôi bị ốm.",
+     "icon": "🤒"
+    },
+    {
+     "vi": "Tôi muốn bánh mì.",
+     "icon": "🍞"
+    },
+    {
+     "vi": "Tôi đã sẵn sàng.",
+     "icon": "✅"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "3",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Tôi bị sốt.",
+     "icon": "🌡️"
+    },
+    {
+     "vi": "Tôi có năm đô la.",
+     "icon": "💵"
+    },
+    {
+     "vi": "Có một cái cửa ở đây.",
+     "icon": "🚪"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "4",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Tôi bị sốt. Tôi cần gặp bác sĩ, làm ơn.",
+     "icon": "👩‍⚕️"
+    },
+    {
+     "vi": "Tôi muốn trà nóng.",
+     "icon": "🍵"
+    },
+    {
+     "vi": "Rất vui được gặp bạn.",
+     "icon": "🤝"
+    }
+   ],
+   "answer": 0
+  }
+ ],
+ "roleplays": [],
+ "sos": {
+  "title": {
+   "en": "When you're stuck",
+   "vi": "Khi bạn bị kẹt"
+  },
+  "phrases": [
+   "6",
+   "7"
+  ]
+ }
+}

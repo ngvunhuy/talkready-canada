@@ -332,7 +332,7 @@ async function main() {
     if (hadPk) storage.state.packs["cafe-counter"] = pkCopy; else delete storage.state.packs["cafe-counter"];
     storage.save();
     check("simple situations: compact rows (icon, EN + VI title), ✓ when completed, no counts/bars/tags; all visible packs shown " + JSON.stringify({ rows: rows.length, all: all.length }),
-      compact && allShown && all.length === 103 && !!counter.querySelector(".tick") && rows.filter(r => r.querySelector(".tick")).length >= 1);
+      compact && allShown && all.length === 119 && !!counter.querySelector(".tick") && rows.filter(r => r.querySelector(".tick")).length >= 1);
     check("simple situations: packs above the admin cap hidden (full mode keeps them locked with reason); admin-hidden packs hidden " + JSON.stringify(capped),
       capped.length > 0 && !capped.some(id => cappedRows.includes(id)) && fullLocked && hiddenGone);
     check("simple pack detail: exactly Start / Role-play / SOS big buttons, tools + tips collapsed at the bottom, Start opens the lesson in 1 tap " + JSON.stringify({ bigs, went }),
@@ -622,7 +622,7 @@ async function main() {
     const fullHost = document.createElement("div"); fullHost.innerHTML = T.tracksHTML(T.tracks(all));
     check("words known: packs that did not load (offline) keep their known words; the café total is hidden instead of shrinking " + JSON.stringify({ known: off.known, partial: off.partial, allPartial: T.wordsKnown(all).partial }),
       off.known === fk.known + 1 && off.partial === true && T.wordsKnown(all).partial === false &&
-      !/\b(of|trong) \d+ (words|từ)/.test(offHost.textContent) && /of 436 words/.test(fullHost.textContent));
+      !/\b(of|trong) \d+ (words|từ)/.test(offHost.textContent) && /of 456 words/.test(fullHost.textContent));
 
     // Survival: only role-plays whose task was reached. Lessons finished, opened, or a role-play played without reaching
     // its goal list nothing; the level line never counts lessons.
@@ -796,7 +796,9 @@ async function main() {
     const el = document.createElement("div"); let to = ""; const go = h => { to = h; };
     const frames = async (n = 4) => { for (let k = 0; k < n; k++) await new Promise(r => requestAnimationFrame(() => setTimeout(r, 0))); };
     document.body.prepend(el); window.scrollTo(0, 0);
-    await map.renderMap(el, go); await frames();
+    await map.renderMap(el, go);
+    el.querySelector('[data-pack="cafe-counter"]').scrollIntoView({ block: "center" });
+    await frames();
     const nodes = [...el.querySelectorAll(".map-node")], zones = [...el.querySelectorAll("#map-cafe .map-zone")].map(z => z.dataset.zone).join(",");
     const ids = nodes.map(n => n.querySelector("[data-pack]").dataset.pack);
     const street = [...el.querySelectorAll("#map-street [data-pack]")].map(b => b.dataset.pack);
@@ -885,7 +887,7 @@ async function main() {
     }
     const cc = await loadPack("cafe-counter"), food = await loadPack("cafe-08-food");
     check("audio: every pack in audio/casting.json (" + casting.packs.join(", ") + ") has a file for every dialogue, phrase, role-play and SOS line; non-pilot packs have none",
-      casting.packs.length === 55 && !missing.length && !audio.hasLine(audio.phraseLine(food, food.phrases[0])) && !Object.keys(audio.loadManifest && (await audio.loadManifest()).packs).some(id => !casting.packs.includes(id)), missing.join(" "));
+      casting.packs.length === 71 && !missing.length && !audio.hasLine(audio.phraseLine(food, food.phrases[0])) && !Object.keys(audio.loadManifest && (await audio.loadManifest()).packs).some(id => !casting.packs.includes(id)), missing.join(" "));
     const proto = HTMLMediaElement.prototype, realPlay = proto.play, played = [];
     const synth = window.speechSynthesis, realSpeak = synth && synth.speak, spoken = [];
     proto.play = function () { played.push({ src: this.src, rate: this.playbackRate }); setTimeout(() => this.onended && this.onended(), 5); return Promise.resolve(); };
@@ -3938,12 +3940,12 @@ async function main() {
         JSON.stringify({ hasBackupVi, guestNoBackup }),
         hasBackupVi && guestNoBackup);
 
-      // 8. Audio manifest integrity: all 1593 unique MP3 files across 47 packs have v/bytes/seconds/kbps metadata.
+      // 8. Audio manifest integrity: all 1917 unique MP3 files across 71 packs have v/bytes/seconds/kbps metadata.
       const man = await (await fetch("../audio/manifest.json", { cache: "no-cache" })).json();
       const lines = Object.values(man.packs || {}).flatMap(p => Object.values(p.lines || {}));
       const uniqFiles = new Set(lines.map(e => e.file));
-      const allNormalizedMeta = uniqFiles.size === 1688 && lines.every(e => e.v && e.bytes > 0 && e.seconds > 0 && e.kbps >= 32);
-      check("FIX-audio-progress (audio manifest): 1688 normalized MP3 files across 55 packs with v/bytes/seconds/kbps metadata " +
+      const allNormalizedMeta = uniqFiles.size === 1917 && lines.every(e => e.v && e.bytes > 0 && e.seconds > 0 && e.kbps >= 32);
+      check("FIX-audio-progress (audio manifest): 1917 normalized MP3 files across 71 packs with v/bytes/seconds/kbps metadata " +
         JSON.stringify({ packs: Object.keys(man.packs || {}).length, uniqueFiles: uniqFiles.size, allNormalizedMeta }),
         allNormalizedMeta);
 
@@ -5257,7 +5259,7 @@ async function main() {
     }
   }
 
-  // ---- Stage A Foundations: foundations-01..08 micro-lessons ----
+  // ---- Stage A Foundations: foundations-01..24 micro-lessons ----
   {
     const { loadAllPacks, loadPack } = await import("../js/content-loader.js");
     const { runLesson, lessonSteps } = await import("../js/engine/lesson-engine.js");
@@ -5281,14 +5283,15 @@ async function main() {
       await audio.loadManifest();
       const all = await loadAllPacks();
       const fPacks = all.filter(p => /^foundations-/.test(p.id));
-      const specOk = fPacks.length === 8 && fPacks.every(p =>
-        p.stage === "A" && (p.words || []).length === 4 && (p.roleplays || []).length === 0 &&
+      const specOk = fPacks.length === 24 && fPacks.every(p =>
+        p.stage === "A" && (p.words || []).length >= 4 && (p.words || []).length <= 6 && (p.roleplays || []).length === 0 &&
         p.patternCard && p.patternCard.pattern && p.patternCard.pattern.en && p.patternCard.pattern.vi &&
+        (p.patternCard.examples || []).length >= 5 && !!p.soundFocus &&
         lessonSteps(p).join(",") === "words,pattern,chunks,listenPick" &&
         p.words.every(w => audio.hasLine({ pack: p.id, ref: "w-" + w.word.toLowerCase() })) &&
         p.phrases.every(ph => audio.hasLine({ pack: p.id, ref: "p-" + ph.id }))
       );
-      check("Stage A Foundations (1 - 8 micro-lessons: 4 words each, patternCard EN+VI, no role-play, normalized audio): " + JSON.stringify({ count: fPacks.length, specOk }), specOk);
+      check("Stage A Foundations (1 - 24 micro-lessons: 4-6 words each, soundFocus, 5-sentence patternCard EN+VI, no role-play, normalized audio): " + JSON.stringify({ count: fPacks.length, specOk }), specOk);
 
       const firstTrack = TRACK_SECTIONS[0] && TRACK_SECTIONS[0].id === "foundations";
       adminCfg.setProfile(pid, "simple_mode", false);

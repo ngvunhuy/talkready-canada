@@ -1,0 +1,340 @@
+{
+ "schemaVersion": 1,
+ "id": "foundations-24",
+ "version": 1,
+ "stage": "A",
+ "status": "complete",
+ "icon": "👨‍👩‍👧‍👦",
+ "title": {
+  "en": "Foundations 24 · Yesterday & tomorrow",
+  "vi": "Nền tảng 24 · Hôm qua & ngày mai"
+ },
+ "canDo": {
+  "en": "I can talk about yesterday and tomorrow with family using 'Yesterday I ___.' and 'Tomorrow I ___.'",
+  "vi": "Tôi có thể nói về hôm qua và ngày mai cùng gia đình bằng mẫu 'Yesterday I ___.' và 'Tomorrow I ___.'"
+ },
+ "taskOutcome": {
+  "en": "You practiced past and future time chunks with 'Yesterday' and 'Tomorrow'.",
+  "vi": "Bạn đã luyện cụm thời gian quá khứ và tương lai với 'Yesterday' và 'Tomorrow'.",
+  "can": {
+   "en": "Share what happened yesterday and plans for tomorrow",
+   "vi": "Kể chuyện hôm qua và dự định ngày mai"
+  }
+ },
+ "hero": {
+  "character": "mai",
+  "scene": "home",
+  "hookEn": "No heavy grammar rules — talk about yesterday and tomorrow in short chunks.",
+  "hookVi": "Không cần học thuộc luật khó — nói về hôm qua và ngày mai bằng cụm ngắn."
+ },
+ "sceneCard": {
+  "place": {
+   "vi": "Trò chuyện cùng gia đình"
+  },
+  "goal": {
+   "vi": "Hôm nay: học 5 từ thời gian & gia đình (yesterday, tomorrow, week, night, family)."
+  }
+ },
+ "roles": {
+  "you": {
+   "en": "Learner",
+   "vi": "Người học"
+  },
+  "other": {
+   "en": "Partner",
+   "vi": "Bạn luyện nói"
+  }
+ },
+ "sections": [
+  {
+   "id": "core",
+   "en": "Key phrases",
+   "vi": "Câu mẫu chính"
+  },
+  {
+   "id": "sos",
+   "en": "When you're stuck",
+   "vi": "Khi bạn bị kẹt"
+  }
+ ],
+ "words": [
+  {
+   "word": "yesterday",
+   "vi": "hôm qua",
+   "picture": "⏪",
+   "stress": "YESterday",
+   "lineRef": "1"
+  },
+  {
+   "word": "tomorrow",
+   "vi": "ngày mai",
+   "picture": "⏩",
+   "stress": "toMORrow",
+   "lineRef": "2"
+  },
+  {
+   "word": "week",
+   "vi": "tuần",
+   "picture": "📆",
+   "stress": "WEEK",
+   "lineRef": "3"
+  },
+  {
+   "word": "night",
+   "vi": "buổi tối / đêm",
+   "picture": "🌙",
+   "stress": "NIGHT",
+   "lineRef": "4"
+  },
+  {
+   "word": "family",
+   "vi": "gia đình",
+   "picture": "👨‍👩‍👧‍👦",
+   "stress": "FAMily",
+   "lineRef": "5"
+  }
+ ],
+ "soundFocus": {
+  "target": "word-stress",
+  "titleVi": "Nhấn âm từ thời gian",
+  "titleEn": "Time word stress",
+  "tipVi": "Nhấn rõ phần in đậm: YES-ter-day, to-MOR-row, FAM-i-ly; giữ âm -k (week) và -t (night).",
+  "items": [
+   "yesterday",
+   "tomorrow",
+   "week",
+   "night",
+   "family"
+  ]
+ },
+ "patternCard": {
+  "pattern": {
+   "en": "Yesterday I ___. / Tomorrow I ___.",
+   "vi": "Hôm qua tôi ___. / Ngày mai tôi ___."
+  },
+  "tip": {
+   "en": "Put 'Yesterday' or 'Tomorrow' first so the listener knows the time right away.",
+   "vi": "Đặt 'Yesterday' (hôm qua) hoặc 'Tomorrow' (ngày mai) lên đầu câu để người nghe hiểu ngay thời điểm."
+  },
+  "examples": [
+   {
+    "phrase": "1"
+   },
+   {
+    "phrase": "2"
+   },
+   {
+    "phrase": "3"
+   },
+   {
+    "phrase": "4"
+   },
+   {
+    "phrase": "5"
+   }
+  ]
+ },
+ "phrases": [
+  {
+   "id": "1",
+   "n": 1,
+   "section": "core",
+   "en": "Yesterday I was at home with my family.",
+   "vi": "Hôm qua tôi ở nhà với gia đình.",
+   "keywords": [
+    "yesterday",
+    "home",
+    "family"
+   ]
+  },
+  {
+   "id": "2",
+   "n": 2,
+   "section": "core",
+   "en": "Tomorrow I start at nine.",
+   "vi": "Ngày mai tôi bắt đầu lúc 9 giờ.",
+   "keywords": [
+    "tomorrow",
+    "start",
+    "nine"
+   ]
+  },
+  {
+   "id": "3",
+   "n": 3,
+   "section": "core",
+   "en": "Yesterday was a busy day this week.",
+   "vi": "Hôm qua là một ngày bận rộn trong tuần này.",
+   "keywords": [
+    "yesterday",
+    "busy",
+    "week"
+   ]
+  },
+  {
+   "id": "4",
+   "n": 4,
+   "section": "core",
+   "en": "Yesterday night was very cold.",
+   "vi": "Đêm qua trời rất lạnh.",
+   "keywords": [
+    "yesterday",
+    "night",
+    "cold"
+   ]
+  },
+  {
+   "id": "5",
+   "n": 5,
+   "section": "core",
+   "en": "Tomorrow I will see my family.",
+   "vi": "Ngày mai tôi sẽ gặp gia đình.",
+   "keywords": [
+    "tomorrow",
+    "family"
+   ]
+  },
+  {
+   "id": "6",
+   "n": 6,
+   "section": "sos",
+   "en": "See you tomorrow!",
+   "vi": "Hẹn gặp lại ngày mai nhé!",
+   "keywords": [
+    "see you",
+    "tomorrow"
+   ]
+  },
+  {
+   "id": "7",
+   "n": 7,
+   "section": "sos",
+   "en": "Slower, please.",
+   "vi": "Chậm hơn giúp tôi nhé.",
+   "keywords": [
+    "slower"
+   ]
+  }
+ ],
+ "dialogue": {
+  "title": {
+   "en": "Yesterday and tomorrow",
+   "vi": "Hôm qua và ngày mai"
+  },
+  "character": "nora",
+  "lines": [
+   {
+    "speaker": "other",
+    "en": "Hi! Yesterday was cold, right? Were you sick yesterday?",
+    "vi": "Chào bạn! Hôm qua trời lạnh nhỉ? Hôm qua bạn có bị ốm không?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "1"
+   },
+   {
+    "speaker": "other",
+    "en": "That is nice! Yesterday night I stayed home too. What about tomorrow?",
+    "vi": "Thích quá! Đêm qua tôi cũng ở nhà. Còn ngày mai thì sao?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "2"
+   }
+  ],
+  "gist": {
+   "question": {
+    "vi": "Ngày mai người học bắt đầu lúc mấy giờ?"
+   },
+   "options": [
+    {
+     "vi": "9 giờ",
+     "icon": "⏰"
+    },
+    {
+     "vi": "2 giờ trưa",
+     "icon": "🕑"
+    }
+   ],
+   "answer": 0,
+   "line": 3
+  }
+ },
+ "chunks": [
+  "1",
+  "2",
+  "3",
+  "4",
+  "5"
+ ],
+ "listenPick": [
+  {
+   "phrase": "1",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Hôm qua tôi ở nhà với gia đình.",
+     "icon": "👨‍👩‍👧‍👦"
+    },
+    {
+     "vi": "Cẩn thận nhé! Sàn nhà đang ướt.",
+     "icon": "⚠️"
+    },
+    {
+     "vi": "Tôi có thể lau bàn.",
+     "icon": "🧽"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "2",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Ngày mai tôi bắt đầu lúc 9 giờ.",
+     "icon": "⏩"
+    },
+    {
+     "vi": "Làm ơn nhắc lại số đó.",
+     "icon": "🔁"
+    },
+    {
+     "vi": "Cho tôi hai cái túi.",
+     "icon": "🛍️"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "4",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Đêm qua trời rất lạnh.",
+     "icon": "🌙"
+    },
+    {
+     "vi": "Tôi muốn bánh mì mới.",
+     "icon": "🍞"
+    },
+    {
+     "vi": "Xe đẩy ở đâu ạ?",
+     "icon": "🛒"
+    }
+   ],
+   "answer": 0
+  }
+ ],
+ "roleplays": [],
+ "sos": {
+  "title": {
+   "en": "When you're stuck",
+   "vi": "Khi bạn bị kẹt"
+  },
+  "phrases": [
+   "6",
+   "7"
+  ]
+ }
+}

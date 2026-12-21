@@ -1,0 +1,342 @@
+{
+ "schemaVersion": 1,
+ "id": "foundations-13",
+ "version": 1,
+ "stage": "A",
+ "status": "complete",
+ "icon": "🗓️",
+ "title": {
+  "en": "Foundations 13 · Time & days",
+  "vi": "Nền tảng 13 · Giờ giấc & các ngày"
+ },
+ "canDo": {
+  "en": "I can say what day it is and when I start using 'Today is ___.' and 'I start at ___.'",
+  "vi": "Tôi có thể nói hôm nay thứ mấy và giờ bắt đầu bằng mẫu 'Today is ___.' và 'I start at ___.'"
+ },
+ "taskOutcome": {
+  "en": "You practiced days and start times with 'Today is ___.' and 'I start at ___.'",
+  "vi": "Bạn đã luyện nói thứ và giờ bắt đầu với 'Today is ___.' và 'I start at ___.'",
+  "can": {
+   "en": "Say today's day and my start time",
+   "vi": "Nói hôm nay thứ mấy và giờ bắt đầu"
+  }
+ },
+ "hero": {
+  "character": "mai",
+  "scene": "cafe",
+  "hookEn": "Talk about your week and shift start times with 5 clear words.",
+  "hookVi": "Nói về ngày trong tuần và giờ vào ca với 5 từ rõ ràng."
+ },
+ "sceneCard": {
+  "place": {
+   "vi": "Xem lịch tuần"
+  },
+  "goal": {
+   "vi": "Hôm nay: học 5 từ thời gian (time, today, monday, friday, early) và mẫu 'I start at ___.'"
+  }
+ },
+ "roles": {
+  "you": {
+   "en": "Learner",
+   "vi": "Người học"
+  },
+  "other": {
+   "en": "Partner",
+   "vi": "Bạn luyện nói"
+  }
+ },
+ "sections": [
+  {
+   "id": "core",
+   "en": "Key phrases",
+   "vi": "Câu mẫu chính"
+  },
+  {
+   "id": "sos",
+   "en": "When you're stuck",
+   "vi": "Khi bạn bị kẹt"
+  }
+ ],
+ "words": [
+  {
+   "word": "time",
+   "vi": "thời gian / giờ",
+   "picture": "⏰",
+   "stress": "TIME",
+   "lineRef": "1"
+  },
+  {
+   "word": "today",
+   "vi": "hôm nay",
+   "picture": "📅",
+   "stress": "toDAY",
+   "lineRef": "2"
+  },
+  {
+   "word": "monday",
+   "vi": "thứ Hai",
+   "picture": "1️⃣",
+   "stress": "MONday",
+   "lineRef": "3"
+  },
+  {
+   "word": "friday",
+   "vi": "thứ Sáu",
+   "picture": "5️⃣",
+   "stress": "FRIday",
+   "lineRef": "4"
+  },
+  {
+   "word": "early",
+   "vi": "sớm",
+   "picture": "🌅",
+   "stress": "EARly",
+   "lineRef": "5"
+  }
+ ],
+ "soundFocus": {
+  "target": "word-stress",
+  "titleVi": "Nhấn âm thứ và giờ",
+  "titleEn": "Day & time stress",
+  "tipVi": "Nhấn rõ âm tiết in đậm: to-DAY, MON-day, FRI-day, EAR-ly.",
+  "items": [
+   "time",
+   "today",
+   "monday",
+   "friday",
+   "early"
+  ]
+ },
+ "patternCard": {
+  "pattern": {
+   "en": "Today is ___. / I start at ___.",
+   "vi": "Hôm nay là ___. / Tôi bắt đầu lúc ___."
+  },
+  "tip": {
+   "en": "Use 'at' before clock times (at nine) and 'on' before days (on Monday).",
+   "vi": "Dùng 'at' trước giờ (at nine) và 'on' trước thứ (on Monday)."
+  },
+  "examples": [
+   {
+    "phrase": "1"
+   },
+   {
+    "phrase": "2"
+   },
+   {
+    "phrase": "3"
+   },
+   {
+    "phrase": "4"
+   },
+   {
+    "phrase": "5"
+   }
+  ]
+ },
+ "phrases": [
+  {
+   "id": "1",
+   "n": 1,
+   "section": "core",
+   "en": "What time do I start?",
+   "vi": "Tôi bắt đầu lúc mấy giờ?",
+   "keywords": [
+    "what",
+    "time",
+    "start"
+   ]
+  },
+  {
+   "id": "2",
+   "n": 2,
+   "section": "core",
+   "en": "I start at nine today.",
+   "vi": "Hôm nay tôi bắt đầu lúc 9 giờ.",
+   "keywords": [
+    "start",
+    "nine",
+    "today"
+   ]
+  },
+  {
+   "id": "3",
+   "n": 3,
+   "section": "core",
+   "en": "Today is Monday.",
+   "vi": "Hôm nay là thứ Hai.",
+   "keywords": [
+    "today",
+    "monday"
+   ]
+  },
+  {
+   "id": "4",
+   "n": 4,
+   "section": "core",
+   "en": "I work on Friday.",
+   "vi": "Tôi làm việc vào thứ Sáu.",
+   "keywords": [
+    "work",
+    "friday"
+   ]
+  },
+  {
+   "id": "5",
+   "n": 5,
+   "section": "core",
+   "en": "I am early today.",
+   "vi": "Hôm nay tôi đến sớm.",
+   "keywords": [
+    [
+     "i am",
+     "i'm"
+    ],
+    "early",
+    "today"
+   ]
+  },
+  {
+   "id": "6",
+   "n": 6,
+   "section": "sos",
+   "en": "What time is it?",
+   "vi": "Bây giờ là mấy giờ?",
+   "keywords": [
+    "what",
+    "time"
+   ]
+  },
+  {
+   "id": "7",
+   "n": 7,
+   "section": "sos",
+   "en": "Slower, please.",
+   "vi": "Chậm hơn giúp tôi nhé.",
+   "keywords": [
+    "slower"
+   ]
+  }
+ ],
+ "dialogue": {
+  "title": {
+   "en": "Checking the schedule",
+   "vi": "Hỏi lịch làm"
+  },
+  "character": "nora",
+  "lines": [
+   {
+    "speaker": "other",
+    "en": "Hi! Today is Monday. Are you ready for Friday too?",
+    "vi": "Chào bạn! Hôm nay là thứ Hai. Thứ Sáu bạn cũng làm chứ?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "4"
+   },
+   {
+    "speaker": "other",
+    "en": "Great! See you on Monday and Friday. What time today?",
+    "vi": "Tuyệt! Hẹn gặp thứ Hai và thứ Sáu. Hôm nay mấy giờ?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "2"
+   }
+  ],
+  "gist": {
+   "question": {
+    "vi": "Hôm nay người học bắt đầu lúc mấy giờ?"
+   },
+   "options": [
+    {
+     "vi": "9 giờ",
+     "icon": "⏰"
+    },
+    {
+     "vi": "5 giờ chiều",
+     "icon": "🌇"
+    }
+   ],
+   "answer": 0,
+   "line": 3
+  }
+ },
+ "chunks": [
+  "1",
+  "2",
+  "3",
+  "4",
+  "5"
+ ],
+ "listenPick": [
+  {
+   "phrase": "2",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Hôm nay tôi bắt đầu lúc 9 giờ.",
+     "icon": "⏰"
+    },
+    {
+     "vi": "Trời rất lạnh bên ngoài.",
+     "icon": "🥶"
+    },
+    {
+     "vi": "Tôi cần gặp bác sĩ.",
+     "icon": "👩‍⚕️"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "3",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Hôm nay là thứ Hai.",
+     "icon": "1️⃣"
+    },
+    {
+     "vi": "Tôi muốn bánh mì mới.",
+     "icon": "🍞"
+    },
+    {
+     "vi": "Áo khoác của tôi rất ấm.",
+     "icon": "🧥"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "5",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Hôm nay tôi đến sớm.",
+     "icon": "🌅"
+    },
+    {
+     "vi": "Hôm nay tôi bị sốt.",
+     "icon": "🌡️"
+    },
+    {
+     "vi": "Có một cái bàn ở nhà.",
+     "icon": "🪑"
+    }
+   ],
+   "answer": 0
+  }
+ ],
+ "roleplays": [],
+ "sos": {
+  "title": {
+   "en": "When you're stuck",
+   "vi": "Khi bạn bị kẹt"
+  },
+  "phrases": [
+   "6",
+   "7"
+  ]
+ }
+}

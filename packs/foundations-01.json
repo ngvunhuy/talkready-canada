@@ -10,8 +10,8 @@
   "vi": "Nền tảng 1 · Âm cuối rõ ràng"
  },
  "canDo": {
-  "en": "I can say short everyday words with clear ending sounds (yes, cup, sink, hot).",
-  "vi": "Tôi có thể nói các từ ngắn hằng ngày với âm cuối rõ ràng (yes, cup, sink, hot)."
+  "en": "I can say short everyday words with clear ending sounds (yes, cup, sink, hot) using 'Yes, ___.'",
+  "vi": "Tôi có thể nói các từ ngắn hằng ngày với âm cuối rõ ràng (yes, cup, sink, hot) theo mẫu 'Yes, ___.'"
  },
  "taskOutcome": {
   "en": "You practiced clear ending sounds in yes, cup, sink, and hot.",
@@ -122,7 +122,13 @@
     "phrase": "2"
    },
    {
+    "phrase": "3"
+   },
+   {
     "phrase": "4"
+   },
+   {
+    "phrase": "7"
    }
   ]
  },
@@ -194,6 +200,18 @@
    "keywords": [
     "slower"
    ]
+  },
+  {
+   "id": "7",
+   "n": 7,
+   "section": "core",
+   "en": "Yes, the sink is here.",
+   "vi": "Vâng, bồn rửa ở đây.",
+   "keywords": [
+    "yes",
+    "sink",
+    "here"
+   ]
   }
  ],
  "dialogue": {
@@ -244,7 +262,8 @@
   "1",
   "2",
   "3",
-  "4"
+  "4",
+  "7"
  ],
  "listenPick": [
   {

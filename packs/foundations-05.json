@@ -10,8 +10,8 @@
   "vi": "Nền tảng 5 · Cái này & cái kia"
  },
  "canDo": {
-  "en": "I can point and say this, that, here, and bag.",
-  "vi": "Tôi có thể chỉ và nói cái này, cái kia, ở đây và cái túi."
+  "en": "I can point to near and far items using 'This ___, please. / That ___, please.'",
+  "vi": "Tôi có thể chỉ đồ ở gần và ở xa bằng mẫu 'This ___, please. / That ___, please.'"
  },
  "taskOutcome": {
   "en": "You practiced pointing to things with this, that, here, and bag.",
@@ -104,7 +104,13 @@
     "phrase": "2"
    },
    {
+    "phrase": "3"
+   },
+   {
     "phrase": "4"
+   },
+   {
+    "phrase": "7"
    }
   ]
  },
@@ -171,6 +177,18 @@
    "keywords": [
     "slower"
    ]
+  },
+  {
+   "id": "7",
+   "n": 7,
+   "section": "core",
+   "en": "That bag is here.",
+   "vi": "Cái túi kia ở đây.",
+   "keywords": [
+    "that",
+    "bag",
+    "here"
+   ]
   }
  ],
  "dialogue": {
@@ -221,7 +239,8 @@
   "1",
   "2",
   "3",
-  "4"
+  "4",
+  "7"
  ],
  "listenPick": [
   {
@@ -292,5 +311,22 @@
    "5",
    "6"
   ]
+ },
+ "soundFocus": {
+  "target": "final-consonants",
+  "titleVi": "Âm th- và âm cuối",
+  "titleEn": "This, that & endings",
+  "tipVi": "Đặt nhẹ đầu lưỡi giữa hai răng cho this/that, giữ rõ âm -s (this), -t (that), -g (bag).",
+  "items": [
+   "this",
+   "that",
+   "here",
+   "bag"
+  ],
+  "endings": {
+   "this": "s",
+   "that": "t",
+   "bag": "g"
+  }
  }
 }

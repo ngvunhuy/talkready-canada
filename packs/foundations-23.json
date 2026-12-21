@@ -1,0 +1,344 @@
+{
+ "schemaVersion": 1,
+ "id": "foundations-23",
+ "version": 1,
+ "stage": "A",
+ "status": "complete",
+ "icon": "⚠️",
+ "title": {
+  "en": "Foundations 23 · Staying safe",
+  "vi": "Nền tảng 23 · Giữ an toàn"
+ },
+ "canDo": {
+  "en": "I can warn someone and stay safe at home or work using 'Be careful! The ___ is ___.'",
+  "vi": "Tôi có thể nhắc cẩn thận và giữ an toàn ở nhà hoặc chỗ làm bằng mẫu 'Be careful! The ___ is ___.'"
+ },
+ "taskOutcome": {
+  "en": "You practiced safety warnings with 'Be careful! The ___ is ___.'",
+  "vi": "Bạn đã luyện lời nhắc an toàn với 'Be careful! The ___ is ___.'",
+  "can": {
+   "en": "Warn about wet floors, hot items, or heavy loads",
+   "vi": "Nhắc sàn ướt, đồ nóng hoặc đồ nặng"
+  }
+ },
+ "hero": {
+  "character": "mai",
+  "scene": "clinic",
+  "hookEn": "Five safety words that protect you and your coworkers every shift.",
+  "hookVi": "Năm từ an toàn bảo vệ bạn và đồng nghiệp trong mỗi ca làm."
+ },
+ "sceneCard": {
+  "place": {
+   "vi": "An toàn ở nhà & chỗ làm"
+  },
+  "goal": {
+   "vi": "Hôm nay: học 5 từ an toàn (careful, safe, wet, heavy, dry) và mẫu 'Be careful! The ___ is ___.'"
+  }
+ },
+ "roles": {
+  "you": {
+   "en": "Learner",
+   "vi": "Người học"
+  },
+  "other": {
+   "en": "Partner",
+   "vi": "Bạn luyện nói"
+  }
+ },
+ "sections": [
+  {
+   "id": "core",
+   "en": "Key phrases",
+   "vi": "Câu mẫu chính"
+  },
+  {
+   "id": "sos",
+   "en": "When you're stuck",
+   "vi": "Khi bạn bị kẹt"
+  }
+ ],
+ "words": [
+  {
+   "word": "careful",
+   "vi": "cẩn thận",
+   "picture": "⚠️",
+   "stress": "CAREful",
+   "lineRef": "1"
+  },
+  {
+   "word": "safe",
+   "vi": "an toàn",
+   "picture": "🛡️",
+   "stress": "SAFE",
+   "lineRef": "2"
+  },
+  {
+   "word": "wet",
+   "vi": "ướt / trơn",
+   "picture": "💧",
+   "stress": "WET",
+   "lineRef": "3"
+  },
+  {
+   "word": "heavy",
+   "vi": "nặng",
+   "picture": "📦",
+   "stress": "HEAvy",
+   "lineRef": "4"
+  },
+  {
+   "word": "dry",
+   "vi": "khô",
+   "picture": "🌬️",
+   "stress": "DRY",
+   "lineRef": "5"
+  }
+ ],
+ "soundFocus": {
+  "target": "final-consonants",
+  "titleVi": "Âm cuối từ an toàn",
+  "titleEn": "Safety word endings",
+  "tipVi": "Giữ rõ âm -f trong safe và âm -t trong wet; nhấn rõ CARE-ful, HEA-vy.",
+  "items": [
+   "careful",
+   "safe",
+   "wet",
+   "heavy",
+   "dry"
+  ],
+  "endings": {
+   "safe": "f",
+   "wet": "t"
+  }
+ },
+ "patternCard": {
+  "pattern": {
+   "en": "Be careful! The ___ is ___.",
+   "vi": "Cẩn thận nhé! ___ đang ___."
+  },
+  "tip": {
+   "en": "'Be careful!' is short and clear — say it right away when a floor is wet or a tray is hot.",
+   "vi": "'Be careful!' rất ngắn và rõ — nói ngay khi thấy sàn ướt hoặc đồ nóng."
+  },
+  "examples": [
+   {
+    "phrase": "1"
+   },
+   {
+    "phrase": "2"
+   },
+   {
+    "phrase": "3"
+   },
+   {
+    "phrase": "4"
+   },
+   {
+    "phrase": "5"
+   }
+  ]
+ },
+ "phrases": [
+  {
+   "id": "1",
+   "n": 1,
+   "section": "core",
+   "en": "Be careful! The floor is wet.",
+   "vi": "Cẩn thận nhé! Sàn nhà đang ướt.",
+   "keywords": [
+    "careful",
+    "floor",
+    "wet"
+   ]
+  },
+  {
+   "id": "2",
+   "n": 2,
+   "section": "core",
+   "en": "Is it safe here?",
+   "vi": "Ở đây có an toàn không?",
+   "keywords": [
+    "safe",
+    "here"
+   ]
+  },
+  {
+   "id": "3",
+   "n": 3,
+   "section": "core",
+   "en": "Be careful! My hands are wet.",
+   "vi": "Cẩn thận nhé! Tay tôi đang ướt.",
+   "keywords": [
+    "careful",
+    "hands",
+    "wet"
+   ]
+  },
+  {
+   "id": "4",
+   "n": 4,
+   "section": "core",
+   "en": "Be careful! The box is heavy.",
+   "vi": "Cẩn thận nhé! Cái hộp này nặng lắm.",
+   "keywords": [
+    "careful",
+    "heavy"
+   ]
+  },
+  {
+   "id": "5",
+   "n": 5,
+   "section": "core",
+   "en": "The floor is dry and safe.",
+   "vi": "Sàn nhà đã khô và an toàn rồi.",
+   "keywords": [
+    "floor",
+    "dry",
+    "safe"
+   ]
+  },
+  {
+   "id": "6",
+   "n": 6,
+   "section": "sos",
+   "en": "Be careful! Stop, please!",
+   "vi": "Cẩn thận! Dừng lại nhé!",
+   "keywords": [
+    "careful",
+    "stop"
+   ]
+  },
+  {
+   "id": "7",
+   "n": 7,
+   "section": "sos",
+   "en": "I need help, please.",
+   "vi": "Tôi cần giúp đỡ, làm ơn.",
+   "keywords": [
+    "need",
+    "help"
+   ]
+  }
+ ],
+ "dialogue": {
+  "title": {
+   "en": "Watch the wet floor",
+   "vi": "Cẩn thận sàn ướt"
+  },
+  "character": "dana",
+  "lines": [
+   {
+    "speaker": "other",
+    "en": "Wait! Is the kitchen floor safe to walk on?",
+    "vi": "Khoan đã! Sàn bếp đã đi được an toàn chưa?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "1"
+   },
+   {
+    "speaker": "other",
+    "en": "Thanks! Let me know when it is dry.",
+    "vi": "Cảm ơn! Khi nào khô báo tôi nhé."
+   },
+   {
+    "speaker": "you",
+    "phrase": "5"
+   }
+  ],
+  "gist": {
+   "question": {
+    "vi": "Lúc đầu sàn nhà đang thế nào?"
+   },
+   "options": [
+    {
+     "vi": "Trơn trượt",
+     "icon": "💧"
+    },
+    {
+     "vi": "Đang có giảm giá",
+     "icon": "🏷️"
+    }
+   ],
+   "answer": 0,
+   "line": 1
+  }
+ },
+ "chunks": [
+  "1",
+  "2",
+  "3",
+  "4",
+  "5"
+ ],
+ "listenPick": [
+  {
+   "phrase": "1",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Cẩn thận nhé! Sàn nhà đang ướt.",
+     "icon": "⚠️"
+    },
+    {
+     "vi": "Tôi có thể rửa đĩa.",
+     "icon": "🧼"
+    },
+    {
+     "vi": "Bạn đưa giúp tôi cái đĩa nhé.",
+     "icon": "🍽️"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "4",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Cẩn thận nhé! Cái hộp này nặng lắm.",
+     "icon": "📦"
+    },
+    {
+     "vi": "Tôi muốn cơm ấm, làm ơn.",
+     "icon": "🍚"
+    },
+    {
+     "vi": "Xin lỗi, tôi không hiểu.",
+     "icon": "❓"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "5",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Sàn nhà đã khô và an toàn rồi.",
+     "icon": "🛡️"
+    },
+    {
+     "vi": "Hôm nay tôi bắt đầu lúc 9 giờ.",
+     "icon": "⏰"
+    },
+    {
+     "vi": "Tôi đang ở trong bếp.",
+     "icon": "🍳"
+    }
+   ],
+   "answer": 0
+  }
+ ],
+ "roleplays": [],
+ "sos": {
+  "title": {
+   "en": "When you're stuck",
+   "vi": "Khi bạn bị kẹt"
+  },
+  "phrases": [
+   "6",
+   "7"
+  ]
+ }
+}

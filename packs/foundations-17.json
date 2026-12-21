@@ -1,0 +1,346 @@
+{
+ "schemaVersion": 1,
+ "id": "foundations-17",
+ "version": 1,
+ "stage": "A",
+ "status": "complete",
+ "icon": "🛍️",
+ "title": {
+  "en": "Foundations 17 · Shopping & plurals",
+  "vi": "Nền tảng 17 · Mua sắm & số nhiều -s"
+ },
+ "canDo": {
+  "en": "I can shop for groceries and hear/say plural -s endings using 'Two ___, please.'",
+  "vi": "Tôi có thể mua đồ siêu thị và nghe/nói rõ đuôi số nhiều -s theo mẫu 'Two ___, please.'"
+ },
+ "taskOutcome": {
+  "en": "You practiced shopping words and plural -s endings.",
+  "vi": "Bạn đã luyện từ mua sắm và âm số nhiều -s.",
+  "can": {
+   "en": "Ask for plural items and check sales",
+   "vi": "Hỏi mua nhiều món và xem đồ giảm giá"
+  }
+ },
+ "hero": {
+  "character": "mai",
+  "scene": "store",
+  "hookEn": "Hear and say clear plural -s endings while shopping at the store.",
+  "hookVi": "Nghe và nói rõ âm số nhiều -s khi đi mua sắm ở cửa hàng."
+ },
+ "sceneCard": {
+  "place": {
+   "vi": "Trong siêu thị"
+  },
+  "goal": {
+   "vi": "Hôm nay: học 5 từ mua sắm (bags, eggs, cart, fresh, sale) và đuôi số nhiều -s."
+  }
+ },
+ "roles": {
+  "you": {
+   "en": "Learner",
+   "vi": "Người học"
+  },
+  "other": {
+   "en": "Partner",
+   "vi": "Bạn luyện nói"
+  }
+ },
+ "sections": [
+  {
+   "id": "core",
+   "en": "Key phrases",
+   "vi": "Câu mẫu chính"
+  },
+  {
+   "id": "sos",
+   "en": "When you're stuck",
+   "vi": "Khi bạn bị kẹt"
+  }
+ ],
+ "words": [
+  {
+   "word": "bags",
+   "vi": "những cái túi",
+   "picture": "🛍️",
+   "stress": "BAGS",
+   "lineRef": "1"
+  },
+  {
+   "word": "eggs",
+   "vi": "trứng",
+   "picture": "🥚",
+   "stress": "EGGS",
+   "lineRef": "2"
+  },
+  {
+   "word": "cart",
+   "vi": "xe đẩy",
+   "picture": "🛒",
+   "stress": "CART",
+   "lineRef": "3"
+  },
+  {
+   "word": "fresh",
+   "vi": "tươi / mới",
+   "picture": "🥬",
+   "stress": "FRESH",
+   "lineRef": "4"
+  },
+  {
+   "word": "sale",
+   "vi": "giảm giá",
+   "picture": "🏷️",
+   "stress": "SALE",
+   "lineRef": "5"
+  }
+ ],
+ "soundFocus": {
+  "target": "final-consonants",
+  "titleVi": "Âm số nhiều -s và âm cuối",
+  "titleEn": "Plural -s & endings",
+  "tipVi": "Nghe và giữ rõ âm -s số nhiều trong bags, eggs; âm -t trong cart; âm -sh trong fresh.",
+  "items": [
+   "bags",
+   "eggs",
+   "cart",
+   "fresh",
+   "sale"
+  ],
+  "endings": {
+   "bags": "s",
+   "eggs": "s",
+   "cart": "t",
+   "fresh": "sh"
+  }
+ },
+ "patternCard": {
+  "pattern": {
+   "en": "Two ___, please.",
+   "vi": "Cho tôi hai ___, làm ơn."
+  },
+  "tip": {
+   "en": "For two or more items, add -s at the end: one bag → two bags, one egg → two eggs.",
+   "vi": "Từ hai món trở lên, thêm âm -s ở cuối: one bag → two bags, one egg → two eggs."
+  },
+  "examples": [
+   {
+    "phrase": "1"
+   },
+   {
+    "phrase": "2"
+   },
+   {
+    "phrase": "3"
+   },
+   {
+    "phrase": "4"
+   },
+   {
+    "phrase": "5"
+   }
+  ]
+ },
+ "phrases": [
+  {
+   "id": "1",
+   "n": 1,
+   "section": "core",
+   "en": "Two bags, please.",
+   "vi": "Cho tôi hai cái túi, làm ơn.",
+   "keywords": [
+    "two",
+    "bags"
+   ]
+  },
+  {
+   "id": "2",
+   "n": 2,
+   "section": "core",
+   "en": "I need eggs and milk.",
+   "vi": "Tôi cần trứng và sữa.",
+   "keywords": [
+    "need",
+    "eggs",
+    "milk"
+   ]
+  },
+  {
+   "id": "3",
+   "n": 3,
+   "section": "core",
+   "en": "Where is a cart?",
+   "vi": "Xe đẩy ở đâu ạ?",
+   "keywords": [
+    [
+     "where is",
+     "where's"
+    ],
+    "cart"
+   ]
+  },
+  {
+   "id": "4",
+   "n": 4,
+   "section": "core",
+   "en": "These eggs are fresh.",
+   "vi": "Trứng này rất tươi.",
+   "keywords": [
+    "eggs",
+    "fresh"
+   ]
+  },
+  {
+   "id": "5",
+   "n": 5,
+   "section": "core",
+   "en": "Are these bags on sale?",
+   "vi": "Mấy cái túi này có giảm giá không?",
+   "keywords": [
+    "bags",
+    "sale"
+   ]
+  },
+  {
+   "id": "6",
+   "n": 6,
+   "section": "sos",
+   "en": "Two bags, please.",
+   "vi": "Cho tôi hai cái túi nhé.",
+   "keywords": [
+    "two",
+    "bags"
+   ]
+  },
+  {
+   "id": "7",
+   "n": 7,
+   "section": "sos",
+   "en": "Slower, please.",
+   "vi": "Chậm hơn giúp tôi nhé.",
+   "keywords": [
+    "slower"
+   ]
+  }
+ ],
+ "dialogue": {
+  "title": {
+   "en": "At the store",
+   "vi": "Ở siêu thị"
+  },
+  "character": "dana",
+  "lines": [
+   {
+    "speaker": "other",
+    "en": "Hi! Do you need bags for your fresh eggs?",
+    "vi": "Chào bạn! Bạn có cần túi cho trứng tươi không?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "1"
+   },
+   {
+    "speaker": "other",
+    "en": "Here you go! The bags are on sale today.",
+    "vi": "Của bạn đây! Hôm nay túi đang giảm giá."
+   },
+   {
+    "speaker": "you",
+    "phrase": "4"
+   }
+  ],
+  "gist": {
+   "question": {
+    "vi": "Người học xin mấy cái túi?"
+   },
+   "options": [
+    {
+     "vi": "Hai cái túi",
+     "icon": "🛍️"
+    },
+    {
+     "vi": "Một vé xe buýt",
+     "icon": "🎫"
+    }
+   ],
+   "answer": 0,
+   "line": 1
+  }
+ },
+ "chunks": [
+  "1",
+  "2",
+  "3",
+  "4",
+  "5"
+ ],
+ "listenPick": [
+  {
+   "phrase": "1",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Cho tôi hai cái túi, làm ơn.",
+     "icon": "🛍️"
+    },
+    {
+     "vi": "Tôi có thể mua vé xe buýt không?",
+     "icon": "🎫"
+    },
+    {
+     "vi": "Tôi đang ở nhà.",
+     "icon": "🏠"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "3",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Xe đẩy ở đâu ạ?",
+     "icon": "🛒"
+    },
+    {
+     "vi": "Trường học ở đâu?",
+     "icon": "🏫"
+    },
+    {
+     "vi": "Hôm nay tôi bị ốm.",
+     "icon": "🤒"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "5",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Mấy cái túi này có giảm giá không?",
+     "icon": "🏷️"
+    },
+    {
+     "vi": "Trời lạnh. Tôi cần áo khoác.",
+     "icon": "🧥"
+    },
+    {
+     "vi": "Tôi bắt đầu lúc 9 giờ.",
+     "icon": "⏰"
+    }
+   ],
+   "answer": 0
+  }
+ ],
+ "roleplays": [],
+ "sos": {
+  "title": {
+   "en": "When you're stuck",
+   "vi": "Khi bạn bị kẹt"
+  },
+  "phrases": [
+   "6",
+   "7"
+  ]
+ }
+}

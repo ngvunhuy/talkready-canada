@@ -1,0 +1,346 @@
+{
+ "schemaVersion": 1,
+ "id": "foundations-20",
+ "version": 1,
+ "stage": "A",
+ "status": "complete",
+ "icon": "☀️",
+ "title": {
+  "en": "Foundations 20 · Daily routine",
+  "vi": "Nền tảng 20 · Thói quen hằng ngày"
+ },
+ "canDo": {
+  "en": "I can talk about my daily routine using 'I ___ every day.'",
+  "vi": "Tôi có thể nói về thói quen hằng ngày bằng mẫu 'I ___ every day.'"
+ },
+ "taskOutcome": {
+  "en": "You practiced daily routine verbs with 'I ___ every day.'",
+  "vi": "Bạn đã luyện động từ thói quen hằng ngày với 'I ___ every day.'",
+  "can": {
+   "en": "Describe my daily routine",
+   "vi": "Nói về thói quen hằng ngày của mình"
+  }
+ },
+ "hero": {
+  "character": "mai",
+  "scene": "home",
+  "hookEn": "Five power verbs you use every single day: work, start, go, make, take.",
+  "hookVi": "Năm động từ dùng mỗi ngày: work, start, go, make, take."
+ },
+ "sceneCard": {
+  "place": {
+   "vi": "Một ngày bình thường"
+  },
+  "goal": {
+   "vi": "Hôm nay: học 5 động từ hằng ngày (work, start, go, make, take) và mẫu 'I ___ every day.'"
+  }
+ },
+ "roles": {
+  "you": {
+   "en": "Learner",
+   "vi": "Người học"
+  },
+  "other": {
+   "en": "Partner",
+   "vi": "Bạn luyện nói"
+  }
+ },
+ "sections": [
+  {
+   "id": "core",
+   "en": "Key phrases",
+   "vi": "Câu mẫu chính"
+  },
+  {
+   "id": "sos",
+   "en": "When you're stuck",
+   "vi": "Khi bạn bị kẹt"
+  }
+ ],
+ "words": [
+  {
+   "word": "work",
+   "vi": "làm việc",
+   "picture": "💼",
+   "stress": "WORK",
+   "lineRef": "1"
+  },
+  {
+   "word": "start",
+   "vi": "bắt đầu",
+   "picture": "▶️",
+   "stress": "START",
+   "lineRef": "2"
+  },
+  {
+   "word": "go",
+   "vi": "đi",
+   "picture": "🚶",
+   "stress": "GO",
+   "lineRef": "3"
+  },
+  {
+   "word": "make",
+   "vi": "làm / pha / nấu",
+   "picture": "🍳",
+   "stress": "MAKE",
+   "lineRef": "4"
+  },
+  {
+   "word": "take",
+   "vi": "lấy / đi (xe)",
+   "picture": "🚌",
+   "stress": "TAKE",
+   "lineRef": "5"
+  }
+ ],
+ "soundFocus": {
+  "target": "final-consonants",
+  "titleVi": "Âm cuối động từ ngắn",
+  "titleEn": "Short verb endings",
+  "tipVi": "Giữ rõ âm -k cuối từ work, make, take và âm -t cuối từ start.",
+  "items": [
+   "work",
+   "start",
+   "go",
+   "make",
+   "take"
+  ],
+  "endings": {
+   "work": "k",
+   "start": "t",
+   "make": "k",
+   "take": "k"
+  }
+ },
+ "patternCard": {
+  "pattern": {
+   "en": "I ___ every day.",
+   "vi": "Tôi ___ mỗi ngày."
+  },
+  "tip": {
+   "en": "For habits and routines, just use 'I + verb' with no extra ending.",
+   "vi": "Nói thói quen hằng ngày, chỉ cần 'I + động từ gốc' rất gọn."
+  },
+  "examples": [
+   {
+    "phrase": "1"
+   },
+   {
+    "phrase": "2"
+   },
+   {
+    "phrase": "3"
+   },
+   {
+    "phrase": "4"
+   },
+   {
+    "phrase": "5"
+   }
+  ]
+ },
+ "phrases": [
+  {
+   "id": "1",
+   "n": 1,
+   "section": "core",
+   "en": "I work on Monday and Friday.",
+   "vi": "Tôi làm việc vào thứ Hai và thứ Sáu.",
+   "keywords": [
+    "work",
+    "monday",
+    "friday"
+   ]
+  },
+  {
+   "id": "2",
+   "n": 2,
+   "section": "core",
+   "en": "I start early every day.",
+   "vi": "Tôi bắt đầu sớm mỗi ngày.",
+   "keywords": [
+    "start",
+    "early"
+   ]
+  },
+  {
+   "id": "3",
+   "n": 3,
+   "section": "core",
+   "en": "I go home at five.",
+   "vi": "Tôi về nhà lúc năm giờ.",
+   "keywords": [
+    "go",
+    "home",
+    "five"
+   ]
+  },
+  {
+   "id": "4",
+   "n": 4,
+   "section": "core",
+   "en": "I make tea every morning.",
+   "vi": "Tôi pha trà mỗi sáng.",
+   "keywords": [
+    "make",
+    "tea",
+    "morning"
+   ]
+  },
+  {
+   "id": "5",
+   "n": 5,
+   "section": "core",
+   "en": "I take the bus to work.",
+   "vi": "Tôi đi xe buýt tới chỗ làm.",
+   "keywords": [
+    "take",
+    "bus",
+    "work"
+   ]
+  },
+  {
+   "id": "6",
+   "n": 6,
+   "section": "sos",
+   "en": "I start at nine.",
+   "vi": "Tôi bắt đầu lúc 9 giờ.",
+   "keywords": [
+    "start",
+    "nine"
+   ]
+  },
+  {
+   "id": "7",
+   "n": 7,
+   "section": "sos",
+   "en": "Again, please.",
+   "vi": "Nói lại giúp tôi nhé.",
+   "keywords": [
+    "again"
+   ]
+  }
+ ],
+ "dialogue": {
+  "title": {
+   "en": "My morning routine",
+   "vi": "Buổi sáng của tôi"
+  },
+  "character": "ben",
+  "lines": [
+   {
+    "speaker": "other",
+    "en": "Good morning! How do you go to work every day?",
+    "vi": "Chào buổi sáng! Mỗi ngày bạn đi làm bằng gì?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "5"
+   },
+   {
+    "speaker": "other",
+    "en": "Nice! What do you do before you go?",
+    "vi": "Hay quá! Bạn làm gì trước khi đi?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "4"
+   }
+  ],
+  "gist": {
+   "question": {
+    "vi": "Người học đi làm bằng phương tiện gì?"
+   },
+   "options": [
+    {
+     "vi": "Xe buýt",
+     "icon": "🚌"
+    },
+    {
+     "vi": "Đi bộ từ trường",
+     "icon": "🚶"
+    }
+   ],
+   "answer": 0,
+   "line": 1
+  }
+ },
+ "chunks": [
+  "1",
+  "2",
+  "3",
+  "4",
+  "5"
+ ],
+ "listenPick": [
+  {
+   "phrase": "2",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Tôi bắt đầu sớm mỗi ngày.",
+     "icon": "▶️"
+    },
+    {
+     "vi": "Tôi không biết số điện thoại.",
+     "icon": "🔢"
+    },
+    {
+     "vi": "Trứng này rất tươi.",
+     "icon": "🥚"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "3",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Tôi về nhà lúc năm giờ.",
+     "icon": "🏠"
+    },
+    {
+     "vi": "Hôm nay bạn có bận không?",
+     "icon": "⚡"
+    },
+    {
+     "vi": "Tôi cần gặp bác sĩ.",
+     "icon": "👩‍⚕️"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "5",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Tôi đi xe buýt tới chỗ làm.",
+     "icon": "🚌"
+    },
+    {
+     "vi": "Áo khoác này hai mươi đô.",
+     "icon": "🧥"
+    },
+    {
+     "vi": "Cửa hàng ở gần đây.",
+     "icon": "🏪"
+    }
+   ],
+   "answer": 0
+  }
+ ],
+ "roleplays": [],
+ "sos": {
+  "title": {
+   "en": "When you're stuck",
+   "vi": "Khi bạn bị kẹt"
+  },
+  "phrases": [
+   "6",
+   "7"
+  ]
+ }
+}

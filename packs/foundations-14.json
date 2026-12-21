@@ -1,0 +1,340 @@
+{
+ "schemaVersion": 1,
+ "id": "foundations-14",
+ "version": 1,
+ "stage": "A",
+ "status": "complete",
+ "icon": "💵",
+ "title": {
+  "en": "Foundations 14 · Numbers & money",
+  "vi": "Nền tảng 14 · Số đếm & tiền bạc"
+ },
+ "canDo": {
+  "en": "I can ask prices and say dollar amounts using 'How much is ___?'",
+  "vi": "Tôi có thể hỏi giá và nói số tiền bằng mẫu 'How much is ___?'"
+ },
+ "taskOutcome": {
+  "en": "You practiced asking prices with 'How much is ___?'",
+  "vi": "Bạn đã luyện hỏi giá tiền với mẫu 'How much is ___?'",
+  "can": {
+   "en": "Ask how much something costs",
+   "vi": "Hỏi giá một món đồ bao nhiêu tiền"
+  }
+ },
+ "hero": {
+  "character": "mai",
+  "scene": "store",
+  "hookEn": "Ask prices clearly and hear tens without mixing them up.",
+  "hookVi": "Hỏi giá rõ ràng và nghe số chẵn chục không bị nhầm."
+ },
+ "sceneCard": {
+  "place": {
+   "vi": "Quầy thanh toán"
+  },
+  "goal": {
+   "vi": "Hôm nay: học 5 từ tiền bạc (ten, twenty, thirty, dollars, price) và mẫu 'How much is ___?'"
+  }
+ },
+ "roles": {
+  "you": {
+   "en": "Learner",
+   "vi": "Người học"
+  },
+  "other": {
+   "en": "Partner",
+   "vi": "Bạn luyện nói"
+  }
+ },
+ "sections": [
+  {
+   "id": "core",
+   "en": "Key phrases",
+   "vi": "Câu mẫu chính"
+  },
+  {
+   "id": "sos",
+   "en": "When you're stuck",
+   "vi": "Khi bạn bị kẹt"
+  }
+ ],
+ "words": [
+  {
+   "word": "ten",
+   "vi": "mười (10)",
+   "picture": "🔟",
+   "stress": "TEN",
+   "lineRef": "1"
+  },
+  {
+   "word": "twenty",
+   "vi": "hai mươi (20)",
+   "picture": "💵",
+   "stress": "TWENty",
+   "lineRef": "2"
+  },
+  {
+   "word": "thirty",
+   "vi": "ba mươi (30)",
+   "picture": "💰",
+   "stress": "THIRty",
+   "lineRef": "3"
+  },
+  {
+   "word": "dollars",
+   "vi": "đô la",
+   "picture": "💲",
+   "stress": "DOLlars",
+   "lineRef": "4"
+  },
+  {
+   "word": "price",
+   "vi": "giá tiền",
+   "picture": "🏷️",
+   "stress": "PRICE",
+   "lineRef": "5"
+  }
+ ],
+ "soundFocus": {
+  "target": "word-stress",
+  "titleVi": "Nhấn âm số chẵn chục",
+  "titleEn": "Tens stress (20 / 30)",
+  "tipVi": "Nhấn rõ âm tiết đầu: TWEN-ty, THIR-ty, DOL-lars, và giữ âm -s cuối price.",
+  "items": [
+   "ten",
+   "twenty",
+   "thirty",
+   "dollars",
+   "price"
+  ]
+ },
+ "patternCard": {
+  "pattern": {
+   "en": "How much is ___?",
+   "vi": "___ giá bao nhiêu?"
+  },
+  "tip": {
+   "en": "Use 'How much is ___?' for one item. Listen for 'ten', 'twenty', 'thirty'.",
+   "vi": "Dùng 'How much is ___?' để hỏi giá một món. Nghe kỹ 'ten', 'twenty', 'thirty'."
+  },
+  "examples": [
+   {
+    "phrase": "1"
+   },
+   {
+    "phrase": "2"
+   },
+   {
+    "phrase": "3"
+   },
+   {
+    "phrase": "4"
+   },
+   {
+    "phrase": "5"
+   }
+  ]
+ },
+ "phrases": [
+  {
+   "id": "1",
+   "n": 1,
+   "section": "core",
+   "en": "How much is this? Ten dollars?",
+   "vi": "Cái này bao nhiêu? Mười đô la à?",
+   "keywords": [
+    "how much",
+    "ten",
+    "dollars"
+   ]
+  },
+  {
+   "id": "2",
+   "n": 2,
+   "section": "core",
+   "en": "How much is this coat? Twenty dollars?",
+   "vi": "Áo khoác này bao nhiêu? Hai mươi đô la à?",
+   "keywords": [
+    "how much",
+    "coat",
+    "twenty",
+    "dollars"
+   ]
+  },
+  {
+   "id": "3",
+   "n": 3,
+   "section": "core",
+   "en": "That is thirty dollars.",
+   "vi": "Cái đó giá ba mươi đô la.",
+   "keywords": [
+    "thirty",
+    "dollars"
+   ]
+  },
+  {
+   "id": "4",
+   "n": 4,
+   "section": "core",
+   "en": "I have twenty dollars.",
+   "vi": "Tôi có hai mươi đô la.",
+   "keywords": [
+    "have",
+    "twenty",
+    "dollars"
+   ]
+  },
+  {
+   "id": "5",
+   "n": 5,
+   "section": "core",
+   "en": "What is the price, please?",
+   "vi": "Xin hỏi giá là bao nhiêu ạ?",
+   "keywords": [
+    "what",
+    "price"
+   ]
+  },
+  {
+   "id": "6",
+   "n": 6,
+   "section": "sos",
+   "en": "How much is this?",
+   "vi": "Cái này bao nhiêu tiền?",
+   "keywords": [
+    "how much",
+    "this"
+   ]
+  },
+  {
+   "id": "7",
+   "n": 7,
+   "section": "sos",
+   "en": "Again, please.",
+   "vi": "Nói lại giúp tôi nhé.",
+   "keywords": [
+    "again"
+   ]
+  }
+ ],
+ "dialogue": {
+  "title": {
+   "en": "Checking the price",
+   "vi": "Hỏi giá tiền"
+  },
+  "character": "raj",
+  "lines": [
+   {
+    "speaker": "other",
+    "en": "Hi! Can I help you with the price?",
+    "vi": "Chào bạn! Tôi có thể giúp xem giá không?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "5"
+   },
+   {
+    "speaker": "other",
+    "en": "The coat is thirty dollars, and the bread is ten dollars.",
+    "vi": "Áo khoác 30 đô, còn bánh mì 10 đô."
+   },
+   {
+    "speaker": "you",
+    "phrase": "4"
+   }
+  ],
+  "gist": {
+   "question": {
+    "vi": "Chiếc áo khoác giá bao nhiêu?"
+   },
+   "options": [
+    {
+     "vi": "30 đô la",
+     "icon": "💰"
+    },
+    {
+     "vi": "5 đô la",
+     "icon": "🪙"
+    }
+   ],
+   "answer": 0,
+   "line": 2
+  }
+ },
+ "chunks": [
+  "1",
+  "2",
+  "3",
+  "4",
+  "5"
+ ],
+ "listenPick": [
+  {
+   "phrase": "1",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Cái này bao nhiêu? Mười đô la à?",
+     "icon": "🔟"
+    },
+    {
+     "vi": "Hôm nay là thứ Hai.",
+     "icon": "1️⃣"
+    },
+    {
+     "vi": "Tôi bị sốt.",
+     "icon": "🌡️"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "3",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Cái đó giá ba mươi đô la.",
+     "icon": "💰"
+    },
+    {
+     "vi": "Bên ngoài có băng trơn.",
+     "icon": "🧊"
+    },
+    {
+     "vi": "Tôi muốn trà nóng.",
+     "icon": "🍵"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "5",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Xin hỏi giá là bao nhiêu ạ?",
+     "icon": "🏷️"
+    },
+    {
+     "vi": "Tôi bắt đầu lúc 9 giờ.",
+     "icon": "⏰"
+    },
+    {
+     "vi": "Tôi đang ở nhà.",
+     "icon": "🏠"
+    }
+   ],
+   "answer": 0
+  }
+ ],
+ "roleplays": [],
+ "sos": {
+  "title": {
+   "en": "When you're stuck",
+   "vi": "Khi bạn bị kẹt"
+  },
+  "phrases": [
+   "6",
+   "7"
+  ]
+ }
+}

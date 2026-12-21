@@ -10,8 +10,8 @@
   "vi": "Nền tảng 6 · Tôi là / Tôi đang…"
  },
  "canDo": {
-  "en": "I can say I am ready, I am new here, I am good, and I am okay.",
-  "vi": "Tôi có thể nói tôi sẵn sàng, tôi là người mới, tôi ổn và tôi khoẻ."
+  "en": "I can describe how I am using 'I am ___.' and 'You are ___.'",
+  "vi": "Tôi có thể nói trạng thái của mình bằng mẫu 'I am ___.' và 'You are ___.'"
  },
  "taskOutcome": {
   "en": "You practiced the “I am ___” pattern with four everyday words.",
@@ -105,6 +105,12 @@
    },
    {
     "phrase": "3"
+   },
+   {
+    "phrase": "4"
+   },
+   {
+    "phrase": "7"
    }
   ]
  },
@@ -187,6 +193,20 @@
    "keywords": [
     "slower"
    ]
+  },
+  {
+   "id": "7",
+   "n": 7,
+   "section": "core",
+   "en": "You are ready.",
+   "vi": "Bạn đã sẵn sàng rồi.",
+   "keywords": [
+    [
+     "you are",
+     "you're"
+    ],
+    "ready"
+   ]
   }
  ],
  "dialogue": {
@@ -237,7 +257,8 @@
   "1",
   "2",
   "3",
-  "4"
+  "4",
+  "7"
  ],
  "listenPick": [
   {
@@ -307,6 +328,18 @@
   "phrases": [
    "5",
    "6"
+  ]
+ },
+ "soundFocus": {
+  "target": "word-stress",
+  "titleVi": "Nhấn âm từ",
+  "titleEn": "Word stress",
+  "tipVi": "Nhấn rõ phần in đậm: REA-dy, o-KAY, và giữ rõ âm -d cuối từ good.",
+  "items": [
+   "ready",
+   "new",
+   "good",
+   "okay"
   ]
  }
 }

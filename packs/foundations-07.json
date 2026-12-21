@@ -10,8 +10,8 @@
   "vi": "Nền tảng 7 · Tôi có…"
  },
  "canDo": {
-  "en": "I can say I have cash, a card, change, or a bag.",
-  "vi": "Tôi có thể nói tôi có tiền mặt, thẻ, tiền lẻ hoặc túi."
+  "en": "I can say what payment I have using 'I have ___.'",
+  "vi": "Tôi có thể nói mình có tiền mặt hay thẻ bằng mẫu 'I have ___.'"
  },
  "taskOutcome": {
   "en": "You practiced the “I have ___” pattern for paying and carrying items.",
@@ -105,6 +105,12 @@
    },
    {
     "phrase": "3"
+   },
+   {
+    "phrase": "4"
+   },
+   {
+    "phrase": "7"
    }
   ]
  },
@@ -172,6 +178,18 @@
    "keywords": [
     "slower"
    ]
+  },
+  {
+   "id": "7",
+   "n": 7,
+   "section": "core",
+   "en": "I have five dollars.",
+   "vi": "Tôi có năm đô la.",
+   "keywords": [
+    "have",
+    "five",
+    "dollars"
+   ]
   }
  ],
  "dialogue": {
@@ -222,7 +240,8 @@
   "1",
   "2",
   "3",
-  "4"
+  "4",
+  "7"
  ],
  "listenPick": [
   {
@@ -293,5 +312,22 @@
    "5",
    "6"
   ]
+ },
+ "soundFocus": {
+  "target": "final-consonants",
+  "titleVi": "Âm cuối khi trả tiền",
+  "titleEn": "Payment word endings",
+  "tipVi": "Giữ rõ âm -v trong have, -sh trong cash, -d trong card, và -ge trong change.",
+  "items": [
+   "have",
+   "cash",
+   "card",
+   "change"
+  ],
+  "endings": {
+   "have": "v",
+   "cash": "sh",
+   "card": "d"
+  }
  }
 }
