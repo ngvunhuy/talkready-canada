@@ -1,0 +1,362 @@
+{
+ "schemaVersion": 1,
+ "id": "foundations-12",
+ "version": 1,
+ "stage": "A",
+ "status": "complete",
+ "icon": "🧥",
+ "title": {
+  "en": "Foundations 12 · Clothes & Regina winter",
+  "vi": "Nền tảng 12 · Quần áo & mùa đông Regina"
+ },
+ "canDo": {
+  "en": "I can talk about cold weather and winter clothes using 'It is ___. I need my ___.'",
+  "vi": "Tôi có thể nói về thời tiết lạnh và đồ mùa đông bằng mẫu 'It is ___. I need my ___.'"
+ },
+ "taskOutcome": {
+  "en": "You practiced Regina winter words with 'It is cold / warm'.",
+  "vi": "Bạn đã luyện từ mùa đông ở Regina với 'It is cold / warm'.",
+  "can": {
+   "en": "Talk about cold weather and winter coat",
+   "vi": "Nói về trời lạnh và áo khoác mùa đông"
+  }
+ },
+ "hero": {
+  "character": "mai",
+  "scene": "home",
+  "hookEn": "Regina winters are cold! Learn 5 winter words in 3 minutes.",
+  "hookVi": "Mùa đông Regina rất lạnh! Học 5 từ mùa đông trong 3 phút."
+ },
+ "sceneCard": {
+  "place": {
+   "vi": "Trước khi ra ngoài trời đông"
+  },
+  "goal": {
+   "vi": "Hôm nay: học 5 từ mùa đông (coat, cold, warm, ice, outside) và mẫu 'It is ___.'"
+  }
+ },
+ "roles": {
+  "you": {
+   "en": "Learner",
+   "vi": "Người học"
+  },
+  "other": {
+   "en": "Partner",
+   "vi": "Bạn luyện nói"
+  }
+ },
+ "sections": [
+  {
+   "id": "core",
+   "en": "Key phrases",
+   "vi": "Câu mẫu chính"
+  },
+  {
+   "id": "sos",
+   "en": "When you're stuck",
+   "vi": "Khi bạn bị kẹt"
+  }
+ ],
+ "words": [
+  {
+   "word": "coat",
+   "vi": "áo khoác",
+   "picture": "🧥",
+   "stress": "COAT",
+   "lineRef": "1"
+  },
+  {
+   "word": "cold",
+   "vi": "lạnh",
+   "picture": "🥶",
+   "stress": "COLD",
+   "lineRef": "2"
+  },
+  {
+   "word": "warm",
+   "vi": "ấm",
+   "picture": "🧣",
+   "stress": "WARM",
+   "lineRef": "3"
+  },
+  {
+   "word": "ice",
+   "vi": "băng / đá trơn",
+   "picture": "🧊",
+   "stress": "ICE",
+   "lineRef": "4"
+  },
+  {
+   "word": "outside",
+   "vi": "bên ngoài",
+   "picture": "❄️",
+   "stress": "outSIDE",
+   "lineRef": "2"
+  }
+ ],
+ "soundFocus": {
+  "target": "final-consonants",
+  "titleVi": "Âm cuối từ mùa đông",
+  "titleEn": "Winter word endings",
+  "tipVi": "Giữ rõ âm -t trong coat, âm -d trong cold, âm -m trong warm, và âm -s trong ice.",
+  "items": [
+   "coat",
+   "cold",
+   "warm",
+   "ice",
+   "outside"
+  ],
+  "endings": {
+   "coat": "t",
+   "cold": "d",
+   "warm": "m",
+   "ice": "s"
+  }
+ },
+ "patternCard": {
+  "pattern": {
+   "en": "It is ___. I need my ___.",
+   "vi": "Trời ___. Tôi cần ___ của tôi."
+  },
+  "tip": {
+   "en": "In English, always start weather sentences with 'It is' (never drop 'It').",
+   "vi": "Trong tiếng Anh, nói thời tiết luôn bắt đầu bằng 'It is' (không bỏ 'It')."
+  },
+  "examples": [
+   {
+    "phrase": "1"
+   },
+   {
+    "phrase": "2"
+   },
+   {
+    "phrase": "3"
+   },
+   {
+    "phrase": "4"
+   },
+   {
+    "phrase": "5"
+   }
+  ]
+ },
+ "phrases": [
+  {
+   "id": "1",
+   "n": 1,
+   "section": "core",
+   "en": "It is cold. I need my coat.",
+   "vi": "Trời lạnh. Tôi cần áo khoác của tôi.",
+   "keywords": [
+    [
+     "it is",
+     "it's"
+    ],
+    "cold",
+    "coat"
+   ]
+  },
+  {
+   "id": "2",
+   "n": 2,
+   "section": "core",
+   "en": "It is very cold outside.",
+   "vi": "Bên ngoài trời rất lạnh.",
+   "keywords": [
+    [
+     "it is",
+     "it's"
+    ],
+    "cold",
+    "outside"
+   ]
+  },
+  {
+   "id": "3",
+   "n": 3,
+   "section": "core",
+   "en": "My coat is warm.",
+   "vi": "Áo khoác của tôi rất ấm.",
+   "keywords": [
+    "my",
+    "coat",
+    "warm"
+   ]
+  },
+  {
+   "id": "4",
+   "n": 4,
+   "section": "core",
+   "en": "There is ice outside.",
+   "vi": "Bên ngoài có băng trơn.",
+   "keywords": [
+    [
+     "there is",
+     "there's"
+    ],
+    "ice",
+    "outside"
+   ]
+  },
+  {
+   "id": "5",
+   "n": 5,
+   "section": "core",
+   "en": "It is warm at home.",
+   "vi": "Ở nhà trời ấm áp.",
+   "keywords": [
+    [
+     "it is",
+     "it's"
+    ],
+    "warm",
+    "home"
+   ]
+  },
+  {
+   "id": "6",
+   "n": 6,
+   "section": "sos",
+   "en": "Where is my coat?",
+   "vi": "Áo khoác của tôi ở đâu?",
+   "keywords": [
+    [
+     "where is",
+     "where's"
+    ],
+    "coat"
+   ]
+  },
+  {
+   "id": "7",
+   "n": 7,
+   "section": "sos",
+   "en": "Again, please.",
+   "vi": "Nói lại giúp tôi nhé.",
+   "keywords": [
+    "again"
+   ]
+  }
+ ],
+ "dialogue": {
+  "title": {
+   "en": "Going outside in Regina",
+   "vi": "Ra ngoài trời đông"
+  },
+  "character": "gord",
+  "lines": [
+   {
+    "speaker": "other",
+    "en": "Careful! There is ice outside. Do you have your coat?",
+    "vi": "Cẩn thận! Bên ngoài có băng. Bạn có áo khoác chưa?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "1"
+   },
+   {
+    "speaker": "other",
+    "en": "Good! That coat looks warm.",
+    "vi": "Tốt quá! Chiếc áo khoác đó trông ấm đấy."
+   },
+   {
+    "speaker": "you",
+    "phrase": "3"
+   }
+  ],
+  "gist": {
+   "question": {
+    "vi": "Bên ngoài thời tiết thế nào?"
+   },
+   "options": [
+    {
+     "vi": "Lạnh và có băng trơn",
+     "icon": "🧊"
+    },
+    {
+     "vi": "Nóng và nắng gắt",
+     "icon": "☀️"
+    }
+   ],
+   "answer": 0,
+   "line": 0
+  }
+ },
+ "chunks": [
+  "1",
+  "2",
+  "3",
+  "4",
+  "5"
+ ],
+ "listenPick": [
+  {
+   "phrase": "1",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Trời lạnh. Tôi cần áo khoác của tôi.",
+     "icon": "🧥"
+    },
+    {
+     "vi": "Tôi cần gặp bác sĩ.",
+     "icon": "👩‍⚕️"
+    },
+    {
+     "vi": "Tôi muốn sữa lạnh.",
+     "icon": "🥛"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "4",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Bên ngoài có băng trơn.",
+     "icon": "🧊"
+    },
+    {
+     "vi": "Có một chiếc chìa khoá trên bàn.",
+     "icon": "🔑"
+    },
+    {
+     "vi": "Hôm nay tôi bị ốm.",
+     "icon": "🤒"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "5",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Ở nhà trời ấm áp.",
+     "icon": "🏠"
+    },
+    {
+     "vi": "Năm cái ly, làm ơn.",
+     "icon": "🥤"
+    },
+    {
+     "vi": "Cảm ơn bạn rất nhiều.",
+     "icon": "🙏"
+    }
+   ],
+   "answer": 0
+  }
+ ],
+ "roleplays": [],
+ "sos": {
+  "title": {
+   "en": "When you're stuck",
+   "vi": "Khi bạn bị kẹt"
+  },
+  "phrases": [
+   "6",
+   "7"
+  ]
+ }
+}

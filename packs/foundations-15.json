@@ -1,0 +1,354 @@
+{
+ "schemaVersion": 1,
+ "id": "foundations-15",
+ "version": 1,
+ "stage": "A",
+ "status": "complete",
+ "icon": "🗺️",
+ "title": {
+  "en": "Foundations 15 · Directions & places",
+  "vi": "Nền tảng 15 · Chỉ đường & địa điểm"
+ },
+ "canDo": {
+  "en": "I can ask where places are around Regina using 'Where is the ___?'",
+  "vi": "Tôi có thể hỏi đường đến các nơi quanh Regina bằng mẫu 'Where is the ___?'"
+ },
+ "taskOutcome": {
+  "en": "You practiced asking directions with 'Where is the ___?'",
+  "vi": "Bạn đã luyện hỏi đường với mẫu 'Where is the ___?'",
+  "can": {
+   "en": "Ask where a store, school, or street is",
+   "vi": "Hỏi cửa hàng, trường học hoặc con đường ở đâu"
+  }
+ },
+ "hero": {
+  "character": "mai",
+  "scene": "bus",
+  "hookEn": "Find your way around Regina with one golden question: Where is the ___?",
+  "hookVi": "Tìm đường quanh Regina với một câu hỏi vàng: Where is the ___?"
+ },
+ "sceneCard": {
+  "place": {
+   "vi": "Trên phố ở Regina"
+  },
+  "goal": {
+   "vi": "Hôm nay: học 5 từ địa điểm (left, street, store, school, near) và mẫu 'Where is the ___?'"
+  }
+ },
+ "roles": {
+  "you": {
+   "en": "Learner",
+   "vi": "Người học"
+  },
+  "other": {
+   "en": "Partner",
+   "vi": "Bạn luyện nói"
+  }
+ },
+ "sections": [
+  {
+   "id": "core",
+   "en": "Key phrases",
+   "vi": "Câu mẫu chính"
+  },
+  {
+   "id": "sos",
+   "en": "When you're stuck",
+   "vi": "Khi bạn bị kẹt"
+  }
+ ],
+ "words": [
+  {
+   "word": "left",
+   "vi": "bên trái",
+   "picture": "⬅️",
+   "stress": "LEFT",
+   "lineRef": "1"
+  },
+  {
+   "word": "street",
+   "vi": "con đường",
+   "picture": "🛣️",
+   "stress": "STREET",
+   "lineRef": "2"
+  },
+  {
+   "word": "store",
+   "vi": "cửa hàng",
+   "picture": "🏪",
+   "stress": "STORE",
+   "lineRef": "3"
+  },
+  {
+   "word": "school",
+   "vi": "trường học",
+   "picture": "🏫",
+   "stress": "SCHOOL",
+   "lineRef": "4"
+  },
+  {
+   "word": "near",
+   "vi": "gần",
+   "picture": "📍",
+   "stress": "NEAR",
+   "lineRef": "5"
+  }
+ ],
+ "soundFocus": {
+  "target": "final-consonants",
+  "titleVi": "Âm cuối từ chỉ đường",
+  "titleEn": "Direction endings",
+  "tipVi": "Giữ rõ âm -t cuối trong left và street, âm -l trong school.",
+  "items": [
+   "left",
+   "street",
+   "store",
+   "school",
+   "near"
+  ],
+  "endings": {
+   "left": "t",
+   "street": "t",
+   "school": "l"
+  }
+ },
+ "patternCard": {
+  "pattern": {
+   "en": "Where is the ___?",
+   "vi": "___ ở đâu?"
+  },
+  "tip": {
+   "en": "Start with 'Excuse me' or 'Hi' before 'Where is the ___?' to sound polite.",
+   "vi": "Nói thêm 'Hi' trước 'Where is the ___?' để hỏi đường thật lịch sự."
+  },
+  "examples": [
+   {
+    "phrase": "1"
+   },
+   {
+    "phrase": "2"
+   },
+   {
+    "phrase": "3"
+   },
+   {
+    "phrase": "4"
+   },
+   {
+    "phrase": "5"
+   }
+  ]
+ },
+ "phrases": [
+  {
+   "id": "1",
+   "n": 1,
+   "section": "core",
+   "en": "Turn left at this street.",
+   "vi": "Rẽ trái ở con đường này.",
+   "keywords": [
+    "left",
+    "street"
+   ]
+  },
+  {
+   "id": "2",
+   "n": 2,
+   "section": "core",
+   "en": "Where is the main street?",
+   "vi": "Đường chính ở đâu?",
+   "keywords": [
+    [
+     "where is",
+     "where's"
+    ],
+    "street"
+   ]
+  },
+  {
+   "id": "3",
+   "n": 3,
+   "section": "core",
+   "en": "Where is the store?",
+   "vi": "Cửa hàng ở đâu?",
+   "keywords": [
+    [
+     "where is",
+     "where's"
+    ],
+    "store"
+   ]
+  },
+  {
+   "id": "4",
+   "n": 4,
+   "section": "core",
+   "en": "Where is the school?",
+   "vi": "Trường học ở đâu?",
+   "keywords": [
+    [
+     "where is",
+     "where's"
+    ],
+    "school"
+   ]
+  },
+  {
+   "id": "5",
+   "n": 5,
+   "section": "core",
+   "en": "The school is near the store.",
+   "vi": "Trường học ở gần cửa hàng.",
+   "keywords": [
+    "school",
+    "near",
+    "store"
+   ]
+  },
+  {
+   "id": "6",
+   "n": 6,
+   "section": "sos",
+   "en": "Where is the store, please?",
+   "vi": "Xin hỏi cửa hàng ở đâu ạ?",
+   "keywords": [
+    [
+     "where is",
+     "where's"
+    ],
+    "store"
+   ]
+  },
+  {
+   "id": "7",
+   "n": 7,
+   "section": "sos",
+   "en": "Slower, please.",
+   "vi": "Chậm hơn giúp tôi nhé.",
+   "keywords": [
+    "slower"
+   ]
+  }
+ ],
+ "dialogue": {
+  "title": {
+   "en": "Asking for directions",
+   "vi": "Hỏi đường"
+  },
+  "character": "ben",
+  "lines": [
+   {
+    "speaker": "other",
+    "en": "Hi! Are you looking for the school or the store?",
+    "vi": "Chào bạn! Bạn đang tìm trường học hay cửa hàng?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "4"
+   },
+   {
+    "speaker": "other",
+    "en": "Turn left on this street. The school is near the store.",
+    "vi": "Rẽ trái ở đường này. Trường ở gần cửa hàng."
+   },
+   {
+    "speaker": "you",
+    "phrase": "5"
+   }
+  ],
+  "gist": {
+   "question": {
+    "vi": "Người học cần rẽ hướng nào?"
+   },
+   "options": [
+    {
+     "vi": "Rẽ trái",
+     "icon": "⬅️"
+    },
+    {
+     "vi": "Đi về nhà",
+     "icon": "🏠"
+    }
+   ],
+   "answer": 0,
+   "line": 2
+  }
+ },
+ "chunks": [
+  "1",
+  "2",
+  "3",
+  "4",
+  "5"
+ ],
+ "listenPick": [
+  {
+   "phrase": "1",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Rẽ trái ở con đường này.",
+     "icon": "⬅️"
+    },
+    {
+     "vi": "Cái đó giá ba mươi đô la.",
+     "icon": "💰"
+    },
+    {
+     "vi": "Hôm nay tôi đến sớm.",
+     "icon": "🌅"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "3",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Cửa hàng ở đâu?",
+     "icon": "🏪"
+    },
+    {
+     "vi": "Hôm nay là thứ Hai.",
+     "icon": "1️⃣"
+    },
+    {
+     "vi": "Tôi muốn cơm ấm.",
+     "icon": "🍚"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "4",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Trường học ở đâu?",
+     "icon": "🏫"
+    },
+    {
+     "vi": "Áo khoác của tôi rất ấm.",
+     "icon": "🧥"
+    },
+    {
+     "vi": "Tôi cần nghỉ ngơi.",
+     "icon": "🛌"
+    }
+   ],
+   "answer": 0
+  }
+ ],
+ "roleplays": [],
+ "sos": {
+  "title": {
+   "en": "When you're stuck",
+   "vi": "Khi bạn bị kẹt"
+  },
+  "phrases": [
+   "6",
+   "7"
+  ]
+ }
+}

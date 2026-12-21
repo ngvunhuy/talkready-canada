@@ -1,0 +1,362 @@
+{
+ "schemaVersion": 1,
+ "id": "foundations-09",
+ "version": 1,
+ "stage": "A",
+ "status": "complete",
+ "icon": "🏠",
+ "title": {
+  "en": "Foundations 9 · Home & rooms",
+  "vi": "Nền tảng 9 · Nhà cửa & phòng"
+ },
+ "canDo": {
+  "en": "I can name everyday things at home using 'There is a ___.'",
+  "vi": "Tôi có thể gọi tên đồ vật trong nhà bằng mẫu 'There is a ___.'"
+ },
+ "taskOutcome": {
+  "en": "You practiced naming things at home with 'There is a ___.'",
+  "vi": "Bạn đã luyện gọi tên đồ vật trong nhà với mẫu 'There is a ___.'",
+  "can": {
+   "en": "Say what is in a room at home",
+   "vi": "Nói có gì trong phòng ở nhà"
+  }
+ },
+ "hero": {
+  "character": "mai",
+  "scene": "home",
+  "hookEn": "Five everyday words at home and one easy pattern: There is a ___.",
+  "hookVi": "Năm từ quen thuộc ở nhà và một mẫu câu dễ dùng: There is a ___."
+ },
+ "sceneCard": {
+  "place": {
+   "vi": "Ở nhà tại Regina"
+  },
+  "goal": {
+   "vi": "Hôm nay: học 5 từ ở nhà (home, door, table, key, light) và mẫu 'There is a ___.'"
+  }
+ },
+ "roles": {
+  "you": {
+   "en": "Learner",
+   "vi": "Người học"
+  },
+  "other": {
+   "en": "Partner",
+   "vi": "Bạn luyện nói"
+  }
+ },
+ "sections": [
+  {
+   "id": "core",
+   "en": "Key phrases",
+   "vi": "Câu mẫu chính"
+  },
+  {
+   "id": "sos",
+   "en": "When you're stuck",
+   "vi": "Khi bạn bị kẹt"
+  }
+ ],
+ "words": [
+  {
+   "word": "home",
+   "vi": "nhà",
+   "picture": "🏠",
+   "stress": "HOME",
+   "lineRef": "1"
+  },
+  {
+   "word": "door",
+   "vi": "cửa ra vào",
+   "picture": "🚪",
+   "stress": "DOOR",
+   "lineRef": "2"
+  },
+  {
+   "word": "table",
+   "vi": "cái bàn",
+   "picture": "🪑",
+   "stress": "TAble",
+   "lineRef": "3"
+  },
+  {
+   "word": "key",
+   "vi": "chìa khoá",
+   "picture": "🔑",
+   "stress": "KEY",
+   "lineRef": "4"
+  },
+  {
+   "word": "light",
+   "vi": "đèn",
+   "picture": "💡",
+   "stress": "LIGHT",
+   "lineRef": "5"
+  }
+ ],
+ "soundFocus": {
+  "target": "final-consonants",
+  "titleVi": "Âm cuối đồ vật ở nhà",
+  "titleEn": "Home word endings",
+  "tipVi": "Khép môi nhẹ ở âm -m trong home, và giữ rõ âm -t cuối từ light.",
+  "items": [
+   "home",
+   "door",
+   "table",
+   "key",
+   "light"
+  ],
+  "endings": {
+   "home": "m",
+   "light": "t"
+  }
+ },
+ "patternCard": {
+  "pattern": {
+   "en": "There is a ___.",
+   "vi": "Có một ___."
+  },
+  "tip": {
+   "en": "Use 'There is a ___' to point out one thing in a room.",
+   "vi": "Dùng 'There is a ___' để chỉ một đồ vật trong phòng."
+  },
+  "examples": [
+   {
+    "phrase": "1"
+   },
+   {
+    "phrase": "2"
+   },
+   {
+    "phrase": "3"
+   },
+   {
+    "phrase": "4"
+   },
+   {
+    "phrase": "5"
+   }
+  ]
+ },
+ "phrases": [
+  {
+   "id": "1",
+   "n": 1,
+   "section": "core",
+   "en": "I am at home.",
+   "vi": "Tôi đang ở nhà.",
+   "keywords": [
+    [
+     "i am",
+     "i'm"
+    ],
+    "home"
+   ]
+  },
+  {
+   "id": "2",
+   "n": 2,
+   "section": "core",
+   "en": "There is a door here.",
+   "vi": "Có một cái cửa ở đây.",
+   "keywords": [
+    [
+     "there is",
+     "there's"
+    ],
+    "door",
+    "here"
+   ]
+  },
+  {
+   "id": "3",
+   "n": 3,
+   "section": "core",
+   "en": "There is a table at home.",
+   "vi": "Có một cái bàn ở nhà.",
+   "keywords": [
+    [
+     "there is",
+     "there's"
+    ],
+    "table",
+    "home"
+   ]
+  },
+  {
+   "id": "4",
+   "n": 4,
+   "section": "core",
+   "en": "There is a key on the table.",
+   "vi": "Có một chiếc chìa khoá trên bàn.",
+   "keywords": [
+    [
+     "there is",
+     "there's"
+    ],
+    "key",
+    "table"
+   ]
+  },
+  {
+   "id": "5",
+   "n": 5,
+   "section": "core",
+   "en": "There is a light by the door.",
+   "vi": "Có một bóng đèn cạnh cửa.",
+   "keywords": [
+    [
+     "there is",
+     "there's"
+    ],
+    "light",
+    "door"
+   ]
+  },
+  {
+   "id": "6",
+   "n": 6,
+   "section": "sos",
+   "en": "Where is my key?",
+   "vi": "Chìa khoá của tôi ở đâu?",
+   "keywords": [
+    [
+     "where is",
+     "where's"
+    ],
+    "key"
+   ]
+  },
+  {
+   "id": "7",
+   "n": 7,
+   "section": "sos",
+   "en": "Slower, please.",
+   "vi": "Chậm hơn giúp tôi nhé.",
+   "keywords": [
+    "slower"
+   ]
+  }
+ ],
+ "dialogue": {
+  "title": {
+   "en": "At home",
+   "vi": "Ở nhà"
+  },
+  "character": "ben",
+  "lines": [
+   {
+    "speaker": "other",
+    "en": "Welcome home! Where is the key?",
+    "vi": "Chào mừng về nhà! Chìa khoá đâu rồi?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "4"
+   },
+   {
+    "speaker": "other",
+    "en": "Great! Where is the light?",
+    "vi": "Tuyệt! Đèn ở đâu vậy?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "5"
+   }
+  ],
+  "gist": {
+   "question": {
+    "vi": "Chiếc chìa khoá đang ở đâu?"
+   },
+   "options": [
+    {
+     "vi": "Trên cái bàn",
+     "icon": "🔑"
+    },
+    {
+     "vi": "Ngoài trạm xe buýt",
+     "icon": "🚌"
+    }
+   ],
+   "answer": 0,
+   "line": 1
+  }
+ },
+ "chunks": [
+  "1",
+  "2",
+  "3",
+  "4",
+  "5"
+ ],
+ "listenPick": [
+  {
+   "phrase": "1",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Tôi đang ở nhà.",
+     "icon": "🏠"
+    },
+    {
+     "vi": "Tôi đang đi làm.",
+     "icon": "💼"
+    },
+    {
+     "vi": "Tôi cần nước.",
+     "icon": "💧"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "4",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Có một chiếc chìa khoá trên bàn.",
+     "icon": "🔑"
+    },
+    {
+     "vi": "Có một cái ly nóng.",
+     "icon": "🥤"
+    },
+    {
+     "vi": "Tôi có tiền mặt.",
+     "icon": "💵"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "5",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Có một bóng đèn cạnh cửa.",
+     "icon": "💡"
+    },
+    {
+     "vi": "Cái túi ở đây.",
+     "icon": "🛍️"
+    },
+    {
+     "vi": "Chào buổi sáng.",
+     "icon": "🌅"
+    }
+   ],
+   "answer": 0
+  }
+ ],
+ "roleplays": [],
+ "sos": {
+  "title": {
+   "en": "When you're stuck",
+   "vi": "Khi bạn bị kẹt"
+  },
+  "phrases": [
+   "6",
+   "7"
+  ]
+ }
+}

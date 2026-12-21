@@ -10,8 +10,8 @@
   "vi": "Nền tảng 4 · Số đếm 1–5"
  },
  "canDo": {
-  "en": "I can hear and say the numbers one, two, three, and five.",
-  "vi": "Tôi có thể nghe và nói các số một, hai, ba và năm."
+  "en": "I can count from 1 to 5 and order quantities using '___, please.'",
+  "vi": "Tôi có thể đếm từ 1 đến 5 và gọi số lượng bằng mẫu '___, please.'"
  },
  "taskOutcome": {
   "en": "You practiced saying one, two, three, and five clearly.",
@@ -105,6 +105,12 @@
    },
    {
     "phrase": "3"
+   },
+   {
+    "phrase": "4"
+   },
+   {
+    "phrase": "5"
    }
   ]
  },
@@ -157,6 +163,18 @@
   {
    "id": "5",
    "n": 5,
+   "section": "core",
+   "en": "Five cups, please.",
+   "vi": "Năm cái ly, làm ơn.",
+   "keywords": [
+    "five",
+    "cups",
+    "please"
+   ]
+  },
+  {
+   "id": "6",
+   "n": 6,
    "section": "sos",
    "en": "Again, please.",
    "vi": "Nói lại giúp tôi nhé.",
@@ -165,8 +183,8 @@
    ]
   },
   {
-   "id": "6",
-   "n": 6,
+   "id": "7",
+   "n": 7,
    "section": "sos",
    "en": "Slower, please.",
    "vi": "Chậm hơn giúp tôi nhé.",
@@ -223,7 +241,8 @@
   "1",
   "2",
   "3",
-  "4"
+  "4",
+  "5"
  ],
  "listenPick": [
   {
@@ -291,8 +310,24 @@
    "vi": "Khi bạn bị kẹt"
   },
   "phrases": [
-   "5",
-   "6"
+   "6",
+   "7"
   ]
+ },
+ "soundFocus": {
+  "target": "final-consonants",
+  "titleVi": "Âm cuối số đếm",
+  "titleEn": "Number endings",
+  "tipVi": "Nói rõ âm cuối -n trong one, âm th- đầu lưỡi trong three, và âm -v trong five.",
+  "items": [
+   "one",
+   "two",
+   "three",
+   "five"
+  ],
+  "endings": {
+   "one": "n",
+   "five": "v"
+  }
  }
 }

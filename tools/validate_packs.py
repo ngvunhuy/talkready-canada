@@ -144,7 +144,7 @@ for pid in idx["packs"]:
     lp_count["meaning"] += lp_kinds.count("meaning"); lp_count["discrimination"] += lp_kinds.count("discrimination"); lp_count["packs"] += bool(lp_kinds)
     if p.get("stage") == "A":
         need(not p.get("roleplays"), pid, "Stage A micro-lessons must have no roleplays")
-        need(len(p.get("words") or []) == 4, pid, "Stage A micro-lessons must have 4 words")
+        need(4 <= len(p.get("words") or []) <= 6, pid, "Stage A micro-lessons must have 4-6 words")
         pc = p.get("patternCard")
         need(isinstance(pc, dict) and isinstance(pc.get("pattern"), dict) and pc["pattern"].get("en") and pc["pattern"].get("vi"), pid, "Stage A patternCard.pattern needs en + vi")
         if isinstance(pc, dict):

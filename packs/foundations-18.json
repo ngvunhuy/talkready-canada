@@ -1,0 +1,349 @@
+{
+ "schemaVersion": 1,
+ "id": "foundations-18",
+ "version": 1,
+ "stage": "A",
+ "status": "complete",
+ "icon": "📞",
+ "title": {
+  "en": "Foundations 18 · Phone calls",
+  "vi": "Nền tảng 18 · Nghe gọi điện thoại"
+ },
+ "canDo": {
+  "en": "I can say I do not understand and ask someone to repeat on the phone using 'I do not ___.'",
+  "vi": "Tôi có thể nói mình chưa hiểu và nhờ nhắc lại qua điện thoại bằng mẫu 'I do not ___.'"
+ },
+ "taskOutcome": {
+  "en": "You practiced polite phone negatives with 'I do not ___.'",
+  "vi": "Bạn đã luyện câu phủ định lịch sự qua điện thoại với 'I do not ___.'",
+  "can": {
+   "en": "Say I do not understand and ask to repeat",
+   "vi": "Nói chưa hiểu và nhờ nhắc lại qua điện thoại"
+  }
+ },
+ "hero": {
+  "character": "mai",
+  "scene": "phone",
+  "hookEn": "Phone calls feel fast — learn 5 rescue words and 'I do not ___.'",
+  "hookVi": "Gọi điện thường rất nhanh — học 5 từ cứu nguy và mẫu 'I do not ___.'"
+ },
+ "sceneCard": {
+  "place": {
+   "vi": "Nghe điện thoại"
+  },
+  "goal": {
+   "vi": "Hôm nay: học 5 từ điện thoại (phone, call, number, repeat, understand) và mẫu 'I do not ___.'"
+  }
+ },
+ "roles": {
+  "you": {
+   "en": "Learner",
+   "vi": "Người học"
+  },
+  "other": {
+   "en": "Partner",
+   "vi": "Bạn luyện nói"
+  }
+ },
+ "sections": [
+  {
+   "id": "core",
+   "en": "Key phrases",
+   "vi": "Câu mẫu chính"
+  },
+  {
+   "id": "sos",
+   "en": "When you're stuck",
+   "vi": "Khi bạn bị kẹt"
+  }
+ ],
+ "words": [
+  {
+   "word": "phone",
+   "vi": "điện thoại",
+   "picture": "📱",
+   "stress": "PHONE",
+   "lineRef": "1"
+  },
+  {
+   "word": "call",
+   "vi": "cuộc gọi / gọi",
+   "picture": "📞",
+   "stress": "CALL",
+   "lineRef": "2"
+  },
+  {
+   "word": "number",
+   "vi": "số điện thoại",
+   "picture": "🔢",
+   "stress": "NUMber",
+   "lineRef": "3"
+  },
+  {
+   "word": "repeat",
+   "vi": "nhắc lại",
+   "picture": "🔁",
+   "stress": "rePEAT",
+   "lineRef": "4"
+  },
+  {
+   "word": "understand",
+   "vi": "hiểu",
+   "picture": "💡",
+   "stress": "underSTAND",
+   "lineRef": "5"
+  }
+ ],
+ "soundFocus": {
+  "target": "word-stress",
+  "titleVi": "Nhấn âm từ điện thoại",
+  "titleEn": "Phone word stress",
+  "tipVi": "Nhấn rõ phần in đậm: NUM-ber, re-PEAT, under-STAND; giữ âm -t cuối repeat.",
+  "items": [
+   "phone",
+   "call",
+   "number",
+   "repeat",
+   "understand"
+  ]
+ },
+ "patternCard": {
+  "pattern": {
+   "en": "I do not ___.",
+   "vi": "Tôi không ___."
+  },
+  "tip": {
+   "en": "Say 'I do not understand' (or 'I don't understand') calmly — Canadians will slow down.",
+   "vi": "Nói bình tĩnh 'I do not understand' — người Canada sẽ nói chậm lại ngay."
+  },
+  "examples": [
+   {
+    "phrase": "1"
+   },
+   {
+    "phrase": "2"
+   },
+   {
+    "phrase": "3"
+   },
+   {
+    "phrase": "4"
+   },
+   {
+    "phrase": "5"
+   }
+  ]
+ },
+ "phrases": [
+  {
+   "id": "1",
+   "n": 1,
+   "section": "core",
+   "en": "I do not have my phone.",
+   "vi": "Tôi không có điện thoại ở đây.",
+   "keywords": [
+    [
+     "do not",
+     "don't"
+    ],
+    "phone"
+   ]
+  },
+  {
+   "id": "2",
+   "n": 2,
+   "section": "core",
+   "en": "Thank you for the call.",
+   "vi": "Cảm ơn bạn đã gọi.",
+   "keywords": [
+    "thank",
+    "call"
+   ]
+  },
+  {
+   "id": "3",
+   "n": 3,
+   "section": "core",
+   "en": "I do not know the number.",
+   "vi": "Tôi không biết số điện thoại đó.",
+   "keywords": [
+    [
+     "do not",
+     "don't"
+    ],
+    "number"
+   ]
+  },
+  {
+   "id": "4",
+   "n": 4,
+   "section": "core",
+   "en": "Please repeat that number.",
+   "vi": "Làm ơn nhắc lại số đó giúp tôi.",
+   "keywords": [
+    "repeat",
+    "number"
+   ]
+  },
+  {
+   "id": "5",
+   "n": 5,
+   "section": "core",
+   "en": "Sorry, I do not understand.",
+   "vi": "Xin lỗi, tôi không hiểu.",
+   "keywords": [
+    [
+     "do not",
+     "don't"
+    ],
+    "understand"
+   ]
+  },
+  {
+   "id": "6",
+   "n": 6,
+   "section": "sos",
+   "en": "Sorry, I do not understand.",
+   "vi": "Xin lỗi, tôi không hiểu.",
+   "keywords": [
+    [
+     "do not",
+     "don't"
+    ],
+    "understand"
+   ]
+  },
+  {
+   "id": "7",
+   "n": 7,
+   "section": "sos",
+   "en": "Please repeat that, slower.",
+   "vi": "Làm ơn nhắc lại chậm hơn nhé.",
+   "keywords": [
+    "repeat",
+    "slower"
+   ]
+  }
+ ],
+ "dialogue": {
+  "title": {
+   "en": "A quick phone call",
+   "vi": "Cuộc gọi ngắn"
+  },
+  "character": "raj",
+  "lines": [
+   {
+    "speaker": "other",
+    "en": "Hello! This is a call from the clinic. Are you still sick? Your doctor number is 306-555-0190.",
+    "vi": "Alo! Phòng khám gọi đây. Bạn còn bị ốm không? Số bác sĩ là 306-555-0190."
+   },
+   {
+    "speaker": "you",
+    "phrase": "5"
+   },
+   {
+    "speaker": "other",
+    "en": "No problem! I can repeat the phone number slowly.",
+    "vi": "Không sao đâu! Tôi có thể nhắc lại số điện thoại thật chậm."
+   },
+   {
+    "speaker": "you",
+    "phrase": "4"
+   }
+  ],
+  "gist": {
+   "question": {
+    "vi": "Người học nhờ đầu dây bên kia làm gì?"
+   },
+   "options": [
+    {
+     "vi": "Nhắc lại số điện thoại",
+     "icon": "🔁"
+    },
+    {
+     "vi": "Gọi thêm hai cái túi",
+     "icon": "🛍️"
+    }
+   ],
+   "answer": 0,
+   "line": 3
+  }
+ },
+ "chunks": [
+  "1",
+  "2",
+  "3",
+  "4",
+  "5"
+ ],
+ "listenPick": [
+  {
+   "phrase": "3",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Tôi không biết số điện thoại đó.",
+     "icon": "🔢"
+    },
+    {
+     "vi": "Tôi muốn bánh mì mới.",
+     "icon": "🍞"
+    },
+    {
+     "vi": "Trời lạnh bên ngoài.",
+     "icon": "🥶"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "4",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Làm ơn nhắc lại số đó giúp tôi.",
+     "icon": "🔁"
+    },
+    {
+     "vi": "Xe đẩy ở đâu ạ?",
+     "icon": "🛒"
+    },
+    {
+     "vi": "Hôm nay là thứ Sáu.",
+     "icon": "5️⃣"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "5",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Xin lỗi, tôi không hiểu.",
+     "icon": "❓"
+    },
+    {
+     "vi": "Tôi có hai mươi đô la.",
+     "icon": "💵"
+    },
+    {
+     "vi": "Ở nhà trời ấm áp.",
+     "icon": "🏠"
+    }
+   ],
+   "answer": 0
+  }
+ ],
+ "roleplays": [],
+ "sos": {
+  "title": {
+   "en": "When you're stuck",
+   "vi": "Khi bạn bị kẹt"
+  },
+  "phrases": [
+   "6",
+   "7"
+  ]
+ }
+}

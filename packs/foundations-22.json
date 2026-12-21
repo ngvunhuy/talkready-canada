@@ -1,0 +1,349 @@
+{
+ "schemaVersion": 1,
+ "id": "foundations-22",
+ "version": 1,
+ "stage": "A",
+ "status": "complete",
+ "icon": "🧹",
+ "title": {
+  "en": "Foundations 22 · Cleaning up",
+  "vi": "Nền tảng 22 · Dọn dẹp vệ sinh"
+ },
+ "canDo": {
+  "en": "I can say what I can or cannot clean using 'I can ___.' and 'I cannot ___.'",
+  "vi": "Tôi có thể nói việc mình làm được hoặc không làm được bằng mẫu 'I can ___.' và 'I cannot ___.'"
+ },
+ "taskOutcome": {
+  "en": "You practiced cleaning tasks with 'I can ___.' and 'I cannot ___.'",
+  "vi": "Bạn đã luyện từ dọn dẹp với 'I can ___.' và 'I cannot ___.'",
+  "can": {
+   "en": "Offer to clean, wash, wipe, or take out trash",
+   "vi": "Nhận dọn dẹp, rửa, lau hoặc đổ rác"
+  }
+ },
+ "hero": {
+  "character": "mai",
+  "scene": "cafe",
+  "hookEn": "Five cleaning words for home and kitchen shifts, with 'I can / I cannot'.",
+  "hookVi": "Năm từ dọn dẹp dùng ở nhà và trong bếp, với mẫu 'I can / I cannot'."
+ },
+ "sceneCard": {
+  "place": {
+   "vi": "Dọn dẹp sau giờ ăn"
+  },
+  "goal": {
+   "vi": "Hôm nay: học 5 từ dọn dẹp (clean, wash, wipe, floor, trash) và mẫu 'I can ___.'"
+  }
+ },
+ "roles": {
+  "you": {
+   "en": "Learner",
+   "vi": "Người học"
+  },
+  "other": {
+   "en": "Partner",
+   "vi": "Bạn luyện nói"
+  }
+ },
+ "sections": [
+  {
+   "id": "core",
+   "en": "Key phrases",
+   "vi": "Câu mẫu chính"
+  },
+  {
+   "id": "sos",
+   "en": "When you're stuck",
+   "vi": "Khi bạn bị kẹt"
+  }
+ ],
+ "words": [
+  {
+   "word": "clean",
+   "vi": "sạch / dọn sạch",
+   "picture": "✨",
+   "stress": "CLEAN",
+   "lineRef": "1"
+  },
+  {
+   "word": "wash",
+   "vi": "rửa",
+   "picture": "🧼",
+   "stress": "WASH",
+   "lineRef": "2"
+  },
+  {
+   "word": "wipe",
+   "vi": "lau",
+   "picture": "🧽",
+   "stress": "WIPE",
+   "lineRef": "3"
+  },
+  {
+   "word": "floor",
+   "vi": "sàn nhà",
+   "picture": "🧹",
+   "stress": "FLOOR",
+   "lineRef": "4"
+  },
+  {
+   "word": "trash",
+   "vi": "rác",
+   "picture": "🗑️",
+   "stress": "TRASH",
+   "lineRef": "5"
+  }
+ ],
+ "soundFocus": {
+  "target": "final-consonants",
+  "titleVi": "Âm cuối -sh, -p, -n",
+  "titleEn": "Cleaning word endings",
+  "tipVi": "Chu môi nhẹ cho âm -sh trong wash và trash; giữ rõ âm -n (clean) và -p (wipe).",
+  "items": [
+   "clean",
+   "wash",
+   "wipe",
+   "floor",
+   "trash"
+  ],
+  "endings": {
+   "clean": "n",
+   "wash": "sh",
+   "wipe": "p",
+   "trash": "sh"
+  }
+ },
+ "patternCard": {
+  "pattern": {
+   "en": "I can ___. / I cannot ___.",
+   "vi": "Tôi có thể ___. / Tôi không thể ___."
+  },
+  "tip": {
+   "en": "Put the base verb right after 'I can' or 'I cannot' (never add 'to').",
+   "vi": "Đặt động từ gốc ngay sau 'I can' hoặc 'I cannot' (không thêm 'to')."
+  },
+  "examples": [
+   {
+    "phrase": "1"
+   },
+   {
+    "phrase": "2"
+   },
+   {
+    "phrase": "3"
+   },
+   {
+    "phrase": "4"
+   },
+   {
+    "phrase": "5"
+   }
+  ]
+ },
+ "phrases": [
+  {
+   "id": "1",
+   "n": 1,
+   "section": "core",
+   "en": "I can clean the kitchen.",
+   "vi": "Tôi có thể dọn sạch nhà bếp.",
+   "keywords": [
+    "can",
+    "clean",
+    "kitchen"
+   ]
+  },
+  {
+   "id": "2",
+   "n": 2,
+   "section": "core",
+   "en": "I can wash the plates.",
+   "vi": "Tôi có thể rửa đĩa.",
+   "keywords": [
+    "can",
+    "wash",
+    "plates"
+   ]
+  },
+  {
+   "id": "3",
+   "n": 3,
+   "section": "core",
+   "en": "I can wipe the table.",
+   "vi": "Tôi có thể lau bàn.",
+   "keywords": [
+    "can",
+    "wipe",
+    "table"
+   ]
+  },
+  {
+   "id": "4",
+   "n": 4,
+   "section": "core",
+   "en": "I can clean the floor.",
+   "vi": "Tôi có thể lau dọn sàn nhà.",
+   "keywords": [
+    "can",
+    "clean",
+    "floor"
+   ]
+  },
+  {
+   "id": "5",
+   "n": 5,
+   "section": "core",
+   "en": "I cannot lift the heavy trash.",
+   "vi": "Tôi không thể nhấc túi rác nặng.",
+   "keywords": [
+    [
+     "cannot",
+     "can't"
+    ],
+    "trash"
+   ]
+  },
+  {
+   "id": "6",
+   "n": 6,
+   "section": "sos",
+   "en": "I need help with the trash.",
+   "vi": "Tôi cần giúp mang túi rác.",
+   "keywords": [
+    "help",
+    "trash"
+   ]
+  },
+  {
+   "id": "7",
+   "n": 7,
+   "section": "sos",
+   "en": "Again, please.",
+   "vi": "Nói lại giúp tôi nhé.",
+   "keywords": [
+    "again"
+   ]
+  }
+ ],
+ "dialogue": {
+  "title": {
+   "en": "Closing clean-up",
+   "vi": "Dọn dẹp cuối buổi"
+  },
+  "character": "chloe",
+  "lines": [
+   {
+    "speaker": "other",
+    "en": "Can you wipe the table and wash the plates?",
+    "vi": "Bạn lau bàn và rửa đĩa giúp được không?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "3"
+   },
+   {
+    "speaker": "other",
+    "en": "Awesome! What about the heavy trash bag?",
+    "vi": "Tuyệt! Còn túi rác nặng thì sao?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "5"
+   }
+  ],
+  "gist": {
+   "question": {
+    "vi": "Người học nhận làm việc gì trước?"
+   },
+   "options": [
+    {
+     "vi": "Lau bàn",
+     "icon": "🧽"
+    },
+    {
+     "vi": "Mua vé xe buýt",
+     "icon": "🎫"
+    }
+   ],
+   "answer": 0,
+   "line": 1
+  }
+ },
+ "chunks": [
+  "1",
+  "2",
+  "3",
+  "4",
+  "5"
+ ],
+ "listenPick": [
+  {
+   "phrase": "1",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Tôi có thể dọn sạch nhà bếp.",
+     "icon": "✨"
+    },
+    {
+     "vi": "Làm ơn đưa tôi con dao.",
+     "icon": "🔪"
+    },
+    {
+     "vi": "Tôi ổn, cảm ơn bạn.",
+     "icon": "🙂"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "2",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Tôi có thể rửa đĩa.",
+     "icon": "🧼"
+    },
+    {
+     "vi": "Tôi pha trà mỗi sáng.",
+     "icon": "🍵"
+    },
+    {
+     "vi": "Cái đó giá ba mươi đô la.",
+     "icon": "💰"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "5",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Tôi không thể nhấc túi rác nặng.",
+     "icon": "🗑️"
+    },
+    {
+     "vi": "Rẽ trái ở con đường này.",
+     "icon": "⬅️"
+    },
+    {
+     "vi": "Hôm nay tôi đến sớm.",
+     "icon": "🌅"
+    }
+   ],
+   "answer": 0
+  }
+ ],
+ "roleplays": [],
+ "sos": {
+  "title": {
+   "en": "When you're stuck",
+   "vi": "Khi bạn bị kẹt"
+  },
+  "phrases": [
+   "6",
+   "7"
+  ]
+ }
+}

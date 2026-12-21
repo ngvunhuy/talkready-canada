@@ -10,8 +10,8 @@
   "vi": "Nền tảng 8 · Tôi cần…"
  },
  "canDo": {
-  "en": "I can ask for help, water, and where something is.",
-  "vi": "Tôi có thể nhờ giúp đỡ, xin nước và hỏi đồ vật ở đâu."
+  "en": "I can ask for help or water using 'I need ___, please.'",
+  "vi": "Tôi có thể nhờ giúp đỡ hoặc xin nước bằng mẫu 'I need ___, please.'"
  },
  "taskOutcome": {
   "en": "You practiced asking for help and finding things with “I need ___” and “Where is ___?”.",
@@ -105,6 +105,12 @@
    },
    {
     "phrase": "3"
+   },
+   {
+    "phrase": "4"
+   },
+   {
+    "phrase": "5"
    }
   ]
  },
@@ -159,6 +165,19 @@
   {
    "id": "5",
    "n": 5,
+   "section": "core",
+   "en": "I need a cup of water, please.",
+   "vi": "Tôi cần một ly nước, làm ơn.",
+   "keywords": [
+    "need",
+    "cup",
+    "water",
+    "please"
+   ]
+  },
+  {
+   "id": "6",
+   "n": 6,
    "section": "sos",
    "en": "I need help, please.",
    "vi": "Tôi cần giúp đỡ, làm ơn.",
@@ -168,8 +187,8 @@
    ]
   },
   {
-   "id": "6",
-   "n": 6,
+   "id": "7",
+   "n": 7,
    "section": "sos",
    "en": "Slower, please.",
    "vi": "Chậm hơn giúp tôi nhé.",
@@ -226,7 +245,8 @@
   "1",
   "2",
   "3",
-  "4"
+  "4",
+  "5"
  ],
  "listenPick": [
   {
@@ -294,8 +314,24 @@
    "vi": "Khi bạn bị kẹt"
   },
   "phrases": [
-   "5",
-   "6"
+   "6",
+   "7"
   ]
+ },
+ "soundFocus": {
+  "target": "final-consonants",
+  "titleVi": "Âm cuối khi nhờ giúp",
+  "titleEn": "Clear endings",
+  "tipVi": "Giữ rõ âm -d trong need và âm -p trong help; nhấn rõ WA-ter.",
+  "items": [
+   "need",
+   "help",
+   "water",
+   "where"
+  ],
+  "endings": {
+   "need": "d",
+   "help": "p"
+  }
  }
 }

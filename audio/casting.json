@@ -2,54 +2,278 @@
  "schemaVersion": 1,
  "about": "Voice casting for pre-recorded neural audio (tools/generate_audio.py, edge-tts). One voice per character id from packs/characters.json; the learner's model lines use the narrator.",
  "packs": [
-  "foundations-01", "foundations-02", "foundations-03", "foundations-04",
-  "foundations-05", "foundations-06", "foundations-07", "foundations-08",
-  "cafe-counter", "cafe-06-sizes-milk", "cafe-07-tea-drinks",
-  "westos-01", "westos-02", "westos-03", "westos-04",
-  "westos-05", "westos-06", "westos-07", "westos-08",
-  "westos-09", "westos-10", "westos-11", "westos-12",
-  "westos-13", "westos-14", "westos-15", "westos-16",
-  "market-01", "market-02", "market-03", "market-04",
-  "market-05", "market-06", "market-07", "market-08",
-  "market-09", "market-10", "market-11", "market-12",
-  "market-13", "market-14",
-  "bakery-01", "bakery-02", "bakery-03", "bakery-04",
-  "bakery-05", "bakery-06", "bakery-07", "bakery-08",
-  "bakery-09", "bakery-10", "bakery-11", "bakery-12",
-  "bakery-13", "bakery-14"
+  "foundations-01",
+  "foundations-02",
+  "foundations-03",
+  "foundations-04",
+  "foundations-05",
+  "foundations-06",
+  "foundations-07",
+  "foundations-08",
+  "foundations-09",
+  "foundations-10",
+  "foundations-11",
+  "foundations-12",
+  "foundations-13",
+  "foundations-14",
+  "foundations-15",
+  "foundations-16",
+  "foundations-17",
+  "foundations-18",
+  "foundations-19",
+  "foundations-20",
+  "foundations-21",
+  "foundations-22",
+  "foundations-23",
+  "foundations-24",
+  "cafe-counter",
+  "cafe-06-sizes-milk",
+  "cafe-07-tea-drinks",
+  "westos-01",
+  "westos-02",
+  "westos-03",
+  "westos-04",
+  "westos-05",
+  "westos-06",
+  "westos-07",
+  "westos-08",
+  "westos-09",
+  "westos-10",
+  "westos-11",
+  "westos-12",
+  "westos-13",
+  "westos-14",
+  "westos-15",
+  "westos-16",
+  "market-01",
+  "market-02",
+  "market-03",
+  "market-04",
+  "market-05",
+  "market-06",
+  "market-07",
+  "market-08",
+  "market-09",
+  "market-10",
+  "market-11",
+  "market-12",
+  "market-13",
+  "market-14",
+  "bakery-01",
+  "bakery-02",
+  "bakery-03",
+  "bakery-04",
+  "bakery-05",
+  "bakery-06",
+  "bakery-07",
+  "bakery-08",
+  "bakery-09",
+  "bakery-10",
+  "bakery-11",
+  "bakery-12",
+  "bakery-13",
+  "bakery-14"
  ],
  "narrator": "mai",
  "learner": "mai",
- "learnerByPrefix": { "westos-": "westos_learner", "market-": "market_learner", "bakery-": "bakery_learner" },
- "fastTalk": { "rate": "+35%", "minRunLetters": 18, "about": "Deliberate jammed-together customer lines (a word of 18+ letters) are spoken rushed; the text stays exactly as written." },
- "size": { "maxPackMB": 1.5, "transcodeKbps": 32 },
+ "learnerByPrefix": {
+  "westos-": "westos_learner",
+  "market-": "market_learner",
+  "bakery-": "bakery_learner"
+ },
+ "fastTalk": {
+  "rate": "+35%",
+  "minRunLetters": 18,
+  "about": "Deliberate jammed-together customer lines (a word of 18+ letters) are spoken rushed; the text stays exactly as written."
+ },
+ "size": {
+  "maxPackMB": 1.5,
+  "transcodeKbps": 32
+ },
  "characters": {
-  "mai":   { "voice": "en-CA-ClaraNeural",  "gender": "female", "rate": "+0%", "pitch": "+0Hz", "note": "Narrator / guide; also the learner's model lines" },
-  "ben":   { "voice": "en-CA-LiamNeural",   "gender": "male",   "rate": "+0%", "pitch": "+0Hz", "note": "Lead male" },
-  "chloe": { "voice": "en-US-AvaNeural",    "gender": "female", "rate": "+0%", "pitch": "+0Hz" },
-  "dana":  { "voice": "en-US-EmmaNeural",   "gender": "female", "rate": "+0%", "pitch": "+0Hz" },
-  "nora":  { "voice": "en-US-EmmaNeural",   "gender": "female", "rate": "+0%", "pitch": "+0Hz" },
-  "raj":   { "voice": "en-US-AndrewNeural", "gender": "male",   "rate": "+0%", "pitch": "+0Hz" },
-  "gord":  { "voice": "en-US-BrianNeural",  "gender": "male",   "rate": "+0%", "pitch": "+0Hz" },
-  "westos_learner": { "voice": "en-US-JennyNeural", "gender": "female", "rate": "-6%", "pitch": "+2Hz", "note": "Westos learner model voice, distinct from narrator mai" },
-  "mike":   { "voice": "en-CA-LiamNeural",        "gender": "male",   "rate": "-3%", "pitch": "-2Hz", "note": "Westos manager" },
-  "tony":   { "voice": "en-US-GuyNeural",         "gender": "male",   "rate": "+3%", "pitch": "-4Hz", "note": "Westos cook" },
-  "jess":   { "voice": "en-US-MichelleNeural",    "gender": "female", "rate": "+2%", "pitch": "+3Hz", "note": "Westos coworker" },
-  "ryan":   { "voice": "en-US-ChristopherNeural", "gender": "male",   "rate": "+4%", "pitch": "-3Hz", "note": "Westos delivery driver" },
-  "karen":  { "voice": "en-US-AriaNeural",        "gender": "female", "rate": "+2%", "pitch": "+2Hz", "note": "Westos phone customer" },
-  "david":  { "voice": "en-US-EricNeural",        "gender": "male",   "rate": "-2%", "pitch": "-3Hz", "note": "Westos delivery customer" },
-  "hannah": { "voice": "en-US-AvaNeural",         "gender": "female", "rate": "-3%", "pitch": "+3Hz", "note": "Westos counter customer" },
-  "mark":   { "voice": "en-US-SteffanNeural",     "gender": "male",   "rate": "+2%", "pitch": "-2Hz", "note": "Westos customer" },
-  "market_learner": { "voice": "en-US-JennyNeural", "gender": "female", "rate": "-6%", "pitch": "+2Hz", "note": "Supermarket learner model voice, distinct from narrator mai" },
-  "dave":   { "voice": "en-US-BrianNeural",       "gender": "male",   "rate": "-2%", "pitch": "-2Hz", "note": "Supermarket manager" },
-  "sara":   { "voice": "en-US-EmmaNeural",        "gender": "female", "rate": "+1%", "pitch": "+2Hz", "note": "Supermarket coworker" },
-  "paul":   { "voice": "en-US-AndrewNeural",      "gender": "male",   "rate": "+0%", "pitch": "-2Hz", "note": "Supermarket customer" },
-  "lisa":   { "voice": "en-US-AriaNeural",        "gender": "female", "rate": "+1%", "pitch": "+2Hz", "note": "Supermarket customer" },
-  "kevin":  { "voice": "en-CA-LiamNeural",        "gender": "male",   "rate": "+2%", "pitch": "-1Hz", "note": "Supermarket customer" },
-  "susan":  { "voice": "en-US-AvaNeural",         "gender": "female", "rate": "-2%", "pitch": "+1Hz", "note": "Supermarket customer" },
-  "bakery_learner": { "voice": "en-US-JennyNeural", "gender": "female", "rate": "-6%", "pitch": "+2Hz", "note": "Bakery learner model voice, distinct from narrator mai" },
-  "anna":        { "voice": "en-US-EmmaNeural",     "gender": "female", "rate": "-2%", "pitch": "-1Hz", "note": "Bakery manager" },
-  "tom":         { "voice": "en-CA-LiamNeural",     "gender": "male",   "rate": "-2%", "pitch": "-3Hz", "note": "Bakery baker" },
-  "bakery_lily": { "voice": "en-US-MichelleNeural", "gender": "female", "rate": "+2%", "pitch": "+2Hz", "note": "Bakery coworker (adult)" }
+  "mai": {
+   "voice": "en-CA-ClaraNeural",
+   "gender": "female",
+   "rate": "+0%",
+   "pitch": "+0Hz",
+   "note": "Narrator / guide; also the learner's model lines"
+  },
+  "ben": {
+   "voice": "en-CA-LiamNeural",
+   "gender": "male",
+   "rate": "+0%",
+   "pitch": "+0Hz",
+   "note": "Lead male"
+  },
+  "chloe": {
+   "voice": "en-US-AvaNeural",
+   "gender": "female",
+   "rate": "+0%",
+   "pitch": "+0Hz"
+  },
+  "dana": {
+   "voice": "en-US-EmmaNeural",
+   "gender": "female",
+   "rate": "+0%",
+   "pitch": "+0Hz"
+  },
+  "nora": {
+   "voice": "en-US-EmmaNeural",
+   "gender": "female",
+   "rate": "+0%",
+   "pitch": "+0Hz"
+  },
+  "raj": {
+   "voice": "en-US-AndrewNeural",
+   "gender": "male",
+   "rate": "+0%",
+   "pitch": "+0Hz"
+  },
+  "gord": {
+   "voice": "en-US-BrianNeural",
+   "gender": "male",
+   "rate": "+0%",
+   "pitch": "+0Hz"
+  },
+  "westos_learner": {
+   "voice": "en-US-JennyNeural",
+   "gender": "female",
+   "rate": "-6%",
+   "pitch": "+2Hz",
+   "note": "Westos learner model voice, distinct from narrator mai"
+  },
+  "mike": {
+   "voice": "en-CA-LiamNeural",
+   "gender": "male",
+   "rate": "-3%",
+   "pitch": "-2Hz",
+   "note": "Westos manager"
+  },
+  "tony": {
+   "voice": "en-US-GuyNeural",
+   "gender": "male",
+   "rate": "+3%",
+   "pitch": "-4Hz",
+   "note": "Westos cook"
+  },
+  "jess": {
+   "voice": "en-US-MichelleNeural",
+   "gender": "female",
+   "rate": "+2%",
+   "pitch": "+3Hz",
+   "note": "Westos coworker"
+  },
+  "ryan": {
+   "voice": "en-US-ChristopherNeural",
+   "gender": "male",
+   "rate": "+4%",
+   "pitch": "-3Hz",
+   "note": "Westos delivery driver"
+  },
+  "karen": {
+   "voice": "en-US-AriaNeural",
+   "gender": "female",
+   "rate": "+2%",
+   "pitch": "+2Hz",
+   "note": "Westos phone customer"
+  },
+  "david": {
+   "voice": "en-US-EricNeural",
+   "gender": "male",
+   "rate": "-2%",
+   "pitch": "-3Hz",
+   "note": "Westos delivery customer"
+  },
+  "hannah": {
+   "voice": "en-US-AvaNeural",
+   "gender": "female",
+   "rate": "-3%",
+   "pitch": "+3Hz",
+   "note": "Westos counter customer"
+  },
+  "mark": {
+   "voice": "en-US-SteffanNeural",
+   "gender": "male",
+   "rate": "+2%",
+   "pitch": "-2Hz",
+   "note": "Westos customer"
+  },
+  "market_learner": {
+   "voice": "en-US-JennyNeural",
+   "gender": "female",
+   "rate": "-6%",
+   "pitch": "+2Hz",
+   "note": "Supermarket learner model voice, distinct from narrator mai"
+  },
+  "dave": {
+   "voice": "en-US-BrianNeural",
+   "gender": "male",
+   "rate": "-2%",
+   "pitch": "-2Hz",
+   "note": "Supermarket manager"
+  },
+  "sara": {
+   "voice": "en-US-EmmaNeural",
+   "gender": "female",
+   "rate": "+1%",
+   "pitch": "+2Hz",
+   "note": "Supermarket coworker"
+  },
+  "paul": {
+   "voice": "en-US-AndrewNeural",
+   "gender": "male",
+   "rate": "+0%",
+   "pitch": "-2Hz",
+   "note": "Supermarket customer"
+  },
+  "lisa": {
+   "voice": "en-US-AriaNeural",
+   "gender": "female",
+   "rate": "+1%",
+   "pitch": "+2Hz",
+   "note": "Supermarket customer"
+  },
+  "kevin": {
+   "voice": "en-CA-LiamNeural",
+   "gender": "male",
+   "rate": "+2%",
+   "pitch": "-1Hz",
+   "note": "Supermarket customer"
+  },
+  "susan": {
+   "voice": "en-US-AvaNeural",
+   "gender": "female",
+   "rate": "-2%",
+   "pitch": "+1Hz",
+   "note": "Supermarket customer"
+  },
+  "bakery_learner": {
+   "voice": "en-US-JennyNeural",
+   "gender": "female",
+   "rate": "-6%",
+   "pitch": "+2Hz",
+   "note": "Bakery learner model voice, distinct from narrator mai"
+  },
+  "anna": {
+   "voice": "en-US-EmmaNeural",
+   "gender": "female",
+   "rate": "-2%",
+   "pitch": "-1Hz",
+   "note": "Bakery manager"
+  },
+  "tom": {
+   "voice": "en-CA-LiamNeural",
+   "gender": "male",
+   "rate": "-2%",
+   "pitch": "-3Hz",
+   "note": "Bakery baker"
+  },
+  "bakery_lily": {
+   "voice": "en-US-MichelleNeural",
+   "gender": "female",
+   "rate": "+2%",
+   "pitch": "+2Hz",
+   "note": "Bakery coworker (adult)"
+  }
  }
 }

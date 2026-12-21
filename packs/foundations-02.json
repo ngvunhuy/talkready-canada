@@ -10,8 +10,8 @@
   "vi": "Nền tảng 2 · Chào hỏi"
  },
  "canDo": {
-  "en": "I can say hi, good morning, and share my name.",
-  "vi": "Tôi có thể chào buổi sáng và giới thiệu tên của mình."
+  "en": "I can greet someone and share my name using 'Hi! My name is ___.'",
+  "vi": "Tôi có thể chào hỏi và giới thiệu tên bằng mẫu 'Hi! My name is ___.'"
  },
  "taskOutcome": {
   "en": "You practiced greeting someone and sharing your name.",
@@ -105,6 +105,12 @@
    },
    {
     "phrase": "3"
+   },
+   {
+    "phrase": "4"
+   },
+   {
+    "phrase": "5"
    }
   ]
  },
@@ -158,6 +164,19 @@
   {
    "id": "5",
    "n": 5,
+   "section": "core",
+   "en": "Hi! Good morning, nice to meet you.",
+   "vi": "Chào! Chào buổi sáng, rất vui được gặp bạn.",
+   "keywords": [
+    "hi",
+    "morning",
+    "nice",
+    "meet"
+   ]
+  },
+  {
+   "id": "6",
+   "n": 6,
    "section": "sos",
    "en": "Again, please.",
    "vi": "Nói lại giúp tôi nhé.",
@@ -166,8 +185,8 @@
    ]
   },
   {
-   "id": "6",
-   "n": 6,
+   "id": "7",
+   "n": 7,
    "section": "sos",
    "en": "Slower, please.",
    "vi": "Chậm hơn giúp tôi nhé.",
@@ -224,7 +243,8 @@
   "1",
   "2",
   "3",
-  "4"
+  "4",
+  "5"
  ],
  "listenPick": [
   {
@@ -292,8 +312,20 @@
    "vi": "Khi bạn bị kẹt"
   },
   "phrases": [
-   "5",
-   "6"
+   "6",
+   "7"
+  ]
+ },
+ "soundFocus": {
+  "target": "word-stress",
+  "titleVi": "Nhấn âm từ",
+  "titleEn": "Word stress",
+  "tipVi": "Nhấn rõ phần in đậm: MOR-ning, rồi giữ nhẹ âm cuối trong name và nice.",
+  "items": [
+   "hi",
+   "morning",
+   "name",
+   "nice"
   ]
  }
 }

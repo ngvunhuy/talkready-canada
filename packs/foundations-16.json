@@ -1,0 +1,350 @@
+{
+ "schemaVersion": 1,
+ "id": "foundations-16",
+ "version": 1,
+ "stage": "A",
+ "status": "complete",
+ "icon": "🚌",
+ "title": {
+  "en": "Foundations 16 · Bus & transport",
+  "vi": "Nền tảng 16 · Xe buýt & đi lại"
+ },
+ "canDo": {
+  "en": "I can ask the bus driver simple questions using 'Can I ___?'",
+  "vi": "Tôi có thể hỏi tài xế xe buýt các câu ngắn bằng mẫu 'Can I ___?'"
+ },
+ "taskOutcome": {
+  "en": "You practiced bus words with 'Can I ___?'",
+  "vi": "Bạn đã luyện từ đi xe buýt với mẫu 'Can I ___?'",
+  "can": {
+   "en": "Ask about a bus, stop, and ticket",
+   "vi": "Hỏi về xe buýt, trạm dừng và vé xe"
+  }
+ },
+ "hero": {
+  "character": "mai",
+  "scene": "bus",
+  "hookEn": "Take the Regina bus with confidence using 5 words and 'Can I ___?'",
+  "hookVi": "Đi xe buýt ở Regina tự tin hơn với 5 từ và mẫu 'Can I ___?'"
+ },
+ "sceneCard": {
+  "place": {
+   "vi": "Trạm xe buýt Regina"
+  },
+  "goal": {
+   "vi": "Hôm nay: học 5 từ xe buýt (bus, stop, driver, ticket, wait) và mẫu 'Can I ___?'"
+  }
+ },
+ "roles": {
+  "you": {
+   "en": "Learner",
+   "vi": "Người học"
+  },
+  "other": {
+   "en": "Partner",
+   "vi": "Bạn luyện nói"
+  }
+ },
+ "sections": [
+  {
+   "id": "core",
+   "en": "Key phrases",
+   "vi": "Câu mẫu chính"
+  },
+  {
+   "id": "sos",
+   "en": "When you're stuck",
+   "vi": "Khi bạn bị kẹt"
+  }
+ ],
+ "words": [
+  {
+   "word": "bus",
+   "vi": "xe buýt",
+   "picture": "🚌",
+   "stress": "BUS",
+   "lineRef": "1"
+  },
+  {
+   "word": "stop",
+   "vi": "trạm dừng",
+   "picture": "🚏",
+   "stress": "STOP",
+   "lineRef": "2"
+  },
+  {
+   "word": "driver",
+   "vi": "tài xế",
+   "picture": "🧑‍✈️",
+   "stress": "DRIver",
+   "lineRef": "3"
+  },
+  {
+   "word": "ticket",
+   "vi": "vé xe",
+   "picture": "🎫",
+   "stress": "TICKet",
+   "lineRef": "4"
+  },
+  {
+   "word": "wait",
+   "vi": "chờ đợi",
+   "picture": "⏳",
+   "stress": "WAIT",
+   "lineRef": "5"
+  }
+ ],
+ "soundFocus": {
+  "target": "final-consonants",
+  "titleVi": "Âm cuối từ đi xe buýt",
+  "titleEn": "Bus word endings",
+  "tipVi": "Giữ rõ âm -s trong bus, âm -p trong stop, và âm -t trong ticket và wait.",
+  "items": [
+   "bus",
+   "stop",
+   "driver",
+   "ticket",
+   "wait"
+  ],
+  "endings": {
+   "bus": "s",
+   "stop": "p",
+   "ticket": "t",
+   "wait": "t"
+  }
+ },
+ "patternCard": {
+  "pattern": {
+   "en": "Can I ___?",
+   "vi": "Tôi có thể ___ không?"
+  },
+  "tip": {
+   "en": "'Can I ___?' is the easiest polite way to ask permission anywhere in Canada.",
+   "vi": "'Can I ___?' là cách lịch sự và dễ nhất để hỏi xin phép ở Canada."
+  },
+  "examples": [
+   {
+    "phrase": "1"
+   },
+   {
+    "phrase": "2"
+   },
+   {
+    "phrase": "3"
+   },
+   {
+    "phrase": "4"
+   },
+   {
+    "phrase": "5"
+   }
+  ]
+ },
+ "phrases": [
+  {
+   "id": "1",
+   "n": 1,
+   "section": "core",
+   "en": "Can I take this bus?",
+   "vi": "Tôi có thể đi chuyến xe buýt này không?",
+   "keywords": [
+    "can i",
+    "take",
+    "bus"
+   ]
+  },
+  {
+   "id": "2",
+   "n": 2,
+   "section": "core",
+   "en": "Can I get off at the next stop?",
+   "vi": "Tôi xuống ở trạm tiếp theo được không?",
+   "keywords": [
+    "can i",
+    "stop"
+   ]
+  },
+  {
+   "id": "3",
+   "n": 3,
+   "section": "core",
+   "en": "Hi driver, where is the bus stop?",
+   "vi": "Chào tài xế, trạm xe buýt ở đâu ạ?",
+   "keywords": [
+    "driver",
+    "bus",
+    "stop"
+   ]
+  },
+  {
+   "id": "4",
+   "n": 4,
+   "section": "core",
+   "en": "Can I buy a bus ticket?",
+   "vi": "Tôi có thể mua một vé xe buýt không?",
+   "keywords": [
+    "can i",
+    "bus",
+    "ticket"
+   ]
+  },
+  {
+   "id": "5",
+   "n": 5,
+   "section": "core",
+   "en": "Can I wait here for the driver?",
+   "vi": "Tôi có thể chờ tài xế ở đây không?",
+   "keywords": [
+    "can i",
+    "wait",
+    "driver"
+   ]
+  },
+  {
+   "id": "6",
+   "n": 6,
+   "section": "sos",
+   "en": "Where is the bus stop?",
+   "vi": "Trạm xe buýt ở đâu?",
+   "keywords": [
+    [
+     "where is",
+     "where's"
+    ],
+    "bus",
+    "stop"
+   ]
+  },
+  {
+   "id": "7",
+   "n": 7,
+   "section": "sos",
+   "en": "Again, please.",
+   "vi": "Nói lại giúp tôi nhé.",
+   "keywords": [
+    "again"
+   ]
+  }
+ ],
+ "dialogue": {
+  "title": {
+   "en": "Getting on the bus",
+   "vi": "Lên xe buýt"
+  },
+  "character": "chloe",
+  "lines": [
+   {
+    "speaker": "other",
+    "en": "Good morning! I am your bus driver. Do you have a ticket?",
+    "vi": "Chào buổi sáng! Tôi là tài xế xe buýt. Bạn có vé chưa?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "4"
+   },
+   {
+    "speaker": "other",
+    "en": "Yes! Ask the driver — the next bus stop is near the school.",
+    "vi": "Có chứ! Cứ hỏi tài xế — trạm xe buýt tiếp theo ở gần trường học."
+   },
+   {
+    "speaker": "you",
+    "phrase": "2"
+   }
+  ],
+  "gist": {
+   "question": {
+    "vi": "Người học hỏi mua gì?"
+   },
+   "options": [
+    {
+     "vi": "Một vé xe buýt",
+     "icon": "🎫"
+    },
+    {
+     "vi": "Một ổ bánh mì",
+     "icon": "🍞"
+    }
+   ],
+   "answer": 0,
+   "line": 1
+  }
+ },
+ "chunks": [
+  "1",
+  "2",
+  "3",
+  "4",
+  "5"
+ ],
+ "listenPick": [
+  {
+   "phrase": "1",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Tôi có thể đi chuyến xe buýt này không?",
+     "icon": "🚌"
+    },
+    {
+     "vi": "Trường học ở gần cửa hàng.",
+     "icon": "🏫"
+    },
+    {
+     "vi": "Xin hỏi giá là bao nhiêu ạ?",
+     "icon": "🏷️"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "2",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Tôi xuống ở trạm tiếp theo được không?",
+     "icon": "🚏"
+    },
+    {
+     "vi": "Tôi có hai mươi đô la.",
+     "icon": "💵"
+    },
+    {
+     "vi": "Tay tôi bị lạnh.",
+     "icon": "🤲"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "4",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Tôi có thể mua một vé xe buýt không?",
+     "icon": "🎫"
+    },
+    {
+     "vi": "Rẽ trái ở con đường này.",
+     "icon": "⬅️"
+    },
+    {
+     "vi": "Tôi muốn sữa lạnh.",
+     "icon": "🥛"
+    }
+   ],
+   "answer": 0
+  }
+ ],
+ "roleplays": [],
+ "sos": {
+  "title": {
+   "en": "When you're stuck",
+   "vi": "Khi bạn bị kẹt"
+  },
+  "phrases": [
+   "6",
+   "7"
+  ]
+ }
+}

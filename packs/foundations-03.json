@@ -10,8 +10,8 @@
   "vi": "Nền tảng 3 · Làm ơn & cảm ơn"
  },
  "canDo": {
-  "en": "I can say please, thank you, sorry, and you are welcome.",
-  "vi": "Tôi có thể nói làm ơn, cảm ơn, xin lỗi và không có gì."
+  "en": "I can ask politely and reply warmly using '___, please. / Thank you!'",
+  "vi": "Tôi có thể nhờ lịch sự và đáp lời thân thiện bằng mẫu '___, please. / Thank you!'"
  },
  "taskOutcome": {
   "en": "You practiced Canada's four everyday polite words.",
@@ -104,7 +104,13 @@
     "phrase": "2"
    },
    {
+    "phrase": "3"
+   },
+   {
     "phrase": "4"
+   },
+   {
+    "phrase": "5"
    }
   ]
  },
@@ -153,6 +159,18 @@
   {
    "id": "5",
    "n": 5,
+   "section": "core",
+   "en": "Water, please. Thank you!",
+   "vi": "Cho tôi nước nhé. Cảm ơn bạn!",
+   "keywords": [
+    "water",
+    "please",
+    "thank"
+   ]
+  },
+  {
+   "id": "6",
+   "n": 6,
    "section": "sos",
    "en": "Sorry, again please.",
    "vi": "Xin lỗi, nói lại giúp tôi nhé.",
@@ -162,8 +180,8 @@
    ]
   },
   {
-   "id": "6",
-   "n": 6,
+   "id": "7",
+   "n": 7,
    "section": "sos",
    "en": "Slower, please.",
    "vi": "Chậm hơn giúp tôi nhé.",
@@ -220,7 +238,8 @@
   "1",
   "2",
   "3",
-  "4"
+  "4",
+  "5"
  ],
  "listenPick": [
   {
@@ -288,8 +307,20 @@
    "vi": "Khi bạn bị kẹt"
   },
   "phrases": [
-   "5",
-   "6"
+   "6",
+   "7"
+  ]
+ },
+ "soundFocus": {
+  "target": "word-stress",
+  "titleVi": "Nhấn âm từ lịch sự",
+  "titleEn": "Polite word stress",
+  "tipVi": "Nhấn rõ phần in đậm: SOR-ry, WEL-come, và nói rõ âm -s ở cuối please.",
+  "items": [
+   "please",
+   "thank",
+   "sorry",
+   "welcome"
   ]
  }
 }

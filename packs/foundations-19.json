@@ -1,0 +1,347 @@
+{
+ "schemaVersion": 1,
+ "id": "foundations-19",
+ "version": 1,
+ "stage": "A",
+ "status": "complete",
+ "icon": "😊",
+ "title": {
+  "en": "Foundations 19 · Feelings & check-in",
+  "vi": "Nền tảng 19 · Cảm xúc & hỏi thăm"
+ },
+ "canDo": {
+  "en": "I can ask and answer quick check-in questions using 'Are you ___?' and 'Do you ___?'",
+  "vi": "Tôi có thể hỏi thăm và trả lời ngắn bằng mẫu 'Are you ___?' và 'Do you ___?'"
+ },
+ "taskOutcome": {
+  "en": "You practiced feelings and check-in questions with 'Are you ___?' and 'Do you ___?'",
+  "vi": "Bạn đã luyện hỏi thăm cảm xúc với 'Are you ___?' và 'Do you ___?'",
+  "can": {
+   "en": "Ask and answer simple check-in questions",
+   "vi": "Hỏi thăm và trả lời về trạng thái"
+  }
+ },
+ "hero": {
+  "character": "mai",
+  "scene": "home",
+  "hookEn": "Check in with coworkers and friends using 'Are you ___?' and 'Do you ___?'",
+  "hookVi": "Hỏi thăm đồng nghiệp và bạn bè bằng mẫu 'Are you ___?' và 'Do you ___?'"
+ },
+ "sceneCard": {
+  "place": {
+   "vi": "Hỏi thăm hằng ngày"
+  },
+  "goal": {
+   "vi": "Hôm nay: học 5 từ cảm xúc (busy, fine, great, full, sure) và mẫu 'Are you ___? / Do you ___?'"
+  }
+ },
+ "roles": {
+  "you": {
+   "en": "Learner",
+   "vi": "Người học"
+  },
+  "other": {
+   "en": "Partner",
+   "vi": "Bạn luyện nói"
+  }
+ },
+ "sections": [
+  {
+   "id": "core",
+   "en": "Key phrases",
+   "vi": "Câu mẫu chính"
+  },
+  {
+   "id": "sos",
+   "en": "When you're stuck",
+   "vi": "Khi bạn bị kẹt"
+  }
+ ],
+ "words": [
+  {
+   "word": "busy",
+   "vi": "bận rộn",
+   "picture": "⚡",
+   "stress": "BUsy",
+   "lineRef": "1"
+  },
+  {
+   "word": "fine",
+   "vi": "ổn / khoẻ",
+   "picture": "🙂",
+   "stress": "FINE",
+   "lineRef": "2"
+  },
+  {
+   "word": "great",
+   "vi": "tuyệt vời",
+   "picture": "🌟",
+   "stress": "GREAT",
+   "lineRef": "3"
+  },
+  {
+   "word": "full",
+   "vi": "no / đầy",
+   "picture": "😌",
+   "stress": "FULL",
+   "lineRef": "4"
+  },
+  {
+   "word": "sure",
+   "vi": "chắc chắn",
+   "picture": "👍",
+   "stress": "SURE",
+   "lineRef": "5"
+  }
+ ],
+ "soundFocus": {
+  "target": "final-consonants",
+  "titleVi": "Âm cuối từ cảm xúc",
+  "titleEn": "Feelings endings",
+  "tipVi": "Giữ rõ âm -n trong fine, âm -t trong great, và âm -l trong full; nhấn BU-sy.",
+  "items": [
+   "busy",
+   "fine",
+   "great",
+   "full",
+   "sure"
+  ],
+  "endings": {
+   "fine": "n",
+   "great": "t",
+   "full": "l"
+  }
+ },
+ "patternCard": {
+  "pattern": {
+   "en": "Are you ___? / Do you ___?",
+   "vi": "Bạn có ___ không?"
+  },
+  "tip": {
+   "en": "Use 'Are you ___?' before feelings (busy, fine) and 'Do you ___?' before verbs (need, want).",
+   "vi": "Dùng 'Are you ___?' trước tính từ (busy, fine) và 'Do you ___?' trước động từ (need, want)."
+  },
+  "examples": [
+   {
+    "phrase": "1"
+   },
+   {
+    "phrase": "2"
+   },
+   {
+    "phrase": "3"
+   },
+   {
+    "phrase": "4"
+   },
+   {
+    "phrase": "5"
+   }
+  ]
+ },
+ "phrases": [
+  {
+   "id": "1",
+   "n": 1,
+   "section": "core",
+   "en": "Are you busy today?",
+   "vi": "Hôm nay bạn có bận không?",
+   "keywords": [
+    "are you",
+    "busy",
+    "today"
+   ]
+  },
+  {
+   "id": "2",
+   "n": 2,
+   "section": "core",
+   "en": "I am fine, thank you.",
+   "vi": "Tôi ổn, cảm ơn bạn.",
+   "keywords": [
+    [
+     "i am",
+     "i'm"
+    ],
+    "fine"
+   ]
+  },
+  {
+   "id": "3",
+   "n": 3,
+   "section": "core",
+   "en": "I feel great today.",
+   "vi": "Hôm nay tôi thấy rất tuyệt.",
+   "keywords": [
+    "great",
+    "today"
+   ]
+  },
+  {
+   "id": "4",
+   "n": 4,
+   "section": "core",
+   "en": "Are you full?",
+   "vi": "Bạn đã no chưa?",
+   "keywords": [
+    "are you",
+    "full"
+   ]
+  },
+  {
+   "id": "5",
+   "n": 5,
+   "section": "core",
+   "en": "Do you need help? Sure!",
+   "vi": "Bạn có cần giúp không? Chắc chắn rồi!",
+   "keywords": [
+    "do you",
+    "need",
+    "help",
+    "sure"
+   ]
+  },
+  {
+   "id": "6",
+   "n": 6,
+   "section": "sos",
+   "en": "I am fine, thank you.",
+   "vi": "Tôi ổn, cảm ơn bạn.",
+   "keywords": [
+    "fine",
+    "thank"
+   ]
+  },
+  {
+   "id": "7",
+   "n": 7,
+   "section": "sos",
+   "en": "Slower, please.",
+   "vi": "Chậm hơn giúp tôi nhé.",
+   "keywords": [
+    "slower"
+   ]
+  }
+ ],
+ "dialogue": {
+  "title": {
+   "en": "Checking in",
+   "vi": "Hỏi thăm nhau"
+  },
+  "character": "nora",
+  "lines": [
+   {
+    "speaker": "other",
+    "en": "Hi! Are you busy or sick? How are you today?",
+    "vi": "Chào bạn! Bạn có bận hay bị ốm không? Hôm nay bạn thế nào?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "2"
+   },
+   {
+    "speaker": "other",
+    "en": "It is a busy day! Do you need help?",
+    "vi": "Hôm nay bận thật! Bạn có cần giúp không?"
+   },
+   {
+    "speaker": "you",
+    "phrase": "5"
+   }
+  ],
+  "gist": {
+   "question": {
+    "vi": "Người học trả lời mình cảm thấy thế nào?"
+   },
+   "options": [
+    {
+     "vi": "Ổn, cảm ơn bạn",
+     "icon": "🙂"
+    },
+    {
+     "vi": "Đang bị sốt",
+     "icon": "🌡️"
+    }
+   ],
+   "answer": 0,
+   "line": 1
+  }
+ },
+ "chunks": [
+  "1",
+  "2",
+  "3",
+  "4",
+  "5"
+ ],
+ "listenPick": [
+  {
+   "phrase": "1",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Hôm nay bạn có bận không?",
+     "icon": "⚡"
+    },
+    {
+     "vi": "Xin lỗi, tôi không hiểu.",
+     "icon": "❓"
+    },
+    {
+     "vi": "Cửa hàng ở đâu?",
+     "icon": "🏪"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "2",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Tôi ổn, cảm ơn bạn.",
+     "icon": "🙂"
+    },
+    {
+     "vi": "Cho tôi hai cái túi.",
+     "icon": "🛍️"
+    },
+    {
+     "vi": "Tôi không có điện thoại.",
+     "icon": "📱"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "4",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Bạn đã no chưa?",
+     "icon": "😌"
+    },
+    {
+     "vi": "Trạm xe buýt ở đâu?",
+     "icon": "🚏"
+    },
+    {
+     "vi": "Giá bao nhiêu ạ?",
+     "icon": "🏷️"
+    }
+   ],
+   "answer": 0
+  }
+ ],
+ "roleplays": [],
+ "sos": {
+  "title": {
+   "en": "When you're stuck",
+   "vi": "Khi bạn bị kẹt"
+  },
+  "phrases": [
+   "6",
+   "7"
+  ]
+ }
+}

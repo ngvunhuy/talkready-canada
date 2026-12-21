@@ -1,0 +1,351 @@
+{
+ "schemaVersion": 1,
+ "id": "foundations-21",
+ "version": 1,
+ "stage": "A",
+ "status": "complete",
+ "icon": "🍽️",
+ "title": {
+  "en": "Foundations 21 · In the kitchen",
+  "vi": "Nền tảng 21 · Trong nhà bếp"
+ },
+ "canDo": {
+  "en": "I can ask for kitchen items politely using 'Can you pass the ___?' and 'Please + verb.'",
+  "vi": "Tôi có thể nhờ đưa đồ bếp lịch sự bằng mẫu 'Can you pass the ___?' và 'Please + động từ.'"
+ },
+ "taskOutcome": {
+  "en": "You practiced kitchen tools with 'Can you ___?' and 'Please + verb'.",
+  "vi": "Bạn đã luyện tên đồ bếp với 'Can you ___?' và 'Please + động từ'.",
+  "can": {
+   "en": "Name kitchen items and make polite requests",
+   "vi": "Gọi tên đồ bếp và nhờ lịch sự"
+  }
+ },
+ "hero": {
+  "character": "mai",
+  "scene": "cafe",
+  "hookEn": "Five everyday kitchen words for home and work, plus 'Can you ___?'",
+  "hookVi": "Năm từ nhà bếp dùng cả ở nhà lẫn chỗ làm, cùng mẫu 'Can you ___?'"
+ },
+ "sceneCard": {
+  "place": {
+   "vi": "Trong nhà bếp"
+  },
+  "goal": {
+   "vi": "Hôm nay: học 5 từ nhà bếp (kitchen, knife, plate, bowl, spoon) và mẫu 'Can you ___?'"
+  }
+ },
+ "roles": {
+  "you": {
+   "en": "Learner",
+   "vi": "Người học"
+  },
+  "other": {
+   "en": "Partner",
+   "vi": "Bạn luyện nói"
+  }
+ },
+ "sections": [
+  {
+   "id": "core",
+   "en": "Key phrases",
+   "vi": "Câu mẫu chính"
+  },
+  {
+   "id": "sos",
+   "en": "When you're stuck",
+   "vi": "Khi bạn bị kẹt"
+  }
+ ],
+ "words": [
+  {
+   "word": "kitchen",
+   "vi": "nhà bếp",
+   "picture": "🍳",
+   "stress": "KITCHen",
+   "lineRef": "1"
+  },
+  {
+   "word": "knife",
+   "vi": "con dao",
+   "picture": "🔪",
+   "stress": "KNIFE",
+   "lineRef": "2"
+  },
+  {
+   "word": "plate",
+   "vi": "cái đĩa",
+   "picture": "🍽️",
+   "stress": "PLATE",
+   "lineRef": "3"
+  },
+  {
+   "word": "bowl",
+   "vi": "cái tô / bát",
+   "picture": "🥣",
+   "stress": "BOWL",
+   "lineRef": "4"
+  },
+  {
+   "word": "spoon",
+   "vi": "cái muỗng / thìa",
+   "picture": "🥄",
+   "stress": "SPOON",
+   "lineRef": "5"
+  }
+ ],
+ "soundFocus": {
+  "target": "final-consonants",
+  "titleVi": "Âm cuối đồ nhà bếp",
+  "titleEn": "Kitchen endings",
+  "tipVi": "Chữ k trong knife câm (đọc 'naif'), giữ rõ âm -f (knife), -t (plate), -l (bowl), -n (spoon).",
+  "items": [
+   "kitchen",
+   "knife",
+   "plate",
+   "bowl",
+   "spoon"
+  ],
+  "endings": {
+   "knife": "f",
+   "plate": "t",
+   "bowl": "l",
+   "spoon": "n"
+  }
+ },
+ "patternCard": {
+  "pattern": {
+   "en": "Can you ___? / Please ___.",
+   "vi": "Bạn có thể ___ không? / Làm ơn ___."
+  },
+  "tip": {
+   "en": "In a busy kitchen, 'Can you pass the ___?' and 'Please check the ___' are fast and polite.",
+   "vi": "Trong bếp bận rộn, nói 'Can you pass the ___?' hoặc 'Please...' vừa nhanh vừa lịch sự."
+  },
+  "examples": [
+   {
+    "phrase": "1"
+   },
+   {
+    "phrase": "2"
+   },
+   {
+    "phrase": "3"
+   },
+   {
+    "phrase": "4"
+   },
+   {
+    "phrase": "5"
+   }
+  ]
+ },
+ "phrases": [
+  {
+   "id": "1",
+   "n": 1,
+   "section": "core",
+   "en": "I am in the kitchen.",
+   "vi": "Tôi đang ở trong bếp.",
+   "keywords": [
+    [
+     "i am",
+     "i'm"
+    ],
+    "kitchen"
+   ]
+  },
+  {
+   "id": "2",
+   "n": 2,
+   "section": "core",
+   "en": "Please pass the knife.",
+   "vi": "Làm ơn đưa tôi con dao.",
+   "keywords": [
+    "please",
+    "pass",
+    "knife"
+   ]
+  },
+  {
+   "id": "3",
+   "n": 3,
+   "section": "core",
+   "en": "Can you pass the plate?",
+   "vi": "Bạn đưa giúp tôi cái đĩa được không?",
+   "keywords": [
+    "can you",
+    "pass",
+    "plate"
+   ]
+  },
+  {
+   "id": "4",
+   "n": 4,
+   "section": "core",
+   "en": "Can you pass the bowl?",
+   "vi": "Bạn đưa giúp tôi cái tô được không?",
+   "keywords": [
+    "can you",
+    "pass",
+    "bowl"
+   ]
+  },
+  {
+   "id": "5",
+   "n": 5,
+   "section": "core",
+   "en": "Please bring a clean spoon.",
+   "vi": "Làm ơn mang một cái muỗng sạch.",
+   "keywords": [
+    "please",
+    "spoon"
+   ]
+  },
+  {
+   "id": "6",
+   "n": 6,
+   "section": "sos",
+   "en": "Where is the clean plate?",
+   "vi": "Đĩa sạch ở đâu vậy?",
+   "keywords": [
+    [
+     "where is",
+     "where's"
+    ],
+    "plate"
+   ]
+  },
+  {
+   "id": "7",
+   "n": 7,
+   "section": "sos",
+   "en": "Slower, please.",
+   "vi": "Chậm hơn giúp tôi nhé.",
+   "keywords": [
+    "slower"
+   ]
+  }
+ ],
+ "dialogue": {
+  "title": {
+   "en": "Helping in the kitchen",
+   "vi": "Phụ việc trong bếp"
+  },
+  "character": "gord",
+  "lines": [
+   {
+    "speaker": "other",
+    "en": "Hi! Are you in the kitchen? I need a plate and a spoon.",
+    "vi": "Chào bạn! Bạn đang trong bếp à? Tôi cần cái đĩa và cái muỗng."
+   },
+   {
+    "speaker": "you",
+    "phrase": "1"
+   },
+   {
+    "speaker": "other",
+    "en": "Thanks! Here is the hot bowl.",
+    "vi": "Cảm ơn! Cái tô nóng đây nhé."
+   },
+   {
+    "speaker": "you",
+    "phrase": "3"
+   }
+  ],
+  "gist": {
+   "question": {
+    "vi": "Cuộc hội thoại diễn ra ở đâu?"
+   },
+   "options": [
+    {
+     "vi": "Trong nhà bếp",
+     "icon": "🍳"
+    },
+    {
+     "vi": "Ngoài trạm xe buýt",
+     "icon": "🚏"
+    }
+   ],
+   "answer": 0,
+   "line": 0
+  }
+ },
+ "chunks": [
+  "1",
+  "2",
+  "3",
+  "4",
+  "5"
+ ],
+ "listenPick": [
+  {
+   "phrase": "2",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Làm ơn đưa tôi con dao.",
+     "icon": "🔪"
+    },
+    {
+     "vi": "Tôi đi xe buýt tới chỗ làm.",
+     "icon": "🚌"
+    },
+    {
+     "vi": "Hôm nay tôi thấy rất tuyệt.",
+     "icon": "🌟"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "3",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Bạn đưa giúp tôi cái đĩa được không?",
+     "icon": "🍽️"
+    },
+    {
+     "vi": "Tôi không có điện thoại.",
+     "icon": "📱"
+    },
+    {
+     "vi": "Bên ngoài trời rất lạnh.",
+     "icon": "🥶"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "phrase": "5",
+   "kind": "meaning",
+   "options": [
+    {
+     "vi": "Làm ơn mang một cái muỗng sạch.",
+     "icon": "🥄"
+    },
+    {
+     "vi": "Cho tôi hai cái túi.",
+     "icon": "🛍️"
+    },
+    {
+     "vi": "Trường học ở đâu?",
+     "icon": "🏫"
+    }
+   ],
+   "answer": 0
+  }
+ ],
+ "roleplays": [],
+ "sos": {
+  "title": {
+   "en": "When you're stuck",
+   "vi": "Khi bạn bị kẹt"
+  },
+  "phrases": [
+   "6",
+   "7"
+  ]
+ }
+}
