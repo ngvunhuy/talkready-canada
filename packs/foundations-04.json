@@ -314,7 +314,7 @@
   ]
  },
  "soundFocus": {
-  "target": "final-consonants",
+  "target": "word-stress",
   "titleVi": "Âm cuối số đếm",
   "titleEn": "Number endings",
   "tipVi": "Nói rõ âm cuối -n trong one, âm th- đầu lưỡi trong three, và âm -v trong five.",
@@ -323,10 +323,6 @@
    "two",
    "three",
    "five"
-  ],
-  "endings": {
-   "one": "n",
-   "five": "v"
-  }
+  ]
  }
 }
