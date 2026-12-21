@@ -110,7 +110,7 @@
     "phrase": "4"
    },
    {
-    "phrase": "5"
+    "phrase": "7"
    }
   ]
  },
@@ -163,18 +163,6 @@
   {
    "id": "5",
    "n": 5,
-   "section": "core",
-   "en": "Five cups, please.",
-   "vi": "Năm cái ly, làm ơn.",
-   "keywords": [
-    "five",
-    "cups",
-    "please"
-   ]
-  },
-  {
-   "id": "6",
-   "n": 6,
    "section": "sos",
    "en": "Again, please.",
    "vi": "Nói lại giúp tôi nhé.",
@@ -183,13 +171,25 @@
    ]
   },
   {
-   "id": "7",
-   "n": 7,
+   "id": "6",
+   "n": 6,
    "section": "sos",
    "en": "Slower, please.",
    "vi": "Chậm hơn giúp tôi nhé.",
    "keywords": [
     "slower"
+   ]
+  },
+  {
+   "id": "7",
+   "n": 7,
+   "section": "core",
+   "en": "Five cups, please.",
+   "vi": "Năm cái ly, làm ơn.",
+   "keywords": [
+    "five",
+    "cups",
+    "please"
    ]
   }
  ],
@@ -242,7 +242,7 @@
   "2",
   "3",
   "4",
-  "5"
+  "7"
  ],
  "listenPick": [
   {
@@ -310,8 +310,8 @@
    "vi": "Khi bạn bị kẹt"
   },
   "phrases": [
-   "6",
-   "7"
+   "5",
+   "6"
   ]
  },
  "soundFocus": {

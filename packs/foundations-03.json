@@ -110,7 +110,7 @@
     "phrase": "4"
    },
    {
-    "phrase": "5"
+    "phrase": "7"
    }
   ]
  },
@@ -159,18 +159,6 @@
   {
    "id": "5",
    "n": 5,
-   "section": "core",
-   "en": "Water, please. Thank you!",
-   "vi": "Cho tôi nước nhé. Cảm ơn bạn!",
-   "keywords": [
-    "water",
-    "please",
-    "thank"
-   ]
-  },
-  {
-   "id": "6",
-   "n": 6,
    "section": "sos",
    "en": "Sorry, again please.",
    "vi": "Xin lỗi, nói lại giúp tôi nhé.",
@@ -180,13 +168,25 @@
    ]
   },
   {
-   "id": "7",
-   "n": 7,
+   "id": "6",
+   "n": 6,
    "section": "sos",
    "en": "Slower, please.",
    "vi": "Chậm hơn giúp tôi nhé.",
    "keywords": [
     "slower"
+   ]
+  },
+  {
+   "id": "7",
+   "n": 7,
+   "section": "core",
+   "en": "Water, please. Thank you!",
+   "vi": "Cho tôi nước nhé. Cảm ơn bạn!",
+   "keywords": [
+    "water",
+    "please",
+    "thank"
    ]
   }
  ],
@@ -239,7 +239,7 @@
   "2",
   "3",
   "4",
-  "5"
+  "7"
  ],
  "listenPick": [
   {
@@ -307,8 +307,8 @@
    "vi": "Khi bạn bị kẹt"
   },
   "phrases": [
-   "6",
-   "7"
+   "5",
+   "6"
   ]
  },
  "soundFocus": {
